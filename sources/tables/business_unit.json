@@ -1,0 +1,91 @@
+{
+  "table": "business_unit",
+  "label": "Business Unit",
+  "extends": null,
+  "group": "org",
+  "description": "A part of the organisation with its own objectives that usually contains departments; used in the Enterprise Architecture Workspace to link business processes and capabilities.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
+  ],
+  "notes": [
+    "Hierarchical via parent. Departments are subsets of business units but the docs give no department-side column, so none is listed.",
+    "Docs pages describe the form only and do not print the table or column names; the table name comes from the brief and column names are derived from form labels (inferred).",
+    "Before Australia Patch 5 processes/capabilities carried a single Business Unit field; newer releases use a related list."
+  ],
+  "related_tables": [
+    {
+      "table": "cmn_department",
+      "via": "departments belong to business units",
+      "why": "Child departments"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Business unit name.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Related company.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "bu_head",
+      "label": "Business unit head",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person heading the unit.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Description.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "business_unit",
+      "description": "Parent business unit.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

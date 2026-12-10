@@ -1,0 +1,94 @@
+{
+  "table": "cmdb_ci_server",
+  "label": "Server",
+  "extends": "cmdb_ci_computer",
+  "group": "cmdb-hardware",
+  "description": "Base class for all servers (physical or virtual) including load balancers and OS-specific server classes.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Subclasses adding no columns include cmdb_ci_win_server, cmdb_ci_linux_server, cmdb_ci_unix_server, cmdb_ci_solaris_server, cmdb_ci_aix_server, cmdb_ci_hpux_server, cmdb_ci_mainframe, cmdb_ci_lb.",
+    "Do not store MAC or IP on the server row; use cmdb_ci_network_adapter and cmdb_ci_ip_address.",
+    "Software on a server: cmdb_software_instance (installed_on -> server, instance_of -> cmdb_ci_spkg)."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_network_adapter",
+      "via": "cmdb_ci_network_adapter.cmdb_ci -> this",
+      "why": "NICs"
+    }
+  ],
+  "columns": [
+    {
+      "name": "classification",
+      "label": "Classification",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of server such as production, development, DR or UAT.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "firewall_status",
+      "label": "Firewall status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the server is internet or intranet facing.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "host_name",
+      "label": "Host name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Legacy hostname column; docs say to store the hostname in name instead.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "used_for",
+      "label": "Used for",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Purpose of the server, such as production, staging or QA.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "disaster_backup",
+      "label": "Disaster backup",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_server",
+      "description": "Another server acting as backup for this one.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ],
+  "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."
+}

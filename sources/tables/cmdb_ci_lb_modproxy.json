@@ -1,0 +1,19 @@
+{
+  "table": "cmdb_ci_lb_modproxy",
+  "label": "ModProxy Load Balancer",
+  "extends": "cmdb_ci_lb_appl",
+  "group": "cmdb-lb",
+  "description": "Apache mod_proxy load balancer.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/haproxy-lb-discovery-pattern.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerHAProxy.html"
+  ],
+  "notes": [
+    "Parent cmdb_ci_lb_appl inferred; docs name the class only. HAProxy discovery maps one front-end port to one back-end port."
+  ],
+  "related_tables": [],
+  "columns": []
+}

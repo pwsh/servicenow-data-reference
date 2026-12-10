@@ -1,0 +1,71 @@
+{
+  "table": "cmdb_ci_netgear",
+  "label": "Network Gear",
+  "extends": "cmdb_ci_hardware",
+  "group": "cmdb-network",
+  "description": "Network equipment such as routers, switches, hubs, gateways and bridges.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+  ],
+  "notes": [
+    "Discovery reads these via SNMP. Ports/interfaces are in dscy_router_interface and dscy_switchport."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "can_route",
+      "label": "Can route IP",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Device can route IP.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "can_switch",
+      "label": "Can switch IP",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Device can switch.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "can_hub",
+      "label": "Can hub",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Device acts as a hub.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "can_partitionvlans",
+      "label": "Can partition VLANs",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Device can partition VLANs (name taken from the ip_switch row; the netgear row label is garbled in the docs).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

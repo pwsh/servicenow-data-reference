@@ -1,0 +1,106 @@
+{
+  "table": "cmdb_rel_ci",
+  "label": "CI Relationship",
+  "extends": null,
+  "group": "cmdb-rel",
+  "description": "One directed link between a parent CI and a child CI with a relationship type. Used for dependency, hosting and containment modeling.",
+  "display_field": "type",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html"
+  ],
+  "notes": [
+    "Relationship direction: in cmdb_rel_ci the parent_descriptor of the type reads from the parent's point of view. 'Runs on::Runs' with parent=Tomcat, child=Linux server means 'Tomcat runs on the server'. Query the child side for 'what does X depend on'.",
+    "Docs: a relationship = parent CI, child CI, type. Example: '[Server1] [Managed by] [Server2]' means Server1 is the child, Server2 the parent.",
+    "Key types: Runs on::Runs (app=parent, host=child), Depends on::Used by (parent depends on child), Contains::Contained by (container=parent), Hosted on::Hosts, Members::Member of, Manages::Managed by, Owns::Owned by, Connects to::Connected by, Uses::Used by, Consumes::Consumed by, Virtualized by::Virtualizes.",
+    "CSDM chain: business app Uses/Consumes service instance; service instance Depends on::Used by application; application Runs on::Runs server; offerings Depends on::Used by service instance.",
+    "Relation qualifiers add two rows (parent->qualifier, qualifier->child) of cmdb_ci_qualifier. Non-dependent relationship provenance is in sys_rel_source. Governance and suggestions: cmdb_rel_type_suggest.",
+    "Column names parent, child, type are well-known platform names; docs describe the concepts only. connection_strength, percent_outage and port are inferred from general platform knowledge. Join: type -> cmdb_rel_type.name like 'Runs on::Runs'."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_rel_type",
+      "via": "cmdb_rel_ci.type -> cmdb_rel_type",
+      "why": "Type and descriptors"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "cmdb_rel_ci.parent / child -> cmdb_ci",
+      "why": "Endpoints"
+    },
+    {
+      "table": "sys_rel_source",
+      "via": "sys_rel_source tracks sources of non-dependent rows",
+      "why": "Provenance"
+    }
+  ],
+  "columns": [
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "reference": "cmdb_ci",
+      "description": "Parent CI of the relationship.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "child",
+      "label": "Child",
+      "type": "reference",
+      "reference": "cmdb_ci",
+      "description": "Child CI of the relationship.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "reference",
+      "reference": "cmdb_rel_type",
+      "description": "Relationship type record.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "connection_strength",
+      "label": "Connection strength",
+      "type": "string",
+      "reference": null,
+      "description": "Strength of the connection (used in impact calculation).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "percent_outage",
+      "label": "Percent outage",
+      "type": "string",
+      "reference": null,
+      "description": "Share of outage propagated to the parent (used in impact calculation).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "port",
+      "label": "Port",
+      "type": "integer",
+      "reference": null,
+      "description": "Port used by the connection, when applicable.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

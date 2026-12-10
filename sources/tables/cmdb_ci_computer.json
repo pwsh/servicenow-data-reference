@@ -1,0 +1,326 @@
+{
+  "table": "cmdb_ci_computer",
+  "label": "Computer",
+  "extends": "cmdb_ci_hardware",
+  "group": "cmdb-hardware",
+  "description": "Computer hardware properties (CPU, memory, disk, OS), physical or virtual.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "The CMDB does not split physical and virtual computers/servers into separate classes; use the virtual (docs label IsVirtual) flag. The column name `virtual` is inferred from the label. To model a VM fully, set it true, create a cmdb_ci_vm_instance keyed on the BIOS UUID and link it (Hosted on).",
+    "Do not put MAC/IP on the computer; use cmdb_ci_network_adapter and cmdb_ci_ip_address.",
+    "Discovery writes os, ram, cpu_* and disk_space here and through subclasses such as cmdb_ci_linux_server."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_network_adapter",
+      "via": "cmdb_ci_network_adapter.cmdb_ci -> this",
+      "why": "NICs"
+    },
+    {
+      "table": "cmdb_serial_number",
+      "via": "cmdb_serial_number.cmdb_ci -> this",
+      "why": "Serial numbers"
+    },
+    {
+      "table": "cmdb_ci_vm_instance",
+      "via": "cmdb_rel_ci Hosted on / Instantiates",
+      "why": "Hypervisor-side VM record"
+    }
+  ],
+  "columns": [
+    {
+      "name": "cd_rom",
+      "label": "CD-ROM",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether a CD-ROM drive exists.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "cd_speed",
+      "label": "CD speed",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Speed of the CD-ROM drive.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "chassis_type",
+      "label": "Chassis type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Type of computer chassis.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cpu_core_count",
+      "label": "CPU core count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Cores per CPU.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cpu_core_thread",
+      "label": "CPU core thread",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Threads per core.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cpu_count",
+      "label": "CPU count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of CPUs.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cpu_name",
+      "label": "CPU name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the CPU.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cpu_speed",
+      "label": "CPU speed (MHz)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "CPU speed in MHz.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cpu_type",
+      "label": "CPU type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "CPU type.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cpu_manufacturer",
+      "label": "CPU manufacturer",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company that makes the CPU.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "disk_space",
+      "label": "Disk space (GB)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Total non-removable disk capacity in GB.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "floppy",
+      "label": "Floppy",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Type of floppy drive.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "form_factor",
+      "label": "Form factor",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Form factor of the computer.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "object_id",
+      "label": "Object ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the computer in its source, for example a VM id.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "os",
+      "label": "Operating system",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Operating system name.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "os_address_width",
+      "label": "OS address width (bits)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "32 or 64.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "os_domain",
+      "label": "OS domain",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "OS domain (Windows domain).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "os_service_pack",
+      "label": "OS service pack",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Installed service pack.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "os_version",
+      "label": "OS version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Operating system version.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "ram",
+      "label": "RAM (MB)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Memory in MB.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "virtual",
+      "label": "Is virtual",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the computer runs as a virtual machine (docs label: IsVirtual).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ],
+  "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."
+}

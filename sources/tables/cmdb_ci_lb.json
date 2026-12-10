@@ -1,0 +1,34 @@
+{
+  "table": "cmdb_ci_lb",
+  "label": "Load Balancer",
+  "extends": "cmdb_ci_server",
+  "group": "cmdb-lb",
+  "description": "Server functioning as a load balancer device; base for vendor classes.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+  ],
+  "notes": [
+    "Docs list it as a Server subclass (inherits server columns and identification).",
+    "Probe-based discovery fills serial_number, asset_tag, model_id, manufacturer, ip_address, operational_status.",
+    "Structure: device -> (Owns) interfaces, VLANs, pools; cmdb_ci_lb_service (VIP) -> (Uses) cmdb_ci_lb_pool -> (Owns) cmdb_ci_lb_pool_member. See child tables for relationship types.",
+    "Vendor classes: a10, ace, alteon, bigip (+f5_ltm, f5_gtm), netscaler, radware, cisco_csm/css/gss, isa, network, nsx. Software LBs (haproxy, nginx, modjk, modproxy) hang under cmdb_ci_lb_appl."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_lb_service",
+      "via": "cmdb_ci_lb_service.load_balancer -> this; cmdb_rel_ci Runs on",
+      "why": "Virtual servers/VIPs"
+    },
+    {
+      "table": "cmdb_ci_lb_pool",
+      "via": "cmdb_ci_lb_pool.load_balancer -> this",
+      "why": "Pools"
+    }
+  ],
+  "columns": []
+}

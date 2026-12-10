@@ -1,0 +1,143 @@
+{
+  "table": "cmn_cost_center",
+  "label": "Cost Center",
+  "extends": null,
+  "group": "org",
+  "description": "A financial unit that costs are charged to. Referenced from users, groups, departments, assets and CIs.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/configure-a-cost-center-spend-limit.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html"
+  ],
+  "notes": [
+    "Authority: for an asset, the cost_center on alm_asset is the financial owner (docs: group financially responsible for the asset). Cost center is in the set of fields synchronised both ways between asset and CI, so edit it on the asset.",
+    "A user, group or department cost_center says where that person/group is charged; the docs sync list covers asset<->CI only, so these are not copied to assets (inferred).",
+    "Hierarchy via parent; validity via valid_from/valid_to, so filter on dates to find current cost centers.",
+    "AI Cost Management spend limits can be set per cost center or per department."
+  ],
+  "related_tables": [
+    {
+      "table": "alm_asset",
+      "via": "alm_asset.cost_center -> this",
+      "why": "Assets charged"
+    },
+    {
+      "table": "sys_user",
+      "via": "sys_user.cost_center -> this",
+      "why": "Users"
+    },
+    {
+      "table": "cmn_department",
+      "via": "cmn_department.cost_center -> this",
+      "why": "Departments"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Cost center name; display value.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "code",
+      "label": "Code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short code of the cost center.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "account_number",
+      "label": "Account number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Finance account number.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "manager",
+      "label": "Manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person accountable for the cost center.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_cost_center",
+      "description": "Parent cost center.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Associated location.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "valid_from",
+      "label": "Valid from",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Start of validity.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "valid_to",
+      "label": "Valid to",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "End of validity.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+      ],
+      "name_basis": "crosscheck"
+    }
+  ]
+}

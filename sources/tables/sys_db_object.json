@@ -1,0 +1,59 @@
+{
+  "label": "Table",
+  "display_field": "label",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DataDictionaryTables.html"
+  ],
+  "description": "One row per table. Use it to get a table's label and its parent (super_class) to walk the class hierarchy.",
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "reference": null,
+      "description": "Internal table name, e.g. cmdb_ci_server. Join target for sys_class_name.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "label",
+      "label": "Label",
+      "type": "translated_field",
+      "reference": null,
+      "description": "Human-readable table/class label (translated per language).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "super_class",
+      "label": "Extends table",
+      "type": "reference",
+      "reference": "sys_db_object",
+      "description": "The parent table; follow repeatedly to reach the root.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "is_extendable",
+      "label": "Extensible",
+      "type": "boolean",
+      "reference": null,
+      "description": "Whether other tables can extend this one.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ],
+  "notes": [
+    "To label a CI's class: join sys_db_object.name = cmdb_ci.sys_class_name and read label.",
+    "Labels in sys_db_object.label are translated; for a specific language read sys_documentation (element empty/collection row) — verify on instance."
+  ],
+  "table": "sys_db_object",
+  "extends": null,
+  "group": "platform",
+  "display_field_confidence": "inferred",
+  "related_tables": []
+}

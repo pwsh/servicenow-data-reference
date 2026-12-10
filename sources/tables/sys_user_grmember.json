@@ -1,0 +1,57 @@
+{
+  "table": "sys_user_grmember",
+  "label": "Group Member",
+  "extends": null,
+  "group": "people",
+  "description": "Join table with one row per user in a group. The only place group membership is stored.",
+  "display_field": "user",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddAUserToAGroup.html"
+  ],
+  "notes": [
+    "List a user groups by filtering user; list a group members by filtering group. Membership changes recompute inherited roles (sys_user_has_role with inherited true)."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user",
+      "via": "this.user -> sys_user",
+      "why": "Member"
+    },
+    {
+      "table": "sys_user_group",
+      "via": "this.group -> sys_user_group",
+      "why": "Group"
+    }
+  ],
+  "columns": [
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "The group.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_grmember.htm",
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddAUserToAGroup.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The member.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_grmember.htm",
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddAUserToAGroup.html"
+      ],
+      "name_basis": "crosscheck"
+    }
+  ]
+}

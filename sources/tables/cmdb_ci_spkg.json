@@ -1,0 +1,86 @@
+{
+  "table": "cmdb_ci_spkg",
+  "label": "Software",
+  "extends": "cmdb_ci",
+  "group": "cmdb-app",
+  "description": "A generic software package definition (name, version, counts), not a running application.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+  ],
+  "notes": [
+    "Docs: holds version, install count, license count, package name and key (when SAM enabled). Column names are inferred.",
+    "Installs per server are cmdb_software_instance; with SAM installed, use cmdb_sam_sw_install instead."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_software_instance",
+      "via": "cmdb_software_instance.software -> this",
+      "why": "Installs"
+    }
+  ],
+  "columns": [
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "reference": null,
+      "description": "Package version.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "package_name",
+      "label": "Package name",
+      "type": "string",
+      "reference": null,
+      "description": "Name of the package.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "install_count",
+      "label": "Install count",
+      "type": "integer",
+      "reference": null,
+      "description": "Number of installs.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "license_count",
+      "label": "License count",
+      "type": "integer",
+      "reference": null,
+      "description": "Licenses owned.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "key",
+      "label": "Key",
+      "type": "string",
+      "reference": null,
+      "description": "Software key when SAM is enabled.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

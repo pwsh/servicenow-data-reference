@@ -1,0 +1,62 @@
+{
+  "table": "cmdb_ci_lb_vlan",
+  "label": "Load Balancer VLAN",
+  "extends": "cmdb_ci",
+  "group": "cmdb-lb",
+  "description": "VLAN segment configured on a load balancer.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerF5BIGIP.html"
+  ],
+  "notes": [
+    "Device Owns::Owned by VLAN (NetScaler). Parent not documented; modelled as cmdb_ci."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "load_balancer",
+      "label": "Load balancer",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_lb",
+      "description": "Load balancer device this record belongs to.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/haproxy-lb-discovery-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "tag",
+      "label": "Tag",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "VLAN tag.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "mac_address",
+      "label": "MAC address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "MAC associated with the VLAN (F5).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerF5BIGIP.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

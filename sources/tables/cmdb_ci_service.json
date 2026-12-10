@@ -1,0 +1,78 @@
+{
+  "table": "cmdb_ci_service",
+  "label": "Service",
+  "extends": "cmdb_ci",
+  "group": "cmdb-service",
+  "description": "Base service table: an IT service that supports a business process. Parent of business, technical and service-instance tables; historically also holds legacy business services.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/sell-consume-domain.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html"
+  ],
+  "notes": [
+    "CSDM service types: Business service (cmdb_ci_service_business, consumer-facing), Technology management service (cmdb_ci_service_technical, provider-facing, formerly Technical service), Service instance (cmdb_ci_service_auto, formerly Application service).",
+    "Before cmdb_ci_service_business existed all business services lived here; both tables currently behave the same. Filter by service_classification (Business Service, Technical Service, Application Service) when querying the base table.",
+    "To list 'applications' the CSDM way use service instances (cmdb_ci_service_auto/_discovered) or cmdb_ci_business_app; to list 'business services' use cmdb_ci_service_business (and legacy rows in cmdb_ci_service).",
+    "The 'Used for' choice list on servers is defined on this table.",
+    "Relationship direction: in cmdb_rel_ci the parent_descriptor of the type reads from the parent's point of view. 'Runs on::Runs' with parent=Tomcat, child=Linux server means 'Tomcat runs on the server'. Query the child side for 'what does X depend on'."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_service_business",
+      "via": "extends this",
+      "why": "Business services"
+    },
+    {
+      "table": "cmdb_ci_service_technical",
+      "via": "extends this",
+      "why": "Technology management services"
+    },
+    {
+      "table": "cmdb_ci_service_auto",
+      "via": "extends this",
+      "why": "Service instances"
+    },
+    {
+      "table": "service_offering",
+      "via": "extends this",
+      "why": "Offerings"
+    },
+    {
+      "table": "svc_ci_assoc",
+      "via": "svc_ci_assoc.service_id -> this",
+      "why": "CI membership"
+    }
+  ],
+  "columns": [
+    {
+      "name": "used_for",
+      "label": "Used for",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Environment/purpose choice such as Production, Staging, QA; also reused on servers.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "service_classification",
+      "label": "Service classification",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Classifies the service as Business Service, Technical Service, Application Service etc.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/sell-consume-domain.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

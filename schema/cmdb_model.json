@@ -1,0 +1,307 @@
+{
+ "table": "cmdb_model",
+ "label": "Product Model",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "display_name",
+ "group": "asset",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Model name.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "display_name",
+   "label": "Display name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Generated from manufacturer and name.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "manufacturer",
+   "label": "Manufacturer",
+   "type": "reference",
+   "reference": "core_company",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Company that makes the model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "model_number",
+   "label": "Model number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Manufacturer or internal model number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Short description.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "cmdb_model_category",
+   "label": "Model categories",
+   "type": "glide_list",
+   "reference": "cmdb_model_category",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Categories the model can belong to; drive CI/asset creation.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html"
+   ]
+  },
+  {
+   "name": "status",
+   "label": "Status",
+   "type": "string",
+   "choice": true,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Model status; EAM options Build, In Production, Retired, Sold.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "owner",
+   "label": "Owner",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Person responsible.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "cost",
+   "label": "Cost",
+   "type": "currency",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Cost of one unit.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "asset_tracking_strategy",
+   "label": "Asset tracking strategy",
+   "type": "string",
+   "choice": true,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Whether and how assets are created for the model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "acquisition_method",
+   "label": "Acquisition method",
+   "type": "string",
+   "choice": true,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Buy, lease or both (EAM).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "barcode",
+   "label": "Barcode",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Manufacturer barcode.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "certified",
+   "label": "Certified",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Whether the model is approved for use.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "expenditure_type",
+   "label": "Expenditure type",
+   "type": "string",
+   "choice": true,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Capex or Opex.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "comments",
+   "label": "Comments",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Comments.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-asset-classes.html"
+ ]
+}

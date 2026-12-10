@@ -1,0 +1,29 @@
+{
+  "table": "cmdb_ci_app_server_websphere",
+  "label": "IBM Websphere",
+  "extends": "cmdb_ci_app_server",
+  "group": "cmdb-app",
+  "description": "An IBM WebSphere application server instance.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebSphereServers.html"
+  ],
+  "notes": [
+    "No own columns documented beyond name. Relationships: cmdb_ci_websphere_cell 'Contains::Contained by' this; this 'Contains::Contained by' cmdb_ci_web_application; web service 'Runs on::Runs' this."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_websphere_cell",
+      "via": "cmdb_rel_ci parent=cell, child=this",
+      "why": "Cell"
+    },
+    {
+      "table": "cmdb_ci_web_application",
+      "via": "cmdb_ci_web_application.app_server -> this",
+      "why": "Apps"
+    }
+  ],
+  "columns": []
+}

@@ -1,0 +1,110 @@
+{
+  "table": "cmdb_ci_db_mssql_instance",
+  "label": "MSFT SQL Instance",
+  "extends": "cmdb_ci_db_instance",
+  "group": "cmdb-app",
+  "description": "A Microsoft SQL Server instance.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html"
+  ],
+  "notes": [
+    "Name format example: MSSQLSERVER@hostname. comments holds the deployment type (standalone_instance, failover_cluster, always_on).",
+    "MSSQL databases are in cmdb_ci_db_mssql_database (instance_name references this table)."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_db_mssql_database",
+      "via": "cmdb_ci_db_mssql_database.instance_name -> this",
+      "why": "Databases"
+    }
+  ],
+  "columns": [
+    {
+      "name": "instance_name",
+      "label": "Instance name",
+      "type": "string",
+      "reference": null,
+      "description": "SQL Server instance name, e.g. MSSQLSERVER.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "is_clustered",
+      "label": "Is clustered",
+      "type": "boolean",
+      "reference": null,
+      "description": "True when the instance is part of a failover cluster.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "version_name",
+      "label": "Version name",
+      "type": "string",
+      "reference": null,
+      "description": "Release-year style version label.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "service_pack",
+      "label": "Service pack",
+      "type": "string",
+      "reference": null,
+      "description": "Service pack level.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "edition",
+      "label": "Edition",
+      "type": "string",
+      "reference": null,
+      "description": "Edition such as Enterprise.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "tcp_port",
+      "label": "TCP port",
+      "type": "string",
+      "reference": null,
+      "description": "Port accepting connections.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "comments",
+      "label": "Comments",
+      "type": "string",
+      "reference": null,
+      "description": "Deployment type of the instance.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

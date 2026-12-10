@@ -1,0 +1,38 @@
+{
+  "table": "cmdb_ci_apache_web_server",
+  "label": "Apache Web Server",
+  "extends": "cmdb_ci_web_server",
+  "group": "cmdb-app",
+  "description": "An Apache HTTP server discovered on Windows or Linux.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html"
+  ],
+  "notes": [
+    "Name format is 'Apache server@hostname'. Relationship: Apache 'Runs on::Runs' cmdb_ci_server.",
+    "mod_jk/mod_proxy load-balancing data goes to cmdb_ci_lb_service, cmdb_ci_lb_pool, cmdb_ci_lb_pool_member."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_lb_pool",
+      "via": "cmdb_ci_lb_service uses pool via cmdb_rel_ci",
+      "why": "Balanced pools"
+    }
+  ],
+  "columns": [
+    {
+      "name": "config_file",
+      "label": "Configuration file",
+      "type": "string",
+      "reference": null,
+      "description": "Path to the Apache configuration file.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

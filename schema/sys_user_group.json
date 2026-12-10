@@ -1,0 +1,277 @@
+{
+ "table": "sys_user_group",
+ "label": "Group",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "people",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Group name; display value.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "manager",
+   "label": "Manager",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Group manager or lead.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Parent group; the child inherits the parent roles.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "glide_list",
+   "reference": "sys_user_group_type",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Categories of the group (base values catalog, itil, survey). Multi-valued.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "email",
+   "label": "Group email",
+   "type": "email",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Distribution list or contact address.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Whether the group is in use.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Free-text description.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "exclude_manager",
+   "label": "Exclude manager",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "If true the manager does not receive the group email notifications.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "include_members",
+   "label": "Include members",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "If true members each receive mail sent to the group email.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "cost_center",
+   "label": "Cost center",
+   "type": "reference",
+   "reference": "cmn_cost_center",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Cost center associated with the group.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "default_assignee",
+   "label": "Default assignee",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Person work defaults to when routed to the group.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "roles",
+   "label": "Roles",
+   "type": "string",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Denormalised list of role names; use sys_group_has_role for queries.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Origin marker such as a directory sync.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
+  "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html",
+  "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddAUserToAGroup.html",
+  "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
+ ]
+}

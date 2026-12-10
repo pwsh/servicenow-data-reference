@@ -1,0 +1,59 @@
+{
+  "table": "cmdb_ci_ip_switch",
+  "label": "IP Switch",
+  "extends": "cmdb_ci_netgear",
+  "group": "cmdb-network",
+  "description": "Network switch (including Cisco stacks).",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+  ],
+  "notes": [
+    "Stack members are identified by primary IP plus other elements; a switch answering on many IPs shares one serial, so identification uses the serial number.",
+    "Inherits can_route, can_switch, can_partitionvlans from cmdb_ci_netgear."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "ports",
+      "label": "Ports",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of ports.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "stack",
+      "label": "Stack",
+      "type": "unknown",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the switch is part of a stack.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "stack_mode",
+      "label": "Stack mode",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Role in the stack.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

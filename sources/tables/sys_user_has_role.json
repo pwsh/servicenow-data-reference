@@ -1,0 +1,103 @@
+{
+  "table": "sys_user_has_role",
+  "label": "User Role",
+  "extends": null,
+  "group": "people",
+  "description": "Join table of effective user-to-role grants, including those arriving through groups or containing roles.",
+  "display_field": "role",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html",
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+  ],
+  "notes": [
+    "inherited true rows are derived from group membership or contained roles and are platform-managed; direct grants have inherited false.",
+    "The same role can appear several times via different paths.",
+    "No source in this reference enumerates this table; every column is inferred."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user",
+      "via": "this.user -> sys_user",
+      "why": "User"
+    },
+    {
+      "table": "sys_user_role",
+      "via": "this.role -> sys_user_role",
+      "why": "Role"
+    },
+    {
+      "table": "sys_group_has_role",
+      "via": "group grants produce inherited rows",
+      "why": "Origin of inherited rows"
+    }
+  ],
+  "columns": [
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Holder of the role.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "role",
+      "label": "Role",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_role",
+      "description": "The role held.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "inherited",
+      "label": "Inherited",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the grant comes from a group or containing role.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "granted_by",
+      "label": "Granted by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who directly granted the role.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Grant state; used for time-limited roles.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

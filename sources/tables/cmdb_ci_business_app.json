@@ -1,0 +1,250 @@
+{
+  "table": "cmdb_ci_business_app",
+  "label": "Business Application",
+  "extends": "cmdb_ci",
+  "group": "cmdb-app",
+  "description": "CSDM Business Application: a logical, business-level view of software across all its environments (dev, test, prod), used for portfolio, cost and lifecycle management.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-to-cmdb-mapping.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/ci-relationships.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+  ],
+  "notes": [
+    "Use this table for 'applications' in the business/portfolio sense; use cmdb_ci_appl for discovered software and cmdb_ci_service_auto for deployed service instances.",
+    "Link: business app -> service instance via cmdb_rel_ci. CSDM v5: 'Uses::Used by' (parent=business app, child=service instance). Earlier versions and Enterprise Architecture Workspace: 'Consumes::Consumed by'. A business app relates only to Application Service-classified service instances.",
+    "Full chain: business app -[Consumes/Uses]-> service instance (cmdb_ci_service_auto subclass) -[Depends on::Used by]-> application (cmdb_ci_appl) -[Runs on::Runs]-> server/infrastructure CIs.",
+    "A business app is distinct from business service (cmdb_ci_service_business): the former is software, the latter is a consumer-facing service.",
+    "Docs only give form labels; all column names here are inferred from labels. Ownership uses inherited cmdb_ci columns (owned_by -> sys_user, support_group -> sys_user_group, managed_by_group -> sys_user_group). Life cycle stage values for business apps are restricted (e.g. Ideation, Design, Operational, End of Life) via life_cycle_control."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_service_auto",
+      "via": "cmdb_rel_ci parent=this, child=service instance (Uses::Used by / Consumes::Consumed by)",
+      "why": "Deployed instances"
+    },
+    {
+      "table": "business_unit",
+      "via": "cmdb_ci_business_app.business_unit -> business_unit",
+      "why": "Business unit"
+    },
+    {
+      "table": "cmn_department",
+      "via": "cmdb_ci_business_app.department -> cmn_department",
+      "why": "Department"
+    },
+    {
+      "table": "sys_user",
+      "via": "owned_by (inherited) -> sys_user",
+      "why": "Owner"
+    }
+  ],
+  "columns": [
+    {
+      "name": "business_unit",
+      "label": "Business unit",
+      "type": "reference",
+      "reference": "business_unit",
+      "description": "Business unit associated with the application.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "department",
+      "label": "Department",
+      "type": "reference",
+      "reference": "cmn_department",
+      "description": "Owning department.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "reference",
+      "reference": "core_company",
+      "description": "Vendor of the application.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "reference": null,
+      "description": "Auto-generated identification number.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "business_process",
+      "label": "Business process",
+      "type": "string",
+      "reference": null,
+      "description": "Business process the application supports.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "install_type",
+      "label": "Install type",
+      "type": "string",
+      "reference": null,
+      "description": "Hosting type: on premise, cloud, hybrid or third party hosted.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "architecture",
+      "label": "Architecture type",
+      "type": "string",
+      "reference": null,
+      "description": "Architecture such as client server, n-tier, web-based.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "application_type",
+      "label": "Application type",
+      "type": "string",
+      "reference": null,
+      "description": "Homegrown, COTS or SaaS.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "platform_host",
+      "label": "Platform host",
+      "type": "reference",
+      "reference": "cmdb_ci_business_app",
+      "description": "Host for platform applications.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "user_base",
+      "label": "User base",
+      "type": "integer",
+      "reference": null,
+      "description": "Number of users.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "active_user_count",
+      "label": "Active user count",
+      "type": "integer",
+      "reference": null,
+      "description": "Active users out of the user base.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "technology_stack",
+      "label": "Technology stack",
+      "type": "string",
+      "reference": null,
+      "description": "Technology stack the application is built on.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "application_category",
+      "label": "Application category",
+      "type": "string",
+      "reference": null,
+      "description": "Purpose or function category for rationalization.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "application_family",
+      "label": "Application family",
+      "type": "string",
+      "reference": null,
+      "description": "Set of related applications.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "planned_disposition",
+      "label": "Planned disposition",
+      "type": "string",
+      "reference": null,
+      "description": "Invest, sustain, migrate, retire style decision.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "support_vendor",
+      "label": "Support vendor",
+      "type": "reference",
+      "reference": "core_company",
+      "description": "Vendor currently supporting the app.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "contract_end_date",
+      "label": "Contract end date",
+      "type": "glide_date",
+      "reference": null,
+      "description": "Expiry of subscription or support contract.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

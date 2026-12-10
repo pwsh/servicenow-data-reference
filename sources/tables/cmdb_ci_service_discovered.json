@@ -1,0 +1,24 @@
+{
+  "table": "cmdb_ci_service_discovered",
+  "label": "Mapped Application Service",
+  "extends": "cmdb_ci_service_auto",
+  "group": "cmdb-service",
+  "description": "Application service created by Service Mapping (top-down), by manual population, or by the application service API; each has a container CI.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html"
+  ],
+  "notes": [
+    "Manual and API-created services also land here, not only discovered ones. Legacy cmdb_ci_service_manual services convert here."
+  ],
+  "related_tables": [
+    {
+      "table": "svc_ci_assoc",
+      "via": "service_id -> this",
+      "why": "Members"
+    }
+  ],
+  "columns": []
+}

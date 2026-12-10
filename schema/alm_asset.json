@@ -1,0 +1,951 @@
+{
+ "table": "alm_asset",
+ "label": "Asset",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [
+  "alm_hardware"
+ ],
+ "descendants": [
+  "alm_hardware"
+ ],
+ "display_field": "display_name",
+ "group": "asset",
+ "columns": [
+  {
+   "name": "asset_tag",
+   "label": "Asset tag",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Organisation tag used to track the asset.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "display_name",
+   "label": "Display name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Auto-generated from asset tag and model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "serial_number",
+   "label": "Serial number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Serial number; empty when quantity > 1.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "model",
+   "label": "Model",
+   "type": "reference",
+   "reference": "cmdb_model",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Product model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "model_category",
+   "label": "Model category",
+   "type": "reference",
+   "reference": "cmdb_model_category",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Grouping that decides asset/CI class mapping.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "The linked CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "quantity",
+   "label": "Quantity",
+   "type": "integer",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Number of items represented; >1 means group-managed.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "install_status",
+   "label": "State",
+   "type": "integer",
+   "choice": true,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Asset state; column name install_status, label State. Third-party listing types it as integer choice. Choice labels per docs: Build, On order, In stock, In transit, In use, In maintenance, Retired, Missing. Stored values not documented.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "substatus",
+   "label": "Substate",
+   "type": "string",
+   "choice": true,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Substate; options depend on state (Retired has Disposed, Sold, Donated, Vendor credit).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "assigned_to",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "User who uses the item; shown for In use and cleared on moving to On order/In stock/In transit.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "owned_by",
+   "label": "Owned by",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Financial owner.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "managed_by",
+   "label": "Managed by",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Person who maintains the asset.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "supported_by",
+   "label": "Supported by",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Person managing support/contract.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "support_group",
+   "label": "Support group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Group supporting the asset.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "company",
+   "label": "Company",
+   "type": "reference",
+   "reference": "core_company",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Owning company.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "department",
+   "label": "Department",
+   "type": "reference",
+   "reference": "cmn_department",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Owning department.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "location",
+   "label": "Location",
+   "type": "reference",
+   "reference": "cmn_location",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Current physical location (place, floor, building or campus).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "stockroom",
+   "label": "Stockroom",
+   "type": "reference",
+   "reference": "alm_stockroom",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Stockroom holding the asset when in stock or build.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "cost_center",
+   "label": "Cost center",
+   "type": "reference",
+   "reference": "cmn_cost_center",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Cost center financially responsible; synced with the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "cost",
+   "label": "Cost",
+   "type": "currency",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Purchase price.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "gl_account",
+   "label": "GL account",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "General ledger account.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "po_number",
+   "label": "PO number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Purchase order number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "invoice_number",
+   "label": "Invoice number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Invoice number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "vendor",
+   "label": "Vendor",
+   "type": "reference",
+   "reference": "core_company",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Vendor the asset was bought from.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "request_line",
+   "label": "Request line",
+   "type": "reference",
+   "reference": "sc_req_item",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Requested item the asset came from.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "acquisition_method",
+   "label": "Acquisition method",
+   "type": "string",
+   "choice": true,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "How acquired; base choices Purchase, Lease, Rental, Bring Your Own Asset, Loan (EAM adds RMA Replacement). Choice labels per docs: Purchase, Lease, Rental, Loan. Stored values not documented.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "expenditure_type",
+   "label": "Expenditure type",
+   "type": "string",
+   "choice": true,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Capex or Opex.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "purchase_date",
+   "label": "Purchased",
+   "type": "glide_date",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Purchase date.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "order_date",
+   "label": "Ordered",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Date ordered.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "delivery_date",
+   "label": "Delivery date",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Delivery date.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "install_date",
+   "label": "Installed",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Install date.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "assigned",
+   "label": "Assigned",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "When assigned to a user.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "warranty_expiration",
+   "label": "Warranty expiration",
+   "type": "glide_date",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Warranty end date.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "depreciation",
+   "label": "Depreciation",
+   "type": "reference",
+   "reference": "cmn_depreciation",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Depreciation method (declining balance or straight line in base).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "salvage_value",
+   "label": "Salvage value",
+   "type": "currency",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Estimated end-of-life value.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "depreciated_amount",
+   "label": "Depreciated amount",
+   "type": "currency",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Amount depreciated.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "residual",
+   "label": "Residual value",
+   "type": "currency",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Residual value.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "residual_date",
+   "label": "Residual date",
+   "type": "glide_date",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Date residual value computed.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "retirement_date",
+   "label": "Scheduled retirement",
+   "type": "glide_date",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Scheduled retirement date.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "retired",
+   "label": "Retired date",
+   "type": "glide_date",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Actual retirement date.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "disposal_reason",
+   "label": "Disposal reason",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Why retired.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "resale_price",
+   "label": "Resale price",
+   "type": "currency",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Value on retirement.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "beneficiary",
+   "label": "Beneficiary",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Receiver of the asset on retirement.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "alm_asset",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Parent asset; child assignment/state then follow the parent.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "reserved_for",
+   "label": "Reserved for",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "User the asset is reserved for.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "pre_allocated",
+   "label": "Pre-allocated",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Pre-allocated (quantity-based) asset.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "lease_id",
+   "label": "Lease ID",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Lease contract id.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "justification",
+   "label": "Justification",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Justification.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "comments",
+   "label": "Comments",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Comments.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "work_notes",
+   "label": "Work notes",
+   "type": "journal_input",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Work notes.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "mac_addr",
+   "label": "MAC address",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-ci-sync-ot-assets.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html"
+   ]
+  },
+  {
+   "name": "ot_entity",
+   "label": "OT entity",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "True when the linked CI is an OT entity; irreversible once set.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-ci-sync-ot-assets.html"
+   ]
+  },
+  {
+   "name": "skip_sync",
+   "label": "Skip sync",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Suppresses asset/CI sync for the record.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "old_status",
+   "label": "Old status",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Legacy previous status.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "old_substatus",
+   "label": "Old substatus",
+   "type": "string",
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Legacy previous substatus.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/asset-management/t_CreateAssetandCIFieldsMapping.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/asset-management/t_CreateAssetandCIHardwareStatusMapping.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/asset-management/t_CreateAssetandCIInstallStatusMapping.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-ci-sync-ot-assets.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/cmdb-asset-CI-IBI-sync-options.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecycle-map-csdm-to-asset.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cycle-standard-values.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html"
+ ]
+}

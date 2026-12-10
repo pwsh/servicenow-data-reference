@@ -1,0 +1,142 @@
+{
+  "table": "cmdb_ci_lb_health_service",
+  "label": "Load Balancer Health Service",
+  "extends": "cmdb_ci",
+  "group": "cmdb-lb",
+  "description": "Health monitor/check used by pools of NSX and cloud load balancers.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
+  ],
+  "notes": [
+    "Docs call it Cloud Load Balancer Health Service. Hosted on::Hosts the NSX/cloud LB; pool Used by::Uses it. Parent not documented."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "monitor_type",
+      "label": "Monitor type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Protocol, e.g. HTTP, HTTPS, TCP.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "timeout_sec",
+      "label": "Timeout (s)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Seconds to wait for a response.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "check_interval_sec",
+      "label": "Interval (s)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Seconds between checks.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "request_path",
+      "label": "Request path",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Path requested by HTTP checks.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "max_retries",
+      "label": "Max retries",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Failed tests before marking down (NSX).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "unhealthy_threshold",
+      "label": "Unhealthy threshold",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Consecutive failures to mark unhealthy (GCP).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "healthy_threshold",
+      "label": "Healthy threshold",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Consecutive successes to mark healthy (GCP).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "port",
+      "label": "Port",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Health-check port (GCP).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "object_id",
+      "label": "Object ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Platform-assigned unique id (cloud/NSX/Avi patterns).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-service-pattern.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

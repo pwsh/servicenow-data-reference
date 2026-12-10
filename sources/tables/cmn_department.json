@@ -1,0 +1,166 @@
+{
+  "table": "cmn_department",
+  "label": "Department",
+  "extends": null,
+  "group": "org",
+  "description": "An organisational department. Users and assets can be assigned to one; departments sit under business units.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/configure-a-cost-center-spend-limit.html"
+  ],
+  "notes": [
+    "Hierarchy uses parent. Departments are described as subsets of business units, but the docs do not give a business-unit column name, so none is listed.",
+    "cost_center on a department is the default charge target for its people; assets carry their own cost_center.",
+    "dept_head is a reference to sys_user."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user",
+      "via": "sys_user.department -> this",
+      "why": "Members"
+    },
+    {
+      "table": "business_unit",
+      "via": "departments are subsets of business units",
+      "why": "Parent organisation"
+    },
+    {
+      "table": "alm_asset",
+      "via": "alm_asset.department -> this",
+      "why": "Assets"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Department name; display value.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Department identifier (not the sys_id).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free-text description.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company the department belongs to.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "dept_head",
+      "label": "Department head",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person heading the department.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "primary_contact",
+      "label": "Primary contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Main point of contact.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+        "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_department",
+      "description": "Parent department.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "cost_center",
+      "label": "Cost center",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_cost_center",
+      "description": "Default cost center.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "head_count",
+      "label": "Head count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of people (listed as text by the cross-check; integer assumed).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+      ],
+      "name_basis": "crosscheck"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "table": "cmdb_ci_service_business",
+  "label": "Business Service",
+  "extends": "cmdb_ci_service",
+  "group": "cmdb-service",
+  "description": "CSDM Business Service: published to business users, implements business capabilities, orderable via the service catalog; used for impact in incident, problem and change.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/sell-consume-domain.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-term-definitions.html"
+  ],
+  "notes": [
+    "Single-level only (no hierarchy of business services). Consumer-focused.",
+    "Its offerings are service_offering rows; each business service offering has 'Depends on::Used by' to a service instance (cmdb_ci_service_auto). Chain: business service -> offering -> service instance -> applications -> infrastructure.",
+    "Business capability 'Provided By::Provides' business service. Business services connect to spm_service_portfolio through spm_taxonomy_node.",
+    "Not the same as business application (cmdb_ci_business_app)."
+  ],
+  "related_tables": [
+    {
+      "table": "service_offering",
+      "via": "service_offering.parent -> this",
+      "why": "Offerings"
+    },
+    {
+      "table": "cmdb_ci_service_auto",
+      "via": "via offering, Depends on::Used by",
+      "why": "Service instances"
+    }
+  ],
+  "columns": []
+}

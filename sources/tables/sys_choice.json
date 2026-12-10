@@ -1,0 +1,99 @@
+{
+  "label": "Choice",
+  "display_field": "label",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/system-localization/r_ChoicesTable.html"
+  ],
+  "description": "Choice-list entries: the stored value and its per-language label for a table column. Use it to turn install_status=1 into 'Installed' (or the German label).",
+  "columns": [
+    {
+      "name": "name",
+      "label": "Table",
+      "type": "table_name",
+      "reference": null,
+      "description": "Table the choice list belongs to (a subclass may override its parent's list).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "element",
+      "label": "Element",
+      "type": "string",
+      "reference": null,
+      "description": "Column name, e.g. install_status.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "string",
+      "reference": null,
+      "description": "Stored value (language-invariant; filter on this).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "label",
+      "label": "Label",
+      "type": "string",
+      "reference": null,
+      "description": "Display label in the row's language.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "language",
+      "label": "Language",
+      "type": "string",
+      "reference": null,
+      "description": "Language code, e.g. en, de.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "sequence",
+      "label": "Sequence",
+      "type": "integer",
+      "reference": null,
+      "description": "Display order.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "inactive",
+      "label": "Inactive",
+      "type": "boolean",
+      "reference": null,
+      "description": "Inactive choices should not be offered but may still appear in old data.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "dependent_value",
+      "label": "Dependent value",
+      "type": "string",
+      "reference": null,
+      "description": "For dependent choice lists, the controlling field's value.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ],
+  "notes": [
+    "Lookup order: name = actual sys_class_name of the row, then the table that defines the column; language = target, then 'en'.",
+    "Several rows can share (name, element, value, language) when dependent values exist — dedupe."
+  ],
+  "table": "sys_choice",
+  "extends": null,
+  "group": "platform",
+  "display_field_confidence": "inferred",
+  "related_tables": []
+}

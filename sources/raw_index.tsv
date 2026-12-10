@@ -1,0 +1,264 @@
+path	title	url	tables
+sources/raw\appportman\eaw-app-service-form.json	Application service form	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-app-service-form.html	4
+sources/raw\appportman\eaw-business-application-form.json	Business application form	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html	6
+sources/raw\appportman\eaw-business-units.json	Exploring business units	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-units.html	0
+sources/raw\appportman\eaw-create-a-new-business-unit-form.json	Create a business unit form	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html	1
+sources/raw\appportman\eaw-create-new-department-form.json	Create department form	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html	1
+sources/raw\appportman\eaw-departments.json	Exploring departments	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-departments.html	0
+sources/raw\appportman\eaw-manage-application-services.json	Exploring application services	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-manage-application-services.html	0
+sources/raw\appportman\eaw-manage-business-applications.json	Exploring business applications	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-manage-business-applications.html	0
+sources/raw\cbs\activate-cbs-bu-version.json	Enable Core Business Suite Foundation business units	https://www.servicenow.com/docs/r/core-business-suite/activate-cbs-bu-version.html	0
+sources/raw\crapiref\c_aggregateapi.json	Aggregate API	https://www.servicenow.com/docs/r/api-reference/rest-apis/c_AggregateAPI.html	7
+sources/raw\crapiref\c_tableapi.json	Table API	https://www.servicenow.com/docs/r/api-reference/rest-apis/c_TableAPI.html	42
+sources/raw\itam\asset-ci-sync-ot-assets.json	Asset and CI sync for OT assets	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-ci-sync-ot-assets.html	1
+sources/raw\itam\asset-fields-eam.json	Asset fields for enterprise assets	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html	9
+sources/raw\itam\asset-record-fields.json	Asset record fields	https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html	1
+sources/raw\itam\c_assetclasses.json	Manage various assets through asset classes	https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_AssetClasses.html	0
+sources/raw\itam\c_managingassets.json	Asset and CI management	https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html	0
+sources/raw\itam\configure-a-cost-center-spend-limit.json	Configure a cost center or department spend limit	https://www.servicenow.com/docs/r/it-asset-management/asset-management/configure-a-cost-center-spend-limit.html	1
+sources/raw\itam\consumable-model-fields.json	Consumable model fields	https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/consumable-model-fields.html	3
+sources/raw\itam\eam-data-model.json	Enterprise Asset Management data model	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-data-model.html	1
+sources/raw\itam\eam-model-fields.json	Model fields for Enterprise Asset Management	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html	8
+sources/raw\itam\enterprise-model-asset-classes.json	Enterprise model and asset classes	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-asset-classes.html	2
+sources/raw\itam\enterprise-model-categories.json	Enterprise model categories and corresponding classes	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html	9
+sources/raw\itam\hardware-model-fields.json	Hardware model details	https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html	7
+sources/raw\itam\hardware-normalization.json	Hardware Model Normalization	https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-normalization.html	3
+sources/raw\itam\model-hierarchy.json	Model categories	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html	0
+sources/raw\itam\t_createassetandcifieldsmapping.json	Map asset and CI fields	https://www.servicenow.com/docs/r/it-asset-management/asset-management/t_CreateAssetandCIFieldsMapping.html	0
+sources/raw\itam\t_createassetandcihardwarestatusmapping.json	Map asset state and CI hardware status	https://www.servicenow.com/docs/r/it-asset-management/asset-management/t_CreateAssetandCIHardwareStatusMapping.html	0
+sources/raw\itam\t_createassetandciinstallstatusmapping.json	Map asset state and CI install status	https://www.servicenow.com/docs/r/it-asset-management/asset-management/t_CreateAssetandCIInstallStatusMapping.html	0
+sources/raw\itam\work-with-asset-ci.json	Work with Asset and CI	https://www.servicenow.com/docs/r/it-asset-management/asset-management/work-with-asset-ci.html	0
+sources/raw\itom\alibaba-virtual-machine.json	Alibaba Cloud virtual machines	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/alibaba-virtual-machine.html	6
+sources/raw\itom\alteon-load-balancer-discovery.json	Radware Alteon	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/alteon-load-balancer-discovery.html	7
+sources/raw\itom\avi-load-balancer-discovery.json	Avi Vantage load balancer	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html	7
+sources/raw\itom\aws-application-network-lb-pattern.json	AWS Application and Network LB	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-application-network-lb-pattern.html	5
+sources/raw\itom\aws-classic-lb-pattern.json	AWS Classic LB	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-classic-lb-pattern.html	9
+sources/raw\itom\aws-ip-address-pattern.json	AWS IP Address	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-ip-address-pattern.html	2
+sources/raw\itom\aws-lb-pool-member-pattern.json	AWS LB Pool Member	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-pool-member-pattern.html	3
+sources/raw\itom\aws-lb-pool-pattern.json	AWS LB Pool	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-pool-pattern.html	2
+sources/raw\itom\aws-lb-service-pattern.json	AWS LB Service	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-service-pattern.html	2
+sources/raw\itom\azure-application-lb-pattern.json	Azure Application LB	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-application-lb-pattern.html	7
+sources/raw\itom\azure-classic-load-balancer-pattern.json	Azure Classic Load Balancer	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-classic-load-balancer-pattern.html	5
+sources/raw\itom\azure-vm-pattern.json	Azure virtual machine	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html	12
+sources/raw\itom\c_computers.json	Operating systems discovery	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_Computers.html	0
+sources/raw\itom\c_databasecatalogs.json	Database catalog	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DatabaseCatalogs.html	0
+sources/raw\itom\c_datacolldiscojbossservers.json	Red Hat JBoss server	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoJBossServers.html	4
+sources/raw\itom\c_datacolldiscoweblogicservers.json	WebLogic application server	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html	4
+sources/raw\itom\c_datacolldiscowebsphereservers.json	IBM WebSphere server using probes	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebSphereServers.html	3
+sources/raw\itom\c_discoveryforvmwarevcenter.json	Discovery for VMware vCenter	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DiscoveryForVMwareVCenter.html	0
+sources/raw\itom\c_layer2discovery.json	Layer 2 connection	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_Layer2Discovery.html	4
+sources/raw\itom\c_loadbalancercitrixnetscaler.json	Citrix NetScaler	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html	11
+sources/raw\itom\c_loadbalancerf5bigip.json	F5 BIG-IP	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerF5BIGIP.html	12
+sources/raw\itom\c_loadbalancerhaproxy.json	HAProxy using probes	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerHAProxy.html	1
+sources/raw\itom\c_loadbalancernginx.json	NGINX	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerNGINX.html	1
+sources/raw\itom\c_loadbalancers.json	Load balancers	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html	1
+sources/raw\itom\c_mysqldiscovery.json	MySQL	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_MySQLDiscovery.html	2
+sources/raw\itom\c_networkdevices.json	Network device discovery	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_NetworkDevices.html	0
+sources/raw\itom\c_nginxwebserverdiscovery.json	NGINX web server	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_NGINXWebServerDiscovery.html	2
+sources/raw\itom\c_oracledatabasediscovery.json	Oracle database	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html	13
+sources/raw\itom\c_software.json	Software discovery	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_Software.html	0
+sources/raw\itom\c_vmwarevirtualmachines.json	Discovery for VMware virtual machines	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_VMwareVirtualMachines.html	0
+sources/raw\itom\data-collected-by-itom-visibility.json	Data collected by ITOM Visibility	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/data-collected-by-itom-visibility.html	9
+sources/raw\itom\database-discovery.json	Database discovery	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/database-discovery.html	0
+sources/raw\itom\gcp-load-balancer-pattern.json	GCP Load Balancer	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html	11
+sources/raw\itom\haproxy-lb-discovery-pattern.json	HAProxy load balancer	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/haproxy-lb-discovery-pattern.html	5
+sources/raw\itom\mssql-data-collected-pattern.json	Microsoft SQL Server and Cluster	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html	14
+sources/raw\itom\omit-adapter-secondary-ip-linux.json	Omit network adapter secondary IP addresses	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/omit-adapter-secondary-ip-linux.html	1
+sources/raw\itom\oracle-vm-pattern.json	OCI virtual machine	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/oracle-vm-pattern.html	6
+sources/raw\itom\populate-owned-by-field-ip-address.json	Reference the main CI on discovered IP addresses	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/populate-owned-by-field-ip-address.html	0
+sources/raw\itom\r_datacolldiscoa10loadbalancers.json	A10	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html	2
+sources/raw\itom\r_datacolldiscoaixcomputers.json	AIX server	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoAIXComputers.html	2
+sources/raw\itom\r_datacolldiscoapachewebservers.json	Apache web server	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html	12
+sources/raw\itom\r_datacolldiscohpuxcomputers.json	HP-UX	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoHPUXComputers.html	2
+sources/raw\itom\r_datacolldiscoipaddress.json	IP address	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoIPAddress.html	1
+sources/raw\itom\r_datacolldiscoipnetworks.json	IP network	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoIPNetworks.html	1
+sources/raw\itom\r_datacolldiscolinuxcomputers.json	Linux	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html	5
+sources/raw\itom\r_datacolldiscomicrosoftiisservers.json	Microsoft IIS server	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html	3
+sources/raw\itom\r_datacolldisconetworkprinters.json	Network printer	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNetworkPrinters.html	1
+sources/raw\itom\r_datacolldisconwrouteandswitch.json	Network switch and router	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html	3
+sources/raw\itom\r_datacolldiscoservicesanddaemons.json	IP service and daemon	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoServicesAndDaemons.html	1
+sources/raw\itom\r_datacolldiscosolariscomputers.json	Solaris	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoSolarisComputers.html	3
+sources/raw\itom\r_datacolldiscotcpconnections.json	TCP connection	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTCPConnections.html	5
+sources/raw\itom\r_datacolldiscotomcatservers.json	Tomcat server	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html	5
+sources/raw\itom\r_datacolldiscowindowscomputers.json	Windows	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html	2
+sources/raw\itom\r_discoverpostgresqlinstances.json	PostgreSQL	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html	3
+sources/raw\itom\r_discoveryforhyperv.json	Hyper-V	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoveryForHyperV.html	9
+sources/raw\itom\r_loadbalancerfields.json	Load balancer fields and probes	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html	11
+sources/raw\itom\r_serialnumbertypes.json	Serial number types for identification	https://www.servicenow.com/docs/r/it-operations-management/discovery/r_SerialNumberTypes.html	0
+sources/raw\itom\set-network-adapter-preferred-ip.json	Set preferred IP version for network adapters	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/set-network-adapter-preferred-ip.html	1
+sources/raw\itom\t_createcitypeforsm.json	Create CI types for Service Mapping and Discovery	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/t_CreateCITypeForSM.html	5
+sources/raw\itom\vmware-nsx-lb-discovery.json	VMware NSX load balancer	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html	7
+sources/raw\itom\zos-discovery.json	z/OS	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/zOS-discovery.html	6
+sources/raw\platadm\c_automaticmatchingofdisplayvalues.json	Automatic matching of display values	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_AutomaticMatchingOfDisplayValues.html	0
+sources/raw\platadm\c_choicelists.json	Choice list field type	https://www.servicenow.com/docs/r/platform-administration/c_ChoiceLists.html	0
+sources/raw\platadm\c_configgrouptypesforassigngroups.json	Configure assignment group types	https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html	0
+sources/raw\platadm\c_creatingapercentcompletefield.json	Percent complete field type	https://www.servicenow.com/docs/r/platform-administration/c_CreatingAPercentCompleteField.html	0
+sources/raw\platadm\c_creatingdatabaseviews.json	Joining tables	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_CreatingDatabaseViews.html	0
+sources/raw\platadm\c_databaseviews.json	Work with database views	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DatabaseViews.html	0
+sources/raw\platadm\c_datadictionarytables.json	Data dictionary tables	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DataDictionaryTables.html	0
+sources/raw\platadm\c_determvalsassocwchoicesscripting.json	Values to associate with choice labels for scripting	https://www.servicenow.com/docs/r/platform-administration/c_DetermValsAssocWChoicesScripting.html	0
+sources/raw\platadm\c_dictionaryattributes.json	Dictionary attributes	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DictionaryAttributes.html	1
+sources/raw\platadm\c_dictionaryoverrides.json	Dictionary overrides	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DictionaryOverrides.html	0
+sources/raw\platadm\c_displayvalues.json	Display values	https://www.servicenow.com/docs/r/platform-administration/c_DisplayValues.html	1
+sources/raw\platadm\c_intvalsfordfltchoicelist.json	Integer values for default choice lists	https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html	2
+sources/raw\platadm\c_journalfields.json	Journal field type	https://www.servicenow.com/docs/r/platform-administration/c_JournalFields.html	2
+sources/raw\platadm\c_normalizationoverview.json	Normalization data services	https://www.servicenow.com/docs/r/platform-administration/user-administration/c_NormalizationOverview.html	0
+sources/raw\platadm\c_referencefield.json	Reference field type	https://www.servicenow.com/docs/r/platform-administration/c_ReferenceField.html	1
+sources/raw\platadm\c_referencequalifiers.json	Reference qualifiers	https://www.servicenow.com/docs/r/platform-administration/c_ReferenceQualifiers.html	0
+sources/raw\platadm\c_schemamapfortables.json	View table refs and extensions	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_SchemaMapForTables.html	1
+sources/raw\platadm\c_systemdictionary.json	System dictionary	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_SystemDictionary.html	0
+sources/raw\platadm\c_tableadministration.json	Table admin	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TableAdministration.html	1
+sources/raw\platadm\c_tasktable.json	Working with Task table	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTable.html	0
+sources/raw\platadm\c_tasktableflattening.json	Table flattening	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTableFlattening.html	1
+sources/raw\platadm\c_uniquerecordidentifier.json	Unique record identifier (sys_id)	https://www.servicenow.com/docs/r/platform-administration/c_UniqueRecordIdentifier.html	0
+sources/raw\platadm\c_usephonenumberfields.json	Phone number field type	https://www.servicenow.com/docs/r/platform-administration/c_UsePhoneNumberFields.html	0
+sources/raw\platadm\c_useradministration.json	User administration	https://www.servicenow.com/docs/r/platform-administration/user-administration/c_UserAdministration.html	1
+sources/raw\platadm\c_usetranslatedtext.json	Translating text fields	https://www.servicenow.com/docs/r/platform-administration/system-localization/c_UseTranslatedText.html	0
+sources/raw\platadm\c_viewtheschemamap.json	Analyzing table relationships	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_ViewTheSchemaMap.html	0
+sources/raw\platadm\c_wikifields.json	Wiki field type	https://www.servicenow.com/docs/r/platform-administration/c_WikiFields.html	0
+sources/raw\platadm\condition-field-types.json	Condition field types	https://www.servicenow.com/docs/r/platform-administration/condition-field-types.html	1
+sources/raw\platadm\configure-and-use-default-currency-fields.json	Standard currency fields	https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html	0
+sources/raw\platadm\currency.json	Currency administration	https://www.servicenow.com/docs/r/platform-administration/currency-administration/currency.html	1
+sources/raw\platadm\dynamic-attribute-store-field-type.json	Dynamic attribute store field type	https://www.servicenow.com/docs/r/platform-administration/dynamic-attribute-store-field-type.html	0
+sources/raw\platadm\enhanced-nds-for-duplicate-records.json	Duplicate company names in extension tables	https://www.servicenow.com/docs/r/platform-administration/user-administration/enhanced-nds-for-duplicate-records.html	0
+sources/raw\platadm\example-left-join-db-view.json	Adding a left join	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/example-left-join-db-view.html	4
+sources/raw\platadm\exploring-table-administration.json	Exploring tables	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/exploring-table-administration.html	2
+sources/raw\platadm\geo-point-field-type.json	Geo point field type	https://www.servicenow.com/docs/r/platform-administration/geo-point-field-type.html	0
+sources/raw\platadm\markdown-field-type.json	Markdown field type	https://www.servicenow.com/docs/r/platform-administration/markdown-field-type.html	0
+sources/raw\platadm\name-value-pair-scripting.json	Name-value pairs field type	https://www.servicenow.com/docs/r/platform-administration/name-value-pair-scripting.html	0
+sources/raw\platadm\platform-support-functions.json	Function field	https://www.servicenow.com/docs/r/platform-administration/platform-support-functions.html	3
+sources/raw\platadm\query-parameters-display-value.json	Query parameters for display value and header	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/query-parameters-display-value.html	1
+sources/raw\platadm\r-ipaddressfieldtype.json	IP address field type	https://www.servicenow.com/docs/r/platform-administration/r-IPAddressFieldType.html	0
+sources/raw\platadm\r_choicestable.json	Choice table	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_ChoicesTable.html	0
+sources/raw\platadm\r_databasefieldtypes.json	Database field type	https://www.servicenow.com/docs/r/platform-administration/r_DatabaseFieldTypes.html	1
+sources/raw\platadm\r_databaseviewsinthebasesystem.json	Database views in base system	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_DatabaseViewsInTheBaseSystem.html	1
+sources/raw\platadm\r_dictionaryentryform.json	Dictionary entry form	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_DictionaryEntryForm.html	1
+sources/raw\platadm\r_fieldlabeltable.json	Field Label table	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_FieldLabelTable.html	0
+sources/raw\platadm\r_fieldtypes.json	Reference	https://www.servicenow.com/docs/r/platform-administration/r_FieldTypes.html	1
+sources/raw\platadm\r_globaldefaultfields.json	Global default fields	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_GlobalDefaultFields.html	1
+sources/raw\platadm\r_importanttasktablefields.json	Important fields	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html	1
+sources/raw\platadm\r_languagestable.json	Languages table	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_LanguagesTable.html	0
+sources/raw\platadm\r_normalizedcompanynames.json	Normalized company names table	https://www.servicenow.com/docs/r/platform-administration/user-administration/r_NormalizedCompanyNames.html	2
+sources/raw\platadm\r_normalizedmappings.json	Normalized Mappings table	https://www.servicenow.com/docs/r/platform-administration/user-administration/r_NormalizedMappings.html	3
+sources/raw\platadm\r_refdefaultmanytomanyrels.json	Reference default many-to-many relationships	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_RefDefaultManyToManyRels.html	0
+sources/raw\platadm\r_translatednamefieldtable.json	Translated Name / Field table	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_TranslatedNameFieldTable.html	0
+sources/raw\platadm\r_translatedtext.json	Translated text table	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_TranslatedText.html	0
+sources/raw\platadm\r_translationtables.json	Translation tables	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_TranslationTables.html	0
+sources/raw\platadm\r_validdatatypechanges.json	Dictionary entry data types	https://www.servicenow.com/docs/r/platform-administration/r_ValidDataTypeChanges.html	1
+sources/raw\platadm\storage-aliases.json	Storage aliases	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/storage-aliases.html	0
+sources/raw\platadm\system-localization-reference.json	System Localization reference	https://www.servicenow.com/docs/r/platform-administration/system-localization/system-localization-reference.html	0
+sources/raw\platadm\system-properties-display-value-header.json	System properties for display value and header	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/system-properties-display-value-header.html	1
+sources/raw\platadm\t_addanewcompany.json	Add company	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html	1
+sources/raw\platadm\t_addanewdepartment.json	Add a department	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html	0
+sources/raw\platadm\t_addaroletoanexistingrole.json	Add role to existing role	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddARoleToAnExistingRole.html	0
+sources/raw\platadm\t_addausertoagroup.json	Add a user to a group	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddAUserToAGroup.html	0
+sources/raw\platadm\t_assignroletogroup.json	Assign a group role	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html	0
+sources/raw\platadm\t_cascadedeleterules.json	Configure cascade delete rules	https://www.servicenow.com/docs/r/platform-administration/t_CascadeDeleteRules.html	1
+sources/raw\platadm\t_createagroup.json	Create a user group	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html	1
+sources/raw\platadm\t_createatable.json	Create a table	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/t_CreateATable.html	4
+sources/raw\platadm\t_creatingadocumentidfield.json	Document ID field	https://www.servicenow.com/docs/r/platform-administration/t_CreatingADocumentIDField.html	0
+sources/raw\platadm\t_definethereferencekey.json	Define the reference key	https://www.servicenow.com/docs/r/platform-administration/t_DefineTheReferenceKey.html	0
+sources/raw\platadm\t_modifyadictionaryentryfromaform.json	Modify dictionary entries	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/t_ModifyADictionaryEntryFromAForm.html	0
+sources/raw\platadm\t_selectthedisplayvalue.json	Select a field as the table display value	https://www.servicenow.com/docs/r/platform-administration/t_SelectTheDisplayValue.html	0
+sources/raw\platadm\t_tablehierarchyandtheextmodel.json	View table extension model	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/t_TableHierarchyAndTheExtModel.html	0
+sources/raw\platadm\t_usingimagefields.json	Image field type	https://www.servicenow.com/docs/r/platform-administration/t_UsingImageFields.html	0
+sources/raw\platadm\t_viewchoicelistdefinitions.json	View choice list definitions	https://www.servicenow.com/docs/r/platform-administration/t_ViewChoiceListDefinitions.html	1
+sources/raw\platadm\table-extension-and-classes.json	Table extension and classes	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-extension-and-classes.html	1
+sources/raw\platadm\table-relationships.json	Table relationships	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-relationships.html	0
+sources/raw\platadm\task-table-structure.json	Task table structure	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/task-table-structure.html	0
+sources/raw\platadm\translate-choice-label.json	Translate a choice label	https://www.servicenow.com/docs/r/platform-administration/system-localization/translate-choice-label.html	1
+sources/raw\platadm\translation-and-localization.json	Translation and localization	https://www.servicenow.com/docs/r/platform-administration/system-localization/translation-and-localization.html	1
+sources/raw\platadm\ua-creating-groups.json	Creating groups	https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-groups.html	0
+sources/raw\platadm\ua-creating-roles.json	Managing roles	https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html	0
+sources/raw\platadm\user.json	User record	https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html	0
+sources/raw\platadm\using-user-administration.json	Creating users, companies, departments	https://www.servicenow.com/docs/r/platform-administration/user-administration/using-user-administration.html	0
+sources/raw\platcap\application-services.json	Service instances (Application services)	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html	1
+sources/raw\platcap\build-domain.json	Build & Integration domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/build-domain.html	0
+sources/raw\platcap\c_baselinecmdb.json	Baseline CMDB	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_BaselineCMDB.html	1
+sources/raw\platcap\c_cirelationships.json	CI relationships in the CMDB	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html	1
+sources/raw\platcap\c_cirelationshipsecurity.json	CI relationship security	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationshipSecurity.html	0
+sources/raw\platcap\c_cmdbclassifications.json	CMDB classifications and class dependency	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CMDBClassifications.html	0
+sources/raw\platcap\c_cmdbidentifyandreconcile.json	CMDB Identification and Reconciliation (IRE)	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CMDBIdentifyandReconcile.html	1
+sources/raw\platcap\c_compsandprocessidandreconcil.json	Components and process of Identification and Reconciliation	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CompsandProcessIDandReconcil.html	0
+sources/raw\platcap\c_configurationmanagementdatabase.json	CMDB schema model	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_ConfigurationManagementDatabase.html	0
+sources/raw\platcap\c_identificationrules.json	Identification rules	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_IdentificationRules.html	0
+sources/raw\platcap\c_relationqualifier.json	Relation qualifier	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_RelationQualifier.html	0
+sources/raw\platcap\c_servicerulesmetadata.json	CMDB dependent relationship rules	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_ServiceRulesMetadata.html	0
+sources/raw\platcap\ci-class-manager-landing-page.json	CI Class Manager	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/ci-class-manager-landing-page.html	0
+sources/raw\platcap\ci-relationships.json	CI relationships	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/ci-relationships.html	0
+sources/raw\platcap\class-cloud.json	Cloud class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-cloud.html	0
+sources/raw\platcap\class-computer.json	Computer [cmdb_ci_computer] class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html	2
+sources/raw\platcap\class-hardware.json	Hardware [cmdb_ci_hardware] class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html	1
+sources/raw\platcap\class-server.json	Server [cmdb_ci_server] class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html	3
+sources/raw\platcap\class-vmware.json	VMware vCenter Object [cmdb_ci_vcenter_object] class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-vmware.html	0
+sources/raw\platcap\cmdb-asset-ci-ibi-sync-options.json	Synchronizing life-cycle values	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/cmdb-asset-CI-IBI-sync-options.html	0
+sources/raw\platcap\cmdb-ci-class-model-list-of-classes.json	List of classes added by the CMDB CI Class Models app	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-ci-class-model-list-of-classes.html	1
+sources/raw\platcap\cmdb-ci-class-models-api.json	API extension classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-api.html	14
+sources/raw\platcap\cmdb-ci-class-models-avi-lb.json	Avi load balancer	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html	2
+sources/raw\platcap\cmdb-ci-class-models-byol-aws-rds.json	BYOL model of RDS	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-byol-aws-rds.html	3
+sources/raw\platcap\cmdb-ci-class-models-cassandra.json	Cassandra	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-cassandra.html	1
+sources/raw\platcap\cmdb-ci-class-models-dns-rr.json	DNS resource classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-dns-rr.html	6
+sources/raw\platcap\cmdb-ci-class-models-extend.json	Class extensions for integrations	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-extend.html	1
+sources/raw\platcap\cmdb-ci-class-models-fw.json	Firewall extension classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-fw.html	4
+sources/raw\platcap\cmdb-ci-class-models-ibm-hmc.json	IBM HMC classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-ibm-hmc.html	8
+sources/raw\platcap\cmdb-ci-class-models-iot.json	IoT extension classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-iot.html	1
+sources/raw\platcap\cmdb-ci-class-models-kong.json	Kong extension classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-kong.html	6
+sources/raw\platcap\cmdb-ci-class-models-kubernetes.json	Kubernetes extension classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-kubernetes.html	1
+sources/raw\platcap\cmdb-ci-class-models-network-inventory.json	Network Inventory classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-network-inventory.html	1
+sources/raw\platcap\cmdb-ci-class-models-nutanix.json	Nutanix classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-nutanix.html	13
+sources/raw\platcap\cmdb-ci-class-models-openstack.json	OpenStack classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-openstack.html	4
+sources/raw\platcap\cmdb-ci-class-models-operation-technology.json	OT extension classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-operation-technology.html	21
+sources/raw\platcap\cmdb-ci-class-models-redhat-rhv.json	RHV VDSM classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-redhat-rhv.html	8
+sources/raw\platcap\cmdb-ci-class-models-tls.json	TLS extension classes	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-tls.html	4
+sources/raw\platcap\cmdb-ci-class-models-vmware-nsx.json	VMware NSX load balancer	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-vmware-nsx.html	1
+sources/raw\platcap\cmdb-ci-class-models.json	CMDB CI class models	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models.html	1
+sources/raw\platcap\cmdb-ci-lifecycle-mgmt.json	CMDB CI Lifecycle Management (legacy)	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-ci-lifecycle-mgmt.html	0
+sources/raw\platcap\cmdb-hierarchy.json	CMDB hierarchy	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-hierarchy.html	0
+sources/raw\platcap\cmdb-network-ids-nids-ci-extension-class.json	NIDS CI class	https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-network-ids-nids-ci-extension-class.html	2
+sources/raw\platcap\cmdb-sa-principal-class.json	About principal classes	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-sa-principal-class.html	1
+sources/raw\platcap\cmdb-table-property-descriptions.json	Configuration Item [cmdb_ci] class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html	2
+sources/raw\platcap\cmdb-tables-details.json	CMDB tables descriptions	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html	3
+sources/raw\platcap\cnfig-mgmt-and-cmdb.json	Overview	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cnfig-mgmt-and-cmdb.html	0
+sources/raw\platcap\components-installed-app-services.json	Components installed with application services	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/components-installed-app-services.html	3
+sources/raw\platcap\configuration-identifiers-framework.json	Configuration identifiers framework	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/configuration-identifiers-framework.html	0
+sources/raw\platcap\convert-bus-to-app-svc-intro.json	Convert business services to application services	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/convert-bus-to-app-svc-intro.html	1
+sources/raw\platcap\csdm-conceptual-model.json	CSDM data domains	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html	0
+sources/raw\platcap\csdm-data-synchronize.json	Group assignment attributes	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-data-synchronize.html	0
+sources/raw\platcap\csdm-dynamic-ci-groups-by-service.json	Dynamic CI group and service type	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-dynamic-ci-groups-by-service.html	0
+sources/raw\platcap\csdm-landing-page.json	Common Service Data Model (CSDM)	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html	1
+sources/raw\platcap\csdm-life-cycle-standard-values.json	Synchronize life cycle	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cycle-standard-values.html	0
+sources/raw\platcap\csdm-lifecy-tables-intang-logical.json	Intangible/logical tables	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecy-tables-intang-logical.html	1
+sources/raw\platcap\csdm-lifecy-tables-tang-physical.json	Tangible/physical tables	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecy-tables-tang-physical.html	1
+sources/raw\platcap\csdm-lifecycle-map-csdm-to-asset.json	Asset status values aligned to CSDM life cycle values	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecycle-map-csdm-to-asset.html	1
+sources/raw\platcap\csdm-lifecycle-status-auto-updated.json	Legacy status values	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecycle-status-auto-updated.html	0
+sources/raw\platcap\csdm-term-definitions.json	CSDM glossary	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-term-definitions.html	1
+sources/raw\platcap\csdm-to-cmdb-mapping.json	Mapping data to CMDB tables	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-to-cmdb-mapping.html	0
+sources/raw\platcap\design-domain.json	Design & Planning domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/design-domain.html	0
+sources/raw\platcap\exploring-ire.json	Explore	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/exploring-ire.html	0
+sources/raw\platcap\foundation-domain.json	Foundation domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/foundation-domain.html	0
+sources/raw\platcap\id-detect-dup-ci.json	Detecting duplicate CIs	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/id-detect-dup-ci.html	5
+sources/raw\platcap\ideation-strategy-domain.json	Ideation & Strategy domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/ideation-strategy-domain.html	0
+sources/raw\platcap\ire-support-non-cmdb-tables.json	IRE support for non-CMDB tables	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/ire-support-non-cmdb-tables.html	0
+sources/raw\platcap\ire.json	Identification and Reconciliation Engine (IRE)	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/ire.html	0
+sources/raw\platcap\life-cycle-rules.json	Retirement definitions	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/life-cycle-rules.html	0
+sources/raw\platcap\manage-business-services-domain.json	Manage Portfolio domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-business-services-domain.html	0
+sources/raw\platcap\manage-dependent-ci.json	Dependent CIs management	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/manage-dependent-ci.html	0
+sources/raw\platcap\manage-tech-servs-domain.json	Service Delivery domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html	1
+sources/raw\platcap\modify-req-fields-appservice.json	Modify required attributes and relationships	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/modify-req-fields-appservice.html	0
+sources/raw\platcap\populate-app-service-dynamic-group.json	Dynamic CI Group	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/populate-app-service-dynamic-group.html	1
+sources/raw\platcap\principal-class-filter.json	Principal Class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/principal-class-filter.html	0
+sources/raw\platcap\r_cmdbrecordtypes.json	CMDB record types	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_CMDBRecordTypes.html	1
+sources/raw\platcap\r_reconciliationrulesprinciples.json	Reconciliation rules	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_ReconciliationRulesPrinciples.html	0
+sources/raw\platcap\r_suggestedrelationshipmodel.json	Suggested class relationships	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html	0
+sources/raw\platcap\relationship-governance.json	Relationship governance rules	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/relationship-governance.html	0
+sources/raw\platcap\sell-consume-domain.json	Service Consumption domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/sell-consume-domain.html	0
+sources/raw\platcap\t_createcitype.json	Create a CI class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_CreateCIType.html	1
+sources/raw\platcap\t_manuallyreclassifyci.json	Reclassify a CI	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_ManuallyReclassifyCI.html	0
+sources/raw\platcap\t_viewtabledefinitions.json	View and edit class definitions and metadata	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_ViewTableDefinitions.html	0
+sources/raw\platcap\tbls-instld-ci-lifecycle-mgmt.json	Components installed by CI Lifecycle Management	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/tbls-instld-ci-lifecycle-mgmt.html	3
+sources/raw\platcap\use-cases.json	Apply CSDM guidelines	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/use-cases.html	0
+sources/raw\platux\c_dotwalking.json	Dot-walking to data in related tables	https://www.servicenow.com/docs/r/platform-user-interface/c_DotWalking.html	0
+sources/raw\platux\c_encodedquerystrings.json	Encoded query strings	https://www.servicenow.com/docs/r/platform-user-interface/c_EncodedQueryStrings.html	1
+sources/raw\platux\dot-walking-examples.json	Dot-walking examples	https://www.servicenow.com/docs/r/platform-user-interface/dot-walking-examples.html	0
+sources/raw\platux\r_opavailablefiltersqueries.json	Operators available for filters and queries	https://www.servicenow.com/docs/r/platform-user-interface/r_OpAvailableFiltersQueries.html	10
+sources/raw\platux\r_usingthedynamicoperator.json	Dynamic operators	https://www.servicenow.com/docs/r/platform-user-interface/r_UsingTheDynamicOperator.html	2

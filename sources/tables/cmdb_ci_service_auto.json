@@ -1,0 +1,36 @@
+{
+  "table": "cmdb_ci_service_auto",
+  "label": "Service Instance",
+  "extends": "cmdb_ci_service",
+  "group": "cmdb-service",
+  "description": "CSDM Service Instance (formerly Application Service): a logical, monitorable representation of a deployed application stack with an entry point CI. Base for mapped, calculated, dynamic-group and tag-based services.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/components-installed-app-services.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-app-service-form.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html"
+  ],
+  "notes": [
+    "This is what most docs call an 'application service'. Service classification is Application Service (dynamic CI groups made via legacy UIs are Technical Service).",
+    "Subclasses: cmdb_ci_service_discovered (Mapped; also manual and API-created), cmdb_ci_service_calculated (Dynamic), cmdb_ci_query_based_service (Dynamic CI Group), cmdb_ci_service_by_tags (Tag-based). Filter on sys_class_name for the type.",
+    "Linked up: business app Consumes/Uses service instance; business or technology offering Depends on service instance. Linked down: service instance Depends on::Used by application CIs; membership is tracked in svc_ci_assoc and cmdb_rel_ci.",
+    "Dynamic services contain only CIs reachable through cmdb_rel_ci. Default relation added when manually adding CIs is Depends on::Used by (property sa.it_service.manual_ci_rel_type).",
+    "Own columns are not documented; form fields (support group, environment, lifecycle etc.) come from cmdb_ci."
+  ],
+  "related_tables": [
+    {
+      "table": "svc_ci_assoc",
+      "via": "svc_ci_assoc.service_id -> this",
+      "why": "Member CIs"
+    },
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "cmdb_rel_ci parent=business app",
+      "why": "Business app"
+    }
+  ],
+  "columns": []
+}

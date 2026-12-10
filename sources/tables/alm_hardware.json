@@ -1,0 +1,50 @@
+{
+  "table": "alm_hardware",
+  "label": "Hardware",
+  "extends": "alm_asset",
+  "group": "asset",
+  "description": "Asset subclass for physical hardware; most queried columns (tag, serial, assigned_to, cost center) live on alm_asset.",
+  "display_field": "display_name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/asset-management/t_CreateAssetandCIHardwareStatusMapping.html"
+  ],
+  "notes": [
+    "Inherits everything from alm_asset; query alm_hardware for hardware only, alm_asset for all classes.",
+    "Hardware asset State maps to CI Hardware Status + substatus (not Install Status); Install Status sync for hardware is asset -> CI only.",
+    "The mac_address column here is deprecated; the MAC on hardware assets now comes from alm_asset.mac_addr.",
+    "A mapping cannot be created for a value present only on alm_hardware and not on alm_asset.",
+    "Only mac_address is sourced as an own column; the third-party listing flattens alm_asset columns and does not show which are own."
+  ],
+  "related_tables": [
+    {
+      "table": "alm_asset",
+      "via": "extends",
+      "why": "Parent asset table"
+    },
+    {
+      "table": "cmdb_ci_hardware",
+      "via": "alm_asset.ci -> cmdb_ci hardware class",
+      "why": "Hardware CI"
+    }
+  ],
+  "columns": [
+    {
+      "name": "mac_address",
+      "label": "MAC address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Deprecated MAC column on hardware assets; superseded by alm_asset.mac_addr.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

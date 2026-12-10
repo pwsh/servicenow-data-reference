@@ -1,0 +1,144 @@
+{
+ "table": "sys_documentation",
+ "label": "Field Label",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "label",
+ "group": "platform",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Table",
+   "type": "table_name",
+   "defined_on": "sys_documentation",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Table the label belongs to."
+  },
+  {
+   "name": "element",
+   "label": "Element",
+   "type": "string",
+   "defined_on": "sys_documentation",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Column name (empty for the table label row)."
+  },
+  {
+   "name": "language",
+   "label": "Language",
+   "type": "string",
+   "defined_on": "sys_documentation",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Language code, e.g. en, de, fr, ja."
+  },
+  {
+   "name": "label",
+   "label": "Label",
+   "type": "string",
+   "defined_on": "sys_documentation",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Column label in that language."
+  },
+  {
+   "name": "plural",
+   "label": "Plural",
+   "type": "string",
+   "defined_on": "sys_documentation",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Plural label."
+  },
+  {
+   "name": "hint",
+   "label": "Hint",
+   "type": "string",
+   "defined_on": "sys_documentation",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Tooltip/hint text."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/platform-administration/system-localization/r_FieldLabelTable.html"
+ ]
+}

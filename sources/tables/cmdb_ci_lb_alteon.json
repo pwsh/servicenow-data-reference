@@ -1,0 +1,18 @@
+{
+  "table": "cmdb_ci_lb_alteon",
+  "label": "Alteon",
+  "extends": "cmdb_ci_lb",
+  "group": "cmdb-lb",
+  "description": "Radware Alteon load balancer.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/alteon-load-balancer-discovery.html"
+  ],
+  "notes": [
+    "Adds no columns per docs."
+  ],
+  "related_tables": [],
+  "columns": []
+}

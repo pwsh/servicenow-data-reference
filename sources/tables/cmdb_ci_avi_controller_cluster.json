@@ -1,0 +1,32 @@
+{
+  "table": "cmdb_ci_avi_controller_cluster",
+  "label": "Avi Controller Cluster",
+  "extends": "cmdb_ci_vm_object",
+  "group": "cmdb-lb",
+  "description": "Cluster of Avi controllers.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+  ],
+  "notes": [
+    "LB services Run on::Runs the cluster; pools Hosted on::Hosts it."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "cluster_id",
+      "label": "Cluster ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Unique cluster id.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

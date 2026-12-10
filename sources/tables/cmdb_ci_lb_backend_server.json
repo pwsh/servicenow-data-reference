@@ -1,0 +1,17 @@
+{
+  "table": "cmdb_ci_lb_backend_server",
+  "label": "LB Backend Server",
+  "extends": "cmdb_ci_lb",
+  "group": "cmdb-lb",
+  "description": "Server functioning as a backend of a load balancer.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Parent not documented; modelled under cmdb_ci_lb."
+  ],
+  "related_tables": [],
+  "columns": []
+}

@@ -1,0 +1,31 @@
+{
+  "table": "cmdb_ci_db_mysql_instance",
+  "label": "MySQL Instance",
+  "extends": "cmdb_ci_db_instance",
+  "group": "cmdb-app",
+  "description": "A MySQL database instance.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_MySQLDiscovery.html"
+  ],
+  "notes": [
+    "Base-system Discovery does not discover MySQL catalogs."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "myconf",
+      "label": "MySQL configuration",
+      "type": "string",
+      "reference": null,
+      "description": "MySQL configuration read from my.cnf.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_MySQLDiscovery.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

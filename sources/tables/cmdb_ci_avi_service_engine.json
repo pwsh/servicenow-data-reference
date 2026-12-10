@@ -1,0 +1,46 @@
+{
+  "table": "cmdb_ci_avi_service_engine",
+  "label": "Avi Service Engine",
+  "extends": "cmdb_ci_vm_object",
+  "group": "cmdb-lb",
+  "description": "Data-plane node of Avi executing controller instructions.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+  ],
+  "notes": [
+    "Services Used by::Uses the engine; hosted on the controller cluster."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Service engine version.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "object_id",
+      "label": "Object ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Unique id.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "label": "Dictionary Entry",
+  "display_field": "column_label",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DataDictionaryTables.html",
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_SystemDictionary.html"
+  ],
+  "description": "One row per column (plus one 'collection' row per table). The authoritative column list, type, reference target and length for a table.",
+  "columns": [
+    {
+      "name": "name",
+      "label": "Table",
+      "type": "table_name",
+      "reference": null,
+      "description": "Table that defines the column (inherited columns are defined on the ancestor).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "element",
+      "label": "Column name",
+      "type": "string",
+      "reference": null,
+      "description": "Internal column name; empty on the table's collection row.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "column_label",
+      "label": "Column label",
+      "type": "string",
+      "reference": null,
+      "description": "Default (English) label; per-language labels live in sys_documentation.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "internal_type",
+      "label": "Type",
+      "type": "reference",
+      "reference": "sys_glide_object",
+      "description": "Internal field type (string, reference, glide_date_time, ...).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "reference",
+      "label": "Reference",
+      "type": "reference",
+      "reference": "sys_db_object",
+      "description": "Target table for reference/glide_list columns.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "max_length",
+      "label": "Max length",
+      "type": "integer",
+      "reference": null,
+      "description": "Maximum stored length.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "display",
+      "label": "Display",
+      "type": "boolean",
+      "reference": null,
+      "description": "True on the one column used as the table's display value.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "mandatory",
+      "label": "Mandatory",
+      "type": "boolean",
+      "reference": null,
+      "description": "Whether the column is required.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "reference": null,
+      "description": "Inactive entries are hidden/unused.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ],
+  "notes": [
+    "To list ALL columns of a table, query sys_dictionary for the table and every ancestor (walk sys_db_object.super_class).",
+    "This reference's schema/*.json is docs-derived; sys_dictionary on an instance is the ground truth."
+  ],
+  "table": "sys_dictionary",
+  "extends": null,
+  "group": "platform",
+  "display_field_confidence": "inferred",
+  "related_tables": []
+}

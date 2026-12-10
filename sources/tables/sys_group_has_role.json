@@ -1,0 +1,83 @@
+{
+  "table": "sys_group_has_role",
+  "label": "Group Role",
+  "extends": null,
+  "group": "people",
+  "description": "Join table of roles granted to a group; members receive them as inherited rows in sys_user_has_role.",
+  "display_field": "role",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html",
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html"
+  ],
+  "notes": [
+    "A child group inherits the roles of its parent; roles on a child do not flow up.",
+    "No source in this reference enumerates this table; columns are inferred."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user_group",
+      "via": "this.group -> sys_user_group",
+      "why": "Group"
+    },
+    {
+      "table": "sys_user_role",
+      "via": "this.role -> sys_user_role",
+      "why": "Role"
+    }
+  ],
+  "columns": [
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group receiving the role.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "role",
+      "label": "Role",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_role",
+      "description": "Role granted.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "inherits",
+      "label": "Inherits",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the role is passed on to members.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "include_members",
+      "label": "Include members",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether members get the role.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "table": "cmdb_ci_app_server_weblogic",
+  "label": "BEA Weblogic",
+  "extends": "cmdb_ci_app_server",
+  "group": "cmdb-app",
+  "description": "An Oracle/BEA WebLogic server instance discovered on a Windows or Linux host.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html"
+  ],
+  "notes": [
+    "AdminServer to managed server uses 'Depends on::Used by' between WebLogic records."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_web_application",
+      "via": "cmdb_ci_web_application.app_server -> this",
+      "why": "Deployed apps"
+    }
+  ],
+  "columns": [
+    {
+      "name": "weblogic_domain",
+      "label": "Weblogic domain",
+      "type": "string",
+      "reference": null,
+      "description": "Name of the WebLogic domain read from config.xml.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

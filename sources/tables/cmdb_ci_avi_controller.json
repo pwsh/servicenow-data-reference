@@ -1,0 +1,18 @@
+{
+  "table": "cmdb_ci_avi_controller",
+  "label": "Avi Controller",
+  "extends": "cmdb_ci_vm_object",
+  "group": "cmdb-lb",
+  "description": "Management/control node of Avi Vantage (usually a 3-node cluster).",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+  ],
+  "notes": [
+    "Contains::Contained by Avi service engines; cluster Cluster of::Cluster controller. Uses inherited fqdn/ip_address."
+  ],
+  "related_tables": [],
+  "columns": []
+}

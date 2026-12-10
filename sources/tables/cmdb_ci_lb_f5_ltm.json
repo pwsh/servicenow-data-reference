@@ -1,0 +1,17 @@
+{
+  "table": "cmdb_ci_lb_f5_ltm",
+  "label": "F5 BigIP LTM",
+  "extends": "cmdb_ci_lb_bigip",
+  "group": "cmdb-lb",
+  "description": "F5 BIG-IP Local Traffic Manager.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Parent cmdb_ci_lb_bigip is inferred; docs only name the class."
+  ],
+  "related_tables": [],
+  "columns": []
+}

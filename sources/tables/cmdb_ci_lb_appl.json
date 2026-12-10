@@ -1,0 +1,49 @@
+{
+  "table": "cmdb_ci_lb_appl",
+  "label": "Load Balancer Application",
+  "extends": "cmdb_ci_appl",
+  "group": "cmdb-lb",
+  "description": "Software providing load balancing (HAProxy, NGINX, Apache mod_jk/mod_proxy) running on a host.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerHAProxy.html"
+  ],
+  "notes": [
+    "Parent cmdb_ci_appl is inferred, not in docs.",
+    "Runs on a web server/host (Runs on::Runs).",
+    "config_file/version attribution comes from an unlabelled table on the probes page; may belong to a subclass."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "config_file",
+      "label": "Configuration file",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Path of the configuration file.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Software version.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/haproxy-lb-discovery-pattern.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "table": "cmdb_ci_vm_instance",
+  "label": "Virtual Machine Instance",
+  "extends": "cmdb_ci_vm_object",
+  "group": "cmdb-virtual",
+  "description": "Hypervisor/cloud-side record of a VM (as opposed to the guest OS server CI).",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
+  ],
+  "notes": [
+    "Model a VM as TWO records: the guest server (cmdb_ci_server/computer with virtual=true) and this instance, linked with Instantiates::Instantiated by (or Hosted on per the general computer docs).",
+    "Deleted VMs: Discovery sets state Terminated, install_status Retired, operational_status Non-operational.",
+    "Column types are assumed from descriptions; docs give no types."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_server",
+      "via": "cmdb_rel_ci Instantiates::Instantiated by",
+      "why": "Guest OS server"
+    }
+  ],
+  "columns": [
+    {
+      "name": "object_id",
+      "label": "Object ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Platform-assigned unique id.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "vm_inst_id",
+      "label": "VM instance ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Platform VM identifier (Azure page).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Power state: On, Off or Terminated.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
+      ],
+      "name_basis": "docs",
+      "choices": [
+        {
+          "value": "On",
+          "label": "On"
+        },
+        {
+          "value": "Off",
+          "label": "Off"
+        },
+        {
+          "value": "Terminated",
+          "label": "Terminated"
+        }
+      ]
+    },
+    {
+      "name": "memory",
+      "label": "Memory (MB)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Memory capacity in MB.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cpus",
+      "label": "CPUs",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of vCPUs.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "disks",
+      "label": "Disks",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of attached disks.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "disks_size",
+      "label": "Disks size",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Total disk size in GB.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "nics",
+      "label": "Network adapters",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of NICs.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
+      ],
+      "name_basis": "docs"
+    }
+  ],
+  "identification": "Platform object id is the key; for guests the BIOS UUID links to the computer/server record."
+}

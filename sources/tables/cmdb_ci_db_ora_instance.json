@@ -1,0 +1,134 @@
+{
+  "table": "cmdb_ci_db_ora_instance",
+  "label": "Oracle Instance",
+  "extends": "cmdb_ci_db_instance",
+  "group": "cmdb-app",
+  "description": "An Oracle database instance discovered on UNIX or Windows.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+  ],
+  "notes": [
+    "Name format is SID@HOSTNAME; default port 1521 if none found. Oracle instance 'Hosted on' virtual machines; VMs 'Virtualized by' physical hosts.",
+    "Several columns come from the optional 'Extend Oracle instance' pattern extension."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_db_ora_catalog",
+      "via": "catalog -> instance",
+      "why": "Oracle catalogs"
+    }
+  ],
+  "columns": [
+    {
+      "name": "sid",
+      "label": "SID",
+      "type": "string",
+      "reference": null,
+      "description": "Oracle system identifier.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "oracle_home",
+      "label": "Oracle home",
+      "type": "string",
+      "reference": null,
+      "description": "ORACLE_HOME path.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "pfile",
+      "label": "Parameter file",
+      "type": "string",
+      "reference": null,
+      "description": "Location of the system parameter file.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "edition",
+      "label": "Edition",
+      "type": "string",
+      "reference": null,
+      "description": "Oracle edition.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "db_unique_name",
+      "label": "DB unique name",
+      "type": "string",
+      "reference": null,
+      "description": "Unique database name (extension).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "database_name",
+      "label": "DB name",
+      "type": "string",
+      "reference": null,
+      "description": "Database name (extension).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "cdb_yn",
+      "label": "Is CDB",
+      "type": "string",
+      "reference": null,
+      "description": "Whether the database is a container database (extension).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "replication_enabled",
+      "label": "Replication enabled",
+      "type": "string",
+      "reference": null,
+      "description": "Replication flag (extension).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "host_name",
+      "label": "Host name",
+      "type": "string",
+      "reference": null,
+      "description": "Host name reported by the instance (extension).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

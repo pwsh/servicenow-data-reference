@@ -1,0 +1,18 @@
+{
+  "table": "cmdb_ci_lb_network",
+  "label": "Network Load Balancer",
+  "extends": "cmdb_ci_server",
+  "group": "cmdb-lb",
+  "description": "Server doing network load balancing.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+  ],
+  "notes": [
+    "Docs list it directly under Server."
+  ],
+  "related_tables": [],
+  "columns": []
+}

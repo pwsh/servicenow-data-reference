@@ -1,0 +1,199 @@
+{
+ "table": "cmn_cost_center",
+ "label": "Cost Center",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "org",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_cost_center",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Cost center name; display value.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+   ]
+  },
+  {
+   "name": "code",
+   "label": "Code",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_cost_center",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Short code of the cost center.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+   ]
+  },
+  {
+   "name": "account_number",
+   "label": "Account number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_cost_center",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Finance account number.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+   ]
+  },
+  {
+   "name": "manager",
+   "label": "Manager",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmn_cost_center",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Person accountable for the cost center.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+   ]
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "cmn_cost_center",
+   "choice": false,
+   "defined_on": "cmn_cost_center",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Parent cost center.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+   ]
+  },
+  {
+   "name": "location",
+   "label": "Location",
+   "type": "reference",
+   "reference": "cmn_location",
+   "choice": false,
+   "defined_on": "cmn_cost_center",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Associated location.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+   ]
+  },
+  {
+   "name": "valid_from",
+   "label": "Valid from",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmn_cost_center",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Start of validity.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+   ]
+  },
+  {
+   "name": "valid_to",
+   "label": "Valid to",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmn_cost_center",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "End of validity.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-asset-management/asset-management/configure-a-cost-center-spend-limit.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html"
+ ]
+}

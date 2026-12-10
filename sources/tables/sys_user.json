@@ -1,0 +1,716 @@
+{
+  "table": "sys_user",
+  "label": "User",
+  "extends": null,
+  "group": "people",
+  "description": "One row per person or service account that can sign in to or be referenced on the instance. Nearly every assigned-to, caller, opened-by or manager field in the platform points here.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html"
+  ],
+  "notes": [
+    "name is the display field and holds the full name (derived from first/middle/last); user_name is the unique login ID. Match people by user_name or employee_number rather than name.",
+    "Group membership is NOT a field on the user. It lives in sys_user_grmember (user, group). Effective roles are rows in sys_user_has_role, including roles inherited through groups. The roles string on the user is only a denormalised cache.",
+    "Management chain: follow manager (reference to sys_user) repeatedly. There is no stored level or path column.",
+    "department, cost_center, company and location are separate references (cmn_department, cmn_cost_center, core_company, cmn_location). A user cost_center need not equal the department cost_center; see cmn_cost_center notes.",
+    "preferred_language drives UI localization and translated content for the user; time_zone, date_format and time_format control display formatting. From the Brazil release date/time format can also be set under Language & Region preferences while time zone remains on the user record. Stored values are codes, not labels.",
+    "The table also contains system, guest and service accounts. Filter on active and internal_integration_user/source when counting real people. Login fields (last_login, last_login_time, failed_attempts, locked_out) are updated by the system or guest user, not the person.",
+    "user_password is not readable. Third-party listings suggest sys_user extends sys_person; that parent is outside this reference, so its columns are listed here as own columns."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user_grmember",
+      "via": "sys_user_grmember.user -> this",
+      "why": "Groups the user belongs to"
+    },
+    {
+      "table": "sys_user_has_role",
+      "via": "sys_user_has_role.user -> this",
+      "why": "Effective roles"
+    },
+    {
+      "table": "sys_user",
+      "via": "this.manager -> sys_user",
+      "why": "Management hierarchy"
+    },
+    {
+      "table": "cmn_department",
+      "via": "this.department -> cmn_department",
+      "why": "Department"
+    },
+    {
+      "table": "cmn_cost_center",
+      "via": "this.cost_center -> cmn_cost_center",
+      "why": "Cost center"
+    },
+    {
+      "table": "cmn_location",
+      "via": "this.location -> cmn_location",
+      "why": "Location"
+    },
+    {
+      "table": "core_company",
+      "via": "this.company -> core_company",
+      "why": "Company"
+    },
+    {
+      "table": "alm_asset",
+      "via": "alm_asset.assigned_to / owned_by / managed_by -> this",
+      "why": "Assets tied to the user"
+    }
+  ],
+  "columns": [
+    {
+      "name": "user_name",
+      "label": "User ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Unique login identifier; not the display name.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "first_name",
+      "label": "First name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Given name.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "middle_name",
+      "label": "Middle name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Middle name.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "last_name",
+      "label": "Last name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Family name.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Full display name; the record display value.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "choice": false,
+      "reference": null,
+      "description": "Primary email address, used for notifications.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "employee_number",
+      "label": "Employee ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Organisation-assigned employee identifier; good key for HR matching.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "title",
+      "label": "Title",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Job title.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "manager",
+      "label": "Manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person this user reports to.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "department",
+      "label": "Department",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_department",
+      "description": "Department the user belongs to.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "cost_center",
+      "label": "Cost center",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_cost_center",
+      "description": "Cost center charged for this user.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company the user works for.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Primary location of the user.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "building",
+      "label": "Building",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_building",
+      "description": "Building the user sits in.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "False means the account is deactivated and normally cannot sign in.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "locked_out",
+      "label": "Locked out",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the account is locked, for example after repeated failed logins.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "failed_attempts",
+      "label": "Failed login attempts",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Counter of failed sign-ins.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "last_login",
+      "label": "Last login",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date of the latest sign-in.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "last_login_time",
+      "label": "Last login time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Timestamp of the latest sign-in.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "phone",
+      "label": "Business phone",
+      "type": "phone_number_e164",
+      "choice": false,
+      "reference": null,
+      "description": "Business phone number.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "mobile_phone",
+      "label": "Mobile phone",
+      "type": "phone_number_e164",
+      "choice": false,
+      "reference": null,
+      "description": "Mobile phone number.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "home_phone",
+      "label": "Home phone",
+      "type": "phone_number_e164",
+      "choice": false,
+      "reference": null,
+      "description": "Private phone number.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "vip",
+      "label": "VIP",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Flags a user whose records get priority handling.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free-form origin marker, for example the directory or import the account came from.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "ldap_server",
+      "label": "LDAP server",
+      "type": "reference",
+      "choice": false,
+      "reference": "ldap_server_config",
+      "description": "LDAP server the account was synchronised from, if any. Target table name is inferred.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "sso_source",
+      "label": "SSO source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Single sign-on source marker.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "time_zone",
+      "label": "Time zone",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Time zone used to render the user date/time values.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "date_format",
+      "label": "Date format",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Preferred date display format.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "time_format",
+      "label": "Time format",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Preferred time display format.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "preferred_language",
+      "label": "Language",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Language code for the UI and translated content. Relevant for localization.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "country",
+      "label": "Country",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Country of the address.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "city",
+      "label": "City",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "City.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "state",
+      "label": "State / Province",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "State or province.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "street",
+      "label": "Street",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Street address.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "zip",
+      "label": "Zip / Postal code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Postal code.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "gender",
+      "label": "Gender",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Gender value when captured.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "schedule",
+      "label": "Schedule",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_schedule",
+      "description": "Working schedule of the user.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "roles",
+      "label": "Roles",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Denormalised comma-separated cache of role names; use sys_user_has_role for real queries.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "password_needs_reset",
+      "label": "Password needs reset",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Forces a password change at next login.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "web_service_access_only",
+      "label": "Web service access only",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Account may call APIs but not use the UI.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "internal_integration_user",
+      "label": "Internal Integration User",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks a non-person integration account.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "user_password",
+      "label": "Password",
+      "type": "password",
+      "choice": false,
+      "reference": null,
+      "description": "Stored credential for local accounts; not readable.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "calendar_integration",
+      "label": "Calendar integration",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Choice-based calendar integration setting; values not sourced.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "notification",
+      "label": "Notification",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Choice-based notification setting; values not sourced.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "introduction",
+      "label": "Introduction",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free-text introduction.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "photo",
+      "label": "Photo",
+      "type": "user_image",
+      "choice": false,
+      "reference": null,
+      "description": "Profile picture.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNM/py/pg_table-systemuser.htm",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user.htm"
+      ],
+      "name_basis": "crosscheck"
+    }
+  ]
+}

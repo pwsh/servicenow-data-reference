@@ -1,0 +1,54 @@
+{
+  "table": "cmdb_ci_app_server_tomcat",
+  "label": "Tomcat",
+  "extends": "cmdb_ci_app_server",
+  "group": "cmdb-app",
+  "description": "An Apache Tomcat server instance discovered on a host.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html"
+  ],
+  "notes": [
+    "Discovery creates cmdb_ci_web_application children via 'Contains::Contained by' (parent=Tomcat). Connectors are in cmdb_ci_tomcat_connector (columns tomcat, port)."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_web_application",
+      "via": "cmdb_rel_ci parent=this (Contains::Contained by)",
+      "why": "Web applications"
+    },
+    {
+      "table": "cmdb_ci_tomcat_connector",
+      "via": "cmdb_ci_tomcat_connector.tomcat -> this",
+      "why": "Connectors and ports"
+    }
+  ],
+  "columns": [
+    {
+      "name": "server_port",
+      "label": "Server port",
+      "type": "string",
+      "reference": null,
+      "description": "Server port read from server.xml.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "attributes",
+      "label": "Attributes",
+      "type": "string",
+      "reference": null,
+      "description": "Additional attributes read from server.xml.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

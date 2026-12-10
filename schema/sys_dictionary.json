@@ -1,0 +1,174 @@
+{
+ "table": "sys_dictionary",
+ "label": "Dictionary Entry",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "column_label",
+ "group": "platform",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Table",
+   "type": "table_name",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Table that defines the column (inherited columns are defined on the ancestor)."
+  },
+  {
+   "name": "element",
+   "label": "Column name",
+   "type": "string",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Internal column name; empty on the table's collection row."
+  },
+  {
+   "name": "column_label",
+   "label": "Column label",
+   "type": "string",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Default (English) label; per-language labels live in sys_documentation."
+  },
+  {
+   "name": "internal_type",
+   "label": "Type",
+   "type": "reference",
+   "reference": "sys_glide_object",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Internal field type (string, reference, glide_date_time, ...)."
+  },
+  {
+   "name": "reference",
+   "label": "Reference",
+   "type": "reference",
+   "reference": "sys_db_object",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Target table for reference/glide_list columns."
+  },
+  {
+   "name": "max_length",
+   "label": "Max length",
+   "type": "integer",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Maximum stored length."
+  },
+  {
+   "name": "display",
+   "label": "Display",
+   "type": "boolean",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "True on the one column used as the table's display value."
+  },
+  {
+   "name": "mandatory",
+   "label": "Mandatory",
+   "type": "boolean",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Whether the column is required."
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "defined_on": "sys_dictionary",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Inactive entries are hidden/unused."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DataDictionaryTables.html",
+  "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_SystemDictionary.html"
+ ]
+}

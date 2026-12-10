@@ -1,0 +1,44 @@
+{
+  "table": "cmdb_ci_avi_tenant",
+  "label": "Avi Tenant",
+  "extends": "cmdb_ci",
+  "group": "cmdb-lb",
+  "description": "Tenant in an Avi controller cluster.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+  ],
+  "notes": [
+    "Parent not documented. Hosted on cluster; Contains services and pools."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "object_id",
+      "label": "Object ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Tenant id.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "tenant_url",
+      "label": "Tenant URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "URL of the tenant.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

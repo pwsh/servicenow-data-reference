@@ -1,0 +1,17 @@
+{
+  "table": "cmdb_ci_service_by_tags",
+  "label": "Tag-based Application Service",
+  "extends": "cmdb_ci_service_auto",
+  "group": "cmdb-service",
+  "description": "Application service built from tags on cloud and container assets; membership has no connection mapping.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html"
+  ],
+  "notes": [
+    "Complements top-down mapping; covers containers and not-fully-discovered VMs. Own columns not documented."
+  ],
+  "related_tables": [],
+  "columns": []
+}

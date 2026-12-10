@@ -1,0 +1,77 @@
+---
+table: cmdb_rel_type
+label: "CI Relationship Type"
+extends: null
+ancestors: []
+group: cmdb-rel
+display_field: name
+release: brazil
+kind: table
+sources:
+  - https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html
+  - https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html
+---
+
+# CI Relationship Type [`cmdb_rel_type`]
+
+**TL;DR:** Definition of a relationship type with a descriptor for each direction.
+
+- Table name: `cmdb_rel_type`  |  Label: CI Relationship Type  |  Release: Brazil
+- Class chain: `cmdb_rel_type`
+- Display field: `name` (reference fields pointing here show this value) — inferred
+- Primary key: `sys_id` (32-char GUID).
+
+## Columns defined on `cmdb_rel_type`
+
+| Column | Label | Type | References | Confidence | Description |
+|---|---|---|---|---|---|
+| `name` | Name | string |  | inferred (name inferred) | Combined descriptor name, 'parent_descriptor::child_descriptor'. |
+| `parent_descriptor` | Parent descriptor | string |  | inferred (name inferred) | Wording read from parent to child. |
+| `child_descriptor` | Child descriptor | string |  | inferred (name inferred) | Wording read from child to parent. |
+
+## Inherited columns available on `cmdb_rel_type`
+
+These come from parent classes (or are platform system fields) and can be queried directly on `cmdb_rel_type`.
+
+| Column | Type | References | Defined on |
+|---|---|---|---|
+| `sys_id` | GUID |  | `(system)` |
+| `sys_class_name` | sys_class_name |  | `(system)` |
+| `sys_created_on` | glide_date_time |  | `(system)` |
+| `sys_created_by` | string |  | `(system)` |
+| `sys_updated_on` | glide_date_time |  | `(system)` |
+| `sys_updated_by` | string |  | `(system)` |
+| `sys_mod_count` | integer |  | `(system)` |
+| `sys_tags` | glide_list | `label` | `(system)` |
+| `sys_domain` | domain_id | `domain` | `(system)` |
+
+## Outgoing references from `cmdb_rel_type` (resolve these to display values)
+
+| Column | → Table | Display with |
+|---|---|---|
+| `sys_tags` | `label` | comma-separated sys_ids; split then join |
+
+## Incoming references (tables that point at `cmdb_rel_type` or its parents)
+
+| From table | Column | Points at |
+|---|---|---|
+| `cmdb_rel_ci` | `type` | `cmdb_rel_type` |
+
+## Related tables and join paths
+
+- `cmdb_rel_ci` — via cmdb_rel_ci.type -> this. Relationships using the type
+
+## Notes for models
+
+- name has the form 'parent_descriptor::child_descriptor', e.g. 'Runs on::Runs' or 'Depends on::Used by'. Some docs write ' :: ' with spaces.
+- parent_descriptor is the phrase from the parent's perspective; child_descriptor from the child's.
+- Suggested types per class live in cmdb_rel_type_suggest; governance rules restrict valid combinations.
+
+## Confidence legend
+
+documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+
+## Sources
+
+- https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html
+- https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html

@@ -1,0 +1,43 @@
+{
+  "table": "cmdb_ci_app_server_jboss",
+  "label": "JBoss",
+  "extends": "cmdb_ci_app_server",
+  "group": "cmdb-app",
+  "description": "A JBoss application server instance discovered on a host.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoJBossServers.html"
+  ],
+  "notes": [
+    "Docs list name, category, version, tcp_port as collected on this table; only category is clearly specific, the others are likely inherited.",
+    "Relationships: web service 'Runs on::Runs' windows server; JBoss 'Contains::Contained by' web application."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_web_application",
+      "via": "cmdb_rel_ci parent=this (Contains::Contained by)",
+      "why": "Deployed apps"
+    },
+    {
+      "table": "cmdb_ci_web_service",
+      "via": "cmdb_ci_web_service.app_server -> this",
+      "why": "Web services"
+    }
+  ],
+  "columns": [
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "reference": null,
+      "description": "Category of the JBoss server as set by discovery.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoJBossServers.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

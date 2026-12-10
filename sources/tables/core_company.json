@@ -1,0 +1,323 @@
+{
+  "table": "core_company",
+  "label": "Company",
+  "extends": null,
+  "group": "org",
+  "description": "An organisation record: your own company, customers, vendors and manufacturers; used to categorise users, groups and assets.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html"
+  ],
+  "notes": [
+    "Vendors and manufacturers live in this same table; filter on the vendor or manufacturer flags. cmdb_model.manufacturer and alm_asset.vendor point here.",
+    "Normalization Data Services keeps normalized company names separately; names here may not be normalized.",
+    "parent allows corporate hierarchies."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_model",
+      "via": "cmdb_model.manufacturer -> this",
+      "why": "Models by manufacturer"
+    },
+    {
+      "table": "alm_asset",
+      "via": "alm_asset.vendor / company -> this",
+      "why": "Assets"
+    },
+    {
+      "table": "sys_user",
+      "via": "sys_user.company -> this",
+      "why": "People"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Company name; display value.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Parent company.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the company is a vendor.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "manufacturer",
+      "label": "Manufacturer",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the company is a manufacturer.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "customer",
+      "label": "Customer",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the company is a customer.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "stock_symbol",
+      "label": "Stock symbol",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Ticker symbol.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "stock_price",
+      "label": "Stock price",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Current stock price.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "phone_number_e164",
+      "choice": false,
+      "reference": null,
+      "description": "Company phone.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "fax_phone",
+      "label": "Fax phone",
+      "type": "phone_number_e164",
+      "choice": false,
+      "reference": null,
+      "description": "Company fax.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "street",
+      "label": "Street",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Street address.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "city",
+      "label": "City",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "City.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "state",
+      "label": "State / Province",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "State or province.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "zip",
+      "label": "Zip / Postal code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Postal code.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "country",
+      "label": "Country",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Country.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free-text notes.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "latitude",
+      "label": "Latitude",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Latitude (optional field, filled by a geocoding rule).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "longitude",
+      "label": "Longitude",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Longitude (optional field).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "website",
+      "label": "Website",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Web site.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "contact",
+      "label": "Contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Primary contact person.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "publicly_traded",
+      "label": "Publicly traded",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the company is listed.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "num_employees",
+      "label": "Number of employees",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Employee count.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+      ],
+      "name_basis": "crosscheck"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "table": "cmdb_serial_number",
+  "label": "Serial Number",
+  "extends": null,
+  "group": "cmdb-core",
+  "description": "Typed serial numbers of a hardware CI (many rows per CI).",
+  "display_field": "serial_number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/r_SerialNumberTypes.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html"
+  ],
+  "notes": [
+    "Standalone table (not a CI class). The first identification step looks here before the CI serial_number column.",
+    "Only the system serial is duplicated on the CI; other types live only here.",
+    "Do not alter serial syntax (no custom prefixes); it breaks asset tracking.",
+    "NetScaler page shows the reference as generic Configuration Item; hardware docs say Hardware. Modelled as cmdb_ci_hardware."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "cmdb_ci",
+      "label": "Configuration item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_hardware",
+      "description": "The hardware CI the serial belongs to.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "serial_number",
+      "label": "Serial number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "The serial value.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/r_SerialNumberTypes.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "serial_number_type",
+      "label": "Serial number type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of serial: system, uuid, chassis, bios, baseboard; SNMP discovery adds others such as cisco_stack, cisco_chassis, foundry, apc_pdu.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/r_SerialNumberTypes.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+      ],
+      "name_basis": "docs",
+      "choices": [
+        {
+          "value": "system",
+          "label": "system"
+        },
+        {
+          "value": "uuid",
+          "label": "uuid"
+        },
+        {
+          "value": "chassis",
+          "label": "chassis"
+        },
+        {
+          "value": "bios",
+          "label": "bios"
+        },
+        {
+          "value": "baseboard",
+          "label": "baseboard"
+        }
+      ]
+    },
+    {
+      "name": "valid",
+      "label": "Valid",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the serial is considered valid.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

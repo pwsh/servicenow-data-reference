@@ -1,0 +1,171 @@
+{
+ "table": "cmdb_serial_number",
+ "label": "Serial Number",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "serial_number",
+ "group": "cmdb-core",
+ "columns": [
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci_hardware",
+   "choice": false,
+   "defined_on": "cmdb_serial_number",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "The hardware CI the serial belongs to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html"
+   ]
+  },
+  {
+   "name": "serial_number",
+   "label": "Serial number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_serial_number",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "The serial value.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/r_SerialNumberTypes.html"
+   ]
+  },
+  {
+   "name": "serial_number_type",
+   "label": "Serial number type",
+   "type": "string",
+   "choice": true,
+   "choices": [
+    {
+     "value": "system",
+     "label": "system"
+    },
+    {
+     "value": "uuid",
+     "label": "uuid"
+    },
+    {
+     "value": "chassis",
+     "label": "chassis"
+    },
+    {
+     "value": "bios",
+     "label": "bios"
+    },
+    {
+     "value": "baseboard",
+     "label": "baseboard"
+    }
+   ],
+   "defined_on": "cmdb_serial_number",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Kind of serial: system, uuid, chassis, bios, baseboard; SNMP discovery adds others such as cisco_stack, cisco_chassis, foundry, apc_pdu.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/r_SerialNumberTypes.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "valid",
+   "label": "Valid",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "cmdb_serial_number",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Whether the serial is considered valid.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
+  "https://www.servicenow.com/docs/r/it-operations-management/discovery/r_SerialNumberTypes.html",
+  "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html"
+ ]
+}

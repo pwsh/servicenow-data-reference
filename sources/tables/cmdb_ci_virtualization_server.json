@@ -1,0 +1,18 @@
+{
+  "table": "cmdb_ci_virtualization_server",
+  "label": "Virtualization Server",
+  "extends": "cmdb_ci_server",
+  "group": "cmdb-virtual",
+  "description": "Abstract base for hypervisor hosts (ESX server, Hyper-V server).",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Adds no columns per docs."
+  ],
+  "related_tables": [],
+  "columns": []
+}

@@ -1,0 +1,112 @@
+{
+  "table": "sys_user_role",
+  "label": "Role",
+  "extends": null,
+  "group": "people",
+  "description": "A named permission bundle granted to users (sys_user_has_role) and groups (sys_group_has_role); roles can contain other roles.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html",
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddARoleToAnExistingRole.html",
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
+  ],
+  "notes": [
+    "A user holding a container role inherits the contained roles (Contains Roles related list).",
+    "Docs recommend assigning roles to groups rather than users.",
+    "Role changes are audited in sys_audit_role.",
+    "Role form fields are not enumerated in the docs in this reference; all columns here are inferred from platform knowledge."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user_has_role",
+      "via": "sys_user_has_role.role -> this",
+      "why": "Users with the role"
+    },
+    {
+      "table": "sys_group_has_role",
+      "via": "sys_group_has_role.role -> this",
+      "why": "Groups with the role"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Role name, for example itil or admin.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the role grants.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "includes_roles",
+      "label": "Contains roles",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Comma-separated roles contained in this role.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddARoleToAnExistingRole.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "elevated_privilege",
+      "label": "Elevated privilege",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Role needs elevation before use.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "assignable_by",
+      "label": "Assignable by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_role",
+      "description": "Role allowed to grant this role.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "grantable",
+      "label": "Can delegate",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether holders may delegate the role.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

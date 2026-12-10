@@ -1,0 +1,328 @@
+{
+ "table": "cmn_location",
+ "label": "Location",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "org",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Location name.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "full_name",
+   "label": "Full name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Hierarchical path name.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "cmn_location",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Parent location.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "company",
+   "label": "Company",
+   "type": "reference",
+   "reference": "core_company",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Company at the location.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "street",
+   "label": "Street",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Street address.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "city",
+   "label": "City",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "City.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "state",
+   "label": "State / Province",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "State or province.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "zip",
+   "label": "Zip / Postal code",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Postal code.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "country",
+   "label": "Country",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Country.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "latitude",
+   "label": "Latitude",
+   "type": "float",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Latitude coordinate.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "longitude",
+   "label": "Longitude",
+   "type": "float",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Longitude coordinate.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "lat_long_error",
+   "label": "Lat Long error",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Last geocoding error text.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "phone",
+   "label": "Phone",
+   "type": "phone_number_e164",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Phone number.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "fax_phone",
+   "label": "Fax phone",
+   "type": "phone_number_e164",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Fax number.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "phone_territory",
+   "label": "Phone territory",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Phone territory.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "contact",
+   "label": "Contact",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Contact person.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "stock_room",
+   "label": "Stock room",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Whether the location is a stockroom.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "time_zone",
+   "label": "Time zone",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Time zone of the location.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html"
+ ]
+}

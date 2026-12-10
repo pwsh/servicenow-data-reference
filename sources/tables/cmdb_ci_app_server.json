@@ -1,0 +1,35 @@
+{
+  "table": "cmdb_ci_app_server",
+  "label": "Application Server",
+  "extends": "cmdb_ci_appl",
+  "group": "cmdb-app",
+  "description": "Base table for application servers such as Tomcat, JBoss, WebLogic and WebSphere. Each row is the middleware software, not the physical or virtual server it runs on.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoJBossServers.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebSphereServers.html"
+  ],
+  "notes": [
+    "CMDB docs describe it as a base for logical CIs that indicate the primary function of a server.",
+    "Product subclasses: cmdb_ci_app_server_tomcat, cmdb_ci_app_server_jboss, cmdb_ci_app_server_weblogic, cmdb_ci_app_server_websphere (plus java, jrun and other classes). Prefer the subclass when you know the product.",
+    "Discovery relationships: app server 'Runs on::Runs' linux/windows server; app server 'Contains::Contained by' cmdb_ci_web_application (parent=app server). WebLogic AdminServer 'Depends on::Used by' managed servers.",
+    "WebSphere: cmdb_ci_websphere_cell 'Contains::Contained by' app server."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_web_application",
+      "via": "cmdb_rel_ci parent=this, child=web application (Contains::Contained by)",
+      "why": "Deployed web apps"
+    },
+    {
+      "table": "cmdb_ci_server",
+      "via": "cmdb_rel_ci parent=this, child=server (Runs on::Runs)",
+      "why": "Host"
+    }
+  ],
+  "columns": []
+}

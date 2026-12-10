@@ -1,0 +1,54 @@
+{
+  "table": "svc_ci_assoc",
+  "label": "Service CI Association",
+  "extends": null,
+  "group": "cmdb-service",
+  "description": "Binds an application service to a CI to record which CIs belong to the service.",
+  "display_field": "ci_id",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Use with cmdb_ci_service_auto to list membership. Column names are inferred; verify with the dictionary.",
+    "Relationships between members remain in cmdb_rel_ci."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_service_auto",
+      "via": "svc_ci_assoc.service_id -> cmdb_ci_service",
+      "why": "Service"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "svc_ci_assoc.ci_id -> cmdb_ci",
+      "why": "Member CI"
+    }
+  ],
+  "columns": [
+    {
+      "name": "service_id",
+      "label": "Service",
+      "type": "reference",
+      "reference": "cmdb_ci_service",
+      "description": "The application service.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "ci_id",
+      "label": "CI",
+      "type": "reference",
+      "reference": "cmdb_ci",
+      "description": "The CI that is part of the service.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

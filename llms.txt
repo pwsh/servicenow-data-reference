@@ -1,0 +1,178 @@
+# ServiceNow data reference — Brazil release
+
+> LLM-oriented reference for ServiceNow CMDB CIs, users, groups, cost centers and org tables. Start with README.md: its 'Question → where to look' table routes common questions to the right query/table. Each table has tables/<name>.md (prose) and schema/<name>.json (machine-readable).
+
+## Concepts
+
+- [concepts/cmdb-identification-and-lifecycle.md](concepts/cmdb-identification-and-lifecycle.md)
+- [concepts/cmdb-relationships.md](concepts/cmdb-relationships.md)
+- [concepts/csdm-overview.md](concepts/csdm-overview.md)
+- [concepts/database-views.md](concepts/database-views.md)
+- [concepts/dictionary-and-metadata-tables.md](concepts/dictionary-and-metadata-tables.md)
+- [concepts/display-values.md](concepts/display-values.md)
+- [concepts/field-types.md](concepts/field-types.md)
+- [concepts/localization-notes.md](concepts/localization-notes.md)
+- [concepts/query-syntax.md](concepts/query-syntax.md)
+- [concepts/reference-fields.md](concepts/reference-fields.md)
+- [concepts/rest-table-api.md](concepts/rest-table-api.md)
+- [concepts/table-inheritance-and-storage.md](concepts/table-inheritance-and-storage.md)
+
+## Graph
+
+- [graph/class-hierarchy.md](graph/class-hierarchy.md)
+- [graph/references-by-target.md](graph/references-by-target.md)
+- [graph/references.json](graph/references.json)
+
+## Tables
+
+### platform
+
+- [sys_choice](tables/sys_choice.md) — Choice: Choice-list entries: the stored value and its per-language label for a table column. Use it to turn install_status=1 int
+- [sys_db_object](tables/sys_db_object.md) — Table: One row per table. Use it to get a table's label and its parent (super_class) to walk the class hierarchy.
+- [sys_dictionary](tables/sys_dictionary.md) — Dictionary Entry: One row per column (plus one 'collection' row per table). The authoritative column list, type, reference target and leng
+- [sys_documentation](tables/sys_documentation.md) — Field Label: Per-language labels, plurals and hints for columns (and tables). Use it to show column labels in a non-English language.
+
+### people
+
+- [sys_group_has_role](tables/sys_group_has_role.md) — Group Role: Join table of roles granted to a group; members receive them as inherited rows in sys_user_has_role.
+- [sys_user](tables/sys_user.md) — User: One row per person or service account that can sign in to or be referenced on the instance. Nearly every assigned-to, ca
+- [sys_user_grmember](tables/sys_user_grmember.md) — Group Member: Join table with one row per user in a group. The only place group membership is stored.
+- [sys_user_group](tables/sys_user_group.md) — Group: A set of users that share a purpose and receive work or roles together. Used for assignment groups, approval groups and 
+- [sys_user_group_type](tables/sys_user_group_type.md) — Group Type: Lookup of categories assignable to groups (base values include catalog, itil, survey); used by reference qualifiers to f
+- [sys_user_has_role](tables/sys_user_has_role.md) — User Role: Join table of effective user-to-role grants, including those arriving through groups or containing roles.
+- [sys_user_role](tables/sys_user_role.md) — Role: A named permission bundle granted to users (sys_user_has_role) and groups (sys_group_has_role); roles can contain other 
+
+### org
+
+- [business_unit](tables/business_unit.md) — Business Unit: A part of the organisation with its own objectives that usually contains departments; used in the Enterprise Architectur
+- [cmn_cost_center](tables/cmn_cost_center.md) — Cost Center: A financial unit that costs are charged to. Referenced from users, groups, departments, assets and CIs.
+- [cmn_department](tables/cmn_department.md) — Department: An organisational department. Users and assets can be assigned to one; departments sit under business units.
+- [cmn_location](tables/cmn_location.md) — Location: A physical place: campus, building, floor or room, hierarchical via parent. Used on users, assets, CIs and tasks.
+- [core_company](tables/core_company.md) — Company: An organisation record: your own company, customers, vendors and manufacturers; used to categorise users, groups and ass
+
+### asset
+
+- [alm_asset](tables/alm_asset.md) — Asset: Financial and ownership record for a tracked item (hardware, license, consumable, facility, and so on). Each asset is pa
+- [alm_hardware](tables/alm_hardware.md) — Hardware: Asset subclass for physical hardware; most queried columns (tag, serial, assigned_to, cost center) live on alm_asset.
+- [cmdb_model](tables/cmdb_model.md) — Product Model: Product model: catalogue definition (manufacturer plus model) from which assets and CIs are created. Hardware and enterp
+- [cmdb_model_category](tables/cmdb_model_category.md) — Model Category: Maps a model grouping to the CI class, asset class and model class its records use; also links Asset, CI and Install Bas
+
+### cmdb-core
+
+- [cmdb_ci](tables/cmdb_ci.md) — Configuration Item: Root of the CMDB class hierarchy; every CI row (server, switch, application, service...) lives here or in a descendant, 
+- [cmdb_serial_number](tables/cmdb_serial_number.md) — Serial Number: Typed serial numbers of a hardware CI (many rows per CI).
+
+### cmdb-hardware
+
+- [cmdb_ci_aix_server](tables/cmdb_ci_aix_server.md) — AIX Server: Server running AIX.
+- [cmdb_ci_computer](tables/cmdb_ci_computer.md) — Computer: Computer hardware properties (CPU, memory, disk, OS), physical or virtual.
+- [cmdb_ci_hardware](tables/cmdb_ci_hardware.md) — Hardware: Base class for physical or virtual hardware CIs such as computers, servers and network gear.
+- [cmdb_ci_hpux_server](tables/cmdb_ci_hpux_server.md) — HPUX Server: Server running HP-UX.
+- [cmdb_ci_linux_server](tables/cmdb_ci_linux_server.md) — Linux Server: Server running Linux.
+- [cmdb_ci_mainframe](tables/cmdb_ci_mainframe.md) — IBM Mainframe: IBM large-scale mainframe computer system.
+- [cmdb_ci_server](tables/cmdb_ci_server.md) — Server: Base class for all servers (physical or virtual) including load balancers and OS-specific server classes.
+- [cmdb_ci_solaris_server](tables/cmdb_ci_solaris_server.md) — Solaris Server: Physical server running Solaris.
+- [cmdb_ci_unix_server](tables/cmdb_ci_unix_server.md) — UNIX Server: Server running a Unix operating system.
+- [cmdb_ci_win_server](tables/cmdb_ci_win_server.md) — Windows Server: Server running Microsoft Windows Server.
+
+### cmdb-network
+
+- [cmdb_ci_ip_address](tables/cmdb_ci_ip_address.md) — IP Address: A single IPv4/IPv6 address, tied to an adapter and device.
+- [cmdb_ci_ip_router](tables/cmdb_ci_ip_router.md) — IP Router: Network router.
+- [cmdb_ci_ip_switch](tables/cmdb_ci_ip_switch.md) — IP Switch: Network switch (including Cisco stacks).
+- [cmdb_ci_netgear](tables/cmdb_ci_netgear.md) — Network Gear: Network equipment such as routers, switches, hubs, gateways and bridges.
+- [cmdb_ci_network_adapter](tables/cmdb_ci_network_adapter.md) — Network Adapter: A network interface of a device, holding its MAC address and IP/netmask.
+
+### cmdb-lb
+
+- [cmdb_ci_avi_controller](tables/cmdb_ci_avi_controller.md) — Avi Controller: Management/control node of Avi Vantage (usually a 3-node cluster).
+- [cmdb_ci_avi_controller_cluster](tables/cmdb_ci_avi_controller_cluster.md) — Avi Controller Cluster: Cluster of Avi controllers.
+- [cmdb_ci_avi_service_engine](tables/cmdb_ci_avi_service_engine.md) — Avi Service Engine: Data-plane node of Avi executing controller instructions.
+- [cmdb_ci_avi_tenant](tables/cmdb_ci_avi_tenant.md) — Avi Tenant: Tenant in an Avi controller cluster.
+- [cmdb_ci_lb](tables/cmdb_ci_lb.md) — Load Balancer: Server functioning as a load balancer device; base for vendor classes.
+- [cmdb_ci_lb_a10](tables/cmdb_ci_lb_a10.md) — A10 Load Balancer: A10 load balancer.
+- [cmdb_ci_lb_a10_partition](tables/cmdb_ci_lb_a10_partition.md) — A10 Load Balancer Partition: Partition of an A10 device.
+- [cmdb_ci_lb_ace](tables/cmdb_ci_lb_ace.md) — Cisco ACE: Cisco Application Control Engine load balancer.
+- [cmdb_ci_lb_alteon](tables/cmdb_ci_lb_alteon.md) — Alteon: Radware Alteon load balancer.
+- [cmdb_ci_lb_appl](tables/cmdb_ci_lb_appl.md) — Load Balancer Application: Software providing load balancing (HAProxy, NGINX, Apache mod_jk/mod_proxy) running on a host.
+- [cmdb_ci_lb_backend_server](tables/cmdb_ci_lb_backend_server.md) — LB Backend Server: Server functioning as a backend of a load balancer.
+- [cmdb_ci_lb_bigip](tables/cmdb_ci_lb_bigip.md) — F5 BIG-IP: F5 BIG-IP load balancer (LTM and GTM flavours).
+- [cmdb_ci_lb_cisco_csm](tables/cmdb_ci_lb_cisco_csm.md) — Cisco CSM: Cisco CSM load balancer.
+- [cmdb_ci_lb_cisco_css](tables/cmdb_ci_lb_cisco_css.md) — Cisco CSS: Cisco Content Services Switch load balancer.
+- [cmdb_ci_lb_cisco_gss](tables/cmdb_ci_lb_cisco_gss.md) — Cisco GSS: Cisco Global Site Selector load balancer.
+- [cmdb_ci_lb_f5_gtm](tables/cmdb_ci_lb_f5_gtm.md) — F5 BigIP GTM: F5 BIG-IP Global Traffic Manager (DNS/WideIP).
+- [cmdb_ci_lb_f5_ltm](tables/cmdb_ci_lb_f5_ltm.md) — F5 BigIP LTM: F5 BIG-IP Local Traffic Manager.
+- [cmdb_ci_lb_haproxy](tables/cmdb_ci_lb_haproxy.md) — HAProxy Load Balancer: HAProxy load balancer on Linux (HTTP mode only).
+- [cmdb_ci_lb_health_service](tables/cmdb_ci_lb_health_service.md) — Load Balancer Health Service: Health monitor/check used by pools of NSX and cloud load balancers.
+- [cmdb_ci_lb_interface](tables/cmdb_ci_lb_interface.md) — Load Balancer Interface: Network interface of a load balancer.
+- [cmdb_ci_lb_isa](tables/cmdb_ci_lb_isa.md) — ISA Server: Microsoft ISA server acting as load balancer.
+- [cmdb_ci_lb_modjk](tables/cmdb_ci_lb_modjk.md) — Modjk Load Balancer: Apache mod_jk load balancer.
+- [cmdb_ci_lb_modproxy](tables/cmdb_ci_lb_modproxy.md) — ModProxy Load Balancer: Apache mod_proxy load balancer.
+- [cmdb_ci_lb_netscaler](tables/cmdb_ci_lb_netscaler.md) — Citrix NetScaler: Citrix NetScaler load balancer, including GSLB.
+- [cmdb_ci_lb_network](tables/cmdb_ci_lb_network.md) — Network Load Balancer: Server doing network load balancing.
+- [cmdb_ci_lb_nginx](tables/cmdb_ci_lb_nginx.md) — Nginx Load Balancer: NGINX acting as load balancer.
+- [cmdb_ci_lb_pool](tables/cmdb_ci_lb_pool.md) — Load Balancer Pool: Group of backend members that the traffic of a service is distributed over.
+- [cmdb_ci_lb_pool_member](tables/cmdb_ci_lb_pool_member.md) — Load Balancer Pool Member: Backend host:port that receives balanced requests, belonging to one pool.
+- [cmdb_ci_lb_radware](tables/cmdb_ci_lb_radware.md) — Radware Load Balancer: Radware (AppDirector) load balancer.
+- [cmdb_ci_lb_service](tables/cmdb_ci_lb_service.md) — Load Balancer Service: Virtual service (VIP/listener/virtual server) that the balancer exposes and forwards to a pool.
+- [cmdb_ci_lb_vlan](tables/cmdb_ci_lb_vlan.md) — Load Balancer VLAN: VLAN segment configured on a load balancer.
+- [cmdb_ci_nsx_lb](tables/cmdb_ci_nsx_lb.md) — NSX Load Balancer: VMware NSX load balancer (edge); added by the CMDB CI Class Models app.
+
+### cmdb-virtual
+
+- [cmdb_ci_esx_server](tables/cmdb_ci_esx_server.md) — ESX Server: Physical host running VMware ESXi.
+- [cmdb_ci_virtualization_server](tables/cmdb_ci_virtualization_server.md) — Virtualization Server: Abstract base for hypervisor hosts (ESX server, Hyper-V server).
+- [cmdb_ci_vm_instance](tables/cmdb_ci_vm_instance.md) — Virtual Machine Instance: Hypervisor/cloud-side record of a VM (as opposed to the guest OS server CI).
+- [cmdb_ci_vm_object](tables/cmdb_ci_vm_object.md) — Virtual Machine Object: Base class for objects of virtualization platforms (VM instances, templates, Avi components, KVM/Hyper-V objects).
+- [cmdb_ci_vmware_instance](tables/cmdb_ci_vmware_instance.md) — VMware Virtual Machine Instance: VM instance as reported by vCenter on a VMware hypervisor.
+
+### cmdb-app
+
+- [cmdb_ci_apache_web_server](tables/cmdb_ci_apache_web_server.md) — Apache Web Server: An Apache HTTP server discovered on Windows or Linux.
+- [cmdb_ci_app_server](tables/cmdb_ci_app_server.md) — Application Server: Base table for application servers such as Tomcat, JBoss, WebLogic and WebSphere. Each row is the middleware software, n
+- [cmdb_ci_app_server_jboss](tables/cmdb_ci_app_server_jboss.md) — JBoss: A JBoss application server instance discovered on a host.
+- [cmdb_ci_app_server_tomcat](tables/cmdb_ci_app_server_tomcat.md) — Tomcat: An Apache Tomcat server instance discovered on a host.
+- [cmdb_ci_app_server_weblogic](tables/cmdb_ci_app_server_weblogic.md) — BEA Weblogic: An Oracle/BEA WebLogic server instance discovered on a Windows or Linux host.
+- [cmdb_ci_app_server_websphere](tables/cmdb_ci_app_server_websphere.md) — IBM Websphere: An IBM WebSphere application server instance.
+- [cmdb_ci_appl](tables/cmdb_ci_appl.md) — Application: A deployed, discoverable software application or middleware running on infrastructure, such as a web server, app server 
+- [cmdb_ci_business_app](tables/cmdb_ci_business_app.md) — Business Application: CSDM Business Application: a logical, business-level view of software across all its environments (dev, test, prod), use
+- [cmdb_ci_db_catalog](tables/cmdb_ci_db_catalog.md) — Database Catalog: A catalog (database) inside a database instance, holding objects like tables, views and indexes. Most vendors say catalo
+- [cmdb_ci_db_instance](tables/cmdb_ci_db_instance.md) — Database Instance: A running database engine instance (software and memory used to manipulate data). Base for Oracle, MSSQL, MySQL, Postgre
+- [cmdb_ci_db_mssql_instance](tables/cmdb_ci_db_mssql_instance.md) — MSFT SQL Instance: A Microsoft SQL Server instance.
+- [cmdb_ci_db_mysql_instance](tables/cmdb_ci_db_mysql_instance.md) — MySQL Instance: A MySQL database instance.
+- [cmdb_ci_db_ora_instance](tables/cmdb_ci_db_ora_instance.md) — Oracle Instance: An Oracle database instance discovered on UNIX or Windows.
+- [cmdb_ci_db_postgresql_instance](tables/cmdb_ci_db_postgresql_instance.md) — PostgreSQL Instance: A PostgreSQL database instance.
+- [cmdb_ci_spkg](tables/cmdb_ci_spkg.md) — Software: A generic software package definition (name, version, counts), not a running application.
+- [cmdb_ci_web_server](tables/cmdb_ci_web_server.md) — Web Server: A web server application (HTTP processing software) installed on a host, e.g. Apache or IIS. Represents the software, no
+- [cmdb_software_instance](tables/cmdb_software_instance.md) — Software Instance: One install of a software package on a server CI.
+
+### cmdb-service
+
+- [cmdb_ci_query_based_service](tables/cmdb_ci_query_based_service.md) — Dynamic CI Group: Application service populated from a CMDB group (a saved query), e.g. all web servers in Detroit.
+- [cmdb_ci_service](tables/cmdb_ci_service.md) — Service: Base service table: an IT service that supports a business process. Parent of business, technical and service-instance t
+- [cmdb_ci_service_auto](tables/cmdb_ci_service_auto.md) — Service Instance: CSDM Service Instance (formerly Application Service): a logical, monitorable representation of a deployed application st
+- [cmdb_ci_service_business](tables/cmdb_ci_service_business.md) — Business Service: CSDM Business Service: published to business users, implements business capabilities, orderable via the service catalog;
+- [cmdb_ci_service_by_tags](tables/cmdb_ci_service_by_tags.md) — Tag-based Application Service: Application service built from tags on cloud and container assets; membership has no connection mapping.
+- [cmdb_ci_service_calculated](tables/cmdb_ci_service_calculated.md) — Calculated Application Service: Dynamic application service whose members follow cmdb_rel_ci relationships automatically; legacy business services conve
+- [cmdb_ci_service_discovered](tables/cmdb_ci_service_discovered.md) — Mapped Application Service: Application service created by Service Mapping (top-down), by manual population, or by the application service API; each
+- [cmdb_ci_service_technical](tables/cmdb_ci_service_technical.md) — Technology Management Service: CSDM Technology Management Service (formerly Technical Service): provider-focused technology published to service owners
+- [service_offering](tables/service_offering.md) — Service Offering: A stratified option of a service (availability, geography, environment, pricing, support) that consumers actually pick. 
+- [svc_ci_assoc](tables/svc_ci_assoc.md) — Service CI Association: Binds an application service to a CI to record which CIs belong to the service.
+
+### cmdb-rel
+
+- [cmdb_rel_ci](tables/cmdb_rel_ci.md) — CI Relationship: One directed link between a parent CI and a child CI with a relationship type. Used for dependency, hosting and containm
+- [cmdb_rel_type](tables/cmdb_rel_type.md) — CI Relationship Type: Definition of a relationship type with a descriptor for each direction.
+
+## Queries
+
+- [queries/01-ci-ownership-and-cost-center.md](queries/01-ci-ownership-and-cost-center.md)
+- [queries/02-cost-center-rollup.md](queries/02-cost-center-rollup.md)
+- [queries/03-group-membership.md](queries/03-group-membership.md)
+- [queries/04-user-assets-and-cis.md](queries/04-user-assets-and-cis.md)
+- [queries/05-server-relationships.md](queries/05-server-relationships.md)
+- [queries/06-business-app-to-infrastructure.md](queries/06-business-app-to-infrastructure.md)
+- [queries/07-load-balancer-topology.md](queries/07-load-balancer-topology.md)
+- [queries/08-service-offerings.md](queries/08-service-offerings.md)
+- [queries/09-impact-upward-from-ci.md](queries/09-impact-upward-from-ci.md)
+- [queries/README.md](queries/README.md)

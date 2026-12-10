@@ -1,0 +1,24 @@
+{
+  "table": "cmdb_ci_service_calculated",
+  "label": "Calculated Application Service",
+  "extends": "cmdb_ci_service_auto",
+  "group": "cmdb-service",
+  "description": "Dynamic application service whose members follow cmdb_rel_ci relationships automatically; legacy business services convert into it.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/convert-bus-to-app-svc-intro.html"
+  ],
+  "notes": [
+    "Cannot be edited by adding/removing CIs directly; change relationships instead. Conversion from cmdb_ci_service is irreversible."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_rel_ci",
+      "via": "membership by relationship traversal",
+      "why": "Source of members"
+    }
+  ],
+  "columns": []
+}

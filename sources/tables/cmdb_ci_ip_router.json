@@ -1,0 +1,32 @@
+{
+  "table": "cmdb_ci_ip_router",
+  "label": "IP Router",
+  "extends": "cmdb_ci_netgear",
+  "group": "cmdb-network",
+  "description": "Network router.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+  ],
+  "notes": [
+    "Inherits can_route, can_switch from cmdb_ci_netgear. Routing rules are in dscy_route_interface and dscy_route_next_hop."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "port",
+      "label": "Port",
+      "type": "unknown",
+      "choice": false,
+      "reference": null,
+      "description": "Port value recorded by Discovery.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

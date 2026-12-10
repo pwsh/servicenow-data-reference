@@ -1,0 +1,61 @@
+{
+  "table": "cmdb_ci_lb_bigip",
+  "label": "F5 BIG-IP",
+  "extends": "cmdb_ci_lb",
+  "group": "cmdb-lb",
+  "description": "F5 BIG-IP load balancer (LTM and GTM flavours).",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerF5BIGIP.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+  ],
+  "notes": [
+    "The probes page attributes these three columns to the F5 table; assumed to be this class.",
+    "F5 clusters: cmdb_ci_cluster Hosts::Hosted on this; cluster nodes Hosted on::Hosts. GTM discovery adds DNS names (cmdb_ci_dns_name, Owns).",
+    "GTM pool names get a \"- GTM\" suffix."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "active_modules",
+      "label": "Active modules",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Active BIG-IP modules (hidden on the form by default).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "failover_mode",
+      "label": "Failover mode",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Failover mode (hidden on the form by default).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "failover_peer",
+      "label": "Failover peer",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Failover peer (hidden on the form by default).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

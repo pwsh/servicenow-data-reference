@@ -1,0 +1,51 @@
+{
+  "table": "sys_user_group_type",
+  "label": "Group Type",
+  "extends": null,
+  "group": "people",
+  "description": "Lookup of categories assignable to groups (base values include catalog, itil, survey); used by reference qualifiers to filter assignment groups.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html"
+  ],
+  "notes": [
+    "The docs pages here do not print the table name; sys_user_group_type is the target of sys_user_group.type per the task brief and platform behaviour (inferred).",
+    "task.assignment_group filters on type equals itil by default."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user_group",
+      "via": "sys_user_group.type -> this",
+      "why": "Groups using the type"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Type name, for example itil.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the type is for.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "table": "cmdb_ci_lb_radware",
+  "label": "Radware Load Balancer",
+  "extends": "cmdb_ci_lb",
+  "group": "cmdb-lb",
+  "description": "Radware (AppDirector) load balancer.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html"
+  ],
+  "notes": [
+    "Adds no columns per docs."
+  ],
+  "related_tables": [],
+  "columns": []
+}

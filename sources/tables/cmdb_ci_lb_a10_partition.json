@@ -1,0 +1,70 @@
+{
+  "table": "cmdb_ci_lb_a10_partition",
+  "label": "A10 Load Balancer Partition",
+  "extends": "cmdb_ci",
+  "group": "cmdb-lb",
+  "description": "Partition of an A10 device.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
+  ],
+  "notes": [
+    "Parent not documented; modelled under cmdb_ci. Types inferred from descriptions."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "index",
+      "label": "Index",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Partition id assigned by the admin.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "max_aflex",
+      "label": "Max aFleX",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Maximum aFleX scripts in the partition.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "admin_count",
+      "label": "Admin count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Admins assigned to the partition.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "l3v",
+      "label": "L3V",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether Layer 2/3 virtualization is enabled.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

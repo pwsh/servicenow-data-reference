@@ -1,0 +1,20 @@
+{
+  "table": "cmdb_ci_lb_netscaler",
+  "label": "Citrix NetScaler",
+  "extends": "cmdb_ci_lb",
+  "group": "cmdb-lb",
+  "description": "Citrix NetScaler load balancer, including GSLB.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html"
+  ],
+  "notes": [
+    "Adds no columns. Owns cmdb_ci_lb_interface, cmdb_ci_lb_vlan and cmdb_ci_lb_pool (service groups); services Run on it. Virtual NetScalers are only partly supported.",
+    "The Server doc misspells the class as cmdb_ci_lb_netsclaer; the correct name is cmdb_ci_lb_netscaler."
+  ],
+  "related_tables": [],
+  "columns": []
+}

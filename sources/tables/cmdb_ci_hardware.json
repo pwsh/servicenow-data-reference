@@ -1,0 +1,76 @@
+{
+  "table": "cmdb_ci_hardware",
+  "label": "Hardware",
+  "extends": "cmdb_ci",
+  "group": "cmdb-hardware",
+  "description": "Base class for physical or virtual hardware CIs such as computers, servers and network gear.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Hardware, computer and server share one identification rule.",
+    "Serial numbers: store the system serial in both serial_number and cmdb_serial_number; any other type (uuid, chassis, bios, baseboard) only in cmdb_serial_number.",
+    "Network adapters go in cmdb_ci_network_adapter (name = device such as eth0; MAC lower-case, colon separated). IP addresses go in cmdb_ci_ip_address. Link each to the hardware CI with an Owned by::Owns row in cmdb_rel_ci plus the CI reference column.",
+    "Do not rely on MAC/IP stored only on the hardware/server row; identification looks at the adapter table.",
+    "Installed software is related via cmdb_software_instance (or cmdb_sam_sw_install when SAM is active).",
+    "A Brazil Discovery note mentions a Virtual Machine Object reference on this table; its column name is not given in the docs, so it is not listed."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_serial_number",
+      "via": "cmdb_serial_number.cmdb_ci -> cmdb_ci_hardware",
+      "why": "Serial numbers by type"
+    },
+    {
+      "table": "cmdb_ci_network_adapter",
+      "via": "cmdb_ci_network_adapter.cmdb_ci -> this",
+      "why": "NICs with MAC/IP"
+    }
+  ],
+  "columns": [
+    {
+      "name": "hardware_status",
+      "label": "Hardware status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Status of the hardware (for example In Maintenance, Retired); synced to the asset.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "hardware_substatus",
+      "label": "Hardware substatus",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Secondary status; the allowed choices depend on hardware_status.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "default_gateway",
+      "label": "Default gateway",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Default gateway the computer routes through.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+      ],
+      "name_basis": "docs"
+    }
+  ],
+  "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."
+}

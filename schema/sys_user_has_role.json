@@ -1,0 +1,160 @@
+{
+ "table": "sys_user_has_role",
+ "label": "User Role",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "role",
+ "group": "people",
+ "columns": [
+  {
+   "name": "user",
+   "label": "User",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "sys_user_has_role",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Holder of the role.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html"
+   ]
+  },
+  {
+   "name": "role",
+   "label": "Role",
+   "type": "reference",
+   "reference": "sys_user_role",
+   "choice": false,
+   "defined_on": "sys_user_has_role",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "The role held.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html"
+   ]
+  },
+  {
+   "name": "inherited",
+   "label": "Inherited",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "sys_user_has_role",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "True if the grant comes from a group or containing role.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
+   ]
+  },
+  {
+   "name": "granted_by",
+   "label": "Granted by",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "sys_user_has_role",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "User who directly granted the role.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+   ]
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "choice": true,
+   "defined_on": "sys_user_has_role",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Grant state; used for time-limited roles.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html",
+  "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html",
+  "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
+ ]
+}

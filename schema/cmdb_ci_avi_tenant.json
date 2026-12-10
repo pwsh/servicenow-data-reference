@@ -1,0 +1,973 @@
+{
+ "table": "cmdb_ci_avi_tenant",
+ "label": "Avi Tenant",
+ "release": "brazil",
+ "extends": "cmdb_ci",
+ "ancestors": [
+  "cmdb_ci"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "cmdb-lb",
+ "columns": [
+  {
+   "name": "object_id",
+   "label": "Object ID",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci_avi_tenant",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Tenant id.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+   ]
+  },
+  {
+   "name": "tenant_url",
+   "label": "Tenant URL",
+   "type": "url",
+   "choice": false,
+   "defined_on": "cmdb_ci_avi_tenant",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "URL of the tenant.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+   ]
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Name of the CI; for servers this is the hostname.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "asset_tag",
+   "label": "Asset tag",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Asset or service tag of the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "serial_number",
+   "label": "Serial number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "System serial number. Other serial types belong in cmdb_serial_number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "model_number",
+   "label": "Model number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Manufacturer model number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+   ]
+  },
+  {
+   "name": "model_id",
+   "label": "Model ID",
+   "type": "reference",
+   "reference": "cmdb_model",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Product model of the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "manufacturer",
+   "label": "Manufacturer",
+   "type": "reference",
+   "reference": "core_company",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Company that makes the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "vendor",
+   "label": "Vendor",
+   "type": "reference",
+   "reference": "core_company",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Company the CI was acquired from.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "company",
+   "label": "Company",
+   "type": "reference",
+   "reference": "core_company",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Company the CI belongs to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "owned_by",
+   "label": "Owned by",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "User who owns the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "managed_by",
+   "label": "Managed by",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "User who manages the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "assigned_to",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "User the CI is assigned to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "supported_by",
+   "label": "Supported by",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "User who supports the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "support_group",
+   "label": "Support group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Group that supports the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+   ]
+  },
+  {
+   "name": "assignment_group",
+   "label": "Approval group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Group used for approvals / default task assignment (docs label it Approval Group).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "change_control",
+   "label": "Change group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Group that handles changes to the CI (docs label: Change Group).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "cost_center",
+   "label": "Cost center",
+   "type": "reference",
+   "reference": "cmn_cost_center",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Cost center charged for the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "department",
+   "label": "Department",
+   "type": "reference",
+   "reference": "cmn_department",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Department that uses the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "location",
+   "label": "Location",
+   "type": "reference",
+   "reference": "cmn_location",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Physical location of the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "asset",
+   "label": "Asset",
+   "type": "reference",
+   "reference": "alm_asset",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Linked asset record; kept in sync with the CI unless skip_sync is set.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "maintenance_schedule",
+   "label": "Maintenance schedule",
+   "type": "reference",
+   "reference": "cmn_schedule",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Schedule of maintenance windows for the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "schedule",
+   "label": "Schedule",
+   "type": "reference",
+   "reference": "cmn_schedule",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Schedule used for normal processing.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "install_status",
+   "label": "Status",
+   "type": "integer",
+   "choice": true,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Install/lifecycle status (for example installed, retired, absent). Service Mapping ignores hosts with status absent (100).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html"
+   ]
+  },
+  {
+   "name": "operational_status",
+   "label": "Operational status",
+   "type": "integer",
+   "choice": true,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Current operational state; 1 means Operational. Service Mapping ignores hosts that are not 1.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html"
+   ]
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "string",
+   "choice": true,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Category of the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "subcategory",
+   "label": "Subcategory",
+   "type": "string",
+   "choice": true,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Subcategory of the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "short_description",
+   "label": "Description",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Short free-text description (Discovery often stores the uname/process description here).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+   ]
+  },
+  {
+   "name": "comments",
+   "label": "Comments",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Free-text comments.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "attributes",
+   "label": "Attributes",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Free-text notes about how the CI attributes are used.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "ip_address",
+   "label": "IP address",
+   "type": "ip_addr",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Primary IP address of the CI. Per-interface addresses live in cmdb_ci_ip_address / cmdb_ci_network_adapter.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+   ]
+  },
+  {
+   "name": "mac_address",
+   "label": "MAC address",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "MAC address of the CI. For computers/servers use cmdb_ci_network_adapter instead.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "fqdn",
+   "label": "Fully qualified domain name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Fully qualified domain name.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+   ]
+  },
+  {
+   "name": "dns_domain",
+   "label": "DNS domain",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "DNS domain the CI belongs to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+   ]
+  },
+  {
+   "name": "discovery_source",
+   "label": "Discovery source",
+   "type": "string",
+   "choice": true,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Most trusted source that discovered/populated the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "first_discovered",
+   "label": "First discovered",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "When the CI was first discovered.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "last_discovered",
+   "label": "Most recent discovery",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "When the CI was last discovered; used for staleness.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+   ]
+  },
+  {
+   "name": "correlation_id",
+   "label": "Correlation ID",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "ID of the CI in another data source.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+   ]
+  },
+  {
+   "name": "start_date",
+   "label": "Start date",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "When the CI was last started (Discovery fills it from uptime).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
+   ]
+  },
+  {
+   "name": "install_date",
+   "label": "Installed",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "When the CI was installed.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "assigned",
+   "label": "Assigned",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "When the CI was assigned to the user.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "checked_in",
+   "label": "Checked in",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "When the CI was checked in.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "checked_out",
+   "label": "Checked out",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "When the CI was checked out.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "due",
+   "label": "Due",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Date the CI is due back.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "due_in",
+   "label": "Due in",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Textual description of when the CI is due.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "order_date",
+   "label": "Ordered",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "When the CI was ordered.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "delivery_date",
+   "label": "Order received",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "When the ordered CI was received.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "purchase_date",
+   "label": "Purchased",
+   "type": "glide_date",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Purchase date.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "warranty_expiration",
+   "label": "Warranty expiration",
+   "type": "glide_date",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Date the warranty ends.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "cost",
+   "label": "Cost",
+   "type": "currency",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Cost in the currency given by cost_cc.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "cost_cc",
+   "label": "Cost currency",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Currency code for cost.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "gl_account",
+   "label": "GL account",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "General ledger account.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "po_number",
+   "label": "PO number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Purchase order number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "invoice_number",
+   "label": "Invoice number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Invoice number for the purchase.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "lease_id",
+   "label": "Lease contract",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Lease contract number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "justification",
+   "label": "Justification",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Why the CI exists.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "fault_count",
+   "label": "Fault count",
+   "type": "integer",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Number of faults recorded against the CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "can_print",
+   "label": "Can print",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Whether the CI can print.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "monitor",
+   "label": "Monitor",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Whether the CI is monitored.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "skip_sync",
+   "label": "Skip sync",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "If true, asset/CI synchronisation is skipped.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "unverified",
+   "label": "Requires verification",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Flags CIs that need verification.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+   ]
+  },
+  {
+   "name": "duplicate_of",
+   "label": "Duplicate of",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Points at the CI this record duplicates (used by duplicate remediation)."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+ ]
+}

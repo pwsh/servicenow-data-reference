@@ -1,0 +1,60 @@
+{
+  "table": "cmdb_rel_type",
+  "label": "CI Relationship Type",
+  "extends": null,
+  "group": "cmdb-rel",
+  "description": "Definition of a relationship type with a descriptor for each direction.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html"
+  ],
+  "notes": [
+    "name has the form 'parent_descriptor::child_descriptor', e.g. 'Runs on::Runs' or 'Depends on::Used by'. Some docs write ' :: ' with spaces.",
+    "parent_descriptor is the phrase from the parent's perspective; child_descriptor from the child's.",
+    "Suggested types per class live in cmdb_rel_type_suggest; governance rules restrict valid combinations."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_rel_ci",
+      "via": "cmdb_rel_ci.type -> this",
+      "why": "Relationships using the type"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "reference": null,
+      "description": "Combined descriptor name, 'parent_descriptor::child_descriptor'.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "parent_descriptor",
+      "label": "Parent descriptor",
+      "type": "string",
+      "reference": null,
+      "description": "Wording read from parent to child.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "child_descriptor",
+      "label": "Child descriptor",
+      "type": "string",
+      "reference": null,
+      "description": "Wording read from child to parent.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

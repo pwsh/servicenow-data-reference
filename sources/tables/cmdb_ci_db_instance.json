@@ -1,0 +1,52 @@
+{
+  "table": "cmdb_ci_db_instance",
+  "label": "Database Instance",
+  "extends": "cmdb_ci_appl",
+  "group": "cmdb-app",
+  "description": "A running database engine instance (software and memory used to manipulate data). Base for Oracle, MSSQL, MySQL, PostgreSQL, DB2 and other instances.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DatabaseCatalogs.html"
+  ],
+  "notes": [
+    "Query the product subclass for product-specific fields. Instances link to hosts via 'Runs on::Runs' (PostgreSQL) or 'Hosted on::Hosts' for virtual hosts (Oracle).",
+    "A catalog (database) of an instance lives in cmdb_ci_db_catalog or product catalog subclasses; MSSQL databases are in cmdb_ci_db_mssql_database.",
+    "For 'database servers in an application service', traverse cmdb_rel_ci from the service instance (Depends on::Used by) rather than assuming a direct column."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_db_catalog",
+      "via": "catalog.instance -> this",
+      "why": "Databases in the instance"
+    },
+    {
+      "table": "cmdb_ci_server",
+      "via": "cmdb_rel_ci parent=this, child=server",
+      "why": "Host"
+    }
+  ],
+  "columns": [
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "reference": null,
+      "description": "Database product type label.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "reference": null,
+      "description": "Database version.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

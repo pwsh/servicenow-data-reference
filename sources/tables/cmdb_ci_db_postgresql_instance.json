@@ -1,0 +1,43 @@
+{
+  "table": "cmdb_ci_db_postgresql_instance",
+  "label": "PostgreSQL Instance",
+  "extends": "cmdb_ci_db_instance",
+  "group": "cmdb-app",
+  "description": "A PostgreSQL database instance.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html"
+  ],
+  "notes": [
+    "Relationship: instance 'Runs on::Runs' windows or linux server."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "data_dir",
+      "label": "Data directory",
+      "type": "string",
+      "reference": null,
+      "description": "Data directory from the process command line.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "postgres_conf",
+      "label": "Config file",
+      "type": "string",
+      "reference": null,
+      "description": "Path to postgresql.conf.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

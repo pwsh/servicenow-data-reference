@@ -1,0 +1,101 @@
+{
+  "table": "cmdb_model_category",
+  "label": "Model Category",
+  "extends": null,
+  "group": "asset",
+  "description": "Maps a model grouping to the CI class, asset class and model class its records use; also links Asset, CI and Install Base Item for sync.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-asset-classes.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/cmdb-asset-CI-IBI-sync-options.html"
+  ],
+  "notes": [
+    "Two tiers: nine seeded top-level parents and child categories carrying class mappings. Add only custom children; new top-level parents are unsupported.",
+    "Several categories may share a model/asset class; a CI class can belong to only one category (optional).",
+    "Docs examples (category -> CI class / asset class / model class): Vehicle -> cmdb_ci_vehicle / sn_ent_transportation_asset / sn_ent_transportation_model; HVAC -> cmdb_ci_hvac / sn_ent_facility_asset / sn_ent_facility_model.",
+    "Column names are not in the docs; names derive from labels (inferred). Table name cmdb_model_category comes from the brief."
+  ],
+  "related_tables": [
+    {
+      "table": "alm_asset",
+      "via": "alm_asset.model_category -> this",
+      "why": "Assets"
+    },
+    {
+      "table": "cmdb_model",
+      "via": "cmdb_model.cmdb_model_category -> this",
+      "why": "Models"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Category name.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "cmdb_ci_class",
+      "label": "CMDB CI class",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "CI class for this category (optional).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "asset_class",
+      "label": "Asset class",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table storing assets of this category.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "model_class",
+      "label": "Model class",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table storing models of this category.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model_category",
+      "description": "Parent model category.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

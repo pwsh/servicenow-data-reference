@@ -1,0 +1,17 @@
+{
+  "table": "cmdb_ci_lb_cisco_csm",
+  "label": "Cisco CSM",
+  "extends": "cmdb_ci_lb",
+  "group": "cmdb-lb",
+  "description": "Cisco CSM load balancer.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Adds no columns per docs."
+  ],
+  "related_tables": [],
+  "columns": []
+}

@@ -1,0 +1,26 @@
+{
+  "table": "cmdb_ci_query_based_service",
+  "label": "Dynamic CI Group",
+  "extends": "cmdb_ci_service_auto",
+  "group": "cmdb-service",
+  "description": "Application service populated from a CMDB group (a saved query), e.g. all web servers in Detroit.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html"
+  ],
+  "notes": [
+    "Classification is Application Service if made with the application service wizard, Technical Service if made in legacy Event Management or Service Mapping UIs.",
+    "Used as a group CI on incident, problem and change. No map view."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_service_technical",
+      "via": "offering Contains::Contained by group",
+      "why": "Technology offerings"
+    }
+  ],
+  "columns": []
+}

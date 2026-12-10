@@ -1,0 +1,744 @@
+[
+ {
+  "from_table": "alm_asset",
+  "column": "parent",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "stockroom",
+  "to_table": "alm_stockroom",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "business_unit",
+  "column": "parent",
+  "to_table": "business_unit",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "business_unit",
+  "to_table": "business_unit",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "duplicate_of",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_ci_network_adapter",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_rel_ci",
+  "column": "child",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_rel_ci",
+  "column": "parent",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "svc_ci_assoc",
+  "column": "ci_id",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "platform_host",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_ci_db_catalog",
+  "column": "instance",
+  "to_table": "cmdb_ci_db_instance",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_serial_number",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci_hardware",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_lb_interface",
+  "column": "load_balancer",
+  "to_table": "cmdb_ci_lb",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_lb_pool",
+  "column": "load_balancer",
+  "to_table": "cmdb_ci_lb",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_lb_pool_member",
+  "column": "load_balancer",
+  "to_table": "cmdb_ci_lb",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_lb_service",
+  "column": "load_balancer",
+  "to_table": "cmdb_ci_lb",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_lb_vlan",
+  "column": "load_balancer",
+  "to_table": "cmdb_ci_lb",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_lb_pool_member",
+  "column": "pool",
+  "to_table": "cmdb_ci_lb_pool",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_lb_service",
+  "column": "pool",
+  "to_table": "cmdb_ci_lb_pool",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_ip_address",
+  "column": "nic",
+  "to_table": "cmdb_ci_network_adapter",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_server",
+  "column": "disaster_backup",
+  "to_table": "cmdb_ci_server",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_software_instance",
+  "column": "installed_on",
+  "to_table": "cmdb_ci_server",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "service_offering",
+  "column": "parent",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "svc_ci_assoc",
+  "column": "service_id",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_software_instance",
+  "column": "software",
+  "to_table": "cmdb_ci_spkg",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "model",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "model_id",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "model_category",
+  "to_table": "cmdb_model_category",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_model",
+  "column": "cmdb_model_category",
+  "to_table": "cmdb_model_category",
+  "type": "glide_list",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_model_category",
+  "column": "parent",
+  "to_table": "cmdb_model_category",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_rel_ci",
+  "column": "type",
+  "to_table": "cmdb_rel_type",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "building",
+  "to_table": "cmn_building",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "cost_center",
+  "to_table": "cmn_cost_center",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "cost_center",
+  "to_table": "cmn_cost_center",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmn_cost_center",
+  "column": "parent",
+  "to_table": "cmn_cost_center",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "cmn_department",
+  "column": "cost_center",
+  "to_table": "cmn_cost_center",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "cost_center",
+  "to_table": "cmn_cost_center",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user_group",
+  "column": "cost_center",
+  "to_table": "cmn_cost_center",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmn_department",
+  "column": "parent",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "depreciation",
+  "to_table": "cmn_depreciation",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmn_cost_center",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "cmn_location",
+  "column": "parent",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "maintenance_schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "business_unit",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "manufacturer",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "support_vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_ci_computer",
+  "column": "cpu_manufacturer",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_model",
+  "column": "manufacturer",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmn_department",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmn_location",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "core_company",
+  "column": "parent",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "ldap_server",
+  "to_table": "ldap_server_config",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "request_line",
+  "to_table": "sc_req_item",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "sys_db_object",
+  "column": "super_class",
+  "to_table": "sys_db_object",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sys_dictionary",
+  "column": "reference",
+  "to_table": "sys_db_object",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sys_dictionary",
+  "column": "internal_type",
+  "to_table": "sys_glide_object",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "managed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "owned_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "reserved_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "supported_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "business_unit",
+  "column": "bu_head",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "managed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "owned_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "supported_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_model",
+  "column": "owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmn_cost_center",
+  "column": "manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "cmn_department",
+  "column": "dept_head",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmn_department",
+  "column": "primary_contact",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmn_location",
+  "column": "contact",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "core_company",
+  "column": "contact",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user_grmember",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user_group",
+  "column": "default_assignee",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user_group",
+  "column": "manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "sys_user_has_role",
+  "column": "granted_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sys_user_has_role",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "support_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "assignment_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "change_control",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "cmdb_ci",
+  "column": "support_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "sys_group_has_role",
+  "column": "group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sys_user_grmember",
+  "column": "group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sys_user_group",
+  "column": "parent",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "sys_user_group",
+  "column": "type",
+  "to_table": "sys_user_group_type",
+  "type": "glide_list",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "sys_group_has_role",
+  "column": "role",
+  "to_table": "sys_user_role",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sys_user_has_role",
+  "column": "role",
+  "to_table": "sys_user_role",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sys_user_role",
+  "column": "assignable_by",
+  "to_table": "sys_user_role",
+  "type": "reference",
+  "confidence": "inferred"
+ }
+]

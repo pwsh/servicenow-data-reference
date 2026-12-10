@@ -1,0 +1,19 @@
+{
+  "table": "cmdb_ci_unix_server",
+  "label": "UNIX Server",
+  "extends": "cmdb_ci_server",
+  "group": "cmdb-hardware",
+  "description": "Server running a Unix operating system.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Adds no columns of its own (docs: reference classes do not add attributes); use the Server/Computer columns."
+  ],
+  "related_tables": [],
+  "columns": [],
+  "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."
+}

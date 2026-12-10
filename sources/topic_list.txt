@@ -1,0 +1,280 @@
+# == Platform concepts ==
+platadm	/r/platform-administration/table-administration-and-data-management/c_TableAdministration.html  # Table admin
+platadm	/r/platform-administration/table-administration-and-data-management/exploring-table-administration.html  # Exploring tables
+platadm	/r/platform-administration/table-administration-and-data-management/c_DataDictionaryTables.html  # Data dictionary tables
+platadm	/r/platform-administration/table-administration-and-data-management/c_SystemDictionary.html  # System dictionary
+platadm	/r/platform-administration/table-administration-and-data-management/table-extension-and-classes.html  # Table extension and classes
+platadm	/r/platform-administration/table-administration-and-data-management/table-relationships.html  # Table relationships
+platadm	/r/platform-administration/table-administration-and-data-management/storage-aliases.html  # Storage aliases
+platadm	/r/platform-administration/table-administration-and-data-management/c_TaskTableFlattening.html  # Table flattening
+platadm	/r/platform-administration/table-administration-and-data-management/t_TableHierarchyAndTheExtModel.html  # View table extension model
+platadm	/r/platform-administration/table-administration-and-data-management/c_SchemaMapForTables.html  # View table refs and extensions
+platadm	/r/platform-administration/table-administration-and-data-management/c_ViewTheSchemaMap.html  # Analyzing table relationships
+platadm	/r/platform-administration/table-administration-and-data-management/r_GlobalDefaultFields.html  # Global default fields
+platadm	/r/platform-administration/table-administration-and-data-management/t_CreateATable.html  # Create a table
+platadm	/r/platform-administration/table-administration-and-data-management/c_DictionaryAttributes.html  # Dictionary attributes
+platadm	/r/platform-administration/table-administration-and-data-management/r_DictionaryEntryForm.html  # Dictionary entry form
+platadm	/r/platform-administration/table-administration-and-data-management/t_ModifyADictionaryEntryFromAForm.html  # Modify dictionary entries
+platadm	/r/platform-administration/table-administration-and-data-management/c_DictionaryOverrides.html  # Dictionary overrides
+platadm	/r/platform-administration/table-administration-and-data-management/c_DatabaseViews.html  # Work with database views
+platadm	/r/platform-administration/table-administration-and-data-management/c_CreatingDatabaseViews.html  # Joining tables
+platadm	/r/platform-administration/table-administration-and-data-management/example-left-join-db-view.html  # Adding a left join
+platadm	/r/platform-administration/table-administration-and-data-management/r_DatabaseViewsInTheBaseSystem.html  # Database views in base system
+platadm	/r/platform-administration/table-administration-and-data-management/c_TaskTable.html  # Working with Task table
+platadm	/r/platform-administration/table-administration-and-data-management/task-table-structure.html  # Task table structure
+platadm	/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html  # Important fields
+platadm	/r/platform-administration/table-administration-and-data-management/r_RefDefaultManyToManyRels.html  # Reference default many-to-many relationships
+platadm	/r/platform-administration/table-administration-and-data-management/c_AutomaticMatchingOfDisplayValues.html  # Automatic matching of display values
+platadm	/r/platform-administration/table-administration-and-data-management/query-parameters-display-value.html  # Query parameters for display value and header
+platadm	/r/platform-administration/table-administration-and-data-management/system-properties-display-value-header.html  # System properties for display value and header
+platadm	/r/platform-administration/c_UniqueRecordIdentifier.html  # Unique record identifier (sys_id)
+platadm	/r/platform-administration/r_FieldTypes.html  # Reference
+platadm	/r/platform-administration/r_ValidDataTypeChanges.html  # Dictionary entry data types
+platadm	/r/platform-administration/c_ReferenceField.html  # Reference field type
+platadm	/r/platform-administration/c_DisplayValues.html  # Display values
+platadm	/r/platform-administration/t_SelectTheDisplayValue.html  # Select a field as the table display value
+platadm	/r/platform-administration/t_DefineTheReferenceKey.html  # Define the reference key
+platadm	/r/platform-administration/t_CascadeDeleteRules.html  # Configure cascade delete rules
+platadm	/r/platform-administration/c_ReferenceQualifiers.html  # Reference qualifiers
+platadm	/r/platform-administration/c_ChoiceLists.html  # Choice list field type
+platadm	/r/platform-administration/c_DetermValsAssocWChoicesScripting.html  # Values to associate with choice labels for scripting
+platadm	/r/platform-administration/c_IntValsForDfltChoiceList.html  # Integer values for default choice lists
+platadm	/r/platform-administration/t_ViewChoiceListDefinitions.html  # View choice list definitions
+platadm	/r/platform-administration/condition-field-types.html  # Condition field types
+platadm	/r/platform-administration/r_DatabaseFieldTypes.html  # Database field type
+platadm	/r/platform-administration/t_CreatingADocumentIDField.html  # Document ID field
+platadm	/r/platform-administration/r-IPAddressFieldType.html  # IP address field type
+platadm	/r/platform-administration/c_JournalFields.html  # Journal field type
+platadm	/r/platform-administration/platform-support-functions.html  # Function field
+platadm	/r/platform-administration/name-value-pair-scripting.html  # Name-value pairs field type
+platadm	/r/platform-administration/c_UsePhoneNumberFields.html  # Phone number field type
+platadm	/r/platform-administration/c_CreatingAPercentCompleteField.html  # Percent complete field type
+platadm	/r/platform-administration/geo-point-field-type.html  # Geo point field type
+platadm	/r/platform-administration/dynamic-attribute-store-field-type.html  # Dynamic attribute store field type
+platadm	/r/platform-administration/c_WikiFields.html  # Wiki field type
+platadm	/r/platform-administration/t_UsingImageFields.html  # Image field type
+platadm	/r/platform-administration/markdown-field-type.html  # Markdown field type
+platadm	/r/platform-administration/currency-administration/currency.html  # Currency administration
+platadm	/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html  # Standard currency fields
+
+# == CMDB core ==
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html  # CMDB tables descriptions
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/cmdb-hierarchy.html  # CMDB hierarchy
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_ConfigurationManagementDatabase.html  # CMDB schema model
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html  # Configuration Item [cmdb_ci] class
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html  # Hardware [cmdb_ci_hardware] class
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html  # Computer [cmdb_ci_computer] class
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/class-server.html  # Server [cmdb_ci_server] class
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/class-vmware.html  # VMware vCenter Object [cmdb_ci_vcenter_object] class
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/class-cloud.html  # Cloud class
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/cnfig-mgmt-and-cmdb.html  # Overview
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_CMDBClassifications.html  # CMDB classifications and class dependency
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/r_CMDBRecordTypes.html  # CMDB record types
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/cmdb-ci-class-model-list-of-classes.html  # List of classes added by the CMDB CI Class Models app
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_BaselineCMDB.html  # Baseline CMDB
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/ci-class-manager-landing-page.html  # CI Class Manager
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/principal-class-filter.html  # Principal Class
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/cmdb-sa-principal-class.html  # About principal classes
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/manage-dependent-ci.html  # Dependent CIs management
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/t_ViewTableDefinitions.html  # View and edit class definitions and metadata
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/t_CreateCIType.html  # Create a CI class
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/t_ManuallyReclassifyCI.html  # Reclassify a CI
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html  # CI relationships in the CMDB
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html  # Suggested class relationships
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/relationship-governance.html  # Relationship governance rules
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_RelationQualifier.html  # Relation qualifier
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationshipSecurity.html  # CI relationship security
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_CMDBIdentifyandReconcile.html  # CMDB Identification and Reconciliation (IRE)
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/exploring-ire.html  # Explore
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_CompsandProcessIDandReconcil.html  # Components and process of Identification and Reconciliation
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/ire.html  # Identification and Reconciliation Engine (IRE)
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_IdentificationRules.html  # Identification rules
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/r_ReconciliationRulesPrinciples.html  # Reconciliation rules
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/c_ServiceRulesMetadata.html  # CMDB dependent relationship rules
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/id-detect-dup-ci.html  # Detecting duplicate CIs
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/ire-support-non-cmdb-tables.html  # IRE support for non-CMDB tables
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/configuration-identifiers-framework.html  # Configuration identifiers framework
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/cmdb-ci-lifecycle-mgmt.html  # CMDB CI Lifecycle Management (legacy)
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/tbls-instld-ci-lifecycle-mgmt.html  # Components installed by CI Lifecycle Management
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/life-cycle-rules.html  # Retirement definitions
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/application-services.html  # Service instances (Application services)
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/populate-app-service-dynamic-group.html  # Dynamic CI Group
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/modify-req-fields-appservice.html  # Modify required attributes and relationships
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/convert-bus-to-app-svc-intro.html  # Convert business services to application services
+platcap	/r/servicenow-platform/configuration-management-database-cmdb/components-installed-app-services.html  # Components installed with application services
+
+# == CMDB CI class models (extension classes) ==
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models.html  # CMDB CI class models
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html  # Avi load balancer
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-vmware-nsx.html  # VMware NSX load balancer
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-network-inventory.html  # Network Inventory classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-dns-rr.html  # DNS resource classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-fw.html  # Firewall extension classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-kubernetes.html  # Kubernetes extension classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-api.html  # API extension classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-extend.html  # Class extensions for integrations
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-tls.html  # TLS extension classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-nutanix.html  # Nutanix classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-openstack.html  # OpenStack classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-redhat-rhv.html  # RHV VDSM classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-ibm-hmc.html  # IBM HMC classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-cassandra.html  # Cassandra
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-byol-aws-rds.html  # BYOL model of RDS
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-iot.html  # IoT extension classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-operation-technology.html  # OT extension classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-kong.html  # Kong extension classes
+platcap	/r/servicenow-platform/cmdb-ci-class-models/cmdb-network-ids-nids-ci-extension-class.html  # NIDS CI class
+
+# == CSDM (business app, application service, service offering, technical service) ==
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html  # Common Service Data Model (CSDM)
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html  # CSDM data domains
+platcap	/r/servicenow-platform/common-service-data-model-csdm/foundation-domain.html  # Foundation domain
+platcap	/r/servicenow-platform/common-service-data-model-csdm/ideation-strategy-domain.html  # Ideation & Strategy domain
+platcap	/r/servicenow-platform/common-service-data-model-csdm/design-domain.html  # Design & Planning domain
+platcap	/r/servicenow-platform/common-service-data-model-csdm/build-domain.html  # Build & Integration domain
+platcap	/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html  # Service Delivery domain
+platcap	/r/servicenow-platform/common-service-data-model-csdm/sell-consume-domain.html  # Service Consumption domain
+platcap	/r/servicenow-platform/common-service-data-model-csdm/manage-business-services-domain.html  # Manage Portfolio domain
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-to-cmdb-mapping.html  # Mapping data to CMDB tables
+platcap	/r/servicenow-platform/common-service-data-model-csdm/ci-relationships.html  # CI relationships
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-term-definitions.html  # CSDM glossary
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-dynamic-ci-groups-by-service.html  # Dynamic CI group and service type
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-data-synchronize.html  # Group assignment attributes
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cycle-standard-values.html  # Synchronize life cycle
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecycle-map-csdm-to-asset.html  # Asset status values aligned to CSDM life cycle values
+platcap	/r/servicenow-platform/common-service-data-model-csdm/cmdb-asset-CI-IBI-sync-options.html  # Synchronizing life-cycle values
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecy-tables-tang-physical.html  # Tangible/physical tables
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecy-tables-intang-logical.html  # Intangible/logical tables
+platcap	/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecycle-status-auto-updated.html  # Legacy status values
+platcap	/r/servicenow-platform/common-service-data-model-csdm/use-cases.html  # Apply CSDM guidelines
+appportman	/r/application-portfolio-management/eaw-manage-business-applications.html  # Exploring business applications
+appportman	/r/application-portfolio-management/eaw-manage-application-services.html  # Exploring application services
+appportman	/r/application-portfolio-management/eaw-business-application-form.html  # Business application form
+appportman	/r/application-portfolio-management/eaw-app-service-form.html  # Application service form
+
+# == ITOM: load balancers, IP, network, servers, applications, databases ==
+itom	/r/it-operations-management/itom-visibility/c_LoadBalancers.html  # Load balancers
+itom	/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html  # Load balancer fields and probes
+itom	/r/it-operations-management/itom-visibility/c_LoadBalancerF5BIGIP.html  # F5 BIG-IP
+itom	/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html  # Citrix NetScaler
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html  # A10
+itom	/r/it-operations-management/itom-visibility/c_LoadBalancerNGINX.html  # NGINX
+itom	/r/it-operations-management/itom-visibility/c_LoadBalancerHAProxy.html  # HAProxy using probes
+itom	/r/it-operations-management/itom-visibility/alteon-load-balancer-discovery.html  # Radware Alteon
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/aws-application-network-lb-pattern.html  # AWS Application and Network LB
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/aws-classic-lb-pattern.html  # AWS Classic LB
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-pool-pattern.html  # AWS LB Pool
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-pool-member-pattern.html  # AWS LB Pool Member
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-service-pattern.html  # AWS LB Service
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/azure-application-lb-pattern.html  # Azure Application LB
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/azure-classic-load-balancer-pattern.html  # Azure Classic Load Balancer
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html  # GCP Load Balancer
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html  # Avi Vantage load balancer
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html  # VMware NSX load balancer
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/haproxy-lb-discovery-pattern.html  # HAProxy load balancer
+itom	/r/it-operations-management/itom-visibility/data-collected-by-itom-visibility.html  # Data collected by ITOM Visibility
+itom	/r/it-operations-management/itom-visibility/c_Computers.html  # Operating systems discovery
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html  # Windows
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html  # Linux
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoSolarisComputers.html  # Solaris
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoAIXComputers.html  # AIX server
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoHPUXComputers.html  # HP-UX
+itom	/r/it-operations-management/itom-visibility/zOS-discovery.html  # z/OS
+itom	/r/it-operations-management/itom-visibility/c_DiscoveryForVMwareVCenter.html  # Discovery for VMware vCenter
+itom	/r/it-operations-management/itom-visibility/c_VMwareVirtualMachines.html  # Discovery for VMware virtual machines
+itom	/r/it-operations-management/itom-visibility/r_DiscoveryForHyperV.html  # Hyper-V
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html  # Azure virtual machine
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/oracle-vm-pattern.html  # OCI virtual machine
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/alibaba-virtual-machine.html  # Alibaba Cloud virtual machines
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/aws-ip-address-pattern.html  # AWS IP Address
+itom	/r/it-operations-management/itom-visibility/c_NetworkDevices.html  # Network device discovery
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoIPAddress.html  # IP address
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoIPNetworks.html  # IP network
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html  # Network switch and router
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoNetworkPrinters.html  # Network printer
+itom	/r/it-operations-management/itom-visibility/c_Layer2Discovery.html  # Layer 2 connection
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoTCPConnections.html  # TCP connection
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoServicesAndDaemons.html  # IP service and daemon
+itom	/r/it-operations-management/itom-visibility/set-network-adapter-preferred-ip.html  # Set preferred IP version for network adapters
+itom	/r/it-operations-management/itom-visibility/omit-adapter-secondary-ip-linux.html  # Omit network adapter secondary IP addresses
+itom	/r/it-operations-management/discovery/r_SerialNumberTypes.html  # Serial number types for identification
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/populate-owned-by-field-ip-address.html  # Reference the main CI on discovered IP addresses
+itom	/r/it-operations-management/itom-visibility/c_Software.html  # Software discovery
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html  # Apache web server
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html  # Microsoft IIS server
+itom	/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html  # Tomcat server
+itom	/r/it-operations-management/itom-visibility/c_NGINXWebServerDiscovery.html  # NGINX web server
+itom	/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html  # WebLogic application server
+itom	/r/it-operations-management/itom-visibility/c_DataCollDiscoWebSphereServers.html  # IBM WebSphere server using probes
+itom	/r/it-operations-management/itom-visibility/c_DataCollDiscoJBossServers.html  # Red Hat JBoss server
+itom	/r/it-operations-management/itom-visibility/database-discovery.html  # Database discovery
+itom	/r/it-operations-management/itom-visibility/c_DatabaseCatalogs.html  # Database catalog
+itom	/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html  # Oracle database
+itom	/r/it-operations-management/itom-visibility/mssql-data-collected-pattern.html  # Microsoft SQL Server and Cluster
+itom	/r/it-operations-management/itom-visibility/c_MySQLDiscovery.html  # MySQL
+itom	/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html  # PostgreSQL
+itom	/r/it-operations-management/discovery-and-service-mapping-patterns/t_CreateCITypeForSM.html  # Create CI types for Service Mapping and Discovery
+
+# == People / org / groups / roles ==
+platadm	/r/platform-administration/user-administration/c_UserAdministration.html  # User administration
+platadm	/r/platform-administration/user-administration/user.html  # User record
+platadm	/r/platform-administration/user-administration/using-user-administration.html  # Creating users, companies, departments
+platadm	/r/platform-administration/user-administration/t_AddANewCompany.html  # Add company
+platadm	/r/platform-administration/user-administration/c_NormalizationOverview.html  # Normalization data services
+platadm	/r/platform-administration/user-administration/r_NormalizedCompanyNames.html  # Normalized company names table
+platadm	/r/platform-administration/user-administration/r_NormalizedMappings.html  # Normalized Mappings table
+platadm	/r/platform-administration/user-administration/enhanced-nds-for-duplicate-records.html  # Duplicate company names in extension tables
+platadm	/r/platform-administration/user-administration/t_AddANewDepartment.html  # Add a department
+platadm	/r/platform-administration/user-administration/ua-creating-groups.html  # Creating groups
+platadm	/r/platform-administration/user-administration/t_CreateAGroup.html  # Create a user group
+platadm	/r/platform-administration/user-administration/t_AddAUserToAGroup.html  # Add a user to a group
+platadm	/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html  # Configure assignment group types
+platadm	/r/platform-administration/user-administration/ua-creating-roles.html  # Managing roles
+platadm	/r/platform-administration/user-administration/t_AddARoleToAnExistingRole.html  # Add role to existing role
+platadm	/r/platform-administration/user-administration/t_AssignRoleToGroup.html  # Assign a group role
+cbs	/r/core-business-suite/activate-cbs-bu-version.html  # Enable Core Business Suite Foundation business units
+appportman	/r/application-portfolio-management/eaw-business-units.html  # Exploring business units
+appportman	/r/application-portfolio-management/eaw-departments.html  # Exploring departments
+appportman	/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html  # Create a business unit form
+appportman	/r/application-portfolio-management/eaw-create-new-department-form.html  # Create department form
+itam	/r/it-asset-management/asset-management/configure-a-cost-center-spend-limit.html  # Configure a cost center or department spend limit
+
+# == Asset <-> CI, models, model categories ==
+itam	/r/it-asset-management/asset-management/c_ManagingAssets.html  # Asset and CI management
+itam	/r/it-asset-management/asset-management/work-with-asset-ci.html  # Work with Asset and CI
+itam	/r/it-asset-management/asset-management/t_CreateAssetandCIFieldsMapping.html  # Map asset and CI fields
+itam	/r/it-asset-management/asset-management/t_CreateAssetandCIInstallStatusMapping.html  # Map asset state and CI install status
+itam	/r/it-asset-management/asset-management/t_CreateAssetandCIHardwareStatusMapping.html  # Map asset state and CI hardware status
+itam	/r/it-asset-management/asset-management/c_AssetClasses.html  # Manage various assets through asset classes
+itam	/r/it-asset-management/hardware-asset-management/asset-record-fields.html  # Asset record fields
+itam	/r/it-asset-management/hardware-asset-management/hardware-model-fields.html  # Hardware model details
+itam	/r/it-asset-management/hardware-asset-management/consumable-model-fields.html  # Consumable model fields
+itam	/r/it-asset-management/hardware-asset-management/hardware-normalization.html  # Hardware Model Normalization
+itam	/r/it-asset-management/enterprise-asset-management/eam-data-model.html  # Enterprise Asset Management data model
+itam	/r/it-asset-management/enterprise-asset-management/model-hierarchy.html  # Model categories
+itam	/r/it-asset-management/enterprise-asset-management/enterprise-model-asset-classes.html  # Enterprise model and asset classes
+itam	/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html  # Enterprise model categories and corresponding classes
+itam	/r/it-asset-management/enterprise-asset-management/eam-model-fields.html  # Model fields for Enterprise Asset Management
+itam	/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html  # Asset fields for enterprise assets
+itam	/r/it-asset-management/enterprise-asset-management/asset-ci-sync-ot-assets.html  # Asset and CI sync for OT assets
+
+# == Localization (concept/reference only) ==
+platadm	/r/platform-administration/system-localization/translation-and-localization.html  # Translation and localization
+platadm	/r/platform-administration/system-localization/r_TranslationTables.html  # Translation tables
+platadm	/r/platform-administration/system-localization/r_LanguagesTable.html  # Languages table
+platadm	/r/platform-administration/system-localization/r_ChoicesTable.html  # Choice table
+platadm	/r/platform-administration/system-localization/r_TranslatedNameFieldTable.html  # Translated Name / Field table
+platadm	/r/platform-administration/system-localization/r_FieldLabelTable.html  # Field Label table
+platadm	/r/platform-administration/system-localization/r_TranslatedText.html  # Translated text table
+platadm	/r/platform-administration/system-localization/c_UseTranslatedText.html  # Translating text fields
+platadm	/r/platform-administration/system-localization/translate-choice-label.html  # Translate a choice label
+platadm	/r/platform-administration/system-localization/system-localization-reference.html  # System Localization reference
+
+# == Query APIs & syntax (added) ==
+crapiref	/r/api-reference/rest-apis/c_TableAPI.html  # Table API
+crapiref	/r/api-reference/rest-apis/c_AggregateAPI.html  # Aggregate API
+platux	/r/platform-user-interface/c_EncodedQueryStrings.html  # Encoded query strings
+platux	/r/platform-user-interface/r_OpAvailableFiltersQueries.html  # Operators
+platux	/r/platform-user-interface/c_DotWalking.html  # Dot-walking
+platux	/r/platform-user-interface/dot-walking-examples.html  # Dot-walking examples
+platux	/r/platform-user-interface/r_UsingTheDynamicOperator.html  # Dynamic operators

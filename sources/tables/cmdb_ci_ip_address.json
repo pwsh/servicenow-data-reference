@@ -1,0 +1,75 @@
+{
+  "table": "cmdb_ci_ip_address",
+  "label": "IP Address",
+  "extends": "cmdb_ci",
+  "group": "cmdb-network",
+  "description": "A single IPv4/IPv6 address, tied to an adapter and device.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoIPAddress.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Also put the IP in name so the CI is never nameless. Invalid addresses are cleansed to null. Create an Owned by::Owns relationship to the hardware CI."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "ip_address",
+      "label": "IP address",
+      "type": "ip_addr",
+      "choice": false,
+      "reference": null,
+      "description": "The address (IPv4 dotted decimal or lower-case IPv6).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoIPAddress.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "ip_version",
+      "label": "IP version",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "4 or 6.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoIPAddress.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "netmask",
+      "label": "Netmask",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Netmask the address belongs to.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoIPAddress.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "nic",
+      "label": "NIC",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_network_adapter",
+      "description": "Network adapter that carries this address.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoIPAddress.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

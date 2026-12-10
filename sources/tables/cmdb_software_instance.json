@@ -1,0 +1,54 @@
+{
+  "table": "cmdb_software_instance",
+  "label": "Software Instance",
+  "extends": null,
+  "group": "cmdb-app",
+  "description": "One install of a software package on a server CI.",
+  "display_field": "software",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+  ],
+  "notes": [
+    "Docs: one-to-one reference to the server ('Installed on') and many-to-one to the Software class ('Product Name').",
+    "Replaced by cmdb_sam_sw_install when SAM plugins are active. Column names inferred."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_server",
+      "via": "installed_on -> cmdb_ci_server",
+      "why": "Host"
+    },
+    {
+      "table": "cmdb_ci_spkg",
+      "via": "software -> cmdb_ci_spkg",
+      "why": "Package"
+    }
+  ],
+  "columns": [
+    {
+      "name": "installed_on",
+      "label": "Installed on",
+      "type": "reference",
+      "reference": "cmdb_ci_server",
+      "description": "Server CI the software is installed on.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "software",
+      "label": "Software",
+      "type": "reference",
+      "reference": "cmdb_ci_spkg",
+      "description": "The software package (label Product Name in docs).",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

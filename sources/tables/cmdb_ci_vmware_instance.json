@@ -1,0 +1,27 @@
+{
+  "table": "cmdb_ci_vmware_instance",
+  "label": "VMware Virtual Machine Instance",
+  "extends": "cmdb_ci_vm_instance",
+  "group": "cmdb-virtual",
+  "description": "VM instance as reported by vCenter on a VMware hypervisor.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-vmware.html"
+  ],
+  "notes": [
+    "No VMware-specific columns are documented in Brazil docs.",
+    "Guest server: Instantiates::Instantiated by; ESX host: Virtualizes::Virtualized by and Has registered::Registered on.",
+    "Guest BIOS UUID must be unique; cloned UUIDs break identification."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_esx_server",
+      "via": "cmdb_rel_ci",
+      "why": "Host"
+    }
+  ],
+  "columns": [],
+  "identification": "IRE uses the vCenter managed-object (MoRef) id as key identifier; the column name is not given in the docs."
+}

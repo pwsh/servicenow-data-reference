@@ -1,0 +1,157 @@
+{
+ "table": "cmdb_rel_ci",
+ "label": "CI Relationship",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "type",
+ "group": "cmdb-rel",
+ "columns": [
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "defined_on": "cmdb_rel_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Parent CI of the relationship.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
+   ]
+  },
+  {
+   "name": "child",
+   "label": "Child",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "defined_on": "cmdb_rel_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Child CI of the relationship.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
+   ]
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "reference",
+   "reference": "cmdb_rel_type",
+   "defined_on": "cmdb_rel_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Relationship type record.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
+   ]
+  },
+  {
+   "name": "connection_strength",
+   "label": "Connection strength",
+   "type": "string",
+   "defined_on": "cmdb_rel_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Strength of the connection (used in impact calculation)."
+  },
+  {
+   "name": "percent_outage",
+   "label": "Percent outage",
+   "type": "string",
+   "defined_on": "cmdb_rel_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Share of outage propagated to the parent (used in impact calculation)."
+  },
+  {
+   "name": "port",
+   "label": "Port",
+   "type": "integer",
+   "defined_on": "cmdb_rel_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Port used by the connection, when applicable."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html"
+ ]
+}

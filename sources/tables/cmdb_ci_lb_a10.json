@@ -1,0 +1,19 @@
+{
+  "table": "cmdb_ci_lb_a10",
+  "label": "A10 Load Balancer",
+  "extends": "cmdb_ci_lb",
+  "group": "cmdb-lb",
+  "description": "A10 load balancer.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html"
+  ],
+  "notes": [
+    "Adds no columns. Owns SNAT IP pools (cmdb_ci_snat_ip_pool) and partitions (cmdb_ci_lb_a10_partition)."
+  ],
+  "related_tables": [],
+  "columns": []
+}

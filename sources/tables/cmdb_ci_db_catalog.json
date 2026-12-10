@@ -1,0 +1,36 @@
+{
+  "table": "cmdb_ci_db_catalog",
+  "label": "Database Catalog",
+  "extends": "cmdb_ci",
+  "group": "cmdb-app",
+  "description": "A catalog (database) inside a database instance, holding objects like tables, views and indexes. Most vendors say catalog; Microsoft says database.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DatabaseCatalogs.html"
+  ],
+  "notes": [
+    "Product subclasses: cmdb_ci_db_ora_catalog, cmdb_ci_db_mysql_catalog, cmdb_ci_db_db2_catalog, cmdb_ci_db_syb_catalog, cmdb_ci_db_mssql_catalog.",
+    "Catalogs can be discovered, imported or entered manually. Column definitions are not in the docs; the instance reference is inferred."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_db_instance",
+      "via": "cmdb_ci_db_catalog.instance -> cmdb_ci_db_instance",
+      "why": "Parent instance"
+    }
+  ],
+  "columns": [
+    {
+      "name": "instance",
+      "label": "Instance",
+      "type": "reference",
+      "reference": "cmdb_ci_db_instance",
+      "description": "The database instance holding this catalog.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

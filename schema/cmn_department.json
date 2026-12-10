@@ -1,0 +1,225 @@
+{
+ "table": "cmn_department",
+ "label": "Department",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "org",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Department name; display value.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "id",
+   "label": "ID",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Department identifier (not the sys_id).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Free-text description.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "company",
+   "label": "Company",
+   "type": "reference",
+   "reference": "core_company",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Company the department belongs to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "dept_head",
+   "label": "Department head",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Person heading the department.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "primary_contact",
+   "label": "Primary contact",
+   "type": "reference",
+   "reference": "sys_user",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Main point of contact.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "cmn_department",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Parent department.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "cost_center",
+   "label": "Cost center",
+   "type": "reference",
+   "reference": "cmn_cost_center",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Default cost center.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "head_count",
+   "label": "Head count",
+   "type": "integer",
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Number of people (listed as text by the cross-check; integer assumed).",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-cmndepartment.htm"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewDepartment.html",
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/asset-management/configure-a-cost-center-spend-limit.html"
+ ]
+}

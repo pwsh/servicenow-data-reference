@@ -1,0 +1,31 @@
+{
+  "table": "cmdb_ci_service_technical",
+  "label": "Technology Management Service",
+  "extends": "cmdb_ci_service",
+  "group": "cmdb-service",
+  "description": "CSDM Technology Management Service (formerly Technical Service): provider-focused technology published to service owners that underpins business services or service instances (computers, storage, networks).",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-term-definitions.html"
+  ],
+  "notes": [
+    "Each operational technical service should have at least one technology management offering (service_offering with classification Technical Service).",
+    "Technology management offerings relate to infrastructure through dynamic CI groups (cmdb_ci_query_based_service) via 'Contains::Contained by' rather than per-CI relationships; a CI in a group should belong to only one service/offering."
+  ],
+  "related_tables": [
+    {
+      "table": "service_offering",
+      "via": "service_offering.parent -> this",
+      "why": "Technology management offerings"
+    },
+    {
+      "table": "cmdb_ci_query_based_service",
+      "via": "offering Contains::Contained by group",
+      "why": "Infrastructure groups"
+    }
+  ],
+  "columns": []
+}

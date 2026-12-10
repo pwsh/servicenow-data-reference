@@ -1,0 +1,20 @@
+{
+  "table": "cmdb_ci_hpux_server",
+  "label": "HPUX Server",
+  "extends": "cmdb_ci_server",
+  "group": "cmdb-hardware",
+  "description": "Server running HP-UX.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoHPUXComputers.html"
+  ],
+  "notes": [
+    "Adds no columns. Docs list it under Server; the real hierarchy may route through cmdb_ci_unix_server (not stated)."
+  ],
+  "related_tables": [],
+  "columns": [],
+  "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."
+}

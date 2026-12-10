@@ -1,0 +1,79 @@
+{
+  "label": "Field Label",
+  "display_field": "label",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/system-localization/r_FieldLabelTable.html"
+  ],
+  "description": "Per-language labels, plurals and hints for columns (and tables). Use it to show column labels in a non-English language.",
+  "columns": [
+    {
+      "name": "name",
+      "label": "Table",
+      "type": "table_name",
+      "reference": null,
+      "description": "Table the label belongs to.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "element",
+      "label": "Element",
+      "type": "string",
+      "reference": null,
+      "description": "Column name (empty for the table label row).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "language",
+      "label": "Language",
+      "type": "string",
+      "reference": null,
+      "description": "Language code, e.g. en, de, fr, ja.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "label",
+      "label": "Label",
+      "type": "string",
+      "reference": null,
+      "description": "Column label in that language.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "plural",
+      "label": "Plural",
+      "type": "string",
+      "reference": null,
+      "description": "Plural label.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "hint",
+      "label": "Hint",
+      "type": "string",
+      "reference": null,
+      "description": "Tooltip/hint text.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ],
+  "notes": [
+    "Look up the label on the defining table first; a subclass may have its own row that overrides it.",
+    "Example: GET /api/now/table/sys_documentation?sysparm_query=name=cmdb_ci^element=install_status^language=de&sysparm_fields=label,plural,hint"
+  ],
+  "table": "sys_documentation",
+  "extends": null,
+  "group": "platform",
+  "display_field_confidence": "inferred",
+  "related_tables": []
+}

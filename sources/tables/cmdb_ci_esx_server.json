@@ -1,0 +1,27 @@
+{
+  "table": "cmdb_ci_esx_server",
+  "label": "ESX Server",
+  "extends": "cmdb_ci_virtualization_server",
+  "group": "cmdb-virtual",
+  "description": "Physical host running VMware ESXi.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-vmware.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
+  ],
+  "notes": [
+    "No ESX-specific columns are documented in Brazil docs.",
+    "Guest servers relate to it with Virtualizes::Virtualized by and Has registered::Registered on."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_vmware_instance",
+      "via": "cmdb_rel_ci",
+      "why": "VM instances registered on the host"
+    }
+  ],
+  "columns": [],
+  "identification": "Modelled as bare-metal server (virtual = false), so the server identification rule applies."
+}

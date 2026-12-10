@@ -1,0 +1,17 @@
+{
+  "table": "cmdb_ci_vm_object",
+  "label": "Virtual Machine Object",
+  "extends": "cmdb_ci",
+  "group": "cmdb-virtual",
+  "description": "Base class for objects of virtualization platforms (VM instances, templates, Avi components, KVM/Hyper-V objects).",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "Adds no documented columns. Parent cmdb_ci assumed (docs give no parent)."
+  ],
+  "related_tables": [],
+  "columns": []
+}

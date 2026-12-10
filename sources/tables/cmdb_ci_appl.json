@@ -1,0 +1,103 @@
+{
+  "table": "cmdb_ci_appl",
+  "label": "Application",
+  "extends": "cmdb_ci",
+  "group": "cmdb-app",
+  "description": "A deployed, discoverable software application or middleware running on infrastructure, such as a web server, app server or database instance. This is the operational CI class, not the business-level application.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-term-definitions.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-to-cmdb-mapping.html"
+  ],
+  "notes": [
+    "CSDM: 'Application' is the discovered software (for example Apache); it is NOT the business application. Business application data belongs in cmdb_ci_business_app, not here.",
+    "Most software-specific classes extend this table (cmdb_ci_app_server, cmdb_ci_web_server, cmdb_ci_db_instance, cmdb_ci_lb_appl and many cmdb_ci_appl_* classes). Query the specific subclass when you know the product.",
+    "Applications link to hosts via cmdb_rel_ci type 'Runs on::Runs' (parent=application, child=server). Service instances relate to applications with 'Depends on::Used by' (parent=service instance, child=application).",
+    "Do not confuse with cmdb_software_instance / cmdb_ci_spkg, which record installed software packages (inventory), not running application CIs.",
+    "Column placement note: docs list version, install directory, running process and similar fields on subclass tables; they are assumed defined here (inferred) and inherited by subclasses."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_rel_ci",
+      "via": "cmdb_rel_ci.parent -> this; cmdb_rel_ci.child -> cmdb_ci_server",
+      "why": "Host the application runs on (Runs on::Runs)"
+    },
+    {
+      "table": "cmdb_ci_service_auto",
+      "via": "cmdb_rel_ci parent = service instance, child = this",
+      "why": "Service instances using this application (Depends on::Used by)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "reference": null,
+      "description": "Product version string of the application.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "install_directory",
+      "label": "Install directory",
+      "type": "string",
+      "reference": null,
+      "description": "Directory the application is installed in.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "running_process_command",
+      "label": "Running process command",
+      "type": "string",
+      "reference": null,
+      "description": "Command line used to start the running process.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "running_process_key_parameters",
+      "label": "Running process key parameters",
+      "type": "string",
+      "reference": null,
+      "description": "Key parameters taken from the process command line.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "tcp_port",
+      "label": "TCP port(s)",
+      "type": "string",
+      "reference": null,
+      "description": "Port or ports the application listens on.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoJBossServers.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_MySQLDiscovery.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

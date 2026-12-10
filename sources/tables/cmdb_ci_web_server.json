@@ -1,0 +1,47 @@
+{
+  "table": "cmdb_ci_web_server",
+  "label": "Web Server",
+  "extends": "cmdb_ci_appl",
+  "group": "cmdb-app",
+  "description": "A web server application (HTTP processing software) installed on a host, e.g. Apache or IIS. Represents the software, not the machine.",
+  "display_field": "name",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html"
+  ],
+  "notes": [
+    "Apache discovery creates a Web Server record for httpd/apache processes; Apache-specific data lives in cmdb_ci_apache_web_server, IIS data in cmdb_ci_microsoft_iis_web_server.",
+    "Relationship: web server 'Runs on::Runs' server (parent=web server, child=server). Load balancer apps (cmdb_ci_lb_appl) run on web server records for mod_jk/mod_proxy.",
+    "The type column holds a product label such as Apache or IIS (docs state discovery sets it to Apache / IIS).",
+    "IIS (cmdb_ci_microsoft_iis_web_server) documents only name, version, type, running process fields, so no separate file was written; Web sites are in cmdb_ci_web_site (name, tcp_port)."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_server",
+      "via": "cmdb_rel_ci parent=this, child=server (Runs on::Runs)",
+      "why": "Host server"
+    },
+    {
+      "table": "cmdb_ci_lb_appl",
+      "via": "cmdb_rel_ci parent=lb app, child=this",
+      "why": "Load balancer application running on the web server"
+    }
+  ],
+  "columns": [
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "reference": null,
+      "description": "Product type label of the web server, for example Apache or IIS.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html"
+      ],
+      "name_basis": "docs"
+    }
+  ]
+}

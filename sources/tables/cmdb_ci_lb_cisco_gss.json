@@ -1,0 +1,18 @@
+{
+  "table": "cmdb_ci_lb_cisco_gss",
+  "label": "Cisco GSS",
+  "extends": "cmdb_ci_lb",
+  "group": "cmdb-lb",
+  "description": "Cisco Global Site Selector load balancer.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
+  ],
+  "notes": [
+    "Named in the Server doc and the discovery fields page but absent from the tables-details list. Discovered by SNMP and SSH."
+  ],
+  "related_tables": [],
+  "columns": []
+}

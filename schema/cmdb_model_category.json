@@ -1,0 +1,159 @@
+{
+ "table": "cmdb_model_category",
+ "label": "Model Category",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "asset",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Category name."
+  },
+  {
+   "name": "cmdb_ci_class",
+   "label": "CMDB CI class",
+   "type": "table_name",
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "CI class for this category (optional).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
+   ]
+  },
+  {
+   "name": "asset_class",
+   "label": "Asset class",
+   "type": "table_name",
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Table storing assets of this category.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
+   ]
+  },
+  {
+   "name": "model_class",
+   "label": "Model class",
+   "type": "table_name",
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Table storing models of this category.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
+   ]
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "cmdb_model_category",
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Parent model category.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-asset-classes.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/cmdb-asset-CI-IBI-sync-options.html"
+ ]
+}
