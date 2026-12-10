@@ -63,6 +63,13 @@
   "confidence": "crosscheck"
  },
  {
+  "from_table": "problem",
+  "column": "rfc",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
   "from_table": "change_request",
   "column": "chg_model",
   "to_table": "chg_model",
@@ -623,6 +630,41 @@
   "confidence": "crosscheck"
  },
  {
+  "from_table": "incident_task",
+  "column": "incident",
+  "to_table": "incident",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "kb_knowledge",
+  "column": "kb_category",
+  "to_table": "kb_category",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "problem",
+  "column": "known_error_article",
+  "to_table": "kb_knowledge",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "kb_knowledge",
+  "column": "kb_knowledge_base",
+  "to_table": "kb_knowledge_base",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "kb_knowledge",
+  "column": "version",
+  "to_table": "kb_version",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
   "from_table": "sys_user",
   "column": "ldap_server",
   "to_table": "ldap_server_config",
@@ -635,6 +677,20 @@
   "to_table": "problem",
   "type": "reference",
   "confidence": "crosscheck"
+ },
+ {
+  "from_table": "problem",
+  "column": "duplicate_of",
+  "to_table": "problem",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "problem_task",
+  "column": "problem",
+  "to_table": "problem",
+  "type": "reference",
+  "confidence": "documented"
  },
  {
   "from_table": "sc_req_item",
@@ -903,6 +959,48 @@
   "confidence": "crosscheck"
  },
  {
+  "from_table": "problem",
+  "column": "confirmed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "problem",
+  "column": "fix_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "problem",
+  "column": "fix_communicated_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "problem",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "problem",
+  "column": "workaround_communicated_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "problem_task",
+  "column": "completed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
   "from_table": "sc_cat_item",
   "column": "owner",
   "to_table": "sys_user",
@@ -1118,6 +1216,20 @@
   "to_table": "sys_user_role",
   "type": "reference",
   "confidence": "inferred"
+ },
+ {
+  "from_table": "kb_knowledge",
+  "column": "source",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "problem",
+  "column": "first_reported_by_task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "documented"
  },
  {
   "from_table": "sysapproval_approver",

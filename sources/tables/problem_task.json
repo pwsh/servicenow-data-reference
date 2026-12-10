@@ -1,0 +1,216 @@
+{
+  "table": "problem_task",
+  "label": "Problem Task",
+  "extends": "task",
+  "group": "task",
+  "description": "A unit of work under one problem, either a Root Cause Analysis task or a General task, assigned to subject matter experts.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-problem-task.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-task-state.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-trans-prob-task.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-properties.html"
+  ],
+  "notes": [
+    "Number prefix is likely PTASK; not stated in the Brazil docs (task.json lists none for this class). Extends task, so CI, due date, priority, assignment, short_description, description, work notes and close notes are inherited.",
+    "The parent link is problem_task.problem (form label 'Source problem'). The column name is documented through the property problem.duplicate.records_to_move, which lists problem_task.problem. It is separate from the generic task.parent.",
+    "Types: Root Cause Analysis (help find root cause and a proposed fix) and General (everything else). Type shows only in the new state model and is read-only after creation. Column name problem_task_type is inferred.",
+    "Close notes apply only to General tasks (inherited close_notes); Root Cause Analysis tasks use proposed fix notes and workaround. A coordinator must copy cause and fix notes from an RCA task onto the problem manually; nothing is synced automatically.",
+    "New state model: 151 New, Assess, 154 Work in Progress, 157 Closed (values 151/154/157 documented in the mapping page; Assess value inferred as 152). Closed carries close_code Completed or Canceled. Legacy model: -5 Pending, 1 Open, 2 Work in Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Closed Skipped. Migration: -5/1 -> 151, 2 -> 154, 3 -> 157 as Complete, 4 and 7 -> 157 as Canceled.",
+    "Closing or canceling the parent problem cancels open problem tasks when problem.closed.cancel_open_tasks is true (default); creating tasks on a closed problem requires problem.closed.can_create_tasks.",
+    "Not documented and therefore omitted: other_reason, started_by/started_at."
+  ],
+  "related_tables": [
+    {
+      "table": "problem",
+      "via": "problem_task.problem -> problem",
+      "why": "Parent problem"
+    }
+  ],
+  "columns": [
+    {
+      "name": "problem",
+      "label": "Source problem",
+      "type": "reference",
+      "choice": false,
+      "reference": "problem",
+      "description": "Parent problem the task investigates.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-properties.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "problem_task_type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "root_cause_analysis",
+          "label": "Root Cause Analysis"
+        },
+        {
+          "value": "general",
+          "label": "General"
+        }
+      ],
+      "description": "Root Cause Analysis versus General task.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-problem-task.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "151",
+          "label": "New"
+        },
+        {
+          "value": "152",
+          "label": "Assess"
+        },
+        {
+          "value": "154",
+          "label": "Work in Progress"
+        },
+        {
+          "value": "157",
+          "label": "Closed"
+        },
+        {
+          "value": "-5",
+          "label": "Pending (legacy)"
+        },
+        {
+          "value": "1",
+          "label": "Open (legacy)"
+        },
+        {
+          "value": "2",
+          "label": "Work in Progress (legacy)"
+        },
+        {
+          "value": "3",
+          "label": "Closed Complete (legacy)"
+        },
+        {
+          "value": "4",
+          "label": "Closed Incomplete (legacy)"
+        },
+        {
+          "value": "7",
+          "label": "Closed Skipped (legacy)"
+        }
+      ],
+      "description": "Task lifecycle state; overrides task.state. 151, 154, 157 documented; legacy values from the migration mapping.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-task-state.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "close_code",
+      "label": "Close code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "completed",
+          "label": "Completed"
+        },
+        {
+          "value": "canceled",
+          "label": "Canceled"
+        }
+      ],
+      "description": "Whether the task was completed or canceled (new state model).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "cause_code",
+      "label": "Cause code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Cause category such as environmental disaster, hardware issue, people/process/documentation.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "workaround",
+      "label": "Workaround",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Workaround found (Root Cause Analysis tasks only).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "fix_notes",
+      "label": "Proposed fix notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Proposed fix (Root Cause Analysis tasks only).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "completed_by",
+      "label": "Completed by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who completed the task (read-only).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "completed_at",
+      "label": "Completed",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the task was completed or canceled.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

@@ -149,6 +149,8 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `request_line` | `sc_req_item` |
 | `sc_task` | `request_item` | `sc_req_item` |
+| `kb_knowledge` | `source` | `task` |
+| `problem` | `first_reported_by_task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |

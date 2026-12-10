@@ -125,6 +125,12 @@ These come from parent classes (or are platform system fields) and can be querie
 | `incident` | `caller_id` | `sys_user` |
 | `incident` | `reopened_by` | `sys_user` |
 | `incident` | `resolved_by` | `sys_user` |
+| `problem` | `confirmed_by` | `sys_user` |
+| `problem` | `fix_by` | `sys_user` |
+| `problem` | `fix_communicated_by` | `sys_user` |
+| `problem` | `resolved_by` | `sys_user` |
+| `problem` | `workaround_communicated_by` | `sys_user` |
+| `problem_task` | `completed_by` | `sys_user` |
 | `sc_cat_item` | `owner` | `sys_user` |
 | `sc_req_item` | `requested_for` | `sys_user` |
 | `sc_request` | `requested_for` | `sys_user` |

@@ -27,6 +27,9 @@ Each file answers one question three ways: **REST Table API** (with `sysparm_dis
 | [13-keyword-search-across-tasks.md](13-keyword-search-across-tasks.md) | Keyword search over short description, description, close notes, journal text and CI names, with per-hit snippets and a per-task score. REST `LIKE`, text index (`123TEXTQUERY321`), SQL with dialect notes | `task` | text fields, `sys_journal_field`, `task_ci` |
 | [14-approvals-and-sla-for-tasks.md](14-approvals-and-sla-for-tasks.md) | Approvals (approver, state, time) and SLAs (definition, stage, breach) per change / RITM with the CI; reverse: CIs with the most breached SLAs | `task` | `sysapproval_approver.sysapproval`, `task_sla.task` |
 | [15-request-hierarchy.md](15-request-hierarchy.md) | REQ → RITM → SCTASK with catalog item, requested_for, assignment groups, approvals and CI | `sc_req_item` | reference columns, approvals |
+| [16-problem-with-incidents-changes-cis.md](16-problem-with-incidents-changes-cis.md) | One problem or all open problems: state (new 101–107 and legacy), known error, major problem, group and coordinator, notes presence; related incidents with open counts, fixing changes (`rfc` + probable `change_request.parent`), problem tasks, CIs, known error article. Detail and per-problem summary | `problem` | `incident.problem_id`, `problem.rfc`, `change_request.parent`, `problem_task.problem`, `task_ci`, `kb_knowledge` |
+| [17-ci-to-problems-and-known-errors.md](17-ci-to-problems-and-known-errors.md) | Reverse of 16: problems on a CI (or all servers) directly or via incidents, with `link_path`, known error flag and article; counts per CI of open problems and known errors | `cmdb_ci` | `problem.cmdb_ci`, `task_ci`, `incident.problem_id` |
+| [18-incident-problem-change-chain.md](18-incident-problem-change-chain.md) | Root-cause chain incident → problem → fixing change → change CIs, with fix-change outcome; changes that caused incidents (`caused_by`) with counts | `incident` | `problem_id`, `rfc`, `caused_by`, `change_request.parent`, `task_ci` |
 
 ## Conventions
 
@@ -69,6 +72,7 @@ Most columns used are `documented` or `crosscheck`. The `inferred` ones are call
 - `service_offering.parent` and `service_classification` (08)
 - `task_ci.task`, all `task_cmdb_ci_service` / `task_service_offering` / `task_cmdb_ci_business_app` columns, and the `sc_req_item` own columns (`requested_for`, `cat_item`, `configuration_item`) (10, 11, 13, 14)
 - `sys_journal_field.name` / `.value`, most `sys_audit` columns, all `sys_attachment` columns (12, 13)
+- `problem.known_error`, `.problem_state`, `.related_incidents`, and `change_request.parent` as the problem's change list (probable) (16, 17, 18)
 - `sysapproval_approver.group`, `task_sla.sla`, all `contract_sla` columns, and the stored values of approval states and SLA stages (14)
 
 Verify them in `sys_dictionary` before production use.

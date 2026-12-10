@@ -41,6 +41,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `change_task` | `change_request` | reference | 0 |
 | `incident` | `caused_by` | reference | 0 |
 | `incident` | `rfc` | reference | 0 |
+| `problem` | `rfc` | reference | 0 |
 
 ## → `chg_model` (display field `?`)
 
@@ -59,7 +60,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmdb_rel_ci` | `parent` | reference | 0 |
 | `sc_req_item` | `configuration_item` | reference | 0 |
 | `svc_ci_assoc` | `ci_id` | reference | 0 |
-| `task` | `cmdb_ci` | reference | 6 |
+| `task` | `cmdb_ci` | reference | 9 |
 | `task_ci` | `ci_item` | reference | 0 |
 | `task_ci` | `swapped_ci` | reference | 0 |
 
@@ -118,7 +119,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `service_offering` | `parent` | reference | 0 |
 | `svc_ci_assoc` | `service_id` | reference | 0 |
-| `task` | `business_service` | reference | 6 |
+| `task` | `business_service` | reference | 9 |
 | `task_cmdb_ci_service` | `cmdb_ci_service` | reference | 0 |
 
 ## → `cmdb_ci_spkg` (display field `name`)
@@ -192,7 +193,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmn_location` | `parent` | reference | 0 |
 | `sc_cat_item` | `location` | reference | 0 |
 | `sys_user` | `location` | reference | 0 |
-| `task` | `location` | reference | 6 |
+| `task` | `location` | reference | 9 |
 
 ## → `cmn_schedule` (display field `?`)
 
@@ -234,13 +235,38 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `core_company` | `parent` | reference | 0 |
 | `sc_cat_item` | `vendor` | reference | 0 |
 | `sys_user` | `company` | reference | 0 |
-| `task` | `company` | reference | 6 |
+| `task` | `company` | reference | 9 |
 
 ## → `incident` (display field `number`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `incident` | `parent_incident` | reference | 0 |
+| `incident_task` | `incident` | reference | 0 |
+
+## → `kb_category` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `kb_knowledge` | `kb_category` | reference | 0 |
+
+## → `kb_knowledge` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `problem` | `known_error_article` | reference | 0 |
+
+## → `kb_knowledge_base` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `kb_knowledge` | `kb_knowledge_base` | reference | 0 |
+
+## → `kb_version` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `kb_knowledge` | `version` | reference | 0 |
 
 ## → `ldap_server_config` (display field `?`)
 
@@ -248,11 +274,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sys_user` | `ldap_server` | reference | 0 |
 
-## → `problem` (display field `?`)
+## → `problem` (display field `number`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `incident` | `problem_id` | reference | 0 |
+| `problem` | `duplicate_of` | reference | 0 |
+| `problem_task` | `problem` | reference | 0 |
 
 ## → `sc_cat_item` (display field `name`)
 
@@ -265,13 +293,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sc_cat_item` | `delivery_plan` | reference | 0 |
-| `task` | `delivery_plan` | reference | 6 |
+| `task` | `delivery_plan` | reference | 9 |
 
 ## → `sc_cat_item_delivery_task` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `delivery_task` | reference | 6 |
+| `task` | `delivery_task` | reference | 9 |
 
 ## → `sc_cat_item_guide` (display field `?`)
 
@@ -309,7 +337,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `service_offering` | reference | 6 |
+| `task` | `service_offering` | reference | 9 |
 | `task_service_offering` | `service_offering` | reference | 0 |
 
 ## → `std_change_producer_version` (display field `?`)
@@ -361,6 +389,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `incident` | `caller_id` | reference | 0 |
 | `incident` | `reopened_by` | reference | 0 |
 | `incident` | `resolved_by` | reference | 0 |
+| `problem` | `confirmed_by` | reference | 0 |
+| `problem` | `fix_by` | reference | 0 |
+| `problem` | `fix_communicated_by` | reference | 0 |
+| `problem` | `resolved_by` | reference | 0 |
+| `problem` | `workaround_communicated_by` | reference | 0 |
+| `problem_task` | `completed_by` | reference | 0 |
 | `sc_cat_item` | `owner` | reference | 0 |
 | `sc_req_item` | `requested_for` | reference | 0 |
 | `sc_request` | `requested_for` | reference | 0 |
@@ -371,12 +405,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sys_user_has_role` | `granted_by` | reference | 0 |
 | `sys_user_has_role` | `user` | reference | 0 |
 | `sysapproval_approver` | `approver` | reference | 0 |
-| `task` | `additional_assignee_list` | glide_list | 6 |
-| `task` | `assigned_to` | reference | 6 |
-| `task` | `closed_by` | reference | 6 |
-| `task` | `opened_by` | reference | 6 |
-| `task` | `watch_list` | glide_list | 6 |
-| `task` | `work_notes_list` | glide_list | 6 |
+| `task` | `additional_assignee_list` | glide_list | 9 |
+| `task` | `assigned_to` | reference | 9 |
+| `task` | `closed_by` | reference | 9 |
+| `task` | `opened_by` | reference | 9 |
+| `task` | `watch_list` | glide_list | 9 |
+| `task` | `work_notes_list` | glide_list | 9 |
 
 ## → `sys_user_group` (display field `name`)
 
@@ -391,8 +425,8 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sys_user_grmember` | `group` | reference | 0 |
 | `sys_user_group` | `parent` | reference | 0 |
 | `sysapproval_approver` | `group` | reference | 0 |
-| `task` | `assignment_group` | reference | 6 |
-| `task` | `group_list` | glide_list | 6 |
+| `task` | `assignment_group` | reference | 9 |
+| `task` | `group_list` | glide_list | 9 |
 
 ## → `sys_user_group_type` (display field `name`)
 
@@ -412,9 +446,11 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `kb_knowledge` | `source` | reference | 0 |
+| `problem` | `first_reported_by_task` | reference | 0 |
 | `sysapproval_approver` | `sysapproval` | reference | 0 |
-| `task` | `parent` | reference | 6 |
-| `task` | `rejection_goto` | reference | 6 |
+| `task` | `parent` | reference | 9 |
+| `task` | `rejection_goto` | reference | 9 |
 | `task_ci` | `task` | reference | 0 |
 | `task_cmdb_ci_business_app` | `task` | reference | 0 |
 | `task_cmdb_ci_service` | `task` | reference | 0 |
@@ -431,7 +467,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `wf_activity` | reference | 6 |
+| `task` | `wf_activity` | reference | 9 |
 
 ## → `wf_context` (display field `?`)
 

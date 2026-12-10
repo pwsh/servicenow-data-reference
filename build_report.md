@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 121  Edges: 172
+Tables: 125  Edges: 188
 
 ## Errors
 
@@ -16,9 +16,11 @@ Tables: 121  Edges: 172
 - cmdb_ci.schedule: reference target cmn_schedule not curated
 - contract_sla.schedule: reference target cmn_schedule not curated
 - incident.contract: reference target ast_contract not curated
-- incident.problem_id: reference target problem not curated
 - incident.skills: reference target cmn_skill not curated
 - incident.universal_request: reference target universal_request not curated
+- kb_knowledge.kb_category: reference target kb_category not curated
+- kb_knowledge.kb_knowledge_base: reference target kb_knowledge_base not curated
+- kb_knowledge.version: reference target kb_version not curated
 - sc_cat_item.category: reference target sc_category not curated
 - sc_cat_item.delivery_plan: reference target sc_cat_item_delivery_plan not curated
 - sc_cat_item.sc_catalogs: reference target sc_catalog not curated
@@ -37,5 +39,5 @@ Tables: 121  Edges: 172
 ## Column confidence
 
 - crosscheck: 207
-- documented: 360
-- inferred: 151
+- documented: 398
+- inferred: 160

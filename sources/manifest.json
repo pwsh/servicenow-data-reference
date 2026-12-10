@@ -657,6 +657,34 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:52+00:00"
  },
+ "itsm/add-multi-change-req-to-prob": {
+  "title": "Add multiple change requests to a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multi-change-req-to-prob.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:06+00:00"
+ },
+ "itsm/add-multiple-cis-to-problem": {
+  "title": "Associate CIs with Problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-cis-to-problem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:02+00:00"
+ },
+ "itsm/add-multiple-incidents-to-problem": {
+  "title": "Add multiple incidents to a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-incidents-to-problem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:01+00:00"
+ },
+ "itsm/assess-a-problem": {
+  "title": "Assess a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:00+00:00"
+ },
  "itsm/associate-cis-with-incident": {
   "title": "Associate CIs with an incident",
   "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/associate-cis-with-incident.html",
@@ -678,12 +706,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:21+00:00"
  },
+ "itsm/c_createknowledge": {
+  "title": "Knowledge articles from problems",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_CreateKnowledge.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:10+00:00"
+ },
  "itsm/c_executionplans": {
   "title": "Execution Plans",
   "url": "https://www.servicenow.com/docs/r/it-service-management/request-management/c_ExecutionPlans.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:42+00:00"
+ },
+ "itsm/c_gatherproblemdata": {
+  "title": "Data for problem resolution",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_GatherProblemData.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:20+00:00"
  },
  "itsm/c_incidentmanagementstatemodel": {
   "title": "Incident life cycle",
@@ -706,6 +748,20 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:24:55+00:00"
  },
+ "itsm/c_problemmanagement": {
+  "title": "Problem Management",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_ProblemManagement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:47+00:00"
+ },
+ "itsm/c_problemmanagementprocess": {
+  "title": "Problem Management process",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_ProblemManagementProcess.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:49+00:00"
+ },
  "itsm/c_slaconditions": {
   "title": "SLA conditions",
   "url": "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html",
@@ -719,6 +775,13 @@
   "release": "Brazil",
   "updated": "September 25, 2026",
   "fetched_at": "2026-12-10T17:23:47+00:00"
+ },
+ "itsm/categorize-major-problem": {
+  "title": "Categorize a problem as a major problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/categorize-major-problem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:18+00:00"
  },
  "itsm/change-approval-policy": {
   "title": "Change approval policies",
@@ -755,6 +818,20 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:19+00:00"
  },
+ "itsm/communicate-a-fix": {
+  "title": "Communicate a fix",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-a-fix.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:10+00:00"
+ },
+ "itsm/communicate-workaround": {
+  "title": "Communicate workaround for Problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-workaround.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:09+00:00"
+ },
  "itsm/configure-change-model-states": {
   "title": "Configure change model states",
   "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/configure-change-model-states.html",
@@ -776,6 +853,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:42+00:00"
  },
+ "itsm/configure-problem-categories": {
+  "title": "Configure problem categories",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/configure-problem-categories.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:19+00:00"
+ },
  "itsm/copy-incident-or-create-child-incident": {
   "title": "Copy an incident or create a child incident",
   "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
@@ -790,12 +874,33 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:34+00:00"
  },
+ "itsm/create-a-problem-v2": {
+  "title": "Create a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-a-problem-v2.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:59+00:00"
+ },
  "itsm/create-incident-task": {
   "title": "Create an incident task",
   "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:07+00:00"
+ },
+ "itsm/create-known-error-from-problem": {
+  "title": "Create a known error article",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:11+00:00"
+ },
+ "itsm/create-problem-task": {
+  "title": "Create a problem task",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-problem-task.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:07+00:00"
  },
  "itsm/create-request-from-incident": {
   "title": "Create a request from an incident",
@@ -810,6 +915,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:05+00:00"
+ },
+ "itsm/exploring-problem-management": {
+  "title": "Exploring Problem Management",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/exploring-problem-management.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:48+00:00"
+ },
+ "itsm/fix-a-change": {
+  "title": "Create change request from a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/fix-a-change.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:05+00:00"
  },
  "itsm/inci-inci-task-state-sync": {
   "title": "Synchronization between an incident and its incident tasks",
@@ -846,6 +965,20 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:18+00:00"
  },
+ "itsm/installed-with-pm": {
+  "title": "Components installed with Problem Management",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/installed-with-pm.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:55+00:00"
+ },
+ "itsm/investigate-root-cause": {
+  "title": "Investigate root cause of a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/investigate-root-cause.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:04+00:00"
+ },
  "itsm/itsm-change-use-case": {
   "title": "Change Management and CSDM tables",
   "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/itsm-change-use-case.html",
@@ -860,12 +993,40 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:13+00:00"
  },
+ "itsm/known-error-article-form": {
+  "title": "Known error article form",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:15+00:00"
+ },
+ "itsm/legacy-problem-form": {
+  "title": "Legacy Problem form",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:14+00:00"
+ },
  "itsm/manage-change-models": {
   "title": "Change model management",
   "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/manage-change-models.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:37+00:00"
+ },
+ "itsm/map-problem-state": {
+  "title": "Map problem states",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-state.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:52+00:00"
+ },
+ "itsm/map-problem-task-state": {
+  "title": "Map problem task states",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-task-state.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:53+00:00"
  },
  "itsm/normal-standard-emergency-states": {
   "title": "State progression for change models",
@@ -880,6 +1041,69 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:09+00:00"
+ },
+ "itsm/pm-use-case": {
+  "title": "Problem Management and CSDM tables",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:56+00:00"
+ },
+ "itsm/pm-use-case-example": {
+  "title": "Problem Management use case",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-example.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:58+00:00"
+ },
+ "itsm/pm-use-case-product-view": {
+  "title": "Applying CSDM guidelines to Problem Management",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-product-view.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:55+00:00"
+ },
+ "itsm/pm-use-case-trouble": {
+  "title": "Problem Management considerations",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-trouble.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:58+00:00"
+ },
+ "itsm/prioritise-problems": {
+  "title": "Data lookup for prioritizing problems",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/prioritise-problems.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:16+00:00"
+ },
+ "itsm/problem-form": {
+  "title": "Problem form",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:12+00:00"
+ },
+ "itsm/problem-mgmt-models": {
+  "title": "Problem Management models",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-models.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:54+00:00"
+ },
+ "itsm/problem-mgmt-properties": {
+  "title": "Problem management properties",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-properties.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:17+00:00"
+ },
+ "itsm/problem-task-form": {
+  "title": "Problem Task form",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:14+00:00"
  },
  "itsm/r_categorizingincidents": {
   "title": "Incident categories and subcategories",
@@ -972,6 +1196,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:11+00:00"
  },
+ "itsm/resolve-and-complete-problem": {
+  "title": "Resolve and complete a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/resolve-and-complete-problem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:04+00:00"
+ },
  "itsm/risk-lookup": {
   "title": "Calculated Risk Score",
   "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/risk-lookup.html",
@@ -1000,6 +1231,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:27+00:00"
  },
+ "itsm/sync-btwn-inci-prob": {
+  "title": "Synchronization between incident and problem records",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/sync-btwn-inci-prob.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:21+00:00"
+ },
  "itsm/t_addanewstate": {
   "title": "Add a state to the state model",
   "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddANewState.html",
@@ -1020,6 +1258,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:31+00:00"
+ },
+ "itsm/t_closerelatedincfromaprb": {
+  "title": "Resolve related incidents from a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/t_CloseRelatedIncFromAPRB.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:07:08+00:00"
  },
  "itsm/t_configstatemodeltransit": {
   "title": "Configure state model transitions",
@@ -1062,6 +1307,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:34+00:00"
+ },
+ "itsm/understanding-state-mgmt-transitions": {
+  "title": "Life cycle of a problem",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-mgmt-transitions.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:50+00:00"
+ },
+ "itsm/understanding-state-trans-prob-task": {
+  "title": "Life cycle of a problem task",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-trans-prob-task.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T18:06:51+00:00"
  },
  "itsm/working-incident-record-form": {
   "title": "Working with the incident record form",

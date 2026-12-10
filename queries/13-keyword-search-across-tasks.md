@@ -207,7 +207,7 @@ scope AS (                                  -- 1. cut by class and date FIRST
   SELECT t.sys_id, t.number, t.sys_class_name, t.short_description, t.description,
          t.close_notes, t.cmdb_ci, t.active, t.opened_at
   FROM task t, params p
-  WHERE t.sys_class_name IN ('incident', 'change_request', 'sc_req_item')
+  WHERE t.sys_class_name IN ('incident', 'change_request', 'sc_req_item', 'problem')
     AND t.opened_at >= p.since
 ),
 hits AS (                                   -- 2. one row per (task, field, hit)

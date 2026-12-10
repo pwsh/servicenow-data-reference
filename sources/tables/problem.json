@@ -1,0 +1,496 @@
+{
+  "table": "problem",
+  "label": "Problem",
+  "extends": "task",
+  "group": "task",
+  "description": "The underlying cause of one or more incidents. A problem coordinator investigates root cause, records workaround and fix, and links the incidents, changes and CIs affected.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-mgmt-transitions.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-state.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-incidents-to-problem.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multi-change-req-to-prob.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-cis-to-problem.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/sync-btwn-inci-prob.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-properties.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html"
+  ],
+  "notes": [
+    "Number prefix PRB is the usual default, stated in task.json; the Problem pages in the Brazil docs never show a prefix. Extends task: CI, business service, service offering, impact, urgency, priority, assignment group, assigned to, short_description, description, work notes, opened by/at are inherited.",
+    "Incident -> problem: the link lives on the INCIDENT as incident.problem_id (single reference). One incident has at most one problem; one problem has many incidents. The 'Incidents' related list on a problem (Add / Add Selected / Add All) just sets incident.problem_id on the chosen rows. The docs confirm the column name through the property problem.duplicate.records_to_move (default incident.problem_id, sn_customerservice_case.problem, problem_task.problem). Count incidents with a query on incident where problem_id = <problem sys_id>; do not look for a list on problem.",
+    "Problem -> change: two mechanisms. (1) problem.rfc is a single change-request reference (legacy form label 'Change request'; column name inferred). (2) The 'Change Requests' related list (Add multiple change requests; also 'Create Normal Change' / 'Create Emergency Change' on the problem) is the one-to-many view. The docs do not name its column, but the property problem.fix.records defaults to change_request.parent, so it is most likely change_request.parent -> problem (a change whose parent task is the problem). Treat it as probable, verify on the instance. No separate link table is named in the docs. change_request.json was not edited.",
+    "first_reported_by_task (form label 'Origin task') points at the TASK that first identified the problem, usually the incident it was created from. It is a reference to task, so it can hold any task class; it is not the same as incident.problem_id and a problem can have many incidents while only one origin task.",
+    "Creating a problem from an incident copies the attributes listed in property com.snc.problem.create_from_incident.attributes (default: number, description, short_description, cmdb_ci, impact, urgency, priority, company, sys_domain, business_service, category, subcategory).",
+    "CIs: the single primary CI is the inherited task.cmdb_ci ('Configuration item'). Multiple CIs go into the 'Affected CIs' related list, and 'Impacted Services/CIs' is a second related list. These are task-to-CI link tables (see task_ci and task_cmdb_ci_service); do not store several CIs on cmdb_ci.",
+    "STATE MODEL, two worlds. New model (instances new from Madrid, plugin com.snc.best_practice.problem.madrid.state_model): New 101, Assess, Root Cause Analysis, Fix in Progress 104, Resolved, Closed 107. The docs give integer values only for 101, 104 and 107 (state mapping page); 102 Assess, 103 Root Cause Analysis and 106 Resolved are labels documented but values inferred. Legacy model (upgraded instances): 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved. Migration maps 1->101, 2->107 (closed as risk accepted), 3->104, 4->107 (closed as fix applied). Always check the instance's sys_choice for problem.state.",
+    "Closed states differ by resolution_code, not by state value: Closed/Resolved with Fix Applied, Risk Accepted or Duplicate (a cancel action also exists). property problem.acceptrisk.move_to_closed decides whether Accept Risk ends in Resolved or Closed. Re-analyze moves a closed problem back to Root Cause Analysis.",
+    "problem_state: older platform releases kept a separate legacy status column of that name. The Brazil docs only talk about the single 'State' field, so problem_state is listed as inferred; prefer state.",
+    "Known error: in the legacy model it is a STATE value (2 - Known Error, workaround exists and no fix is planned) and a known_error boolean flag is commonly present (inferred). In the new model there is no Known Error state; instead a known error ARTICLE is created from the problem (Create Known Error Article related link) and stored in kb_knowledge (concrete table kb_template_known_error_article, knowledge base 'Known Error'). The article points back via kb_knowledge.source = the problem; the problem points at its main article via the 'Primary Known Error article' field (column name not documented, listed here as known_error_article, inferred). The link only shows while that field is empty.",
+    "Workaround and fix: Communicate Workaround copies problem.workaround into every related open incident (work notes / additional comments), Communicate Fix copies fix_notes into incident work notes or additional comments. Notifications go to the incident's assigned user and work notes list (and caller). The fix_communicated_* / workaround_communicated_* columns are inferred audit stamps for these actions; the docs describe the actions only.",
+    "When a problem is Resolved/Closed with Fix Applied, incidents that are On Hold with hold reason 'Awaiting Problem' are set to Resolved with resolution code 'Resolved by problem' (State Model plugin). With Risk Accepted the risk reason is copied to the incident work notes and the assignee is notified instead. Legacy (Jakarta-London) had a Resolve Incidents UI action doing the same for On Hold / Awaiting Problem incidents.",
+    "Closing or canceling a problem cancels its open problem tasks when problem.closed.cancel_open_tasks is true (default). Marking a problem duplicate moves related incidents, cases and problem tasks to the surviving problem (problem.duplicate.records_to_move).",
+    "Major problem: check box that flags a problem for review; setting it makes work notes mandatory and exposes a review outcome field (Closure Information) or Major problem review (Resolution Information, Madrid). Added only by the Jakarta best practice plugin or later.",
+    "Priority is derived from impact and urgency by data lookup table dl_problem_priority: High/High = 1 Critical ... Low/Low = 5 Planning. Priority is read-only on the form."
+  ],
+  "related_tables": [
+    {
+      "table": "incident",
+      "via": "incident.problem_id -> problem",
+      "why": "Incidents caused by this problem (many incidents, one problem each)"
+    },
+    {
+      "table": "problem_task",
+      "via": "problem_task.problem -> problem",
+      "why": "Investigation and general tasks"
+    },
+    {
+      "table": "change_request",
+      "via": "problem.rfc -> change_request (single); change_request.parent -> problem (probable, multi related list)",
+      "why": "Changes implementing the fix"
+    },
+    {
+      "table": "task",
+      "via": "problem.first_reported_by_task -> task",
+      "why": "Task that first identified the problem"
+    },
+    {
+      "table": "kb_knowledge",
+      "via": "kb_knowledge.source -> problem; problem.known_error_article -> kb_knowledge",
+      "why": "Known error and knowledge articles"
+    },
+    {
+      "table": "task_ci",
+      "via": "task_ci.task -> problem",
+      "why": "Affected CIs related list"
+    },
+    {
+      "table": "task_cmdb_ci_service",
+      "via": "task_cmdb_ci_service.task -> problem",
+      "why": "Impacted Services/CIs related list"
+    },
+    {
+      "table": "sys_user",
+      "via": "resolved_by, confirmed_by, fix_by, fix_communicated_by, workaround_communicated_by",
+      "why": "People who performed the steps"
+    }
+  ],
+  "columns": [
+    {
+      "name": "first_reported_by_task",
+      "label": "Origin task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task (often the originating incident) that first identified this problem.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of problem, for example software or hardware; the subcategory depends on it. Categories are configurable.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "subcategory",
+      "label": "Subcategory",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Finer classification chosen after the category.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "101",
+          "label": "New"
+        },
+        {
+          "value": "102",
+          "label": "Assess"
+        },
+        {
+          "value": "103",
+          "label": "Root Cause Analysis"
+        },
+        {
+          "value": "104",
+          "label": "Fix in Progress"
+        },
+        {
+          "value": "106",
+          "label": "Resolved"
+        },
+        {
+          "value": "107",
+          "label": "Closed"
+        },
+        {
+          "value": "1",
+          "label": "Open (legacy)"
+        },
+        {
+          "value": "2",
+          "label": "Known Error (legacy)"
+        },
+        {
+          "value": "3",
+          "label": "Pending Change (legacy)"
+        },
+        {
+          "value": "4",
+          "label": "Closed/Resolved (legacy)"
+        }
+      ],
+      "description": "Lifecycle state. New model: 101 New, 104 Fix in Progress, 107 Closed documented; Assess, Root Cause Analysis, Resolved values inferred. Legacy: 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved. Overrides task.state.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-state.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-mgmt-transitions.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "problem_state",
+      "label": "Problem state",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Legacy status column on older releases; superseded by state in the documented model.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "resolution_code",
+      "label": "Resolution code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "fix_applied",
+          "label": "Fix Applied"
+        },
+        {
+          "value": "risk_accepted",
+          "label": "Risk Accepted"
+        },
+        {
+          "value": "duplicate",
+          "label": "Duplicate"
+        }
+      ],
+      "description": "Why the problem was resolved or closed: fix applied, risk accepted, or duplicate. Only in the new state model.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/sync-btwn-inci-prob.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/resolve-and-complete-problem.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "duplicate_of",
+      "label": "Duplicate of",
+      "type": "reference",
+      "choice": false,
+      "reference": "problem",
+      "description": "Problem this one duplicates when resolution_code is Duplicate; related records are moved to it.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "known_error",
+      "label": "Known error",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Flag marking the problem as a known error (root cause known, workaround available). Legacy states also encode this.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "major_problem",
+      "label": "Major problem",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks a problem needing special attention and review.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/categorize-major-problem.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "rfc",
+      "label": "Change request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Single change request linked to the problem (legacy form label Change request); multiple changes use the related list.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "related_incidents",
+      "label": "Related incidents",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Count of incidents linked to the problem (not a link; incidents point here via incident.problem_id).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "known_error_article",
+      "label": "Primary Known Error article",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_knowledge",
+      "description": "Main known error article for the problem; empty field makes the Create Known Error Article link appear.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/investigate-root-cause.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "knowledge",
+      "label": "Knowledge",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Legacy check box: submit a knowledge article automatically when the problem is closed.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "workaround",
+      "label": "Workaround",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Temporary way around the problem; shared with incidents through Communicate Workaround.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-workaround.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "workaround_communicated_by",
+      "label": "Workaround communicated by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who communicated the workaround to incidents.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "workaround_communicated_at",
+      "label": "Workaround communicated at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the workaround was communicated.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "cause_notes",
+      "label": "Cause notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Narrative on what caused the problem (root cause).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "fix_notes",
+      "label": "Fix notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "How the problem was fixed; shared with incidents through Communicate Fix.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-a-fix.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "fix_communicated_by",
+      "label": "Fix communicated by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who communicated the fix to incidents.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "fix_communicated_at",
+      "label": "Fix communicated at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the fix was communicated.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "fix_by",
+      "label": "Fix by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who started the fix (read-only).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "fix_at",
+      "label": "Fix",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the fix was started (read-only).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "confirmed_by",
+      "label": "Confirmed by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who confirmed the problem is valid and needs resolution (new state model).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "confirmed_at",
+      "label": "Confirmed",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the problem was confirmed.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "resolved_by",
+      "label": "Resolved by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who resolved the problem (new state model).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "resolved_at",
+      "label": "Resolved",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the problem was resolved.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "review_outcome",
+      "label": "Review outcome",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Review result and lessons learned for a major problem.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/categorize-major-problem.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "reopen_count",
+      "label": "Reopen count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of re-analyses; not shown in the docs.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

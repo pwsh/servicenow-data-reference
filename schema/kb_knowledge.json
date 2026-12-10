@@ -1,0 +1,210 @@
+{
+ "table": "kb_knowledge",
+ "label": "Knowledge",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "platform",
+ "columns": [
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Unique article number (read-only).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Brief description of the article or known error.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "text",
+   "label": "Article body",
+   "type": "html",
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Article content (the form calls it Description for known error articles)."
+  },
+  {
+   "name": "kb_knowledge_base",
+   "label": "Knowledge base",
+   "type": "reference",
+   "reference": "kb_knowledge_base",
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Knowledge base holding the article; known error articles default to the Known Error base.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "kb_category",
+   "label": "Category",
+   "type": "reference",
+   "reference": "kb_category",
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Knowledge category; for known errors it is copied from the problem category.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "workflow_state",
+   "label": "Workflow",
+   "type": "string",
+   "choice": true,
+   "defined_on": "kb_knowledge",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Publishing state of the article (read-only on the form).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "source",
+   "label": "Source Task",
+   "type": "reference",
+   "reference": "task",
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Task from which the article was created (read-only).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "valid_to",
+   "label": "Valid to",
+   "type": "glide_date",
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Date after which the article is removed from search.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "version",
+   "label": "Version",
+   "type": "reference",
+   "reference": "kb_version",
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Article version managed by Knowledge Management.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html",
+  "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html",
+  "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_createknowledge.html"
+ ]
+}

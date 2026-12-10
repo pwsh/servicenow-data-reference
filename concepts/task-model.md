@@ -195,6 +195,7 @@ Request side: `sc_request` (REQ) → one or more `sc_req_item` (RITM, one per or
 - Incident: `parent_incident` (Create Child Incident), `problem_id`, `rfc`, `caused_by`. Major incidents mark the original incident as a child.
 - Request chain: `sc_task.request_item` → `sc_req_item.request` → `sc_request`. An incident-originated request links back via the Request Parent mapping (`sc_request.parent`; field per mapping record).
 - Many-to-many: the Task Relations plugin (`com.snc.task_relations`) stores typed task-to-task links in `task_rel_task` (table name: general platform knowledge — verify on instance).
+- See also: concepts/problem-management.md (problem states, problem_task, incident → problem → change links).
 
 ## Storage note (flattening)
 

@@ -22,10 +22,16 @@
   - keyword search across descriptions, worklogs and CI names
   - approvals and SLAs
 
+### Phase 3: problem management
+- Tables: `problem`, `problem_task`, `incident_task`, `kb_knowledge` (known-error articles).
+- Concept: [concepts/problem-management.md](concepts/problem-management.md).
+- Queries 16–18:
+  - a problem with its incidents, changes, tasks, CIs and known error
+  - CI to problems and known errors
+  - the incident → problem → change chain
+
 ## Candidates for later
-- `problem`, `problem_task`, `incident_task`, plus known errors and the `problem` ↔ `incident` links.
 - `sys_history_set` / `sys_history_line` structure, once a source documents it.
 - Catalog variables: `sc_item_option`, `sc_item_option_mtom`, `item_option_new`. These let search cover the answers on request forms.
-- Problem/change links (`rfc`, `caused_by`) as a reverse "changes that caused incidents" view.
 - An instance-validated pass. Exporting `sys_dictionary` / `sys_choice` from a Brazil instance would turn `inferred` columns and choice values into `documented`.
 - Next release: a new branch from `brazil`. Set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-fetch, and diff.

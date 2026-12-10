@@ -26,7 +26,7 @@ sources:
 - Display field: `number` (reference fields pointing here show this value) — documented
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `change_request`, `change_task`, `incident`, `sc_req_item`, `sc_request`, `sc_task`
+- Subclasses (in this reference): `change_request`, `change_task`, `incident`, `incident_task`, `problem`, `problem_task`, `sc_req_item`, `sc_request`, `sc_task`
 
 ## Columns defined on `task`
 
@@ -168,6 +168,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | From table | Column | Points at |
 |---|---|---|
+| `kb_knowledge` | `source` | `task` |
+| `problem` | `first_reported_by_task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |

@@ -1,0 +1,41 @@
+{
+  "table": "incident_task",
+  "label": "Incident Task",
+  "extends": "task",
+  "group": "task",
+  "description": "A task under an incident used to request work from groups other than the one handling the incident.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/inci-inci-task-state-sync.html"
+  ],
+  "notes": [
+    "Number prefix is likely ITASK; not stated in the Brazil docs. Extends task, so CI, priority, assignment group, assigned to, short_description, description and work notes are inherited.",
+    "Parent link is incident_task.incident (form label Incident; column name inferred). The Incident Tasks related list on the incident shows them.",
+    "Sync with incident (property com.snc.incident.incident_task.closure, 'Close open Incident Tasks when Incident is closed or canceled'): closing the incident sets open tasks to Closed Incomplete; canceling the incident sets open tasks to Closed Skipped. Closing a task does not close the incident, and a closed task is read-only.",
+    "State values are not listed in the docs for this table; it uses the standard task state set, so treat choices as unknown and read sys_choice. Changing the assignment group clears assigned to."
+  ],
+  "related_tables": [
+    {
+      "table": "incident",
+      "via": "incident_task.incident -> incident",
+      "why": "Parent incident"
+    }
+  ],
+  "columns": [
+    {
+      "name": "incident",
+      "label": "Incident",
+      "type": "reference",
+      "choice": false,
+      "reference": "incident",
+      "description": "Incident the task belongs to.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

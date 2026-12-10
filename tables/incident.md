@@ -170,7 +170,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | Column | → Table | Display with |
 |---|---|---|
 | `caller_id` | `sys_user` | `caller_id.name` |
-| `problem_id` | `problem` | `problem_id.?` |
+| `problem_id` | `problem` | `problem_id.number` |
 | `rfc` | `change_request` | `rfc.number` |
 | `caused_by` | `change_request` | `caused_by.number` |
 | `parent_incident` | `incident` | `parent_incident.number` |
@@ -204,6 +204,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | From table | Column | Points at |
 |---|---|---|
 | `incident` | `parent_incident` | `incident` |
+| `incident_task` | `incident` | `incident` |
+| `kb_knowledge` | `source` | `task` |
+| `problem` | `first_reported_by_task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |

@@ -1,0 +1,207 @@
+---
+title: Problem management (problem, problem_task, known errors, incident/change/CI links)
+kind: concept
+release: brazil
+tags: [problem, problem_task, incident, incident_task, change_request, kb_knowledge, kb_template_known_error_article, task_ci, task_cmdb_ci_service, task_service_offering, problem_id, rfc, first_reported_by_task, cmdb_ci, business_service, service_offering, state, problem_state, resolution_code, cause_notes, fix_notes, workaround, known_error, major_problem, duplicate_of, dl_problem_priority, root-cause-analysis, csdm]
+sources:
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/exploring-problem-management.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/c_ProblemManagementProcess.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/installed-with-pm.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-mgmt-transitions.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-trans-prob-task.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-state.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-task-state.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-models.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/create-a-problem-v2.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/investigate-root-cause.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/resolve-and-complete-problem.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/fix-a-change.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multi-change-req-to-prob.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-incidents-to-problem.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-cis-to-problem.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/create-problem-task.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-workaround.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-a-fix.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/c_CreateKnowledge.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/sync-btwn-inci-prob.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/t_CloseRelatedIncFromAPRB.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/prioritise-problems.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-properties.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/categorize-major-problem.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/c_GatherProblemData.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-product-view.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-example.html
+  - https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-trouble.html
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html
+updated: December 10, 2026
+---
+
+# Problem management
+
+**TL;DR for models:** A **problem** (`problem`, extends `task`, prefix `PRB` by default) is the underlying cause of one or more **incidents**. An incident restores service; a problem finds and removes the cause. A **known error** is a problem whose cause (and usually a workaround) is known but which is not permanently fixed; in the current model it is documented as a **known error article** in the knowledge base (`kb_knowledge`, template table `kb_template_known_error_article`). Incidents point **to** the problem via `incident.problem_id`. Fixing changes point to it via `change_request.parent` (and legacy `problem.rfc`). CIs: `problem.cmdb_ci` (primary/causal) plus `task_ci` (affected CIs). Problem work items are `problem_task` (`problem_task.problem` → `problem`, documented in a property default). New-model `problem.state` values are 101–107 (New … Closed); legacy values are 1–4. Map by value, never by label.
+
+## Problem vs incident vs known error
+
+| Concept | Where it lives | Meaning |
+|---|---|---|
+| Incident | `incident` | an unplanned interruption; goal is fast restoration |
+| Problem | `problem` | cause of one or more incidents; goal is root cause and permanent fix, time is secondary |
+| Known error | `problem` row + `kb_knowledge` article | cause identified, no permanent fix (yet); workaround documented |
+| Risk accepted | `problem` closed with `resolution_code` = Risk Accepted | no fix planned (budget or feasibility); review periodically |
+
+- Problems are created manually, from an incident (Create Problem), from a record producer, from inbound email, or automatically when an incident is promoted to a major incident (needs MIM plugin and the inactive-by-default "Create Problem from Major incident" flow).
+- Legacy (London and earlier) "Known Errors" module = problems filtered to the legacy Known Error state. In the current model the known error is mainly the article plus the `known_error` flag on `problem` (flag name: general platform knowledge — verify on instance).
+
+## Tables
+
+| Table | Extends | Role |
+|---|---|---|
+| `problem` | `task` | the problem record (documented: inherits all task fields, rules, policies) |
+| `problem_task` | `task` | unit of work under a problem; type Root Cause Analysis or General |
+| `incident` | `task` | symptom records linked via `problem_id` |
+| `incident_task` | `task` | work under an **incident** (not a problem); `incident_task.incident` → `incident`. Fields documented: Number, Incident, Configuration item, State, Priority, Assignment group, Assigned to (cleared when the group changes) |
+| `change_request` | `task` | fix vehicle; linked via `change_request.parent` = problem |
+| `kb_knowledge` | — | knowledge articles; known error articles are stored in `kb_template_known_error_article` (documented), a template child of `kb_knowledge` (general platform knowledge — verify on instance) |
+| `task_ci` | — | Affected CIs related list (many-to-many task ↔ CI) |
+| `task_cmdb_ci_service` | — | Impacted Services/CIs related list |
+| `task_service_offering` | — | Service Offerings related list (documented for problem) |
+| `dl_problem_priority` | — | Problem Priority Data Lookup rules |
+
+## problem columns by phase (labels documented, names inferred unless noted)
+
+| Phase | Label → column | Set when |
+|---|---|---|
+| Identify | Number → `number`; Origin task → `first_reported_by_task` (→ `task`); Category/Subcategory → `category`, `subcategory` | on create; from-incident copy uses property `com.snc.problem.create_from_incident.attributes` (default: number, description, short_description, cmdb_ci, impact, urgency, priority, company, sys_domain, business_service, category, subcategory) |
+| Identify | Problem statement → `short_description` (general platform knowledge — verify on instance); Description → `description` | on create |
+| Scope | Service → `business_service` (→ `cmdb_ci_service_business`); Service Offering → `service_offering`; Configuration item → `cmdb_ci` | on create / assess |
+| Assess | Confirmed by → `confirmed_by`; Confirmed → `confirmed_at` | when Confirm moves the problem to Root Cause Analysis |
+| RCA | Cause notes → `cause_notes`; Workaround → `workaround`; Primary Known Error article → reference to `kb_knowledge` (column name not documented; verify on instance) | during RCA (Analysis Information tab) |
+| Fix | Fix by → `fix_by`; Fix → `fix_at`; Fix notes → `fix_notes` | Fix moves to Fix in Progress |
+| Communicate | Workaround/Fix communicated by/at → `workaround_communicated_by/_at`, `fix_communicated_by/_at` (general platform knowledge — verify on instance) | Communicate Workaround / Communicate Fix related links |
+| Resolve | Resolution code → `resolution_code`; Resolved by → `resolved_by`; Resolved → `resolved_at`; Duplicate of → `duplicate_of` (→ `problem`) | Resolve, Accept Risk, Mark Duplicate, Cancel |
+| Review | Major problem → `major_problem` (boolean); Major problem review / Review outcome → `review_outcome` | Work notes mandatory when Major problem is set |
+| Legacy | Change request → `rfc` (→ `change_request`); Knowledge → `knowledge` (boolean, auto-submit article on close) | legacy form only |
+
+`opened_by`, `opened_at`, `assignment_group`, `assigned_to` (the problem coordinator), `impact`, `urgency`, `priority`, `parent` come from `task`. The business rule "Populate Assignment Group based on CI/SO" fills `assignment_group` from the CI's support group, else the service offering's (overridable with `com.snc.problem.ci_assignment_group.field_name` and `com.snc.problem.service_offering_assignment_group.field_name`).
+
+## problem.state values (new model and legacy)
+
+New model (Madrid State Model plugin `com.snc.best_practice.problem.madrid.state_model`; default for new instances). Values 101, 104, 107 are documented in the migration mapping; the rest are general platform knowledge — verify on instance.
+
+| Label | `state` | Reached by |
+|---|---|---|
+| New | 101 | submit |
+| Assess | 102 | submit with assess-mandatory fields filled, or Assess |
+| Root Cause Analysis | 103 | Confirm; also Re-analyze from Resolved/Closed |
+| Fix in Progress | 104 | Fix |
+| Resolved | 106 | Resolve (`resolution_code` Fix Applied); Accept Risk if `problem.acceptrisk.move_to_closed` = false |
+| Closed | 107 | Complete (Fix Applied), Accept Risk (default), Mark Duplicate, Cancel |
+
+Legacy `problem_state` / old `state` (field name `problem_state`: general platform knowledge — verify on instance; labels documented on the legacy form; values from the mapping page) and how the migration utility maps them:
+
+| Legacy value - label | New value - label (+ resolution) |
+|---|---|
+| 1 - Open | 101 - New |
+| 2 - Known Error | 107 - Closed, Risk Accepted |
+| 3 - Pending Change | 104 - Fix in Progress |
+| 4 - Closed/Resolved | 107 - Closed, Fix Applied |
+
+- `resolution_code` choices (labels documented): Fix Applied, Risk Accepted, Duplicate, Canceled. Values are lowercase strings such as `fix_applied`, `risk_accepted`, `duplicate`, `canceled` (general platform knowledge — verify on instance).
+- Closed = 107 covers four outcomes. Always read `resolution_code` with it.
+- Problem Management **models** (property `com.snc.problem_management.models.enabled`, default on for new instances from Yokohama) can add custom states. Records created before enabling models keep the non-model life cycle.
+
+## problem_task states and fields
+
+| Legacy value - label | New value - label |
+|---|---|
+| -5 - Pending, 1 - Open | 151 - New |
+| (none) | 152 - Assess (value general platform knowledge — verify on instance) |
+| 2 - Work in Progress | 154 - Work in Progress |
+| 3 - Closed Complete | 157 - Closed, Complete |
+| 4 - Closed Incomplete, 7 - Closed Skipped | 157 - Closed, Canceled |
+
+- Columns (labels documented, names inferred): Source problem → `problem`(documented as `problem_task.problem` in `problem.duplicate.records_to_move`); Type → `problem_task_type` (`rca` / `general`); Cause code → `cause_code`; Workaround → `workaround` (RCA only); Proposed fix notes → `fix_notes` (RCA only); Close notes → `close_notes` (General only); Close code → `close_code` (Completed / Canceled); Completed by (column name not documented; verify on instance).
+- RCA task findings are **copied manually** to the problem's cause/fix notes. Don't assume the problem row reflects task notes.
+- `problem.closed.cancel_open_tasks` (default true): closing or canceling a problem cancels open tasks. `problem.closed.can_create_tasks` (default false).
+
+## Flow as data: which fields change when
+
+1. **Create** → `state` 101, `opened_by/opened_at`, optional `first_reported_by_task` = source incident; the source incident gets `problem_id` (general platform knowledge — verify on instance).
+2. **Assess** (102) → coordinator relates more incidents, refines `short_description`. Choices: Confirm → 103 + `confirmed_by/at`; Mark Duplicate → 107, `resolution_code` Duplicate, `duplicate_of` set, and rows listed in `problem.duplicate.records_to_move` (default `incident.problem_id, sn_customerservice_case.problem, problem_task.problem`) are re-pointed to the surviving problem; Cancel → 107, Canceled.
+3. **RCA** (103) → `cause_notes`, `workaround`, primary known error article. Accept Risk → 107 (or 106), Risk Accepted, with a risk accepted reason.
+4. **Fix** (104) → `fix_by/fix_at`, `fix_notes`, change requests created (Create Normal / Emergency Change) or linked. When all records in `problem.fix.records` (default `change_request.parent, rm_defect.parent, rm_release.parent, rm_enhancement.parent, sn_cim_register.source_id`) are complete or canceled, the coordinator is notified. It does **not** auto-resolve.
+5. **Resolve** (106, Fix Applied, `resolved_by/at`) → **Complete** (107). Re-analyze returns to 103 (role from `problem.closed.role.reanalyze_*`, default problem_manager).
+
+## Incident sync on problem resolution
+
+- Communicate Workaround (Madrid plugin): copies `workaround` to the incident's work notes (notifies assignee and work notes list when incident is New, On Hold or In Progress) and to additional comments (notifies caller when the incident's resolution code is Known error). Only incidents not Resolved/Closed/Canceled.
+- Communicate Fix: copies `fix_notes` to the incident (the sync page says Work notes, the "Communicate a fix" page says Additional comments — verify on instance).
+- State Model plugin: incidents with `state` On Hold and `hold_reason` Awaiting Problem, when the problem becomes Resolved/Closed with Fix Applied → incident `state` Resolved, `close_code` "Resolved by problem", `close_notes` "Related problem … closed …". With Risk Accepted → the risk accepted reason is copied to incident work notes only; the incident state is not changed (inferred from the sync table — verify on instance).
+- Legacy (Jakarta–London): business rules `SNC-ITIL-Close-related` and `SNC - ITIL - Resolve Related Incidents`, or the Resolve Incidents UI action; same On Hold / Awaiting Problem filter.
+- `problem.role.relate_closed_incidents`: who may relate closed incidents (new instances: problem coordinators).
+
+## CSDM guidance for problems
+
+| Field / list | Target | Fill with |
+|---|---|---|
+| `cmdb_ci` (Configuration item) | `cmdb_ci` | the CI or service affected; for application issues the service instance (`cmdb_ci_service_discovered`) of that deployment |
+| `business_service` (Service) | `cmdb_ci_service_business` | business service (earlier label: Business Service) |
+| `service_offering` + `task_service_offering` | `service_offering` | affected offerings; business offerings give approver (`approval_group`) and `business_criticality`, technology offerings give `assignment_group` |
+| `task_ci` (Affected/Causal CIs) | `cmdb_ci` | several affected or possibly causal CIs; picker filters out service offerings and defaults to Principal Class CIs |
+| `task_cmdb_ci_service` (Impacted Services/CIs) | services | e.g. a service instance impacted by an infrastructure CI problem |
+
+- Who is impacted: subscriptions on the offering (`service_subscribe_company`, `_department`, `_sys_user_grp`, `_location`, `_sys_user`).
+- Filter non-production with the CI `environment` attribute, not legacy `used_for`.
+
+## Prioritization (dl_problem_priority)
+
+`priority` is read-only and set from `impact` × `urgency` by rules in `dl_problem_priority`. Differs from the incident matrix at Low/Low:
+
+| impact \ urgency | 1 High | 2 Medium | 3 Low |
+|---|---|---|---|
+| **1 High** | 1 Critical | 2 High | 3 Moderate |
+| **2 Medium** | 2 High | 3 Moderate | 4 Low |
+| **3 Low** | 3 Moderate | 4 Low | **5 Planning** |
+
+Changing impact/urgency on a saved problem makes work notes mandatory (Jakarta best-practice plugin).
+
+## Query recipes (join paths)
+
+| Goal | Join path |
+|---|---|
+| Problem → its incidents | `incident.problem_id = problem.sys_id` |
+| Problem → fixing changes | `change_request.parent = problem.sys_id` UNION legacy `change_request.sys_id = problem.rfc` |
+| Problem → CIs | `problem.cmdb_ci`, plus `task_ci.task = problem.sys_id` → `task_ci.ci_item`, plus `task_cmdb_ci_service.task = problem.sys_id` → `cmdb_ci_service`, plus `task_service_offering` (see task-ci-links.md) |
+| Problem → known error article | `kb_knowledge.source = problem.sys_id` (Source Task; name inferred) or the problem's primary known error article reference |
+| Problem → tasks | `problem_task.problem = problem.sys_id` |
+| Problem → origin | `problem.first_reported_by_task` → `task` (read `sys_class_name`) |
+| CI → problems | `problem.cmdb_ci = <ci>` UNION `task_ci.ci_item = <ci>` joined to `problem` on `task_ci.task` |
+| Incident → problem → fixing change | `incident.problem_id` → `problem` → `change_request.parent` (or `problem.rfc`); compare with `incident.caused_by` (change that caused it) |
+
+- Open problems: `active=true`, not state numbers. Known errors (current): `known_error=true` or a linked article; (legacy): `problem_state=2`.
+- REST example: `GET /api/now/table/incident?sysparm_query=problem_id=<sys_id>&sysparm_display_value=true`.
+
+## Sources
+
+- Exploring Problem Management — https://www.servicenow.com/docs/r/it-service-management/problem-management/exploring-problem-management.html
+- Problem Management process — https://www.servicenow.com/docs/r/it-service-management/problem-management/c_ProblemManagementProcess.html
+- Components installed with Problem Management — https://www.servicenow.com/docs/r/it-service-management/problem-management/installed-with-pm.html
+- Life cycle of a problem / problem task — https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-mgmt-transitions.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-trans-prob-task.html
+- Map problem / problem task states — https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-state.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-task-state.html
+- Problem Management models — https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-models.html
+- Problem form / Legacy Problem form / Problem Task form / Known error article form — https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html
+- Create / assess / investigate / resolve a problem — https://www.servicenow.com/docs/r/it-service-management/problem-management/create-a-problem-v2.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/investigate-root-cause.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/resolve-and-complete-problem.html
+- Change requests from a problem — https://www.servicenow.com/docs/r/it-service-management/problem-management/fix-a-change.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multi-change-req-to-prob.html
+- Add incidents / associate CIs / create problem task — https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-incidents-to-problem.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-cis-to-problem.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/create-problem-task.html
+- Communicate workaround / fix; knowledge — https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-workaround.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-a-fix.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/c_CreateKnowledge.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html
+- Incident/problem sync; resolve related incidents (legacy) — https://www.servicenow.com/docs/r/it-service-management/problem-management/sync-btwn-inci-prob.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/t_CloseRelatedIncFromAPRB.html
+- Prioritization, properties, major problem, data for resolution — https://www.servicenow.com/docs/r/it-service-management/problem-management/prioritise-problems.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-properties.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/categorize-major-problem.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/c_GatherProblemData.html
+- CSDM for Problem Management — https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-product-view.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-example.html , https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-trouble.html
+- Create an incident task — https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html

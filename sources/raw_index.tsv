@@ -93,38 +93,70 @@ sources/raw\itom\set-network-adapter-preferred-ip.json	Set preferred IP version 
 sources/raw\itom\t_createcitypeforsm.json	Create CI types for Service Mapping and Discovery	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/t_CreateCITypeForSM.html	5
 sources/raw\itom\vmware-nsx-lb-discovery.json	VMware NSX load balancer	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html	7
 sources/raw\itom\zos-discovery.json	z/OS	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/zOS-discovery.html	6
+sources/raw\itsm\add-multi-change-req-to-prob.json	Add multiple change requests to a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multi-change-req-to-prob.html	0
+sources/raw\itsm\add-multiple-cis-to-problem.json	Associate CIs with Problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-cis-to-problem.html	1
+sources/raw\itsm\add-multiple-incidents-to-problem.json	Add multiple incidents to a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-incidents-to-problem.html	0
+sources/raw\itsm\assess-a-problem.json	Assess a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html	1
 sources/raw\itsm\associate-cis-with-incident.json	Associate CIs with an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/associate-cis-with-incident.html	1
 sources/raw\itsm\c_affectedcisandimpactedservices.json	Associated CIs on a change request	https://www.servicenow.com/docs/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html	0
 sources/raw\itsm\c_changestatemodel.json	State model and transitions	https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html	1
+sources/raw\itsm\c_createknowledge.json	Knowledge articles from problems	https://www.servicenow.com/docs/r/it-service-management/problem-management/c_CreateKnowledge.html	0
 sources/raw\itsm\c_executionplans.json	Execution Plans	https://www.servicenow.com/docs/r/it-service-management/request-management/c_ExecutionPlans.html	0
+sources/raw\itsm\c_gatherproblemdata.json	Data for problem resolution	https://www.servicenow.com/docs/r/it-service-management/problem-management/c_GatherProblemData.html	0
 sources/raw\itsm\c_incidentmanagementstatemodel.json	Incident life cycle	https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html	1
 sources/raw\itsm\c_incidentresolutionandrecovery.json	Incident resolution and closure	https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentResolutionAndRecovery.html	0
 sources/raw\itsm\c_legacyslafields.json	Legacy SLA fields	https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html	0
+sources/raw\itsm\c_problemmanagement.json	Problem Management	https://www.servicenow.com/docs/r/it-service-management/problem-management/c_ProblemManagement.html	1
+sources/raw\itsm\c_problemmanagementprocess.json	Problem Management process	https://www.servicenow.com/docs/r/it-service-management/problem-management/c_ProblemManagementProcess.html	0
 sources/raw\itsm\c_slaconditions.json	SLA conditions	https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html	0
 sources/raw\itsm\catalog-request-states-l1-sd-ai-spec.json	Catalog request states	https://www.servicenow.com/docs/r/it-service-management/catalog-request-states-l1-sd-ai-spec.html	1
+sources/raw\itsm\categorize-major-problem.json	Categorize a problem as a major problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/categorize-major-problem.html	0
 sources/raw\itsm\change-approval-policy.json	Change approval policies	https://www.servicenow.com/docs/r/it-service-management/change-management/change-approval-policy.html	0
 sources/raw\itsm\change-data-model.json	Enhanced change data model	https://www.servicenow.com/docs/r/it-service-management/change-management/change-data-model.html	0
 sources/raw\itsm\change-model-attributes.json	Change model attributes	https://www.servicenow.com/docs/r/it-service-management/change-management/change-model-attributes.html	1
 sources/raw\itsm\change-risk-assess-detect-conflict.json	Risk conditions and calculation	https://www.servicenow.com/docs/r/it-service-management/change-management/change-risk-assess-detect-conflict.html	0
 sources/raw\itsm\change-types.json	Change types	https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html	2
+sources/raw\itsm\communicate-a-fix.json	Communicate a fix	https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-a-fix.html	0
+sources/raw\itsm\communicate-workaround.json	Communicate workaround for Problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-workaround.html	0
 sources/raw\itsm\configure-change-model-states.json	Configure change model states	https://www.servicenow.com/docs/r/it-service-management/change-management/configure-change-model-states.html	3
 sources/raw\itsm\configure-incident-auto-close.json	Configure incidents to close automatically	https://www.servicenow.com/docs/r/it-service-management/incident-management/configure-incident-auto-close.html	0
 sources/raw\itsm\configure-mapping-for-request.json	Configure a parent mapping for a request	https://www.servicenow.com/docs/r/it-service-management/request-management/configure-mapping-for-request.html	1
+sources/raw\itsm\configure-problem-categories.json	Configure problem categories	https://www.servicenow.com/docs/r/it-service-management/problem-management/configure-problem-categories.html	0
 sources/raw\itsm\copy-incident-or-create-child-incident.json	Copy an incident or create a child incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html	2
 sources/raw\itsm\create-a-change-task.json	Create a change task	https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html	1
+sources/raw\itsm\create-a-problem-v2.json	Create a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/create-a-problem-v2.html	1
 sources/raw\itsm\create-incident-task.json	Create an incident task	https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html	1
+sources/raw\itsm\create-known-error-from-problem.json	Create a known error article	https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html	0
+sources/raw\itsm\create-problem-task.json	Create a problem task	https://www.servicenow.com/docs/r/it-service-management/problem-management/create-problem-task.html	1
 sources/raw\itsm\create-request-from-incident.json	Create a request from an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/create-request-from-incident.html	0
 sources/raw\itsm\def-prio-lookup-rules.json	Define priority lookup rules	https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html	2
+sources/raw\itsm\exploring-problem-management.json	Exploring Problem Management	https://www.servicenow.com/docs/r/it-service-management/problem-management/exploring-problem-management.html	1
+sources/raw\itsm\fix-a-change.json	Create change request from a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/fix-a-change.html	1
 sources/raw\itsm\inci-inci-task-state-sync.json	Synchronization between an incident and its incident tasks	https://www.servicenow.com/docs/r/it-service-management/incident-management/inci-inci-task-state-sync.html	0
 sources/raw\itsm\incident-management-properties.json	Incident Management properties	https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html	2
 sources/raw\itsm\incident-mangmt-data-model.json	Incident Management data model	https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-mangmt-data-model.html	0
 sources/raw\itsm\installed-with-incident.json	Components installed with Incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/installed-with-incident.html	2
 sources/raw\itsm\installed-with-mim.json	MIM components	https://www.servicenow.com/docs/r/it-service-management/incident-management/installed-with-mim.html	2
+sources/raw\itsm\installed-with-pm.json	Components installed with Problem Management	https://www.servicenow.com/docs/r/it-service-management/problem-management/installed-with-pm.html	1
+sources/raw\itsm\investigate-root-cause.json	Investigate root cause of a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/investigate-root-cause.html	1
 sources/raw\itsm\itsm-change-use-case.json	Change Management and CSDM tables	https://www.servicenow.com/docs/r/it-service-management/change-management/itsm-change-use-case.html	0
 sources/raw\itsm\itsm-incident-use-case.json	Incident Management and CSDM tables	https://www.servicenow.com/docs/r/it-service-management/incident-management/itsm-incident-use-case.html	0
+sources/raw\itsm\known-error-article-form.json	Known error article form	https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html	1
+sources/raw\itsm\legacy-problem-form.json	Legacy Problem form	https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html	1
 sources/raw\itsm\manage-change-models.json	Change model management	https://www.servicenow.com/docs/r/it-service-management/change-management/manage-change-models.html	0
+sources/raw\itsm\map-problem-state.json	Map problem states	https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-state.html	1
+sources/raw\itsm\map-problem-task-state.json	Map problem task states	https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-task-state.html	1
 sources/raw\itsm\normal-standard-emergency-states.json	State progression for change models	https://www.servicenow.com/docs/r/it-service-management/change-management/normal-standard-emergency-states.html	3
 sources/raw\itsm\parent-child-state-sync.json	Synchronizing parent and child incidents	https://www.servicenow.com/docs/r/it-service-management/incident-management/parent-child-state-sync.html	1
+sources/raw\itsm\pm-use-case-example.json	Problem Management use case	https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-example.html	0
+sources/raw\itsm\pm-use-case-product-view.json	Applying CSDM guidelines to Problem Management	https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-product-view.html	0
+sources/raw\itsm\pm-use-case-trouble.json	Problem Management considerations	https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case-trouble.html	0
+sources/raw\itsm\pm-use-case.json	Problem Management and CSDM tables	https://www.servicenow.com/docs/r/it-service-management/problem-management/pm-use-case.html	0
+sources/raw\itsm\prioritise-problems.json	Data lookup for prioritizing problems	https://www.servicenow.com/docs/r/it-service-management/problem-management/prioritise-problems.html	2
+sources/raw\itsm\problem-form.json	Problem form	https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html	1
+sources/raw\itsm\problem-mgmt-models.json	Problem Management models	https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-models.html	2
+sources/raw\itsm\problem-mgmt-properties.json	Problem management properties	https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-properties.html	1
+sources/raw\itsm\problem-task-form.json	Problem Task form	https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html	1
 sources/raw\itsm\r_categorizingincidents.json	Incident categories and subcategories	https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html	1
 sources/raw\itsm\r_changemanagementproperties.json	Change Management properties	https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html	3
 sources/raw\itsm\r_installedwithstatemodel.json	Installed with Change Management - State Model	https://www.servicenow.com/docs/r/it-service-management/change-management/r_InstalledWithStateModel.html	1
@@ -138,19 +170,24 @@ sources/raw\itsm\req-item-state-mapping.json	Requested item state mapping	https:
 sources/raw\itsm\request-fulfillment.json	Service Catalog request fulfillment	https://www.servicenow.com/docs/r/it-service-management/request-management/request-fulfillment.html	0
 sources/raw\itsm\request-management-architecture.json	Request Management architecture	https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html	0
 sources/raw\itsm\resolve-and-close-an-incident.json	Resolve and close an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html	1
+sources/raw\itsm\resolve-and-complete-problem.json	Resolve and complete a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/resolve-and-complete-problem.html	0
 sources/raw\itsm\risk-lookup.json	Calculated Risk Score	https://www.servicenow.com/docs/r/it-service-management/change-management/risk-lookup.html	0
 sources/raw\itsm\state-closure-request.json	State closure in the request fulfillment execution plan	https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html	0
 sources/raw\itsm\state-field-policies-change-models.json	State field policies for change models	https://www.servicenow.com/docs/r/it-service-management/change-management/state-field-policies-change-models.html	0
 sources/raw\itsm\state-model-activate-tasks.json	Update change request states	https://www.servicenow.com/docs/r/it-service-management/change-management/state-model-activate-tasks.html	1
+sources/raw\itsm\sync-btwn-inci-prob.json	Synchronization between incident and problem records	https://www.servicenow.com/docs/r/it-service-management/problem-management/sync-btwn-inci-prob.html	1
 sources/raw\itsm\t_addanewstate.json	Add a state to the state model	https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddANewState.html	3
 sources/raw\itsm\t_addnewchangetype.json	Add a new change request type	https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddNewChangeType.html	2
 sources/raw\itsm\t_addnewstatetutorial.json	Tutorial: add a new change management state	https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddNewStateTutorial.html	0
+sources/raw\itsm\t_closerelatedincfromaprb.json	Resolve related incidents from a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/t_CloseRelatedIncFromAPRB.html	0
 sources/raw\itsm\t_configstatemodeltransit.json	Configure state model transitions	https://www.servicenow.com/docs/r/it-service-management/change-management/t_ConfigStateModelTransit.html	2
 sources/raw\itsm\t_extendmultipleciassociation.json	Extend or disable multiple CI association	https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html	1
 sources/raw\itsm\t_processachangerequest.json	Process a change request	https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html	1
 sources/raw\itsm\t_promoteanincident.json	Create a record from an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/t_PromoteAnIncident.html	1
 sources/raw\itsm\track-ci.json	Capture affected CI information	https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html	2
 sources/raw\itsm\unauthorized-change-request.json	Unauthorized change request	https://www.servicenow.com/docs/r/it-service-management/change-management/unauthorized-change-request.html	0
+sources/raw\itsm\understanding-state-mgmt-transitions.json	Life cycle of a problem	https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-mgmt-transitions.html	0
+sources/raw\itsm\understanding-state-trans-prob-task.json	Life cycle of a problem task	https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-trans-prob-task.html	0
 sources/raw\itsm\working-incident-record-form.json	Working with the incident record form	https://www.servicenow.com/docs/r/it-service-management/incident-management/working-incident-record-form.html	0
 sources/raw\platadm\audit-currency-fields.json	Default currency fields in audit records	https://www.servicenow.com/docs/r/platform-administration/currency-administration/audit-currency-fields.html	1
 sources/raw\platadm\c_automaticmatchingofdisplayvalues.json	Automatic matching of display values	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_AutomaticMatchingOfDisplayValues.html	0

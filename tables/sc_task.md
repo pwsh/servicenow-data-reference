@@ -130,6 +130,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | From table | Column | Points at |
 |---|---|---|
+| `kb_knowledge` | `source` | `task` |
+| `problem` | `first_reported_by_task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |

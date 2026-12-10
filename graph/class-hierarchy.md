@@ -101,6 +101,7 @@ cmn_department  (Department)
 cmn_location  (Location)
 contract_sla  (SLA Definition)
 core_company  (Company)
+kb_knowledge  (Knowledge)
 sc_cat_item  (Catalog Item)
 svc_ci_assoc  (Service CI Association)
 sys_attachment  (Attachment)
@@ -122,6 +123,9 @@ task  (Task)
   change_request  (Change Request)
   change_task  (Change Task)
   incident  (Incident)
+  incident_task  (Incident Task)
+  problem  (Problem)
+  problem_task  (Problem Task)
   sc_req_item  (Requested Item)
   sc_request  (Request)
   sc_task  (Catalog Task)
@@ -215,6 +219,9 @@ graph TD
   task --> change_request
   task --> change_task
   task --> incident
+  task --> incident_task
+  task --> problem
+  task --> problem_task
   task --> sc_req_item
   task --> sc_request
   task --> sc_task

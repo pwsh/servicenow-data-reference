@@ -190,6 +190,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `change_task` | `change_request` | `change_request` |
 | `incident` | `caused_by` | `change_request` |
 | `incident` | `rfc` | `change_request` |
+| `problem` | `rfc` | `change_request` |
+| `kb_knowledge` | `source` | `task` |
+| `problem` | `first_reported_by_task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |

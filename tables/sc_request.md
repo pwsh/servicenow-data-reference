@@ -148,6 +148,8 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `sc_req_item` | `request` | `sc_request` |
 | `sc_task` | `request` | `sc_request` |
+| `kb_knowledge` | `source` | `task` |
+| `problem` | `first_reported_by_task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |

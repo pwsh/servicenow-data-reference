@@ -1,0 +1,144 @@
+{
+  "table": "kb_knowledge",
+  "label": "Knowledge",
+  "extends": null,
+  "group": "platform",
+  "description": "Knowledge article. Only the columns relevant to known error articles from problems are listed here; the full knowledge model is out of scope.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_createknowledge.html"
+  ],
+  "notes": [
+    "Known error articles are rows of the child table kb_template_known_error_article (named in the known error article form page), stored in the knowledge base called Known Error. That child adds the Workaround and Cause fields; their column names are not documented and are not listed. Query kb_knowledge to include other article types.",
+    "kb_knowledge.source (form label Source Task) points at the originating task, here the problem. The reverse pointer is problem.known_error_article (inferred name). Expiry is valid_to; after that date the article drops out of search.",
+    "Publishing and retirement are driven by the workflow of the knowledge base; workflow_state values are not given in the docs. Typical values include draft, review, published, retired but this is inferred.",
+    "This file is intentionally minimal: article body, versioning, ratings and permissions are not described."
+  ],
+  "related_tables": [
+    {
+      "table": "problem",
+      "via": "kb_knowledge.source -> problem",
+      "why": "Problem the known error article was created from"
+    }
+  ],
+  "columns": [
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Unique article number (read-only).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Brief description of the article or known error.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "text",
+      "label": "Article body",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Article content (the form calls it Description for known error articles).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "kb_knowledge_base",
+      "label": "Knowledge base",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_knowledge_base",
+      "description": "Knowledge base holding the article; known error articles default to the Known Error base.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "kb_category",
+      "label": "Category",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_category",
+      "description": "Knowledge category; for known errors it is copied from the problem category.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "workflow_state",
+      "label": "Workflow",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Publishing state of the article (read-only on the form).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "source",
+      "label": "Source Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task from which the article was created (read-only).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "valid_to",
+      "label": "Valid to",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date after which the article is removed from search.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_version",
+      "description": "Article version managed by Knowledge Management.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

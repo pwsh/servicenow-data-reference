@@ -14,6 +14,7 @@
 - [concepts/field-types.md](concepts/field-types.md)
 - [concepts/journals-and-history.md](concepts/journals-and-history.md)
 - [concepts/localization-notes.md](concepts/localization-notes.md)
+- [concepts/problem-management.md](concepts/problem-management.md)
 - [concepts/query-syntax.md](concepts/query-syntax.md)
 - [concepts/reference-fields.md](concepts/reference-fields.md)
 - [concepts/rest-table-api.md](concepts/rest-table-api.md)
@@ -32,6 +33,7 @@
 
 ### platform
 
+- [kb_knowledge](tables/kb_knowledge.md) — Knowledge: Knowledge article. Only the columns relevant to known error articles from problems are listed here; the full knowledge m
 - [sys_choice](tables/sys_choice.md) — Choice: Choice-list entries: the stored value and its per-language label for a table column. Use it to turn install_status=1 int
 - [sys_db_object](tables/sys_db_object.md) — Table: One row per table. Use it to get a table's label and its parent (super_class) to walk the class hierarchy.
 - [sys_dictionary](tables/sys_dictionary.md) — Dictionary Entry: One row per column (plus one 'collection' row per table). The authoritative column list, type, reference target and leng
@@ -175,6 +177,9 @@
 - [change_task](tables/change_task.md) — Change Task: A unit of work (plan, implement, test, review) belonging to one change request.
 - [contract_sla](tables/contract_sla.md) — SLA Definition: Definition of an SLA: the target duration and the conditions that start, pause, stop and cancel it on a table of tasks.
 - [incident](tables/incident.md) — Incident: One record per unplanned interruption or degradation of an IT service; use for break/fix tracking with caller, priority 
+- [incident_task](tables/incident_task.md) — Incident Task: A task under an incident used to request work from groups other than the one handling the incident.
+- [problem](tables/problem.md) — Problem: The underlying cause of one or more incidents. A problem coordinator investigates root cause, records workaround and fix
+- [problem_task](tables/problem_task.md) — Problem Task: A unit of work under one problem, either a Root Cause Analysis task or a General task, assigned to subject matter expert
 - [sc_req_item](tables/sc_req_item.md) — Requested Item: One ordered catalog item inside a request (RITM number). It is the record that carries the item's variables, is approved
 - [sc_request](tables/sc_request.md) — Request: Header record of a catalog order (REQ number). One request groups the requested items (RITMs) ordered together in one ch
 - [sc_task](tables/sc_task.md) — Catalog Task: Work step (SCTASK number) generated to fulfil a requested item, for example a technician task. It is the lowest level of
@@ -216,4 +221,7 @@
 - [queries/13-keyword-search-across-tasks.md](queries/13-keyword-search-across-tasks.md)
 - [queries/14-approvals-and-sla-for-tasks.md](queries/14-approvals-and-sla-for-tasks.md)
 - [queries/15-request-hierarchy.md](queries/15-request-hierarchy.md)
+- [queries/16-problem-with-incidents-changes-cis.md](queries/16-problem-with-incidents-changes-cis.md)
+- [queries/17-ci-to-problems-and-known-errors.md](queries/17-ci-to-problems-and-known-errors.md)
+- [queries/18-incident-problem-change-chain.md](queries/18-incident-problem-change-chain.md)
 - [queries/README.md](queries/README.md)
