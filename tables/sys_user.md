@@ -111,6 +111,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `alm_asset` | `reserved_for` | `sys_user` |
 | `alm_asset` | `supported_by` | `sys_user` |
 | `business_unit` | `bu_head` | `sys_user` |
+| `change_request` | `requested_by` | `sys_user` |
 | `cmdb_ci` | `assigned_to` | `sys_user` |
 | `cmdb_ci` | `managed_by` | `sys_user` |
 | `cmdb_ci` | `owned_by` | `sys_user` |
@@ -121,12 +122,25 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmn_department` | `primary_contact` | `sys_user` |
 | `cmn_location` | `contact` | `sys_user` |
 | `core_company` | `contact` | `sys_user` |
+| `incident` | `caller_id` | `sys_user` |
+| `incident` | `reopened_by` | `sys_user` |
+| `incident` | `resolved_by` | `sys_user` |
+| `sc_cat_item` | `owner` | `sys_user` |
+| `sc_req_item` | `requested_for` | `sys_user` |
+| `sc_request` | `requested_for` | `sys_user` |
 | `sys_user` | `manager` | `sys_user` |
 | `sys_user_grmember` | `user` | `sys_user` |
 | `sys_user_group` | `default_assignee` | `sys_user` |
 | `sys_user_group` | `manager` | `sys_user` |
 | `sys_user_has_role` | `granted_by` | `sys_user` |
 | `sys_user_has_role` | `user` | `sys_user` |
+| `sysapproval_approver` | `approver` | `sys_user` |
+| `task` | `additional_assignee_list` | `sys_user` |
+| `task` | `assigned_to` | `sys_user` |
+| `task` | `closed_by` | `sys_user` |
+| `task` | `opened_by` | `sys_user` |
+| `task` | `watch_list` | `sys_user` |
+| `task` | `work_notes_list` | `sys_user` |
 
 ## Related tables and join paths
 

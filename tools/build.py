@@ -24,7 +24,8 @@ SRC = ROOT / "sources" / "tables"
 RELEASE = "brazil"
 
 GROUP_ORDER = ["platform", "people", "org", "asset", "cmdb-core", "cmdb-hardware", "cmdb-network",
-               "cmdb-lb", "cmdb-virtual", "cmdb-app", "cmdb-service", "cmdb-rel"]
+               "cmdb-lb", "cmdb-virtual", "cmdb-app", "cmdb-service", "cmdb-rel",
+               "task", "task-link", "journal", "catalog"]
 CONFIDENCE = {"documented", "crosscheck", "inferred"}
 KNOWN_TYPES = {
     "string", "integer", "decimal", "float", "currency", "currency2", "price", "boolean", "glide_date",

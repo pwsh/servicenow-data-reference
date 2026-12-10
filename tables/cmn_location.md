@@ -77,7 +77,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci` | `location` | `cmn_location` |
 | `cmn_cost_center` | `location` | `cmn_location` |
 | `cmn_location` | `parent` | `cmn_location` |
+| `sc_cat_item` | `location` | `cmn_location` |
 | `sys_user` | `location` | `cmn_location` |
+| `task` | `location` | `cmn_location` |
 
 ## Related tables and join paths
 

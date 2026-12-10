@@ -1,0 +1,75 @@
+{
+  "table": "sys_attachment",
+  "label": "Attachment",
+  "extends": null,
+  "group": "journal",
+  "description": "Metadata of a file attached to a record. File bytes are stored in chunks elsewhere (sys_attachment_doc).",
+  "display_field": "file_name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/set-global-text-search-properties.html"
+  ],
+  "notes": [
+    "Linked to its record by (table_name, table_sys_id), not a reference field. Find a record's files with table_name = the table and table_sys_id = its sys_id.",
+    "Docs only mention sys_attachment_doc in the text-search exclusion list; all columns here are inferred from platform knowledge. Content search of attachments is separate from this table."
+  ],
+  "related_tables": [
+    {
+      "table": "task",
+      "via": "sys_attachment.table_sys_id = task.sys_id",
+      "why": "Owning record"
+    }
+  ],
+  "columns": [
+    {
+      "name": "table_name",
+      "label": "Table name",
+      "type": "string",
+      "reference": null,
+      "description": "Table of the record the file is attached to.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "table_sys_id",
+      "label": "Table sys_id",
+      "type": "GUID",
+      "reference": null,
+      "description": "sys_id of that record.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "file_name",
+      "label": "File name",
+      "type": "string",
+      "reference": null,
+      "description": "Original name of the file.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "content_type",
+      "label": "Content type",
+      "type": "string",
+      "reference": null,
+      "description": "MIME type.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "size_bytes",
+      "label": "Size (bytes)",
+      "type": "integer",
+      "reference": null,
+      "description": "File size in bytes.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

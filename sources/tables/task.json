@@ -1,0 +1,866 @@
+{
+  "table": "task",
+  "label": "Task",
+  "extends": null,
+  "group": "task",
+  "description": "Base table for all work-item records (incident, problem, change, requests, tasks); holds the shared fields such as number, state, priority and assignment.",
+  "display_field": "number",
+  "display_field_confidence": "documented",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html",
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTable.html",
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTableFlattening.html",
+    "https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html",
+    "https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+  ],
+  "notes": [
+    "task is the parent of incident, problem, change_request, change_task, incident_task, sc_request, sc_req_item, sc_task and many more. Querying task returns ALL of them; filter on sys_class_name for one kind. Records are never created directly on task.",
+    "Number prefixes (default numbering, customisable): INC incident, PRB problem, CHG change_request, CTASK change_task, REQ sc_request, RITM sc_req_item, SCTASK sc_task. Docs name only incident/problem/change as numbered tables; the other prefixes are inferred from platform knowledge.",
+    "state is an integer whose meaning is per child table. Base choices: Open 1, Work in Progress 2, Closed Complete 3, Closed Incomplete 4. Incident overrides them and also has the legacy incident_state; change_request uses negative values for active states; sm4e request tasks have Draft/Pending/Assigned/Accepted/WIP/Closed Complete/Closed Incomplete/Canceled.",
+    "priority is calculated from impact and urgency by Data Lookup rules (default matrix: 1/1 -> 1 Critical; 1/2 and 2/1 -> 2 High; 1/3, 2/2, 3/1 -> 3 Moderate; the rest -> 4 Low). Priority 5 Planning is not produced by the lookup. Do not write priority directly unless the lookup UI policy was removed.",
+    "work_notes, comments and approval_history are journal fields: the text is stored as entries in sys_journal_field keyed by the task sys_id, not as a plain column value. comments_and_work_notes is a read-only combined view.",
+    "cmdb_ci is ONE primary CI. Affected CIs are rows in task_ci (task, ci_item); impacted services/CIs are rows in task_cmdb_ci_service (many-to-many task <-> cmdb_ci); service offerings in task_service_offering; business applications in task_cmdb_ci_business_app.",
+    "display_field is number, not short_description.",
+    "The task hierarchy is stored as one flat physical table (table per hierarchy) on MySQL, so querying task is not a multi-table join.",
+    "assignment_group here is the group working the task; on cmdb_ci a column with the same name means approval group. Do not confuse them.",
+    "Columns confirmed only by the CData listing are marked crosscheck; some types (choice vs string, glide_duration) are our choice. A department or cost column on task was not confirmed by any source and is deliberately omitted."
+  ],
+  "related_tables": [
+    {
+      "table": "task_ci",
+      "via": "task_ci.task -> task; task_ci.ci_item -> cmdb_ci",
+      "why": "Affected CIs of a task"
+    },
+    {
+      "table": "task_cmdb_ci_service",
+      "via": "task_cmdb_ci_service.task -> task",
+      "why": "Impacted services/CIs of a task"
+    },
+    {
+      "table": "sys_journal_field",
+      "via": "sys_journal_field.element_id = task.sys_id",
+      "why": "Stored work notes / comments text"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "task.cmdb_ci -> cmdb_ci",
+      "why": "Primary CI"
+    },
+    {
+      "table": "sys_user",
+      "via": "task.assigned_to / opened_by / closed_by",
+      "why": "People"
+    }
+  ],
+  "columns": [
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "System-generated identifier; the display value of the table. Prefix depends on the child table (see notes).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "One-line human-readable title.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Multi-line description of the work.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "1",
+          "label": "Open"
+        },
+        {
+          "value": "2",
+          "label": "Work in Progress"
+        },
+        {
+          "value": "3",
+          "label": "Closed Complete"
+        },
+        {
+          "value": "4",
+          "label": "Closed Incomplete"
+        }
+      ],
+      "description": "Task state as an integer. Base choices are Open, Work in Progress, Closed Complete, Closed Incomplete (docs also mention Pending and Closed Skipped, values not given), but every child table overrides the list. Always interpret per sys_class_name.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html",
+        "https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html",
+        "https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while work is ongoing; business rules set it false when the task reaches a closed state.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "priority",
+      "label": "Priority",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Moderate"
+        },
+        {
+          "value": "4",
+          "label": "4 - Low"
+        },
+        {
+          "value": "5",
+          "label": "5 - Planning"
+        }
+      ],
+      "description": "Calculated from impact and urgency (read-only by default through Data Lookup rules). 1 is most urgent.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html",
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "impact",
+      "label": "Impact",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - High"
+        },
+        {
+          "value": "2",
+          "label": "2 - Medium"
+        },
+        {
+          "value": "3",
+          "label": "3 - Low"
+        }
+      ],
+      "description": "Effect on the business. 1 High, 2 Medium, 3 Low.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "urgency",
+      "label": "Urgency",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - High"
+        },
+        {
+          "value": "2",
+          "label": "2 - Medium"
+        },
+        {
+          "value": "3",
+          "label": "3 - Low"
+        }
+      ],
+      "description": "How long resolution can wait. 1 High, 2 Medium, 3 Low.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "assignment_group",
+      "label": "Assignment group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group responsible for the task.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "assigned_to",
+      "label": "Assigned to",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User assigned to do the work (default qualifier: users with the itil role).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "opened_by",
+      "label": "Opened by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who opened the record.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "opened_at",
+      "label": "Opened",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When a human first opened the record.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "closed_by",
+      "label": "Closed by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who closed the task.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "closed_at",
+      "label": "Closed",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the task was closed.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "close_notes",
+      "label": "Close notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Notes recorded at closure.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "cmdb_ci",
+      "label": "Configuration item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "The ONE primary CI of the task. Further affected CIs live in task_ci, impacted services/CIs in task_cmdb_ci_service.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html",
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "business_service",
+      "label": "Business service",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "Service the task relates to (form label: Service).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "service_offering",
+      "label": "Service offering",
+      "type": "reference",
+      "choice": false,
+      "reference": "service_offering",
+      "description": "Service offering the task relates to.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company the task is for.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Location the task relates to.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Parent task in a generic task hierarchy.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTable.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "work_notes",
+      "label": "Work notes",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Input for internal notes visible to itil users. Text is stored as journal entries in sys_journal_field, not as a column value.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "comments",
+      "label": "Additional comments",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Input for customer-visible comments. Stored in sys_journal_field, not as a column value.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "work_notes_list",
+      "label": "Work notes list",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Users notified when work notes are added.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "watch_list",
+      "label": "Watch list",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Users notified of updates (email/SMS); by default only incident, change and catalog use it.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "comments_and_work_notes",
+      "label": "Comments and work notes",
+      "type": "journal_list",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only combined journal view of comments and work notes.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "approval_history",
+      "label": "Approval history",
+      "type": "journal",
+      "choice": false,
+      "reference": null,
+      "description": "History of approvals for the record.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "approval",
+      "label": "Approval",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Approval status of the task (choice: not requested, requested, approved, rejected style).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "due_date",
+      "label": "Due date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the task is due.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "expected_start",
+      "label": "Expected start",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Expected start of work.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "work_start",
+      "label": "Actual start",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Actual start of work.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "work_end",
+      "label": "Actual end",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Actual end of work.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "follow_up",
+      "label": "Follow up",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date for follow-up.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "sla_due",
+      "label": "SLA due",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Deadline from the SLA that breaches first.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "made_sla",
+      "label": "Made SLA",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the task met its SLA.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "escalation",
+      "label": "Escalation",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Escalation level driven by SLAs: Normal, Moderate, High, Overdue.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "time_worked",
+      "label": "Time worked",
+      "type": "timer",
+      "choice": false,
+      "reference": null,
+      "description": "Timer of how long the record was open in the form.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "contact_type",
+      "label": "Contact type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the task was raised (phone, email, self-service...).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "correlation_id",
+      "label": "Correlation ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the task in an external system.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "correlation_display",
+      "label": "Correlation display",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Display label for the correlation ID.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "upon_approval",
+      "label": "Upon approval",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "What happens when approved (proceed / do nothing).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "upon_reject",
+      "label": "Upon reject",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "What happens when rejected (cancel / go to).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "knowledge",
+      "label": "Knowledge",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks that a knowledge article is to be or was created from the task.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "reassignment_count",
+      "label": "Reassignment count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of reassignments.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "group_list",
+      "label": "Group list",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Additional groups on the task.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "additional_assignee_list",
+      "label": "Additional assignee list",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Additional assigned users.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "business_duration",
+      "label": "Business duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Elapsed business time open.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "calendar_duration",
+      "label": "Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Elapsed calendar time open.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Sort order of the task.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "delivery_plan",
+      "label": "Delivery plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item_delivery_plan",
+      "description": "Execution plan of the task.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "delivery_task",
+      "label": "Delivery task",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item_delivery_task",
+      "description": "Execution plan task.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "activity_due",
+      "label": "Activity due",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Due time of the current activity.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "approval_set",
+      "label": "Approval set",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When approval was last set.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "user_input",
+      "label": "User input",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Workflow user-input storage.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "wf_activity",
+      "label": "Workflow activity",
+      "type": "reference",
+      "choice": false,
+      "reference": "wf_activity",
+      "description": "Workflow activity that created the task.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "rejection_goto",
+      "label": "Rejection goto",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task to go to on rejection.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+      ],
+      "name_basis": "crosscheck"
+    }
+  ]
+}

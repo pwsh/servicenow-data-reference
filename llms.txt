@@ -4,6 +4,7 @@
 
 ## Concepts
 
+- [concepts/approvals-and-slas.md](concepts/approvals-and-slas.md)
 - [concepts/cmdb-identification-and-lifecycle.md](concepts/cmdb-identification-and-lifecycle.md)
 - [concepts/cmdb-relationships.md](concepts/cmdb-relationships.md)
 - [concepts/csdm-overview.md](concepts/csdm-overview.md)
@@ -11,11 +12,15 @@
 - [concepts/dictionary-and-metadata-tables.md](concepts/dictionary-and-metadata-tables.md)
 - [concepts/display-values.md](concepts/display-values.md)
 - [concepts/field-types.md](concepts/field-types.md)
+- [concepts/journals-and-history.md](concepts/journals-and-history.md)
 - [concepts/localization-notes.md](concepts/localization-notes.md)
 - [concepts/query-syntax.md](concepts/query-syntax.md)
 - [concepts/reference-fields.md](concepts/reference-fields.md)
 - [concepts/rest-table-api.md](concepts/rest-table-api.md)
 - [concepts/table-inheritance-and-storage.md](concepts/table-inheritance-and-storage.md)
+- [concepts/task-ci-links.md](concepts/task-ci-links.md)
+- [concepts/task-model.md](concepts/task-model.md)
+- [concepts/text-search.md](concepts/text-search.md)
 
 ## Graph
 
@@ -164,6 +169,36 @@
 - [cmdb_rel_ci](tables/cmdb_rel_ci.md) — CI Relationship: One directed link between a parent CI and a child CI with a relationship type. Used for dependency, hosting and containm
 - [cmdb_rel_type](tables/cmdb_rel_type.md) — CI Relationship Type: Definition of a relationship type with a descriptor for each direction.
 
+### task
+
+- [change_request](tables/change_request.md) — Change Request: A request to add, modify or remove something in the environment, typed normal/standard/emergency and driven by the chang
+- [change_task](tables/change_task.md) — Change Task: A unit of work (plan, implement, test, review) belonging to one change request.
+- [contract_sla](tables/contract_sla.md) — SLA Definition: Definition of an SLA: the target duration and the conditions that start, pause, stop and cancel it on a table of tasks.
+- [incident](tables/incident.md) — Incident: One record per unplanned interruption or degradation of an IT service; use for break/fix tracking with caller, priority 
+- [sc_req_item](tables/sc_req_item.md) — Requested Item: One ordered catalog item inside a request (RITM number). It is the record that carries the item's variables, is approved
+- [sc_request](tables/sc_request.md) — Request: Header record of a catalog order (REQ number). One request groups the requested items (RITMs) ordered together in one ch
+- [sc_task](tables/sc_task.md) — Catalog Task: Work step (SCTASK number) generated to fulfil a requested item, for example a technician task. It is the lowest level of
+- [sysapproval_approver](tables/sysapproval_approver.md) — Approval: One approval record: a single approver (user) asked to approve or reject a specific record, often a task. A group approv
+- [task](tables/task.md) — Task: Base table for all work-item records (incident, problem, change, requests, tasks); holds the shared fields such as numbe
+- [task_sla](tables/task_sla.md) — Task SLA: One SLA instance attached to a task; each task can have several. Use it to report on timers and breaches of incidents, r
+
+### task-link
+
+- [task_ci](tables/task_ci.md) — Task CI: Many-to-many link between a task (incident, change request, problem, etc.) and an affected configuration item. Backs the
+- [task_cmdb_ci_business_app](tables/task_cmdb_ci_business_app.md) — Task Business Application: Link between a task and a business application; one of the related lists copyable from an originating incident or change
+- [task_cmdb_ci_service](tables/task_cmdb_ci_service.md) — Task Affected Service: Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automat
+- [task_service_offering](tables/task_service_offering.md) — Task Service Offering: Link between a task and a service offering; backs the Service Offerings related list on tasks.
+
+### journal
+
+- [sys_attachment](tables/sys_attachment.md) — Attachment: Metadata of a file attached to a record. File bytes are stored in chunks elsewhere (sys_attachment_doc).
+- [sys_audit](tables/sys_audit.md) — Audit Record: One audited field change on a record: which table/record, which field, old and new value, and who changed it. Only for t
+- [sys_journal_field](tables/sys_journal_field.md) — Journal Entry: One journal entry (a single work note or additional comment) for a record. Journal text lives here, not on the parent ro
+
+### catalog
+
+- [sc_cat_item](tables/sc_cat_item.md) — Catalog Item: Definition of something orderable in the Service Catalog. Ordering one creates a requested item (sc_req_item) under a re
+
 ## Queries
 
 - [queries/01-ci-ownership-and-cost-center.md](queries/01-ci-ownership-and-cost-center.md)
@@ -175,4 +210,10 @@
 - [queries/07-load-balancer-topology.md](queries/07-load-balancer-topology.md)
 - [queries/08-service-offerings.md](queries/08-service-offerings.md)
 - [queries/09-impact-upward-from-ci.md](queries/09-impact-upward-from-ci.md)
+- [queries/10-task-with-related-cis.md](queries/10-task-with-related-cis.md)
+- [queries/11-ci-to-tasks-reverse.md](queries/11-ci-to-tasks-reverse.md)
+- [queries/12-worklog-timeline.md](queries/12-worklog-timeline.md)
+- [queries/13-keyword-search-across-tasks.md](queries/13-keyword-search-across-tasks.md)
+- [queries/14-approvals-and-sla-for-tasks.md](queries/14-approvals-and-sla-for-tasks.md)
+- [queries/15-request-hierarchy.md](queries/15-request-hierarchy.md)
 - [queries/README.md](queries/README.md)

@@ -1,0 +1,172 @@
+{
+ "table": "contract_sla",
+ "label": "SLA Definition",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "task",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "SLA name."
+  },
+  {
+   "name": "collection",
+   "label": "Table",
+   "type": "table_name",
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Task table the SLA applies to."
+  },
+  {
+   "name": "duration",
+   "label": "Duration",
+   "type": "glide_duration",
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Target duration."
+  },
+  {
+   "name": "schedule",
+   "label": "Schedule",
+   "type": "reference",
+   "reference": "cmn_schedule",
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Business schedule for the timer."
+  },
+  {
+   "name": "start_condition",
+   "label": "Start condition",
+   "type": "conditions",
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Attach when these match."
+  },
+  {
+   "name": "pause_condition",
+   "label": "Pause condition",
+   "type": "conditions",
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Pause the timer while these match."
+  },
+  {
+   "name": "stop_condition",
+   "label": "Stop condition",
+   "type": "conditions",
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Complete the SLA when these match."
+  },
+  {
+   "name": "cancel_condition",
+   "label": "Cancel condition",
+   "type": "conditions",
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Cancel the SLA when these match."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html",
+  "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_SLATransitions.html"
+ ]
+}

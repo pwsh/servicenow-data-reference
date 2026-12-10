@@ -1,0 +1,543 @@
+{
+  "table": "change_request",
+  "label": "Change Request",
+  "extends": "task",
+  "group": "task",
+  "description": "A request to add, modify or remove something in the environment, typed normal/standard/emergency and driven by the change state model.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/change-model-attributes.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+  ],
+  "notes": [
+    "Number prefix CHG. Extends task. The planned window is start_date/end_date; work_start/work_end are inherited from task and hold actual times.",
+    "state integers are documented and NEGATIVE for active states: -5 New, -4 Assess, -3 Authorize, -2 Scheduled, -1 Implement, 0 Review, 3 Closed, 4 Canceled. Do not use incident-style values. Upgraded instances may show old labels (-5 was Pending) until migrated.",
+    "type: Normal goes through every state; Standard is pre-approved and skips Assess/Authorize (New -> Scheduled); Emergency skips Assess and goes to Authorize for CAB sign-off. Rejected changes return to New. Type can only change in New with no approvals.",
+    "Entering Implement creates two change tasks (Implement, Post-implementation testing). Moving to Review cancels open change tasks; manually created tasks must be closed first.",
+    "Affected CIs: task_ci; impacted services/CIs: task_cmdb_ci_service (filled by Refresh Impacted Services). cmdb_ci is the single primary CI and is editable only in states carrying the allow_ci_modification model attribute (default: New only).",
+    "cab_required and chg_model are INFERRED names (docs describe the concepts, not columns); verify in sys_dictionary.",
+    "Risk comes from impact and success probability via sn_chg_probability_risk_lookup (nine rows, bands High/Medium/Low); the highest engine result is used.",
+    "Most column names come from the CData changerequest listing; the docs name only form labels (Requested by, Planned start/end date, Risk, Justification, Implementation plan, Risk and impact analysis, Backout plan, Close code, Close notes)."
+  ],
+  "related_tables": [
+    {
+      "table": "change_task",
+      "via": "change_task.change_request -> change_request",
+      "why": "Work items"
+    },
+    {
+      "table": "task_ci",
+      "via": "task_ci.task -> change_request",
+      "why": "Affected CIs"
+    },
+    {
+      "table": "task_cmdb_ci_service",
+      "via": "task_cmdb_ci_service.task -> change_request",
+      "why": "Impacted services"
+    },
+    {
+      "table": "incident",
+      "via": "incident.rfc / caused_by -> change_request",
+      "why": "Related incidents"
+    }
+  ],
+  "columns": [
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "emergency",
+          "label": "Emergency"
+        }
+      ],
+      "description": "Change type: normal, standard or emergency; sets the state path and approvals. Changeable only in New with no approvals. Stored values assumed lower-case; docs give only the names.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html",
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "-5",
+          "label": "New"
+        },
+        {
+          "value": "-4",
+          "label": "Assess"
+        },
+        {
+          "value": "-3",
+          "label": "Authorize"
+        },
+        {
+          "value": "-2",
+          "label": "Scheduled"
+        },
+        {
+          "value": "-1",
+          "label": "Implement"
+        },
+        {
+          "value": "0",
+          "label": "Review"
+        },
+        {
+          "value": "3",
+          "label": "Closed"
+        },
+        {
+          "value": "4",
+          "label": "Canceled"
+        }
+      ],
+      "description": "Overrides task.state with the change state model; active states are negative. Normal uses all; Standard goes New -> Scheduled; Emergency goes to Authorize. Cancel is disabled in Review.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html",
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "phase",
+      "label": "Phase",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Process phase of the change.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "phase_state",
+      "label": "Phase state",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "State within the phase.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "risk",
+      "label": "Risk",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Risk level, set manually or by the risk calculator (highest engine result wins). Integer values not in sources.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Change category.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "start_date",
+      "label": "Planned start date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Planned start of the change window.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html",
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "end_date",
+      "label": "Planned end date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Planned end of the change window.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html",
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "requested_by",
+      "label": "Requested by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User requesting the change.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "requested_by_date",
+      "label": "Requested by date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date by which the change is requested.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "reason",
+      "label": "Reason",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Reason for the change.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "justification",
+      "label": "Justification",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Why the change is needed (shown to approvers).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "implementation_plan",
+      "label": "Implementation plan",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Steps to implement.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "backout_plan",
+      "label": "Backout plan",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "How to roll back.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "test_plan",
+      "label": "Test plan",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "How the change is verified.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "change_plan",
+      "label": "Change plan",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Overall change plan.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "risk_impact_analysis",
+      "label": "Risk and impact analysis",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Free-text risk/impact analysis.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "conflict_status",
+      "label": "Conflict status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Result of conflict detection.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "conflict_last_run",
+      "label": "Conflict last run",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When conflict detection last ran.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "on_hold",
+      "label": "On hold",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the change is on hold.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "on_hold_reason",
+      "label": "On hold reason",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reason for the hold.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "close_code",
+      "label": "Close code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Closure outcome chosen when closing; choices not in sources.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "cab_date",
+      "label": "CAB date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date of the CAB meeting for this change.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "cab_recommendation",
+      "label": "CAB recommendation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "CAB's recommendation.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "review_status",
+      "label": "Review status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Post-implementation review status.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "review_date",
+      "label": "Review date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date of review.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "review_comments",
+      "label": "Review comments",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Review comments.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "scope",
+      "label": "Scope",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Size/scope of the change.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "production_system",
+      "label": "Production system",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether production systems are affected.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "outside_maintenance_schedule",
+      "label": "Outside maintenance schedule",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the planned window falls outside the CI maintenance schedule.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "std_change_producer_version",
+      "label": "Standard change producer version",
+      "type": "reference",
+      "choice": false,
+      "reference": "std_change_producer_version",
+      "description": "Standard change template version used to create the change.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "chg_model",
+      "label": "Change model",
+      "type": "reference",
+      "choice": false,
+      "reference": "chg_model",
+      "description": "Change model governing states and approvals. Docs describe change models; the column name is not confirmed.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "cab_required",
+      "label": "CAB required",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether CAB approval is needed. Docs say CAB is required by type; the column is not confirmed.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

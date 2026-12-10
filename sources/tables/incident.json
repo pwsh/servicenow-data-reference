@@ -1,0 +1,520 @@
+{
+  "table": "incident",
+  "label": "Incident",
+  "extends": "task",
+  "group": "task",
+  "description": "One record per unplanned interruption or degradation of an IT service; use for break/fix tracking with caller, priority and resolution data.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/parent-child-state-sync.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html",
+    "https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html",
+    "https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+  ],
+  "notes": [
+    "Number prefix INC. Extends task; impact, urgency, priority, assignment_group, cmdb_ci, work_notes etc. are inherited, not repeated here.",
+    "State model: incident has BOTH state (task column) and incident_state (legacy). Docs say changes to incident_state drive active and related rules. Docs confirm Resolved=6, Closed=7, Active=2 and that values >= 7 are inactive. New=1, On Hold=3, Canceled=8 are the usual base values but not given numerically in the Brazil pages (inferred); lifecycle names New, In Progress, On Hold, Resolved, Closed, Canceled are documented. Use one of the two columns consistently.",
+    "On Hold needs hold_reason: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor. Awaiting Caller makes comments mandatory; after the configured number of unanswered attempts (default 3) the incident auto-resolves with resolution code 'Resolved - No response from caller'.",
+    "Resolved incidents auto-close after glide.ui.autoclose.time business days. Resolving needs resolution code and notes (close_code, close_notes).",
+    "priority = lookup(impact, urgency). Impact/urgency: 1 High, 2 Medium, 3 Low. Priority: 1 Critical, 2 High, 3 Moderate, 4 Low (5 Planning exists as a choice).",
+    "Parent/child: a child follows the parent's state (In Progress, On Hold except Awaiting Caller, Resolved); Closed is NOT propagated. An ITIL user reopening a parent reopens children. Copy Incident / Create Child Incident copies category, subcategory, business service, CI, impact, urgency, assignment group, descriptions, problem, change request, caused-by, location, company and parent.",
+    "Affected CIs are task_ci rows, not incident columns; cmdb_ci is the single primary CI. Incident tasks (incident_task) are separate child records for other groups.",
+    "On closed/canceled incidents only admins can edit subcategory, service, description, contact type, watch lists, parent, problem, change request, caused-by, resolved by/at, reassignment count.",
+    "Most incident column names come from the CData listing plus docs form labels (close_code = 'Resolution code'). hold_reason and notify integer values were not found in sources."
+  ],
+  "related_tables": [
+    {
+      "table": "problem",
+      "via": "incident.problem_id -> problem",
+      "why": "Root-cause record"
+    },
+    {
+      "table": "change_request",
+      "via": "incident.rfc / caused_by -> change_request",
+      "why": "Change links"
+    },
+    {
+      "table": "incident_task",
+      "via": "incident_task.incident -> incident",
+      "why": "Child work items"
+    },
+    {
+      "table": "task_ci",
+      "via": "task_ci.task -> incident",
+      "why": "Affected CIs"
+    },
+    {
+      "table": "task_cmdb_ci_service",
+      "via": "task_cmdb_ci_service.task -> incident",
+      "why": "Impacted services"
+    },
+    {
+      "table": "sys_user",
+      "via": "incident.caller_id",
+      "why": "Caller"
+    }
+  ],
+  "columns": [
+    {
+      "name": "caller_id",
+      "label": "Caller",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User on whose behalf the incident is raised.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "Inquiry / Help",
+          "label": "Inquiry / Help"
+        },
+        {
+          "value": "Software",
+          "label": "Software"
+        },
+        {
+          "value": "Hardware",
+          "label": "Hardware"
+        },
+        {
+          "value": "Network",
+          "label": "Network"
+        },
+        {
+          "value": "Database",
+          "label": "Database"
+        }
+      ],
+      "description": "Classification of the incident. Base values listed; admins can add more.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html",
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "subcategory",
+      "label": "Subcategory",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Finer classification depending on category. Base pairs: Inquiry/Help: Antivirus, Email, Internal Application; Software: Email, Operating System; Hardware: CPU, Disk, Keyboard, Memory, Monitor, Mouse; Network: DHCP, DNS, IP Address, VPN, Wireless; Database: DB2, MS SQL Server, Oracle.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html",
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "incident_state",
+      "label": "Incident state",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "1",
+          "label": "New"
+        },
+        {
+          "value": "2",
+          "label": "In Progress"
+        },
+        {
+          "value": "3",
+          "label": "On Hold"
+        },
+        {
+          "value": "6",
+          "label": "Resolved"
+        },
+        {
+          "value": "7",
+          "label": "Closed"
+        },
+        {
+          "value": "8",
+          "label": "Canceled"
+        }
+      ],
+      "description": "Legacy lifecycle field that drives active and state rules (not the reverse). Documented values: Active 2, Resolved 6, Closed 7; values >= 7 are inactive. New 1, On Hold 3, Canceled 8 are inferred.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html",
+        "https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html",
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "severity",
+      "label": "Severity",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - High"
+        },
+        {
+          "value": "2",
+          "label": "2 - Medium"
+        },
+        {
+          "value": "3",
+          "label": "3 - Low"
+        }
+      ],
+      "description": "Severity of the incident (1 High, 2 Medium, 3 Low by common default; values not in sources).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "hold_reason",
+      "label": "On hold reason",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Why the incident is On Hold. Documented labels: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor; integer values are not in sources.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "problem_id",
+      "label": "Problem",
+      "type": "reference",
+      "choice": false,
+      "reference": "problem",
+      "description": "Problem this incident is linked to.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "rfc",
+      "label": "Change request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change request raised to resolve the incident.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "caused_by",
+      "label": "Caused by change",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change request that caused the incident.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "parent_incident",
+      "label": "Parent incident",
+      "type": "reference",
+      "choice": false,
+      "reference": "incident",
+      "description": "Parent of this child incident; the child follows the parent state in most cases.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/parent-child-state-sync.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "child_incidents",
+      "label": "Child incidents",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Count of child incidents.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "close_code",
+      "label": "Resolution code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Category of resolution (form label Resolution code). Only 'Resolved - No response from caller' is documented (set by auto-resolve); other choices are instance-defined.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "resolved_by",
+      "label": "Resolved by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who resolved the incident.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "resolved_at",
+      "label": "Resolved",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the incident was resolved.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "reopen_count",
+      "label": "Reopen count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many times the incident was reopened.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "reopened_by",
+      "label": "Reopened by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who last reopened the incident.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "reopened_time",
+      "label": "Reopened time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the incident was last reopened.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "business_impact",
+      "label": "Business impact",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free-text business impact.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "cause",
+      "label": "Cause",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Recorded cause of the incident.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "notify",
+      "label": "Notify",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Notification preference; values not in sources.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "origin_table",
+      "label": "Origin table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record the incident was created from (e.g. an interaction).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "origin_id",
+      "label": "Origin ID",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "sys_id of the record the incident was created from.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "route_reason",
+      "label": "Route reason",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Reason code for routing.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "calendar_stc",
+      "label": "Resolve time",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Seconds from open to resolve (calendar).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "business_stc",
+      "label": "Business resolve time",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Business seconds from open to resolve.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "contract",
+      "label": "Contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Contract linked to the incident.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "skills",
+      "label": "Skills",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmn_skill",
+      "description": "Skills needed for skill-based routing.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "task_effective_number",
+      "label": "Task effective number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Effective number used in universal request handling.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "universal_request",
+      "label": "Universal request",
+      "type": "reference",
+      "choice": false,
+      "reference": "universal_request",
+      "description": "Universal request the incident belongs to.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck"
+    }
+  ]
+}

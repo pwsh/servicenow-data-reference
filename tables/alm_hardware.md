@@ -118,7 +118,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `stockroom` | `alm_stockroom` | `stockroom.?` |
 | `cost_center` | `cmn_cost_center` | `cost_center.name` |
 | `vendor` | `core_company` | `vendor.name` |
-| `request_line` | `sc_req_item` | `request_line.?` |
+| `request_line` | `sc_req_item` | `request_line.number` |
 | `depreciation` | `cmn_depreciation` | `depreciation.?` |
 | `parent` | `alm_asset` | `parent.display_name` |
 | `reserved_for` | `sys_user` | `reserved_for.name` |

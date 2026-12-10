@@ -145,7 +145,11 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
+| `task` | `cmdb_ci` | `cmdb_ci` |
+| `task_ci` | `ci_item` | `cmdb_ci` |
+| `task_ci` | `swapped_ci` | `cmdb_ci` |
 
 ## Notes for models
 

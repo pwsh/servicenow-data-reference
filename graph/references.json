@@ -21,6 +21,13 @@
   "confidence": "documented"
  },
  {
+  "from_table": "incident",
+  "column": "contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
   "from_table": "business_unit",
   "column": "parent",
   "to_table": "business_unit",
@@ -31,6 +38,34 @@
   "from_table": "cmdb_ci_business_app",
   "column": "business_unit",
   "to_table": "business_unit",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "change_task",
+  "column": "change_request",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "incident",
+  "column": "caused_by",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "incident",
+  "column": "rfc",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "change_request",
+  "column": "chg_model",
+  "to_table": "chg_model",
   "type": "reference",
   "confidence": "inferred"
  },
@@ -70,6 +105,13 @@
   "confidence": "inferred"
  },
  {
+  "from_table": "sc_req_item",
+  "column": "configuration_item",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
   "from_table": "svc_ci_assoc",
   "column": "ci_id",
   "to_table": "cmdb_ci",
@@ -77,8 +119,36 @@
   "confidence": "inferred"
  },
  {
+  "from_table": "task",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "task_ci",
+  "column": "ci_item",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "task_ci",
+  "column": "swapped_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
   "from_table": "cmdb_ci_business_app",
   "column": "platform_host",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "task_cmdb_ci_business_app",
+  "column": "business_application",
   "to_table": "cmdb_ci_business_app",
   "type": "reference",
   "confidence": "inferred"
@@ -182,6 +252,20 @@
   "confidence": "inferred"
  },
  {
+  "from_table": "task",
+  "column": "business_service",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task_cmdb_ci_service",
+  "column": "cmdb_ci_service",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
   "from_table": "cmdb_software_instance",
   "column": "software",
   "to_table": "cmdb_ci_spkg",
@@ -201,6 +285,13 @@
   "to_table": "cmdb_model",
   "type": "reference",
   "confidence": "documented"
+ },
+ {
+  "from_table": "sc_cat_item",
+  "column": "model",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "crosscheck"
  },
  {
   "from_table": "alm_asset",
@@ -350,7 +441,21 @@
   "confidence": "crosscheck"
  },
  {
+  "from_table": "sc_cat_item",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
   "from_table": "sys_user",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
   "column": "location",
   "to_table": "cmn_location",
   "type": "reference",
@@ -371,11 +476,32 @@
   "confidence": "documented"
  },
  {
+  "from_table": "contract_sla",
+  "column": "schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
   "from_table": "sys_user",
   "column": "schedule",
   "to_table": "cmn_schedule",
   "type": "reference",
   "confidence": "crosscheck"
+ },
+ {
+  "from_table": "incident",
+  "column": "skills",
+  "to_table": "cmn_skill",
+  "type": "glide_list",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task_sla",
+  "column": "sla",
+  "to_table": "contract_sla",
+  "type": "reference",
+  "confidence": "inferred"
  },
  {
   "from_table": "alm_asset",
@@ -469,9 +595,30 @@
   "confidence": "crosscheck"
  },
  {
+  "from_table": "sc_cat_item",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
   "from_table": "sys_user",
   "column": "company",
   "to_table": "core_company",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "incident",
+  "column": "parent_incident",
+  "to_table": "incident",
   "type": "reference",
   "confidence": "crosscheck"
  },
@@ -483,11 +630,109 @@
   "confidence": "crosscheck"
  },
  {
+  "from_table": "incident",
+  "column": "problem_id",
+  "to_table": "problem",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sc_req_item",
+  "column": "cat_item",
+  "to_table": "sc_cat_item",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sc_cat_item",
+  "column": "delivery_plan",
+  "to_table": "sc_cat_item_delivery_plan",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "delivery_plan",
+  "to_table": "sc_cat_item_delivery_plan",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "delivery_task",
+  "to_table": "sc_cat_item_delivery_task",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sc_req_item",
+  "column": "order_guide",
+  "to_table": "sc_cat_item_guide",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sc_cat_item",
+  "column": "sc_catalogs",
+  "to_table": "sc_catalog",
+  "type": "glide_list",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sc_cat_item",
+  "column": "category",
+  "to_table": "sc_category",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
   "from_table": "alm_asset",
   "column": "request_line",
   "to_table": "sc_req_item",
   "type": "reference",
   "confidence": "documented"
+ },
+ {
+  "from_table": "sc_task",
+  "column": "request_item",
+  "to_table": "sc_req_item",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sc_req_item",
+  "column": "request",
+  "to_table": "sc_request",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sc_task",
+  "column": "request",
+  "to_table": "sc_request",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "task",
+  "column": "service_offering",
+  "to_table": "service_offering",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task_service_offering",
+  "column": "service_offering",
+  "to_table": "service_offering",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "change_request",
+  "column": "std_change_producer_version",
+  "to_table": "std_change_producer_version",
+  "type": "reference",
+  "confidence": "crosscheck"
  },
  {
   "from_table": "sys_db_object",
@@ -509,6 +754,13 @@
   "to_table": "sys_glide_object",
   "type": "reference",
   "confidence": "inferred"
+ },
+ {
+  "from_table": "sc_cat_item",
+  "column": "template",
+  "to_table": "sys_template",
+  "type": "reference",
+  "confidence": "crosscheck"
  },
  {
   "from_table": "alm_asset",
@@ -551,6 +803,13 @@
   "to_table": "sys_user",
   "type": "reference",
   "confidence": "documented"
+ },
+ {
+  "from_table": "change_request",
+  "column": "requested_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
  },
  {
   "from_table": "cmdb_ci",
@@ -623,6 +882,48 @@
   "confidence": "crosscheck"
  },
  {
+  "from_table": "incident",
+  "column": "caller_id",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "incident",
+  "column": "reopened_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "incident",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sc_cat_item",
+  "column": "owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "sc_req_item",
+  "column": "requested_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sc_request",
+  "column": "requested_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
   "from_table": "sys_user",
   "column": "manager",
   "to_table": "sys_user",
@@ -665,6 +966,55 @@
   "confidence": "inferred"
  },
  {
+  "from_table": "sysapproval_approver",
+  "column": "approver",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "task",
+  "column": "additional_assignee_list",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "task",
+  "column": "closed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "opened_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "watch_list",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "task",
+  "column": "work_notes_list",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "documented"
+ },
+ {
   "from_table": "alm_asset",
   "column": "support_group",
   "to_table": "sys_user_group",
@@ -693,6 +1043,13 @@
   "confidence": "documented"
  },
  {
+  "from_table": "sc_cat_item",
+  "column": "group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
   "from_table": "sys_group_has_role",
   "column": "group",
   "to_table": "sys_user_group",
@@ -712,6 +1069,27 @@
   "to_table": "sys_user_group",
   "type": "reference",
   "confidence": "documented"
+ },
+ {
+  "from_table": "sysapproval_approver",
+  "column": "group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "task",
+  "column": "assignment_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "group_list",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "crosscheck"
  },
  {
   "from_table": "sys_user_group",
@@ -740,5 +1118,89 @@
   "to_table": "sys_user_role",
   "type": "reference",
   "confidence": "inferred"
+ },
+ {
+  "from_table": "sysapproval_approver",
+  "column": "sysapproval",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "task",
+  "column": "parent",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "rejection_goto",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task_ci",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "task_cmdb_ci_business_app",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "task_cmdb_ci_service",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "task_service_offering",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "task_sla",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "documented"
+ },
+ {
+  "from_table": "incident",
+  "column": "universal_request",
+  "to_table": "universal_request",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "task",
+  "column": "wf_activity",
+  "to_table": "wf_activity",
+  "type": "reference",
+  "confidence": "crosscheck"
+ },
+ {
+  "from_table": "sc_req_item",
+  "column": "context",
+  "to_table": "wf_context",
+  "type": "reference",
+  "confidence": "inferred"
+ },
+ {
+  "from_table": "sc_cat_item",
+  "column": "workflow",
+  "to_table": "wf_workflow",
+  "type": "reference",
+  "confidence": "crosscheck"
  }
 ]

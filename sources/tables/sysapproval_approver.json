@@ -1,0 +1,149 @@
+{
+  "table": "sysapproval_approver",
+  "label": "Approval",
+  "extends": null,
+  "group": "task",
+  "description": "One approval record: a single approver (user) asked to approve or reject a specific record, often a task. A group approval creates one row per member plus a group link.",
+  "display_field": "approver",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalStatus.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalEngines.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/state-model-activate-tasks.html"
+  ],
+  "notes": [
+    "The approved record is referenced by sysapproval (a document-style reference that can point to any table, typically task or a child such as sc_req_item or change_request). Filter by sysapproval = <record sys_id>; the source table name is available in the document's table column (source_table, inferred).",
+    "The Brazil docs list the state choices: Not Yet Requested, Requested, Approved, Rejected. Stored values are inferred: not requested, requested, approved, rejected; cancelled and not_required also exist on typical instances (inferred).",
+    "Rollup (documented for change requests): any Rejected -> approval Rejected; all Approved -> Approved; all Not Requested or no approvers -> Not Requested; otherwise Requested. The rolled-up value lives in the task's approval column (inherited from task), not here.",
+    "Approvals are normally created by flows (Ask for Approval action) or classic workflows; classic approval rules are replaced by Workflow Studio. Requested-item approval is thus tied to the RITM, not the REQ unless the flow targets it.",
+    "This table does not extend task here; verify against sys_db_object on your instance."
+  ],
+  "related_tables": [
+    {
+      "table": "task",
+      "via": "sysapproval_approver.sysapproval -> task",
+      "why": "Record being approved"
+    },
+    {
+      "table": "sys_user",
+      "via": "sysapproval_approver.approver -> sys_user",
+      "why": "The approver"
+    }
+  ],
+  "columns": [
+    {
+      "name": "approver",
+      "label": "Approver",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who must approve or reject.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "choices": [
+        {
+          "value": "not requested",
+          "label": "Not Yet Requested"
+        },
+        {
+          "value": "requested",
+          "label": "Requested"
+        },
+        {
+          "value": "approved",
+          "label": "Approved"
+        },
+        {
+          "value": "rejected",
+          "label": "Rejected"
+        },
+        {
+          "value": "cancelled",
+          "label": "Cancelled"
+        },
+        {
+          "value": "not_required",
+          "label": "No Longer Required"
+        }
+      ],
+      "reference": null,
+      "description": "Approval decision state.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalStatus.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "sysapproval",
+      "label": "Approval for",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "The record being approved, on any table. Typed as a reference to task, so it can be dot-walked (sysapproval.number); for approvals on non-task records use document_id + source_table instead (type: general platform knowledge — verify on instance).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html",
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/state-model-activate-tasks.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "document_id",
+      "label": "Document",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Approved record when the approval is set up with a generic document reference rather than sysapproval.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "source_table",
+      "label": "Source table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the approved record.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "comments",
+      "label": "Comments",
+      "type": "journal",
+      "choice": false,
+      "reference": null,
+      "description": "Comments left with the decision.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Approval group when the approval came from a group approval.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

@@ -45,5 +45,5 @@ One file per in-scope table. It lists **only the columns the table itself define
 - `name_basis`: docs class pages often give only the **label** (for example "CD Speed"). If you derived the column name (`cd_speed`) from the label, set `name_basis: "inferred"` unless a source shows the real name.
 - `description`: write it in your own words and keep it short. **Never copy third-party text** (CData or Fivetran descriptions are copyrighted). Paraphrase ServiceNow docs, don't paste them.
 - Do not list the system fields (`sys_id`, `sys_created_on`, `sys_created_by`, `sys_updated_on`, `sys_updated_by`, `sys_mod_count`, `sys_tags`, `sys_class_name`, `sys_domain`, `sys_domain_path`). The build adds them to every root table.
-- `group` is one of: `platform`, `cmdb-core`, `cmdb-hardware`, `cmdb-network`, `cmdb-lb`, `cmdb-virtual`, `cmdb-app`, `cmdb-service`, `cmdb-rel`, `people`, `org`, `asset`.
+- `group` is one of: `platform`, `cmdb-core`, `cmdb-hardware`, `cmdb-network`, `cmdb-lb`, `cmdb-virtual`, `cmdb-app`, `cmdb-service`, `cmdb-rel`, `people`, `org`, `asset`, `task` (task and its extensions), `task-link` (task↔CI/service link tables), `journal` (journal/audit/history), `catalog` (catalog item definitions).
 - JSON must be valid. Keep files UTF-8.

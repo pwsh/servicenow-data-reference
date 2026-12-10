@@ -1,0 +1,137 @@
+# Phase 2 harvest list: data structures only (task/incident/change/request/CI links/journals/search)
+# == Task base ==
+platadm	/r/platform-administration/table-administration-and-data-management/r_JournalFields.html  # Journal fields
+platadm	/r/platform-administration/time-configuration/c_TaskFieldsForMeasuringWorkTime.html  # Task fields for measuring work time
+platadm	/r/platform-administration/table-administration-and-data-management/c_ManyToManyTaskRelations.html  # Many-to-many task relations
+platadm	/r/platform-administration/table-administration-and-data-management/c_DataLookupRules.html  # Data lookup rules
+platadm	/r/platform-administration/state-management/installed-state-model.html  # Installed with State Model
+platadm	/r/platform-administration/c_BPForStateFieldChoiceValues.html  # Configure state field choice values
+sm4e	/r/service-management-for-the-enterprise/c_ServiceManagementStates.html  # Service management states
+# == Incident ==
+itsm	/r/it-service-management/incident-management/c_IncidentManagementStateModel.html  # Incident life cycle
+itsm	/r/it-service-management/incident-management/incident-mangmt-data-model.html  # Incident Management data model
+itsm	/r/it-service-management/incident-management/r_CategorizingIncidents.html  # Incident categories and subcategories
+itsm	/r/it-service-management/incident-management/def-prio-lookup-rules.html  # Define priority lookup rules
+itsm	/r/it-service-management/incident-management/incident-management-properties.html  # Incident Management properties
+itsm	/r/it-service-management/incident-management/working-incident-record-form.html  # Working with the incident record form
+itsm	/r/it-service-management/incident-management/create-incident-task.html  # Create an incident task
+itsm	/r/it-service-management/incident-management/inci-inci-task-state-sync.html  # Synchronization between an incident and its incident tasks
+itsm	/r/it-service-management/incident-management/parent-child-state-sync.html  # Synchronizing parent and child incidents
+itsm	/r/it-service-management/incident-management/c_IncidentResolutionAndRecovery.html  # Incident resolution and closure
+itsm	/r/it-service-management/incident-management/resolve-and-close-an-incident.html  # Resolve and close an incident
+itsm	/r/it-service-management/incident-management/reopening-incident.html  # Reopening an incident
+itsm	/r/it-service-management/incident-management/configure-incident-auto-close.html  # Configure incidents to close automatically
+itsm	/r/it-service-management/incident-management/itsm-incident-use-case.html  # Incident Management and CSDM tables
+itsm	/r/it-service-management/incident-management/installed-with-incident.html  # Components installed with Incident
+itsm	/r/it-service-management/incident-management/create-request-from-incident.html  # Create a request from an incident
+itsm	/r/it-service-management/incident-management/t_PromoteAnIncident.html  # Create a record from an incident
+itsm	/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html  # Copy an incident or create a child incident
+itsm	/r/it-service-management/incident-management/installed-with-mim.html  # MIM components
+# == Change ==
+itsm	/r/it-service-management/change-management/change-types.html  # Change types
+itsm	/r/it-service-management/change-management/normal-standard-emergency-states.html  # State progression for change models
+itsm	/r/it-service-management/change-management/c_ChangeStateModel.html  # State model and transitions
+itsm	/r/it-service-management/change-management/change-data-model.html  # Enhanced change data model
+itsm	/r/it-service-management/change-management/change-model-attributes.html  # Change model attributes
+itsm	/r/it-service-management/change-management/configure-change-model-states.html  # Configure change model states
+itsm	/r/it-service-management/change-management/state-field-policies-change-models.html  # State field policies for change models
+itsm	/r/it-service-management/change-management/r_InstalledWithStateModel.html  # Installed with Change Management - State Model
+itsm	/r/it-service-management/change-management/state-model-activate-tasks.html  # Update change request states
+itsm	/r/it-service-management/change-management/t_AddNewChangeType.html  # Add a new change request type
+itsm	/r/it-service-management/change-management/t_AddANewState.html  # Add a state to the state model
+itsm	/r/it-service-management/change-management/t_ConfigStateModelTransit.html  # Configure state model transitions
+itsm	/r/it-service-management/change-management/t_AddNewStateTutorial.html  # Tutorial: add a new change management state
+itsm	/r/it-service-management/change-management/r_ChangeManagementProperties.html  # Change Management properties
+itsm	/r/it-service-management/change-management/itsm-change-use-case.html  # Change Management and CSDM tables
+itsm	/r/it-service-management/change-management/create-a-change-task.html  # Create a change task
+itsm	/r/it-service-management/change-management/unauthorized-change-request.html  # Unauthorized change request
+itsm	/r/it-service-management/change-management/risk-lookup.html  # Calculated Risk Score
+itsm	/r/it-service-management/change-management/change-risk-assess-detect-conflict.html  # Risk conditions and calculation
+itsm	/r/it-service-management/change-management/manage-change-models.html  # Change model management
+itsm	/r/it-service-management/change-management/t_ProcessAChangeRequest.html  # Process a change request
+# == Request / catalog ==
+itsm	/r/it-service-management/request-management/request-management-architecture.html  # Request Management architecture
+itsm	/r/it-service-management/request-management/req-item-state-mapping.html  # Requested item state mapping
+itsm	/r/it-service-management/request-management/state-closure-request.html  # State closure in the request fulfillment execution plan
+itsm	/r/it-service-management/request-management/c_ExecutionPlans.html  # Execution Plans
+itsm	/r/it-service-management/request-management/configure-mapping-for-request.html  # Configure a parent mapping for a request
+sm4e	/r/service-management-for-the-enterprise/r_SMRequestStates.html  # Request states
+sm4e	/r/service-management-for-the-enterprise/r_SMRequestTaskStates.html  # Request task states
+sm4e	/r/service-management-for-the-enterprise/c_RequestTasksMgmt.html  # Request task management
+sm4e	/r/service-management-for-the-enterprise/c_ClosedAndCompletedRequests.html  # Closed and completed requests
+itsm	/r/it-service-management/catalog-request-states-l1-sd-ai-spec.html  # Catalog request states
+platcap	/r/servicenow-platform/service-catalog/r_UpgradToMultpleServiceCats.html  # Tables provided with multiple service catalogs
+platcap	/r/servicenow-platform/service-catalog/c_IntroductionToCatalogItems.html  # Service Catalog items
+platcap	/r/servicenow-platform/service-catalog/r_ExtendedCatalogItemFunctions.html  # Types of catalog items
+platcap	/r/servicenow-platform/service-catalog/catalog-item-form.html  # Catalog Item form
+platcap	/r/servicenow-platform/service-catalog/t_DefineACatalogItem.html  # Create or edit catalog item
+platcap	/r/servicenow-platform/service-catalog/r_ServiceCatalogManagementTermsandRoles.html  # Service Catalog terms and roles
+platcap	/r/servicenow-platform/service-catalog/request-cat-use-case.html  # Service Catalog and CSDM tables
+platcap	/r/servicenow-platform/service-catalog/r_IWServiceCatalogMgmt.html  # Installed with Service Catalog
+platcap	/r/servicenow-platform/self-service/create-incdnt-chngrqust-rqustditem.html  # Create incidents and change requests from a requested item
+itsm	/r/it-service-management/request-management/request-fulfillment.html  # Service Catalog request fulfillment
+# == Task-CI links ==
+itsm	/r/it-service-management/incident-management/track-ci.html  # Capture affected CI information
+itsm	/r/it-service-management/incident-management/associate-cis-with-incident.html  # Associate CIs with an incident
+itsm	/r/it-service-management/incident-management/refresh-impacted-cis.html  # Refresh impacted services and CIs for an incident
+itsm	/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html  # Associated CIs on a change request
+itsm	/r/it-service-management/change-management/refresh-impacted-services-cis.html  # Refresh impacted services and CIs for Change
+itsm	/r/it-service-management/change-management/refreshing-impacted-services-properties.html  # Refresh impacted services properties
+itsm	/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html  # Extend or disable multiple CI association
+# == Journals / history ==
+platadm	/r/platform-administration/c_JournalFieldDisplayLimits.html  # Journal field display limits
+platadm	/r/platform-administration/render-journal-field-entries-as-html.html  # Render journal field entries as HTML
+platadm	/r/platform-administration/t_RestrictTheCODETagInJrnalFlds.html  # Restrict the CODE tag in journal fields
+platcap	/r/servicenow-platform/c_WorkNotes.html  # Work notes
+sm4e	/r/service-management-for-the-enterprise/c_WorkNotesInStateFlows.html  # Work notes in state flows
+crapiref	/r/api-reference/web-services/retrieving-journal-entries.html  # Retrieving journal entries
+platadm	/r/platform-administration/limit-activity-stream-entries.html  # Limit the number of activity stream entries
+platux	/r/platform-user-interface/c_activity-streams.html  # Activity streams
+platadm	/r/platform-administration/currency-administration/audit-currency-fields.html  # Default currency fields in audit records
+crapiref	/r/api-reference/server-api-reference/c_ActivityHistoryRecordAPI.html  # ActivityHistoryRecord - Global
+crapiref	/r/api-reference/server-api-reference/HistoryWalkerScopedAPI.html  # HistoryWalker - Scoped, Global
+# == Text search ==
+platadm	/r/platform-administration/search-administration/c_ZingTextSearch.html  # Zing text indexing and search engine
+platadm	/r/platform-administration/search-administration/features-zing.html  # Features of Zing text indexing and search engine
+platadm	/r/platform-administration/search-administration/c_GlobalTextSearch.html  # Global search finds records from multiple tables
+platadm	/r/platform-administration/search-administration/global-search-default-tables.html  # Default display fields for global search tables
+platadm	/r/platform-administration/search-administration/text-search-view-formats-results.html  # Text search views control format of global search results for tables
+platadm	/r/platform-administration/search-administration/exact-matches-global-search.html  # Global search displays exact matching records
+platadm	/r/platform-administration/search-administration/set-global-text-search-properties.html  # Set global text search properties
+platadm	/r/platform-administration/search-administration/c_SearchProcess.html  # Zing generates search results in four phases
+platadm	/r/platform-administration/search-administration/zing-filters-search-results.html  # Zing filters search results with access controls
+platadm	/r/platform-administration/search-administration/c_DocumentScoring.html  # Zing computes document scores using three components
+platadm	/r/platform-administration/search-administration/zing-indexes-words.html  # Zing indexes words
+platadm	/r/platform-administration/search-administration/c_PunctuationForSearchResults.html  # Zing indexes punctuation as part of some words
+platadm	/r/platform-administration/search-administration/c_SearchingHTMLContent.html  # Zing indexes some HTML elements
+platadm	/r/platform-administration/search-administration/index-multiple-tables.html  # Configure a text index group to search across multiple tables
+platadm	/r/platform-administration/search-administration/index-attributes.html  # Zing index and search dictionary attributes
+platadm	/r/platform-administration/search-administration/r_ViewTextIndexingStatsAndStatus.html  # Text indexing statistics and status
+platadm	/r/platform-administration/search-administration/stop-words-removed-from-queries.html  # Zing removes stop words from queries
+platadm	/r/platform-administration/search-administration/stemming-matches-derived-words.html  # Zing matches derived words with stemming
+platadm	/r/platform-administration/search-administration/search-synonyms-expand-results.html  # Zing can expand search results with synonyms
+platadm	/r/platform-administration/search-administration/c_IntroductionToSearching.html  # Available search options
+platadm	/r/platform-administration/search-administration/c_BooleanOperators.html  # Boolean operators allow conditional search results
+platadm	/r/platform-administration/search-administration/c_PhraseSearches.html  # Quotation marks allow exact phrase searches
+platadm	/r/platform-administration/search-administration/c_Wildcards.html  # Wildcard characters allow searching for patterns and variations
+platadm	/r/platform-administration/search-administration/t_ControlMatchRelevanceByField.html  # Set the relative weight of a field
+platadm	/r/platform-administration/search-administration/configure-single-table-for-indexing.html  # Configure a table for indexing and searching
+platadm	/r/platform-administration/search-administration/configure-table-query-mode.html  # Change the query mode of an indexed table
+platadm	/r/platform-administration/search-administration/t_RegenerateATextIndexForATable.html  # Regenerate a text index for a table
+platadm	/r/platform-administration/search-administration/c_SearchingForAttachments.html  # Zing can include attachments in search results
+platadm	/r/platform-administration/search-administration/regenerate-text-index-one-record.html  # Regenerate the text index for a single record
+platadm	/r/platform-administration/search-administration/remove-index-child-table.html  # Remove the text index for a child table
+platadm	/r/platform-administration/search-administration/t_RemoveAnIndexForASpecificField.html  # Remove an index for a specific field
+platadm	/r/platform-administration/search-administration/t_DebugZing.html  # Debug Zing
+crapiref	/r/api-reference/server-api-reference/c_GlideRecordAPI.html  # GlideRecord - Global
+# == Approvals / SLA ==
+platcap	/r/servicenow-platform/approvals/r_Approvals.html  # Classic approvals
+platcap	/r/servicenow-platform/approvals/c_ApprovalStatus.html  # Approval status
+platcap	/r/servicenow-platform/approvals/t_SelectAnApprovalTable.html  # Select an approval table
+sm4e	/r/service-management-for-the-enterprise/c_RequestApprovals.html  # Request approvals
+itsm	/r/it-service-management/change-management/change-approval-policy.html  # Change approval policies
+platcap	/r/servicenow-platform/approvals/c_ApprovalEngines.html  # Approval engines
+itsm	/r/it-service-management/service-level-management/r_TaskSLATable.html  # Task SLA table
+itsm	/r/it-service-management/service-level-management/c_LegacySLAFields.html  # Legacy SLA fields
+itsm	/r/it-service-management/service-level-management/r_SLATransitions.html  # SLA transitions
+itsm	/r/it-service-management/service-level-management/c_SLAConditions.html  # SLA conditions

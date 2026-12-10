@@ -1,0 +1,433 @@
+{
+  "table": "sc_cat_item",
+  "label": "Catalog Item",
+  "extends": null,
+  "group": "catalog",
+  "description": "Definition of something orderable in the Service Catalog. Ordering one creates a requested item (sc_req_item) under a request.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html",
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_UpgradToMultpleServiceCats.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+  ],
+  "notes": [
+    "Many catalog item types extend this table (for example record producers, order guides, hardware/software items); sys_class_name tells which.",
+    "Category and catalogs are many-to-many through sc_cat_item_category and sc_cat_item_catalog (documented tables), in addition to the category / sc_catalogs columns.",
+    "The fulfillment engine is flow, workflow or execution plan; only one should be set. The flow column name is not confirmed, so it is not listed.",
+    "Item variables are separate records (item_option_new, inferred) attached to the item; user answers end up in sc_item_option, not here.",
+    "Access is governed by user criteria, replacing the old per-user/group/department sc_cat_item_*_mtom tables (documented as unsupported legacy).",
+    "CData reports all columns as strings; types here are platform-knowledge assumptions.",
+    "sc_category and sc_catalog are referenced but not curated here (no Brazil docs page for their columns)."
+  ],
+  "related_tables": [
+    {
+      "table": "sc_req_item",
+      "via": "sc_req_item.cat_item -> sc_cat_item",
+      "why": "Orders of this item"
+    },
+    {
+      "table": "sc_cat_item_category",
+      "via": "sc_cat_item_category.sc_cat_item -> sc_cat_item (inferred)",
+      "why": "Categories the item is in"
+    },
+    {
+      "table": "sc_cat_item_catalog",
+      "via": "sc_cat_item_catalog.sc_cat_item -> sc_cat_item (inferred)",
+      "why": "Catalogs the item is in"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name shown in the catalog.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short text on the catalog home, search results and order form title.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Full description shown when the item is opened.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_category",
+      "description": "Main category of the item; categories require catalogs to be set first. CData lists it as plain text; reference target is inferred.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "sc_catalogs",
+      "label": "Catalogs",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sc_catalog",
+      "description": "Catalogs the item appears in (one item can be in many; see also sc_cat_item_catalog).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_UpgradToMultpleServiceCats.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the item can be ordered.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "model",
+      "label": "Model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "Product model the item is linked to; mainly set for items created by publishing models.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "workflow",
+      "label": "Workflow",
+      "type": "reference",
+      "choice": false,
+      "reference": "wf_workflow",
+      "description": "Classic workflow that fulfils the item. Only one of flow, workflow, execution plan should be set.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "delivery_plan",
+      "label": "Execution plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item_delivery_plan",
+      "description": "Execution plan (formerly delivery plan) that fulfils the item. (target table: general platform knowledge — verify on instance)",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "price",
+      "label": "Price",
+      "type": "price",
+      "choice": false,
+      "reference": null,
+      "description": "One-time price of the item.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "recurring_price",
+      "label": "Recurring price",
+      "type": "price",
+      "choice": false,
+      "reference": null,
+      "description": "Recurring price, with recurring_frequency.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "recurring_frequency",
+      "label": "Recurring frequency",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "How often the recurring price is charged.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "list_price",
+      "label": "List price",
+      "type": "price",
+      "choice": false,
+      "reference": null,
+      "description": "Reference list price.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "cost",
+      "label": "Cost",
+      "type": "price",
+      "choice": false,
+      "reference": null,
+      "description": "Internal cost of the item.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "billable",
+      "label": "Billable",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the item is billable.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "meta",
+      "label": "Meta",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Comma-separated search keywords.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "roles",
+      "label": "Roles",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Roles allowed to see the item (legacy; user criteria is preferred).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Fulfillment group associated with the item.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Vendor of the item.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Location associated with the item.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_template",
+      "description": "Template the item was created from. (target table: general platform knowledge — verify on instance)",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "availability",
+      "label": "Availability",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Devices the item is shown on (desktop / mobile).",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "delivery_time",
+      "label": "Delivery time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Typical delivery time.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "visible_standalone",
+      "label": "Visible standalone",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Item can be ordered on its own.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "visible_guide",
+      "label": "Visible on guide",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Item appears inside order guides.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "visible_bundle",
+      "label": "Visible bundle",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Item appears inside bundles.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "no_cart",
+      "label": "No cart",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Hides add-to-cart; order directly.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "no_quantity",
+      "label": "No quantity",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Hides the quantity selector.",
+      "confidence": "crosscheck",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+      ],
+      "name_basis": "crosscheck"
+    },
+    {
+      "name": "owner",
+      "label": "Owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Owner of the item with edit access (shown on the form; name inferred, not in CData).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

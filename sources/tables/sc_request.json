@@ -1,0 +1,143 @@
+{
+  "table": "sc_request",
+  "label": "Request",
+  "extends": "task",
+  "group": "task",
+  "description": "Header record of a catalog order (REQ number). One request groups the requested items (RITMs) ordered together in one checkout; it carries who it is for and the overall request state.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html",
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html",
+    "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestStates.html"
+  ],
+  "notes": [
+    "Hierarchy: sc_request (REQ) 1..n sc_req_item (RITM) 1..n sc_task (SCTASK). Links: sc_req_item.request -> sc_request; sc_task.request_item -> sc_req_item (and sc_task.request -> sc_request).",
+    "Catalog item variables (the answers the user typed) are NOT columns here or on sc_req_item. They are stored as rows in sc_item_option (value) and sc_item_option_mtom (ownership by the RITM). Both table names are named in the Request Management architecture page; the join columns are inferred.",
+    "The docs say not to create sc_request / sc_req_item / sc_task rows with record producers and not to write before business rules on sc_request, sc_req_item, sc_cart or sc_cart_item.",
+    "requested_for is who the request is for; opened_by (inherited from task) is who submitted it. They differ when ordering on behalf of someone. Filter 'my requests' on requested_for, not opened_by.",
+    "Three different status concepts: request_state (this table, request lifecycle), state (inherited from task, numeric, mostly read-only/derived here), stage (workflow/flow progress label such as approval or fulfillment). Report on request_state or state, not stage.",
+    "Closure roll-up (documented): all RITMs Closed Complete -> request Closed Complete; at least one RITM Closed Incomplete -> request Closed Incomplete; all RITMs Closed Skipped -> request Closed Skipped. This applies to execution-plan fulfillment.",
+    "The request_state choice values listed are INFERRED from general platform knowledge; the Brazil docs only give the roll-up outcomes above (and the Service Management request state list Draft, Work In Progress, Closed Complete, Closed Incomplete, Canceled for SM-application requests, a different request table).",
+    "Approvals on a request are sysapproval_approver rows whose sysapproval points at the request (or its RITMs)."
+  ],
+  "related_tables": [
+    {
+      "table": "sc_req_item",
+      "via": "sc_req_item.request -> sc_request",
+      "why": "Requested items (RITMs) of the request"
+    },
+    {
+      "table": "sysapproval_approver",
+      "via": "sysapproval_approver.sysapproval -> sc_request",
+      "why": "Approvals on the request"
+    },
+    {
+      "table": "task_sla",
+      "via": "task_sla.task -> sc_request",
+      "why": "SLAs attached to the request"
+    }
+  ],
+  "columns": [
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User the request is made for; may differ from opened_by.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "request_state",
+      "label": "Request state",
+      "type": "string",
+      "choice": true,
+      "choices": [
+        {
+          "value": "requested",
+          "label": "Requested"
+        },
+        {
+          "value": "in_process",
+          "label": "In Process"
+        },
+        {
+          "value": "closed_complete",
+          "label": "Closed Complete"
+        },
+        {
+          "value": "closed_incomplete",
+          "label": "Closed Incomplete"
+        },
+        {
+          "value": "closed_skipped",
+          "label": "Closed Skipped"
+        },
+        {
+          "value": "closed_cancelled",
+          "label": "Closed Cancelled"
+        },
+        {
+          "value": "closed_rejected",
+          "label": "Closed Rejected"
+        }
+      ],
+      "reference": null,
+      "description": "Lifecycle state of the whole request, rolled up from its requested items. Values are inferred.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "stage",
+      "label": "Stage",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Progress label set by the fulfillment/approval process; free-ish text, not a reliable status.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "price",
+      "label": "Price",
+      "type": "price",
+      "choice": false,
+      "reference": null,
+      "description": "Total one-time price of the request.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "special_instructions",
+      "label": "Special instructions",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free-text notes the requester typed at checkout.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "delivery_address",
+      "label": "Delivery address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Address the requester wants the items delivered to.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

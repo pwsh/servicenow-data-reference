@@ -1,0 +1,136 @@
+{
+ "table": "sys_journal_field",
+ "label": "Journal Entry",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "element",
+ "group": "journal",
+ "columns": [
+  {
+   "name": "name",
+   "label": "Table name",
+   "type": "table_name",
+   "defined_on": "sys_journal_field",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Name of the table of the record the entry belongs to (e.g. incident)."
+  },
+  {
+   "name": "element_id",
+   "label": "Element ID",
+   "type": "GUID",
+   "defined_on": "sys_journal_field",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "sys_id of the record the entry belongs to. A plain string key, not a reference field.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/api-reference/web-services/retrieving-journal-entries.html"
+   ]
+  },
+  {
+   "name": "element",
+   "label": "Element",
+   "type": "string",
+   "defined_on": "sys_journal_field",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "Journal column the entry belongs to, e.g. work_notes or comments.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/api-reference/web-services/retrieving-journal-entries.html",
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_JournalFields.html"
+   ]
+  },
+  {
+   "name": "value",
+   "label": "Value",
+   "type": "string",
+   "defined_on": "sys_journal_field",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "The entry text."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/api-reference/web-services/retrieving-journal-entries.html",
+  "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_JournalFields.html",
+  "https://www.servicenow.com/docs/r/platform-administration/c_JournalFields.html",
+  "https://www.servicenow.com/docs/r/platform-administration/set-global-text-search-properties.html"
+ ]
+}

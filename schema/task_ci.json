@@ -1,0 +1,173 @@
+{
+ "table": "task_ci",
+ "label": "Task CI",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "ci_item",
+ "group": "task-link",
+ "columns": [
+  {
+   "name": "task",
+   "label": "Task",
+   "type": "reference",
+   "reference": "task",
+   "defined_on": "task_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "The task (incident, change, problem, ...) that the CI is attached to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html"
+   ]
+  },
+  {
+   "name": "ci_item",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "defined_on": "task_ci",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "The affected CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html"
+   ]
+  },
+  {
+   "name": "asset_action",
+   "label": "Asset Action",
+   "type": "string",
+   "choice": true,
+   "choices": [
+    {
+     "value": "",
+     "label": "No action"
+    },
+    {
+     "value": "",
+     "label": "Update/Repair"
+    },
+    {
+     "value": "",
+     "label": "Swap"
+    },
+    {
+     "value": "",
+     "label": "Retire"
+    }
+   ],
+   "defined_on": "task_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "What was done to the CI/asset: no action, update/repair, swap, retire (labels per docs). Needs Hardware Asset Management Professional.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html"
+   ]
+  },
+  {
+   "name": "swapped_ci",
+   "label": "Swapped CI",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "defined_on": "task_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Replacement CI when the asset action is Swap.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html"
+   ]
+  },
+  {
+   "name": "applied",
+   "label": "Applied",
+   "type": "boolean",
+   "defined_on": "task_ci",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Possible flag that the association was applied; unverified, may not exist."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html",
+  "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html",
+  "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html",
+  "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+  "https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html"
+ ]
+}

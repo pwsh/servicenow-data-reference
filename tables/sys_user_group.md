@@ -76,9 +76,13 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci` | `assignment_group` | `sys_user_group` |
 | `cmdb_ci` | `change_control` | `sys_user_group` |
 | `cmdb_ci` | `support_group` | `sys_user_group` |
+| `sc_cat_item` | `group` | `sys_user_group` |
 | `sys_group_has_role` | `group` | `sys_user_group` |
 | `sys_user_grmember` | `group` | `sys_user_group` |
 | `sys_user_group` | `parent` | `sys_user_group` |
+| `sysapproval_approver` | `group` | `sys_user_group` |
+| `task` | `assignment_group` | `sys_user_group` |
+| `task` | `group_list` | `sys_user_group` |
 
 ## Related tables and join paths
 

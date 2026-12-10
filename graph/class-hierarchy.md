@@ -99,19 +99,37 @@ cmdb_software_instance  (Software Instance)
 cmn_cost_center  (Cost Center)
 cmn_department  (Department)
 cmn_location  (Location)
+contract_sla  (SLA Definition)
 core_company  (Company)
+sc_cat_item  (Catalog Item)
 svc_ci_assoc  (Service CI Association)
+sys_attachment  (Attachment)
+sys_audit  (Audit Record)
 sys_choice  (Choice)
 sys_db_object  (Table)
 sys_dictionary  (Dictionary Entry)
 sys_documentation  (Field Label)
 sys_group_has_role  (Group Role)
+sys_journal_field  (Journal Entry)
 sys_user  (User)
 sys_user_grmember  (Group Member)
 sys_user_group  (Group)
 sys_user_group_type  (Group Type)
 sys_user_has_role  (User Role)
 sys_user_role  (Role)
+sysapproval_approver  (Approval)
+task  (Task)
+  change_request  (Change Request)
+  change_task  (Change Task)
+  incident  (Incident)
+  sc_req_item  (Requested Item)
+  sc_request  (Request)
+  sc_task  (Catalog Task)
+task_ci  (Task CI)
+task_cmdb_ci_business_app  (Task Business Application)
+task_cmdb_ci_service  (Task Affected Service)
+task_service_offering  (Task Service Offering)
+task_sla  (Task SLA)
 ```
 
 ```mermaid
@@ -194,4 +212,10 @@ graph TD
   cmdb_ci_vm_object --> cmdb_ci_avi_service_engine
   cmdb_ci_vm_object --> cmdb_ci_vm_instance
   cmdb_ci_vm_instance --> cmdb_ci_vmware_instance
+  task --> change_request
+  task --> change_task
+  task --> incident
+  task --> sc_req_item
+  task --> sc_request
+  task --> sc_task
 ```

@@ -10,7 +10,7 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 
 - **Release:** Brazil. Each future release lives on its own git branch (`brazil`, then the next release's name).
 - **Language:** English. See [concepts/localization-notes.md](concepts/localization-notes.md) for other locales.
-- **Scope:** CMDB CIs (core hardware/server tree, network gear, load balancers, VMs, applications, business applications, services, relationships), `sys_user`, groups and membership, `cmn_cost_center`, departments, locations, companies, business units, and the asset records linked to CIs. Not covered: forms, UI, workflows, tasks. Tasks are planned in [ROADMAP.md](ROADMAP.md).
+- **Scope:** CMDB CIs (core hardware/server tree, network gear, load balancers, VMs, applications, business applications, services, relationships), `sys_user`, groups and membership, `cmn_cost_center`, departments, locations, companies, business units, and the asset records linked to CIs. **Tasks:** `task`, incidents, changes (and change tasks), requests (`sc_request` → `sc_req_item` → `sc_task`), their links to CIs (`task_ci`, `task_cmdb_ci_service`, …), worklogs (`sys_journal_field`), audit and attachments, approvals and SLAs. Not covered: forms, UI, workflows. See [ROADMAP.md](ROADMAP.md).
 
 ## How a model should use this repo
 
@@ -37,9 +37,19 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 | Choice labels, class labels, column labels, other languages | [concepts/localization-notes.md](concepts/localization-notes.md) | [tables/sys_choice.md](tables/sys_choice.md), [tables/sys_documentation.md](tables/sys_documentation.md), [tables/sys_db_object.md](tables/sys_db_object.md) |
 | Status fields (install, operational, lifecycle) | [concepts/cmdb-identification-and-lifecycle.md](concepts/cmdb-identification-and-lifecycle.md) | |
 | Query syntax, operators, dot-walking, REST parameters | [concepts/query-syntax.md](concepts/query-syntax.md), [concepts/rest-table-api.md](concepts/rest-table-api.md) | [concepts/database-views.md](concepts/database-views.md) |
+| Incidents, changes, requests and their CIs (primary, affected, impacted services) | [queries/10](queries/10-task-with-related-cis.md) | [concepts/task-model.md](concepts/task-model.md), [concepts/task-ci-links.md](concepts/task-ci-links.md) |
+| All incidents, changes and requests that touched a CI (reverse view) | [queries/11](queries/11-ci-to-tasks-reverse.md) | [concepts/task-ci-links.md](concepts/task-ci-links.md) |
+| Work notes, comments, history, attachments of a task | [queries/12](queries/12-worklog-timeline.md) | [concepts/journals-and-history.md](concepts/journals-and-history.md) |
+| Keyword search across descriptions, worklogs and CI names | [queries/13](queries/13-keyword-search-across-tasks.md) | [concepts/text-search.md](concepts/text-search.md) |
+| A request's items, catalog tasks and approvals (REQ → RITM → SCTASK) | [queries/15](queries/15-request-hierarchy.md) | [tables/sc_req_item.md](tables/sc_req_item.md) |
+| Approvals and SLA breaches for tasks and CIs | [queries/14](queries/14-approvals-and-sla-for-tasks.md) | [concepts/approvals-and-slas.md](concepts/approvals-and-slas.md) |
+| State, priority, number prefixes of task tables | [concepts/task-model.md](concepts/task-model.md) | `tables/incident.md`, `tables/change_request.md` |
 | Which columns exist and whether to trust them | `schema/<table>.json` (`confidence`) | [concepts/dictionary-and-metadata-tables.md](concepts/dictionary-and-metadata-tables.md) |
 
 ## Rules of thumb
+
+- A task's worklog is **not** on the task row. Work notes and comments are rows in `sys_journal_field`, joined on `element_id = task.sys_id` and `name = <table>`.
+- A task touches CIs in up to four ways: `cmdb_ci` (primary), `task_ci` (affected), `task_cmdb_ci_service` (impacted services) and `service_offering`. Check all of them.
 
 - Filter and join on **values and sys_ids**, and only display **labels**. Labels change with language and customization.
 - Querying a parent table (`cmdb_ci`, `cmdb_ci_computer`) returns rows of every subclass. Restrict with `sys_class_name`.

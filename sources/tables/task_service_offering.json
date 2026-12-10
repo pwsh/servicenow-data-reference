@@ -1,0 +1,48 @@
+{
+  "table": "task_service_offering",
+  "label": "Task Service Offering",
+  "extends": null,
+  "group": "task-link",
+  "description": "Link between a task and a service offering; backs the Service Offerings related list on tasks.",
+  "display_field": "service_offering",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html"
+  ],
+  "notes": [
+    "Named in docs only as a supported related table (Service Offerings) for copying related lists; no columns documented. All three link tables must be checked to find every task touching a CI: task.cmdb_ci (single primary CI), task_ci (many affected CIs), task_cmdb_ci_service (impacted services/CIs); for requested items (sc_req_item) also check cmdb_ci. Related-list tables copied by 'copy incident' and change copy properties: task_ci, task_cmdb_ci_service, task_service_offering, task_cmdb_ci_business_app.",
+    "Columns inferred."
+  ],
+  "related_tables": [
+    {
+      "table": "service_offering",
+      "via": "task_service_offering.service_offering",
+      "why": "The offering"
+    }
+  ],
+  "columns": [
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "reference": "task",
+      "description": "The task.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "service_offering",
+      "label": "Service offering",
+      "type": "reference",
+      "reference": "service_offering",
+      "description": "The linked service offering.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

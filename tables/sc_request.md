@@ -1,0 +1,185 @@
+---
+table: sc_request
+label: "Request"
+extends: task
+ancestors: [task]
+group: task
+display_field: number
+release: brazil
+kind: table
+sources:
+  - https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html
+  - https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html
+  - https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestStates.html
+---
+
+# Request [`sc_request`]
+
+**TL;DR:** Header record of a catalog order (REQ number). One request groups the requested items (RITMs) ordered together in one checkout; it carries who it is for and the overall request state.
+
+- Table name: `sc_request`  |  Label: Request  |  Release: Brazil
+- Class chain: `sc_request` → `task`
+- Display field: `number` (reference fields pointing here show this value) — inferred
+- Primary key: `sys_id` (32-char GUID).
+
+## Columns defined on `sc_request`
+
+| Column | Label | Type | References | Confidence | Description |
+|---|---|---|---|---|---|
+| `requested_for` | Requested for | reference | `sys_user` | inferred (name inferred) | User the request is made for; may differ from opened_by. |
+| `request_state` | Request state | string (choice) |  | inferred (name inferred) | Lifecycle state of the whole request, rolled up from its requested items. Values are inferred. |
+| `stage` | Stage | string |  | inferred (name inferred) | Progress label set by the fulfillment/approval process; free-ish text, not a reliable status. |
+| `price` | Price | price |  | inferred (name inferred) | Total one-time price of the request. |
+| `special_instructions` | Special instructions | string |  | inferred (name inferred) | Free-text notes the requester typed at checkout. |
+| `delivery_address` | Delivery address | string |  | inferred (name inferred) | Address the requester wants the items delivered to. |
+
+## Inherited columns available on `sc_request`
+
+These come from parent classes (or are platform system fields) and can be queried directly on `sc_request`.
+
+| Column | Type | References | Defined on |
+|---|---|---|---|
+| `number` | string |  | `task` |
+| `short_description` | string |  | `task` |
+| `description` | string |  | `task` |
+| `state` | integer |  | `task` |
+| `active` | boolean |  | `task` |
+| `priority` | integer |  | `task` |
+| `impact` | integer |  | `task` |
+| `urgency` | integer |  | `task` |
+| `assignment_group` | reference | `sys_user_group` | `task` |
+| `assigned_to` | reference | `sys_user` | `task` |
+| `opened_by` | reference | `sys_user` | `task` |
+| `opened_at` | glide_date_time |  | `task` |
+| `closed_by` | reference | `sys_user` | `task` |
+| `closed_at` | glide_date_time |  | `task` |
+| `close_notes` | string |  | `task` |
+| `cmdb_ci` | reference | `cmdb_ci` | `task` |
+| `business_service` | reference | `cmdb_ci_service` | `task` |
+| `service_offering` | reference | `service_offering` | `task` |
+| `company` | reference | `core_company` | `task` |
+| `location` | reference | `cmn_location` | `task` |
+| `parent` | reference | `task` | `task` |
+| `work_notes` | journal_input |  | `task` |
+| `comments` | journal_input |  | `task` |
+| `work_notes_list` | glide_list | `sys_user` | `task` |
+| `watch_list` | glide_list | `sys_user` | `task` |
+| `comments_and_work_notes` | journal_list |  | `task` |
+| `approval_history` | journal |  | `task` |
+| `approval` | string |  | `task` |
+| `due_date` | glide_date_time |  | `task` |
+| `expected_start` | glide_date_time |  | `task` |
+| `work_start` | glide_date_time |  | `task` |
+| `work_end` | glide_date_time |  | `task` |
+| `follow_up` | glide_date_time |  | `task` |
+| `sla_due` | glide_date_time |  | `task` |
+| `made_sla` | boolean |  | `task` |
+| `escalation` | integer |  | `task` |
+| `time_worked` | timer |  | `task` |
+| `contact_type` | string |  | `task` |
+| `correlation_id` | string |  | `task` |
+| `correlation_display` | string |  | `task` |
+| `upon_approval` | string |  | `task` |
+| `upon_reject` | string |  | `task` |
+| `knowledge` | boolean |  | `task` |
+| `reassignment_count` | integer |  | `task` |
+| `group_list` | glide_list | `sys_user_group` | `task` |
+| `additional_assignee_list` | glide_list | `sys_user` | `task` |
+| `business_duration` | glide_duration |  | `task` |
+| `calendar_duration` | glide_duration |  | `task` |
+| `order` | integer |  | `task` |
+| `delivery_plan` | reference | `sc_cat_item_delivery_plan` | `task` |
+| `delivery_task` | reference | `sc_cat_item_delivery_task` | `task` |
+| `activity_due` | glide_date_time |  | `task` |
+| `approval_set` | glide_date_time |  | `task` |
+| `user_input` | string |  | `task` |
+| `wf_activity` | reference | `wf_activity` | `task` |
+| `rejection_goto` | reference | `task` | `task` |
+| `sys_id` | GUID |  | `(system)` |
+| `sys_class_name` | sys_class_name |  | `(system)` |
+| `sys_created_on` | glide_date_time |  | `(system)` |
+| `sys_created_by` | string |  | `(system)` |
+| `sys_updated_on` | glide_date_time |  | `(system)` |
+| `sys_updated_by` | string |  | `(system)` |
+| `sys_mod_count` | integer |  | `(system)` |
+| `sys_tags` | glide_list | `label` | `(system)` |
+| `sys_domain` | domain_id | `domain` | `(system)` |
+
+### Choice values for `sc_request.request_state`
+
+| Value | Label |
+|---|---|
+| `requested` | Requested |
+| `in_process` | In Process |
+| `closed_complete` | Closed Complete |
+| `closed_incomplete` | Closed Incomplete |
+| `closed_skipped` | Closed Skipped |
+| `closed_cancelled` | Closed Cancelled |
+| `closed_rejected` | Closed Rejected |
+
+## Outgoing references from `sc_request` (resolve these to display values)
+
+| Column | → Table | Display with |
+|---|---|---|
+| `requested_for` | `sys_user` | `requested_for.name` |
+| `assignment_group` | `sys_user_group` | `assignment_group.name` |
+| `assigned_to` | `sys_user` | `assigned_to.name` |
+| `opened_by` | `sys_user` | `opened_by.name` |
+| `closed_by` | `sys_user` | `closed_by.name` |
+| `cmdb_ci` | `cmdb_ci` | `cmdb_ci.name` |
+| `business_service` | `cmdb_ci_service` | `business_service.name` |
+| `service_offering` | `service_offering` | `service_offering.name` |
+| `company` | `core_company` | `company.name` |
+| `location` | `cmn_location` | `location.name` |
+| `parent` | `task` | `parent.number` |
+| `work_notes_list` | `sys_user` | comma-separated sys_ids; split then join |
+| `watch_list` | `sys_user` | comma-separated sys_ids; split then join |
+| `group_list` | `sys_user_group` | comma-separated sys_ids; split then join |
+| `additional_assignee_list` | `sys_user` | comma-separated sys_ids; split then join |
+| `delivery_plan` | `sc_cat_item_delivery_plan` | `delivery_plan.?` |
+| `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
+| `wf_activity` | `wf_activity` | `wf_activity.?` |
+| `rejection_goto` | `task` | `rejection_goto.number` |
+| `sys_tags` | `label` | comma-separated sys_ids; split then join |
+
+## Incoming references (tables that point at `sc_request` or its parents)
+
+| From table | Column | Points at |
+|---|---|---|
+| `sc_req_item` | `request` | `sc_request` |
+| `sc_task` | `request` | `sc_request` |
+| `sysapproval_approver` | `sysapproval` | `task` |
+| `task` | `parent` | `task` |
+| `task` | `rejection_goto` | `task` |
+| `task_ci` | `task` | `task` |
+| `task_cmdb_ci_business_app` | `task` | `task` |
+| `task_cmdb_ci_service` | `task` | `task` |
+| `task_service_offering` | `task` | `task` |
+| `task_sla` | `task` | `task` |
+
+## Related tables and join paths
+
+- `sc_req_item` — via sc_req_item.request -> sc_request. Requested items (RITMs) of the request
+- `sysapproval_approver` — via sysapproval_approver.sysapproval -> sc_request. Approvals on the request
+- `task_sla` — via task_sla.task -> sc_request. SLAs attached to the request
+
+## Notes for models
+
+- Hierarchy: sc_request (REQ) 1..n sc_req_item (RITM) 1..n sc_task (SCTASK). Links: sc_req_item.request -> sc_request; sc_task.request_item -> sc_req_item (and sc_task.request -> sc_request).
+- Catalog item variables (the answers the user typed) are NOT columns here or on sc_req_item. They are stored as rows in sc_item_option (value) and sc_item_option_mtom (ownership by the RITM). Both table names are named in the Request Management architecture page; the join columns are inferred.
+- The docs say not to create sc_request / sc_req_item / sc_task rows with record producers and not to write before business rules on sc_request, sc_req_item, sc_cart or sc_cart_item.
+- requested_for is who the request is for; opened_by (inherited from task) is who submitted it. They differ when ordering on behalf of someone. Filter 'my requests' on requested_for, not opened_by.
+- Three different status concepts: request_state (this table, request lifecycle), state (inherited from task, numeric, mostly read-only/derived here), stage (workflow/flow progress label such as approval or fulfillment). Report on request_state or state, not stage.
+- Closure roll-up (documented): all RITMs Closed Complete -> request Closed Complete; at least one RITM Closed Incomplete -> request Closed Incomplete; all RITMs Closed Skipped -> request Closed Skipped. This applies to execution-plan fulfillment.
+- The request_state choice values listed are INFERRED from general platform knowledge; the Brazil docs only give the roll-up outcomes above (and the Service Management request state list Draft, Work In Progress, Closed Complete, Closed Incomplete, Canceled for SM-application requests, a different request table).
+- Approvals on a request are sysapproval_approver rows whose sysapproval points at the request (or its RITMs).
+
+## Confidence legend
+
+documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+
+## Sources
+
+- https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html
+- https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html
+- https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestStates.html

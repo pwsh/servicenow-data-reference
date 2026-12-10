@@ -1,0 +1,172 @@
+{
+  "table": "change_task",
+  "label": "Change Task",
+  "extends": "task",
+  "group": "task",
+  "description": "A unit of work (plan, implement, test, review) belonging to one change request.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html"
+  ],
+  "notes": [
+    "Number prefix CTASK. Extends task; CI, assignment group, assigned to, short_description are inherited.",
+    "State labels are documented (Pending, Open, In progress, Closed, Canceled) but the integer values shown are inferred; verify via sys_choice.",
+    "Once submitted or closed a task cannot return to Open/In progress. Closing a task does not close the change.",
+    "Column names are derived from form labels in the Brazil docs (Change -> change_request, Planned start date -> planned_start_date) and were not cross-checked (CData has no change_task page); treat as probable.",
+    "The default workflow generates Planning tasks; entering Implement creates Implement and Post-implementation testing tasks."
+  ],
+  "related_tables": [
+    {
+      "table": "change_request",
+      "via": "change_task.change_request -> change_request",
+      "why": "Parent change"
+    }
+  ],
+  "columns": [
+    {
+      "name": "change_request",
+      "label": "Change request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Parent change request (form label Change).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "change_task_type",
+      "label": "Change task type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "planning",
+          "label": "Planning"
+        },
+        {
+          "value": "implementation",
+          "label": "Implementation"
+        },
+        {
+          "value": "testing",
+          "label": "Testing"
+        },
+        {
+          "value": "review",
+          "label": "Review"
+        }
+      ],
+      "description": "Phase of work: planning, implementation, testing, review (labels documented; stored values not given).",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "planned_start_date",
+      "label": "Planned start date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When work is planned to begin; for Implementation tasks it must lie within the change window.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "planned_end_date",
+      "label": "Planned end date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When work is planned to end.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "on_hold",
+      "label": "On hold",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the task is on hold.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "on_hold_reason",
+      "label": "On hold reason",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reason supplied when on hold.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "close_code",
+      "label": "Close code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Closure outcome; required with close notes before Closed. Applies to this task only.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "choices": [
+        {
+          "value": "-5",
+          "label": "Pending"
+        },
+        {
+          "value": "1",
+          "label": "Open"
+        },
+        {
+          "value": "2",
+          "label": "In progress"
+        },
+        {
+          "value": "3",
+          "label": "Closed"
+        },
+        {
+          "value": "4",
+          "label": "Canceled"
+        }
+      ],
+      "description": "Overrides task state. Documented labels: Pending, Open, In progress, Closed, Canceled; integer values are not in sources.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

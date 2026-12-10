@@ -1,0 +1,211 @@
+{
+  "table": "sc_req_item",
+  "label": "Requested Item",
+  "extends": "task",
+  "group": "task",
+  "description": "One ordered catalog item inside a request (RITM number). It is the record that carries the item's variables, is approved and fulfilled, and spawns catalog tasks.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html",
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html",
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/req-item-state-mapping.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/state-model-activate-tasks.html"
+  ],
+  "notes": [
+    "Hierarchy: sc_request 1..n sc_req_item 1..n sc_task. sc_req_item.request -> sc_request; sc_req_item.cat_item -> sc_cat_item; sc_task.request_item -> this table.",
+    "Variables are tied only to this table (docs: variables are associated only with sc_req_item, not extensions). Answers live in sc_item_option, linked through sc_item_option_mtom (inferred join columns). There is no column per variable; use the variables / dot-walk (variables.<name>) mechanism or query sc_item_option_mtom.",
+    "requested_for is who the item is for; opened_by is who submitted the order. cmdb_ci (inherited from task) is the general CI link; configuration_item is a second, RITM-specific CI column in many instances - check both (inferred).",
+    "State values (documented through the Brazil state-model migration script and the RITM state-mapping page): -5 Pending, 1 Open, 3 Closed Complete, 4 Closed Incomplete, 7 Closed Skipped. 2 Work in Progress is inferred (the mapping page lists Work in Progress). The numbers are the stored values; the labels are what the UI shows.",
+    "RITM state -> Universal Request state (documented defaults): Open, Work in Progress, Pending -> In Progress; Closed Complete, Closed Skipped, Closed Incomplete -> Closed.",
+    "RITM close rolls up from sc_task: all tasks Closed Complete -> RITM Closed Complete; any Closed Incomplete -> Closed Incomplete; all Closed Skipped -> Closed Skipped. RITM closure then rolls up into sc_request the same way.",
+    "stage is a workflow/flow progress label (for example approval, fulfillment, delivery), not a state; do not use it for open/closed reporting. Stage values are not listed in the Brazil docs and depend on the fulfillment method.",
+    "The RITM's process engine is chosen on sc_cat_item (flow, workflow or execution plan, only one)."
+  ],
+  "related_tables": [
+    {
+      "table": "sc_request",
+      "via": "sc_req_item.request -> sc_request",
+      "why": "Parent request"
+    },
+    {
+      "table": "sc_cat_item",
+      "via": "sc_req_item.cat_item -> sc_cat_item",
+      "why": "The ordered catalog item"
+    },
+    {
+      "table": "sc_task",
+      "via": "sc_task.request_item -> sc_req_item",
+      "why": "Catalog tasks of this item"
+    },
+    {
+      "table": "sc_item_option_mtom",
+      "via": "sc_item_option_mtom.request_item -> sc_req_item (inferred)",
+      "why": "Links the RITM to its variable answers"
+    },
+    {
+      "table": "sc_item_option",
+      "via": "via sc_item_option_mtom.sc_item_option",
+      "why": "Stored variable values"
+    },
+    {
+      "table": "sysapproval_approver",
+      "via": "sysapproval_approver.sysapproval -> sc_req_item",
+      "why": "Approvals on the item"
+    },
+    {
+      "table": "task_sla",
+      "via": "task_sla.task -> sc_req_item",
+      "why": "SLAs on the item"
+    }
+  ],
+  "columns": [
+    {
+      "name": "request",
+      "label": "Request",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_request",
+      "description": "Parent request (REQ) this item belongs to.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "cat_item",
+      "label": "Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item",
+      "description": "Catalog item that was ordered.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User the item is ordered for; may differ from opened_by.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of units ordered.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "price",
+      "label": "Price",
+      "type": "price",
+      "choice": false,
+      "reference": null,
+      "description": "One-time price of this item (times quantity).",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "recurring_price",
+      "label": "Recurring price",
+      "type": "price",
+      "choice": false,
+      "reference": null,
+      "description": "Recurring charge for the item, if any.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "stage",
+      "label": "Stage",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Progress label from the fulfillment or approval process; not a state.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "configuration_item",
+      "label": "Configuration item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "Optional CI the item relates to; separate from the inherited cmdb_ci.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "order_guide",
+      "label": "Order guide",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item_guide",
+      "description": "Order guide the item was ordered through, if any.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "backordered",
+      "label": "Backordered",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the item is waiting on stock.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "context",
+      "label": "Context",
+      "type": "reference",
+      "choice": false,
+      "reference": "wf_context",
+      "description": "Workflow context driving fulfillment of this item.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "billable",
+      "label": "Billable",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the item is billable.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "estimated_delivery",
+      "label": "Estimated delivery",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Expected delivery date and time.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

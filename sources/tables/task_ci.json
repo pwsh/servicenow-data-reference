@@ -1,0 +1,120 @@
+{
+  "table": "task_ci",
+  "label": "Task CI",
+  "extends": null,
+  "group": "task-link",
+  "description": "Many-to-many link between a task (incident, change request, problem, etc.) and an affected configuration item. Backs the Affected CIs related list.",
+  "display_field": "ci_item",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+    "https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html"
+  ],
+  "notes": [
+    "task.cmdb_ci = single primary CI; task_ci = many affected CIs; task_cmdb_ci_service = impacted services. All three link tables must be checked to find every task touching a CI: task.cmdb_ci (single primary CI), task_ci (many affected CIs), task_cmdb_ci_service (impacted services/CIs); for requested items (sc_req_item) also check cmdb_ci. Related-list tables copied by 'copy incident' and change copy properties: task_ci, task_cmdb_ci_service, task_service_offering, task_cmdb_ci_business_app.",
+    "Docs: CI information entered in the Affected CIs related list or form is stored in [task_ci]. Docs name ci_item as an attribute copied for change requests (default value of the copy property).",
+    "Multiple-CI association is enabled per task type via the system property com.snc.task.associate_ci (list of table names; default change_request,incident). Add e.g. problem to enable it for other task types. Related list control entries are task_ci.task and task_cmdb_ci_service.task.",
+    "Asset Action and Swapped CI fields appear when Hardware Asset Management Professional (com.sn_hamp) is active; their column names are not given in docs (likely asset_action / swapped_ci, unverified).",
+    "Docs example (GlideRecord API page) shows custom columns on task_ci (u_allocation), so instances may carry extra u_ columns.",
+    "Column names were not cross-checked: CData pages redirected to a generic page. Only task_ci and ci_item are named in docs."
+  ],
+  "related_tables": [
+    {
+      "table": "task",
+      "via": "task_ci.task -> task",
+      "why": "The task"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "task_ci.ci_item -> cmdb_ci",
+      "why": "The CI"
+    },
+    {
+      "table": "task_cmdb_ci_service",
+      "via": "same task",
+      "why": "Impacted services/CIs"
+    }
+  ],
+  "columns": [
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "reference": "task",
+      "description": "The task (incident, change, problem, ...) that the CI is attached to.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "ci_item",
+      "label": "Configuration item",
+      "type": "reference",
+      "reference": "cmdb_ci",
+      "description": "The affected CI.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "asset_action",
+      "label": "Asset Action",
+      "type": "string",
+      "reference": null,
+      "description": "What was done to the CI/asset: no action, update/repair, swap, retire (labels per docs). Needs Hardware Asset Management Professional.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html"
+      ],
+      "name_basis": "inferred",
+      "choice": true,
+      "choices": [
+        {
+          "value": "",
+          "label": "No action"
+        },
+        {
+          "value": "",
+          "label": "Update/Repair"
+        },
+        {
+          "value": "",
+          "label": "Swap"
+        },
+        {
+          "value": "",
+          "label": "Retire"
+        }
+      ]
+    },
+    {
+      "name": "swapped_ci",
+      "label": "Swapped CI",
+      "type": "reference",
+      "reference": "cmdb_ci",
+      "description": "Replacement CI when the asset action is Swap.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "applied",
+      "label": "Applied",
+      "type": "boolean",
+      "reference": null,
+      "description": "Possible flag that the association was applied; unverified, may not exist.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

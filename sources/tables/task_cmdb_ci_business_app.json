@@ -1,0 +1,48 @@
+{
+  "table": "task_cmdb_ci_business_app",
+  "label": "Task Business Application",
+  "extends": null,
+  "group": "task-link",
+  "description": "Link between a task and a business application; one of the related lists copyable from an originating incident or change.",
+  "display_field": "business_application",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html"
+  ],
+  "notes": [
+    "Named in docs only (Business Applications related list, copy-related-list property); no columns documented. Business application CIs are also in cmdb_ci, so also consider task_ci. All three link tables must be checked to find every task touching a CI: task.cmdb_ci (single primary CI), task_ci (many affected CIs), task_cmdb_ci_service (impacted services/CIs); for requested items (sc_req_item) also check cmdb_ci. Related-list tables copied by 'copy incident' and change copy properties: task_ci, task_cmdb_ci_service, task_service_offering, task_cmdb_ci_business_app.",
+    "Columns inferred, target table name uncertain (cmdb_ci_business_app likely)."
+  ],
+  "related_tables": [
+    {
+      "table": "task",
+      "via": "task_cmdb_ci_business_app.task",
+      "why": "The task"
+    }
+  ],
+  "columns": [
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "reference": "task",
+      "description": "The task.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "business_application",
+      "label": "Business application",
+      "type": "reference",
+      "reference": "cmdb_ci_business_app",
+      "description": "The linked business application.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

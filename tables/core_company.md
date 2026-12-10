@@ -87,7 +87,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmn_department` | `company` | `core_company` |
 | `cmn_location` | `company` | `core_company` |
 | `core_company` | `parent` | `core_company` |
+| `sc_cat_item` | `vendor` | `core_company` |
 | `sys_user` | `company` | `core_company` |
+| `task` | `company` | `core_company` |
 
 ## Related tables and join paths
 

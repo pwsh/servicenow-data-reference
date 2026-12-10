@@ -1,0 +1,70 @@
+{
+  "table": "sc_task",
+  "label": "Catalog Task",
+  "extends": "task",
+  "group": "task",
+  "description": "Work step (SCTASK number) generated to fulfil a requested item, for example a technician task. It is the lowest level of REQ -> RITM -> SCTASK.",
+  "display_field": "number",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html",
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html"
+  ],
+  "notes": [
+    "Links: sc_task.request_item -> sc_req_item, sc_task.request -> sc_request (both inferred column names; the docs name the tables and hierarchy only). Query one RITM's tasks with request_item = <RITM sys_id>.",
+    "Catalog tasks do not own variables; read them from the parent RITM (request_item.variables.<name> or sc_item_option_mtom).",
+    "Assignment (assignment_group, assigned_to) and state are inherited from task. Catalog task closure drives the RITM: all Closed Complete -> RITM Closed Complete; any Closed Incomplete -> Closed Incomplete; all Closed Skipped -> Closed Skipped (documented).",
+    "sc_task is for Service Catalog fulfillment. Service Management request tasks (a separate request table with Draft/Pending/Assigned/Accepted/Work In Progress/Closed Complete/Closed Incomplete/Canceled states) are a different feature.",
+    "opened_by on a catalog task is usually the system/flow, not the requester; get the person from request_item.requested_for."
+  ],
+  "related_tables": [
+    {
+      "table": "sc_req_item",
+      "via": "sc_task.request_item -> sc_req_item",
+      "why": "Parent requested item"
+    },
+    {
+      "table": "sc_request",
+      "via": "sc_task.request -> sc_request",
+      "why": "Grandparent request"
+    },
+    {
+      "table": "task_sla",
+      "via": "task_sla.task -> sc_task",
+      "why": "SLAs on the catalog task"
+    },
+    {
+      "table": "sysapproval_approver",
+      "via": "sysapproval_approver.sysapproval -> sc_task",
+      "why": "Approvals on the task"
+    }
+  ],
+  "columns": [
+    {
+      "name": "request_item",
+      "label": "Request item",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_req_item",
+      "description": "Requested item (RITM) this task fulfils.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "request",
+      "label": "Request",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_request",
+      "description": "Request (REQ) at the top of the hierarchy.",
+      "confidence": "inferred",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

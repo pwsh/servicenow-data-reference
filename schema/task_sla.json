@@ -1,0 +1,298 @@
+{
+ "table": "task_sla",
+ "label": "Task SLA",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "sla",
+ "group": "task",
+ "columns": [
+  {
+   "name": "task",
+   "label": "Task",
+   "type": "reference",
+   "reference": "task",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Task the SLA is attached to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "sla",
+   "label": "SLA",
+   "type": "reference",
+   "reference": "contract_sla",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "SLA definition being tracked."
+  },
+  {
+   "name": "stage",
+   "label": "Stage",
+   "type": "string",
+   "choice": true,
+   "choices": [
+    {
+     "value": "in_progress",
+     "label": "In progress"
+    },
+    {
+     "value": "paused",
+     "label": "Paused"
+    },
+    {
+     "value": "completed",
+     "label": "Completed"
+    },
+    {
+     "value": "cancelled",
+     "label": "Cancelled"
+    },
+    {
+     "value": "breached",
+     "label": "Breached (2010 engine/compatibility only)"
+    }
+   ],
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Where the SLA is in its life.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "has_breached",
+   "label": "Has breached",
+   "type": "boolean",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "docs",
+   "description": "True if the SLA has breached.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
+   ]
+  },
+  {
+   "name": "start_time",
+   "label": "Start time",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "When the SLA started.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "end_time",
+   "label": "Stop time",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "When the SLA ended.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "planned_end_time",
+   "label": "Breach time",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "When the SLA will breach (planned end time), pause-adjusted.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
+   ]
+  },
+  {
+   "name": "original_breach_time",
+   "label": "Original breach time",
+   "type": "glide_date_time",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Breach time computed at first attachment.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "duration",
+   "label": "Actual elapsed time",
+   "type": "glide_duration",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Elapsed time excluding pauses.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "percentage",
+   "label": "Actual elapsed percentage",
+   "type": "decimal",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Percent of the SLA used.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "time_left",
+   "label": "Actual time left",
+   "type": "glide_duration",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Time until breach.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "business_duration",
+   "label": "Business elapsed time",
+   "type": "glide_duration",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Elapsed time within the schedule.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
+   ]
+  },
+  {
+   "name": "business_percentage",
+   "label": "Business elapsed percentage",
+   "type": "decimal",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Percent used within the schedule.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "business_time_left",
+   "label": "Business time left",
+   "type": "glide_duration",
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Schedule time remaining until breach.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
+  "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html",
+  "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_SLATransitions.html",
+  "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html"
+ ]
+}

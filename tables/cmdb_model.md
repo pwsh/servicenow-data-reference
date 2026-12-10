@@ -74,6 +74,7 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `model` | `cmdb_model` |
 | `cmdb_ci` | `model_id` | `cmdb_model` |
+| `sc_cat_item` | `model` | `cmdb_model` |
 
 ## Related tables and join paths
 

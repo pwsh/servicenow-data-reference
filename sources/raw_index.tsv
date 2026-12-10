@@ -8,8 +8,12 @@ sources/raw\appportman\eaw-departments.json	Exploring departments	https://www.se
 sources/raw\appportman\eaw-manage-application-services.json	Exploring application services	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-manage-application-services.html	0
 sources/raw\appportman\eaw-manage-business-applications.json	Exploring business applications	https://www.servicenow.com/docs/r/application-portfolio-management/eaw-manage-business-applications.html	0
 sources/raw\cbs\activate-cbs-bu-version.json	Enable Core Business Suite Foundation business units	https://www.servicenow.com/docs/r/core-business-suite/activate-cbs-bu-version.html	0
+sources/raw\crapiref\c_activityhistoryrecordapi.json	ActivityHistoryRecord - Global	https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_ActivityHistoryRecordAPI.html	32
 sources/raw\crapiref\c_aggregateapi.json	Aggregate API	https://www.servicenow.com/docs/r/api-reference/rest-apis/c_AggregateAPI.html	7
+sources/raw\crapiref\c_gliderecordapi.json	GlideRecord - Global	https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html	207
 sources/raw\crapiref\c_tableapi.json	Table API	https://www.servicenow.com/docs/r/api-reference/rest-apis/c_TableAPI.html	42
+sources/raw\crapiref\historywalkerscopedapi.json	HistoryWalker - Scoped, Global	https://www.servicenow.com/docs/r/api-reference/server-api-reference/HistoryWalkerScopedAPI.html	36
+sources/raw\crapiref\retrieving-journal-entries.json	Retrieving journal entries	https://www.servicenow.com/docs/r/api-reference/web-services/retrieving-journal-entries.html	0
 sources/raw\itam\asset-ci-sync-ot-assets.json	Asset and CI sync for OT assets	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-ci-sync-ot-assets.html	1
 sources/raw\itam\asset-fields-eam.json	Asset fields for enterprise assets	https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html	9
 sources/raw\itam\asset-record-fields.json	Asset record fields	https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html	1
@@ -89,25 +93,99 @@ sources/raw\itom\set-network-adapter-preferred-ip.json	Set preferred IP version 
 sources/raw\itom\t_createcitypeforsm.json	Create CI types for Service Mapping and Discovery	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/t_CreateCITypeForSM.html	5
 sources/raw\itom\vmware-nsx-lb-discovery.json	VMware NSX load balancer	https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html	7
 sources/raw\itom\zos-discovery.json	z/OS	https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/zOS-discovery.html	6
+sources/raw\itsm\associate-cis-with-incident.json	Associate CIs with an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/associate-cis-with-incident.html	1
+sources/raw\itsm\c_affectedcisandimpactedservices.json	Associated CIs on a change request	https://www.servicenow.com/docs/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html	0
+sources/raw\itsm\c_changestatemodel.json	State model and transitions	https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html	1
+sources/raw\itsm\c_executionplans.json	Execution Plans	https://www.servicenow.com/docs/r/it-service-management/request-management/c_ExecutionPlans.html	0
+sources/raw\itsm\c_incidentmanagementstatemodel.json	Incident life cycle	https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html	1
+sources/raw\itsm\c_incidentresolutionandrecovery.json	Incident resolution and closure	https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentResolutionAndRecovery.html	0
+sources/raw\itsm\c_legacyslafields.json	Legacy SLA fields	https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html	0
+sources/raw\itsm\c_slaconditions.json	SLA conditions	https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html	0
+sources/raw\itsm\catalog-request-states-l1-sd-ai-spec.json	Catalog request states	https://www.servicenow.com/docs/r/it-service-management/catalog-request-states-l1-sd-ai-spec.html	1
+sources/raw\itsm\change-approval-policy.json	Change approval policies	https://www.servicenow.com/docs/r/it-service-management/change-management/change-approval-policy.html	0
+sources/raw\itsm\change-data-model.json	Enhanced change data model	https://www.servicenow.com/docs/r/it-service-management/change-management/change-data-model.html	0
+sources/raw\itsm\change-model-attributes.json	Change model attributes	https://www.servicenow.com/docs/r/it-service-management/change-management/change-model-attributes.html	1
+sources/raw\itsm\change-risk-assess-detect-conflict.json	Risk conditions and calculation	https://www.servicenow.com/docs/r/it-service-management/change-management/change-risk-assess-detect-conflict.html	0
+sources/raw\itsm\change-types.json	Change types	https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html	2
+sources/raw\itsm\configure-change-model-states.json	Configure change model states	https://www.servicenow.com/docs/r/it-service-management/change-management/configure-change-model-states.html	3
+sources/raw\itsm\configure-incident-auto-close.json	Configure incidents to close automatically	https://www.servicenow.com/docs/r/it-service-management/incident-management/configure-incident-auto-close.html	0
+sources/raw\itsm\configure-mapping-for-request.json	Configure a parent mapping for a request	https://www.servicenow.com/docs/r/it-service-management/request-management/configure-mapping-for-request.html	1
+sources/raw\itsm\copy-incident-or-create-child-incident.json	Copy an incident or create a child incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html	2
+sources/raw\itsm\create-a-change-task.json	Create a change task	https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html	1
+sources/raw\itsm\create-incident-task.json	Create an incident task	https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html	1
+sources/raw\itsm\create-request-from-incident.json	Create a request from an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/create-request-from-incident.html	0
+sources/raw\itsm\def-prio-lookup-rules.json	Define priority lookup rules	https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html	2
+sources/raw\itsm\inci-inci-task-state-sync.json	Synchronization between an incident and its incident tasks	https://www.servicenow.com/docs/r/it-service-management/incident-management/inci-inci-task-state-sync.html	0
+sources/raw\itsm\incident-management-properties.json	Incident Management properties	https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html	2
+sources/raw\itsm\incident-mangmt-data-model.json	Incident Management data model	https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-mangmt-data-model.html	0
+sources/raw\itsm\installed-with-incident.json	Components installed with Incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/installed-with-incident.html	2
+sources/raw\itsm\installed-with-mim.json	MIM components	https://www.servicenow.com/docs/r/it-service-management/incident-management/installed-with-mim.html	2
+sources/raw\itsm\itsm-change-use-case.json	Change Management and CSDM tables	https://www.servicenow.com/docs/r/it-service-management/change-management/itsm-change-use-case.html	0
+sources/raw\itsm\itsm-incident-use-case.json	Incident Management and CSDM tables	https://www.servicenow.com/docs/r/it-service-management/incident-management/itsm-incident-use-case.html	0
+sources/raw\itsm\manage-change-models.json	Change model management	https://www.servicenow.com/docs/r/it-service-management/change-management/manage-change-models.html	0
+sources/raw\itsm\normal-standard-emergency-states.json	State progression for change models	https://www.servicenow.com/docs/r/it-service-management/change-management/normal-standard-emergency-states.html	3
+sources/raw\itsm\parent-child-state-sync.json	Synchronizing parent and child incidents	https://www.servicenow.com/docs/r/it-service-management/incident-management/parent-child-state-sync.html	1
+sources/raw\itsm\r_categorizingincidents.json	Incident categories and subcategories	https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html	1
+sources/raw\itsm\r_changemanagementproperties.json	Change Management properties	https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html	3
+sources/raw\itsm\r_installedwithstatemodel.json	Installed with Change Management - State Model	https://www.servicenow.com/docs/r/it-service-management/change-management/r_InstalledWithStateModel.html	1
+sources/raw\itsm\r_slatransitions.json	SLA transitions	https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_SLATransitions.html	1
+sources/raw\itsm\r_taskslatable.json	Task SLA table	https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html	1
+sources/raw\itsm\refresh-impacted-cis.json	Refresh impacted services and CIs for an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/refresh-impacted-cis.html	0
+sources/raw\itsm\refresh-impacted-services-cis.json	Refresh impacted services and CIs for Change	https://www.servicenow.com/docs/r/it-service-management/change-management/refresh-impacted-services-cis.html	0
+sources/raw\itsm\refreshing-impacted-services-properties.json	Refresh impacted services properties	https://www.servicenow.com/docs/r/it-service-management/change-management/refreshing-impacted-services-properties.html	1
+sources/raw\itsm\reopening-incident.json	Reopening an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/reopening-incident.html	0
+sources/raw\itsm\req-item-state-mapping.json	Requested item state mapping	https://www.servicenow.com/docs/r/it-service-management/request-management/req-item-state-mapping.html	1
+sources/raw\itsm\request-fulfillment.json	Service Catalog request fulfillment	https://www.servicenow.com/docs/r/it-service-management/request-management/request-fulfillment.html	0
+sources/raw\itsm\request-management-architecture.json	Request Management architecture	https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html	0
+sources/raw\itsm\resolve-and-close-an-incident.json	Resolve and close an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html	1
+sources/raw\itsm\risk-lookup.json	Calculated Risk Score	https://www.servicenow.com/docs/r/it-service-management/change-management/risk-lookup.html	0
+sources/raw\itsm\state-closure-request.json	State closure in the request fulfillment execution plan	https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html	0
+sources/raw\itsm\state-field-policies-change-models.json	State field policies for change models	https://www.servicenow.com/docs/r/it-service-management/change-management/state-field-policies-change-models.html	0
+sources/raw\itsm\state-model-activate-tasks.json	Update change request states	https://www.servicenow.com/docs/r/it-service-management/change-management/state-model-activate-tasks.html	1
+sources/raw\itsm\t_addanewstate.json	Add a state to the state model	https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddANewState.html	3
+sources/raw\itsm\t_addnewchangetype.json	Add a new change request type	https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddNewChangeType.html	2
+sources/raw\itsm\t_addnewstatetutorial.json	Tutorial: add a new change management state	https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddNewStateTutorial.html	0
+sources/raw\itsm\t_configstatemodeltransit.json	Configure state model transitions	https://www.servicenow.com/docs/r/it-service-management/change-management/t_ConfigStateModelTransit.html	2
+sources/raw\itsm\t_extendmultipleciassociation.json	Extend or disable multiple CI association	https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html	1
+sources/raw\itsm\t_processachangerequest.json	Process a change request	https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html	1
+sources/raw\itsm\t_promoteanincident.json	Create a record from an incident	https://www.servicenow.com/docs/r/it-service-management/incident-management/t_PromoteAnIncident.html	1
+sources/raw\itsm\track-ci.json	Capture affected CI information	https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html	2
+sources/raw\itsm\unauthorized-change-request.json	Unauthorized change request	https://www.servicenow.com/docs/r/it-service-management/change-management/unauthorized-change-request.html	0
+sources/raw\itsm\working-incident-record-form.json	Working with the incident record form	https://www.servicenow.com/docs/r/it-service-management/incident-management/working-incident-record-form.html	0
+sources/raw\platadm\audit-currency-fields.json	Default currency fields in audit records	https://www.servicenow.com/docs/r/platform-administration/currency-administration/audit-currency-fields.html	1
 sources/raw\platadm\c_automaticmatchingofdisplayvalues.json	Automatic matching of display values	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_AutomaticMatchingOfDisplayValues.html	0
+sources/raw\platadm\c_booleanoperators.json	Boolean operators allow conditional search results	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_BooleanOperators.html	1
+sources/raw\platadm\c_bpforstatefieldchoicevalues.json	Configure state field choice values	https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html	1
 sources/raw\platadm\c_choicelists.json	Choice list field type	https://www.servicenow.com/docs/r/platform-administration/c_ChoiceLists.html	0
 sources/raw\platadm\c_configgrouptypesforassigngroups.json	Configure assignment group types	https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html	0
 sources/raw\platadm\c_creatingapercentcompletefield.json	Percent complete field type	https://www.servicenow.com/docs/r/platform-administration/c_CreatingAPercentCompleteField.html	0
 sources/raw\platadm\c_creatingdatabaseviews.json	Joining tables	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_CreatingDatabaseViews.html	0
 sources/raw\platadm\c_databaseviews.json	Work with database views	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DatabaseViews.html	0
 sources/raw\platadm\c_datadictionarytables.json	Data dictionary tables	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DataDictionaryTables.html	0
+sources/raw\platadm\c_datalookuprules.json	Data lookup rules	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DataLookupRules.html	0
 sources/raw\platadm\c_determvalsassocwchoicesscripting.json	Values to associate with choice labels for scripting	https://www.servicenow.com/docs/r/platform-administration/c_DetermValsAssocWChoicesScripting.html	0
 sources/raw\platadm\c_dictionaryattributes.json	Dictionary attributes	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DictionaryAttributes.html	1
 sources/raw\platadm\c_dictionaryoverrides.json	Dictionary overrides	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DictionaryOverrides.html	0
 sources/raw\platadm\c_displayvalues.json	Display values	https://www.servicenow.com/docs/r/platform-administration/c_DisplayValues.html	1
+sources/raw\platadm\c_documentscoring.json	Zing computes document scores using three components	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_DocumentScoring.html	0
+sources/raw\platadm\c_globaltextsearch.json	Global search finds records from multiple tables	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_GlobalTextSearch.html	1
+sources/raw\platadm\c_introductiontosearching.json	Available search options	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_IntroductionToSearching.html	2
 sources/raw\platadm\c_intvalsfordfltchoicelist.json	Integer values for default choice lists	https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html	2
+sources/raw\platadm\c_journalfielddisplaylimits.json	Journal field display limits	https://www.servicenow.com/docs/r/platform-administration/c_JournalFieldDisplayLimits.html	3
 sources/raw\platadm\c_journalfields.json	Journal field type	https://www.servicenow.com/docs/r/platform-administration/c_JournalFields.html	2
+sources/raw\platadm\c_manytomanytaskrelations.json	Many-to-many task relations	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_ManyToManyTaskRelations.html	0
 sources/raw\platadm\c_normalizationoverview.json	Normalization data services	https://www.servicenow.com/docs/r/platform-administration/user-administration/c_NormalizationOverview.html	0
+sources/raw\platadm\c_phrasesearches.json	Quotation marks allow exact phrase searches	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_PhraseSearches.html	0
+sources/raw\platadm\c_punctuationforsearchresults.json	Zing indexes punctuation as part of some words	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_PunctuationForSearchResults.html	1
 sources/raw\platadm\c_referencefield.json	Reference field type	https://www.servicenow.com/docs/r/platform-administration/c_ReferenceField.html	1
 sources/raw\platadm\c_referencequalifiers.json	Reference qualifiers	https://www.servicenow.com/docs/r/platform-administration/c_ReferenceQualifiers.html	0
 sources/raw\platadm\c_schemamapfortables.json	View table refs and extensions	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_SchemaMapForTables.html	1
+sources/raw\platadm\c_searchingforattachments.json	Zing can include attachments in search results	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_SearchingForAttachments.html	0
+sources/raw\platadm\c_searchinghtmlcontent.json	Zing indexes some HTML elements	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_SearchingHTMLContent.html	1
+sources/raw\platadm\c_searchprocess.json	Zing generates search results in four phases	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_SearchProcess.html	0
 sources/raw\platadm\c_systemdictionary.json	System dictionary	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_SystemDictionary.html	0
 sources/raw\platadm\c_tableadministration.json	Table admin	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TableAdministration.html	1
+sources/raw\platadm\c_taskfieldsformeasuringworktime.json	Task fields for measuring work time	https://www.servicenow.com/docs/r/platform-administration/time-configuration/c_TaskFieldsForMeasuringWorkTime.html	0
 sources/raw\platadm\c_tasktable.json	Working with Task table	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTable.html	0
 sources/raw\platadm\c_tasktableflattening.json	Table flattening	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTableFlattening.html	1
 sources/raw\platadm\c_uniquerecordidentifier.json	Unique record identifier (sys_id)	https://www.servicenow.com/docs/r/platform-administration/c_UniqueRecordIdentifier.html	0
@@ -116,14 +194,25 @@ sources/raw\platadm\c_useradministration.json	User administration	https://www.se
 sources/raw\platadm\c_usetranslatedtext.json	Translating text fields	https://www.servicenow.com/docs/r/platform-administration/system-localization/c_UseTranslatedText.html	0
 sources/raw\platadm\c_viewtheschemamap.json	Analyzing table relationships	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_ViewTheSchemaMap.html	0
 sources/raw\platadm\c_wikifields.json	Wiki field type	https://www.servicenow.com/docs/r/platform-administration/c_WikiFields.html	0
+sources/raw\platadm\c_wildcards.json	Wildcard characters allow searching for patterns and variations	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_Wildcards.html	0
+sources/raw\platadm\c_zingtextsearch.json	Zing text indexing and search engine	https://www.servicenow.com/docs/r/platform-administration/search-administration/c_ZingTextSearch.html	1
 sources/raw\platadm\condition-field-types.json	Condition field types	https://www.servicenow.com/docs/r/platform-administration/condition-field-types.html	1
 sources/raw\platadm\configure-and-use-default-currency-fields.json	Standard currency fields	https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html	0
+sources/raw\platadm\configure-single-table-for-indexing.json	Configure a table for indexing and searching	https://www.servicenow.com/docs/r/platform-administration/search-administration/configure-single-table-for-indexing.html	3
+sources/raw\platadm\configure-table-query-mode.json	Change the query mode of an indexed table	https://www.servicenow.com/docs/r/platform-administration/search-administration/configure-table-query-mode.html	2
 sources/raw\platadm\currency.json	Currency administration	https://www.servicenow.com/docs/r/platform-administration/currency-administration/currency.html	1
 sources/raw\platadm\dynamic-attribute-store-field-type.json	Dynamic attribute store field type	https://www.servicenow.com/docs/r/platform-administration/dynamic-attribute-store-field-type.html	0
 sources/raw\platadm\enhanced-nds-for-duplicate-records.json	Duplicate company names in extension tables	https://www.servicenow.com/docs/r/platform-administration/user-administration/enhanced-nds-for-duplicate-records.html	0
+sources/raw\platadm\exact-matches-global-search.json	Global search displays exact matching records	https://www.servicenow.com/docs/r/platform-administration/search-administration/exact-matches-global-search.html	0
 sources/raw\platadm\example-left-join-db-view.json	Adding a left join	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/example-left-join-db-view.html	4
 sources/raw\platadm\exploring-table-administration.json	Exploring tables	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/exploring-table-administration.html	2
+sources/raw\platadm\features-zing.json	Features of Zing text indexing and search engine	https://www.servicenow.com/docs/r/platform-administration/search-administration/features-zing.html	1
 sources/raw\platadm\geo-point-field-type.json	Geo point field type	https://www.servicenow.com/docs/r/platform-administration/geo-point-field-type.html	0
+sources/raw\platadm\global-search-default-tables.json	Default display fields for global search tables	https://www.servicenow.com/docs/r/platform-administration/search-administration/global-search-default-tables.html	1
+sources/raw\platadm\index-attributes.json	Zing index and search dictionary attributes	https://www.servicenow.com/docs/r/platform-administration/search-administration/index-attributes.html	1
+sources/raw\platadm\index-multiple-tables.json	Configure a text index group to search across multiple tables	https://www.servicenow.com/docs/r/platform-administration/search-administration/index-multiple-tables.html	1
+sources/raw\platadm\installed-state-model.json	Installed with State Model	https://www.servicenow.com/docs/r/platform-administration/state-management/installed-state-model.html	5
+sources/raw\platadm\limit-activity-stream-entries.json	Limit the number of activity stream entries	https://www.servicenow.com/docs/r/platform-administration/limit-activity-stream-entries.html	1
 sources/raw\platadm\markdown-field-type.json	Markdown field type	https://www.servicenow.com/docs/r/platform-administration/markdown-field-type.html	0
 sources/raw\platadm\name-value-pair-scripting.json	Name-value pairs field type	https://www.servicenow.com/docs/r/platform-administration/name-value-pair-scripting.html	0
 sources/raw\platadm\platform-support-functions.json	Function field	https://www.servicenow.com/docs/r/platform-administration/platform-support-functions.html	3
@@ -137,6 +226,7 @@ sources/raw\platadm\r_fieldlabeltable.json	Field Label table	https://www.service
 sources/raw\platadm\r_fieldtypes.json	Reference	https://www.servicenow.com/docs/r/platform-administration/r_FieldTypes.html	1
 sources/raw\platadm\r_globaldefaultfields.json	Global default fields	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_GlobalDefaultFields.html	1
 sources/raw\platadm\r_importanttasktablefields.json	Important fields	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html	1
+sources/raw\platadm\r_journalfields.json	Journal fields	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_JournalFields.html	1
 sources/raw\platadm\r_languagestable.json	Languages table	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_LanguagesTable.html	0
 sources/raw\platadm\r_normalizedcompanynames.json	Normalized company names table	https://www.servicenow.com/docs/r/platform-administration/user-administration/r_NormalizedCompanyNames.html	2
 sources/raw\platadm\r_normalizedmappings.json	Normalized Mappings table	https://www.servicenow.com/docs/r/platform-administration/user-administration/r_NormalizedMappings.html	3
@@ -145,6 +235,14 @@ sources/raw\platadm\r_translatednamefieldtable.json	Translated Name / Field tabl
 sources/raw\platadm\r_translatedtext.json	Translated text table	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_TranslatedText.html	0
 sources/raw\platadm\r_translationtables.json	Translation tables	https://www.servicenow.com/docs/r/platform-administration/system-localization/r_TranslationTables.html	0
 sources/raw\platadm\r_validdatatypechanges.json	Dictionary entry data types	https://www.servicenow.com/docs/r/platform-administration/r_ValidDataTypeChanges.html	1
+sources/raw\platadm\r_viewtextindexingstatsandstatus.json	Text indexing statistics and status	https://www.servicenow.com/docs/r/platform-administration/search-administration/r_ViewTextIndexingStatsAndStatus.html	0
+sources/raw\platadm\regenerate-text-index-one-record.json	Regenerate the text index for a single record	https://www.servicenow.com/docs/r/platform-administration/search-administration/regenerate-text-index-one-record.html	0
+sources/raw\platadm\remove-index-child-table.json	Remove the text index for a child table	https://www.servicenow.com/docs/r/platform-administration/search-administration/remove-index-child-table.html	1
+sources/raw\platadm\render-journal-field-entries-as-html.json	Render journal field entries as HTML	https://www.servicenow.com/docs/r/platform-administration/render-journal-field-entries-as-html.html	1
+sources/raw\platadm\search-synonyms-expand-results.json	Zing can expand search results with synonyms	https://www.servicenow.com/docs/r/platform-administration/search-administration/search-synonyms-expand-results.html	1
+sources/raw\platadm\set-global-text-search-properties.json	Set global text search properties	https://www.servicenow.com/docs/r/platform-administration/search-administration/set-global-text-search-properties.html	5
+sources/raw\platadm\stemming-matches-derived-words.json	Zing matches derived words with stemming	https://www.servicenow.com/docs/r/platform-administration/search-administration/stemming-matches-derived-words.html	0
+sources/raw\platadm\stop-words-removed-from-queries.json	Zing removes stop words from queries	https://www.servicenow.com/docs/r/platform-administration/search-administration/stop-words-removed-from-queries.html	1
 sources/raw\platadm\storage-aliases.json	Storage aliases	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/storage-aliases.html	0
 sources/raw\platadm\system-localization-reference.json	System Localization reference	https://www.servicenow.com/docs/r/platform-administration/system-localization/system-localization-reference.html	0
 sources/raw\platadm\system-properties-display-value-header.json	System properties for display value and header	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/system-properties-display-value-header.html	1
@@ -154,11 +252,16 @@ sources/raw\platadm\t_addaroletoanexistingrole.json	Add role to existing role	ht
 sources/raw\platadm\t_addausertoagroup.json	Add a user to a group	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddAUserToAGroup.html	0
 sources/raw\platadm\t_assignroletogroup.json	Assign a group role	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html	0
 sources/raw\platadm\t_cascadedeleterules.json	Configure cascade delete rules	https://www.servicenow.com/docs/r/platform-administration/t_CascadeDeleteRules.html	1
+sources/raw\platadm\t_controlmatchrelevancebyfield.json	Set the relative weight of a field	https://www.servicenow.com/docs/r/platform-administration/search-administration/t_ControlMatchRelevanceByField.html	0
 sources/raw\platadm\t_createagroup.json	Create a user group	https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html	1
 sources/raw\platadm\t_createatable.json	Create a table	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/t_CreateATable.html	4
 sources/raw\platadm\t_creatingadocumentidfield.json	Document ID field	https://www.servicenow.com/docs/r/platform-administration/t_CreatingADocumentIDField.html	0
+sources/raw\platadm\t_debugzing.json	Debug Zing	https://www.servicenow.com/docs/r/platform-administration/search-administration/t_DebugZing.html	0
 sources/raw\platadm\t_definethereferencekey.json	Define the reference key	https://www.servicenow.com/docs/r/platform-administration/t_DefineTheReferenceKey.html	0
 sources/raw\platadm\t_modifyadictionaryentryfromaform.json	Modify dictionary entries	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/t_ModifyADictionaryEntryFromAForm.html	0
+sources/raw\platadm\t_regenerateatextindexforatable.json	Regenerate a text index for a table	https://www.servicenow.com/docs/r/platform-administration/search-administration/t_RegenerateATextIndexForATable.html	0
+sources/raw\platadm\t_removeanindexforaspecificfield.json	Remove an index for a specific field	https://www.servicenow.com/docs/r/platform-administration/search-administration/t_RemoveAnIndexForASpecificField.html	1
+sources/raw\platadm\t_restrictthecodetaginjrnalflds.json	Restrict the CODE tag in journal fields	https://www.servicenow.com/docs/r/platform-administration/t_RestrictTheCODETagInJrnalFlds.html	0
 sources/raw\platadm\t_selectthedisplayvalue.json	Select a field as the table display value	https://www.servicenow.com/docs/r/platform-administration/t_SelectTheDisplayValue.html	0
 sources/raw\platadm\t_tablehierarchyandtheextmodel.json	View table extension model	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/t_TableHierarchyAndTheExtModel.html	0
 sources/raw\platadm\t_usingimagefields.json	Image field type	https://www.servicenow.com/docs/r/platform-administration/t_UsingImageFields.html	0
@@ -166,14 +269,19 @@ sources/raw\platadm\t_viewchoicelistdefinitions.json	View choice list definition
 sources/raw\platadm\table-extension-and-classes.json	Table extension and classes	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-extension-and-classes.html	1
 sources/raw\platadm\table-relationships.json	Table relationships	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/table-relationships.html	0
 sources/raw\platadm\task-table-structure.json	Task table structure	https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/task-table-structure.html	0
+sources/raw\platadm\text-search-view-formats-results.json	Text search views control format of global search results for tables	https://www.servicenow.com/docs/r/platform-administration/search-administration/text-search-view-formats-results.html	1
 sources/raw\platadm\translate-choice-label.json	Translate a choice label	https://www.servicenow.com/docs/r/platform-administration/system-localization/translate-choice-label.html	1
 sources/raw\platadm\translation-and-localization.json	Translation and localization	https://www.servicenow.com/docs/r/platform-administration/system-localization/translation-and-localization.html	1
 sources/raw\platadm\ua-creating-groups.json	Creating groups	https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-groups.html	0
 sources/raw\platadm\ua-creating-roles.json	Managing roles	https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html	0
 sources/raw\platadm\user.json	User record	https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html	0
 sources/raw\platadm\using-user-administration.json	Creating users, companies, departments	https://www.servicenow.com/docs/r/platform-administration/user-administration/using-user-administration.html	0
+sources/raw\platadm\zing-filters-search-results.json	Zing filters search results with access controls	https://www.servicenow.com/docs/r/platform-administration/search-administration/zing-filters-search-results.html	0
+sources/raw\platadm\zing-indexes-words.json	Zing indexes words	https://www.servicenow.com/docs/r/platform-administration/search-administration/zing-indexes-words.html	1
 sources/raw\platcap\application-services.json	Service instances (Application services)	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html	1
 sources/raw\platcap\build-domain.json	Build & Integration domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/build-domain.html	0
+sources/raw\platcap\c_approvalengines.json	Approval engines	https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalEngines.html	1
+sources/raw\platcap\c_approvalstatus.json	Approval status	https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalStatus.html	0
 sources/raw\platcap\c_baselinecmdb.json	Baseline CMDB	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_BaselineCMDB.html	1
 sources/raw\platcap\c_cirelationships.json	CI relationships in the CMDB	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html	1
 sources/raw\platcap\c_cirelationshipsecurity.json	CI relationship security	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationshipSecurity.html	0
@@ -182,8 +290,11 @@ sources/raw\platcap\c_cmdbidentifyandreconcile.json	CMDB Identification and Reco
 sources/raw\platcap\c_compsandprocessidandreconcil.json	Components and process of Identification and Reconciliation	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CompsandProcessIDandReconcil.html	0
 sources/raw\platcap\c_configurationmanagementdatabase.json	CMDB schema model	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_ConfigurationManagementDatabase.html	0
 sources/raw\platcap\c_identificationrules.json	Identification rules	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_IdentificationRules.html	0
+sources/raw\platcap\c_introductiontocatalogitems.json	Service Catalog items	https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_IntroductionToCatalogItems.html	0
 sources/raw\platcap\c_relationqualifier.json	Relation qualifier	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_RelationQualifier.html	0
 sources/raw\platcap\c_servicerulesmetadata.json	CMDB dependent relationship rules	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_ServiceRulesMetadata.html	0
+sources/raw\platcap\c_worknotes.json	Work notes	https://www.servicenow.com/docs/r/servicenow-platform/c_WorkNotes.html	0
+sources/raw\platcap\catalog-item-form.json	Catalog Item form	https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html	1
 sources/raw\platcap\ci-class-manager-landing-page.json	CI Class Manager	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/ci-class-manager-landing-page.html	0
 sources/raw\platcap\ci-relationships.json	CI relationships	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/ci-relationships.html	0
 sources/raw\platcap\class-cloud.json	Cloud class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-cloud.html	0
@@ -222,6 +333,7 @@ sources/raw\platcap\cnfig-mgmt-and-cmdb.json	Overview	https://www.servicenow.com
 sources/raw\platcap\components-installed-app-services.json	Components installed with application services	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/components-installed-app-services.html	3
 sources/raw\platcap\configuration-identifiers-framework.json	Configuration identifiers framework	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/configuration-identifiers-framework.html	0
 sources/raw\platcap\convert-bus-to-app-svc-intro.json	Convert business services to application services	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/convert-bus-to-app-svc-intro.html	1
+sources/raw\platcap\create-incdnt-chngrqust-rqustditem.json	Create incidents and change requests from a requested item	https://www.servicenow.com/docs/r/servicenow-platform/self-service/create-incdnt-chngrqust-rqustditem.html	0
 sources/raw\platcap\csdm-conceptual-model.json	CSDM data domains	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html	0
 sources/raw\platcap\csdm-data-synchronize.json	Group assignment attributes	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-data-synchronize.html	0
 sources/raw\platcap\csdm-dynamic-ci-groups-by-service.json	Dynamic CI group and service type	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-dynamic-ci-groups-by-service.html	0
@@ -247,18 +359,34 @@ sources/raw\platcap\manage-tech-servs-domain.json	Service Delivery domain	https:
 sources/raw\platcap\modify-req-fields-appservice.json	Modify required attributes and relationships	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/modify-req-fields-appservice.html	0
 sources/raw\platcap\populate-app-service-dynamic-group.json	Dynamic CI Group	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/populate-app-service-dynamic-group.html	1
 sources/raw\platcap\principal-class-filter.json	Principal Class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/principal-class-filter.html	0
+sources/raw\platcap\r_approvals.json	Classic approvals	https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html	1
 sources/raw\platcap\r_cmdbrecordtypes.json	CMDB record types	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_CMDBRecordTypes.html	1
+sources/raw\platcap\r_extendedcatalogitemfunctions.json	Types of catalog items	https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_ExtendedCatalogItemFunctions.html	0
+sources/raw\platcap\r_iwservicecatalogmgmt.json	Installed with Service Catalog	https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_IWServiceCatalogMgmt.html	1
 sources/raw\platcap\r_reconciliationrulesprinciples.json	Reconciliation rules	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_ReconciliationRulesPrinciples.html	0
+sources/raw\platcap\r_servicecatalogmanagementtermsandroles.json	Service Catalog terms and roles	https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_ServiceCatalogManagementTermsandRoles.html	0
 sources/raw\platcap\r_suggestedrelationshipmodel.json	Suggested class relationships	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html	0
+sources/raw\platcap\r_upgradtomultpleservicecats.json	Tables provided with multiple service catalogs	https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_UpgradToMultpleServiceCats.html	2
 sources/raw\platcap\relationship-governance.json	Relationship governance rules	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/relationship-governance.html	0
+sources/raw\platcap\request-cat-use-case.json	Service Catalog and CSDM tables	https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/request-cat-use-case.html	1
 sources/raw\platcap\sell-consume-domain.json	Service Consumption domain	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/sell-consume-domain.html	0
 sources/raw\platcap\t_createcitype.json	Create a CI class	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_CreateCIType.html	1
+sources/raw\platcap\t_defineacatalogitem.json	Create or edit catalog item	https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/t_DefineACatalogItem.html	1
 sources/raw\platcap\t_manuallyreclassifyci.json	Reclassify a CI	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_ManuallyReclassifyCI.html	0
+sources/raw\platcap\t_selectanapprovaltable.json	Select an approval table	https://www.servicenow.com/docs/r/servicenow-platform/approvals/t_SelectAnApprovalTable.html	1
 sources/raw\platcap\t_viewtabledefinitions.json	View and edit class definitions and metadata	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_ViewTableDefinitions.html	0
 sources/raw\platcap\tbls-instld-ci-lifecycle-mgmt.json	Components installed by CI Lifecycle Management	https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/tbls-instld-ci-lifecycle-mgmt.html	3
 sources/raw\platcap\use-cases.json	Apply CSDM guidelines	https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/use-cases.html	0
+sources/raw\platux\c_activity-streams.json	Activity streams	https://www.servicenow.com/docs/r/platform-user-interface/c_activity-streams.html	0
 sources/raw\platux\c_dotwalking.json	Dot-walking to data in related tables	https://www.servicenow.com/docs/r/platform-user-interface/c_DotWalking.html	0
 sources/raw\platux\c_encodedquerystrings.json	Encoded query strings	https://www.servicenow.com/docs/r/platform-user-interface/c_EncodedQueryStrings.html	1
 sources/raw\platux\dot-walking-examples.json	Dot-walking examples	https://www.servicenow.com/docs/r/platform-user-interface/dot-walking-examples.html	0
 sources/raw\platux\r_opavailablefiltersqueries.json	Operators available for filters and queries	https://www.servicenow.com/docs/r/platform-user-interface/r_OpAvailableFiltersQueries.html	10
 sources/raw\platux\r_usingthedynamicoperator.json	Dynamic operators	https://www.servicenow.com/docs/r/platform-user-interface/r_UsingTheDynamicOperator.html	2
+sources/raw\sm4e\c_closedandcompletedrequests.json	Closed and completed requests	https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_ClosedAndCompletedRequests.html	0
+sources/raw\sm4e\c_requestapprovals.json	Request approvals	https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_RequestApprovals.html	1
+sources/raw\sm4e\c_requesttasksmgmt.json	Request task management	https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_RequestTasksMgmt.html	0
+sources/raw\sm4e\c_servicemanagementstates.json	Service management states	https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_ServiceManagementStates.html	0
+sources/raw\sm4e\c_worknotesinstateflows.json	Work notes in state flows	https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_WorkNotesInStateFlows.html	0
+sources/raw\sm4e\r_smrequeststates.json	Request states	https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestStates.html	1
+sources/raw\sm4e\r_smrequesttaskstates.json	Request task states	https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestTaskStates.html	1

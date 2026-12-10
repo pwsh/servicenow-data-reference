@@ -62,6 +62,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:39+00:00"
  },
+ "crapiref/c_activityhistoryrecordapi": {
+  "title": "ActivityHistoryRecord - Global",
+  "url": "https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_ActivityHistoryRecordAPI.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:12+00:00"
+ },
  "crapiref/c_aggregateapi": {
   "title": "Aggregate API",
   "url": "https://www.servicenow.com/docs/r/api-reference/rest-apis/c_AggregateAPI.html",
@@ -69,12 +76,33 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:48:11+00:00"
  },
+ "crapiref/c_gliderecordapi": {
+  "title": "GlideRecord - Global",
+  "url": "https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:48+00:00"
+ },
  "crapiref/c_tableapi": {
   "title": "Table API",
   "url": "https://www.servicenow.com/docs/r/api-reference/rest-apis/c_TableAPI.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:48:10+00:00"
+ },
+ "crapiref/historywalkerscopedapi": {
+  "title": "HistoryWalker - Scoped, Global",
+  "url": "https://www.servicenow.com/docs/r/api-reference/server-api-reference/HistoryWalkerScopedAPI.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:13+00:00"
+ },
+ "crapiref/retrieving-journal-entries": {
+  "title": "Retrieving journal entries",
+  "url": "https://www.servicenow.com/docs/r/api-reference/web-services/retrieving-journal-entries.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:08+00:00"
  },
  "itam/asset-ci-sync-ot-assets": {
   "title": "Asset and CI sync for OT assets",
@@ -629,12 +657,446 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:52+00:00"
  },
+ "itsm/associate-cis-with-incident": {
+  "title": "Associate CIs with an incident",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/associate-cis-with-incident.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:58+00:00"
+ },
+ "itsm/c_affectedcisandimpactedservices": {
+  "title": "Associated CIs on a change request",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:00+00:00"
+ },
+ "itsm/c_changestatemodel": {
+  "title": "State model and transitions",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:21+00:00"
+ },
+ "itsm/c_executionplans": {
+  "title": "Execution Plans",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/request-management/c_ExecutionPlans.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:42+00:00"
+ },
+ "itsm/c_incidentmanagementstatemodel": {
+  "title": "Incident life cycle",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:02+00:00"
+ },
+ "itsm/c_incidentresolutionandrecovery": {
+  "title": "Incident resolution and closure",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentResolutionAndRecovery.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:10+00:00"
+ },
+ "itsm/c_legacyslafields": {
+  "title": "Legacy SLA fields",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:55+00:00"
+ },
+ "itsm/c_slaconditions": {
+  "title": "SLA conditions",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:57+00:00"
+ },
+ "itsm/catalog-request-states-l1-sd-ai-spec": {
+  "title": "Catalog request states",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/catalog-request-states-l1-sd-ai-spec.html",
+  "release": "Brazil",
+  "updated": "September 25, 2026",
+  "fetched_at": "2026-12-10T17:23:47+00:00"
+ },
+ "itsm/change-approval-policy": {
+  "title": "Change approval policies",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-approval-policy.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:52+00:00"
+ },
+ "itsm/change-data-model": {
+  "title": "Enhanced change data model",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-data-model.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:22+00:00"
+ },
+ "itsm/change-model-attributes": {
+  "title": "Change model attributes",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-model-attributes.html",
+  "release": "Brazil",
+  "updated": "September 30, 2026",
+  "fetched_at": "2026-12-10T17:23:23+00:00"
+ },
+ "itsm/change-risk-assess-detect-conflict": {
+  "title": "Risk conditions and calculation",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-risk-assess-detect-conflict.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:36+00:00"
+ },
+ "itsm/change-types": {
+  "title": "Change types",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:19+00:00"
+ },
+ "itsm/configure-change-model-states": {
+  "title": "Configure change model states",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/configure-change-model-states.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:24+00:00"
+ },
+ "itsm/configure-incident-auto-close": {
+  "title": "Configure incidents to close automatically",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/configure-incident-auto-close.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:12+00:00"
+ },
+ "itsm/configure-mapping-for-request": {
+  "title": "Configure a parent mapping for a request",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/request-management/configure-mapping-for-request.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:42+00:00"
+ },
+ "itsm/copy-incident-or-create-child-incident": {
+  "title": "Copy an incident or create a child incident",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:18+00:00"
+ },
+ "itsm/create-a-change-task": {
+  "title": "Create a change task",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:34+00:00"
+ },
+ "itsm/create-incident-task": {
+  "title": "Create an incident task",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:07+00:00"
+ },
+ "itsm/create-request-from-incident": {
+  "title": "Create a request from an incident",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/create-request-from-incident.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:15+00:00"
+ },
+ "itsm/def-prio-lookup-rules": {
+  "title": "Define priority lookup rules",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:05+00:00"
+ },
+ "itsm/inci-inci-task-state-sync": {
+  "title": "Synchronization between an incident and its incident tasks",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/inci-inci-task-state-sync.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:08+00:00"
+ },
+ "itsm/incident-management-properties": {
+  "title": "Incident Management properties",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:05+00:00"
+ },
+ "itsm/incident-mangmt-data-model": {
+  "title": "Incident Management data model",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-mangmt-data-model.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:03+00:00"
+ },
+ "itsm/installed-with-incident": {
+  "title": "Components installed with Incident",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/installed-with-incident.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:14+00:00"
+ },
+ "itsm/installed-with-mim": {
+  "title": "MIM components",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/installed-with-mim.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:18+00:00"
+ },
+ "itsm/itsm-change-use-case": {
+  "title": "Change Management and CSDM tables",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/itsm-change-use-case.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:33+00:00"
+ },
+ "itsm/itsm-incident-use-case": {
+  "title": "Incident Management and CSDM tables",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/itsm-incident-use-case.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:13+00:00"
+ },
+ "itsm/manage-change-models": {
+  "title": "Change model management",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/manage-change-models.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:37+00:00"
+ },
+ "itsm/normal-standard-emergency-states": {
+  "title": "State progression for change models",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/normal-standard-emergency-states.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:20+00:00"
+ },
+ "itsm/parent-child-state-sync": {
+  "title": "Synchronizing parent and child incidents",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/parent-child-state-sync.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:09+00:00"
+ },
+ "itsm/r_categorizingincidents": {
+  "title": "Incident categories and subcategories",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:04+00:00"
+ },
+ "itsm/r_changemanagementproperties": {
+  "title": "Change Management properties",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:32+00:00"
+ },
+ "itsm/r_installedwithstatemodel": {
+  "title": "Installed with Change Management - State Model",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/r_InstalledWithStateModel.html",
+  "release": null,
+  "updated": null,
+  "fetched_at": "2026-12-10T17:23:26+00:00"
+ },
+ "itsm/r_slatransitions": {
+  "title": "SLA transitions",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_SLATransitions.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:56+00:00"
+ },
+ "itsm/r_taskslatable": {
+  "title": "Task SLA table",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:54+00:00"
+ },
+ "itsm/refresh-impacted-cis": {
+  "title": "Refresh impacted services and CIs for an incident",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/refresh-impacted-cis.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:59+00:00"
+ },
+ "itsm/refresh-impacted-services-cis": {
+  "title": "Refresh impacted services and CIs for Change",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/refresh-impacted-services-cis.html",
+  "release": "Brazil",
+  "updated": "November 13, 2026",
+  "fetched_at": "2026-12-10T17:24:01+00:00"
+ },
+ "itsm/refreshing-impacted-services-properties": {
+  "title": "Refresh impacted services properties",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/refreshing-impacted-services-properties.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:02+00:00"
+ },
+ "itsm/reopening-incident": {
+  "title": "Reopening an incident",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/reopening-incident.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:12+00:00"
+ },
+ "itsm/req-item-state-mapping": {
+  "title": "Requested item state mapping",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/request-management/req-item-state-mapping.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:40+00:00"
+ },
+ "itsm/request-fulfillment": {
+  "title": "Service Catalog request fulfillment",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/request-management/request-fulfillment.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:56+00:00"
+ },
+ "itsm/request-management-architecture": {
+  "title": "Request Management architecture",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:39+00:00"
+ },
+ "itsm/resolve-and-close-an-incident": {
+  "title": "Resolve and close an incident",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:11+00:00"
+ },
+ "itsm/risk-lookup": {
+  "title": "Calculated Risk Score",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/risk-lookup.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:35+00:00"
+ },
+ "itsm/state-closure-request": {
+  "title": "State closure in the request fulfillment execution plan",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:41+00:00"
+ },
+ "itsm/state-field-policies-change-models": {
+  "title": "State field policies for change models",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/state-field-policies-change-models.html",
+  "release": "Brazil",
+  "updated": "September 29, 2026",
+  "fetched_at": "2026-12-10T17:23:25+00:00"
+ },
+ "itsm/state-model-activate-tasks": {
+  "title": "Update change request states",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/state-model-activate-tasks.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:27+00:00"
+ },
+ "itsm/t_addanewstate": {
+  "title": "Add a state to the state model",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddANewState.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:29+00:00"
+ },
+ "itsm/t_addnewchangetype": {
+  "title": "Add a new change request type",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddNewChangeType.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:28+00:00"
+ },
+ "itsm/t_addnewstatetutorial": {
+  "title": "Tutorial: add a new change management state",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/t_AddNewStateTutorial.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:31+00:00"
+ },
+ "itsm/t_configstatemodeltransit": {
+  "title": "Configure state model transitions",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ConfigStateModelTransit.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:30+00:00"
+ },
+ "itsm/t_extendmultipleciassociation": {
+  "title": "Extend or disable multiple CI association",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:03+00:00"
+ },
+ "itsm/t_processachangerequest": {
+  "title": "Process a change request",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:38+00:00"
+ },
+ "itsm/t_promoteanincident": {
+  "title": "Create a record from an incident",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/t_PromoteAnIncident.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:17+00:00"
+ },
+ "itsm/track-ci": {
+  "title": "Capture affected CI information",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:57+00:00"
+ },
+ "itsm/unauthorized-change-request": {
+  "title": "Unauthorized change request",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/unauthorized-change-request.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:34+00:00"
+ },
+ "itsm/working-incident-record-form": {
+  "title": "Working with the incident record form",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/working-incident-record-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:06+00:00"
+ },
+ "platadm/audit-currency-fields": {
+  "title": "Default currency fields in audit records",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/currency-administration/audit-currency-fields.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:11+00:00"
+ },
  "platadm/c_automaticmatchingofdisplayvalues": {
   "title": "Automatic matching of display values",
   "url": "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_AutomaticMatchingOfDisplayValues.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:35+00:00"
+ },
+ "platadm/c_booleanoperators": {
+  "title": "Boolean operators allow conditional search results",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_BooleanOperators.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:36+00:00"
+ },
+ "platadm/c_bpforstatefieldchoicevalues": {
+  "title": "Configure state field choice values",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:00+00:00"
  },
  "platadm/c_choicelists": {
   "title": "Choice list field type",
@@ -678,6 +1140,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:15+00:00"
  },
+ "platadm/c_datalookuprules": {
+  "title": "Data lookup rules",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_DataLookupRules.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:22:58+00:00"
+ },
  "platadm/c_determvalsassocwchoicesscripting": {
   "title": "Values to associate with choice labels for scripting",
   "url": "https://www.servicenow.com/docs/r/platform-administration/c_DetermValsAssocWChoicesScripting.html",
@@ -706,12 +1175,40 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:42+00:00"
  },
+ "platadm/c_documentscoring": {
+  "title": "Zing computes document scores using three components",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_DocumentScoring.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:25+00:00"
+ },
+ "platadm/c_globaltextsearch": {
+  "title": "Global search finds records from multiple tables",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_GlobalTextSearch.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:16+00:00"
+ },
+ "platadm/c_introductiontosearching": {
+  "title": "Available search options",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_IntroductionToSearching.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:35+00:00"
+ },
  "platadm/c_intvalsfordfltchoicelist": {
   "title": "Integer values for default choice lists",
   "url": "https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:48+00:00"
+ },
+ "platadm/c_journalfielddisplaylimits": {
+  "title": "Journal field display limits",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/c_JournalFieldDisplayLimits.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:04+00:00"
  },
  "platadm/c_journalfields": {
   "title": "Journal field type",
@@ -720,12 +1217,33 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:54+00:00"
  },
+ "platadm/c_manytomanytaskrelations": {
+  "title": "Many-to-many task relations",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_ManyToManyTaskRelations.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:22:57+00:00"
+ },
  "platadm/c_normalizationoverview": {
   "title": "Normalization data services",
   "url": "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_NormalizationOverview.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:28+00:00"
+ },
+ "platadm/c_phrasesearches": {
+  "title": "Quotation marks allow exact phrase searches",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_PhraseSearches.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:37+00:00"
+ },
+ "platadm/c_punctuationforsearchresults": {
+  "title": "Zing indexes punctuation as part of some words",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_PunctuationForSearchResults.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:27+00:00"
  },
  "platadm/c_referencefield": {
   "title": "Reference field type",
@@ -748,6 +1266,27 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:21+00:00"
  },
+ "platadm/c_searchingforattachments": {
+  "title": "Zing can include attachments in search results",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_SearchingForAttachments.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:43+00:00"
+ },
+ "platadm/c_searchinghtmlcontent": {
+  "title": "Zing indexes some HTML elements",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_SearchingHTMLContent.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:28+00:00"
+ },
+ "platadm/c_searchprocess": {
+  "title": "Zing generates search results in four phases",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_SearchProcess.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:22+00:00"
+ },
  "platadm/c_systemdictionary": {
   "title": "System dictionary",
   "url": "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_SystemDictionary.html",
@@ -761,6 +1300,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:13+00:00"
+ },
+ "platadm/c_taskfieldsformeasuringworktime": {
+  "title": "Task fields for measuring work time",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/time-configuration/c_TaskFieldsForMeasuringWorkTime.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:22:56+00:00"
  },
  "platadm/c_tasktable": {
   "title": "Working with Task table",
@@ -818,6 +1364,20 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:01+00:00"
  },
+ "platadm/c_wildcards": {
+  "title": "Wildcard characters allow searching for patterns and variations",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_Wildcards.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:38+00:00"
+ },
+ "platadm/c_zingtextsearch": {
+  "title": "Zing text indexing and search engine",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/c_ZingTextSearch.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:14+00:00"
+ },
  "platadm/condition-field-types": {
   "title": "Condition field types",
   "url": "https://www.servicenow.com/docs/r/platform-administration/condition-field-types.html",
@@ -831,6 +1391,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:04+00:00"
+ },
+ "platadm/configure-single-table-for-indexing": {
+  "title": "Configure a table for indexing and searching",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/configure-single-table-for-indexing.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:40+00:00"
+ },
+ "platadm/configure-table-query-mode": {
+  "title": "Change the query mode of an indexed table",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/configure-table-query-mode.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:41+00:00"
  },
  "platadm/currency": {
   "title": "Currency administration",
@@ -853,6 +1427,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:31+00:00"
  },
+ "platadm/exact-matches-global-search": {
+  "title": "Global search displays exact matching records",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/exact-matches-global-search.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:19+00:00"
+ },
  "platadm/example-left-join-db-view": {
   "title": "Adding a left join",
   "url": "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/example-left-join-db-view.html",
@@ -867,12 +1448,54 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:14+00:00"
  },
+ "platadm/features-zing": {
+  "title": "Features of Zing text indexing and search engine",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/features-zing.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:15+00:00"
+ },
  "platadm/geo-point-field-type": {
   "title": "Geo point field type",
   "url": "https://www.servicenow.com/docs/r/platform-administration/geo-point-field-type.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:59+00:00"
+ },
+ "platadm/global-search-default-tables": {
+  "title": "Default display fields for global search tables",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/global-search-default-tables.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:17+00:00"
+ },
+ "platadm/index-attributes": {
+  "title": "Zing index and search dictionary attributes",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/index-attributes.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:30+00:00"
+ },
+ "platadm/index-multiple-tables": {
+  "title": "Configure a text index group to search across multiple tables",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/index-multiple-tables.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:29+00:00"
+ },
+ "platadm/installed-state-model": {
+  "title": "Installed with State Model",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/state-management/installed-state-model.html",
+  "release": null,
+  "updated": null,
+  "fetched_at": "2026-12-10T17:22:59+00:00"
+ },
+ "platadm/limit-activity-stream-entries": {
+  "title": "Limit the number of activity stream entries",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/limit-activity-stream-entries.html",
+  "release": "Brazil",
+  "updated": "November 19, 2026",
+  "fetched_at": "2026-12-10T17:24:09+00:00"
  },
  "platadm/markdown-field-type": {
   "title": "Markdown field type",
@@ -965,6 +1588,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:33+00:00"
  },
+ "platadm/r_journalfields": {
+  "title": "Journal fields",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_JournalFields.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:22:56+00:00"
+ },
  "platadm/r_languagestable": {
   "title": "Languages table",
   "url": "https://www.servicenow.com/docs/r/platform-administration/system-localization/r_LanguagesTable.html",
@@ -1020,6 +1650,62 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:39+00:00"
+ },
+ "platadm/r_viewtextindexingstatsandstatus": {
+  "title": "Text indexing statistics and status",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/r_ViewTextIndexingStatsAndStatus.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:31+00:00"
+ },
+ "platadm/regenerate-text-index-one-record": {
+  "title": "Regenerate the text index for a single record",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/regenerate-text-index-one-record.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:44+00:00"
+ },
+ "platadm/remove-index-child-table": {
+  "title": "Remove the text index for a child table",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/remove-index-child-table.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:45+00:00"
+ },
+ "platadm/render-journal-field-entries-as-html": {
+  "title": "Render journal field entries as HTML",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/render-journal-field-entries-as-html.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:04+00:00"
+ },
+ "platadm/search-synonyms-expand-results": {
+  "title": "Zing can expand search results with synonyms",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/search-synonyms-expand-results.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:34+00:00"
+ },
+ "platadm/set-global-text-search-properties": {
+  "title": "Set global text search properties",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/set-global-text-search-properties.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:21+00:00"
+ },
+ "platadm/stemming-matches-derived-words": {
+  "title": "Zing matches derived words with stemming",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/stemming-matches-derived-words.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:33+00:00"
+ },
+ "platadm/stop-words-removed-from-queries": {
+  "title": "Zing removes stop words from queries",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/stop-words-removed-from-queries.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:32+00:00"
  },
  "platadm/storage-aliases": {
   "title": "Storage aliases",
@@ -1084,6 +1770,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:44+00:00"
  },
+ "platadm/t_controlmatchrelevancebyfield": {
+  "title": "Set the relative weight of a field",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/t_ControlMatchRelevanceByField.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:39+00:00"
+ },
  "platadm/t_createagroup": {
   "title": "Create a user group",
   "url": "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
@@ -1105,6 +1798,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:52+00:00"
  },
+ "platadm/t_debugzing": {
+  "title": "Debug Zing",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/t_DebugZing.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:47+00:00"
+ },
  "platadm/t_definethereferencekey": {
   "title": "Define the reference key",
   "url": "https://www.servicenow.com/docs/r/platform-administration/t_DefineTheReferenceKey.html",
@@ -1118,6 +1818,27 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:27+00:00"
+ },
+ "platadm/t_regenerateatextindexforatable": {
+  "title": "Regenerate a text index for a table",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/t_RegenerateATextIndexForATable.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:42+00:00"
+ },
+ "platadm/t_removeanindexforaspecificfield": {
+  "title": "Remove an index for a specific field",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/t_RemoveAnIndexForASpecificField.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:46+00:00"
+ },
+ "platadm/t_restrictthecodetaginjrnalflds": {
+  "title": "Restrict the CODE tag in journal fields",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/t_RestrictTheCODETagInJrnalFlds.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:06+00:00"
  },
  "platadm/t_selectthedisplayvalue": {
   "title": "Select a field as the table display value",
@@ -1168,6 +1889,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:44:32+00:00"
  },
+ "platadm/text-search-view-formats-results": {
+  "title": "Text search views control format of global search results for tables",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/text-search-view-formats-results.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:18+00:00"
+ },
  "platadm/translate-choice-label": {
   "title": "Translate a choice label",
   "url": "https://www.servicenow.com/docs/r/platform-administration/system-localization/translate-choice-label.html",
@@ -1210,6 +1938,20 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:26+00:00"
  },
+ "platadm/zing-filters-search-results": {
+  "title": "Zing filters search results with access controls",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/zing-filters-search-results.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:23+00:00"
+ },
+ "platadm/zing-indexes-words": {
+  "title": "Zing indexes words",
+  "url": "https://www.servicenow.com/docs/r/platform-administration/search-administration/zing-indexes-words.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:26+00:00"
+ },
  "platcap/application-services": {
   "title": "Service instances (Application services)",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html",
@@ -1223,6 +1965,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:09+00:00"
+ },
+ "platcap/c_approvalengines": {
+  "title": "Approval engines",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalEngines.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:53+00:00"
+ },
+ "platcap/c_approvalstatus": {
+  "title": "Approval status",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalStatus.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:49+00:00"
  },
  "platcap/c_baselinecmdb": {
   "title": "Baseline CMDB",
@@ -1280,6 +2036,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:32+00:00"
  },
+ "platcap/c_introductiontocatalogitems": {
+  "title": "Service Catalog items",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_IntroductionToCatalogItems.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:49+00:00"
+ },
  "platcap/c_relationqualifier": {
   "title": "Relation qualifier",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_RelationQualifier.html",
@@ -1293,6 +2056,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:33+00:00"
+ },
+ "platcap/c_worknotes": {
+  "title": "Work notes",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/c_WorkNotes.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:06+00:00"
+ },
+ "platcap/catalog-item-form": {
+  "title": "Catalog Item form",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:51+00:00"
  },
  "platcap/ci-class-manager-landing-page": {
   "title": "CI Class Manager",
@@ -1560,6 +2337,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:42+00:00"
  },
+ "platcap/create-incdnt-chngrqust-rqustditem": {
+  "title": "Create incidents and change requests from a requested item",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/self-service/create-incdnt-chngrqust-rqustditem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:55+00:00"
+ },
  "platcap/csdm-conceptual-model": {
   "title": "CSDM data domains",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html",
@@ -1735,12 +2519,33 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:19+00:00"
  },
+ "platcap/r_approvals": {
+  "title": "Classic approvals",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html",
+  "release": "Brazil",
+  "updated": "September 30, 2026",
+  "fetched_at": "2026-12-10T17:24:49+00:00"
+ },
  "platcap/r_cmdbrecordtypes": {
   "title": "CMDB record types",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_CMDBRecordTypes.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:15+00:00"
+ },
+ "platcap/r_extendedcatalogitemfunctions": {
+  "title": "Types of catalog items",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_ExtendedCatalogItemFunctions.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:50+00:00"
+ },
+ "platcap/r_iwservicecatalogmgmt": {
+  "title": "Installed with Service Catalog",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_IWServiceCatalogMgmt.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:54+00:00"
  },
  "platcap/r_reconciliationrulesprinciples": {
   "title": "Reconciliation rules",
@@ -1749,6 +2554,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:32+00:00"
  },
+ "platcap/r_servicecatalogmanagementtermsandroles": {
+  "title": "Service Catalog terms and roles",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_ServiceCatalogManagementTermsandRoles.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:52+00:00"
+ },
  "platcap/r_suggestedrelationshipmodel": {
   "title": "Suggested class relationships",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html",
@@ -1756,12 +2568,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:25+00:00"
  },
+ "platcap/r_upgradtomultpleservicecats": {
+  "title": "Tables provided with multiple service catalogs",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_UpgradToMultpleServiceCats.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:48+00:00"
+ },
  "platcap/relationship-governance": {
   "title": "Relationship governance rules",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/relationship-governance.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:26+00:00"
+ },
+ "platcap/request-cat-use-case": {
+  "title": "Service Catalog and CSDM tables",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/request-cat-use-case.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:54+00:00"
  },
  "platcap/sell-consume-domain": {
   "title": "Service Consumption domain",
@@ -1777,12 +2603,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:22+00:00"
  },
+ "platcap/t_defineacatalogitem": {
+  "title": "Create or edit catalog item",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/t_DefineACatalogItem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:52+00:00"
+ },
  "platcap/t_manuallyreclassifyci": {
   "title": "Reclassify a CI",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_ManuallyReclassifyCI.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:23+00:00"
+ },
+ "platcap/t_selectanapprovaltable": {
+  "title": "Select an approval table",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/approvals/t_SelectAnApprovalTable.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:50+00:00"
  },
  "platcap/t_viewtabledefinitions": {
   "title": "View and edit class definitions and metadata",
@@ -1804,6 +2644,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:25+00:00"
+ },
+ "platux/c_activity-streams": {
+  "title": "Activity streams",
+  "url": "https://www.servicenow.com/docs/r/platform-user-interface/c_activity-streams.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:10+00:00"
  },
  "platux/c_dotwalking": {
   "title": "Dot-walking to data in related tables",
@@ -1839,5 +2686,54 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:48:15+00:00"
+ },
+ "sm4e/c_closedandcompletedrequests": {
+  "title": "Closed and completed requests",
+  "url": "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_ClosedAndCompletedRequests.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:46+00:00"
+ },
+ "sm4e/c_requestapprovals": {
+  "title": "Request approvals",
+  "url": "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_RequestApprovals.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:51+00:00"
+ },
+ "sm4e/c_requesttasksmgmt": {
+  "title": "Request task management",
+  "url": "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_RequestTasksMgmt.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:45+00:00"
+ },
+ "sm4e/c_servicemanagementstates": {
+  "title": "Service management states",
+  "url": "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_ServiceManagementStates.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:00+00:00"
+ },
+ "sm4e/c_worknotesinstateflows": {
+  "title": "Work notes in state flows",
+  "url": "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_WorkNotesInStateFlows.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:24:08+00:00"
+ },
+ "sm4e/r_smrequeststates": {
+  "title": "Request states",
+  "url": "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestStates.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:43+00:00"
+ },
+ "sm4e/r_smrequesttaskstates": {
+  "title": "Request task states",
+  "url": "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestTaskStates.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-10T17:23:44+00:00"
  }
 }

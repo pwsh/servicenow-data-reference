@@ -1,0 +1,243 @@
+{
+  "table": "task_sla",
+  "label": "Task SLA",
+  "extends": null,
+  "group": "task",
+  "description": "One SLA instance attached to a task; each task can have several. Use it to report on timers and breaches of incidents, requested items, catalog tasks and other tasks.",
+  "display_field": "sla",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html",
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_SLATransitions.html",
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html"
+  ],
+  "notes": [
+    "Stage choices (documented labels): In progress, Cancelled, Paused, Completed; Breached also exists with the 2010 SLA engine or compatibility mode. Stored values are inferred.",
+    "has_breached is the reporting flag: true when the SLA has breached. It replaces the legacy made_sla on the task (opposite meaning) and sla_due; the task-level SLA fields are legacy and not updated by the SLA engine.",
+    "Breach time is the same as planned end time and is adjusted for pauses (business pause when a schedule is used). Percentage fields are elapsed percent, so over 100 means breached.",
+    "Lifecycle transitions: Attach, Pause, Resume, Complete, Reattach, Cancel, driven by the SLA definition's start/pause/resume/stop/reset/cancel conditions.",
+    "To list a task's SLAs filter task = <sys_id>. SLA rows for any task table (incident, sc_req_item, sc_task, change) live here; the sla column points to the definition.",
+    "Extending task is inferred (task_sla rows carry their own number); column names come from field labels in the docs and are inferred.",
+    "active is inherited from task and is true while the SLA is running or paused.",
+    "task_sla is a standalone table (it does not extend task); it links to its task via the task reference column (general platform knowledge — verify on instance)."
+  ],
+  "related_tables": [
+    {
+      "table": "task",
+      "via": "task_sla.task -> task",
+      "why": "Task the SLA is attached to"
+    },
+    {
+      "table": "contract_sla",
+      "via": "task_sla.sla -> contract_sla",
+      "why": "SLA definition"
+    }
+  ],
+  "columns": [
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task the SLA is attached to.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "sla",
+      "label": "SLA",
+      "type": "reference",
+      "choice": false,
+      "reference": "contract_sla",
+      "description": "SLA definition being tracked.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "stage",
+      "label": "Stage",
+      "type": "string",
+      "choice": true,
+      "choices": [
+        {
+          "value": "in_progress",
+          "label": "In progress"
+        },
+        {
+          "value": "paused",
+          "label": "Paused"
+        },
+        {
+          "value": "completed",
+          "label": "Completed"
+        },
+        {
+          "value": "cancelled",
+          "label": "Cancelled"
+        },
+        {
+          "value": "breached",
+          "label": "Breached (2010 engine/compatibility only)"
+        }
+      ],
+      "reference": null,
+      "description": "Where the SLA is in its life.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "has_breached",
+      "label": "Has breached",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the SLA has breached.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
+      ],
+      "name_basis": "docs"
+    },
+    {
+      "name": "start_time",
+      "label": "Start time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the SLA started.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "end_time",
+      "label": "Stop time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the SLA ended.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "planned_end_time",
+      "label": "Breach time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the SLA will breach (planned end time), pause-adjusted.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "original_breach_time",
+      "label": "Original breach time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Breach time computed at first attachment.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "duration",
+      "label": "Actual elapsed time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Elapsed time excluding pauses.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "percentage",
+      "label": "Actual elapsed percentage",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Percent of the SLA used.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "time_left",
+      "label": "Actual time left",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time until breach.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "business_duration",
+      "label": "Business elapsed time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Elapsed time within the schedule.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "business_percentage",
+      "label": "Business elapsed percentage",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Percent used within the schedule.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "business_time_left",
+      "label": "Business time left",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Schedule time remaining until breach.",
+      "confidence": "documented",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
+      ],
+      "name_basis": "inferred"
+    }
+  ]
+}

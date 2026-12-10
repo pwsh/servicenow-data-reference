@@ -1,0 +1,116 @@
+{
+  "table": "contract_sla",
+  "label": "SLA Definition",
+  "extends": null,
+  "group": "task",
+  "description": "Definition of an SLA: the target duration and the conditions that start, pause, stop and cancel it on a table of tasks.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html",
+    "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_SLATransitions.html"
+  ],
+  "notes": [
+    "Names and types here come from platform knowledge; the Brazil docs describe the conditions conceptually only.",
+    "Conditions (start, pause, resume, stop, reset, cancel) decide the transitions Attach, Pause, Resume, Complete, Reattach, Cancel on task_sla.",
+    "Actual SLA instances are in task_sla; report there, not here.",
+    "The Table column on the form is the collection column."
+  ],
+  "related_tables": [
+    {
+      "table": "task_sla",
+      "via": "task_sla.sla -> contract_sla",
+      "why": "Instances of this definition"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "SLA name.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "collection",
+      "label": "Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Task table the SLA applies to.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Target duration.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "schedule",
+      "label": "Schedule",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_schedule",
+      "description": "Business schedule for the timer.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "start_condition",
+      "label": "Start condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Attach when these match.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "pause_condition",
+      "label": "Pause condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Pause the timer while these match.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "stop_condition",
+      "label": "Stop condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Complete the SLA when these match.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    },
+    {
+      "name": "cancel_condition",
+      "label": "Cancel condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Cancel the SLA when these match.",
+      "confidence": "inferred",
+      "sources": [],
+      "name_basis": "inferred"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+---
+table: incident
+label: "Incident"
+extends: task
+ancestors: [task]
+group: task
+display_field: number
+release: brazil
+kind: table
+sources:
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/parent-child-state-sync.html
+  - https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html
+  - https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html
+  - https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html
+  - https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm
+---
+
+# Incident [`incident`]
+
+**TL;DR:** One record per unplanned interruption or degradation of an IT service; use for break/fix tracking with caller, priority and resolution data.
+
+- Table name: `incident`  |  Label: Incident  |  Release: Brazil
+- Class chain: `incident` → `task`
+- Display field: `number` (reference fields pointing here show this value) — inferred
+- Primary key: `sys_id` (32-char GUID).
+
+## Columns defined on `incident`
+
+| Column | Label | Type | References | Confidence | Description |
+|---|---|---|---|---|---|
+| `caller_id` | Caller | reference | `sys_user` | crosscheck | User on whose behalf the incident is raised. |
+| `category` | Category | string (choice) |  | documented | Classification of the incident. Base values listed; admins can add more. |
+| `subcategory` | Subcategory | string (choice) |  | documented | Finer classification depending on category. Base pairs: Inquiry/Help: Antivirus, Email, Internal Application; Software: Email, Operating System; Hardware: CPU, Disk, Keyboard, Memory, Monitor, Mouse; Network: DHCP, DNS, IP Address, VPN, Wireless; Database: DB2, MS SQL Server, Oracle. |
+| `incident_state` | Incident state | integer (choice) |  | documented | Legacy lifecycle field that drives active and state rules (not the reverse). Documented values: Active 2, Resolved 6, Closed 7; values >= 7 are inactive. New 1, On Hold 3, Canceled 8 are inferred. |
+| `severity` | Severity | integer (choice) |  | crosscheck | Severity of the incident (1 High, 2 Medium, 3 Low by common default; values not in sources). |
+| `hold_reason` | On hold reason | integer (choice) |  | crosscheck | Why the incident is On Hold. Documented labels: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor; integer values are not in sources. |
+| `problem_id` | Problem | reference | `problem` | crosscheck | Problem this incident is linked to. |
+| `rfc` | Change request | reference | `change_request` | crosscheck | Change request raised to resolve the incident. |
+| `caused_by` | Caused by change | reference | `change_request` | crosscheck | Change request that caused the incident. |
+| `parent_incident` | Parent incident | reference | `incident` | crosscheck | Parent of this child incident; the child follows the parent state in most cases. |
+| `child_incidents` | Child incidents | integer |  | crosscheck | Count of child incidents. |
+| `close_code` | Resolution code | string (choice) |  | crosscheck | Category of resolution (form label Resolution code). Only 'Resolved - No response from caller' is documented (set by auto-resolve); other choices are instance-defined. |
+| `resolved_by` | Resolved by | reference | `sys_user` | crosscheck | User who resolved the incident. |
+| `resolved_at` | Resolved | glide_date_time |  | crosscheck | When the incident was resolved. |
+| `reopen_count` | Reopen count | integer |  | crosscheck | How many times the incident was reopened. |
+| `reopened_by` | Reopened by | reference | `sys_user` | crosscheck | User who last reopened the incident. |
+| `reopened_time` | Reopened time | glide_date_time |  | crosscheck | When the incident was last reopened. |
+| `business_impact` | Business impact | string |  | crosscheck | Free-text business impact. |
+| `cause` | Cause | string |  | crosscheck | Recorded cause of the incident. |
+| `notify` | Notify | integer (choice) |  | crosscheck | Notification preference; values not in sources. |
+| `origin_table` | Origin table | table_name |  | crosscheck | Table of the record the incident was created from (e.g. an interaction). |
+| `origin_id` | Origin ID | document_id |  | crosscheck | sys_id of the record the incident was created from. |
+| `route_reason` | Route reason | integer |  | crosscheck | Reason code for routing. |
+| `calendar_stc` | Resolve time | integer |  | crosscheck | Seconds from open to resolve (calendar). |
+| `business_stc` | Business resolve time | integer |  | crosscheck | Business seconds from open to resolve. |
+| `contract` | Contract | reference | `ast_contract` | crosscheck | Contract linked to the incident. |
+| `skills` | Skills | glide_list | `cmn_skill` | crosscheck | Skills needed for skill-based routing. |
+| `task_effective_number` | Task effective number | string |  | crosscheck | Effective number used in universal request handling. |
+| `universal_request` | Universal request | reference | `universal_request` | crosscheck | Universal request the incident belongs to. |
+
+## Inherited columns available on `incident`
+
+These come from parent classes (or are platform system fields) and can be queried directly on `incident`.
+
+| Column | Type | References | Defined on |
+|---|---|---|---|
+| `number` | string |  | `task` |
+| `short_description` | string |  | `task` |
+| `description` | string |  | `task` |
+| `state` | integer |  | `task` |
+| `active` | boolean |  | `task` |
+| `priority` | integer |  | `task` |
+| `impact` | integer |  | `task` |
+| `urgency` | integer |  | `task` |
+| `assignment_group` | reference | `sys_user_group` | `task` |
+| `assigned_to` | reference | `sys_user` | `task` |
+| `opened_by` | reference | `sys_user` | `task` |
+| `opened_at` | glide_date_time |  | `task` |
+| `closed_by` | reference | `sys_user` | `task` |
+| `closed_at` | glide_date_time |  | `task` |
+| `close_notes` | string |  | `task` |
+| `cmdb_ci` | reference | `cmdb_ci` | `task` |
+| `business_service` | reference | `cmdb_ci_service` | `task` |
+| `service_offering` | reference | `service_offering` | `task` |
+| `company` | reference | `core_company` | `task` |
+| `location` | reference | `cmn_location` | `task` |
+| `parent` | reference | `task` | `task` |
+| `work_notes` | journal_input |  | `task` |
+| `comments` | journal_input |  | `task` |
+| `work_notes_list` | glide_list | `sys_user` | `task` |
+| `watch_list` | glide_list | `sys_user` | `task` |
+| `comments_and_work_notes` | journal_list |  | `task` |
+| `approval_history` | journal |  | `task` |
+| `approval` | string |  | `task` |
+| `due_date` | glide_date_time |  | `task` |
+| `expected_start` | glide_date_time |  | `task` |
+| `work_start` | glide_date_time |  | `task` |
+| `work_end` | glide_date_time |  | `task` |
+| `follow_up` | glide_date_time |  | `task` |
+| `sla_due` | glide_date_time |  | `task` |
+| `made_sla` | boolean |  | `task` |
+| `escalation` | integer |  | `task` |
+| `time_worked` | timer |  | `task` |
+| `contact_type` | string |  | `task` |
+| `correlation_id` | string |  | `task` |
+| `correlation_display` | string |  | `task` |
+| `upon_approval` | string |  | `task` |
+| `upon_reject` | string |  | `task` |
+| `knowledge` | boolean |  | `task` |
+| `reassignment_count` | integer |  | `task` |
+| `group_list` | glide_list | `sys_user_group` | `task` |
+| `additional_assignee_list` | glide_list | `sys_user` | `task` |
+| `business_duration` | glide_duration |  | `task` |
+| `calendar_duration` | glide_duration |  | `task` |
+| `order` | integer |  | `task` |
+| `delivery_plan` | reference | `sc_cat_item_delivery_plan` | `task` |
+| `delivery_task` | reference | `sc_cat_item_delivery_task` | `task` |
+| `activity_due` | glide_date_time |  | `task` |
+| `approval_set` | glide_date_time |  | `task` |
+| `user_input` | string |  | `task` |
+| `wf_activity` | reference | `wf_activity` | `task` |
+| `rejection_goto` | reference | `task` | `task` |
+| `sys_id` | GUID |  | `(system)` |
+| `sys_class_name` | sys_class_name |  | `(system)` |
+| `sys_created_on` | glide_date_time |  | `(system)` |
+| `sys_created_by` | string |  | `(system)` |
+| `sys_updated_on` | glide_date_time |  | `(system)` |
+| `sys_updated_by` | string |  | `(system)` |
+| `sys_mod_count` | integer |  | `(system)` |
+| `sys_tags` | glide_list | `label` | `(system)` |
+| `sys_domain` | domain_id | `domain` | `(system)` |
+
+### Choice values for `incident.category`
+
+| Value | Label |
+|---|---|
+| `Inquiry / Help` | Inquiry / Help |
+| `Software` | Software |
+| `Hardware` | Hardware |
+| `Network` | Network |
+| `Database` | Database |
+
+### Choice values for `incident.incident_state`
+
+| Value | Label |
+|---|---|
+| `1` | New |
+| `2` | In Progress |
+| `3` | On Hold |
+| `6` | Resolved |
+| `7` | Closed |
+| `8` | Canceled |
+
+### Choice values for `incident.severity`
+
+| Value | Label |
+|---|---|
+| `1` | 1 - High |
+| `2` | 2 - Medium |
+| `3` | 3 - Low |
+
+## Outgoing references from `incident` (resolve these to display values)
+
+| Column | → Table | Display with |
+|---|---|---|
+| `caller_id` | `sys_user` | `caller_id.name` |
+| `problem_id` | `problem` | `problem_id.?` |
+| `rfc` | `change_request` | `rfc.number` |
+| `caused_by` | `change_request` | `caused_by.number` |
+| `parent_incident` | `incident` | `parent_incident.number` |
+| `resolved_by` | `sys_user` | `resolved_by.name` |
+| `reopened_by` | `sys_user` | `reopened_by.name` |
+| `contract` | `ast_contract` | `contract.?` |
+| `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
+| `universal_request` | `universal_request` | `universal_request.?` |
+| `assignment_group` | `sys_user_group` | `assignment_group.name` |
+| `assigned_to` | `sys_user` | `assigned_to.name` |
+| `opened_by` | `sys_user` | `opened_by.name` |
+| `closed_by` | `sys_user` | `closed_by.name` |
+| `cmdb_ci` | `cmdb_ci` | `cmdb_ci.name` |
+| `business_service` | `cmdb_ci_service` | `business_service.name` |
+| `service_offering` | `service_offering` | `service_offering.name` |
+| `company` | `core_company` | `company.name` |
+| `location` | `cmn_location` | `location.name` |
+| `parent` | `task` | `parent.number` |
+| `work_notes_list` | `sys_user` | comma-separated sys_ids; split then join |
+| `watch_list` | `sys_user` | comma-separated sys_ids; split then join |
+| `group_list` | `sys_user_group` | comma-separated sys_ids; split then join |
+| `additional_assignee_list` | `sys_user` | comma-separated sys_ids; split then join |
+| `delivery_plan` | `sc_cat_item_delivery_plan` | `delivery_plan.?` |
+| `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
+| `wf_activity` | `wf_activity` | `wf_activity.?` |
+| `rejection_goto` | `task` | `rejection_goto.number` |
+| `sys_tags` | `label` | comma-separated sys_ids; split then join |
+
+## Incoming references (tables that point at `incident` or its parents)
+
+| From table | Column | Points at |
+|---|---|---|
+| `incident` | `parent_incident` | `incident` |
+| `sysapproval_approver` | `sysapproval` | `task` |
+| `task` | `parent` | `task` |
+| `task` | `rejection_goto` | `task` |
+| `task_ci` | `task` | `task` |
+| `task_cmdb_ci_business_app` | `task` | `task` |
+| `task_cmdb_ci_service` | `task` | `task` |
+| `task_service_offering` | `task` | `task` |
+| `task_sla` | `task` | `task` |
+
+## Related tables and join paths
+
+- `problem` — via incident.problem_id -> problem. Root-cause record
+- `change_request` — via incident.rfc / caused_by -> change_request. Change links
+- `incident_task` — via incident_task.incident -> incident. Child work items
+- `task_ci` — via task_ci.task -> incident. Affected CIs
+- `task_cmdb_ci_service` — via task_cmdb_ci_service.task -> incident. Impacted services
+- `sys_user` — via incident.caller_id. Caller
+
+## Notes for models
+
+- Number prefix INC. Extends task; impact, urgency, priority, assignment_group, cmdb_ci, work_notes etc. are inherited, not repeated here.
+- State model: incident has BOTH state (task column) and incident_state (legacy). Docs say changes to incident_state drive active and related rules. Docs confirm Resolved=6, Closed=7, Active=2 and that values >= 7 are inactive. New=1, On Hold=3, Canceled=8 are the usual base values but not given numerically in the Brazil pages (inferred); lifecycle names New, In Progress, On Hold, Resolved, Closed, Canceled are documented. Use one of the two columns consistently.
+- On Hold needs hold_reason: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor. Awaiting Caller makes comments mandatory; after the configured number of unanswered attempts (default 3) the incident auto-resolves with resolution code 'Resolved - No response from caller'.
+- Resolved incidents auto-close after glide.ui.autoclose.time business days. Resolving needs resolution code and notes (close_code, close_notes).
+- priority = lookup(impact, urgency). Impact/urgency: 1 High, 2 Medium, 3 Low. Priority: 1 Critical, 2 High, 3 Moderate, 4 Low (5 Planning exists as a choice).
+- Parent/child: a child follows the parent's state (In Progress, On Hold except Awaiting Caller, Resolved); Closed is NOT propagated. An ITIL user reopening a parent reopens children. Copy Incident / Create Child Incident copies category, subcategory, business service, CI, impact, urgency, assignment group, descriptions, problem, change request, caused-by, location, company and parent.
+- Affected CIs are task_ci rows, not incident columns; cmdb_ci is the single primary CI. Incident tasks (incident_task) are separate child records for other groups.
+- On closed/canceled incidents only admins can edit subcategory, service, description, contact type, watch lists, parent, problem, change request, caused-by, resolved by/at, reassignment count.
+- Most incident column names come from the CData listing plus docs form labels (close_code = 'Resolution code'). hold_reason and notify integer values were not found in sources.
+
+## Confidence legend
+
+documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+
+## Sources
+
+- https://www.servicenow.com/docs/r/it-service-management/incident-management/c_IncidentManagementStateModel.html
+- https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html
+- https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html
+- https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html
+- https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html
+- https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html
+- https://www.servicenow.com/docs/r/it-service-management/incident-management/parent-child-state-sync.html
+- https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html
+- https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html
+- https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html
+- https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm

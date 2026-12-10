@@ -21,6 +21,12 @@ Each file answers one question three ways: **REST Table API** (with `sysparm_dis
 | [07-load-balancer-topology.md](07-load-balancer-topology.md) | LB device → VIP → pool → pool member → backend server, with support groups | `cmdb_ci_lb_service` | reference columns first, relationship fallback, IP match |
 | [08-service-offerings.md](08-service-offerings.md) | Service offering → parent business or technology service, with owners, groups, cost centers and the classification label | `service_offering` | reference column `parent` |
 | [09-impact-upward-from-ci.md](09-impact-upward-from-ci.md) | Reverse of 06: from a server (or any CI) up to the applications, service instances and business apps that depend on it | `cmdb_ci_server` → `cmdb_rel_ci` | relationships (recursive / iterative) |
+| [10-task-with-related-cis.md](10-task-with-related-cis.md) | Incidents, changes and requested items with primary CI, affected CIs, impacted services and offerings, one row per task–CI pair with `link_type`. Per-table and generic `task` variants | `task` / `incident` / `change_request` / `sc_req_item` | reference columns, `task_ci`, `task_cmdb_ci_service`, `task_service_offering` |
+| [11-ci-to-tasks-reverse.md](11-ci-to-tasks-reverse.md) | Reverse of 10: every incident, change and RITM touching a CI (or list, or all servers), with counts per CI by task type and open vs closed; optional one-hop `cmdb_rel_ci` extension | `cmdb_ci` | all task–CI link paths, relationships (1 hop) |
+| [12-worklog-timeline.md](12-worklog-timeline.md) | Work notes and comments of a task (or all tasks of a CI) with author and time; field-change history and attachments | `sys_journal_field` | `element_id` + `name` (no reference), `sys_audit`, `sys_attachment` |
+| [13-keyword-search-across-tasks.md](13-keyword-search-across-tasks.md) | Keyword search over short description, description, close notes, journal text and CI names, with per-hit snippets and a per-task score. REST `LIKE`, text index (`123TEXTQUERY321`), SQL with dialect notes | `task` | text fields, `sys_journal_field`, `task_ci` |
+| [14-approvals-and-sla-for-tasks.md](14-approvals-and-sla-for-tasks.md) | Approvals (approver, state, time) and SLAs (definition, stage, breach) per change / RITM with the CI; reverse: CIs with the most breached SLAs | `task` | `sysapproval_approver.sysapproval`, `task_sla.task` |
+| [15-request-hierarchy.md](15-request-hierarchy.md) | REQ → RITM → SCTASK with catalog item, requested_for, assignment groups, approvals and CI | `sc_req_item` | reference columns, approvals |
 
 ## Conventions
 
@@ -39,6 +45,15 @@ Each file answers one question three ways: **REST Table API** (with `sysparm_dis
 - **Placeholders.** `<instance>` is your instance host. sys_ids such as `62826bf0...` are examples. URLs are shown encoded (`^` = `%5E`, `=` = `%3D`, `:` = `%3A`, space = `%20`), with the un-encoded `sysparm_query` above them.
 - **Paging.** Use `sysparm_limit` + `sysparm_offset` (or the `Link` header) with an `ORDERBY` in the query.
 
+## Task & worklog conventions
+
+- **Task keys.** Every task-level output has `task_sys_id` (the task's `sys_id`) and `number` (its display value, for example `INC0010001`). Filter and join on `task_sys_id`; show `number`. Numbers are unique per table, not across `task`, so pair a number lookup with `sys_class_name`. When CIs appear, `ci_sys_id` stays the CI key as above.
+- **Task type.** `task.sys_class_name` is the concrete table (`incident`, `change_request`, `sc_req_item`). Its label (Incident, Change Request, Requested Item) comes from `sys_db_object.label`. `state` values differ per class (change uses negative values), so map labels with `sys_choice` on `name = sys_class_name` first, then `name = 'task'`. Use `active` for open vs closed.
+- **`link_type` values** (10, 11, 13): `primary` (`task.cmdb_ci`, and `sc_req_item.configuration_item`), `affected` (`task_ci.ci_item`), `impacted_service` (`task_cmdb_ci_service.cmdb_ci_service`, and `task.business_service`), `offering` (`task.service_offering`, and `task_service_offering.service_offering`). An optional `link_source` column names the exact column or table. One task can link to the same CI by several types: count with `COUNT(DISTINCT task_sys_id)`.
+- **Journal join rule** (12, 13). Work notes and comments are rows in `sys_journal_field`, not columns on the task: `sys_journal_field.element_id = task.sys_id AND sys_journal_field.name = task.sys_class_name` (the concrete table, never `'task'`), with `element IN ('work_notes', 'comments')`. Author = `sys_created_by` (a `user_name`) → `sys_user.user_name` → `sys_user.name`; time = `sys_created_on`. The same (table, sys_id) pattern links `sys_audit` (`tablename`, `documentkey`) and `sys_attachment` (`table_name`, `table_sys_id`). None of these are reference columns, so REST cannot dot-walk them.
+- **Approvals and SLAs** (14). `sysapproval_approver.sysapproval = task.sys_id`; `task_sla.task = task.sys_id`.
+- **Size.** `sys_journal_field`, `sys_audit` and `task` are large. Filter by table, date and sys_id before any text match.
+
 ## Front matter (machine-checkable)
 
 - `uses`: every `table.column` the file references. It is written against the table where the column is queried, so inherited columns appear under the subclass (for example `cmdb_ci_server.owned_by`). All entries exist in [schema/](../schema/), except `sys_choice.*` and `sys_db_object.*`, which are platform metadata tables not covered by schema/ (column names from general platform knowledge, see concepts/dictionary-and-metadata-tables.md).
@@ -52,6 +67,9 @@ Most columns used are `documented` or `crosscheck`. The `inferred` ones are call
 - `cmdb_ci_business_app.number`, `.business_unit`, and `cmdb_ci_appl.version` (06)
 - `svc_ci_assoc.service_id` / `.ci_id` (06)
 - `service_offering.parent` and `service_classification` (08)
+- `task_ci.task`, all `task_cmdb_ci_service` / `task_service_offering` / `task_cmdb_ci_business_app` columns, and the `sc_req_item` own columns (`requested_for`, `cat_item`, `configuration_item`) (10, 11, 13, 14)
+- `sys_journal_field.name` / `.value`, most `sys_audit` columns, all `sys_attachment` columns (12, 13)
+- `sysapproval_approver.group`, `task_sla.sla`, all `contract_sla` columns, and the stored values of approval states and SLA stages (14)
 
 Verify them in `sys_dictionary` before production use.
 
