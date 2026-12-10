@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "name",
  "group": "org",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
    "type": "string",
+   "max_length": 80,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Company name; display value.",
    "sources": [
@@ -28,9 +32,11 @@
    "label": "Parent",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Parent company.",
    "sources": [
@@ -41,9 +47,11 @@
    "name": "vendor",
    "label": "Vendor",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "True if the company is a vendor.",
    "sources": [
@@ -55,9 +63,11 @@
    "name": "manufacturer",
    "label": "Manufacturer",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "True if the company is a manufacturer.",
    "sources": [
@@ -69,9 +79,11 @@
    "name": "customer",
    "label": "Customer",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "True if the company is a customer.",
    "sources": [
@@ -82,9 +94,11 @@
    "name": "stock_symbol",
    "label": "Stock symbol",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Ticker symbol.",
    "sources": [
@@ -96,9 +110,11 @@
    "name": "stock_price",
    "label": "Stock price",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Current stock price.",
    "sources": [
@@ -109,10 +125,12 @@
   {
    "name": "phone",
    "label": "Phone",
-   "type": "phone_number_e164",
+   "type": "ph_number",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Company phone.",
    "sources": [
@@ -123,10 +141,12 @@
   {
    "name": "fax_phone",
    "label": "Fax phone",
-   "type": "phone_number_e164",
+   "type": "ph_number",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Company fax.",
    "sources": [
@@ -137,10 +157,12 @@
   {
    "name": "street",
    "label": "Street",
-   "type": "string",
+   "type": "multi_two_lines",
+   "max_length": 255,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Street address.",
    "sources": [
@@ -152,9 +174,11 @@
    "name": "city",
    "label": "City",
    "type": "string",
+   "max_length": 50,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "City.",
    "sources": [
@@ -166,9 +190,11 @@
    "name": "state",
    "label": "State / Province",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "State or province.",
    "sources": [
@@ -180,9 +206,11 @@
    "name": "zip",
    "label": "Zip / Postal code",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Postal code.",
    "sources": [
@@ -194,9 +222,11 @@
    "name": "country",
    "label": "Country",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Country.",
    "sources": [
@@ -207,9 +237,11 @@
    "name": "notes",
    "label": "Notes",
    "type": "string",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Free-text notes.",
    "sources": [
@@ -221,9 +253,11 @@
    "name": "latitude",
    "label": "Latitude",
    "type": "float",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Latitude (optional field, filled by a geocoding rule).",
    "sources": [
@@ -235,9 +269,11 @@
    "name": "longitude",
    "label": "Longitude",
    "type": "float",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Longitude (optional field).",
    "sources": [
@@ -249,9 +285,11 @@
    "name": "website",
    "label": "Website",
    "type": "url",
+   "max_length": 1024,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Web site.",
    "sources": [
@@ -263,9 +301,11 @@
    "label": "Contact",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Primary contact person.",
    "sources": [
@@ -276,9 +316,11 @@
    "name": "publicly_traded",
    "label": "Publicly traded",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Whether the company is listed.",
    "sources": [
@@ -289,14 +331,185 @@
    "name": "num_employees",
    "label": "Number of employees",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "core_company",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Employee count.",
    "sources": [
     "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
    ]
+  },
+  {
+   "name": "apple_icon",
+   "label": "Apple icon",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "banner_image",
+   "label": "Banner image",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "banner_image_light",
+   "label": "UI16 Banner Image",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "banner_text",
+   "label": "Banner text",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "coordinates_retrieved_on",
+   "label": "Coordinates retrieved on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "discount",
+   "label": "Discount",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "fiscal_year",
+   "label": "Fiscal year",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "lat_long_error",
+   "label": "Lat long error",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "market_cap",
+   "label": "Market cap",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "primary",
+   "label": "Primary",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "profits",
+   "label": "Profits",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "rank_tier",
+   "label": "Rank tier",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "strategic",
+     "label": "Strategic Partner"
+    },
+    {
+     "value": "valued",
+     "label": "Valued Partner"
+    },
+    {
+     "value": "tactical",
+     "label": "Tactical Supplier"
+    },
+    {
+     "value": "blacklist",
+     "label": "Excluded Supplier"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ],
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "revenue_per_year",
+   "label": "Revenue per year",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "theme",
+   "label": "Theme",
+   "type": "reference",
+   "reference": "sys_ui_theme",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "vendor_manager",
+   "label": "Vendor manager",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "vendor_type",
+   "label": "Vendor type",
+   "type": "glide_list",
+   "reference": "vendor_type",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

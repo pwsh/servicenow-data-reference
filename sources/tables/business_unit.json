@@ -5,7 +5,7 @@
   "group": "org",
   "description": "A part of the organisation with its own objectives that usually contains departments; used in the Enterprise Architecture Workspace to link business processes and capabilities.",
   "display_field": "name",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
   ],
@@ -29,11 +29,13 @@
       "choice": false,
       "reference": null,
       "description": "Business unit name.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "documented"
     },
     {
       "name": "company",
@@ -42,37 +44,43 @@
       "choice": false,
       "reference": "core_company",
       "description": "Related company.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "bu_head",
-      "label": "Business unit head",
+      "label": "Business Unit Head",
       "type": "reference",
       "choice": false,
       "reference": "sys_user",
       "description": "Person heading the unit.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "description",
       "label": "Description",
-      "type": "string",
+      "type": "wide_text",
       "choice": false,
       "reference": null,
       "description": "Description.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "documented"
     },
     {
       "name": "parent",
@@ -81,11 +89,24 @@
       "choice": false,
       "reference": "business_unit",
       "description": "Parent business unit.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "hierarchy_level",
+      "label": "Hierarchy level",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

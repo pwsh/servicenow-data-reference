@@ -1,0 +1,80 @@
+{
+  "table": "sys_metadata",
+  "label": "Application File",
+  "extends": null,
+  "group": "platform",
+  "source": "instance",
+  "description": "Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its columns are inherited by every subclass.",
+  "display_field": null,
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "sys_name",
+      "label": "Display name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "sys_package",
+      "label": "Package",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_package",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "sys_policy",
+      "label": "Protection policy",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "read",
+          "label": "Read-only"
+        },
+        {
+          "value": "protected",
+          "label": "Protected"
+        }
+      ]
+    },
+    {
+      "name": "sys_scope",
+      "label": "Application",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_scope",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "sys_update_name",
+      "label": "Update name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 250
+    }
+  ]
+}

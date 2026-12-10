@@ -1,6 +1,6 @@
 {
  "table": "task_cmdb_ci_business_app",
- "label": "Task Business Application",
+ "label": "Impacted Business Applications",
  "release": "brazil",
  "extends": null,
  "ancestors": [],
@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "business_application",
  "group": "task-link",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "task",
    "label": "Task",
    "type": "reference",
    "reference": "task",
+   "max_length": 32,
    "defined_on": "task_cmdb_ci_business_app",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The task.",
    "sources": [
@@ -27,10 +31,21 @@
    "label": "Business application",
    "type": "reference",
    "reference": "cmdb_ci_business_app",
+   "max_length": 32,
    "defined_on": "task_cmdb_ci_business_app",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The linked business application."
+  },
+  {
+   "name": "manually_added",
+   "label": "Manually added",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_cmdb_ci_business_app",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

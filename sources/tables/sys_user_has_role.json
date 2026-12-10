@@ -41,11 +41,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Holder of the role.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "role",
@@ -54,11 +56,13 @@
       "choice": false,
       "reference": "sys_user_role",
       "description": "The role held.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/user.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "inherited",
@@ -67,24 +71,28 @@
       "choice": false,
       "reference": null,
       "description": "True if the grant comes from a group or containing role.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "granted_by",
       "label": "Granted by",
       "type": "reference",
       "choice": false,
-      "reference": "sys_user",
+      "reference": "sys_user_group",
       "description": "User who directly granted the role.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "state",
@@ -93,11 +101,67 @@
       "choice": true,
       "reference": null,
       "description": "Grant state; used for time-limited roles.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "pending_approval",
+          "label": "Pending approval"
+        }
+      ]
+    },
+    {
+      "name": "included_in_role",
+      "label": "Included in role",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_has_role",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "included_in_role_instance",
+      "label": "Included in role instance",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_role_contains",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "inh_count",
+      "label": "Inheritance Count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "inh_map",
+      "label": "Inheritance Map",
+      "type": "glide_action_list",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

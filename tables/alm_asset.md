@@ -27,70 +27,82 @@ sources:
 
 - Table name: `alm_asset`  |  Label: Asset  |  Release: Brazil
 - Class chain: `alm_asset`
-- Display field: `display_name` (reference fields pointing here show this value) — inferred
+- Display field: `display_name` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `alm_hardware`
+- Subclasses (in this reference): `alm_hardware`, `alm_license`
 
 ## Columns defined on `alm_asset`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `asset_tag` | Asset tag | string |  | documented | Organisation tag used to track the asset. |
-| `display_name` | Display name | string |  | documented | Auto-generated from asset tag and model. |
-| `serial_number` | Serial number | string |  | documented | Serial number; empty when quantity > 1. |
-| `model` | Model | reference | `cmdb_model` | documented | Product model. |
-| `model_category` | Model category | reference | `cmdb_model_category` | documented | Grouping that decides asset/CI class mapping. |
-| `ci` | Configuration item | reference | `cmdb_ci` | documented | The linked CI. |
-| `quantity` | Quantity | integer |  | documented | Number of items represented; >1 means group-managed. |
-| `install_status` | State | integer (choice) |  | documented | Asset state; column name install_status, label State. Third-party listing types it as integer choice. Choice labels per docs: Build, On order, In stock, In transit, In use, In maintenance, Retired, Missing. Stored values not documented. |
-| `substatus` | Substate | string (choice) |  | documented | Substate; options depend on state (Retired has Disposed, Sold, Donated, Vendor credit). |
-| `assigned_to` | Assigned to | reference | `sys_user` | documented | User who uses the item; shown for In use and cleared on moving to On order/In stock/In transit. |
-| `owned_by` | Owned by | reference | `sys_user` | documented | Financial owner. |
-| `managed_by` | Managed by | reference | `sys_user` | documented | Person who maintains the asset. |
-| `supported_by` | Supported by | reference | `sys_user` | documented | Person managing support/contract. |
-| `support_group` | Support group | reference | `sys_user_group` | documented | Group supporting the asset. |
-| `company` | Company | reference | `core_company` | documented | Owning company. |
-| `department` | Department | reference | `cmn_department` | documented | Owning department. |
-| `location` | Location | reference | `cmn_location` | documented | Current physical location (place, floor, building or campus). |
-| `stockroom` | Stockroom | reference | `alm_stockroom` | documented | Stockroom holding the asset when in stock or build. |
-| `cost_center` | Cost center | reference | `cmn_cost_center` | documented | Cost center financially responsible; synced with the CI. |
-| `cost` | Cost | currency |  | documented | Purchase price. |
-| `gl_account` | GL account | string |  | documented | General ledger account. |
-| `po_number` | PO number | string |  | documented | Purchase order number. |
-| `invoice_number` | Invoice number | string |  | documented | Invoice number. |
-| `vendor` | Vendor | reference | `core_company` | documented | Vendor the asset was bought from. |
-| `request_line` | Request line | reference | `sc_req_item` | documented | Requested item the asset came from. |
-| `acquisition_method` | Acquisition method | string (choice) |  | documented | How acquired; base choices Purchase, Lease, Rental, Bring Your Own Asset, Loan (EAM adds RMA Replacement). Choice labels per docs: Purchase, Lease, Rental, Loan. Stored values not documented. |
-| `expenditure_type` | Expenditure type | string (choice) |  | documented | Capex or Opex. |
-| `purchase_date` | Purchased | glide_date |  | documented | Purchase date. |
-| `order_date` | Ordered | glide_date_time |  | documented | Date ordered. |
-| `delivery_date` | Delivery date | glide_date_time |  | documented | Delivery date. |
-| `install_date` | Installed | glide_date_time |  | documented | Install date. |
-| `assigned` | Assigned | glide_date_time |  | documented | When assigned to a user. |
-| `warranty_expiration` | Warranty expiration | glide_date |  | documented | Warranty end date. |
-| `depreciation` | Depreciation | reference | `cmn_depreciation` | documented | Depreciation method (declining balance or straight line in base). |
-| `salvage_value` | Salvage value | currency |  | documented | Estimated end-of-life value. |
-| `depreciated_amount` | Depreciated amount | currency |  | documented | Amount depreciated. |
-| `residual` | Residual value | currency |  | documented | Residual value. |
-| `residual_date` | Residual date | glide_date |  | documented | Date residual value computed. |
-| `retirement_date` | Scheduled retirement | glide_date |  | documented | Scheduled retirement date. |
-| `retired` | Retired date | glide_date |  | documented | Actual retirement date. |
-| `disposal_reason` | Disposal reason | string |  | documented | Why retired. |
-| `resale_price` | Resale price | currency |  | documented | Value on retirement. |
-| `beneficiary` | Beneficiary | string |  | documented | Receiver of the asset on retirement. |
-| `parent` | Parent | reference | `alm_asset` | documented | Parent asset; child assignment/state then follow the parent. |
-| `reserved_for` | Reserved for | reference | `sys_user` | documented | User the asset is reserved for. |
-| `pre_allocated` | Pre-allocated | boolean |  | documented | Pre-allocated (quantity-based) asset. |
-| `lease_id` | Lease ID | string |  | documented | Lease contract id. |
-| `justification` | Justification | string |  | documented | Justification. |
-| `comments` | Comments | string |  | documented | Comments. |
-| `work_notes` | Work notes | journal_input |  | documented | Work notes. |
-| `mac_addr` | MAC address | string |  | documented | MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets. |
-| `ot_entity` | OT entity | boolean |  | documented | True when the linked CI is an OT entity; irreversible once set. |
-| `skip_sync` | Skip sync | boolean |  | crosscheck | Suppresses asset/CI sync for the record. |
-| `old_status` | Old status | string |  | crosscheck | Legacy previous status. |
-| `old_substatus` | Old substatus | string |  | crosscheck | Legacy previous substatus. |
+| `asset_tag` | Asset tag | string |  | instance | Organisation tag used to track the asset. |
+| `display_name` | Display name | string |  | instance | Auto-generated from asset tag and model. |
+| `serial_number` | Serial number | string |  | instance | Serial number; empty when quantity > 1. |
+| `model` | Model | reference | `cmdb_model` | instance | Product model. |
+| `model_category` | Model category | reference | `cmdb_model_category` | instance | Grouping that decides asset/CI class mapping. |
+| `ci` | Configuration Item | reference | `cmdb_ci` | instance | The linked CI. |
+| `quantity` | Quantity | integer |  | instance | Number of items represented; >1 means group-managed. |
+| `install_status` | State | integer (choice) |  | instance | Asset state; column name install_status, label State. Third-party listing types it as integer choice. Choice labels per docs: Build, On order, In stock, In transit, In use, In maintenance, Retired, Missing. Stored values not documented. |
+| `substatus` | Substate | string (choice) |  | instance | Substate; options depend on state (Retired has Disposed, Sold, Donated, Vendor credit). |
+| `assigned_to` | Assigned to | reference | `sys_user` | instance | User who uses the item; shown for In use and cleared on moving to On order/In stock/In transit. |
+| `owned_by` | Owned by | reference | `sys_user` | instance | Financial owner. |
+| `managed_by` | Managed by | reference | `sys_user` | instance | Person who maintains the asset. |
+| `supported_by` | Supported by | reference | `sys_user` | instance | Person managing support/contract. |
+| `support_group` | Support group | reference | `sys_user_group` | instance | Group supporting the asset. |
+| `company` | Company | reference | `core_company` | instance | Owning company. |
+| `department` | Department | reference | `cmn_department` | instance | Owning department. |
+| `location` | Location | reference | `cmn_location` | instance | Current physical location (place, floor, building or campus). |
+| `stockroom` | Stockroom | reference | `alm_stockroom` | instance | Stockroom holding the asset when in stock or build. |
+| `cost_center` | Cost center | reference | `cmn_cost_center` | instance | Cost center financially responsible; synced with the CI. |
+| `cost` | Cost | currency |  | instance | Purchase price. |
+| `gl_account` | GL account | string |  | instance | General ledger account. |
+| `po_number` | PO number | string |  | instance | Purchase order number. |
+| `invoice_number` | Invoice number | string |  | instance | Invoice number. |
+| `vendor` | Vendor | reference | `core_company` | instance | Vendor the asset was bought from. |
+| `request_line` | Request line | reference | `sc_req_item` | instance | Requested item the asset came from. |
+| `acquisition_method` | Acquisition method | string (choice) |  | instance | How acquired; base choices Purchase, Lease, Rental, Bring Your Own Asset, Loan (EAM adds RMA Replacement). Choice labels per docs: Purchase, Lease, Rental, Loan. Stored values not documented. |
+| `expenditure_type` | Expenditure type | string (choice) |  | instance | Capex or Opex. |
+| `purchase_date` | Purchased | glide_date |  | instance | Purchase date. |
+| `order_date` | Ordered | glide_date_time |  | instance | Date ordered. |
+| `delivery_date` | Order received | glide_date_time |  | instance | Delivery date. |
+| `install_date` | Installed | glide_date_time |  | instance | Install date. |
+| `assigned` | Assigned | glide_date_time |  | instance | When assigned to a user. |
+| `warranty_expiration` | Warranty expiration | glide_date |  | instance | Warranty end date. |
+| `depreciation` | Depreciation | reference | `cmdb_depreciation` | instance | Depreciation method (declining balance or straight line in base). |
+| `salvage_value` | Salvage value | currency |  | instance | Estimated end-of-life value. |
+| `depreciated_amount` | Depreciated amount | currency |  | instance | Amount depreciated. |
+| `residual` | Residual value | currency |  | instance | Residual value. |
+| `residual_date` | Residual date | glide_date |  | instance | Date residual value computed. |
+| `retirement_date` | Scheduled retirement | glide_date |  | instance | Scheduled retirement date. |
+| `retired` | Retired date | glide_date |  | instance | Actual retirement date. |
+| `disposal_reason` | Disposal reason | string |  | instance | Why retired. |
+| `resale_price` | Resale price | price |  | instance | Value on retirement. |
+| `beneficiary` | Beneficiary | reference | `core_company` | instance | Receiver of the asset on retirement. |
+| `parent` | Parent | reference | `alm_asset` | instance | Parent asset; child assignment/state then follow the parent. |
+| `reserved_for` | Reserved for | reference | `sys_user` | instance | User the asset is reserved for. |
+| `pre_allocated` | Pre-allocated | boolean |  | instance | Pre-allocated (quantity-based) asset. |
+| `lease_id` | Lease contract | string |  | instance | Lease contract id. |
+| `justification` | Justification | string (choice) |  | instance | Justification. |
+| `comments` | Comments | string |  | instance | Comments. |
+| `work_notes` | Work notes | journal_input |  | instance | Work notes. |
+| `mac_addr` | MAC address | string |  | documented, NOT on base instance | MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets. |
+| `ot_entity` | OT entity | boolean |  | documented, NOT on base instance | True when the linked CI is an OT entity; irreversible once set. |
+| `skip_sync` | Skip sync | boolean |  | instance | Suppresses asset/CI sync for the record. |
+| `old_status` | Old status | string |  | instance | Legacy previous status. |
+| `old_substatus` | Old substatus | string |  | instance | Legacy previous substatus. |
+| `active_to` | Active transfer order | boolean |  | instance |  |
+| `asset_function` | Asset function | string (choice) |  | instance |  |
+| `checked_in` | Checked in | glide_date_time |  | instance |  |
+| `checked_out` | Checked out | glide_date_time |  | instance |  |
+| `depreciation_date` | Depreciation effective date | glide_date_time |  | instance |  |
+| `due` | Due | glide_date_time |  | instance |  |
+| `due_in` | Due in | string (choice) |  | instance |  |
+| `life_cycle_stage` | Life Cycle Stage | reference | `life_cycle_stage` | instance |  |
+| `life_cycle_stage_status` | Life Cycle Stage Status | reference | `life_cycle_stage_status` | instance |  |
+| `model_component_id` | Model component | reference | `cmdb_m2m_model_component` | instance |  |
+| `product_instance_id` | Product instance identifier | string |  | instance |  |
+| `resold_value` | Resold value | currency |  | instance |  |
 
 ## Inherited columns available on `alm_asset`
 
@@ -107,6 +119,78 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_mod_count` | integer |  | `(system)` |
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
+
+### Choice values for `alm_asset.install_status`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `2` | On order |
+| `6` | In stock |
+| `9` | In transit |
+| `1` | In use |
+| `10` | Consumed |
+| `3` | In maintenance |
+| `7` | Retired |
+| `8` | Missing |
+| `11` | Build |
+
+### Choice values for `alm_asset.acquisition_method`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `purchase` | Purchase |
+| `lease` | Lease |
+| `rental` | Rental |
+| `loan` | Loan |
+| `daas` | Device as a Service |
+
+### Choice values for `alm_asset.expenditure_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `capex` | Capex |
+| `opex` | Opex |
+
+### Choice values for `alm_asset.justification`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `New employee hire` | New employee hire |
+| `Replace in repair` | Replace in repair |
+| `Replace stolen` | Replace stolen |
+| `Replacement` | Replacement |
+| `Stock replenishment` | Stock replenishment |
+| `Swap` | Swap |
+| `Testing` | Testing |
+| `Upgrade` | Upgrade |
+
+### Choice values for `alm_asset.asset_function`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `primary` | Primary |
+| `secondary` | Secondary |
+| `shared` | Shared |
+
+### Choice values for `alm_asset.due_in`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1 Day` | 1 Day |
+| `1 Hour` | 1 Hour |
+| `1 Week` | 1 Week |
 
 ## Outgoing references from `alm_asset` (resolve these to display values)
 
@@ -127,9 +211,13 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cost_center` | `cmn_cost_center` | `cost_center.name` |
 | `vendor` | `core_company` | `vendor.name` |
 | `request_line` | `sc_req_item` | `request_line.number` |
-| `depreciation` | `cmn_depreciation` | `depreciation.?` |
+| `depreciation` | `cmdb_depreciation` | `depreciation.?` |
+| `beneficiary` | `core_company` | `beneficiary.name` |
 | `parent` | `alm_asset` | `parent.display_name` |
 | `reserved_for` | `sys_user` | `reserved_for.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `model_component_id` | `cmdb_m2m_model_component` | `model_component_id.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `alm_asset` or its parents)
@@ -164,7 +252,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

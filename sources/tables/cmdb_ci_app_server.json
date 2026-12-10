@@ -31,5 +31,17 @@
       "why": "Host"
     }
   ],
-  "columns": []
+  "columns": [
+    {
+      "name": "container",
+      "label": "Container",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    }
+  ]
 }

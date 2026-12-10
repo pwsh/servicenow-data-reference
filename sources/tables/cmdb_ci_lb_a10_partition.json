@@ -10,7 +10,8 @@
     "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
   ],
   "notes": [
-    "Parent not documented; modelled under cmdb_ci. Types inferred from descriptions."
+    "Parent not documented; modelled under cmdb_ci. Types inferred from descriptions.",
+    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
   ],
   "related_tables": [],
   "columns": [
@@ -66,5 +67,6 @@
       ],
       "name_basis": "docs"
     }
-  ]
+  ],
+  "instance_status": "absent"
 }

@@ -5,7 +5,7 @@
   "group": "task",
   "description": "A unit of work under one problem, either a Root Cause Analysis task or a General task, assigned to subject matter experts.",
   "display_field": "number",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
     "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-problem-task.html",
@@ -32,17 +32,19 @@
   "columns": [
     {
       "name": "problem",
-      "label": "Source problem",
+      "label": "Problem",
       "type": "reference",
       "choice": false,
       "reference": "problem",
       "description": "Parent problem the task investigates.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-mgmt-properties.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "problem_task_type",
@@ -52,21 +54,27 @@
       "reference": null,
       "choices": [
         {
-          "value": "root_cause_analysis",
+          "value": "general",
+          "label": "General"
+        },
+        {
+          "value": "rca",
           "label": "Root Cause Analysis"
         },
         {
-          "value": "general",
-          "label": "General"
+          "value": "model",
+          "label": "Model"
         }
       ],
       "description": "Root Cause Analysis versus General task.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-problem-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "state",
@@ -90,39 +98,17 @@
         {
           "value": "157",
           "label": "Closed"
-        },
-        {
-          "value": "-5",
-          "label": "Pending (legacy)"
-        },
-        {
-          "value": "1",
-          "label": "Open (legacy)"
-        },
-        {
-          "value": "2",
-          "label": "Work in Progress (legacy)"
-        },
-        {
-          "value": "3",
-          "label": "Closed Complete (legacy)"
-        },
-        {
-          "value": "4",
-          "label": "Closed Incomplete (legacy)"
-        },
-        {
-          "value": "7",
-          "label": "Closed Skipped (legacy)"
         }
       ],
       "description": "Task lifecycle state; overrides task.state. 151, 154, 157 documented; legacy values from the migration mapping.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-task-state.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "close_code",
@@ -141,11 +127,13 @@
         }
       ],
       "description": "Whether the task was completed or canceled (new state model).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cause_code",
@@ -154,37 +142,69 @@
       "choice": true,
       "reference": null,
       "description": "Cause category such as environmental disaster, hardware issue, people/process/documentation.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "environmental disaster",
+          "label": "Environmental disaster"
+        },
+        {
+          "value": "hardware issue",
+          "label": "Hardware issue"
+        },
+        {
+          "value": "people process documentation",
+          "label": "People / Process / Documentation"
+        },
+        {
+          "value": "software issue",
+          "label": "Software issue"
+        },
+        {
+          "value": "vendor issue",
+          "label": "Vendor issue"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
     },
     {
       "name": "workaround",
       "label": "Workaround",
-      "type": "string",
+      "type": "html",
       "choice": false,
       "reference": null,
       "description": "Workaround found (Root Cause Analysis tasks only).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 65536,
+      "doc_confidence": "documented"
     },
     {
       "name": "fix_notes",
       "label": "Proposed fix notes",
-      "type": "string",
+      "type": "html",
       "choice": false,
       "reference": null,
       "description": "Proposed fix (Root Cause Analysis tasks only).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 65536,
+      "doc_confidence": "documented"
     },
     {
       "name": "completed_by",
@@ -197,7 +217,8 @@
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
     },
     {
       "name": "completed_at",
@@ -210,7 +231,107 @@
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-task-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
+    },
+    {
+      "name": "cause_notes",
+      "label": "Cause notes",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65536
+    },
+    {
+      "name": "other_reason",
+      "label": "Other reason",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "prb_task_model",
+      "label": "Model",
+      "type": "reference",
+      "choice": false,
+      "reference": "prb_task_model",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "reopen_count",
+      "label": "Reopen count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "reopened_at",
+      "label": "Last reopened at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "reopened_by",
+      "label": "Last reopened by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "started_at",
+      "label": "Started at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "started_by",
+      "label": "Started by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

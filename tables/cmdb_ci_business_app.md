@@ -2,7 +2,7 @@
 table: cmdb_ci_business_app
 label: "Business Application"
 extends: cmdb_ci
-ancestors: [cmdb_ci]
+ancestors: [cmdb_ci, cmdb]
 group: cmdb-app
 display_field: name
 release: brazil
@@ -19,7 +19,7 @@ sources:
 **TL;DR:** CSDM Business Application: a logical, business-level view of software across all its environments (dev, test, prod), used for portfolio, cost and lifecycle management.
 
 - Table name: `cmdb_ci_business_app`  |  Label: Business Application  |  Release: Brazil
-- Class chain: `cmdb_ci_business_app` → `cmdb_ci`
+- Class chain: `cmdb_ci_business_app` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — documented
 - Primary key: `sys_id` (32-char GUID).
 
@@ -27,23 +27,43 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `business_unit` | Business unit | reference | `business_unit` | inferred (name inferred) | Business unit associated with the application. |
-| `department` | Department | reference | `cmn_department` | inferred (name inferred) | Owning department. |
-| `vendor` | Vendor | reference | `core_company` | inferred (name inferred) | Vendor of the application. |
-| `number` | Number | string |  | inferred (name inferred) | Auto-generated identification number. |
-| `business_process` | Business process | string |  | inferred (name inferred) | Business process the application supports. |
-| `install_type` | Install type | string |  | inferred (name inferred) | Hosting type: on premise, cloud, hybrid or third party hosted. |
-| `architecture` | Architecture type | string |  | inferred (name inferred) | Architecture such as client server, n-tier, web-based. |
-| `application_type` | Application type | string |  | inferred (name inferred) | Homegrown, COTS or SaaS. |
-| `platform_host` | Platform host | reference | `cmdb_ci_business_app` | inferred (name inferred) | Host for platform applications. |
-| `user_base` | User base | integer |  | inferred (name inferred) | Number of users. |
-| `active_user_count` | Active user count | integer |  | inferred (name inferred) | Active users out of the user base. |
-| `technology_stack` | Technology stack | string |  | inferred (name inferred) | Technology stack the application is built on. |
-| `application_category` | Application category | string |  | inferred (name inferred) | Purpose or function category for rationalization. |
-| `application_family` | Application family | string |  | inferred (name inferred) | Set of related applications. |
-| `planned_disposition` | Planned disposition | string |  | inferred (name inferred) | Invest, sustain, migrate, retire style decision. |
-| `support_vendor` | Support vendor | reference | `core_company` | inferred (name inferred) | Vendor currently supporting the app. |
-| `contract_end_date` | Contract end date | glide_date |  | inferred (name inferred) | Expiry of subscription or support contract. |
+| `business_unit` | Business Unit | reference | `business_unit` | instance | Business unit associated with the application. |
+| `department` | Department | reference | `cmn_department` | instance | Owning department. |
+| `vendor` | Vendor | reference | `core_company` | instance | Vendor of the application. |
+| `number` | Number | string |  | instance | Auto-generated identification number. |
+| `apm_business_process` | Business process | reference | `cmdb_ci_business_process` | instance | Business process the application supports. (Docs/older name: `business_process`.) |
+| `install_type` | Install type | string (choice) |  | instance | Hosting type: on premise, cloud, hybrid or third party hosted. |
+| `architecture_type` | Architecture type | string (choice) |  | instance | Architecture such as client server, n-tier, web-based. (Docs/older name: `architecture`.) |
+| `application_type` | Application type | string (choice) |  | instance | Homegrown, COTS or SaaS. |
+| `platform_host` | Platform Host | reference | `cmdb_ci_business_app` | instance | Host for platform applications. |
+| `user_base` | User base | string (choice) |  | instance | Number of users. |
+| `active_user_count` | Active user count | integer |  | instance | Active users out of the user base. |
+| `technology_stack` | Technology stack | string (choice) |  | instance | Technology stack the application is built on. |
+| `application_category` | Application category | string |  | inferred, NOT on base instance (name inferred) | Purpose or function category for rationalization. |
+| `application_family` | Application family | string |  | inferred, NOT on base instance (name inferred) | Set of related applications. |
+| `planned_disposition` | Planned disposition | string |  | inferred, NOT on base instance (name inferred) | Invest, sustain, migrate, retire style decision. |
+| `support_vendor` | Support vendor | reference | `core_company` | instance | Vendor currently supporting the app. |
+| `contract_end_date` | Contract end date | glide_date |  | instance | Expiry of subscription or support contract. |
+| `active` | Active | boolean |  | instance |  |
+| `age_in_month` | Age in months | string |  | instance |  |
+| `application_manager` | Application portfolio manager | reference | `sys_user` | instance |  |
+| `appraisal_fiscal_type` | Score trend frequency | string (choice) |  | instance |  |
+| `audience_type` | Audience type | string (choice) |  | instance |  |
+| `business_criticality` | Business criticality | string (choice) |  | instance |  |
+| `certified` | Certified | boolean |  | instance |  |
+| `cmdb_software_product_model` | Software model | reference | `cmdb_software_product_model` | instance |  |
+| `currency` | Currency | string (choice) |  | instance |  |
+| `data_classification` | Data classification | string (choice) |  | instance |  |
+| `emergency_tier` | Emergency tier | string (choice) |  | instance |  |
+| `it_application_owner` | IT Application owner | reference | `sys_user` | instance |  |
+| `last_change_date` | Last change applied date | glide_date |  | instance |  |
+| `next_assessment_date` | Next assessment date | glide_date |  | instance |  |
+| `organization_unit_count` | Organization unit count | integer |  | instance |  |
+| `platform` | Platform | string (choice) |  | instance |  |
+| `product_support_status` | Product support status | string (choice) |  | instance |  |
+| `software_license` | License | reference | `alm_license` | instance |  |
+| `url` | Application URL | url |  | instance |  |
+| `work_notes` | Work notes | journal_input |  | instance |  |
 
 ## Inherited columns available on `cmdb_ci_business_app`
 
@@ -96,7 +116,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_date` | glide_date_time |  | `cmdb_ci` |
 | `purchase_date` | glide_date |  | `cmdb_ci` |
 | `warranty_expiration` | glide_date |  | `cmdb_ci` |
-| `cost` | currency |  | `cmdb_ci` |
+| `cost` | float |  | `cmdb_ci` |
 | `cost_cc` | string |  | `cmdb_ci` |
 | `gl_account` | string |  | `cmdb_ci` |
 | `po_number` | string |  | `cmdb_ci` |
@@ -109,6 +129,16 @@ These come from parent classes (or are platform system fields) and can be querie
 | `skip_sync` | boolean |  | `cmdb_ci` |
 | `unverified` | boolean |  | `cmdb_ci` |
 | `duplicate_of` | reference | `cmdb_ci` | `cmdb_ci` |
+| `attestation_score` | integer |  | `cmdb_ci` |
+| `attestation_status` | string |  | `cmdb_ci` |
+| `attested` | boolean |  | `cmdb_ci` |
+| `attested_by` | reference | `sys_user` | `cmdb_ci` |
+| `attested_date` | glide_date_time |  | `cmdb_ci` |
+| `environment` | string |  | `cmdb_ci` |
+| `life_cycle_stage` | reference | `life_cycle_stage` | `cmdb_ci` |
+| `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
+| `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
+| `product_instance_id` | string |  | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -119,6 +149,164 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `cmdb_ci_business_app.install_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `on_premise` | On Premise |
+| `cloud` | Cloud |
+| `hybrid` | Hybrid |
+| `third_party_hosted` | Third Party Hosted |
+
+### Choice values for `cmdb_ci_business_app.architecture_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `client_server` | Client Server |
+| `n_tier` | N-Tier |
+| `web` | Web Based |
+| `other` | Other |
+| `platform_host` | Platform Host |
+| `platform_application` | Platform Application |
+
+### Choice values for `cmdb_ci_business_app.application_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `cots` | COTS |
+| `euc` | End-user computing (EUC) |
+| `homegrown` | Homegrown |
+| `saas` | SaaS |
+
+### Choice values for `cmdb_ci_business_app.user_base`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `49` | 0-49 |
+| `99` | 50-99 |
+| `499` | 100-499 |
+| `999` | 500-999 |
+| `1000` | 1000+ |
+
+### Choice values for `cmdb_ci_business_app.technology_stack`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `.net` | .net |
+| `Apex` | Apex |
+| `Cobol` | Cobol |
+| `java` | Java |
+| `Netweaver` | Netweaver |
+| `open_source` | Open Source |
+| `plsql` | PL/SQL |
+| `SQL` | SQL |
+| `lamp` | LAMP |
+| `mean` | MEAN |
+| `mern` | MERN |
+| `mevn` | MEVN |
+| `ruby` | Ruby on Rails |
+| `python` | Python |
+| `serverless` | Serverless |
+| `flutter` | Flutter |
+
+### Choice values for `cmdb_ci_business_app.appraisal_fiscal_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `month` | Month |
+| `445period` | Period |
+| `quadweek` | Period |
+| `445quarter` | Quarter |
+| `quarter` | Quarter |
+| `week` | Week |
+| `year` | Year |
+
+### Choice values for `cmdb_ci_business_app.audience_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `b2b` | Business to Business |
+| `b2c` | Business to Consumer |
+| `b2g` | Business to Government |
+| `c2c` | Consumer to Consumer |
+| `d2d` | Department to Department |
+
+### Choice values for `cmdb_ci_business_app.business_criticality`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `high` | High |
+| `medium` | Medium |
+| `low` | Low |
+
+### Choice values for `cmdb_ci_business_app.currency`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `current` | Current |
+| `one_version_behind` | 1 Version behind |
+| `one_two_versions_behind` | 1-2 Versions behind |
+| `two_versions_behind` | 2 Versions behind |
+| `three_plus_versions_behind` | 3+ Versions behind |
+
+### Choice values for `cmdb_ci_business_app.data_classification`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `confidential` | Confidential |
+| `highly_sensitive` | Highly Sensitive |
+| `internal` | Internal |
+| `public` | Public |
+
+### Choice values for `cmdb_ci_business_app.emergency_tier`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `business_critical` | Business critical |
+| `mission_critical` | Mission critical |
+| `non_critical` | Non critical |
+
+### Choice values for `cmdb_ci_business_app.platform`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `android` | Android |
+| `as400` | AS400 |
+| `aws` | AWS |
+| `ios` | iOS |
+| `mainframe` | Mainframe |
+| `microsoft_azure` | Microsoft Azure |
+| `unix` | Unix |
+| `windows` | Windows |
+| `sap` | SAP |
+| `oracle` | Oracle |
+| `servicenow` | ServiceNow |
+| `google` | Google Cloud Platform |
+
 ## Outgoing references from `cmdb_ci_business_app` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -126,8 +314,13 @@ These come from parent classes (or are platform system fields) and can be querie
 | `business_unit` | `business_unit` | `business_unit.name` |
 | `department` | `cmn_department` | `department.name` |
 | `vendor` | `core_company` | `vendor.name` |
+| `apm_business_process` | `cmdb_ci_business_process` | `apm_business_process.name` |
 | `platform_host` | `cmdb_ci_business_app` | `platform_host.name` |
 | `support_vendor` | `core_company` | `support_vendor.name` |
+| `application_manager` | `sys_user` | `application_manager.name` |
+| `cmdb_software_product_model` | `cmdb_software_product_model` | `cmdb_software_product_model.display_name` |
+| `it_application_owner` | `sys_user` | `it_application_owner.name` |
+| `software_license` | `alm_license` | `software_license.display_name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `company` | `core_company` | `company.name` |
@@ -144,6 +337,10 @@ These come from parent classes (or are platform system fields) and can be querie
 | `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
+| `attested_by` | `sys_user` | `attested_by.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_business_app` or its parents)
@@ -154,14 +351,23 @@ These come from parent classes (or are platform system fields) and can be querie
 | `task_cmdb_ci_business_app` | `business_application` | `cmdb_ci_business_app` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |
 | `task_ci` | `swapped_ci` | `cmdb_ci` |
+| `task_cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci` |
 
 ## Related tables and join paths
 
@@ -180,7 +386,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

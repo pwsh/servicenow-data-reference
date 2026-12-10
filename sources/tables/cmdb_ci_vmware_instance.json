@@ -22,6 +22,95 @@
       "why": "Host"
     }
   ],
-  "columns": [],
+  "columns": [
+    {
+      "name": "bios_uuid",
+      "label": "BIOS UUID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "guest_id",
+      "label": "Guest ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "guest_reconciled",
+      "label": "Guest Reconciled",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "image_path",
+      "label": "Image path",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "vcenter_ref",
+      "label": "vCenter Reference",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_vcenter",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "vcenter_uuid",
+      "label": "vCenter Instance UUID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "vm_instance_uuid",
+      "label": "VM Instance UUID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ],
   "identification": "IRE uses the vCenter managed-object (MoRef) id as key identifier; the column name is not given in the docs."
 }

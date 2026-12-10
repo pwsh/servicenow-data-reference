@@ -35,38 +35,44 @@
   "columns": [
     {
       "name": "name",
-      "label": "Table name",
-      "type": "table_name",
+      "label": "Name",
+      "type": "short_table_name",
       "reference": null,
       "description": "Name of the table of the record the entry belongs to (e.g. incident).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "element_id",
       "label": "Element ID",
-      "type": "GUID",
+      "type": "char",
       "reference": null,
       "description": "sys_id of the record the entry belongs to. A plain string key, not a reference field.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/api-reference/web-services/retrieving-journal-entries.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "element",
       "label": "Element",
-      "type": "string",
+      "type": "short_field_name",
       "reference": null,
       "description": "Journal column the entry belongs to, e.g. work_notes or comments.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/api-reference/web-services/retrieving-journal-entries.html",
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_JournalFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "value",
@@ -74,9 +80,11 @@
       "type": "string",
       "reference": null,
       "description": "The entry text.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 8000,
+      "doc_confidence": "inferred"
     }
   ]
 }

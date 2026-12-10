@@ -17,18 +17,19 @@ sources:
 
 - Table name: `business_unit`  |  Label: Business Unit  |  Release: Brazil
 - Class chain: `business_unit`
-- Display field: `name` (reference fields pointing here show this value) — inferred
+- Display field: `name` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `business_unit`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | documented (name inferred) | Business unit name. |
-| `company` | Company | reference | `core_company` | documented (name inferred) | Related company. |
-| `bu_head` | Business unit head | reference | `sys_user` | documented (name inferred) | Person heading the unit. |
-| `description` | Description | string |  | documented (name inferred) | Description. |
-| `parent` | Parent | reference | `business_unit` | documented (name inferred) | Parent business unit. |
+| `name` | Name | string |  | instance | Business unit name. |
+| `company` | Company | reference | `core_company` | instance | Related company. |
+| `bu_head` | Business Unit Head | reference | `sys_user` | instance | Person heading the unit. |
+| `description` | Description | wide_text |  | instance | Description. |
+| `parent` | Parent | reference | `business_unit` | instance | Parent business unit. |
+| `hierarchy_level` | Hierarchy level | integer |  | instance |  |
 
 ## Inherited columns available on `business_unit`
 
@@ -60,7 +61,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | From table | Column | Points at |
 |---|---|---|
 | `business_unit` | `parent` | `business_unit` |
+| `cmdb_ci` | `business_unit` | `business_unit` |
 | `cmdb_ci_business_app` | `business_unit` | `business_unit` |
+| `cmn_department` | `business_unit` | `business_unit` |
 
 ## Related tables and join paths
 
@@ -74,7 +77,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

@@ -1,0 +1,59 @@
+{
+  "table": "cmdb_ci_vcenter",
+  "label": "VMware vCenter Instance",
+  "extends": "cmdb_ci_appl",
+  "group": "cmdb-app",
+  "source": "instance",
+  "description": "Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "api_version",
+      "label": "API version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "fullname",
+      "label": "Full name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "instance_uuid",
+      "label": "Instance UUID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "url",
+      "label": "URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    }
+  ]
+}

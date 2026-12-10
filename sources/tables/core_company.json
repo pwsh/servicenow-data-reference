@@ -39,12 +39,14 @@
       "choice": false,
       "reference": null,
       "description": "Company name; display value.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 80,
+      "doc_confidence": "documented"
     },
     {
       "name": "parent",
@@ -53,11 +55,13 @@
       "choice": false,
       "reference": "core_company",
       "description": "Parent company.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "vendor",
@@ -66,12 +70,14 @@
       "choice": false,
       "reference": null,
       "description": "True if the company is a vendor.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "manufacturer",
@@ -80,12 +86,14 @@
       "choice": false,
       "reference": null,
       "description": "True if the company is a manufacturer.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "customer",
@@ -94,11 +102,13 @@
       "choice": false,
       "reference": null,
       "description": "True if the company is a customer.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "stock_symbol",
@@ -107,12 +117,14 @@
       "choice": false,
       "reference": null,
       "description": "Ticker symbol.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "stock_price",
@@ -121,54 +133,62 @@
       "choice": false,
       "reference": null,
       "description": "Current stock price.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "phone",
       "label": "Phone",
-      "type": "phone_number_e164",
+      "type": "ph_number",
       "choice": false,
       "reference": null,
       "description": "Company phone.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "fax_phone",
       "label": "Fax phone",
-      "type": "phone_number_e164",
+      "type": "ph_number",
       "choice": false,
       "reference": null,
       "description": "Company fax.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "street",
       "label": "Street",
-      "type": "string",
+      "type": "multi_two_lines",
       "choice": false,
       "reference": null,
       "description": "Street address.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "city",
@@ -177,12 +197,14 @@
       "choice": false,
       "reference": null,
       "description": "City.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 50,
+      "doc_confidence": "documented"
     },
     {
       "name": "state",
@@ -191,12 +213,14 @@
       "choice": false,
       "reference": null,
       "description": "State or province.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "zip",
@@ -205,12 +229,14 @@
       "choice": false,
       "reference": null,
       "description": "Postal code.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "country",
@@ -219,11 +245,13 @@
       "choice": false,
       "reference": null,
       "description": "Country.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "notes",
@@ -232,12 +260,14 @@
       "choice": false,
       "reference": null,
       "description": "Free-text notes.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "latitude",
@@ -246,12 +276,14 @@
       "choice": false,
       "reference": null,
       "description": "Latitude (optional field, filled by a geocoding rule).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "longitude",
@@ -260,12 +292,14 @@
       "choice": false,
       "reference": null,
       "description": "Longitude (optional field).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "website",
@@ -274,11 +308,13 @@
       "choice": false,
       "reference": null,
       "description": "Web site.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 1024,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "contact",
@@ -287,11 +323,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Primary contact person.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "publicly_traded",
@@ -300,11 +338,13 @@
       "choice": false,
       "reference": null,
       "description": "Whether the company is listed.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "num_employees",
@@ -313,11 +353,211 @@
       "choice": false,
       "reference": null,
       "description": "Employee count.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
+    },
+    {
+      "name": "apple_icon",
+      "label": "Apple icon",
+      "type": "user_image",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "banner_image",
+      "label": "Banner image",
+      "type": "user_image",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "banner_image_light",
+      "label": "UI16 Banner Image",
+      "type": "user_image",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "banner_text",
+      "label": "Banner text",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "coordinates_retrieved_on",
+      "label": "Coordinates retrieved on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "discount",
+      "label": "Discount",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "fiscal_year",
+      "label": "Fiscal year",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "lat_long_error",
+      "label": "Lat long error",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "market_cap",
+      "label": "Market cap",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20
+    },
+    {
+      "name": "primary",
+      "label": "Primary",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "profits",
+      "label": "Profits",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20
+    },
+    {
+      "name": "rank_tier",
+      "label": "Rank tier",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "strategic",
+          "label": "Strategic Partner"
+        },
+        {
+          "value": "valued",
+          "label": "Valued Partner"
+        },
+        {
+          "value": "tactical",
+          "label": "Tactical Supplier"
+        },
+        {
+          "value": "blacklist",
+          "label": "Excluded Supplier"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "revenue_per_year",
+      "label": "Revenue per year",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20
+    },
+    {
+      "name": "theme",
+      "label": "Theme",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_ui_theme",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "vendor_manager",
+      "label": "Vendor manager",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "vendor_type",
+      "label": "Vendor type",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "vendor_type",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024
     }
   ]
 }

@@ -5,7 +5,7 @@
   "group": "task",
   "description": "One SLA instance attached to a task; each task can have several. Use it to report on timers and breaches of incidents, requested items, catalog tasks and other tasks.",
   "display_field": "sla",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
     "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html",
@@ -42,22 +42,26 @@
       "choice": false,
       "reference": "task",
       "description": "Task the SLA is attached to.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "sla",
-      "label": "SLA",
+      "label": "SLA definition",
       "type": "reference",
       "choice": false,
       "reference": "contract_sla",
       "description": "SLA definition being tracked.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "stage",
@@ -70,29 +74,35 @@
           "label": "In progress"
         },
         {
-          "value": "paused",
-          "label": "Paused"
+          "value": "achieved",
+          "label": "Achieved"
         },
         {
-          "value": "completed",
-          "label": "Completed"
+          "value": "breached",
+          "label": "Breached"
         },
         {
           "value": "cancelled",
           "label": "Cancelled"
         },
         {
-          "value": "breached",
-          "label": "Breached (2010 engine/compatibility only)"
+          "value": "paused",
+          "label": "Paused"
+        },
+        {
+          "value": "completed",
+          "label": "Completed"
         }
       ],
       "reference": null,
       "description": "Where the SLA is in its life.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "has_breached",
@@ -101,11 +111,13 @@
       "choice": false,
       "reference": null,
       "description": "True if the SLA has breached.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "start_time",
@@ -114,11 +126,13 @@
       "choice": false,
       "reference": null,
       "description": "When the SLA started.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "end_time",
@@ -127,11 +141,13 @@
       "choice": false,
       "reference": null,
       "description": "When the SLA ended.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "planned_end_time",
@@ -140,12 +156,14 @@
       "choice": false,
       "reference": null,
       "description": "When the SLA will breach (planned end time), pause-adjusted.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "original_breach_time",
@@ -154,11 +172,13 @@
       "choice": false,
       "reference": null,
       "description": "Breach time computed at first attachment.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "duration",
@@ -167,24 +187,28 @@
       "choice": false,
       "reference": null,
       "description": "Elapsed time excluding pauses.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "percentage",
       "label": "Actual elapsed percentage",
-      "type": "decimal",
+      "type": "percent_complete",
       "choice": false,
       "reference": null,
       "description": "Percent of the SLA used.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 15,
+      "doc_confidence": "documented"
     },
     {
       "name": "time_left",
@@ -193,11 +217,13 @@
       "choice": false,
       "reference": null,
       "description": "Time until breach.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "business_duration",
@@ -206,25 +232,29 @@
       "choice": false,
       "reference": null,
       "description": "Elapsed time within the schedule.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html",
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_LegacySLAFields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "business_percentage",
       "label": "Business elapsed percentage",
-      "type": "decimal",
+      "type": "percent_complete",
       "choice": false,
       "reference": null,
       "description": "Percent used within the schedule.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 15,
+      "doc_confidence": "documented"
     },
     {
       "name": "business_time_left",
@@ -233,11 +263,79 @@
       "choice": false,
       "reference": null,
       "description": "Schedule time remaining until breach.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "business_pause_duration",
+      "label": "Business pause duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "pause_duration",
+      "label": "Pause duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "pause_time",
+      "label": "Pause time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "schedule",
+      "label": "Schedule",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_schedule",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "timezone",
+      "label": "Timezone",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

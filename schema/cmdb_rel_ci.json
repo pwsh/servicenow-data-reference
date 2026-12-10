@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "type",
  "group": "cmdb-rel",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "parent",
    "label": "Parent",
    "type": "reference",
    "reference": "cmdb_ci",
+   "max_length": 32,
    "defined_on": "cmdb_rel_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Parent CI of the relationship.",
    "sources": [
@@ -27,8 +31,10 @@
    "label": "Child",
    "type": "reference",
    "reference": "cmdb_ci",
+   "max_length": 32,
    "defined_on": "cmdb_rel_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Child CI of the relationship.",
    "sources": [
@@ -40,8 +46,10 @@
    "label": "Type",
    "type": "reference",
    "reference": "cmdb_rel_type",
+   "max_length": 32,
    "defined_on": "cmdb_rel_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Relationship type record.",
    "sources": [
@@ -52,17 +60,40 @@
    "name": "connection_strength",
    "label": "Connection strength",
    "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "always",
+     "label": "Always"
+    },
+    {
+     "value": "cluster",
+     "label": "Cluster"
+    },
+    {
+     "value": "infrequent",
+     "label": "Infrequent"
+    },
+    {
+     "value": "occasional",
+     "label": "Occasional"
+    }
+   ],
    "defined_on": "cmdb_rel_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Strength of the connection (used in impact calculation)."
   },
   {
    "name": "percent_outage",
    "label": "Percent outage",
-   "type": "string",
+   "type": "integer",
+   "max_length": 40,
    "defined_on": "cmdb_rel_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Share of outage propagated to the parent (used in impact calculation)."
   },
@@ -70,8 +101,10 @@
    "name": "port",
    "label": "Port",
    "type": "integer",
+   "max_length": 40,
    "defined_on": "cmdb_rel_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Port used by the connection, when applicable."
   },

@@ -1,6 +1,6 @@
 ---
 table: task_ci
-label: "Task CI"
+label: "CIs Affected"
 extends: null
 ancestors: []
 group: task-link
@@ -15,11 +15,11 @@ sources:
   - https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html
 ---
 
-# Task CI [`task_ci`]
+# CIs Affected [`task_ci`]
 
 **TL;DR:** Many-to-many link between a task (incident, change request, problem, etc.) and an affected configuration item. Backs the Affected CIs related list.
 
-- Table name: `task_ci`  |  Label: Task CI  |  Release: Brazil
+- Table name: `task_ci`  |  Label: CIs Affected  |  Release: Brazil
 - Class chain: `task_ci`
 - Display field: `ci_item` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
@@ -28,11 +28,15 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `task` | Task | reference | `task` | inferred (name inferred) | The task (incident, change, problem, ...) that the CI is attached to. |
-| `ci_item` | Configuration item | reference | `cmdb_ci` | documented | The affected CI. |
-| `asset_action` | Asset Action | string (choice) |  | inferred (name inferred) | What was done to the CI/asset: no action, update/repair, swap, retire (labels per docs). Needs Hardware Asset Management Professional. |
-| `swapped_ci` | Swapped CI | reference | `cmdb_ci` | inferred (name inferred) | Replacement CI when the asset action is Swap. |
-| `applied` | Applied | boolean |  | inferred (name inferred) | Possible flag that the association was applied; unverified, may not exist. |
+| `task` | Task | reference | `task` | instance | The task (incident, change, problem, ...) that the CI is attached to. |
+| `ci_item` | Configuration Item | reference | `cmdb_ci` | instance | The affected CI. |
+| `asset_action` | Asset Action | string (choice) |  | inferred, NOT on base instance (name inferred) | What was done to the CI/asset: no action, update/repair, swap, retire (labels per docs). Needs Hardware Asset Management Professional. |
+| `swapped_ci` | Swapped CI | reference | `cmdb_ci` | inferred, NOT on base instance (name inferred) | Replacement CI when the asset action is Swap. |
+| `applied` | Applied | boolean |  | instance | Possible flag that the association was applied; unverified, may not exist. |
+| `added_from_dynamic_ci` | Added From Dynamic CI | reference | `cmdb_ci_query_based_service` | instance |  |
+| `applied_date` | Applied date | glide_date_time |  | instance |  |
+| `manual_proposed_change` | Manual proposed change | boolean |  | instance |  |
+| `xml` | XML | string |  | instance |  |
 
 ## Inherited columns available on `task_ci`
 
@@ -52,6 +56,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `task_ci.asset_action`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
 | `` | No action |
@@ -66,6 +72,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `task` | `task` | `task.number` |
 | `ci_item` | `cmdb_ci` | `ci_item.name` |
 | `swapped_ci` | `cmdb_ci` | `swapped_ci.name` |
+| `added_from_dynamic_ci` | `cmdb_ci_query_based_service` | `added_from_dynamic_ci.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths
@@ -82,10 +89,11 @@ These come from parent classes (or are platform system fields) and can be querie
 - Asset Action and Swapped CI fields appear when Hardware Asset Management Professional (com.sn_hamp) is active; their column names are not given in docs (likely asset_action / swapped_ci, unverified).
 - Docs example (GlideRecord API page) shows custom columns on task_ci (u_allocation), so instances may carry extra u_ columns.
 - Column names were not cross-checked: CData pages redirected to a generic page. Only task_ci and ci_item are named in docs.
+- Instance check: label: The docs call this table "Task CI"; the instance label is "CIs Affected".
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

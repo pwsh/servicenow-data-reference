@@ -2,20 +2,26 @@
  "table": "sys_user_role",
  "label": "Role",
  "release": "brazil",
- "extends": null,
- "ancestors": [],
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
  "children": [],
  "descendants": [],
  "display_field": "name",
  "group": "people",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
    "type": "string",
+   "max_length": 100,
    "choice": false,
    "defined_on": "sys_user_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Role name, for example itil or admin.",
    "sources": [
@@ -26,9 +32,11 @@
    "name": "description",
    "label": "Description",
    "type": "string",
+   "max_length": 1000,
    "choice": false,
    "defined_on": "sys_user_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "What the role grants.",
    "sources": [
@@ -37,11 +45,13 @@
   },
   {
    "name": "includes_roles",
-   "label": "Contains roles",
+   "label": "Includes roles",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "sys_user_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Comma-separated roles contained in this role.",
    "sources": [
@@ -52,9 +62,11 @@
    "name": "elevated_privilege",
    "label": "Elevated privilege",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "sys_user_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Role needs elevation before use.",
    "sources": [
@@ -66,9 +78,11 @@
    "label": "Assignable by",
    "type": "reference",
    "reference": "sys_user_role",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sys_user_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Role allowed to grant this role.",
    "sources": [
@@ -77,16 +91,111 @@
   },
   {
    "name": "grantable",
-   "label": "Can delegate",
+   "label": "Grantable",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "sys_user_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Whether holders may delegate the role.",
    "sources": [
     "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
    ]
+  },
+  {
+   "name": "can_delegate",
+   "label": "Can delegate",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_user_role",
+   "confidence": "instance"
+  },
+  {
+   "name": "federated_id",
+   "label": "Federated Role ID",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sys_user_role",
+   "confidence": "instance"
+  },
+  {
+   "name": "scoped_admin",
+   "label": "Application Administrator",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_user_role",
+   "confidence": "instance"
+  },
+  {
+   "name": "suffix",
+   "label": "Suffix",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sys_user_role",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "name",
  "group": "org",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
    "type": "string",
+   "max_length": 100,
    "choice": false,
    "defined_on": "business_unit",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Business unit name.",
    "sources": [
@@ -27,9 +31,11 @@
    "label": "Company",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "business_unit",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Related company.",
    "sources": [
@@ -38,12 +44,14 @@
   },
   {
    "name": "bu_head",
-   "label": "Business unit head",
+   "label": "Business Unit Head",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "business_unit",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Person heading the unit.",
    "sources": [
@@ -53,10 +61,12 @@
   {
    "name": "description",
    "label": "Description",
-   "type": "string",
+   "type": "wide_text",
+   "max_length": 100,
    "choice": false,
    "defined_on": "business_unit",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Description.",
    "sources": [
@@ -68,14 +78,25 @@
    "label": "Parent",
    "type": "reference",
    "reference": "business_unit",
+   "max_length": 32,
    "choice": false,
    "defined_on": "business_unit",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Parent business unit.",
    "sources": [
     "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-a-new-business-unit-form.html"
    ]
+  },
+  {
+   "name": "hierarchy_level",
+   "label": "Hierarchy level",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_unit",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

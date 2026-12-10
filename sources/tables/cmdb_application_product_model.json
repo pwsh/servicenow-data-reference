@@ -1,0 +1,14 @@
+{
+  "table": "cmdb_application_product_model",
+  "label": "Application Model",
+  "extends": "cmdb_model",
+  "group": "asset",
+  "source": "instance",
+  "description": "Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.",
+  "display_field": "display_name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": []
+}

@@ -26,41 +26,44 @@ sources:
 
 - Table name: `problem`  |  Label: Problem  |  Release: Brazil
 - Class chain: `problem` → `task`
-- Display field: `number` (reference fields pointing here show this value) — inferred
+- Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `problem`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `first_reported_by_task` | Origin task | reference | `task` | documented (name inferred) | Task (often the originating incident) that first identified this problem. |
-| `category` | Category | string (choice) |  | documented (name inferred) | Kind of problem, for example software or hardware; the subcategory depends on it. Categories are configurable. |
-| `subcategory` | Subcategory | string (choice) |  | documented (name inferred) | Finer classification chosen after the category. |
-| `state` | State | integer (choice) |  | documented | Lifecycle state. New model: 101 New, 104 Fix in Progress, 107 Closed documented; Assess, Root Cause Analysis, Resolved values inferred. Legacy: 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved. Overrides task.state. |
-| `problem_state` | Problem state | integer (choice) |  | inferred (name inferred) | Legacy status column on older releases; superseded by state in the documented model. |
-| `resolution_code` | Resolution code | string (choice) |  | documented (name inferred) | Why the problem was resolved or closed: fix applied, risk accepted, or duplicate. Only in the new state model. |
-| `duplicate_of` | Duplicate of | reference | `problem` | documented (name inferred) | Problem this one duplicates when resolution_code is Duplicate; related records are moved to it. |
-| `known_error` | Known error | boolean |  | inferred (name inferred) | Flag marking the problem as a known error (root cause known, workaround available). Legacy states also encode this. |
-| `major_problem` | Major problem | boolean |  | documented (name inferred) | Marks a problem needing special attention and review. |
-| `rfc` | Change request | reference | `change_request` | documented (name inferred) | Single change request linked to the problem (legacy form label Change request); multiple changes use the related list. |
-| `related_incidents` | Related incidents | integer |  | inferred (name inferred) | Count of incidents linked to the problem (not a link; incidents point here via incident.problem_id). |
-| `known_error_article` | Primary Known Error article | reference | `kb_knowledge` | documented (name inferred) | Main known error article for the problem; empty field makes the Create Known Error Article link appear. |
-| `knowledge` | Knowledge | boolean |  | documented (name inferred) | Legacy check box: submit a knowledge article automatically when the problem is closed. |
-| `workaround` | Workaround | string |  | documented (name inferred) | Temporary way around the problem; shared with incidents through Communicate Workaround. |
-| `workaround_communicated_by` | Workaround communicated by | reference | `sys_user` | inferred (name inferred) | User who communicated the workaround to incidents. |
-| `workaround_communicated_at` | Workaround communicated at | glide_date_time |  | inferred (name inferred) | When the workaround was communicated. |
-| `cause_notes` | Cause notes | string |  | documented (name inferred) | Narrative on what caused the problem (root cause). |
-| `fix_notes` | Fix notes | string |  | documented (name inferred) | How the problem was fixed; shared with incidents through Communicate Fix. |
-| `fix_communicated_by` | Fix communicated by | reference | `sys_user` | inferred (name inferred) | User who communicated the fix to incidents. |
-| `fix_communicated_at` | Fix communicated at | glide_date_time |  | inferred (name inferred) | When the fix was communicated. |
-| `fix_by` | Fix by | reference | `sys_user` | documented (name inferred) | User who started the fix (read-only). |
-| `fix_at` | Fix | glide_date_time |  | documented (name inferred) | When the fix was started (read-only). |
-| `confirmed_by` | Confirmed by | reference | `sys_user` | documented (name inferred) | User who confirmed the problem is valid and needs resolution (new state model). |
-| `confirmed_at` | Confirmed | glide_date_time |  | documented (name inferred) | When the problem was confirmed. |
-| `resolved_by` | Resolved by | reference | `sys_user` | documented (name inferred) | User who resolved the problem (new state model). |
-| `resolved_at` | Resolved | glide_date_time |  | documented (name inferred) | When the problem was resolved. |
-| `review_outcome` | Review outcome | string |  | documented (name inferred) | Review result and lessons learned for a major problem. |
-| `reopen_count` | Reopen count | integer |  | inferred (name inferred) | Number of re-analyses; not shown in the docs. |
+| `first_reported_by_task` | Origin task | reference | `task` | instance | Task (often the originating incident) that first identified this problem. |
+| `category` | Category | string (choice) |  | instance | Kind of problem, for example software or hardware; the subcategory depends on it. Categories are configurable. |
+| `subcategory` | Subcategory | string (choice) |  | instance | Finer classification chosen after the category. |
+| `state` | State | integer (choice) |  | instance | Lifecycle state. New model: 101 New, 104 Fix in Progress, 107 Closed documented; Assess, Root Cause Analysis, Resolved values inferred. Legacy: 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved. Overrides task.state. |
+| `problem_state` | Problem state | integer (choice) |  | instance | Legacy status column on older releases; superseded by state in the documented model. |
+| `resolution_code` | Resolution code | string (choice) |  | instance | Why the problem was resolved or closed: fix applied, risk accepted, or duplicate. Only in the new state model. |
+| `duplicate_of` | Duplicate of | reference | `problem` | instance | Problem this one duplicates when resolution_code is Duplicate; related records are moved to it. |
+| `known_error` | Known error | boolean |  | instance | Flag marking the problem as a known error (root cause known, workaround available). Legacy states also encode this. |
+| `major_problem` | Major problem | boolean |  | instance | Marks a problem needing special attention and review. |
+| `rfc` | Change request | reference | `change_request` | instance | Single change request linked to the problem (legacy form label Change request); multiple changes use the related list. |
+| `related_incidents` | Related Incidents | integer |  | instance | Count of incidents linked to the problem (not a link; incidents point here via incident.problem_id). |
+| `primary_known_error_article` | Primary Known Error article | reference | `kb_template_known_error_article` | instance | Main known error article for the problem; empty field makes the Create Known Error Article link appear. (Docs/older name: `known_error_article`.) |
+| `workaround` | Workaround | html |  | instance | Temporary way around the problem; shared with incidents through Communicate Workaround. |
+| `workaround_communicated_by` | Workaround communicated by | reference | `sys_user` | instance | User who communicated the workaround to incidents. |
+| `workaround_communicated_at` | Workaround communicated | glide_date_time |  | instance | When the workaround was communicated. |
+| `cause_notes` | Cause notes | html |  | instance | Narrative on what caused the problem (root cause). |
+| `fix_notes` | Fix notes | html |  | instance | How the problem was fixed; shared with incidents through Communicate Fix. |
+| `fix_communicated_by` | Fix communicated by | reference | `sys_user` | instance | User who communicated the fix to incidents. |
+| `fix_communicated_at` | Fix communicated | glide_date_time |  | instance | When the fix was communicated. |
+| `fix_by` | Fix by | reference | `sys_user` | instance | User who started the fix (read-only). |
+| `fix_at` | Fix | glide_date_time |  | instance | When the fix was started (read-only). |
+| `confirmed_by` | Confirmed by | reference | `sys_user` | instance | User who confirmed the problem is valid and needs resolution (new state model). |
+| `confirmed_at` | Confirmed | glide_date_time |  | instance | When the problem was confirmed. |
+| `resolved_by` | Resolved by | reference | `sys_user` | instance | User who resolved the problem (new state model). |
+| `resolved_at` | Resolved | glide_date_time |  | instance | When the problem was resolved. |
+| `review_outcome` | Major problem review notes | string |  | instance | Review result and lessons learned for a major problem. |
+| `reopen_count` | Reopen count | integer |  | instance | Number of re-analyses; not shown in the docs. |
+| `prb_model` | Model | reference | `prb_model` | instance |  |
+| `reopened_at` | Last reopened at | glide_date_time |  | instance |  |
+| `reopened_by` | Last reopened by | reference | `sys_user` | instance |  |
+| `workaround_applied` | Workaround applied | boolean |  | instance |  |
 
 ## Inherited columns available on `problem`
 
@@ -100,7 +103,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `work_start` | glide_date_time |  | `task` |
 | `work_end` | glide_date_time |  | `task` |
 | `follow_up` | glide_date_time |  | `task` |
-| `sla_due` | glide_date_time |  | `task` |
+| `sla_due` | due_date |  | `task` |
 | `made_sla` | boolean |  | `task` |
 | `escalation` | integer |  | `task` |
 | `time_worked` | timer |  | `task` |
@@ -109,6 +112,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `correlation_display` | string |  | `task` |
 | `upon_approval` | string |  | `task` |
 | `upon_reject` | string |  | `task` |
+| `knowledge` | boolean |  | `task` |
 | `reassignment_count` | integer |  | `task` |
 | `group_list` | glide_list | `sys_user_group` | `task` |
 | `additional_assignee_list` | glide_list | `sys_user` | `task` |
@@ -117,11 +121,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | `order` | integer |  | `task` |
 | `delivery_plan` | reference | `sc_cat_item_delivery_plan` | `task` |
 | `delivery_task` | reference | `sc_cat_item_delivery_task` | `task` |
-| `activity_due` | glide_date_time |  | `task` |
+| `activity_due` | due_date |  | `task` |
 | `approval_set` | glide_date_time |  | `task` |
-| `user_input` | string |  | `task` |
+| `user_input` | user_input |  | `task` |
 | `wf_activity` | reference | `wf_activity` | `task` |
 | `rejection_goto` | reference | `task` | `task` |
+| `route_reason` | integer |  | `task` |
+| `contract` | reference | `ast_contract` | `task` |
+| `task_effective_number` | string |  | `task` |
+| `universal_request` | reference | `task` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -132,7 +140,20 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `problem.category`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `software` | Software |
+| `hardware` | Hardware |
+| `network` | Network |
+| `database` | Database |
+
 ### Choice values for `problem.state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
 
 | Value | Label |
 |---|---|
@@ -142,17 +163,29 @@ These come from parent classes (or are platform system fields) and can be querie
 | `104` | Fix in Progress |
 | `106` | Resolved |
 | `107` | Closed |
-| `1` | Open (legacy) |
-| `2` | Known Error (legacy) |
-| `3` | Pending Change (legacy) |
-| `4` | Closed/Resolved (legacy) |
+
+### Choice values for `problem.problem_state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `101` | New |
+| `102` | Assess |
+| `103` | Root Cause Analysis |
+| `104` | Fix in Progress |
+| `106` | Resolved |
+| `107` | Closed |
 
 ### Choice values for `problem.resolution_code`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
 
 | Value | Label |
 |---|---|
 | `fix_applied` | Fix Applied |
 | `risk_accepted` | Risk Accepted |
+| `canceled` | Canceled |
 | `duplicate` | Duplicate |
 
 ## Outgoing references from `problem` (resolve these to display values)
@@ -162,12 +195,14 @@ These come from parent classes (or are platform system fields) and can be querie
 | `first_reported_by_task` | `task` | `first_reported_by_task.number` |
 | `duplicate_of` | `problem` | `duplicate_of.number` |
 | `rfc` | `change_request` | `rfc.number` |
-| `known_error_article` | `kb_knowledge` | `known_error_article.number` |
+| `primary_known_error_article` | `kb_template_known_error_article` | `primary_known_error_article.display_number` |
 | `workaround_communicated_by` | `sys_user` | `workaround_communicated_by.name` |
 | `fix_communicated_by` | `sys_user` | `fix_communicated_by.name` |
 | `fix_by` | `sys_user` | `fix_by.name` |
 | `confirmed_by` | `sys_user` | `confirmed_by.name` |
 | `resolved_by` | `sys_user` | `resolved_by.name` |
+| `prb_model` | `prb_model` | `prb_model.?` |
+| `reopened_by` | `sys_user` | `reopened_by.name` |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -186,6 +221,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
+| `contract` | `ast_contract` | `contract.?` |
+| `universal_request` | `task` | `universal_request.number` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `problem` or its parents)
@@ -200,6 +237,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |
+| `task` | `universal_request` | `task` |
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
@@ -237,7 +275,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

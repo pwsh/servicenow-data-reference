@@ -8,22 +8,28 @@
  "descendants": [],
  "display_field": "file_name",
  "group": "journal",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "table_name",
    "label": "Table name",
    "type": "string",
+   "max_length": 80,
    "defined_on": "sys_attachment",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Table of the record the file is attached to."
   },
   {
    "name": "table_sys_id",
-   "label": "Table sys_id",
-   "type": "GUID",
+   "label": "Table sys ID",
+   "type": "char",
+   "max_length": 32,
    "defined_on": "sys_attachment",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "sys_id of that record."
   },
@@ -31,8 +37,10 @@
    "name": "file_name",
    "label": "File name",
    "type": "string",
+   "max_length": 100,
    "defined_on": "sys_attachment",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Original name of the file."
   },
@@ -40,19 +48,113 @@
    "name": "content_type",
    "label": "Content type",
    "type": "string",
+   "max_length": 100,
    "defined_on": "sys_attachment",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "MIME type."
   },
   {
    "name": "size_bytes",
-   "label": "Size (bytes)",
-   "type": "integer",
+   "label": "Size bytes",
+   "type": "longint",
+   "max_length": 40,
    "defined_on": "sys_attachment",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "File size in bytes."
+  },
+  {
+   "name": "average_image_color",
+   "label": "Average image color",
+   "type": "color",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_attachment",
+   "confidence": "instance"
+  },
+  {
+   "name": "chunk_size_bytes",
+   "label": "Chunk size bytes",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_attachment",
+   "confidence": "instance"
+  },
+  {
+   "name": "compressed",
+   "label": "Compressed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_attachment",
+   "confidence": "instance"
+  },
+  {
+   "name": "hash",
+   "label": "Hash",
+   "type": "string",
+   "max_length": 64,
+   "choice": false,
+   "defined_on": "sys_attachment",
+   "confidence": "instance"
+  },
+  {
+   "name": "image_height",
+   "label": "Image height",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_attachment",
+   "confidence": "instance"
+  },
+  {
+   "name": "image_width",
+   "label": "Image width",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_attachment",
+   "confidence": "instance"
+  },
+  {
+   "name": "size_compressed",
+   "label": "Size compressed",
+   "type": "longint",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_attachment",
+   "confidence": "instance"
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "pending",
+     "label": "Pending"
+    },
+    {
+     "value": "available",
+     "label": "Available"
+    },
+    {
+     "value": "not_available",
+     "label": "Not available"
+    },
+    {
+     "value": "available_conditionally",
+     "label": "Available Conditionally"
+    }
+   ],
+   "defined_on": "sys_attachment",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

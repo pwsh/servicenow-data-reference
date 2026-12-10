@@ -1,6 +1,6 @@
 {
   "table": "sys_audit",
-  "label": "Audit Record",
+  "label": "Sys Audit",
   "extends": null,
   "group": "journal",
   "description": "One audited field change on a record: which table/record, which field, old and new value, and who changed it. Only for tables with auditing on.",
@@ -13,7 +13,8 @@
     "documentkey is the record's sys_id; tablename the table. oldvalue/newvalue are text; for reference fields they hold sys_ids, not display values.",
     "Docs (HistoryWalker) name the sys_audit columns record_checkpoint and internal_checkpoint (checkpoints tied to task.sys_mod_count); other column names are inferred.",
     "sys_audit is huge: filter by tablename + documentkey (+ fieldname) first. Journal fields are shown regardless of audit setting and are not audited here (see sys_journal_field).",
-    "Related, inferred from docs mentions: sys_history_set (per-record cached history, names its sys_history_line table) and sys_history_line (ordered history rows, generated from sys_audit, used by the history walker). They are caches built on demand, not primary data; sys_audit_relation and sys_audit_delete also exist."
+    "Related, inferred from docs mentions: sys_history_set (per-record cached history, names its sys_history_line table) and sys_history_line (ordered history rows, generated from sys_audit, used by the history walker). They are caches built on demand, not primary data; sys_audit_relation and sys_audit_delete also exist.",
+    "Instance check: label: The docs call this table \"Audit Record\"; the instance label is \"Sys Audit\"."
   ],
   "related_tables": [
     {
@@ -25,33 +26,39 @@
   "columns": [
     {
       "name": "tablename",
-      "label": "Table name",
-      "type": "string",
+      "label": "Table Name",
+      "type": "short_table_name",
       "reference": null,
       "description": "Table of the audited record.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "documentkey",
-      "label": "Document key",
-      "type": "GUID",
+      "label": "Document Key",
+      "type": "char",
       "reference": null,
       "description": "sys_id of the audited record.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "fieldname",
-      "label": "Field name",
-      "type": "string",
+      "label": "Field Name",
+      "type": "short_field_name",
       "reference": null,
       "description": "Column that changed.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "oldvalue",
@@ -59,9 +66,11 @@
       "type": "string",
       "reference": null,
       "description": "Value before the change.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "newvalue",
@@ -69,9 +78,11 @@
       "type": "string",
       "reference": null,
       "description": "Value after the change.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "user",
@@ -79,9 +90,11 @@
       "type": "string",
       "reference": null,
       "description": "User name who made the change.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "reason",
@@ -89,33 +102,39 @@
       "type": "string",
       "reference": null,
       "description": "Optional reason or note about the change.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 1000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "record_checkpoint",
-      "label": "Record checkpoint",
+      "label": "Update count",
       "type": "integer",
       "reference": null,
       "description": "Checkpoint number matching the record's update count; used by the history walker.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/api-reference/server-api-reference/HistoryWalkerScopedAPI.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "internal_checkpoint",
-      "label": "Internal checkpoint",
-      "type": "integer",
+      "label": "Record internal checkpoint",
+      "type": "string",
       "reference": null,
       "description": "Internal checkpoint used by the checkpoint walker.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/api-reference/server-api-reference/HistoryWalkerScopedAPI.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     }
   ]
 }

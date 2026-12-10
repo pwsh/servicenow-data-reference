@@ -1,0 +1,1244 @@
+{
+ "table": "sc_cat_item_guide",
+ "label": "Order guide",
+ "release": "brazil",
+ "extends": "sc_cat_item",
+ "ancestors": [
+  "sc_cat_item",
+  "sys_metadata"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "catalog",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "cascade",
+   "label": "Cascade Variables",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item_guide",
+   "confidence": "instance"
+  },
+  {
+   "name": "include_items",
+   "label": "Show Include Toggle",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item_guide",
+   "confidence": "instance"
+  },
+  {
+   "name": "order_to_cart",
+   "label": "Order to cart",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item_guide",
+   "confidence": "instance"
+  },
+  {
+   "name": "script",
+   "label": "Script",
+   "type": "script_plain",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sc_cat_item_guide",
+   "confidence": "instance"
+  },
+  {
+   "name": "two_step",
+   "label": "Two step",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item_guide",
+   "confidence": "instance"
+  },
+  {
+   "name": "validator",
+   "label": "Validator",
+   "type": "script_plain",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sc_cat_item_guide",
+   "confidence": "instance"
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "translated_text",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Name shown in the catalog.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "translated_text",
+   "max_length": 200,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Short text on the catalog home, search results and order form title.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "translated_html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Full description shown when the item is opened.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "reference",
+   "reference": "sc_category",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Main category of the item; categories require catalogs to be set first. CData lists it as plain text; reference target is inferred.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "sc_catalogs",
+   "label": "Catalogs",
+   "type": "glide_list",
+   "reference": "sc_catalog",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Catalogs the item appears in (one item can be in many; see also sc_cat_item_catalog).",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_UpgradToMultpleServiceCats.html"
+   ]
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Whether the item can be ordered.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "model",
+   "label": "Model",
+   "type": "reference",
+   "reference": "cmdb_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Product model the item is linked to; mainly set for items created by publishing models.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "workflow",
+   "label": "Workflow",
+   "type": "reference",
+   "reference": "wf_workflow",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Classic workflow that fulfils the item. Only one of flow, workflow, execution plan should be set.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "delivery_plan",
+   "label": "Execution Plan",
+   "type": "reference",
+   "reference": "sc_cat_item_delivery_plan",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Execution plan (formerly delivery plan) that fulfils the item. (target table: general platform knowledge — verify on instance)",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "price",
+   "label": "Price",
+   "type": "price",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "One-time price of the item.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "recurring_price",
+   "label": "Recurring price",
+   "type": "price",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Recurring price, with recurring_frequency.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "recurring_frequency",
+   "label": "Recurring price frequency",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "How often the recurring price is charged.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "list_price",
+   "label": "List Price",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Reference list price.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "cost",
+   "label": "Cost",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Internal cost of the item.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "billable",
+   "label": "Billable",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Whether the item is billable.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "meta",
+   "label": "Meta",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Comma-separated search keywords.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "roles",
+   "label": "Roles",
+   "type": "user_roles",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Roles allowed to see the item (legacy; user criteria is preferred).",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "group",
+   "label": "Fulfillment group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Fulfillment group associated with the item.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "vendor",
+   "label": "Vendor",
+   "type": "reference",
+   "reference": "core_company",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Vendor of the item.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "location",
+   "label": "Location",
+   "type": "reference",
+   "reference": "cmn_location",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Location associated with the item.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "template",
+   "label": "Template",
+   "type": "reference",
+   "reference": "sys_template",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Template the item was created from. (target table: general platform knowledge — verify on instance)",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "availability",
+   "label": "Availability",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "on_both",
+     "label": "Desktop and Classic Mobile"
+    },
+    {
+     "value": "on_desktop",
+     "label": "Desktop Only"
+    },
+    {
+     "value": "on_mobile",
+     "label": "Classic Mobile Only"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Devices the item is shown on (desktop / mobile).",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm",
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "delivery_time",
+   "label": "Delivery time",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Typical delivery time.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "visible_standalone",
+   "label": "Visible elsewhere",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Item can be ordered on its own.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "visible_guide",
+   "label": "Visible on Guides",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Item appears inside order guides.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "visible_bundle",
+   "label": "Visible on Bundles",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Item appears inside bundles.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "no_cart",
+   "label": "No cart",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Hides add-to-cart; order directly.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "no_quantity",
+   "label": "No quantity",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Hides the quantity selector.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-sccatitem.htm"
+   ]
+  },
+  {
+   "name": "owner",
+   "label": "Owner",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Owner of the item with edit access (shown on the form; name inferred, not in CData).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/catalog-item-form.html"
+   ]
+  },
+  {
+   "name": "access_type",
+   "label": "Access Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "delegated",
+     "label": "Delegated"
+    },
+    {
+     "value": "restricted",
+     "label": "Restricted"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "cc_render_type",
+   "label": "Render Type",
+   "type": "glide_list",
+   "max_length": 1024,
+   "choice": true,
+   "choices": [
+    {
+     "value": "system",
+     "label": "System"
+    },
+    {
+     "value": "web",
+     "label": "Web"
+    },
+    {
+     "value": "conversational_agentic",
+     "label": "Conversational-agentic"
+    },
+    {
+     "value": "conversational_topic",
+     "label": "Conversational-topic"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "checked_out",
+   "label": "Checked out",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "true",
+     "label": "true"
+    },
+    {
+     "value": "false",
+     "label": "false"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "custom_cart",
+   "label": "Cart",
+   "type": "reference",
+   "reference": "sys_ui_macro",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "delivery_plan_script",
+   "label": "Delivery plan script",
+   "type": "script_plain",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "display_price_property",
+   "label": "Display price property",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "entitlement_script",
+   "label": "Entitlement script",
+   "type": "script_plain",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "flow_designer_flow",
+   "label": "Flow",
+   "type": "reference",
+   "reference": "sys_hub_flow",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "fulfillment_automation_level",
+   "label": "Fulfillment automation level",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "unspecified",
+     "label": "Unspecified"
+    },
+    {
+     "value": "manual",
+     "label": "Manual"
+    },
+    {
+     "value": "semi_automated",
+     "label": "Semi-automated"
+    },
+    {
+     "value": "fully_automated",
+     "label": "Fully automated"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "hide_sp",
+   "label": "Hide on Service Portal",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "icon",
+   "label": "Icon",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "ignore_price",
+   "label": "Ignore price",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "image",
+   "label": "Image",
+   "type": "image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "legacy",
+   "label": "Legacy",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "make_item_non_conversational",
+   "label": "Make the item non-conversational in VA",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "mandatory_attachment",
+   "label": "Mandatory Attachment",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "mobile_hide_price",
+   "label": "Hide price (classic mobile listings)",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "mobile_picture",
+   "label": "Classic Mobile Picture",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "mobile_picture_type",
+   "label": "Classic Mobile Picture Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "use_desktop_picture",
+     "label": "Desktop"
+    },
+    {
+     "value": "use_mobile_picture",
+     "label": "Classic Mobile"
+    },
+    {
+     "value": "use_no_picture",
+     "label": "None"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_attachment_v2",
+   "label": "Hide Attachment",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_cart_v2",
+   "label": "Hide 'Add to Cart'",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_delivery_time_v2",
+   "label": "Hide Delivery time",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_order",
+   "label": "No order",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_order_now",
+   "label": "No order now",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_proceed_checkout",
+   "label": "No proceed checkout",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_quantity_v2",
+   "label": "Hide Quantity",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_save_as_draft",
+   "label": "Hide 'Save as Draft'",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_search",
+   "label": "No search",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "no_wishlist_v2",
+   "label": "Hide 'Add to Wish List'",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "omit_price",
+   "label": "Omit price in cart",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "order",
+   "label": "Order",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "ordered_item_link",
+   "label": "Ordered item link",
+   "type": "reference",
+   "reference": "sc_ordered_item_link",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "picture",
+   "label": "Picture",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "preview",
+   "label": "Preview link",
+   "type": "catalog_preview",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "published_ref",
+   "label": "Published item",
+   "type": "reference",
+   "reference": "sc_cat_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "request_method",
+   "label": "Request method",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "NULL_OVERRIDE",
+     "label": "Order"
+    },
+    {
+     "value": "request",
+     "label": "Request"
+    },
+    {
+     "value": "submit",
+     "label": "Submit"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "sc_ic_item_staging",
+   "label": "Created from item design",
+   "type": "reference",
+   "reference": "sc_ic_item_staging",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "sc_ic_version",
+   "label": "Published version",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "sc_template",
+   "label": "Associated template",
+   "type": "reference",
+   "reference": "sc_template",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "secondary_owners",
+   "label": "Secondary owners",
+   "type": "glide_list",
+   "reference": "user_criteria",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "show_variable_help_on_load",
+   "label": "Expand help for all questions",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "start_closed",
+   "label": "Start closed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "published",
+     "label": "Published"
+    },
+    {
+     "value": "draft",
+     "label": "Draft"
+    },
+    {
+     "value": "publishing",
+     "label": "Publishing"
+    },
+    {
+     "value": "in_review",
+     "label": "In review"
+    },
+    {
+     "value": "reviewed",
+     "label": "Reviewed"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "taxonomy_topic",
+   "label": "Taxonomy topic",
+   "type": "reference",
+   "reference": "topic",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "template_manager_roles",
+   "label": "Template Manager roles",
+   "type": "user_roles",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "item",
+     "label": "Item"
+    },
+    {
+     "value": "task",
+     "label": "Task"
+    },
+    {
+     "value": "bundle",
+     "label": "Bundle"
+    },
+    {
+     "value": "template",
+     "label": "Template"
+    },
+    {
+     "value": "package",
+     "label": "Package"
+    }
+   ],
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "use_sc_layout",
+   "label": "Use cart layout",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "version",
+   "label": "Version",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_cat_item",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": []
+}

@@ -1,6 +1,6 @@
 {
  "table": "task_cmdb_ci_service",
- "label": "Task Affected Service",
+ "label": "Impacted Services",
  "release": "brazil",
  "extends": null,
  "ancestors": [],
@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "cmdb_ci_service",
  "group": "task-link",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "task",
    "label": "Task",
    "type": "reference",
    "reference": "task",
+   "max_length": 32,
    "defined_on": "task_cmdb_ci_service",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The task the service is impacted by.",
    "sources": [
@@ -24,11 +28,13 @@
   },
   {
    "name": "cmdb_ci_service",
-   "label": "Configuration item",
+   "label": "Configuration Item",
    "type": "reference",
-   "reference": "cmdb_ci_service",
+   "reference": "cmdb_ci",
+   "max_length": 32,
    "defined_on": "task_cmdb_ci_service",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The impacted service or CI."
   },
@@ -36,8 +42,10 @@
    "name": "manually_added",
    "label": "Manually added",
    "type": "boolean",
+   "max_length": 40,
    "defined_on": "task_cmdb_ci_service",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "True if a user added the row rather than impact calculation."
   },

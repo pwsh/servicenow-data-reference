@@ -44,15 +44,17 @@
   "columns": [
     {
       "name": "business_unit",
-      "label": "Business unit",
+      "label": "Business Unit",
       "type": "reference",
       "reference": "business_unit",
       "description": "Business unit associated with the application.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "department",
@@ -60,11 +62,13 @@
       "type": "reference",
       "reference": "cmn_department",
       "description": "Owning department.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "vendor",
@@ -72,11 +76,13 @@
       "type": "reference",
       "reference": "core_company",
       "description": "Vendor of the application.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "number",
@@ -84,23 +90,28 @@
       "type": "string",
       "reference": null,
       "description": "Auto-generated identification number.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
-      "name": "business_process",
+      "name": "apm_business_process",
       "label": "Business process",
-      "type": "string",
-      "reference": null,
+      "type": "reference",
+      "reference": "cmdb_ci_business_process",
       "description": "Business process the application supports.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "former_name": "business_process",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "install_type",
@@ -108,23 +119,74 @@
       "type": "string",
       "reference": null,
       "description": "Hosting type: on premise, cloud, hybrid or third party hosted.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "choice": true,
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "on_premise",
+          "label": "On Premise"
+        },
+        {
+          "value": "cloud",
+          "label": "Cloud"
+        },
+        {
+          "value": "hybrid",
+          "label": "Hybrid"
+        },
+        {
+          "value": "third_party_hosted",
+          "label": "Third Party Hosted"
+        }
+      ]
     },
     {
-      "name": "architecture",
+      "name": "architecture_type",
       "label": "Architecture type",
       "type": "string",
       "reference": null,
       "description": "Architecture such as client server, n-tier, web-based.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "former_name": "architecture",
+      "choice": true,
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "client_server",
+          "label": "Client Server"
+        },
+        {
+          "value": "n_tier",
+          "label": "N-Tier"
+        },
+        {
+          "value": "web",
+          "label": "Web Based"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        },
+        {
+          "value": "platform_host",
+          "label": "Platform Host"
+        },
+        {
+          "value": "platform_application",
+          "label": "Platform Application"
+        }
+      ]
     },
     {
       "name": "application_type",
@@ -132,35 +194,83 @@
       "type": "string",
       "reference": null,
       "description": "Homegrown, COTS or SaaS.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "choice": true,
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "cots",
+          "label": "COTS"
+        },
+        {
+          "value": "euc",
+          "label": "End-user computing (EUC)"
+        },
+        {
+          "value": "homegrown",
+          "label": "Homegrown"
+        },
+        {
+          "value": "saas",
+          "label": "SaaS"
+        }
+      ]
     },
     {
       "name": "platform_host",
-      "label": "Platform host",
+      "label": "Platform Host",
       "type": "reference",
       "reference": "cmdb_ci_business_app",
       "description": "Host for platform applications.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "user_base",
       "label": "User base",
-      "type": "integer",
+      "type": "string",
       "reference": null,
       "description": "Number of users.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "choice": true,
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "49",
+          "label": "0-49"
+        },
+        {
+          "value": "99",
+          "label": "50-99"
+        },
+        {
+          "value": "499",
+          "label": "100-499"
+        },
+        {
+          "value": "999",
+          "label": "500-999"
+        },
+        {
+          "value": "1000",
+          "label": "1000+"
+        }
+      ]
     },
     {
       "name": "active_user_count",
@@ -168,11 +278,13 @@
       "type": "integer",
       "reference": null,
       "description": "Active users out of the user base.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "technology_stack",
@@ -180,11 +292,80 @@
       "type": "string",
       "reference": null,
       "description": "Technology stack the application is built on.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "choice": true,
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": ".net",
+          "label": ".net"
+        },
+        {
+          "value": "Apex",
+          "label": "Apex"
+        },
+        {
+          "value": "Cobol",
+          "label": "Cobol"
+        },
+        {
+          "value": "java",
+          "label": "Java"
+        },
+        {
+          "value": "Netweaver",
+          "label": "Netweaver"
+        },
+        {
+          "value": "open_source",
+          "label": "Open Source"
+        },
+        {
+          "value": "plsql",
+          "label": "PL/SQL"
+        },
+        {
+          "value": "SQL",
+          "label": "SQL"
+        },
+        {
+          "value": "lamp",
+          "label": "LAMP"
+        },
+        {
+          "value": "mean",
+          "label": "MEAN"
+        },
+        {
+          "value": "mern",
+          "label": "MERN"
+        },
+        {
+          "value": "mevn",
+          "label": "MEVN"
+        },
+        {
+          "value": "ruby",
+          "label": "Ruby on Rails"
+        },
+        {
+          "value": "python",
+          "label": "Python"
+        },
+        {
+          "value": "serverless",
+          "label": "Serverless"
+        },
+        {
+          "value": "flutter",
+          "label": "Flutter"
+        }
+      ]
     },
     {
       "name": "application_category",
@@ -196,7 +377,8 @@
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
     },
     {
       "name": "application_family",
@@ -208,7 +390,8 @@
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
     },
     {
       "name": "planned_disposition",
@@ -220,7 +403,8 @@
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
     },
     {
       "name": "support_vendor",
@@ -228,11 +412,13 @@
       "type": "reference",
       "reference": "core_company",
       "description": "Vendor currently supporting the app.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "contract_end_date",
@@ -240,11 +426,403 @@
       "type": "glide_date",
       "reference": null,
       "description": "Expiry of subscription or support contract.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "age_in_month",
+      "label": "Age in months",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "application_manager",
+      "label": "Application portfolio manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "appraisal_fiscal_type",
+      "label": "Score trend frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "month",
+          "label": "Month"
+        },
+        {
+          "value": "445period",
+          "label": "Period"
+        },
+        {
+          "value": "quadweek",
+          "label": "Period"
+        },
+        {
+          "value": "445quarter",
+          "label": "Quarter"
+        },
+        {
+          "value": "quarter",
+          "label": "Quarter"
+        },
+        {
+          "value": "week",
+          "label": "Week"
+        },
+        {
+          "value": "year",
+          "label": "Year"
+        }
+      ]
+    },
+    {
+      "name": "audience_type",
+      "label": "Audience type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "b2b",
+          "label": "Business to Business"
+        },
+        {
+          "value": "b2c",
+          "label": "Business to Consumer"
+        },
+        {
+          "value": "b2g",
+          "label": "Business to Government"
+        },
+        {
+          "value": "c2c",
+          "label": "Consumer to Consumer"
+        },
+        {
+          "value": "d2d",
+          "label": "Department to Department"
+        }
+      ]
+    },
+    {
+      "name": "business_criticality",
+      "label": "Business criticality",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "name": "certified",
+      "label": "Certified",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "cmdb_software_product_model",
+      "label": "Software model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_software_product_model",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "currency",
+      "label": "Currency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "current",
+          "label": "Current"
+        },
+        {
+          "value": "one_version_behind",
+          "label": "1 Version behind"
+        },
+        {
+          "value": "one_two_versions_behind",
+          "label": "1-2 Versions behind"
+        },
+        {
+          "value": "two_versions_behind",
+          "label": "2 Versions behind"
+        },
+        {
+          "value": "three_plus_versions_behind",
+          "label": "3+ Versions behind"
+        }
+      ]
+    },
+    {
+      "name": "data_classification",
+      "label": "Data classification",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "confidential",
+          "label": "Confidential"
+        },
+        {
+          "value": "highly_sensitive",
+          "label": "Highly Sensitive"
+        },
+        {
+          "value": "internal",
+          "label": "Internal"
+        },
+        {
+          "value": "public",
+          "label": "Public"
+        }
+      ]
+    },
+    {
+      "name": "emergency_tier",
+      "label": "Emergency tier",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "business_critical",
+          "label": "Business critical"
+        },
+        {
+          "value": "mission_critical",
+          "label": "Mission critical"
+        },
+        {
+          "value": "non_critical",
+          "label": "Non critical"
+        }
+      ]
+    },
+    {
+      "name": "it_application_owner",
+      "label": "IT Application owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "last_change_date",
+      "label": "Last change applied date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "next_assessment_date",
+      "label": "Next assessment date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "organization_unit_count",
+      "label": "Organization unit count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "platform",
+      "label": "Platform",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "android",
+          "label": "Android"
+        },
+        {
+          "value": "as400",
+          "label": "AS400"
+        },
+        {
+          "value": "aws",
+          "label": "AWS"
+        },
+        {
+          "value": "ios",
+          "label": "iOS"
+        },
+        {
+          "value": "mainframe",
+          "label": "Mainframe"
+        },
+        {
+          "value": "microsoft_azure",
+          "label": "Microsoft Azure"
+        },
+        {
+          "value": "unix",
+          "label": "Unix"
+        },
+        {
+          "value": "windows",
+          "label": "Windows"
+        },
+        {
+          "value": "sap",
+          "label": "SAP"
+        },
+        {
+          "value": "oracle",
+          "label": "Oracle"
+        },
+        {
+          "value": "servicenow",
+          "label": "ServiceNow"
+        },
+        {
+          "value": "google",
+          "label": "Google Cloud Platform"
+        }
+      ]
+    },
+    {
+      "name": "product_support_status",
+      "label": "Product support status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "software_license",
+      "label": "License",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_license",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "url",
+      "label": "Application URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024
+    },
+    {
+      "name": "work_notes",
+      "label": "Work notes",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
     }
   ]
 }

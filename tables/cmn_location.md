@@ -18,31 +18,40 @@ sources:
 
 - Table name: `cmn_location`  |  Label: Location  |  Release: Brazil
 - Class chain: `cmn_location`
-- Display field: `name` (reference fields pointing here show this value) — inferred
+- Display field: `name` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `cmn_location`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | crosscheck | Location name. |
-| `full_name` | Full name | string |  | crosscheck | Hierarchical path name. |
-| `parent` | Parent | reference | `cmn_location` | crosscheck | Parent location. |
-| `company` | Company | reference | `core_company` | crosscheck | Company at the location. |
-| `street` | Street | string |  | crosscheck | Street address. |
-| `city` | City | string |  | crosscheck | City. |
-| `state` | State / Province | string |  | crosscheck | State or province. |
-| `zip` | Zip / Postal code | string |  | crosscheck | Postal code. |
-| `country` | Country | string |  | crosscheck | Country. |
-| `latitude` | Latitude | float |  | crosscheck | Latitude coordinate. |
-| `longitude` | Longitude | float |  | crosscheck | Longitude coordinate. |
-| `lat_long_error` | Lat Long error | string |  | crosscheck | Last geocoding error text. |
-| `phone` | Phone | phone_number_e164 |  | crosscheck | Phone number. |
-| `fax_phone` | Fax phone | phone_number_e164 |  | crosscheck | Fax number. |
-| `phone_territory` | Phone territory | string |  | crosscheck | Phone territory. |
-| `contact` | Contact | reference | `sys_user` | crosscheck | Contact person. |
-| `stock_room` | Stock room | boolean |  | crosscheck | Whether the location is a stockroom. |
-| `time_zone` | Time zone | string |  | crosscheck | Time zone of the location. |
+| `name` | Name | string |  | instance | Location name. |
+| `full_name` | Full name | string |  | instance | Hierarchical path name. |
+| `parent` | Parent | reference | `cmn_location` | instance | Parent location. |
+| `company` | Company | reference | `core_company` | instance | Company at the location. |
+| `street` | Street | multi_two_lines |  | instance | Street address. |
+| `city` | City | string |  | instance | City. |
+| `state` | State / Province | string |  | instance | State or province. |
+| `zip` | Zip / Postal Code | string |  | instance | Postal code. |
+| `country` | Country | string (choice) |  | instance | Country. |
+| `latitude` | Latitude | float |  | instance | Latitude coordinate. |
+| `longitude` | Longitude | float |  | instance | Longitude coordinate. |
+| `lat_long_error` | Lat long error | string |  | instance | Last geocoding error text. |
+| `phone` | Phone | string |  | instance | Phone number. |
+| `fax_phone` | Fax phone | string |  | instance | Fax number. |
+| `phone_territory` | Phone territory | reference | `sys_phone_territory` | instance | Phone territory. |
+| `contact` | Contact | reference | `sys_user` | instance | Contact person. |
+| `stock_room` | Stock room | boolean |  | instance | Whether the location is a stockroom. |
+| `time_zone` | Time zone | string (choice) |  | instance | Time zone of the location. |
+| `cmn_location_source` | Location source | string (choice) |  | instance |  |
+| `cmn_location_type` | Location type | string (choice) |  | instance |  |
+| `coordinates_retrieved_on` | Coordinates retrieved on | glide_date_time |  | instance |  |
+| `duplicate` | Duplicate | boolean |  | instance |  |
+| `life_cycle_stage` | Life Cycle Stage | reference | `life_cycle_stage` | instance |  |
+| `life_cycle_stage_status` | Life Cycle Stage Status | reference | `life_cycle_stage_status` | instance |  |
+| `managed_by_group` | Managed by group | reference | `sys_user_group` | instance |  |
+| `parent_hp1` | Parent HP1 | record_hierarchy_path |  | instance |  |
+| `primary_location` | Primary location | reference | `cmn_location` | instance |  |
 
 ## Inherited columns available on `cmn_location`
 
@@ -60,13 +69,63 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `cmn_location.country`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Belgium` | Belgium |
+| `Canada` | Canada |
+| `France` | France |
+| `Germany` | Germany |
+| `Italy` | Italy |
+| `Japan` | Japan |
+| `Mexico` | Mexico |
+| `USA` | USA |
+| `United Kingdom` | United Kingdom |
+
+### Choice values for `cmn_location.cmn_location_source`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `ldap` | LDAP |
+| `workday` | Workday |
+| `azure` | Azure |
+
+### Choice values for `cmn_location.cmn_location_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `region` | Region |
+| `country` | Country |
+| `state/province` | State/Province |
+| `city` | City |
+| `site` | Site |
+| `campus` | Campus |
+| `building/structure` | Building/Structure |
+| `floor` | Floor |
+| `place` | Place |
+| `room` | Room |
+| `zone` | Zone |
+| `geolocation` | Geolocation |
+
 ## Outgoing references from `cmn_location` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
 | `parent` | `cmn_location` | `parent.name` |
 | `company` | `core_company` | `company.name` |
+| `phone_territory` | `sys_phone_territory` | `phone_territory.?` |
 | `contact` | `sys_user` | `contact.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
+| `primary_location` | `cmn_location` | `primary_location.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmn_location` or its parents)
@@ -77,6 +136,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci` | `location` | `cmn_location` |
 | `cmn_cost_center` | `location` | `cmn_location` |
 | `cmn_location` | `parent` | `cmn_location` |
+| `cmn_location` | `primary_location` | `cmn_location` |
 | `sc_cat_item` | `location` | `cmn_location` |
 | `sys_user` | `location` | `cmn_location` |
 | `task` | `location` | `cmn_location` |
@@ -95,7 +155,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

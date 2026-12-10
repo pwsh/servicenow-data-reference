@@ -1,8 +1,8 @@
 ---
 table: cmdb_ci_solaris_server
 label: "Solaris Server"
-extends: cmdb_ci_server
-ancestors: [cmdb_ci_server, cmdb_ci_computer, cmdb_ci_hardware, cmdb_ci]
+extends: cmdb_ci_unix_server
+ancestors: [cmdb_ci_unix_server, cmdb_ci_server, cmdb_ci_computer, cmdb_ci_hardware, cmdb_ci, cmdb]
 group: cmdb-hardware
 display_field: name
 release: brazil
@@ -18,7 +18,7 @@ sources:
 **TL;DR:** Physical server running Solaris.
 
 - Table name: `cmdb_ci_solaris_server`  |  Label: Solaris Server  |  Release: Brazil
-- Class chain: `cmdb_ci_solaris_server` → `cmdb_ci_server` → `cmdb_ci_computer` → `cmdb_ci_hardware` → `cmdb_ci`
+- Class chain: `cmdb_ci_solaris_server` → `cmdb_ci_unix_server` → `cmdb_ci_server` → `cmdb_ci_computer` → `cmdb_ci_hardware` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
 
@@ -36,7 +36,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `firewall_status` | string |  | `cmdb_ci_server` |
 | `host_name` | string |  | `cmdb_ci_server` |
 | `used_for` | string |  | `cmdb_ci_server` |
-| `disaster_backup` | reference | `cmdb_ci_server` | `cmdb_ci_server` |
+| `dr_backup` | reference | `cmdb_ci_server` | `cmdb_ci_server` |
 | `cd_rom` | boolean |  | `cmdb_ci_computer` |
 | `cd_speed` | integer |  | `cmdb_ci_computer` |
 | `chassis_type` | string |  | `cmdb_ci_computer` |
@@ -44,7 +44,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cpu_core_thread` | integer |  | `cmdb_ci_computer` |
 | `cpu_count` | integer |  | `cmdb_ci_computer` |
 | `cpu_name` | string |  | `cmdb_ci_computer` |
-| `cpu_speed` | integer |  | `cmdb_ci_computer` |
+| `cpu_speed` | decimal |  | `cmdb_ci_computer` |
 | `cpu_type` | string |  | `cmdb_ci_computer` |
 | `cpu_manufacturer` | reference | `core_company` | `cmdb_ci_computer` |
 | `disk_space` | decimal |  | `cmdb_ci_computer` |
@@ -61,6 +61,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `hardware_status` | string |  | `cmdb_ci_hardware` |
 | `hardware_substatus` | string |  | `cmdb_ci_hardware` |
 | `default_gateway` | string |  | `cmdb_ci_hardware` |
+| `internet_facing` | boolean |  | `cmdb_ci_hardware` |
+| `most_frequent_user` | reference | `sys_user` | `cmdb_ci_hardware` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -108,7 +110,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_date` | glide_date_time |  | `cmdb_ci` |
 | `purchase_date` | glide_date |  | `cmdb_ci` |
 | `warranty_expiration` | glide_date |  | `cmdb_ci` |
-| `cost` | currency |  | `cmdb_ci` |
+| `cost` | float |  | `cmdb_ci` |
 | `cost_cc` | string |  | `cmdb_ci` |
 | `gl_account` | string |  | `cmdb_ci` |
 | `po_number` | string |  | `cmdb_ci` |
@@ -121,6 +123,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `skip_sync` | boolean |  | `cmdb_ci` |
 | `unverified` | boolean |  | `cmdb_ci` |
 | `duplicate_of` | reference | `cmdb_ci` | `cmdb_ci` |
+| `attestation_score` | integer |  | `cmdb_ci` |
+| `attestation_status` | string |  | `cmdb_ci` |
+| `attested` | boolean |  | `cmdb_ci` |
+| `attested_by` | reference | `sys_user` | `cmdb_ci` |
+| `attested_date` | glide_date_time |  | `cmdb_ci` |
+| `business_unit` | reference | `business_unit` | `cmdb_ci` |
+| `environment` | string |  | `cmdb_ci` |
+| `life_cycle_stage` | reference | `life_cycle_stage` | `cmdb_ci` |
+| `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
+| `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
+| `product_instance_id` | string |  | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -135,8 +148,9 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
-| `disaster_backup` | `cmdb_ci_server` | `disaster_backup.name` |
+| `dr_backup` | `cmdb_ci_server` | `dr_backup.name` |
 | `cpu_manufacturer` | `core_company` | `cpu_manufacturer.name` |
+| `most_frequent_user` | `sys_user` | `most_frequent_user.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -155,25 +169,40 @@ These come from parent classes (or are platform system fields) and can be querie
 | `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
+| `attested_by` | `sys_user` | `attested_by.name` |
+| `business_unit` | `business_unit` | `business_unit.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_solaris_server` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
-| `cmdb_ci_server` | `disaster_backup` | `cmdb_ci_server` |
-| `cmdb_software_instance` | `installed_on` | `cmdb_ci_server` |
-| `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci_hardware` |
+| `cmdb_ci_aix_server` | `mainframe` | `cmdb_ci_server` |
+| `cmdb_ci_server` | `dr_backup` | `cmdb_ci_server` |
+| `cmdb_ci_vm_object` | `server` | `cmdb_ci_server` |
+| `cmdb_ci_infra_service` | `provided_by` | `cmdb_ci_computer` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |
 | `task_ci` | `swapped_ci` | `cmdb_ci` |
+| `task_cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci` |
 
 ## Identification rule
 
@@ -185,7 +214,7 @@ Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

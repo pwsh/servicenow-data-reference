@@ -8,15 +8,19 @@
  "descendants": [],
  "display_field": "role",
  "group": "people",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "group",
    "label": "Group",
    "type": "reference",
    "reference": "sys_user_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sys_group_has_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Group receiving the role.",
    "sources": [
@@ -28,9 +32,11 @@
    "label": "Role",
    "type": "reference",
    "reference": "sys_user_role",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sys_group_has_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Role granted.",
    "sources": [
@@ -41,9 +47,11 @@
    "name": "inherits",
    "label": "Inherits",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "sys_group_has_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Whether the role is passed on to members.",
    "sources": [
@@ -57,11 +65,22 @@
    "choice": false,
    "defined_on": "sys_group_has_role",
    "confidence": "inferred",
+   "instance_status": "absent",
    "name_basis": "inferred",
    "description": "Whether members get the role.",
    "sources": [
     "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AssignRoleToGroup.html"
    ]
+  },
+  {
+   "name": "granted_by",
+   "label": "Granted by",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_group_has_role",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

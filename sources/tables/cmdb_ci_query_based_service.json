@@ -22,5 +22,112 @@
       "why": "Technology offerings"
     }
   ],
-  "columns": []
+  "columns": [
+    {
+      "name": "cmdb_group",
+      "label": "CMDB Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_group",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "filter",
+      "label": "Filter",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "hash",
+      "label": "Hash",
+      "type": "hash",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "table",
+      "label": "Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "update_in_process",
+      "label": "Update in process",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "view_result",
+      "label": "View service CIs",
+      "type": "glide_action_list",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "view_result_em",
+      "label": "View service CIs",
+      "type": "glide_action_list",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "warnings",
+      "label": "Warnings",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "0",
+          "label": "None"
+        },
+        {
+          "value": "1",
+          "label": "Service Max Limit"
+        },
+        {
+          "value": "2",
+          "label": "CIs Filtered From Result"
+        },
+        {
+          "value": "3",
+          "label": "Cmdb Max Limit"
+        }
+      ]
+    }
+  ]
 }

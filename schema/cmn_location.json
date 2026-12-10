@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "name",
  "group": "org",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
    "type": "string",
+   "max_length": 100,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Location name.",
    "sources": [
@@ -26,9 +30,11 @@
    "name": "full_name",
    "label": "Full name",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Hierarchical path name.",
    "sources": [
@@ -40,9 +46,11 @@
    "label": "Parent",
    "type": "reference",
    "reference": "cmn_location",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Parent location.",
    "sources": [
@@ -54,9 +62,11 @@
    "label": "Company",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Company at the location.",
    "sources": [
@@ -66,10 +76,12 @@
   {
    "name": "street",
    "label": "Street",
-   "type": "string",
+   "type": "multi_two_lines",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Street address.",
    "sources": [
@@ -80,9 +92,11 @@
    "name": "city",
    "label": "City",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "City.",
    "sources": [
@@ -93,9 +107,11 @@
    "name": "state",
    "label": "State / Province",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "State or province.",
    "sources": [
@@ -104,11 +120,13 @@
   },
   {
    "name": "zip",
-   "label": "Zip / Postal code",
+   "label": "Zip / Postal Code",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Postal code.",
    "sources": [
@@ -119,9 +137,49 @@
    "name": "country",
    "label": "Country",
    "type": "string",
-   "choice": false,
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Belgium",
+     "label": "Belgium"
+    },
+    {
+     "value": "Canada",
+     "label": "Canada"
+    },
+    {
+     "value": "France",
+     "label": "France"
+    },
+    {
+     "value": "Germany",
+     "label": "Germany"
+    },
+    {
+     "value": "Italy",
+     "label": "Italy"
+    },
+    {
+     "value": "Japan",
+     "label": "Japan"
+    },
+    {
+     "value": "Mexico",
+     "label": "Mexico"
+    },
+    {
+     "value": "USA",
+     "label": "USA"
+    },
+    {
+     "value": "United Kingdom",
+     "label": "United Kingdom"
+    }
+   ],
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Country.",
    "sources": [
@@ -132,9 +190,11 @@
    "name": "latitude",
    "label": "Latitude",
    "type": "float",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Latitude coordinate.",
    "sources": [
@@ -145,9 +205,11 @@
    "name": "longitude",
    "label": "Longitude",
    "type": "float",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Longitude coordinate.",
    "sources": [
@@ -156,11 +218,13 @@
   },
   {
    "name": "lat_long_error",
-   "label": "Lat Long error",
+   "label": "Lat long error",
    "type": "string",
+   "max_length": 1000,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Last geocoding error text.",
    "sources": [
@@ -170,10 +234,12 @@
   {
    "name": "phone",
    "label": "Phone",
-   "type": "phone_number_e164",
+   "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Phone number.",
    "sources": [
@@ -183,10 +249,12 @@
   {
    "name": "fax_phone",
    "label": "Fax phone",
-   "type": "phone_number_e164",
+   "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Fax number.",
    "sources": [
@@ -196,10 +264,13 @@
   {
    "name": "phone_territory",
    "label": "Phone territory",
-   "type": "string",
+   "type": "reference",
+   "reference": "sys_phone_territory",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Phone territory.",
    "sources": [
@@ -211,9 +282,11 @@
    "label": "Contact",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Contact person.",
    "sources": [
@@ -224,9 +297,11 @@
    "name": "stock_room",
    "label": "Stock room",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Whether the location is a stockroom.",
    "sources": [
@@ -237,14 +312,165 @@
    "name": "time_zone",
    "label": "Time zone",
    "type": "string",
-   "choice": false,
+   "max_length": 40,
+   "choice": true,
    "defined_on": "cmn_location",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Time zone of the location.",
    "sources": [
     "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
    ]
+  },
+  {
+   "name": "cmn_location_source",
+   "label": "Location source",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "ldap",
+     "label": "LDAP"
+    },
+    {
+     "value": "workday",
+     "label": "Workday"
+    },
+    {
+     "value": "azure",
+     "label": "Azure"
+    }
+   ],
+   "defined_on": "cmn_location",
+   "confidence": "instance"
+  },
+  {
+   "name": "cmn_location_type",
+   "label": "Location type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "region",
+     "label": "Region"
+    },
+    {
+     "value": "country",
+     "label": "Country"
+    },
+    {
+     "value": "state/province",
+     "label": "State/Province"
+    },
+    {
+     "value": "city",
+     "label": "City"
+    },
+    {
+     "value": "site",
+     "label": "Site"
+    },
+    {
+     "value": "campus",
+     "label": "Campus"
+    },
+    {
+     "value": "building/structure",
+     "label": "Building/Structure"
+    },
+    {
+     "value": "floor",
+     "label": "Floor"
+    },
+    {
+     "value": "place",
+     "label": "Place"
+    },
+    {
+     "value": "room",
+     "label": "Room"
+    },
+    {
+     "value": "zone",
+     "label": "Zone"
+    },
+    {
+     "value": "geolocation",
+     "label": "Geolocation"
+    }
+   ],
+   "defined_on": "cmn_location",
+   "confidence": "instance"
+  },
+  {
+   "name": "coordinates_retrieved_on",
+   "label": "Coordinates retrieved on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance"
+  },
+  {
+   "name": "duplicate",
+   "label": "Duplicate",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance"
+  },
+  {
+   "name": "life_cycle_stage",
+   "label": "Life Cycle Stage",
+   "type": "reference",
+   "reference": "life_cycle_stage",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance"
+  },
+  {
+   "name": "life_cycle_stage_status",
+   "label": "Life Cycle Stage Status",
+   "type": "reference",
+   "reference": "life_cycle_stage_status",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance"
+  },
+  {
+   "name": "managed_by_group",
+   "label": "Managed by group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance"
+  },
+  {
+   "name": "parent_hp1",
+   "label": "Parent HP1",
+   "type": "record_hierarchy_path",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance"
+  },
+  {
+   "name": "primary_location",
+   "label": "Primary location",
+   "type": "reference",
+   "reference": "cmn_location",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

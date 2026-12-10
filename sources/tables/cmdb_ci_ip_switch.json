@@ -23,37 +23,43 @@
       "choice": false,
       "reference": null,
       "description": "Number of ports.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "stack",
       "label": "Stack",
-      "type": "unknown",
+      "type": "boolean",
       "choice": false,
       "reference": null,
       "description": "Whether the switch is part of a stack.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "stack_mode",
-      "label": "Stack mode",
+      "label": "Stack Mode",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Role in the stack.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     }
   ]
 }

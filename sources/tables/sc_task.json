@@ -5,7 +5,7 @@
   "group": "task",
   "description": "Work step (SCTASK number) generated to fulfil a requested item, for example a technician task. It is the lowest level of REQ -> RITM -> SCTASK.",
   "display_field": "number",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html",
     "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html"
@@ -47,11 +47,13 @@
       "choice": false,
       "reference": "sc_req_item",
       "description": "Requested item (RITM) this task fulfils.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "request",
@@ -60,11 +62,46 @@
       "choice": false,
       "reference": "sc_request",
       "description": "Request (REQ) at the top of the hierarchy.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "calendar_stc",
+      "label": "Resolve Time",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "cat_item",
+      "label": "Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "sc_catalog",
+      "label": "Catalog",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_catalog",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

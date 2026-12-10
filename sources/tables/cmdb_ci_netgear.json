@@ -22,11 +22,13 @@
       "choice": false,
       "reference": null,
       "description": "Device can route IP.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "can_switch",
@@ -35,24 +37,28 @@
       "choice": false,
       "reference": null,
       "description": "Device can switch.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "can_hub",
-      "label": "Can hub",
+      "label": "Can hub IP",
       "type": "boolean",
       "choice": false,
       "reference": null,
       "description": "Device acts as a hub.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "can_partitionvlans",
@@ -61,11 +67,252 @@
       "choice": false,
       "reference": null,
       "description": "Device can partition VLANs (name taken from the ip_switch row; the netgear row label is garbled in the docs).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "bandwidth",
+      "label": "Estimated bandwidth",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "channels",
+      "label": "Channels",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "cpu_count",
+      "label": "CPU count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "cpu_manufacturer",
+      "label": "CPU manufacturer",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "cpu_speed",
+      "label": "CPU speed (MHz)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "cpu_type",
+      "label": "CPU type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "device_type",
+      "label": "Device type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "router",
+          "label": "Router"
+        },
+        {
+          "value": "switch",
+          "label": "Switch"
+        },
+        {
+          "value": "hub",
+          "label": "Hub"
+        },
+        {
+          "value": "gateway",
+          "label": "Gateway"
+        },
+        {
+          "value": "bridge",
+          "label": "Bridge"
+        },
+        {
+          "value": "pix",
+          "label": "PIX"
+        },
+        {
+          "value": "layer_3_switch",
+          "label": "Layer 3 Switch"
+        },
+        {
+          "value": "firewall",
+          "label": "Firewall"
+        },
+        {
+          "value": "vpn_host",
+          "label": "VPN Host"
+        },
+        {
+          "value": "wireless_access_point",
+          "label": "Wireless Access Point"
+        }
+      ]
+    },
+    {
+      "name": "discovery_proto_id",
+      "label": "Discovery Protocol ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 256
+    },
+    {
+      "name": "discovery_proto_type",
+      "label": "Discovery Protocol Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "CDP",
+          "label": "CDP"
+        },
+        {
+          "value": "LLDP",
+          "label": "LLDP"
+        }
+      ]
+    },
+    {
+      "name": "disk_space",
+      "label": "Disk space (GB)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "firmware_manufacturer",
+      "label": "Firmware manufacturer",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "firmware_version",
+      "label": "Firmware version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "physical_interface_count",
+      "label": "Physical interface count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "ports",
+      "label": "Ports",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "ram",
+      "label": "RAM (MB)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "range",
+      "label": "Range",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "snmp_sys_location",
+      "label": "SNMP Location",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

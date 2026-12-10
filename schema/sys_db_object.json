@@ -2,28 +2,36 @@
  "table": "sys_db_object",
  "label": "Table",
  "release": "brazil",
- "extends": null,
- "ancestors": [],
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
  "children": [],
  "descendants": [],
  "display_field": "label",
  "group": "platform",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
    "type": "string",
+   "max_length": 80,
    "defined_on": "sys_db_object",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Internal table name, e.g. cmdb_ci_server. Join target for sys_class_name."
   },
   {
    "name": "label",
    "label": "Label",
-   "type": "translated_field",
+   "type": "documentation_field",
+   "max_length": 80,
    "defined_on": "sys_db_object",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Human-readable table/class label (translated per language)."
   },
@@ -32,8 +40,10 @@
    "label": "Extends table",
    "type": "reference",
    "reference": "sys_db_object",
+   "max_length": 32,
    "defined_on": "sys_db_object",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The parent table; follow repeatedly to reach the root."
   },
@@ -41,10 +51,303 @@
    "name": "is_extendable",
    "label": "Extensible",
    "type": "boolean",
+   "max_length": 40,
    "defined_on": "sys_db_object",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Whether other tables can extend this one."
+  },
+  {
+   "name": "access",
+   "label": "Accessible from",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "public",
+     "label": "All application scopes"
+    },
+    {
+     "value": "package_private",
+     "label": "This application scope only"
+    }
+   ],
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "actions_access",
+   "label": "Allow UI actions",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "alter_access",
+   "label": "Allow new fields",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "caller_access",
+   "label": "Caller Access",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Caller Tracking"
+    },
+    {
+     "value": "2",
+     "label": "Caller Restriction"
+    }
+   ],
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "client_scripts_access",
+   "label": "Allow client scripts",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "configuration_access",
+   "label": "Allow configuration",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "create_access",
+   "label": "Can create",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "create_access_controls",
+   "label": "Create access controls",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "delete_access",
+   "label": "Can delete",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "extension_model",
+   "label": "Extension model",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "class",
+     "label": "Table per class"
+    },
+    {
+     "value": "hierarchy",
+     "label": "Table per hierarchy"
+    },
+    {
+     "value": "partition",
+     "label": "Table per partition"
+    }
+   ],
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "filter_extension",
+   "label": "Filter extension",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "is_data_interface",
+   "label": "Is Data Interface",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "is_df_table",
+   "label": "DataFabric Table",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "live_feed_enabled",
+   "label": "Live feed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "number_ref",
+   "label": "Auto number",
+   "type": "reference",
+   "reference": "sys_number",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "provider_class",
+   "label": "Provider class",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "read_access",
+   "label": "Can read",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "scriptable_table",
+   "label": "Remote Table",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_class_code",
+   "label": "Sys class code",
+   "type": "sys_class_code",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "update_access",
+   "label": "Can update",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "user_role",
+   "label": "User role",
+   "type": "reference",
+   "reference": "sys_user_role",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "ws_access",
+   "label": "Allow access to this table via web services",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_db_object",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

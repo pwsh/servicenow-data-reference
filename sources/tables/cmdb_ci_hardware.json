@@ -38,38 +38,120 @@
       "choice": true,
       "reference": null,
       "description": "Status of the hardware (for example In Maintenance, Retired); synced to the asset.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "installed",
+          "label": "Installed"
+        },
+        {
+          "value": "in_maintenance",
+          "label": "In Maintenance"
+        },
+        {
+          "value": "in_stock",
+          "label": "In Stock"
+        },
+        {
+          "value": "out_of_stock",
+          "label": "Out of Stock"
+        },
+        {
+          "value": "in_transit",
+          "label": "In Transit"
+        },
+        {
+          "value": "defective",
+          "label": "Defective"
+        },
+        {
+          "value": "in_disposition",
+          "label": "In Disposition"
+        },
+        {
+          "value": "retired",
+          "label": "Retired"
+        },
+        {
+          "value": "on_order",
+          "label": "On Order"
+        },
+        {
+          "value": "pending_install",
+          "label": "Pending Install"
+        },
+        {
+          "value": "pending_repair",
+          "label": "Pending Repair"
+        },
+        {
+          "value": "pending_transfer",
+          "label": "Pending Transfer"
+        },
+        {
+          "value": "stolen",
+          "label": "Stolen"
+        }
+      ]
     },
     {
       "name": "hardware_substatus",
-      "label": "Hardware substatus",
+      "label": "Substatus",
       "type": "string",
       "choice": true,
       "reference": null,
       "description": "Secondary status; the allowed choices depend on hardware_status.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "default_gateway",
-      "label": "Default gateway",
+      "label": "Default Gateway",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Default gateway the computer routes through.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "internet_facing",
+      "label": "Internet Facing",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "most_frequent_user",
+      "label": "Most frequent logged in user",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."

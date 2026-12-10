@@ -1,0 +1,48 @@
+{
+  "table": "cmdb_ci_vcenter_server_obj",
+  "label": "VMware vCenter Server Object",
+  "extends": "cmdb_ci_virtualization_server",
+  "group": "cmdb-virtual",
+  "source": "instance",
+  "description": "Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its columns are inherited by every subclass.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "morid",
+      "label": "Managed object reference ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "vcenter_ref",
+      "label": "vCenter Reference",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_vcenter",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "vcenter_uuid",
+      "label": "vCenter Instance UUID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    }
+  ]
+}

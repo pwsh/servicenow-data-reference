@@ -20,14 +20,15 @@ sources:
 
 - Table name: `alm_hardware`  |  Label: Hardware  |  Release: Brazil
 - Class chain: `alm_hardware` → `alm_asset`
-- Display field: `display_name` (reference fields pointing here show this value) — inferred
+- Display field: `display_name` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `alm_hardware`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `mac_address` | MAC address | string |  | documented | Deprecated MAC column on hardware assets; superseded by alm_asset.mac_addr. |
+| `mac_address` | MAC address | string |  | documented, NOT on base instance | Deprecated MAC column on hardware assets; superseded by alm_asset.mac_addr. |
+| `eligible_for_refresh` | Eligible for refresh | boolean |  | instance |  |
 
 ## Inherited columns available on `alm_hardware`
 
@@ -68,7 +69,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `install_date` | glide_date_time |  | `alm_asset` |
 | `assigned` | glide_date_time |  | `alm_asset` |
 | `warranty_expiration` | glide_date |  | `alm_asset` |
-| `depreciation` | reference | `cmn_depreciation` | `alm_asset` |
+| `depreciation` | reference | `cmdb_depreciation` | `alm_asset` |
 | `salvage_value` | currency |  | `alm_asset` |
 | `depreciated_amount` | currency |  | `alm_asset` |
 | `residual` | currency |  | `alm_asset` |
@@ -76,8 +77,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `retirement_date` | glide_date |  | `alm_asset` |
 | `retired` | glide_date |  | `alm_asset` |
 | `disposal_reason` | string |  | `alm_asset` |
-| `resale_price` | currency |  | `alm_asset` |
-| `beneficiary` | string |  | `alm_asset` |
+| `resale_price` | price |  | `alm_asset` |
+| `beneficiary` | reference | `core_company` | `alm_asset` |
 | `parent` | reference | `alm_asset` | `alm_asset` |
 | `reserved_for` | reference | `sys_user` | `alm_asset` |
 | `pre_allocated` | boolean |  | `alm_asset` |
@@ -90,6 +91,18 @@ These come from parent classes (or are platform system fields) and can be querie
 | `skip_sync` | boolean |  | `alm_asset` |
 | `old_status` | string |  | `alm_asset` |
 | `old_substatus` | string |  | `alm_asset` |
+| `active_to` | boolean |  | `alm_asset` |
+| `asset_function` | string |  | `alm_asset` |
+| `checked_in` | glide_date_time |  | `alm_asset` |
+| `checked_out` | glide_date_time |  | `alm_asset` |
+| `depreciation_date` | glide_date_time |  | `alm_asset` |
+| `due` | glide_date_time |  | `alm_asset` |
+| `due_in` | string |  | `alm_asset` |
+| `life_cycle_stage` | reference | `life_cycle_stage` | `alm_asset` |
+| `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `alm_asset` |
+| `model_component_id` | reference | `cmdb_m2m_model_component` | `alm_asset` |
+| `product_instance_id` | string |  | `alm_asset` |
+| `resold_value` | currency |  | `alm_asset` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -119,9 +132,13 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cost_center` | `cmn_cost_center` | `cost_center.name` |
 | `vendor` | `core_company` | `vendor.name` |
 | `request_line` | `sc_req_item` | `request_line.number` |
-| `depreciation` | `cmn_depreciation` | `depreciation.?` |
+| `depreciation` | `cmdb_depreciation` | `depreciation.?` |
+| `beneficiary` | `core_company` | `beneficiary.name` |
 | `parent` | `alm_asset` | `parent.display_name` |
 | `reserved_for` | `sys_user` | `reserved_for.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `model_component_id` | `cmdb_m2m_model_component` | `model_component_id.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `alm_hardware` or its parents)
@@ -146,7 +163,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

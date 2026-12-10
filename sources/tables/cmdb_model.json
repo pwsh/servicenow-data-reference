@@ -5,7 +5,7 @@
   "group": "asset",
   "description": "Product model: catalogue definition (manufacturer plus model) from which assets and CIs are created. Hardware and enterprise models are subclasses.",
   "display_field": "display_name",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
     "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html",
@@ -43,12 +43,14 @@
       "choice": false,
       "reference": null,
       "description": "Model name.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "display_name",
@@ -57,12 +59,14 @@
       "choice": false,
       "reference": null,
       "description": "Generated from manufacturer and name.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "manufacturer",
@@ -71,12 +75,14 @@
       "choice": false,
       "reference": "core_company",
       "description": "Company that makes the model.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "model_number",
@@ -85,12 +91,14 @@
       "choice": false,
       "reference": null,
       "description": "Manufacturer or internal model number.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "documented"
     },
     {
       "name": "short_description",
@@ -99,12 +107,14 @@
       "choice": false,
       "reference": null,
       "description": "Short description.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "documented"
     },
     {
       "name": "cmdb_model_category",
@@ -113,13 +123,15 @@
       "choice": false,
       "reference": "cmdb_model_category",
       "description": "Categories the model can belong to; drive CI/asset creation.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 1024,
+      "doc_confidence": "documented"
     },
     {
       "name": "status",
@@ -128,12 +140,32 @@
       "choice": true,
       "reference": null,
       "description": "Model status; EAM options Build, In Production, Retired, Sold.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "Build",
+          "label": "Build"
+        },
+        {
+          "value": "In Production",
+          "label": "In Production"
+        },
+        {
+          "value": "Retired",
+          "label": "Retired"
+        },
+        {
+          "value": "Sold",
+          "label": "Sold"
+        }
+      ]
     },
     {
       "name": "owner",
@@ -142,26 +174,30 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Person responsible.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "cost",
       "label": "Cost",
-      "type": "currency",
+      "type": "price",
       "choice": false,
       "reference": null,
       "description": "Cost of one unit.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 15,
+      "doc_confidence": "documented"
     },
     {
       "name": "asset_tracking_strategy",
@@ -170,12 +206,28 @@
       "choice": true,
       "reference": null,
       "description": "Whether and how assets are created for the model.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "leave_to_category",
+          "label": "Leave to category"
+        },
+        {
+          "value": "track_as_consumable",
+          "label": "Create consumable asset"
+        },
+        {
+          "value": "do_not_track",
+          "label": "Don't create assets"
+        }
+      ]
     },
     {
       "name": "acquisition_method",
@@ -184,12 +236,28 @@
       "choice": true,
       "reference": null,
       "description": "Buy, lease or both (EAM).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "Both",
+          "label": "Both"
+        },
+        {
+          "value": "Buy",
+          "label": "Buy"
+        },
+        {
+          "value": "Lease",
+          "label": "Lease"
+        }
+      ]
     },
     {
       "name": "barcode",
@@ -198,12 +266,14 @@
       "choice": false,
       "reference": null,
       "description": "Manufacturer barcode.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "certified",
@@ -212,12 +282,14 @@
       "choice": false,
       "reference": null,
       "description": "Whether the model is approved for use.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "expenditure_type",
@@ -226,12 +298,24 @@
       "choice": true,
       "reference": null,
       "description": "Capex or Opex.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "capex",
+          "label": "Capex"
+        },
+        {
+          "value": "opex",
+          "label": "Opex"
+        }
+      ]
     },
     {
       "name": "comments",
@@ -240,12 +324,560 @@
       "choice": false,
       "reference": null,
       "description": "Comments.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "asset_tracking_unit",
+      "label": "Asset tracking unit",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model_unit",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "bundle",
+      "label": "Bundle",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "cmdb_ci_class",
+      "label": "CMDB CI class",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "current",
+      "label": "Current",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "current_unit",
+      "label": "Current Unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "mA",
+          "label": "Milliamperes (mA)"
+        },
+        {
+          "value": "A",
+          "label": "Amperes (A)"
+        }
+      ]
+    },
+    {
+      "name": "depreciation",
+      "label": "Depreciation",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_depreciation",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    },
+    {
+      "name": "dimensions_unit",
+      "label": "Dimensions Unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "energy_star",
+      "label": "Energy Star",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "energy_use",
+      "label": "Energy use",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "eol_emission",
+      "label": "End-of-life emission (kgCO2e)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 22
+    },
+    {
+      "name": "expected_lifespan",
+      "label": "Expected lifespan",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 17
+    },
+    {
+      "name": "expected_lifetime_co2e",
+      "label": "Expected lifetime CO2e",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "flow_rate",
+      "label": "Flow Rate (cfm)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "full_name",
+      "label": "Full name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "height",
+      "label": "Height",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "length",
+      "label": "Length",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "life_cycle_stage",
+      "label": "Life Cycle Stage",
+      "type": "reference",
+      "choice": false,
+      "reference": "life_cycle_stage",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "life_cycle_stage_status",
+      "label": "Life Cycle Stage Status",
+      "type": "reference",
+      "choice": false,
+      "reference": "life_cycle_stage_status",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "main_component",
+      "label": "Main component",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_m2m_model_component",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "manufacturing_emission",
+      "label": "Manufacturing emission (kgCO2e)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 22
+    },
+    {
+      "name": "picture",
+      "label": "Picture",
+      "type": "user_image",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "power_consumption",
+      "label": "Power (watts)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "power_unit",
+      "label": "Power unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "W",
+          "label": "Watts (W)"
+        },
+        {
+          "value": "kW",
+          "label": "Kilowatts (kW)"
+        },
+        {
+          "value": "mW",
+          "label": "Megawatts (mW)"
+        },
+        {
+          "value": "HP",
+          "label": "Horsepower (HP)"
+        }
+      ]
+    },
+    {
+      "name": "product_catalog_item",
+      "label": "Catalog Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "rack_units",
+      "label": "Height (U)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "rated_power",
+      "label": "Rated Power",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "salvage_value",
+      "label": "Salvage value",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20
+    },
+    {
+      "name": "sla",
+      "label": "SLA",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 30
+    },
+    {
+      "name": "sound_power",
+      "label": "Sound Power (bels)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "transportation_emission",
+      "label": "Transportation emission (kgCO2e)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 22
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "Generic",
+          "label": "Generic"
+        },
+        {
+          "value": "Product",
+          "label": "Product"
+        }
+      ]
+    },
+    {
+      "name": "typical_energy_consumption",
+      "label": "Typical energy consumption (kWh)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 22
+    },
+    {
+      "name": "unit_of_measure_system",
+      "label": "Unit of Measure System",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "metric",
+          "label": "Metric"
+        },
+        {
+          "value": "us imperial",
+          "label": "US Imperial"
+        }
+      ]
+    },
+    {
+      "name": "usage_emission",
+      "label": "Usage emission (kgCO2e)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 22
+    },
+    {
+      "name": "voltage",
+      "label": "Voltage",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "voltage_unit",
+      "label": "Voltage unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "V",
+          "label": "Volts (V)"
+        },
+        {
+          "value": "kV",
+          "label": "Kilovolts (kV)"
+        },
+        {
+          "value": "mV",
+          "label": "Megavolts (mV)"
+        }
+      ]
+    },
+    {
+      "name": "volume",
+      "label": "Volume",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "volume_unit",
+      "label": "Volume unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "weight",
+      "label": "Weight (lbs)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "weight_decimal",
+      "label": "Weight",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
+    },
+    {
+      "name": "weight_unit",
+      "label": "Weight unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "width",
+      "label": "Width",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15
     }
   ]
 }

@@ -14,5 +14,17 @@
     "Adds no columns per docs."
   ],
   "related_tables": [],
-  "columns": []
+  "columns": [
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ]
 }

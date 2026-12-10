@@ -8,15 +8,19 @@
  "descendants": [],
  "display_field": "role",
  "group": "people",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "user",
    "label": "User",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sys_user_has_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Holder of the role.",
    "sources": [
@@ -28,9 +32,11 @@
    "label": "Role",
    "type": "reference",
    "reference": "sys_user_role",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sys_user_has_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The role held.",
    "sources": [
@@ -41,9 +47,11 @@
    "name": "inherited",
    "label": "Inherited",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "sys_user_has_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "True if the grant comes from a group or containing role.",
    "sources": [
@@ -54,10 +62,12 @@
    "name": "granted_by",
    "label": "Granted by",
    "type": "reference",
-   "reference": "sys_user",
+   "reference": "sys_user_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sys_user_has_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "User who directly granted the role.",
    "sources": [
@@ -68,14 +78,64 @@
    "name": "state",
    "label": "State",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "active",
+     "label": "Active"
+    },
+    {
+     "value": "pending_approval",
+     "label": "Pending approval"
+    }
+   ],
    "defined_on": "sys_user_has_role",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Grant state; used for time-limited roles.",
    "sources": [
     "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
    ]
+  },
+  {
+   "name": "included_in_role",
+   "label": "Included in role",
+   "type": "reference",
+   "reference": "sys_user_has_role",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_user_has_role",
+   "confidence": "instance"
+  },
+  {
+   "name": "included_in_role_instance",
+   "label": "Included in role instance",
+   "type": "reference",
+   "reference": "sys_user_role_contains",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_user_has_role",
+   "confidence": "instance"
+  },
+  {
+   "name": "inh_count",
+   "label": "Inheritance Count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_user_has_role",
+   "confidence": "instance"
+  },
+  {
+   "name": "inh_map",
+   "label": "Inheritance Map",
+   "type": "glide_action_list",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_user_has_role",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci",
   "label": "Configuration Item",
-  "extends": null,
+  "extends": "cmdb",
   "group": "cmdb-core",
   "description": "Root of the CMDB class hierarchy; every CI row (server, switch, application, service...) lives here or in a descendant, and sys_class_name tells which class.",
   "display_field": "name",
@@ -39,12 +39,14 @@
       "choice": false,
       "reference": null,
       "description": "Name of the CI; for servers this is the hostname.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "asset_tag",
@@ -53,12 +55,14 @@
       "choice": false,
       "reference": null,
       "description": "Asset or service tag of the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "serial_number",
@@ -67,12 +71,14 @@
       "choice": false,
       "reference": null,
       "description": "System serial number. Other serial types belong in cmdb_serial_number.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "model_number",
@@ -81,12 +87,14 @@
       "choice": false,
       "reference": null,
       "description": "Manufacturer model number.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "model_id",
@@ -95,12 +103,14 @@
       "choice": false,
       "reference": "cmdb_model",
       "description": "Product model of the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "manufacturer",
@@ -109,12 +119,14 @@
       "choice": false,
       "reference": "core_company",
       "description": "Company that makes the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "vendor",
@@ -123,12 +135,14 @@
       "choice": false,
       "reference": "core_company",
       "description": "Company the CI was acquired from.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "company",
@@ -137,12 +151,14 @@
       "choice": false,
       "reference": "core_company",
       "description": "Company the CI belongs to.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "owned_by",
@@ -151,12 +167,14 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who owns the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "managed_by",
@@ -165,12 +183,14 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who manages the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "assigned_to",
@@ -179,12 +199,14 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User the CI is assigned to.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "supported_by",
@@ -193,12 +215,14 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who supports the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "support_group",
@@ -207,41 +231,47 @@
       "choice": false,
       "reference": "sys_user_group",
       "description": "Group that supports the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "assignment_group",
-      "label": "Approval group",
-      "type": "reference",
-      "choice": false,
-      "reference": "sys_user_group",
-      "description": "Group used for approvals / default task assignment (docs label it Approval Group).",
-      "confidence": "documented",
-      "sources": [
-        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
-        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
-      ],
-      "name_basis": "crosscheck"
-    },
-    {
-      "name": "change_control",
       "label": "Change group",
       "type": "reference",
       "choice": false,
       "reference": "sys_user_group",
+      "description": "Group used for approvals / default task assignment (docs label it Approval Group).",
+      "confidence": "instance",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
+      ],
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "change_control",
+      "label": "Approval group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
       "description": "Group that handles changes to the CI (docs label: Change Group).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "cost_center",
@@ -250,12 +280,14 @@
       "choice": false,
       "reference": "cmn_cost_center",
       "description": "Cost center charged for the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "department",
@@ -264,12 +296,14 @@
       "choice": false,
       "reference": "cmn_department",
       "description": "Department that uses the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "location",
@@ -278,12 +312,14 @@
       "choice": false,
       "reference": "cmn_location",
       "description": "Physical location of the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "asset",
@@ -292,12 +328,14 @@
       "choice": false,
       "reference": "alm_asset",
       "description": "Linked asset record; kept in sync with the CI unless skip_sync is set.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "maintenance_schedule",
@@ -306,12 +344,14 @@
       "choice": false,
       "reference": "cmn_schedule",
       "description": "Schedule of maintenance windows for the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "schedule",
@@ -320,26 +360,68 @@
       "choice": false,
       "reference": "cmn_schedule",
       "description": "Schedule used for normal processing.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "install_status",
-      "label": "Status",
+      "label": "Install Status",
       "type": "integer",
       "choice": true,
       "reference": null,
       "description": "Install/lifecycle status (for example installed, retired, absent). Service Mapping ignores hosts with status absent (100).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Installed"
+        },
+        {
+          "value": "100",
+          "label": "Absent"
+        },
+        {
+          "value": "2",
+          "label": "On Order"
+        },
+        {
+          "value": "3",
+          "label": "In Maintenance"
+        },
+        {
+          "value": "4",
+          "label": "Pending Install"
+        },
+        {
+          "value": "5",
+          "label": "Pending Repair"
+        },
+        {
+          "value": "6",
+          "label": "In Stock"
+        },
+        {
+          "value": "7",
+          "label": "Retired"
+        },
+        {
+          "value": "8",
+          "label": "Stolen"
+        }
+      ]
     },
     {
       "name": "operational_status",
@@ -348,12 +430,40 @@
       "choice": true,
       "reference": null,
       "description": "Current operational state; 1 means Operational. Service Mapping ignores hosts that are not 1.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Operational"
+        },
+        {
+          "value": "2",
+          "label": "Non-Operational"
+        },
+        {
+          "value": "3",
+          "label": "Repair in Progress"
+        },
+        {
+          "value": "4",
+          "label": "DR Standby"
+        },
+        {
+          "value": "5",
+          "label": "Ready"
+        },
+        {
+          "value": "6",
+          "label": "Retired"
+        }
+      ]
     },
     {
       "name": "category",
@@ -362,12 +472,14 @@
       "choice": true,
       "reference": null,
       "description": "Category of the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "subcategory",
@@ -376,12 +488,14 @@
       "choice": true,
       "reference": null,
       "description": "Subcategory of the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "short_description",
@@ -390,12 +504,14 @@
       "choice": false,
       "reference": null,
       "description": "Short free-text description (Discovery often stores the uname/process description here).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 1000,
+      "doc_confidence": "documented"
     },
     {
       "name": "comments",
@@ -404,12 +520,14 @@
       "choice": false,
       "reference": null,
       "description": "Free-text comments.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "attributes",
@@ -418,40 +536,46 @@
       "choice": false,
       "reference": null,
       "description": "Free-text notes about how the CI attributes are used.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 65000,
+      "doc_confidence": "documented"
     },
     {
       "name": "ip_address",
-      "label": "IP address",
+      "label": "IP Address",
       "type": "ip_addr",
       "choice": false,
       "reference": null,
       "description": "Primary IP address of the CI. Per-interface addresses live in cmdb_ci_ip_address / cmdb_ci_network_adapter.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "mac_address",
-      "label": "MAC address",
+      "label": "MAC Address",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "MAC address of the CI. For computers/servers use cmdb_ci_network_adapter instead.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 24,
+      "doc_confidence": "documented"
     },
     {
       "name": "fqdn",
@@ -460,26 +584,30 @@
       "choice": false,
       "reference": null,
       "description": "Fully qualified domain name.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "dns_domain",
-      "label": "DNS domain",
+      "label": "DNS Domain",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "DNS domain the CI belongs to.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "discovery_source",
@@ -488,12 +616,96 @@
       "choice": true,
       "reference": null,
       "description": "Most trusted source that discovered/populated the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "ACC-Visibility",
+          "label": "ACC-Visibility"
+        },
+        {
+          "value": "AgentClientCollector",
+          "label": "AgentClientCollector"
+        },
+        {
+          "value": "Altiris",
+          "label": "Altiris"
+        },
+        {
+          "value": "Cloud Insights Billing",
+          "label": "Cloud Insights Billing"
+        },
+        {
+          "value": "CredentiallessDiscovery",
+          "label": "CredentiallessDiscovery"
+        },
+        {
+          "value": "EventManagement",
+          "label": "EventManagement"
+        },
+        {
+          "value": "Health Log Analytics",
+          "label": "Health Log Analytics"
+        },
+        {
+          "value": "ImportSet",
+          "label": "ImportSet"
+        },
+        {
+          "value": "LANDesk",
+          "label": "LANDesk"
+        },
+        {
+          "value": "MS SMS",
+          "label": "MS SMS"
+        },
+        {
+          "value": "Manual Entry",
+          "label": "Manual Entry"
+        },
+        {
+          "value": "Manual via IRE",
+          "label": "Manual via IRE"
+        },
+        {
+          "value": "ManualStagingTable",
+          "label": "ManualStagingTable"
+        },
+        {
+          "value": "OpenView",
+          "label": "OpenView"
+        },
+        {
+          "value": "Other Automated",
+          "label": "Other Automated"
+        },
+        {
+          "value": "PatternDesigner",
+          "label": "PatternDesigner"
+        },
+        {
+          "value": "SNAssetManagement",
+          "label": "SNAssetManagement"
+        },
+        {
+          "value": "ServiceNow",
+          "label": "ServiceNow"
+        },
+        {
+          "value": "ServiceWatch",
+          "label": "ServiceWatch"
+        },
+        {
+          "value": "Tivoli",
+          "label": "Tivoli"
+        }
+      ]
     },
     {
       "name": "first_discovered",
@@ -502,12 +714,14 @@
       "choice": false,
       "reference": null,
       "description": "When the CI was first discovered.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "last_discovered",
@@ -516,12 +730,14 @@
       "choice": false,
       "reference": null,
       "description": "When the CI was last discovered; used for staleness.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "correlation_id",
@@ -530,12 +746,14 @@
       "choice": false,
       "reference": null,
       "description": "ID of the CI in another data source.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 512,
+      "doc_confidence": "documented"
     },
     {
       "name": "start_date",
@@ -544,12 +762,14 @@
       "choice": false,
       "reference": null,
       "description": "When the CI was last started (Discovery fills it from uptime).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "install_date",
@@ -558,12 +778,14 @@
       "choice": false,
       "reference": null,
       "description": "When the CI was installed.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "assigned",
@@ -572,12 +794,14 @@
       "choice": false,
       "reference": null,
       "description": "When the CI was assigned to the user.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "checked_in",
@@ -586,12 +810,14 @@
       "choice": false,
       "reference": null,
       "description": "When the CI was checked in.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "checked_out",
@@ -600,12 +826,14 @@
       "choice": false,
       "reference": null,
       "description": "When the CI was checked out.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "due",
@@ -614,26 +842,44 @@
       "choice": false,
       "reference": null,
       "description": "Date the CI is due back.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "due_in",
       "label": "Due in",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Textual description of when the CI is due.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "1 Day",
+          "label": "1 Day"
+        },
+        {
+          "value": "1 Hour",
+          "label": "1 Hour"
+        },
+        {
+          "value": "1 Week",
+          "label": "1 Week"
+        }
+      ]
     },
     {
       "name": "order_date",
@@ -642,12 +888,14 @@
       "choice": false,
       "reference": null,
       "description": "When the CI was ordered.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "delivery_date",
@@ -656,12 +904,14 @@
       "choice": false,
       "reference": null,
       "description": "When the ordered CI was received.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "purchase_date",
@@ -670,12 +920,14 @@
       "choice": false,
       "reference": null,
       "description": "Purchase date.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "warranty_expiration",
@@ -684,40 +936,60 @@
       "choice": false,
       "reference": null,
       "description": "Date the warranty ends.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cost",
       "label": "Cost",
-      "type": "currency",
+      "type": "float",
       "choice": false,
       "reference": null,
       "description": "Cost in the currency given by cost_cc.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cost_cc",
       "label": "Cost currency",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Currency code for cost.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 3,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "EUR",
+          "label": "EUR"
+        },
+        {
+          "value": "GBP",
+          "label": "GBP"
+        },
+        {
+          "value": "USD",
+          "label": "USD"
+        }
+      ]
     },
     {
       "name": "gl_account",
@@ -726,12 +998,14 @@
       "choice": false,
       "reference": null,
       "description": "General ledger account.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "po_number",
@@ -740,12 +1014,14 @@
       "choice": false,
       "reference": null,
       "description": "Purchase order number.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "invoice_number",
@@ -754,12 +1030,14 @@
       "choice": false,
       "reference": null,
       "description": "Invoice number for the purchase.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "lease_id",
@@ -768,26 +1046,64 @@
       "choice": false,
       "reference": null,
       "description": "Lease contract number.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "justification",
       "label": "Justification",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Why the CI exists.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 80,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "New employee hire",
+          "label": "New employee hire"
+        },
+        {
+          "value": "Replace in repair",
+          "label": "Replace in repair"
+        },
+        {
+          "value": "Replace stolen",
+          "label": "Replace stolen"
+        },
+        {
+          "value": "Replacement",
+          "label": "Replacement"
+        },
+        {
+          "value": "Stock replenishment",
+          "label": "Stock replenishment"
+        },
+        {
+          "value": "Swap",
+          "label": "Swap"
+        },
+        {
+          "value": "Testing",
+          "label": "Testing"
+        },
+        {
+          "value": "Upgrade",
+          "label": "Upgrade"
+        }
+      ]
     },
     {
       "name": "fault_count",
@@ -796,26 +1112,30 @@
       "choice": false,
       "reference": null,
       "description": "Number of faults recorded against the CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "can_print",
-      "label": "Can print",
+      "label": "Can Print",
       "type": "boolean",
       "choice": false,
       "reference": null,
       "description": "Whether the CI can print.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "monitor",
@@ -824,12 +1144,14 @@
       "choice": false,
       "reference": null,
       "description": "Whether the CI is monitored.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "skip_sync",
@@ -838,12 +1160,14 @@
       "choice": false,
       "reference": null,
       "description": "If true, asset/CI synchronisation is skipped.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "unverified",
@@ -852,23 +1176,176 @@
       "choice": false,
       "reference": null,
       "description": "Flags CIs that need verification.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-table-property-descriptions.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmdbci.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "duplicate_of",
-      "label": "Duplicate of",
+      "label": "Duplicate Of",
       "type": "reference",
       "choice": false,
       "reference": "cmdb_ci",
       "description": "Points at the CI this record duplicates (used by duplicate remediation).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "attestation_score",
+      "label": "Attestation Score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "attestation_status",
+      "label": "Attestation Status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "Not Yet Reviewed",
+          "label": "Not Yet Reviewed"
+        },
+        {
+          "value": "Attested",
+          "label": "Attested"
+        },
+        {
+          "value": "Rejected",
+          "label": "Rejected"
+        }
+      ]
+    },
+    {
+      "name": "attested",
+      "label": "Attested",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "attested_by",
+      "label": "Attested By",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "attested_date",
+      "label": "Attested Date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "business_unit",
+      "label": "Business Unit",
+      "type": "reference",
+      "choice": false,
+      "reference": "business_unit",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "environment",
+      "label": "Environment",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "Development",
+          "label": "Development"
+        },
+        {
+          "value": "Production",
+          "label": "Production"
+        },
+        {
+          "value": "Test",
+          "label": "Test"
+        }
+      ]
+    },
+    {
+      "name": "life_cycle_stage",
+      "label": "Life Cycle Stage",
+      "type": "reference",
+      "choice": false,
+      "reference": "life_cycle_stage",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "life_cycle_stage_status",
+      "label": "Life Cycle Stage Status",
+      "type": "reference",
+      "choice": false,
+      "reference": "life_cycle_stage_status",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "managed_by_group",
+      "label": "Managed by group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "product_instance_id",
+      "label": "Product instance identifier",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

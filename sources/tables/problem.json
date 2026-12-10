@@ -5,7 +5,7 @@
   "group": "task",
   "description": "The underlying cause of one or more incidents. A problem coordinator investigates root cause, records workaround and fix, and links the incidents, changes and CIs affected.",
   "display_field": "number",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
     "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html",
@@ -85,11 +85,13 @@
       "choice": false,
       "reference": "task",
       "description": "Task (often the originating incident) that first identified this problem.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "category",
@@ -98,11 +100,31 @@
       "choice": true,
       "reference": null,
       "description": "Kind of problem, for example software or hardware; the subcategory depends on it. Categories are configurable.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "software",
+          "label": "Software"
+        },
+        {
+          "value": "hardware",
+          "label": "Hardware"
+        },
+        {
+          "value": "network",
+          "label": "Network"
+        },
+        {
+          "value": "database",
+          "label": "Database"
+        }
+      ]
     },
     {
       "name": "subcategory",
@@ -111,11 +133,13 @@
       "choice": true,
       "reference": null,
       "description": "Finer classification chosen after the category.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "state",
@@ -147,32 +171,18 @@
         {
           "value": "107",
           "label": "Closed"
-        },
-        {
-          "value": "1",
-          "label": "Open (legacy)"
-        },
-        {
-          "value": "2",
-          "label": "Known Error (legacy)"
-        },
-        {
-          "value": "3",
-          "label": "Pending Change (legacy)"
-        },
-        {
-          "value": "4",
-          "label": "Closed/Resolved (legacy)"
         }
       ],
       "description": "Lifecycle state. New model: 101 New, 104 Fix in Progress, 107 Closed documented; Assess, Root Cause Analysis, Resolved values inferred. Legacy: 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved. Overrides task.state.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/map-problem-state.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/understanding-state-mgmt-transitions.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "problem_state",
@@ -181,9 +191,37 @@
       "choice": true,
       "reference": null,
       "description": "Legacy status column on older releases; superseded by state in the documented model.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "101",
+          "label": "New"
+        },
+        {
+          "value": "102",
+          "label": "Assess"
+        },
+        {
+          "value": "103",
+          "label": "Root Cause Analysis"
+        },
+        {
+          "value": "104",
+          "label": "Fix in Progress"
+        },
+        {
+          "value": "106",
+          "label": "Resolved"
+        },
+        {
+          "value": "107",
+          "label": "Closed"
+        }
+      ]
     },
     {
       "name": "resolution_code",
@@ -201,18 +239,24 @@
           "label": "Risk Accepted"
         },
         {
+          "value": "canceled",
+          "label": "Canceled"
+        },
+        {
           "value": "duplicate",
           "label": "Duplicate"
         }
       ],
       "description": "Why the problem was resolved or closed: fix applied, risk accepted, or duplicate. Only in the new state model.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/sync-btwn-inci-prob.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/resolve-and-complete-problem.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "duplicate_of",
@@ -221,12 +265,14 @@
       "choice": false,
       "reference": "problem",
       "description": "Problem this one duplicates when resolution_code is Duplicate; related records are moved to it.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "known_error",
@@ -235,9 +281,11 @@
       "choice": false,
       "reference": null,
       "description": "Flag marking the problem as a known error (root cause known, workaround available). Legacy states also encode this.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "major_problem",
@@ -246,12 +294,14 @@
       "choice": false,
       "reference": null,
       "description": "Marks a problem needing special attention and review.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/categorize-major-problem.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "rfc",
@@ -260,63 +310,59 @@
       "choice": false,
       "reference": "change_request",
       "description": "Single change request linked to the problem (legacy form label Change request); multiple changes use the related list.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "related_incidents",
-      "label": "Related incidents",
+      "label": "Related Incidents",
       "type": "integer",
       "choice": false,
       "reference": null,
       "description": "Count of incidents linked to the problem (not a link; incidents point here via incident.problem_id).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
-      "name": "known_error_article",
+      "name": "primary_known_error_article",
       "label": "Primary Known Error article",
       "type": "reference",
       "choice": false,
-      "reference": "kb_knowledge",
+      "reference": "kb_template_known_error_article",
       "description": "Main known error article for the problem; empty field makes the Create Known Error Article link appear.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/investigate-root-cause.html"
       ],
-      "name_basis": "inferred"
-    },
-    {
-      "name": "knowledge",
-      "label": "Knowledge",
-      "type": "boolean",
-      "choice": false,
-      "reference": null,
-      "description": "Legacy check box: submit a knowledge article automatically when the problem is closed.",
-      "confidence": "documented",
-      "sources": [
-        "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html"
-      ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "former_name": "known_error_article",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "workaround",
       "label": "Workaround",
-      "type": "string",
+      "type": "html",
       "choice": false,
       "reference": null,
       "description": "Temporary way around the problem; shared with incidents through Communicate Workaround.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-workaround.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 65536,
+      "doc_confidence": "documented"
     },
     {
       "name": "workaround_communicated_by",
@@ -325,47 +371,55 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who communicated the workaround to incidents.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "workaround_communicated_at",
-      "label": "Workaround communicated at",
+      "label": "Workaround communicated",
       "type": "glide_date_time",
       "choice": false,
       "reference": null,
       "description": "When the workaround was communicated.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "cause_notes",
       "label": "Cause notes",
-      "type": "string",
+      "type": "html",
       "choice": false,
       "reference": null,
       "description": "Narrative on what caused the problem (root cause).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 65536,
+      "doc_confidence": "documented"
     },
     {
       "name": "fix_notes",
       "label": "Fix notes",
-      "type": "string",
+      "type": "html",
       "choice": false,
       "reference": null,
       "description": "How the problem was fixed; shared with incidents through Communicate Fix.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/communicate-a-fix.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 65536,
+      "doc_confidence": "documented"
     },
     {
       "name": "fix_communicated_by",
@@ -374,20 +428,24 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who communicated the fix to incidents.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "fix_communicated_at",
-      "label": "Fix communicated at",
+      "label": "Fix communicated",
       "type": "glide_date_time",
       "choice": false,
       "reference": null,
       "description": "When the fix was communicated.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "fix_by",
@@ -396,11 +454,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who started the fix (read-only).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "fix_at",
@@ -409,11 +469,13 @@
       "choice": false,
       "reference": null,
       "description": "When the fix was started (read-only).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "confirmed_by",
@@ -422,12 +484,14 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who confirmed the problem is valid and needs resolution (new state model).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html",
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "confirmed_at",
@@ -436,11 +500,13 @@
       "choice": false,
       "reference": null,
       "description": "When the problem was confirmed.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "resolved_by",
@@ -449,11 +515,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who resolved the problem (new state model).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "resolved_at",
@@ -462,24 +530,28 @@
       "choice": false,
       "reference": null,
       "description": "When the problem was resolved.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/problem-form.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "review_outcome",
-      "label": "Review outcome",
+      "label": "Major problem review notes",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Review result and lessons learned for a major problem.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/problem-management/categorize-major-problem.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "reopen_count",
@@ -488,9 +560,55 @@
       "choice": false,
       "reference": null,
       "description": "Number of re-analyses; not shown in the docs.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "prb_model",
+      "label": "Model",
+      "type": "reference",
+      "choice": false,
+      "reference": "prb_model",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "reopened_at",
+      "label": "Last reopened at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "reopened_by",
+      "label": "Last reopened by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "workaround_applied",
+      "label": "Workaround applied",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

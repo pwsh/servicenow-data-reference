@@ -5,7 +5,7 @@
   "group": "people",
   "description": "Lookup of categories assignable to groups (base values include catalog, itil, survey); used by reference qualifiers to filter assignment groups.",
   "display_field": "name",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html"
   ],
@@ -28,11 +28,13 @@
       "choice": false,
       "reference": null,
       "description": "Type name, for example itil.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "description",
@@ -41,11 +43,13 @@
       "choice": false,
       "reference": null,
       "description": "What the type is for.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "documented"
     }
   ]
 }

@@ -17,18 +17,26 @@ sources:
 
 - Table name: `sys_attachment`  |  Label: Attachment  |  Release: Brazil
 - Class chain: `sys_attachment`
-- Display field: `file_name` (reference fields pointing here show this value) — inferred
+- Display field: `file_name` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `sys_attachment`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `table_name` | Table name | string |  | inferred (name inferred) | Table of the record the file is attached to. |
-| `table_sys_id` | Table sys_id | GUID |  | inferred (name inferred) | sys_id of that record. |
-| `file_name` | File name | string |  | inferred (name inferred) | Original name of the file. |
-| `content_type` | Content type | string |  | inferred (name inferred) | MIME type. |
-| `size_bytes` | Size (bytes) | integer |  | inferred (name inferred) | File size in bytes. |
+| `table_name` | Table name | string |  | instance | Table of the record the file is attached to. |
+| `table_sys_id` | Table sys ID | char |  | instance | sys_id of that record. |
+| `file_name` | File name | string |  | instance | Original name of the file. |
+| `content_type` | Content type | string |  | instance | MIME type. |
+| `size_bytes` | Size bytes | longint |  | instance | File size in bytes. |
+| `average_image_color` | Average image color | color |  | instance |  |
+| `chunk_size_bytes` | Chunk size bytes | integer |  | instance |  |
+| `compressed` | Compressed | boolean |  | instance |  |
+| `hash` | Hash | string |  | instance |  |
+| `image_height` | Image height | integer |  | instance |  |
+| `image_width` | Image width | integer |  | instance |  |
+| `size_compressed` | Size compressed | longint |  | instance |  |
+| `state` | State | string (choice) |  | instance |  |
 
 ## Inherited columns available on `sys_attachment`
 
@@ -45,6 +53,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_mod_count` | integer |  | `(system)` |
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
+
+### Choice values for `sys_attachment.state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `pending` | Pending |
+| `available` | Available |
+| `not_available` | Not available |
+| `available_conditionally` | Available Conditionally |
 
 ## Outgoing references from `sys_attachment` (resolve these to display values)
 
@@ -63,7 +82,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

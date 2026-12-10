@@ -1,6 +1,6 @@
 {
   "table": "task_service_offering",
-  "label": "Task Service Offering",
+  "label": "Service Offerings",
   "extends": null,
   "group": "task-link",
   "description": "Link between a task and a service offering; backs the Service Offerings related list on tasks.",
@@ -12,7 +12,8 @@
   ],
   "notes": [
     "Named in docs only as a supported related table (Service Offerings) for copying related lists; no columns documented. All three link tables must be checked to find every task touching a CI: task.cmdb_ci (single primary CI), task_ci (many affected CIs), task_cmdb_ci_service (impacted services/CIs); for requested items (sc_req_item) also check cmdb_ci. Related-list tables copied by 'copy incident' and change copy properties: task_ci, task_cmdb_ci_service, task_service_offering, task_cmdb_ci_business_app.",
-    "Columns inferred."
+    "Columns inferred.",
+    "Instance check: label: The docs call this table \"Task Service Offering\"; the instance label is \"Service Offerings\"."
   ],
   "related_tables": [
     {
@@ -28,11 +29,13 @@
       "type": "reference",
       "reference": "task",
       "description": "The task.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "service_offering",
@@ -40,9 +43,22 @@
       "type": "reference",
       "reference": "service_offering",
       "description": "The linked service offering.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "manually_added",
+      "label": "Manually added",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

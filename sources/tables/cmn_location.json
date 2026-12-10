@@ -5,7 +5,7 @@
   "group": "org",
   "description": "A physical place: campus, building, floor or room, hierarchical via parent. Used on users, assets, CIs and tasks.",
   "display_field": "name",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
     "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html"
@@ -40,11 +40,13 @@
       "choice": false,
       "reference": null,
       "description": "Location name.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 100,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "full_name",
@@ -53,11 +55,13 @@
       "choice": false,
       "reference": null,
       "description": "Hierarchical path name.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 255,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "parent",
@@ -66,11 +70,13 @@
       "choice": false,
       "reference": "cmn_location",
       "description": "Parent location.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "company",
@@ -79,24 +85,28 @@
       "choice": false,
       "reference": "core_company",
       "description": "Company at the location.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "street",
       "label": "Street",
-      "type": "string",
+      "type": "multi_two_lines",
       "choice": false,
       "reference": null,
       "description": "Street address.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 255,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "city",
@@ -105,11 +115,13 @@
       "choice": false,
       "reference": null,
       "description": "City.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "state",
@@ -118,37 +130,81 @@
       "choice": false,
       "reference": null,
       "description": "State or province.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "zip",
-      "label": "Zip / Postal code",
+      "label": "Zip / Postal Code",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Postal code.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "country",
       "label": "Country",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Country.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "Belgium",
+          "label": "Belgium"
+        },
+        {
+          "value": "Canada",
+          "label": "Canada"
+        },
+        {
+          "value": "France",
+          "label": "France"
+        },
+        {
+          "value": "Germany",
+          "label": "Germany"
+        },
+        {
+          "value": "Italy",
+          "label": "Italy"
+        },
+        {
+          "value": "Japan",
+          "label": "Japan"
+        },
+        {
+          "value": "Mexico",
+          "label": "Mexico"
+        },
+        {
+          "value": "USA",
+          "label": "USA"
+        },
+        {
+          "value": "United Kingdom",
+          "label": "United Kingdom"
+        }
+      ]
     },
     {
       "name": "latitude",
@@ -157,11 +213,13 @@
       "choice": false,
       "reference": null,
       "description": "Latitude coordinate.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "longitude",
@@ -170,63 +228,73 @@
       "choice": false,
       "reference": null,
       "description": "Longitude coordinate.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "lat_long_error",
-      "label": "Lat Long error",
+      "label": "Lat long error",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Last geocoding error text.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 1000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "phone",
       "label": "Phone",
-      "type": "phone_number_e164",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Phone number.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "fax_phone",
       "label": "Fax phone",
-      "type": "phone_number_e164",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Fax number.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "phone_territory",
       "label": "Phone territory",
-      "type": "string",
+      "type": "reference",
       "choice": false,
-      "reference": null,
+      "reference": "sys_phone_territory",
       "description": "Phone territory.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "contact",
@@ -235,11 +303,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Contact person.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "stock_room",
@@ -248,24 +318,191 @@
       "choice": false,
       "reference": null,
       "description": "Whether the location is a stockroom.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "time_zone",
       "label": "Time zone",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Time zone of the location.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmnlocation.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
+    },
+    {
+      "name": "cmn_location_source",
+      "label": "Location source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "ldap",
+          "label": "LDAP"
+        },
+        {
+          "value": "workday",
+          "label": "Workday"
+        },
+        {
+          "value": "azure",
+          "label": "Azure"
+        }
+      ]
+    },
+    {
+      "name": "cmn_location_type",
+      "label": "Location type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "region",
+          "label": "Region"
+        },
+        {
+          "value": "country",
+          "label": "Country"
+        },
+        {
+          "value": "state/province",
+          "label": "State/Province"
+        },
+        {
+          "value": "city",
+          "label": "City"
+        },
+        {
+          "value": "site",
+          "label": "Site"
+        },
+        {
+          "value": "campus",
+          "label": "Campus"
+        },
+        {
+          "value": "building/structure",
+          "label": "Building/Structure"
+        },
+        {
+          "value": "floor",
+          "label": "Floor"
+        },
+        {
+          "value": "place",
+          "label": "Place"
+        },
+        {
+          "value": "room",
+          "label": "Room"
+        },
+        {
+          "value": "zone",
+          "label": "Zone"
+        },
+        {
+          "value": "geolocation",
+          "label": "Geolocation"
+        }
+      ]
+    },
+    {
+      "name": "coordinates_retrieved_on",
+      "label": "Coordinates retrieved on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "duplicate",
+      "label": "Duplicate",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "life_cycle_stage",
+      "label": "Life Cycle Stage",
+      "type": "reference",
+      "choice": false,
+      "reference": "life_cycle_stage",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "life_cycle_stage_status",
+      "label": "Life Cycle Stage Status",
+      "type": "reference",
+      "choice": false,
+      "reference": "life_cycle_stage_status",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "managed_by_group",
+      "label": "Managed by group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "parent_hp1",
+      "label": "Parent HP1",
+      "type": "record_hierarchy_path",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "primary_location",
+      "label": "Primary location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

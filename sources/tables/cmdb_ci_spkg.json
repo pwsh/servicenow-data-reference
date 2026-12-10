@@ -4,8 +4,8 @@
   "extends": "cmdb_ci",
   "group": "cmdb-app",
   "description": "A generic software package definition (name, version, counts), not a running application.",
-  "display_field": "name",
-  "display_field_confidence": "documented",
+  "display_field": "package_name",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html",
     "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
@@ -28,11 +28,13 @@
       "type": "string",
       "reference": null,
       "description": "Package version.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 255,
+      "doc_confidence": "inferred"
     },
     {
       "name": "package_name",
@@ -40,11 +42,13 @@
       "type": "string",
       "reference": null,
       "description": "Name of the package.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 255,
+      "doc_confidence": "inferred"
     },
     {
       "name": "install_count",
@@ -52,11 +56,13 @@
       "type": "integer",
       "reference": null,
       "description": "Number of installs.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "license_count",
@@ -64,11 +70,13 @@
       "type": "integer",
       "reference": null,
       "description": "Licenses owned.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "key",
@@ -76,11 +84,46 @@
       "type": "string",
       "reference": null,
       "description": "Software key when SAM is enabled.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 1000,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "license_available",
+      "label": "Licenses Available",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "msft_sms_id",
+      "label": "MSFT SMS ProductID",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "part_of",
+      "label": "Part Of",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

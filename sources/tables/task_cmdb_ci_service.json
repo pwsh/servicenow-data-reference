@@ -1,6 +1,6 @@
 {
   "table": "task_cmdb_ci_service",
-  "label": "Task Affected Service",
+  "label": "Impacted Services",
   "extends": null,
   "group": "task-link",
   "description": "Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automatically from CI relationships.",
@@ -14,7 +14,8 @@
   "notes": [
     "task.cmdb_ci = single primary CI; task_ci = affected CIs; task_cmdb_ci_service = impacted business/technical services, often auto-populated from CI relationships (see 'Refresh impacted services and CIs' pages). All three link tables must be checked to find every task touching a CI: task.cmdb_ci (single primary CI), task_ci (many affected CIs), task_cmdb_ci_service (impacted services/CIs); for requested items (sc_req_item) also check cmdb_ci. Related-list tables copied by 'copy incident' and change copy properties: task_ci, task_cmdb_ci_service, task_service_offering, task_cmdb_ci_business_app.",
     "Docs name the table and the related list 'Impacted Services/CIs' (list-control entry task_cmdb_ci_service.task) but no columns. Despite the name, the target column may reference any cmdb_ci, not only services.",
-    "Column names task, cmdb_ci_service and manually_added are inferred and not cross-checked (CData redirected)."
+    "Column names task, cmdb_ci_service and manually_added are inferred and not cross-checked (CData redirected).",
+    "Instance check: label: The docs call this table \"Task Affected Service\"; the instance label is \"Impacted Services\"."
   ],
   "related_tables": [
     {
@@ -35,21 +36,25 @@
       "type": "reference",
       "reference": "task",
       "description": "The task the service is impacted by.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "cmdb_ci_service",
-      "label": "Configuration item",
+      "label": "Configuration Item",
       "type": "reference",
-      "reference": "cmdb_ci_service",
+      "reference": "cmdb_ci",
       "description": "The impacted service or CI.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "manually_added",
@@ -57,9 +62,11 @@
       "type": "boolean",
       "reference": null,
       "description": "True if a user added the row rather than impact calculation.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     }
   ]
 }

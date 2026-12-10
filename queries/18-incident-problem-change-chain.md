@@ -84,6 +84,8 @@ rest_paths:
 
 # Root-cause chain: incident → problem → change → CIs
 
+> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
+
 **TL;DR for models:** Follow the root cause forwards and the cause backwards. All links are reference columns; none is a link table except the CI step.
 
 | Hop | Column | Meaning | Confidence |

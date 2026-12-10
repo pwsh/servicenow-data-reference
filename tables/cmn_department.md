@@ -26,15 +26,17 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | documented | Department name; display value. |
-| `id` | ID | string |  | documented | Department identifier (not the sys_id). |
-| `description` | Description | string |  | documented | Free-text description. |
-| `company` | Company | reference | `core_company` | documented | Company the department belongs to. |
-| `dept_head` | Department head | reference | `sys_user` | documented | Person heading the department. |
-| `primary_contact` | Primary contact | reference | `sys_user` | documented | Main point of contact. |
-| `parent` | Parent | reference | `cmn_department` | crosscheck | Parent department. |
-| `cost_center` | Cost center | reference | `cmn_cost_center` | crosscheck | Default cost center. |
-| `head_count` | Head count | integer |  | crosscheck | Number of people (listed as text by the cross-check; integer assumed). |
+| `name` | Name | string |  | instance | Department name; display value. |
+| `id` | ID | string |  | instance | Department identifier (not the sys_id). |
+| `description` | Description | string |  | instance | Free-text description. |
+| `company` | Company | reference | `core_company` | instance | Company the department belongs to. |
+| `dept_head` | Department head | reference | `sys_user` | instance | Person heading the department. |
+| `primary_contact` | Primary contact | reference | `sys_user` | instance | Main point of contact. |
+| `parent` | Parent | reference | `cmn_department` | instance | Parent department. |
+| `cost_center` | Cost center | reference | `cmn_cost_center` | instance | Default cost center. |
+| `head_count` | Head count | integer |  | instance | Number of people (listed as text by the cross-check; integer assumed). |
+| `business_unit` | Business unit | reference | `business_unit` | instance |  |
+| `parent_hp1` | Parent HP1 | record_hierarchy_path |  | instance |  |
 
 ## Inherited columns available on `cmn_department`
 
@@ -61,6 +63,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `primary_contact` | `sys_user` | `primary_contact.name` |
 | `parent` | `cmn_department` | `parent.name` |
 | `cost_center` | `cmn_cost_center` | `cost_center.name` |
+| `business_unit` | `business_unit` | `business_unit.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmn_department` or its parents)
@@ -87,7 +90,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

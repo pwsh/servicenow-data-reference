@@ -30,8 +30,19 @@
   - CI to problems and known errors
   - the incident → problem → change chain
 
+### Instance-validated pass
+- Done against a Brazil Patch 2 developer instance. New tools: `export_instance.py`, `compare_instance.py`, `merge_instance.py`.
+- 1,344 columns are now `instance` confidence. The pass fixed:
+  - 19 parent classes, 11 labels, 3 display fields and 5 renamed columns;
+  - ~180 types and reference targets;
+  - choice values (for example `problem.state` is 101–107).
+- About 600 uncurated columns were added, with 12 parent and subclass tables.
+- 25 docs-only columns and 8 plugin classes are flagged rather than removed.
+
 ## Candidates for later
 - `sys_history_set` / `sys_history_line` structure, once a source documents it.
 - Catalog variables: `sc_item_option`, `sc_item_option_mtom`, `item_option_new`. These let search cover the answers on request forms.
-- An instance-validated pass. Exporting `sys_dictionary` / `sys_choice` from a Brazil instance would turn `inferred` columns and choice values into `documented`.
+- Find the incident → problem / change link on Brazil. A base instance has no `incident.problem_id`, `rfc` or `caused_by`. Search `sys_dictionary` on the instance for `reference=problem` across all tables, then rework queries 16–18.
+- Validate the plugin-only classes (Avi, NSX, A10, `cmdb_ci_lb_health_service`, `cmdb_ci_service_by_tags`) on an instance with those plugins.
+- Descriptions for the ~600 columns added from the instance (they have names, types and labels only).
 - Next release: a new branch from `brazil`. Set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-fetch, and diff.

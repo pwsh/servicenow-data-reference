@@ -11,8 +11,10 @@
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html"
   ],
   "notes": [
-    "Documented parent cmdb_ci_lb; only inherited columns. name = edge name, object_id = edge id. Services Run on it; pools are Hosted on it."
+    "Documented parent cmdb_ci_lb; only inherited columns. name = edge name, object_id = edge id. Services Run on it; pools are Hosted on it.",
+    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
   ],
   "related_tables": [],
-  "columns": []
+  "columns": [],
+  "instance_status": "absent"
 }

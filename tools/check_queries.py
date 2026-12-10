@@ -93,7 +93,7 @@ def walk(schema, base, path) -> str | None:
 def main() -> int:
     schema = load_schema()
     cmdb_desc = schema.get("cmdb_ci", {}).get("__desc__", set())
-    errors, checked = [], 0
+    errors, warnings, checked = [], [], 0
     files = sorted(p for p in (ROOT / "queries").glob("*.md") if p.name.lower() != "readme.md")
     for p in files:
         text = p.read_text(encoding="utf-8")
@@ -114,6 +114,10 @@ def main() -> int:
             t, c = u.split(".", 1)
             if not has_col(schema, t, c):
                 errors.append(f"{name}: column {u} not in schema")
+            elif t in schema and schema[t][c].get("instance_status") == "absent":
+                warnings.append(f"{name}: {u} is not on a base instance (keep only with a caveat in the body)")
+            elif t in schema and schema[t][c].get("inactive"):
+                warnings.append(f"{name}: {u} is inactive on a base instance")
         for rp in paths:
             checked += 1
             if ":" not in rp:
@@ -129,9 +133,11 @@ def main() -> int:
         for t in sorted({u.split('.', 1)[0] for u in uses}):
             if t not in text.split("---", 2)[-1]:
                 errors.append(f"{name}: table {t} listed in uses but not referenced in body")
-    print(f"{len(files)} query files, {checked} references checked, {len(errors)} errors")
+    print(f"{len(files)} query files, {checked} references checked, {len(errors)} errors, {len(warnings)} warnings")
     for e in errors:
         print("  -", e)
+    for w in warnings:
+        print("  warning:", w)
     return 1 if errors else 0
 
 

@@ -1,0 +1,199 @@
+{
+  "table": "cmdb_ci_business_process",
+  "label": "Business Process",
+  "extends": "cmdb_ci",
+  "group": "cmdb-core",
+  "source": "instance",
+  "description": "Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "business_crit_declared",
+      "label": "Business criticality declared",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1 - most critical",
+          "label": "1 - most critical"
+        },
+        {
+          "value": "2 - somewhat critical",
+          "label": "2 - somewhat critical"
+        },
+        {
+          "value": "3 - less critical",
+          "label": "3 - less critical"
+        },
+        {
+          "value": "4 - not critical",
+          "label": "4 - not critical"
+        }
+      ]
+    },
+    {
+      "name": "business_crit_determined",
+      "label": "Business criticality determined",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1 - most critical",
+          "label": "1 - most critical"
+        },
+        {
+          "value": "2 - somewhat critical",
+          "label": "2 - somewhat critical"
+        },
+        {
+          "value": "3 - less critical",
+          "label": "3 - less critical"
+        },
+        {
+          "value": "4 - not critical",
+          "label": "4 - not critical"
+        }
+      ]
+    },
+    {
+      "name": "impact_to_availability",
+      "label": "Impact to availability",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1 - High",
+          "label": "1 - High"
+        },
+        {
+          "value": "2 - Medium",
+          "label": "2 - Medium"
+        },
+        {
+          "value": "3 - Low",
+          "label": "3 - Low"
+        }
+      ]
+    },
+    {
+      "name": "impact_to_confidentiality",
+      "label": "Impact to confidentiality",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1 - High",
+          "label": "1 - High"
+        },
+        {
+          "value": "2 - Medium",
+          "label": "2 - Medium"
+        },
+        {
+          "value": "3 - Low",
+          "label": "3 - Low"
+        }
+      ]
+    },
+    {
+      "name": "impact_to_integrity",
+      "label": "Impact to integrity",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1 - High",
+          "label": "1 - High"
+        },
+        {
+          "value": "2 - Medium",
+          "label": "2 - Medium"
+        },
+        {
+          "value": "3 - Low",
+          "label": "3 - Low"
+        }
+      ]
+    },
+    {
+      "name": "next_review_date",
+      "label": "Next review date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_process",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "review_frequency",
+      "label": "Review frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "Monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "Quarterly",
+          "label": "Quarterly"
+        },
+        {
+          "value": "Semi Annual / Half Yearly",
+          "label": "Semi Annual / Half Yearly"
+        },
+        {
+          "value": "Annually",
+          "label": "Annually"
+        }
+      ]
+    }
+  ]
+}

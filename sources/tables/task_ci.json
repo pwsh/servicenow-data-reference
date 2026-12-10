@@ -1,6 +1,6 @@
 {
   "table": "task_ci",
-  "label": "Task CI",
+  "label": "CIs Affected",
   "extends": null,
   "group": "task-link",
   "description": "Many-to-many link between a task (incident, change request, problem, etc.) and an affected configuration item. Backs the Affected CIs related list.",
@@ -19,7 +19,8 @@
     "Multiple-CI association is enabled per task type via the system property com.snc.task.associate_ci (list of table names; default change_request,incident). Add e.g. problem to enable it for other task types. Related list control entries are task_ci.task and task_cmdb_ci_service.task.",
     "Asset Action and Swapped CI fields appear when Hardware Asset Management Professional (com.sn_hamp) is active; their column names are not given in docs (likely asset_action / swapped_ci, unverified).",
     "Docs example (GlideRecord API page) shows custom columns on task_ci (u_allocation), so instances may carry extra u_ columns.",
-    "Column names were not cross-checked: CData pages redirected to a generic page. Only task_ci and ci_item are named in docs."
+    "Column names were not cross-checked: CData pages redirected to a generic page. Only task_ci and ci_item are named in docs.",
+    "Instance check: label: The docs call this table \"Task CI\"; the instance label is \"CIs Affected\"."
   ],
   "related_tables": [
     {
@@ -45,23 +46,27 @@
       "type": "reference",
       "reference": "task",
       "description": "The task (incident, change, problem, ...) that the CI is attached to.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ExtendMultipleCIAssociation.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "ci_item",
-      "label": "Configuration item",
+      "label": "Configuration Item",
       "type": "reference",
       "reference": "cmdb_ci",
       "description": "The affected CI.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "asset_action",
@@ -92,7 +97,8 @@
           "value": "",
           "label": "Retire"
         }
-      ]
+      ],
+      "instance_status": "absent"
     },
     {
       "name": "swapped_ci",
@@ -104,7 +110,8 @@
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/track-ci.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
     },
     {
       "name": "applied",
@@ -112,9 +119,55 @@
       "type": "boolean",
       "reference": null,
       "description": "Possible flag that the association was applied; unverified, may not exist.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "added_from_dynamic_ci",
+      "label": "Added From Dynamic CI",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_query_based_service",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "applied_date",
+      "label": "Applied date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "manual_proposed_change",
+      "label": "Manual proposed change",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "xml",
+      "label": "XML",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024000
     }
   ]
 }

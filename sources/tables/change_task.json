@@ -5,7 +5,7 @@
   "group": "task",
   "description": "A unit of work (plan, implement, test, review) belonging to one change request.",
   "display_field": "number",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html",
     "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
@@ -33,15 +33,17 @@
       "choice": false,
       "reference": "change_request",
       "description": "Parent change request (form label Change).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "change_task_type",
-      "label": "Change task type",
+      "label": "Type",
       "type": "string",
       "choice": true,
       "reference": null,
@@ -64,11 +66,13 @@
         }
       ],
       "description": "Phase of work: planning, implementation, testing, review (labels documented; stored values not given).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "planned_start_date",
@@ -77,11 +81,13 @@
       "choice": false,
       "reference": null,
       "description": "When work is planned to begin; for Implementation tasks it must lie within the change window.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "planned_end_date",
@@ -90,11 +96,13 @@
       "choice": false,
       "reference": null,
       "description": "When work is planned to end.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "on_hold",
@@ -103,11 +111,13 @@
       "choice": false,
       "reference": null,
       "description": "Whether the task is on hold.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "on_hold_reason",
@@ -116,11 +126,13 @@
       "choice": false,
       "reference": null,
       "description": "Reason supplied when on hold.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "close_code",
@@ -129,11 +141,27 @@
       "choice": true,
       "reference": null,
       "description": "Closure outcome; required with close notes before Closed. Applies to this task only.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "successful",
+          "label": "Successful"
+        },
+        {
+          "value": "successful_issues",
+          "label": "Successful with issues"
+        },
+        {
+          "value": "unsuccessful",
+          "label": "Unsuccessful"
+        }
+      ]
     },
     {
       "name": "state",
@@ -152,7 +180,7 @@
         },
         {
           "value": "2",
-          "label": "In progress"
+          "label": "In Progress"
         },
         {
           "value": "3",
@@ -164,9 +192,36 @@
         }
       ],
       "description": "Overrides task state. Documented labels: Pending, Open, In progress, Closed, Canceled; integer values are not in sources.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "created_from",
+      "label": "Created from",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "workflow",
+          "label": "Workflow"
+        },
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "flow",
+          "label": "Flow"
+        }
+      ]
     }
   ]
 }

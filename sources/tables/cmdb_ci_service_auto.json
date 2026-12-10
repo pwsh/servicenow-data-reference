@@ -32,5 +32,87 @@
       "why": "Business app"
     }
   ],
-  "columns": []
+  "columns": [
+    {
+      "name": "bucket",
+      "label": "Bucket",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 11
+    },
+    {
+      "name": "hide_from_dashboard",
+      "label": "Hide from dashboard",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "layer",
+      "label": "Impact Layer ID",
+      "type": "reference",
+      "choice": false,
+      "reference": "svc_layer",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "severity",
+      "label": "Severity",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1",
+          "label": "Critical"
+        },
+        {
+          "value": "2",
+          "label": "Major"
+        },
+        {
+          "value": "3",
+          "label": "Minor"
+        },
+        {
+          "value": "4",
+          "label": "Warning"
+        },
+        {
+          "value": "5",
+          "label": "Info"
+        },
+        {
+          "value": "0",
+          "label": "Clear"
+        }
+      ]
+    },
+    {
+      "name": "view_service",
+      "label": "View Service",
+      "type": "glide_action_list",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    }
+  ]
 }

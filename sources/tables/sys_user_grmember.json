@@ -32,12 +32,14 @@
       "choice": false,
       "reference": "sys_user_group",
       "description": "The group.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_grmember.htm",
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddAUserToAGroup.html"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "user",
@@ -46,12 +48,14 @@
       "choice": false,
       "reference": "sys_user",
       "description": "The member.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_grmember.htm",
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddAUserToAGroup.html"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     }
   ]
 }

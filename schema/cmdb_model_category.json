@@ -2,30 +2,38 @@
  "table": "cmdb_model_category",
  "label": "Model Category",
  "release": "brazil",
- "extends": null,
- "ancestors": [],
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
  "children": [],
  "descendants": [],
  "display_field": "name",
  "group": "asset",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
-   "type": "string",
+   "type": "translated_text",
+   "max_length": 100,
    "choice": false,
    "defined_on": "cmdb_model_category",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Category name."
   },
   {
    "name": "cmdb_ci_class",
-   "label": "CMDB CI class",
+   "label": "CI class",
    "type": "table_name",
-   "choice": false,
+   "max_length": 80,
+   "choice": true,
    "defined_on": "cmdb_model_category",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "CI class for this category (optional).",
    "sources": [
@@ -37,9 +45,11 @@
    "name": "asset_class",
    "label": "Asset class",
    "type": "table_name",
-   "choice": false,
+   "max_length": 80,
+   "choice": true,
    "defined_on": "cmdb_model_category",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Table storing assets of this category.",
    "sources": [
@@ -54,6 +64,7 @@
    "choice": false,
    "defined_on": "cmdb_model_category",
    "confidence": "documented",
+   "instance_status": "absent",
    "name_basis": "inferred",
    "description": "Table storing models of this category.",
    "sources": [
@@ -69,11 +80,179 @@
    "choice": false,
    "defined_on": "cmdb_model_category",
    "confidence": "documented",
+   "instance_status": "absent",
    "name_basis": "inferred",
    "description": "Parent model category.",
    "sources": [
     "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html"
    ]
+  },
+  {
+   "name": "allow_as_master",
+   "label": "Allow as main",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "allow_in_bundle",
+   "label": "Allow in bundle",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "allow_pre_allocation",
+   "label": "Allow pre-allocation",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "bundle",
+   "label": "Bundle",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "code",
+   "label": "UNSPSC code",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "enforce_verification",
+   "label": "Enforce CI verification",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "is_product_instance",
+   "label": "Is product instance",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "ootb_category",
+   "label": "Out of the box category",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "n",
+     "label": "No"
+    },
+    {
+     "value": "y",
+     "label": "Yes"
+    }
+   ],
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "parent_cateogry",
+   "label": "Parent category",
+   "type": "reference",
+   "reference": "cmdb_model_category",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "picture",
+   "label": "Picture or icon",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "product_model_class",
+   "label": "Product model class",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": true,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

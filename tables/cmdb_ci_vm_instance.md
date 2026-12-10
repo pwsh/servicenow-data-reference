@@ -2,7 +2,7 @@
 table: cmdb_ci_vm_instance
 label: "Virtual Machine Instance"
 extends: cmdb_ci_vm_object
-ancestors: [cmdb_ci_vm_object, cmdb_ci]
+ancestors: [cmdb_ci_vm_object, cmdb_ci, cmdb]
 group: cmdb-virtual
 display_field: name
 release: brazil
@@ -18,7 +18,7 @@ sources:
 **TL;DR:** Hypervisor/cloud-side record of a VM (as opposed to the guest OS server CI).
 
 - Table name: `cmdb_ci_vm_instance`  |  Label: Virtual Machine Instance  |  Release: Brazil
-- Class chain: `cmdb_ci_vm_instance` → `cmdb_ci_vm_object` → `cmdb_ci`
+- Class chain: `cmdb_ci_vm_instance` → `cmdb_ci_vm_object` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
@@ -28,14 +28,17 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `object_id` | Object ID | string |  | documented | Platform-assigned unique id. |
-| `vm_inst_id` | VM instance ID | string |  | documented | Platform VM identifier (Azure page). |
-| `state` | State | string (choice) |  | documented | Power state: On, Off or Terminated. |
-| `memory` | Memory (MB) | integer |  | documented | Memory capacity in MB. |
-| `cpus` | CPUs | integer |  | documented | Number of vCPUs. |
-| `disks` | Disks | integer |  | documented | Number of attached disks. |
-| `disks_size` | Disks size | integer |  | documented | Total disk size in GB. |
-| `nics` | Network adapters | integer |  | documented | Number of NICs. |
+| `object_id` | Object ID | string |  | instance | Platform-assigned unique id. |
+| `vm_inst_id` | VM Instance ID | string |  | instance | Platform VM identifier (Azure page). |
+| `state` | State | string (choice) |  | instance | Power state: On, Off or Terminated. |
+| `memory` | Memory (MB) | integer |  | instance | Memory capacity in MB. |
+| `cpus` | CPUs | integer |  | instance | Number of vCPUs. |
+| `disks` | Disks | integer |  | instance | Number of attached disks. |
+| `disks_size` | Disks size (GB) | integer |  | instance | Total disk size in GB. |
+| `nics` | Network adapters | integer |  | instance | Number of NICs. |
+| `guest_os_fullname` | Guest OS Name | string |  | instance |  |
+| `terminated_on` | Terminated On | glide_date_time |  | instance |  |
+| `termination_protection` | Termination Protection | boolean |  | instance |  |
 
 ## Inherited columns available on `cmdb_ci_vm_instance`
 
@@ -43,6 +46,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | Type | References | Defined on |
 |---|---|---|---|
+| `server` | reference | `cmdb_ci_server` | `cmdb_ci_vm_object` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -90,7 +94,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_date` | glide_date_time |  | `cmdb_ci` |
 | `purchase_date` | glide_date |  | `cmdb_ci` |
 | `warranty_expiration` | glide_date |  | `cmdb_ci` |
-| `cost` | currency |  | `cmdb_ci` |
+| `cost` | float |  | `cmdb_ci` |
 | `cost_cc` | string |  | `cmdb_ci` |
 | `gl_account` | string |  | `cmdb_ci` |
 | `po_number` | string |  | `cmdb_ci` |
@@ -103,6 +107,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `skip_sync` | boolean |  | `cmdb_ci` |
 | `unverified` | boolean |  | `cmdb_ci` |
 | `duplicate_of` | reference | `cmdb_ci` | `cmdb_ci` |
+| `attestation_score` | integer |  | `cmdb_ci` |
+| `attestation_status` | string |  | `cmdb_ci` |
+| `attested` | boolean |  | `cmdb_ci` |
+| `attested_by` | reference | `sys_user` | `cmdb_ci` |
+| `attested_date` | glide_date_time |  | `cmdb_ci` |
+| `business_unit` | reference | `business_unit` | `cmdb_ci` |
+| `environment` | string |  | `cmdb_ci` |
+| `life_cycle_stage` | reference | `life_cycle_stage` | `cmdb_ci` |
+| `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
+| `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
+| `product_instance_id` | string |  | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -115,16 +130,28 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `cmdb_ci_vm_instance.state`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
-| `On` | On |
-| `Off` | Off |
-| `Terminated` | Terminated |
+| `on` | On |
+| `off` | Off |
+| `paused` | Paused |
+| `scheduled` | Scheduled |
+| `starting` | Starting |
+| `stopping` | Stopping |
+| `retired` | Retired |
+| `terminated` | Terminated |
+| `error` | Error |
+| `cancelled` | Cancelled |
+| `pausing` | Pausing |
+| `terminating` | Terminating |
 
 ## Outgoing references from `cmdb_ci_vm_instance` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
+| `server` | `cmdb_ci_server` | `server.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -143,6 +170,11 @@ These come from parent classes (or are platform system fields) and can be querie
 | `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
+| `attested_by` | `sys_user` | `attested_by.name` |
+| `business_unit` | `business_unit` | `business_unit.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_vm_instance` or its parents)
@@ -151,14 +183,23 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |
 | `task_ci` | `swapped_ci` | `cmdb_ci` |
+| `task_cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci` |
 
 ## Related tables and join paths
 
@@ -176,7 +217,7 @@ Platform object id is the key; for guests the BIOS UUID links to the computer/se
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

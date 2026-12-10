@@ -36,6 +36,8 @@ updated: December 10, 2026
 
 # Task model
 
+> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
+
 **TL;DR for models:** `task` is the base table for all work records. Records are never created on `task` itself but on child tables such as `incident`, `incident_task`, `problem`, `change_request`, `change_task`, `sc_request`, `sc_req_item` and `sc_task`. `task.sys_class_name` tells you the child table. `task.number` is the display value (prefix + digits, e.g. `INC0038278`). `state` is an integer choice field whose values differ **per table**: change uses negative values (`-5` New … `0` Review, `3` Closed, `4` Canceled). `active` is true while work continues. `priority` is calculated from `impact` × `urgency`. Who is involved: `opened_by` (who logged it), `caller_id` (incident's affected user), `requested_for` (request side), `assignment_group` / `assigned_to` (who works it). Filter and join on **values and sys_ids**, and only display labels.
 
 ## Task hierarchy and sys_class_name

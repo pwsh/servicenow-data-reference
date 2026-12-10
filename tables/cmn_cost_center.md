@@ -26,14 +26,14 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | crosscheck | Cost center name; display value. |
-| `code` | Code | string |  | crosscheck | Short code of the cost center. |
-| `account_number` | Account number | string |  | crosscheck | Finance account number. |
-| `manager` | Manager | reference | `sys_user` | crosscheck | Person accountable for the cost center. |
-| `parent` | Parent | reference | `cmn_cost_center` | crosscheck | Parent cost center. |
-| `location` | Location | reference | `cmn_location` | crosscheck | Associated location. |
-| `valid_from` | Valid from | glide_date_time |  | crosscheck | Start of validity. |
-| `valid_to` | Valid to | glide_date_time |  | crosscheck | End of validity. |
+| `name` | Name | string |  | instance | Cost center name; display value. |
+| `code` | Code | string |  | instance | Short code of the cost center. |
+| `account_number` | Account number | string |  | instance | Finance account number. |
+| `manager` | Manager | reference | `sys_user` | instance | Person accountable for the cost center. |
+| `parent` | Parent | reference | `cmn_cost_center` | instance | Parent cost center. |
+| `location` | Location | reference | `cmn_location` | instance | Associated location. |
+| `valid_from` | Valid from | glide_date_time |  | instance | Start of validity. |
+| `valid_to` | Valid to | glide_date_time |  | instance | End of validity. |
 
 ## Inherited columns available on `cmn_cost_center`
 
@@ -86,7 +86,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

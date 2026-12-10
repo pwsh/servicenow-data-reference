@@ -1,7 +1,7 @@
 {
   "table": "sys_user_role",
   "label": "Role",
-  "extends": null,
+  "extends": "sys_metadata",
   "group": "people",
   "description": "A named permission bundle granted to users (sys_user_has_role) and groups (sys_group_has_role); roles can contain other roles.",
   "display_field": "name",
@@ -37,11 +37,13 @@
       "choice": false,
       "reference": null,
       "description": "Role name, for example itil or admin.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "inferred"
     },
     {
       "name": "description",
@@ -50,24 +52,28 @@
       "choice": false,
       "reference": null,
       "description": "What the role grants.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 1000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "includes_roles",
-      "label": "Contains roles",
+      "label": "Includes roles",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Comma-separated roles contained in this role.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddARoleToAnExistingRole.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "elevated_privilege",
@@ -76,11 +82,13 @@
       "choice": false,
       "reference": null,
       "description": "Role needs elevation before use.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "assignable_by",
@@ -89,24 +97,72 @@
       "choice": false,
       "reference": "sys_user_role",
       "description": "Role allowed to grant this role.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "grantable",
-      "label": "Can delegate",
+      "label": "Grantable",
       "type": "boolean",
       "choice": false,
       "reference": null,
       "description": "Whether holders may delegate the role.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/ua-creating-roles.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "can_delegate",
+      "label": "Can delegate",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "federated_id",
+      "label": "Federated Role ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "scoped_admin",
+      "label": "Application Administrator",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "suffix",
+      "label": "Suffix",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
     }
   ]
 }

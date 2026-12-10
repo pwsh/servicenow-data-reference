@@ -1,0 +1,81 @@
+{
+  "table": "sc_cat_item_guide",
+  "label": "Order guide",
+  "extends": "sc_cat_item",
+  "group": "catalog",
+  "source": "instance",
+  "description": "Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "cascade",
+      "label": "Cascade Variables",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "include_items",
+      "label": "Show Include Toggle",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "order_to_cart",
+      "label": "Order to cart",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "script",
+      "label": "Script",
+      "type": "script_plain",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    },
+    {
+      "name": "two_step",
+      "label": "Two step",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "validator",
+      "label": "Validator",
+      "type": "script_plain",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    }
+  ]
+}

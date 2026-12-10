@@ -1,6 +1,6 @@
 {
   "table": "cmdb_ci_lb_netscaler",
-  "label": "Citrix NetScaler",
+  "label": "Citrix Netscaler",
   "extends": "cmdb_ci_lb",
   "group": "cmdb-lb",
   "description": "Citrix NetScaler load balancer, including GSLB.",
@@ -13,7 +13,8 @@
   ],
   "notes": [
     "Adds no columns. Owns cmdb_ci_lb_interface, cmdb_ci_lb_vlan and cmdb_ci_lb_pool (service groups); services Run on it. Virtual NetScalers are only partly supported.",
-    "The Server doc misspells the class as cmdb_ci_lb_netsclaer; the correct name is cmdb_ci_lb_netscaler."
+    "The Server doc misspells the class as cmdb_ci_lb_netsclaer; the correct name is cmdb_ci_lb_netscaler.",
+    "Instance check: label: The docs call this table \"Citrix NetScaler\"; the instance label is \"Citrix Netscaler\"."
   ],
   "related_tables": [],
   "columns": []

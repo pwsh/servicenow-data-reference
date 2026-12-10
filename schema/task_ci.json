@@ -1,6 +1,6 @@
 {
  "table": "task_ci",
- "label": "Task CI",
+ "label": "CIs Affected",
  "release": "brazil",
  "extends": null,
  "ancestors": [],
@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "ci_item",
  "group": "task-link",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "task",
    "label": "Task",
    "type": "reference",
    "reference": "task",
+   "max_length": 32,
    "defined_on": "task_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The task (incident, change, problem, ...) that the CI is attached to.",
    "sources": [
@@ -24,11 +28,13 @@
   },
   {
    "name": "ci_item",
-   "label": "Configuration item",
+   "label": "Configuration Item",
    "type": "reference",
    "reference": "cmdb_ci",
+   "max_length": 32,
    "defined_on": "task_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "The affected CI.",
    "sources": [
@@ -60,6 +66,7 @@
    ],
    "defined_on": "task_ci",
    "confidence": "inferred",
+   "instance_status": "absent",
    "name_basis": "inferred",
    "description": "What was done to the CI/asset: no action, update/repair, swap, retire (labels per docs). Needs Hardware Asset Management Professional.",
    "sources": [
@@ -73,6 +80,7 @@
    "reference": "cmdb_ci",
    "defined_on": "task_ci",
    "confidence": "inferred",
+   "instance_status": "absent",
    "name_basis": "inferred",
    "description": "Replacement CI when the asset action is Swap.",
    "sources": [
@@ -83,10 +91,49 @@
    "name": "applied",
    "label": "Applied",
    "type": "boolean",
+   "max_length": 40,
    "defined_on": "task_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Possible flag that the association was applied; unverified, may not exist."
+  },
+  {
+   "name": "added_from_dynamic_ci",
+   "label": "Added From Dynamic CI",
+   "type": "reference",
+   "reference": "cmdb_ci_query_based_service",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "applied_date",
+   "label": "Applied date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "manual_proposed_change",
+   "label": "Manual proposed change",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "xml",
+   "label": "XML",
+   "type": "string",
+   "max_length": 1024000,
+   "choice": false,
+   "defined_on": "task_ci",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

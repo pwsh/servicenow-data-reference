@@ -27,10 +27,10 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Table name | table_name |  | inferred (name inferred) | Name of the table of the record the entry belongs to (e.g. incident). |
-| `element_id` | Element ID | GUID |  | documented | sys_id of the record the entry belongs to. A plain string key, not a reference field. |
-| `element` | Element | string |  | documented | Journal column the entry belongs to, e.g. work_notes or comments. |
-| `value` | Value | string |  | inferred (name inferred) | The entry text. |
+| `name` | Name | short_table_name |  | instance | Name of the table of the record the entry belongs to (e.g. incident). |
+| `element_id` | Element ID | char |  | instance | sys_id of the record the entry belongs to. A plain string key, not a reference field. |
+| `element` | Element | short_field_name |  | instance | Journal column the entry belongs to, e.g. work_notes or comments. |
+| `value` | Value | string |  | instance | The entry text. |
 
 ## Inherited columns available on `sys_journal_field`
 
@@ -70,7 +70,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

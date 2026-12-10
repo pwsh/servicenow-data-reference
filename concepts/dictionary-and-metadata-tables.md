@@ -69,6 +69,12 @@ One row per column, plus one row per table with `internal_type = collection` and
 - Dictionary changes apply to all extended tables unless overridden.
 - Changing `sys_` tables' dictionary is high-risk.
 
+### Observed on a Brazil instance: inherited columns repeated on child classes
+
+On a Brazil Patch 2 instance, `sys_dictionary` holds a **separate row** (its own `sys_id`) for an inherited column on many CMDB child classes. For example, `cmdb_ci_lb_service` has its own `asset` and `assigned_to` rows, the same as `cmdb_ci`. Task tables do not do this: `incident` has rows only for its own columns. So:
+- To list every column of a table, query `name` = the table **and** each ancestor (as in the REST recipe below), then de-duplicate on `element`. Take the row from the most specific table, because child rows may carry their own label or reference target.
+- To find where a column is introduced, take the **highest** ancestor that has a row for it, not the first table you find.
+
 ## sys_documentation — labels (Language File)
 
 | Column | Meaning |

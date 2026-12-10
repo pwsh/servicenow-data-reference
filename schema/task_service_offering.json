@@ -1,6 +1,6 @@
 {
  "table": "task_service_offering",
- "label": "Task Service Offering",
+ "label": "Service Offerings",
  "release": "brazil",
  "extends": null,
  "ancestors": [],
@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "service_offering",
  "group": "task-link",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "task",
    "label": "Task",
    "type": "reference",
    "reference": "task",
+   "max_length": 32,
    "defined_on": "task_service_offering",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The task.",
    "sources": [
@@ -27,10 +31,21 @@
    "label": "Service offering",
    "type": "reference",
    "reference": "service_offering",
+   "max_length": 32,
    "defined_on": "task_service_offering",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The linked service offering."
+  },
+  {
+   "name": "manually_added",
+   "label": "Manually added",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_service_offering",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

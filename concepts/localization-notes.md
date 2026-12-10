@@ -89,6 +89,8 @@ GET /api/now/table/sys_translated_text
 5. Numbers/currency: stored values use `.` as decimal separator; format for the locale only on output. Currency amounts may be in reference currency; see field-types.md.
 6. Sorting by labels in a non-English language may differ from DB order (`i18n_session_language_sortable` attribute).
 
+**German labels in this reference.** Columns and choice values checked against a Brazil instance carry `label_de` in `schema/*.json` when the German label differs from the English one. Choice tables in `tables/*.md` show it as "Label (de)". It is a worked example of the lookups above: for other languages, query `sys_documentation` / `sys_choice` with that `language`. German labels come from the base instance's language plugin; customised instances can differ.
+
 ## Sources
 
 - Translation and localization — https://www.servicenow.com/docs/r/platform-administration/system-localization/translation-and-localization.html

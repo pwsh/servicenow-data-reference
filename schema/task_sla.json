@@ -8,15 +8,19 @@
  "descendants": [],
  "display_field": "sla",
  "group": "task",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "task",
    "label": "Task",
    "type": "reference",
    "reference": "task",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Task the SLA is attached to.",
    "sources": [
@@ -25,12 +29,14 @@
   },
   {
    "name": "sla",
-   "label": "SLA",
+   "label": "SLA definition",
    "type": "reference",
    "reference": "contract_sla",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "SLA definition being tracked."
   },
@@ -38,11 +44,24 @@
    "name": "stage",
    "label": "Stage",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
      "value": "in_progress",
      "label": "In progress"
+    },
+    {
+     "value": "achieved",
+     "label": "Achieved"
+    },
+    {
+     "value": "breached",
+     "label": "Breached"
+    },
+    {
+     "value": "cancelled",
+     "label": "Cancelled"
     },
     {
      "value": "paused",
@@ -51,18 +70,11 @@
     {
      "value": "completed",
      "label": "Completed"
-    },
-    {
-     "value": "cancelled",
-     "label": "Cancelled"
-    },
-    {
-     "value": "breached",
-     "label": "Breached (2010 engine/compatibility only)"
     }
    ],
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Where the SLA is in its life.",
    "sources": [
@@ -73,9 +85,11 @@
    "name": "has_breached",
    "label": "Has breached",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "True if the SLA has breached.",
    "sources": [
@@ -86,9 +100,11 @@
    "name": "start_time",
    "label": "Start time",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "When the SLA started.",
    "sources": [
@@ -99,9 +115,11 @@
    "name": "end_time",
    "label": "Stop time",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "When the SLA ended.",
    "sources": [
@@ -112,9 +130,11 @@
    "name": "planned_end_time",
    "label": "Breach time",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "When the SLA will breach (planned end time), pause-adjusted.",
    "sources": [
@@ -126,9 +146,11 @@
    "name": "original_breach_time",
    "label": "Original breach time",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Breach time computed at first attachment.",
    "sources": [
@@ -139,9 +161,11 @@
    "name": "duration",
    "label": "Actual elapsed time",
    "type": "glide_duration",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Elapsed time excluding pauses.",
    "sources": [
@@ -151,10 +175,12 @@
   {
    "name": "percentage",
    "label": "Actual elapsed percentage",
-   "type": "decimal",
+   "type": "percent_complete",
+   "max_length": 15,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Percent of the SLA used.",
    "sources": [
@@ -165,9 +191,11 @@
    "name": "time_left",
    "label": "Actual time left",
    "type": "glide_duration",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Time until breach.",
    "sources": [
@@ -178,9 +206,11 @@
    "name": "business_duration",
    "label": "Business elapsed time",
    "type": "glide_duration",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Elapsed time within the schedule.",
    "sources": [
@@ -191,10 +221,12 @@
   {
    "name": "business_percentage",
    "label": "Business elapsed percentage",
-   "type": "decimal",
+   "type": "percent_complete",
+   "max_length": 15,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Percent used within the schedule.",
    "sources": [
@@ -205,14 +237,71 @@
    "name": "business_time_left",
    "label": "Business time left",
    "type": "glide_duration",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task_sla",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Schedule time remaining until breach.",
    "sources": [
     "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_TaskSLATable.html"
    ]
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "business_pause_duration",
+   "label": "Business pause duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "pause_duration",
+   "label": "Pause duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "pause_time",
+   "label": "Pause time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "schedule",
+   "label": "Schedule",
+   "type": "reference",
+   "reference": "cmn_schedule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "timezone",
+   "label": "Timezone",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "task_sla",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

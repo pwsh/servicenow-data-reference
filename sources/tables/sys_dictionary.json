@@ -13,9 +13,11 @@
       "type": "table_name",
       "reference": null,
       "description": "Table that defines the column (inherited columns are defined on the ancestor).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "element",
@@ -23,19 +25,23 @@
       "type": "string",
       "reference": null,
       "description": "Internal column name; empty on the table's collection row.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "column_label",
       "label": "Column label",
-      "type": "string",
+      "type": "documentation_field",
       "reference": null,
       "description": "Default (English) label; per-language labels live in sys_documentation.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "internal_type",
@@ -43,9 +49,11 @@
       "type": "reference",
       "reference": "sys_glide_object",
       "description": "Internal field type (string, reference, glide_date_time, ...).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "reference",
@@ -53,9 +61,11 @@
       "type": "reference",
       "reference": "sys_db_object",
       "description": "Target table for reference/glide_list columns.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "max_length",
@@ -63,9 +73,11 @@
       "type": "integer",
       "reference": null,
       "description": "Maximum stored length.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "display",
@@ -73,9 +85,11 @@
       "type": "boolean",
       "reference": null,
       "description": "True on the one column used as the table's display value.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "mandatory",
@@ -83,9 +97,11 @@
       "type": "boolean",
       "reference": null,
       "description": "Whether the column is required.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "active",
@@ -93,9 +109,628 @@
       "type": "boolean",
       "reference": null,
       "description": "Inactive entries are hidden/unused.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "array",
+      "label": "Array",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "array_denormalized",
+      "label": "Array denormalized",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "attributes",
+      "label": "Attributes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "audit",
+      "label": "Audit",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "calculation",
+      "label": "Calculation",
+      "type": "script",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    },
+    {
+      "name": "choice",
+      "label": "Choice",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "3",
+          "label": "Dropdown without -- None -- (must specify a default value)"
+        },
+        {
+          "value": "1",
+          "label": "Dropdown with -- None --"
+        },
+        {
+          "value": "2",
+          "label": "Suggestion"
+        }
+      ]
+    },
+    {
+      "name": "choice_field",
+      "label": "Choice field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "choice_table",
+      "label": "Choice table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "comments",
+      "label": "Comments",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "create_roles",
+      "label": "Create roles",
+      "type": "user_roles",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "default_value",
+      "label": "Default value",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512
+    },
+    {
+      "name": "defaultsort",
+      "label": "Defaultsort",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "delete_roles",
+      "label": "Delete roles",
+      "type": "user_roles",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "dependent",
+      "label": "Dependent",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "dependent_on_field",
+      "label": "Dependent on field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "dynamic_creation",
+      "label": "Dynamic creation",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "dynamic_creation_script",
+      "label": "Dynamic creation script",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "dynamic_default_value",
+      "label": "Dynamic default value",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_filter_option_dynamic",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "dynamic_ref_qual",
+      "label": "Dynamic ref qual",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_filter_option_dynamic",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "element_reference",
+      "label": "Element reference",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "foreign_database",
+      "label": "Foreign database",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "formula",
+      "label": "Formula",
+      "type": "expression",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "function_definition",
+      "label": "Function definition",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "function_field",
+      "label": "Function field",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "next_element",
+      "label": "Next element",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "primary",
+      "label": "Primary",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "read_only",
+      "label": "Read only",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "read_only_option",
+      "label": "Read only option",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "display_read_only",
+          "label": "Display Read Only"
+        },
+        {
+          "value": "client_script_modifiable",
+          "label": "Client Script Modifiable"
+        },
+        {
+          "value": "strict_read_only",
+          "label": "Strict Read Only"
+        }
+      ]
+    },
+    {
+      "name": "read_roles",
+      "label": "Read roles",
+      "type": "user_roles",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "reference_cascade_rule",
+      "label": "Reference cascade rule",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "choices": [
+        {
+          "value": "cascade",
+          "label": "Cascade"
+        },
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "delete",
+          "label": "Delete"
+        },
+        {
+          "value": "delete_no_workflow",
+          "label": "Delete no workflow"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "restrict",
+          "label": "Restrict"
+        }
+      ]
+    },
+    {
+      "name": "reference_floats",
+      "label": "Reference floats",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "reference_key",
+      "label": "Reference key",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "reference_qual",
+      "label": "Reference qual",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "reference_qual_condition",
+      "label": "Reference qual condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "reference_type",
+      "label": "Reference type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10
+    },
+    {
+      "name": "sizeclass",
+      "label": "Sizeclass",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "spell_check",
+      "label": "Spell check",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "staged",
+      "label": "Staged",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "table_reference",
+      "label": "Table reference",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "text_index",
+      "label": "Text index",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "unique",
+      "label": "Unique",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "use_dependent_field",
+      "label": "Use dependent field",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "use_dynamic_default",
+      "label": "Use dynamic default",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "use_reference_qualifier",
+      "label": "Use reference qualifier",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "simple",
+          "label": "Simple"
+        },
+        {
+          "value": "dynamic",
+          "label": "Dynamic"
+        },
+        {
+          "value": "advanced",
+          "label": "Advanced"
+        }
+      ]
+    },
+    {
+      "name": "virtual",
+      "label": "Calculated",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "virtual_type",
+      "label": "Calculation Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "script",
+          "label": "Script"
+        },
+        {
+          "value": "formula",
+          "label": "Formula"
+        }
+      ]
+    },
+    {
+      "name": "widget",
+      "label": "Widget",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "write_roles",
+      "label": "Write roles",
+      "type": "user_roles",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "xml_view",
+      "label": "XML view",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ],
   "notes": [
@@ -103,8 +738,8 @@
     "This reference's schema/*.json is docs-derived; sys_dictionary on an instance is the ground truth."
   ],
   "table": "sys_dictionary",
-  "extends": null,
+  "extends": "sys_metadata",
   "group": "platform",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "related_tables": []
 }

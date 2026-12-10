@@ -1,8 +1,8 @@
 ---
 table: cmdb_rel_type
 label: "CI Relationship Type"
-extends: null
-ancestors: []
+extends: sys_metadata
+ancestors: [sys_metadata]
 group: cmdb-rel
 display_field: name
 release: brazil
@@ -17,7 +17,7 @@ sources:
 **TL;DR:** Definition of a relationship type with a descriptor for each direction.
 
 - Table name: `cmdb_rel_type`  |  Label: CI Relationship Type  |  Release: Brazil
-- Class chain: `cmdb_rel_type`
+- Class chain: `cmdb_rel_type` → `sys_metadata`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
 
@@ -25,9 +25,10 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | inferred (name inferred) | Combined descriptor name, 'parent_descriptor::child_descriptor'. |
-| `parent_descriptor` | Parent descriptor | string |  | inferred (name inferred) | Wording read from parent to child. |
-| `child_descriptor` | Child descriptor | string |  | inferred (name inferred) | Wording read from child to parent. |
+| `name` | Name | string |  | instance | Combined descriptor name, 'parent_descriptor::child_descriptor'. |
+| `parent_descriptor` | Parent descriptor | translated_field |  | instance | Wording read from parent to child. |
+| `child_descriptor` | Child descriptor | translated_field |  | instance | Wording read from child to parent. |
+| `end_point` | End point | boolean |  | instance |  |
 
 ## Inherited columns available on `cmdb_rel_type`
 
@@ -35,6 +36,11 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | Type | References | Defined on |
 |---|---|---|---|
+| `sys_name` | string |  | `sys_metadata` |
+| `sys_package` | reference | `sys_package` | `sys_metadata` |
+| `sys_policy` | string |  | `sys_metadata` |
+| `sys_scope` | reference | `sys_scope` | `sys_metadata` |
+| `sys_update_name` | string |  | `sys_metadata` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -49,6 +55,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
+| `sys_package` | `sys_package` | `sys_package.?` |
+| `sys_scope` | `sys_scope` | `sys_scope.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_rel_type` or its parents)
@@ -69,7 +77,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

@@ -5,7 +5,7 @@
   "group": "task",
   "description": "One ordered catalog item inside a request (RITM number). It is the record that carries the item's variables, is approved and fulfilled, and spawns catalog tasks.",
   "display_field": "number",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html",
     "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html",
@@ -67,11 +67,13 @@
       "choice": false,
       "reference": "sc_request",
       "description": "Parent request (REQ) this item belongs to.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "cat_item",
@@ -80,11 +82,13 @@
       "choice": false,
       "reference": "sc_cat_item",
       "description": "Catalog item that was ordered.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "requested_for",
@@ -93,9 +97,11 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User the item is ordered for; may differ from opened_by.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "quantity",
@@ -104,20 +110,24 @@
       "choice": false,
       "reference": null,
       "description": "Number of units ordered.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "price",
       "label": "Price",
-      "type": "price",
+      "type": "currency",
       "choice": false,
       "reference": null,
       "description": "One-time price of this item (times quantity).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 20,
+      "doc_confidence": "inferred"
     },
     {
       "name": "recurring_price",
@@ -126,20 +136,38 @@
       "choice": false,
       "reference": null,
       "description": "Recurring charge for the item, if any.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 20,
+      "doc_confidence": "inferred"
     },
     {
       "name": "stage",
       "label": "Stage",
-      "type": "string",
-      "choice": false,
+      "type": "workflow",
+      "choice": true,
       "reference": null,
       "description": "Progress label from the fulfillment or approval process; not a state.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "waiting_for_approval",
+          "label": "Waiting for Approval"
+        },
+        {
+          "value": "fulfillment",
+          "label": "Fulfillment"
+        },
+        {
+          "value": "delivery",
+          "label": "Delivery"
+        }
+      ]
     },
     {
       "name": "configuration_item",
@@ -148,20 +176,24 @@
       "choice": false,
       "reference": "cmdb_ci",
       "description": "Optional CI the item relates to; separate from the inherited cmdb_ci.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "order_guide",
-      "label": "Order guide",
+      "label": "Order Guide",
       "type": "reference",
       "choice": false,
       "reference": "sc_cat_item_guide",
       "description": "Order guide the item was ordered through, if any.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "backordered",
@@ -170,9 +202,11 @@
       "choice": false,
       "reference": null,
       "description": "True if the item is waiting on stock.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "context",
@@ -181,9 +215,11 @@
       "choice": false,
       "reference": "wf_context",
       "description": "Workflow context driving fulfillment of this item.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "billable",
@@ -192,9 +228,11 @@
       "choice": false,
       "reference": null,
       "description": "Whether the item is billable.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "estimated_delivery",
@@ -203,9 +241,44 @@
       "choice": false,
       "reference": null,
       "description": "Expected delivery date and time.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "flow_context",
+      "label": "Flow Context",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_flow_context",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "recurring_frequency",
+      "label": "Recurring price frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "sc_catalog",
+      "label": "Catalog",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_catalog",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

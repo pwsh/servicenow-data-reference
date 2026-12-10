@@ -1,0 +1,16 @@
+{
+  "table": "cmdb",
+  "label": "Base Configuration Item",
+  "extends": null,
+  "group": "cmdb-core",
+  "source": "instance",
+  "description": "Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its columns are inherited by every subclass.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [
+    "The instance also defines most base CI columns here (name, asset, owned_by, managed_by, support_group, cost_center and others). This reference documents them on cmdb_ci, which is the table to query for CIs; only columns not documented there are listed on cmdb."
+  ],
+  "related_tables": [],
+  "columns": []
+}

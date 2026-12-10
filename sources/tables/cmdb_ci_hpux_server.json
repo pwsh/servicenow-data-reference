@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_hpux_server",
   "label": "HPUX Server",
-  "extends": "cmdb_ci_server",
+  "extends": "cmdb_ci_unix_server",
   "group": "cmdb-hardware",
   "description": "Server running HP-UX.",
   "display_field": "name",

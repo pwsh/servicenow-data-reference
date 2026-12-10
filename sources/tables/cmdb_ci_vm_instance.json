@@ -31,24 +31,28 @@
       "choice": false,
       "reference": null,
       "description": "Platform-assigned unique id.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 512,
+      "doc_confidence": "documented"
     },
     {
       "name": "vm_inst_id",
-      "label": "VM instance ID",
+      "label": "VM Instance ID",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Platform VM identifier (Azure page).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 512,
+      "doc_confidence": "documented"
     },
     {
       "name": "state",
@@ -57,25 +61,63 @@
       "choice": true,
       "reference": null,
       "description": "Power state: On, Off or Terminated.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
       ],
       "name_basis": "docs",
       "choices": [
         {
-          "value": "On",
+          "value": "on",
           "label": "On"
         },
         {
-          "value": "Off",
+          "value": "off",
           "label": "Off"
         },
         {
-          "value": "Terminated",
+          "value": "paused",
+          "label": "Paused"
+        },
+        {
+          "value": "scheduled",
+          "label": "Scheduled"
+        },
+        {
+          "value": "starting",
+          "label": "Starting"
+        },
+        {
+          "value": "stopping",
+          "label": "Stopping"
+        },
+        {
+          "value": "retired",
+          "label": "Retired"
+        },
+        {
+          "value": "terminated",
           "label": "Terminated"
+        },
+        {
+          "value": "error",
+          "label": "Error"
+        },
+        {
+          "value": "cancelled",
+          "label": "Cancelled"
+        },
+        {
+          "value": "pausing",
+          "label": "Pausing"
+        },
+        {
+          "value": "terminating",
+          "label": "Terminating"
         }
-      ]
+      ],
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "memory",
@@ -84,11 +126,13 @@
       "choice": false,
       "reference": null,
       "description": "Memory capacity in MB.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cpus",
@@ -97,11 +141,13 @@
       "choice": false,
       "reference": null,
       "description": "Number of vCPUs.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "disks",
@@ -110,24 +156,28 @@
       "choice": false,
       "reference": null,
       "description": "Number of attached disks.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "disks_size",
-      "label": "Disks size",
+      "label": "Disks size (GB)",
       "type": "integer",
       "choice": false,
       "reference": null,
       "description": "Total disk size in GB.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "nics",
@@ -136,11 +186,46 @@
       "choice": false,
       "reference": null,
       "description": "Number of NICs.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "guest_os_fullname",
+      "label": "Guest OS Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "terminated_on",
+      "label": "Terminated On",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "termination_protection",
+      "label": "Termination Protection",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ],
   "identification": "Platform object id is the key; for guests the BIOS UUID links to the computer/server record."

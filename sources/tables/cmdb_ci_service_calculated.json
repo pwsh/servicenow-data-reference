@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_service_calculated",
   "label": "Calculated Application Service",
-  "extends": "cmdb_ci_service_auto",
+  "extends": "cmdb_ci_service_discovered",
   "group": "cmdb-service",
   "description": "Dynamic application service whose members follow cmdb_rel_ci relationships automatically; legacy business services convert into it.",
   "display_field": "name",
@@ -20,5 +20,96 @@
       "why": "Source of members"
     }
   ],
-  "columns": []
+  "columns": [
+    {
+      "name": "calculation_mode",
+      "label": "Calculation Mode",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "calculation_status",
+      "label": "Calculation Status",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "0",
+          "label": "Done"
+        },
+        {
+          "value": "1",
+          "label": "Waiting for Calculation"
+        },
+        {
+          "value": "2",
+          "label": "Calculating"
+        }
+      ]
+    },
+    {
+      "name": "last_calculated",
+      "label": "Last Calculated at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "metadata",
+      "label": "Metadata",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4096
+    },
+    {
+      "name": "populator_status",
+      "label": "Service Populator Status",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "0",
+          "label": "Draft"
+        },
+        {
+          "value": "1",
+          "label": "Ready"
+        }
+      ]
+    },
+    {
+      "name": "service_populator",
+      "label": "Service Populator",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_script_include",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    }
+  ]
 }

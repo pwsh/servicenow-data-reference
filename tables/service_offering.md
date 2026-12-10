@@ -1,8 +1,8 @@
 ---
 table: service_offering
-label: "Service Offering"
+label: "Offering"
 extends: cmdb_ci_service
-ancestors: [cmdb_ci_service, cmdb_ci]
+ancestors: [cmdb_ci_service, cmdb_ci, cmdb]
 group: cmdb-service
 display_field: name
 release: brazil
@@ -14,12 +14,12 @@ sources:
   - https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-term-definitions.html
 ---
 
-# Service Offering [`service_offering`]
+# Offering [`service_offering`]
 
 **TL;DR:** A stratified option of a service (availability, geography, environment, pricing, support) that consumers actually pick. Covers both business service offerings and technology management offerings.
 
-- Table name: `service_offering`  |  Label: Service Offering  |  Release: Brazil
-- Class chain: `service_offering` → `cmdb_ci_service` → `cmdb_ci`
+- Table name: `service_offering`  |  Label: Offering  |  Release: Brazil
+- Class chain: `service_offering` → `cmdb_ci_service` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — documented
 - Primary key: `sys_id` (32-char GUID).
 
@@ -27,7 +27,13 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `parent` | Parent | reference | `cmdb_ci_service` | inferred (name inferred) | The service this offering belongs to. |
+| `parent` | Parent | reference | `cmdb_ci_service` | instance | The service this offering belongs to. |
+| `billing` | Billing | string (choice) |  | instance |  |
+| `contract` | Contract | reference | `ast_contract` | instance |  |
+| `description` | Description | string |  | instance |  |
+| `order` | Order | string |  | instance |  |
+| `price` | Price | price |  | instance |  |
+| `technical_contact` | Technical contact | reference | `sys_user` | instance |  |
 
 ## Inherited columns available on `service_offering`
 
@@ -37,6 +43,35 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|---|
 | `used_for` | string |  | `cmdb_ci_service` |
 | `service_classification` | string |  | `cmdb_ci_service` |
+| `aliases` | string |  | `cmdb_ci_service` |
+| `busines_criticality` | string |  | `cmdb_ci_service` |
+| `business_contact` | reference | `sys_user` | `cmdb_ci_service` |
+| `business_need` | string |  | `cmdb_ci_service` |
+| `business_relation_manager` | reference | `sys_user` | `cmdb_ci_service` |
+| `checkout` | string |  | `cmdb_ci_service` |
+| `compatibility_dependencies` | string |  | `cmdb_ci_service` |
+| `consumer_type` | string |  | `cmdb_ci_service` |
+| `delivery_manager` | reference | `sys_user` | `cmdb_ci_service` |
+| `end_date` | glide_date_time |  | `cmdb_ci_service` |
+| `last_review_date` | glide_date_time |  | `cmdb_ci_service` |
+| `monitoring_requirements` | string |  | `cmdb_ci_service` |
+| `number` | string |  | `cmdb_ci_service` |
+| `portfolio_status` | string |  | `cmdb_ci_service` |
+| `prerequisites` | translated_html |  | `cmdb_ci_service` |
+| `price_model` | string |  | `cmdb_ci_service` |
+| `price_unit` | string |  | `cmdb_ci_service` |
+| `published_ref` | reference | `cmdb_ci_service` | `cmdb_ci_service` |
+| `service_level_requirement` | translated_html |  | `cmdb_ci_service` |
+| `service_owner_delegate` | reference | `sys_user` | `cmdb_ci_service` |
+| `service_status` | string |  | `cmdb_ci_service` |
+| `sla` | reference | `sla` | `cmdb_ci_service` |
+| `spm_service_portfolio` | reference | `spm_service_portfolio` | `cmdb_ci_service` |
+| `spm_taxonomy_node` | reference | `spm_taxonomy_node` | `cmdb_ci_service` |
+| `stakeholders` | glide_list | `sys_user` | `cmdb_ci_service` |
+| `state` | string |  | `cmdb_ci_service` |
+| `unit_description` | html |  | `cmdb_ci_service` |
+| `user_group` | reference | `sys_user_group` | `cmdb_ci_service` |
+| `version` | string |  | `cmdb_ci_service` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -84,7 +119,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_date` | glide_date_time |  | `cmdb_ci` |
 | `purchase_date` | glide_date |  | `cmdb_ci` |
 | `warranty_expiration` | glide_date |  | `cmdb_ci` |
-| `cost` | currency |  | `cmdb_ci` |
+| `cost` | float |  | `cmdb_ci` |
 | `cost_cc` | string |  | `cmdb_ci` |
 | `gl_account` | string |  | `cmdb_ci` |
 | `po_number` | string |  | `cmdb_ci` |
@@ -97,6 +132,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `skip_sync` | boolean |  | `cmdb_ci` |
 | `unverified` | boolean |  | `cmdb_ci` |
 | `duplicate_of` | reference | `cmdb_ci` | `cmdb_ci` |
+| `attestation_score` | integer |  | `cmdb_ci` |
+| `attestation_status` | string |  | `cmdb_ci` |
+| `attested` | boolean |  | `cmdb_ci` |
+| `attested_by` | reference | `sys_user` | `cmdb_ci` |
+| `attested_date` | glide_date_time |  | `cmdb_ci` |
+| `business_unit` | reference | `business_unit` | `cmdb_ci` |
+| `environment` | string |  | `cmdb_ci` |
+| `life_cycle_stage` | reference | `life_cycle_stage` | `cmdb_ci` |
+| `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
+| `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
+| `product_instance_id` | string |  | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -107,11 +153,33 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `service_offering.billing`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `monthly` | Monthly |
+| `weekly` | Weekly |
+| `yearly` | Yearly |
+
 ## Outgoing references from `service_offering` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
 | `parent` | `cmdb_ci_service` | `parent.name` |
+| `contract` | `ast_contract` | `contract.?` |
+| `technical_contact` | `sys_user` | `technical_contact.name` |
+| `business_contact` | `sys_user` | `business_contact.name` |
+| `business_relation_manager` | `sys_user` | `business_relation_manager.name` |
+| `delivery_manager` | `sys_user` | `delivery_manager.name` |
+| `published_ref` | `cmdb_ci_service` | `published_ref.name` |
+| `service_owner_delegate` | `sys_user` | `service_owner_delegate.name` |
+| `sla` | `sla` | `sla.?` |
+| `spm_service_portfolio` | `spm_service_portfolio` | `spm_service_portfolio.?` |
+| `spm_taxonomy_node` | `spm_taxonomy_node` | `spm_taxonomy_node.?` |
+| `stakeholders` | `sys_user` | comma-separated sys_ids; split then join |
+| `user_group` | `sys_user_group` | `user_group.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -130,6 +198,11 @@ These come from parent classes (or are platform system fields) and can be querie
 | `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
+| `attested_by` | `sys_user` | `attested_by.name` |
+| `business_unit` | `business_unit` | `business_unit.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `service_offering` or its parents)
@@ -138,20 +211,30 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `task` | `service_offering` | `service_offering` |
 | `task_service_offering` | `service_offering` | `service_offering` |
+| `cmdb_ci_service` | `parent` | `cmdb_ci_service` |
+| `cmdb_ci_service` | `published_ref` | `cmdb_ci_service` |
 | `service_offering` | `parent` | `cmdb_ci_service` |
 | `svc_ci_assoc` | `service_id` | `cmdb_ci_service` |
 | `task` | `business_service` | `cmdb_ci_service` |
-| `task_cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci_service` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |
 | `task_ci` | `swapped_ci` | `cmdb_ci` |
+| `task_cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci` |
 
 ## Related tables and join paths
 
@@ -164,10 +247,11 @@ These come from parent classes (or are platform system fields) and can be querie
 - parent points at the service the offering belongs to (cmdb_ci_service, i.e. business or technical service). Parent field name is inferred.
 - Business service offering 'Depends on::Used by' service instance; technology management offering 'Contains::Contained by' service instance or dynamic CI group.
 - Support group and change approval group come from inherited cmdb_ci columns (support_group -> sys_user_group, change_control -> sys_user_group). Catalog items link to one business service offering. Commitments and subscriptions are separate tables.
+- Instance check: label: The docs call this table "Service Offering"; the instance label is "Offering".
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

@@ -19,19 +19,22 @@ sources:
 
 - Table name: `sc_request`  |  Label: Request  |  Release: Brazil
 - Class chain: `sc_request` → `task`
-- Display field: `number` (reference fields pointing here show this value) — inferred
+- Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `sc_request`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `requested_for` | Requested for | reference | `sys_user` | inferred (name inferred) | User the request is made for; may differ from opened_by. |
-| `request_state` | Request state | string (choice) |  | inferred (name inferred) | Lifecycle state of the whole request, rolled up from its requested items. Values are inferred. |
-| `stage` | Stage | string |  | inferred (name inferred) | Progress label set by the fulfillment/approval process; free-ish text, not a reliable status. |
-| `price` | Price | price |  | inferred (name inferred) | Total one-time price of the request. |
-| `special_instructions` | Special instructions | string |  | inferred (name inferred) | Free-text notes the requester typed at checkout. |
-| `delivery_address` | Delivery address | string |  | inferred (name inferred) | Address the requester wants the items delivered to. |
+| `requested_for` | Requested for | reference | `sys_user` | instance | User the request is made for; may differ from opened_by. |
+| `request_state` | Request state | string (choice) |  | instance | Lifecycle state of the whole request, rolled up from its requested items. Values are inferred. |
+| `stage` | Stage | workflow (choice) |  | instance | Progress label set by the fulfillment/approval process; free-ish text, not a reliable status. |
+| `price` | Price | currency |  | instance | Total one-time price of the request. |
+| `special_instructions` | Special instructions | string |  | instance | Free-text notes the requester typed at checkout. |
+| `delivery_address` | Delivery address | string |  | instance | Address the requester wants the items delivered to. |
+| `calendar_stc` | Resolve Time | integer |  | instance |  |
+| `parent_interaction` | Parent interaction | reference | `interaction` | instance |  |
+| `requested_date` | Requested for date | glide_date |  | instance |  |
 
 ## Inherited columns available on `sc_request`
 
@@ -72,7 +75,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `work_start` | glide_date_time |  | `task` |
 | `work_end` | glide_date_time |  | `task` |
 | `follow_up` | glide_date_time |  | `task` |
-| `sla_due` | glide_date_time |  | `task` |
+| `sla_due` | due_date |  | `task` |
 | `made_sla` | boolean |  | `task` |
 | `escalation` | integer |  | `task` |
 | `time_worked` | timer |  | `task` |
@@ -90,11 +93,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | `order` | integer |  | `task` |
 | `delivery_plan` | reference | `sc_cat_item_delivery_plan` | `task` |
 | `delivery_task` | reference | `sc_cat_item_delivery_task` | `task` |
-| `activity_due` | glide_date_time |  | `task` |
+| `activity_due` | due_date |  | `task` |
 | `approval_set` | glide_date_time |  | `task` |
-| `user_input` | string |  | `task` |
+| `user_input` | user_input |  | `task` |
 | `wf_activity` | reference | `wf_activity` | `task` |
 | `rejection_goto` | reference | `task` | `task` |
+| `route_reason` | integer |  | `task` |
+| `contract` | reference | `ast_contract` | `task` |
+| `task_effective_number` | string |  | `task` |
+| `universal_request` | reference | `task` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -107,21 +114,38 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `sc_request.request_state`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `requested` | Pending Approval |
+| `in_process` | Approved |
+| `closed_complete` | Closed Complete |
+| `closed_incomplete` | Closed Incomplete |
+| `closed_cancelled` | Closed Cancelled |
+| `closed_rejected` | Closed Rejected |
+| `closed_skipped` | Closed Skipped |
+
+### Choice values for `sc_request.stage`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
 | `requested` | Requested |
-| `in_process` | In Process |
+| `approval` | Approval |
+| `fulfillment` | Fulfillment |
+| `delivery` | Delivery |
 | `closed_complete` | Closed Complete |
 | `closed_incomplete` | Closed Incomplete |
 | `closed_skipped` | Closed Skipped |
-| `closed_cancelled` | Closed Cancelled |
-| `closed_rejected` | Closed Rejected |
 
 ## Outgoing references from `sc_request` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
 | `requested_for` | `sys_user` | `requested_for.name` |
+| `parent_interaction` | `interaction` | `parent_interaction.?` |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -140,6 +164,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
+| `contract` | `ast_contract` | `contract.?` |
+| `universal_request` | `task` | `universal_request.number` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sc_request` or its parents)
@@ -153,6 +179,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |
+| `task` | `universal_request` | `task` |
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
@@ -178,7 +205,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

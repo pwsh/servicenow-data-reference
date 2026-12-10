@@ -25,45 +25,51 @@
   "columns": [
     {
       "name": "cmdb_ci",
-      "label": "Configuration item",
+      "label": "Configuration Item",
       "type": "reference",
       "choice": false,
       "reference": "cmdb_ci",
       "description": "Owning hardware CI this adapter belongs to.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "mac_address",
-      "label": "MAC address",
+      "label": "MAC Address",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "MAC in lower-case colon format, e.g. f8:f2:1e:00:d4:66.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-hardware.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 24,
+      "doc_confidence": "documented"
     },
     {
       "name": "ip_address",
-      "label": "IP address",
+      "label": "IP Address",
       "type": "ip_addr",
       "choice": false,
       "reference": null,
       "description": "Primary IP of the adapter (IPv4 preferred when both exist).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "netmask",
@@ -72,24 +78,28 @@
       "choice": false,
       "reference": null,
       "description": "Netmask of the adapter address.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "dhcp_enabled",
-      "label": "DHCP enabled",
+      "label": "DHCP Enabled",
       "type": "boolean",
       "choice": false,
       "reference": null,
       "description": "Whether DHCP configures the adapter.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "alias",
@@ -98,11 +108,46 @@
       "choice": false,
       "reference": null,
       "description": "Alias of the adapter.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "ip_default_gateway",
+      "label": "IP default gateway",
+      "type": "ip_addr",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 60
+    },
+    {
+      "name": "mac_manufacturer",
+      "label": "MAC Manufacturer",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "virtual",
+      "label": "Is Virtual",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

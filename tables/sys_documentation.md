@@ -1,8 +1,8 @@
 ---
 table: sys_documentation
 label: "Field Label"
-extends: null
-ancestors: []
+extends: sys_metadata
+ancestors: [sys_metadata]
 group: platform
 display_field: label
 release: brazil
@@ -16,20 +16,23 @@ sources:
 **TL;DR:** Per-language labels, plurals and hints for columns (and tables). Use it to show column labels in a non-English language.
 
 - Table name: `sys_documentation`  |  Label: Field Label  |  Release: Brazil
-- Class chain: `sys_documentation`
-- Display field: `label` (reference fields pointing here show this value) — inferred
+- Class chain: `sys_documentation` → `sys_metadata`
+- Display field: `label` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `sys_documentation`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Table | table_name |  | inferred (name inferred) | Table the label belongs to. |
-| `element` | Element | string |  | inferred (name inferred) | Column name (empty for the table label row). |
-| `language` | Language | string |  | inferred (name inferred) | Language code, e.g. en, de, fr, ja. |
-| `label` | Label | string |  | inferred (name inferred) | Column label in that language. |
-| `plural` | Plural | string |  | inferred (name inferred) | Plural label. |
-| `hint` | Hint | string |  | inferred (name inferred) | Tooltip/hint text. |
+| `name` | Table | table_name |  | instance | Table the label belongs to. |
+| `element` | Element | string |  | instance | Column name (empty for the table label row). |
+| `language` | Language | string |  | instance | Language code, e.g. en, de, fr, ja. |
+| `label` | Label | string |  | instance | Column label in that language. |
+| `plural` | Plural | string |  | instance | Plural label. |
+| `hint` | Hint | string |  | instance | Tooltip/hint text. |
+| `help` | Help | string |  | instance |  |
+| `url` | URL | url |  | instance |  |
+| `url_target` | URL target | string |  | instance |  |
 
 ## Inherited columns available on `sys_documentation`
 
@@ -37,6 +40,11 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | Type | References | Defined on |
 |---|---|---|---|
+| `sys_name` | string |  | `sys_metadata` |
+| `sys_package` | reference | `sys_package` | `sys_metadata` |
+| `sys_policy` | string |  | `sys_metadata` |
+| `sys_scope` | reference | `sys_scope` | `sys_metadata` |
+| `sys_update_name` | string |  | `sys_metadata` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -51,6 +59,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
+| `sys_package` | `sys_package` | `sys_package.?` |
+| `sys_scope` | `sys_scope` | `sys_scope.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Notes for models
@@ -60,7 +70,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

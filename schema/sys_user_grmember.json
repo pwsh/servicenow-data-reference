@@ -8,15 +8,19 @@
  "descendants": [],
  "display_field": "user",
  "group": "people",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "group",
    "label": "Group",
    "type": "reference",
    "reference": "sys_user_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sys_user_grmember",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "The group.",
    "sources": [
@@ -29,9 +33,11 @@
    "label": "User",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sys_user_grmember",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "The member.",
    "sources": [

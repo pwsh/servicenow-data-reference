@@ -2,19 +2,25 @@
  "table": "sys_documentation",
  "label": "Field Label",
  "release": "brazil",
- "extends": null,
- "ancestors": [],
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
  "children": [],
  "descendants": [],
  "display_field": "label",
  "group": "platform",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Table",
    "type": "table_name",
+   "max_length": 80,
    "defined_on": "sys_documentation",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Table the label belongs to."
   },
@@ -22,8 +28,10 @@
    "name": "element",
    "label": "Element",
    "type": "string",
+   "max_length": 80,
    "defined_on": "sys_documentation",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Column name (empty for the table label row)."
   },
@@ -31,8 +39,10 @@
    "name": "language",
    "label": "Language",
    "type": "string",
+   "max_length": 40,
    "defined_on": "sys_documentation",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Language code, e.g. en, de, fr, ja."
   },
@@ -40,8 +50,10 @@
    "name": "label",
    "label": "Label",
    "type": "string",
+   "max_length": 80,
    "defined_on": "sys_documentation",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Column label in that language."
   },
@@ -49,8 +61,10 @@
    "name": "plural",
    "label": "Plural",
    "type": "string",
+   "max_length": 80,
    "defined_on": "sys_documentation",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Plural label."
   },
@@ -58,10 +72,96 @@
    "name": "hint",
    "label": "Hint",
    "type": "string",
+   "max_length": 512,
    "defined_on": "sys_documentation",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Tooltip/hint text."
+  },
+  {
+   "name": "help",
+   "label": "Help",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sys_documentation",
+   "confidence": "instance"
+  },
+  {
+   "name": "url",
+   "label": "URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sys_documentation",
+   "confidence": "instance"
+  },
+  {
+   "name": "url_target",
+   "label": "URL target",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_documentation",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

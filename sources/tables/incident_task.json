@@ -5,7 +5,7 @@
   "group": "task",
   "description": "A task under an incident used to request work from groups other than the one handling the incident.",
   "display_field": "number",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html",
     "https://www.servicenow.com/docs/r/it-service-management/incident-management/inci-inci-task-state-sync.html"
@@ -31,11 +31,13 @@
       "choice": false,
       "reference": "incident",
       "description": "Incident the task belongs to.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/create-incident-task.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     }
   ]
 }

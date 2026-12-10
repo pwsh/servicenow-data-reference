@@ -17,21 +17,23 @@ sources:
 
 - Table name: `sys_choice`  |  Label: Choice  |  Release: Brazil
 - Class chain: `sys_choice`
-- Display field: `label` (reference fields pointing here show this value) — inferred
+- Display field: `label` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `sys_choice`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Table | table_name |  | inferred (name inferred) | Table the choice list belongs to (a subclass may override its parent's list). |
-| `element` | Element | string |  | inferred (name inferred) | Column name, e.g. install_status. |
-| `value` | Value | string |  | inferred (name inferred) | Stored value (language-invariant; filter on this). |
-| `label` | Label | string |  | inferred (name inferred) | Display label in the row's language. |
-| `language` | Language | string |  | inferred (name inferred) | Language code, e.g. en, de. |
-| `sequence` | Sequence | integer |  | inferred (name inferred) | Display order. |
-| `inactive` | Inactive | boolean |  | inferred (name inferred) | Inactive choices should not be offered but may still appear in old data. |
-| `dependent_value` | Dependent value | string |  | inferred (name inferred) | For dependent choice lists, the controlling field's value. |
+| `name` | Table | table_name |  | instance | Table the choice list belongs to (a subclass may override its parent's list). |
+| `element` | Element | string |  | instance | Column name, e.g. install_status. |
+| `value` | Value | string |  | instance | Stored value (language-invariant; filter on this). |
+| `label` | Label | string |  | instance | Display label in the row's language. |
+| `language` | Language | string |  | instance | Language code, e.g. en, de. |
+| `sequence` | Sequence | integer |  | instance | Display order. |
+| `inactive` | Inactive | boolean |  | instance | Inactive choices should not be offered but may still appear in old data. |
+| `dependent_value` | Dependent value | string |  | instance | For dependent choice lists, the controlling field's value. |
+| `hint` | Hint | string |  | instance |  |
+| `synonyms` | Synonyms | string |  | instance |  |
 
 ## Inherited columns available on `sys_choice`
 
@@ -62,7 +64,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

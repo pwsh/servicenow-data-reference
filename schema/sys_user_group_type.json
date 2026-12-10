@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "name",
  "group": "people",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "sys_user_group_type",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Type name, for example itil.",
    "sources": [
@@ -26,9 +30,11 @@
    "name": "description",
    "label": "Description",
    "type": "string",
+   "max_length": 100,
    "choice": false,
    "defined_on": "sys_user_group_type",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "What the type is for.",
    "sources": [

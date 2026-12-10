@@ -12,9 +12,11 @@
       "type": "table_name",
       "reference": null,
       "description": "Table the label belongs to.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "element",
@@ -22,9 +24,11 @@
       "type": "string",
       "reference": null,
       "description": "Column name (empty for the table label row).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "language",
@@ -32,9 +36,11 @@
       "type": "string",
       "reference": null,
       "description": "Language code, e.g. en, de, fr, ja.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "label",
@@ -42,9 +48,11 @@
       "type": "string",
       "reference": null,
       "description": "Column label in that language.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "plural",
@@ -52,9 +60,11 @@
       "type": "string",
       "reference": null,
       "description": "Plural label.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "hint",
@@ -62,9 +72,44 @@
       "type": "string",
       "reference": null,
       "description": "Tooltip/hint text.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 512,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "help",
+      "label": "Help",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "url",
+      "label": "URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024
+    },
+    {
+      "name": "url_target",
+      "label": "URL target",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ],
   "notes": [
@@ -72,8 +117,8 @@
     "Example: GET /api/now/table/sys_documentation?sysparm_query=name=cmdb_ci^element=install_status^language=de&sysparm_fields=label,plural,hint"
   ],
   "table": "sys_documentation",
-  "extends": null,
+  "extends": "sys_metadata",
   "group": "platform",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "related_tables": []
 }

@@ -49,12 +49,14 @@
       "choice": false,
       "reference": null,
       "description": "Group name; display value.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 80,
+      "doc_confidence": "documented"
     },
     {
       "name": "manager",
@@ -63,12 +65,14 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Group manager or lead.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "parent",
@@ -77,12 +81,14 @@
       "choice": false,
       "reference": "sys_user_group",
       "description": "Parent group; the child inherits the parent roles.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "type",
@@ -91,13 +97,15 @@
       "choice": false,
       "reference": "sys_user_group_type",
       "description": "Categories of the group (base values catalog, itil, survey). Multi-valued.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ConfigGroupTypesForAssignGroups.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 1024,
+      "doc_confidence": "documented"
     },
     {
       "name": "email",
@@ -106,12 +114,14 @@
       "choice": false,
       "reference": null,
       "description": "Distribution list or contact address.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 100,
+      "doc_confidence": "documented"
     },
     {
       "name": "active",
@@ -120,12 +130,14 @@
       "choice": false,
       "reference": null,
       "description": "Whether the group is in use.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "description",
@@ -134,12 +146,14 @@
       "choice": false,
       "reference": null,
       "description": "Free-text description.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 1000,
+      "doc_confidence": "documented"
     },
     {
       "name": "exclude_manager",
@@ -148,12 +162,14 @@
       "choice": false,
       "reference": null,
       "description": "If true the manager does not receive the group email notifications.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "include_members",
@@ -162,12 +178,14 @@
       "choice": false,
       "reference": null,
       "description": "If true members each receive mail sent to the group email.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_CreateAGroup.html",
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cost_center",
@@ -176,11 +194,13 @@
       "choice": false,
       "reference": "cmn_cost_center",
       "description": "Cost center associated with the group.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "default_assignee",
@@ -189,24 +209,28 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Person work defaults to when routed to the group.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "roles",
       "label": "Roles",
-      "type": "string",
+      "type": "user_roles",
       "choice": false,
       "reference": null,
       "description": "Denormalised list of role names; use sys_group_has_role for queries.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 100,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "source",
@@ -215,11 +239,24 @@
       "choice": false,
       "reference": null,
       "description": "Origin marker such as a directory sync.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/sys_user_group.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 255,
+      "doc_confidence": "crosscheck"
+    },
+    {
+      "name": "parent_hp1",
+      "label": "Parent HP1",
+      "type": "record_hierarchy_path",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

@@ -26,7 +26,7 @@ RELEASE = "brazil"
 GROUP_ORDER = ["platform", "people", "org", "asset", "cmdb-core", "cmdb-hardware", "cmdb-network",
                "cmdb-lb", "cmdb-virtual", "cmdb-app", "cmdb-service", "cmdb-rel",
                "task", "task-link", "journal", "catalog"]
-CONFIDENCE = {"documented", "crosscheck", "inferred"}
+CONFIDENCE = {"instance", "documented", "crosscheck", "inferred"}
 KNOWN_TYPES = {
     "string", "integer", "decimal", "float", "currency", "currency2", "price", "boolean", "glide_date",
     "glide_date_time", "due_date", "glide_time", "glide_duration", "timer", "reference", "glide_list",
@@ -36,6 +36,11 @@ KNOWN_TYPES = {
     "phone_number_e164", "ph_number", "longint", "counter", "password2", "password", "multi_two_lines",
     "variables", "name_values", "json", "geo_point", "percent_complete", "sys_class_path", "char",
     "workflow", "user_roles", "wiki_text", "short_table_name", "compressed", "unknown",
+    # further internal types seen in a Brazil instance's sys_dictionary
+    "wide_text", "short_field_name", "documentation_field", "user_input", "record_hierarchy_path",
+    "glide_action_list", "catalog_preview", "color", "dynamic_attribute_store", "expression", "hash",
+    "markdown", "sys_class_code", "table_type", "template_value", "glide_var", "simple_name_values",
+    "collection", "ip_address",
 }
 
 # Platform system fields present on every table (general platform knowledge; see concepts/).
@@ -83,7 +88,7 @@ def load() -> tuple[dict[str, dict], list[str]]:
                 errs.append(f"{t}.{n}: bad confidence {c.get('confidence')!r}")
             if c.get("type") not in KNOWN_TYPES:
                 errs.append(f"{t}.{n}: unknown type {c.get('type')!r}")
-            if c.get("type") in ("reference", "glide_list") and not c.get("reference"):
+            if c.get("type") == "reference" and not c.get("reference"):
                 errs.append(f"{t}.{n}: {c.get('type')} without reference target")
             if n.startswith("sys_") and n in {f[0] for f in SYSTEM_FIELDS}:
                 errs.append(f"{t}.{n}: system field should not be curated")
@@ -135,7 +140,7 @@ def build(check_only: bool = False) -> int:
                 warns.append(f"{t}: parent {d['extends']} is not curated (inherited columns from it are missing)")
         if not d.get("display_field"):
             warns.append(f"{t}: no display_field")
-        if not d.get("doc_sources"):
+        if not d.get("doc_sources") and d.get("source") != "instance":
             warns.append(f"{t}: no doc_sources")
 
     # reference edges (from defining table; inherited by all descendants)
@@ -188,8 +193,11 @@ def build(check_only: bool = False) -> int:
             "table": t, "label": d.get("label"), "release": RELEASE, "extends": d.get("extends"),
             "ancestors": ch[1:], "children": sorted(children.get(t, [])), "descendants": descendants(t),
             "display_field": d.get("display_field"), "group": d.get("group"),
-            "columns": [{k: c.get(k) for k in ("name", "label", "type", "reference", "choice", "choices",
-                                                "defined_on", "confidence", "name_basis", "description", "sources")
+            "instance_status": d.get("instance_status"), "label_de": d.get("label_de"),
+            "columns": [{k: c.get(k) for k in ("name", "label", "label_de", "type", "reference", "max_length",
+                                                "choice", "choices", "choices_note", "defined_on", "confidence",
+                                                "doc_confidence", "instance_status", "inactive", "former_name",
+                                                "name_basis", "description", "sources")
                          if c.get(k) not in (None, [], "")} for c in cols],
             "doc_sources": d["doc_sources"],
         }
@@ -209,8 +217,14 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
     inh = [c for c in cols if c["defined_on"] != t]
     fm = ["---", f"table: {t}", f"label: {json.dumps(d.get('label') or t)}", f"extends: {d.get('extends') or 'null'}",
           f"ancestors: [{', '.join(ch[1:])}]", f"group: {d.get('group')}", f"display_field: {d.get('display_field') or 'null'}",
-          f"release: {RELEASE}", "kind: table", "sources:"] + [f"  - {u}" for u in d["doc_sources"]] + ["---", ""]
+          f"release: {RELEASE}", "kind: table"]
+    if d.get("instance_status") == "absent":
+        fm.append("availability: plugin_or_store_app (not on a base instance)")
+    fm += ["sources:"] + [f"  - {u}" for u in d["doc_sources"]] + ["---", ""]
     L = fm + [f"# {d.get('label') or t} [`{t}`]", ""]
+    if d.get("instance_status") == "absent":
+        L += ["> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that "
+              "provides it is installed. Check `sys_db_object` before querying it.", ""]
     L += [f"**TL;DR:** {d.get('description', '').strip()}", ""]
     L += [f"- Table name: `{t}`  |  Label: {d.get('label')}  |  Release: Brazil",
           f"- Class chain: {' → '.join(f'`{x}`' for x in ch)}" + ("" if ch[-1] in tables else " (root not curated)"),
@@ -221,6 +235,22 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
     if desc:
         L += [f"- Subclasses (in this reference): {', '.join(f'`{x}`' for x in desc)}", ""]
 
+    def conf(c):
+        s = c.get("confidence") or ""
+        if c.get("instance_status") == "absent":
+            s += ", NOT on base instance"
+        elif c.get("inactive"):
+            s += ", inactive"
+        if c.get("name_basis") == "inferred" and s.split(",")[0] != "instance":
+            s += " (name inferred)"
+        return s
+
+    def descr(c):
+        out = c.get("description") or ""
+        if c.get("former_name"):
+            out = (out + " " if out else "") + f"(Docs/older name: `{c['former_name']}`.)"
+        return out
+
     def table(rows):
         out = ["| Column | Label | Type | References | Confidence | Description |", "|---|---|---|---|---|---|"]
         for c in rows:
@@ -228,8 +258,8 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
             if c.get("choice"):
                 typ += " (choice)"
             out.append(f"| `{c['name']}` | {esc(c.get('label'))} | {esc(typ)} | "
-                       f"{('`' + c['reference'] + '`') if c.get('reference') else ''} | {esc(c.get('confidence'))}"
-                       f"{' (name inferred)' if c.get('name_basis') == 'inferred' else ''} | {esc(c.get('description'))} |")
+                       f"{('`' + c['reference'] + '`') if c.get('reference') else ''} | {esc(conf(c))} | "
+                       f"{esc(descr(c))} |")
         return out
 
     L += [f"## Columns defined on `{t}`", ""]
@@ -245,8 +275,19 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
         L += [""]
     for c in own:
         if c.get("choices"):
-            L += [f"### Choice values for `{t}.{c['name']}`", "", "| Value | Label |", "|---|---|"]
-            L += [f"| `{esc(ch_.get('value'))}` | {esc(ch_.get('label'))} |" for ch_ in c["choices"]] + [""]
+            de = any(x.get("label_de") for x in c["choices"])
+            dsc = any(x.get("description") for x in c["choices"])
+            L += [f"### Choice values for `{t}.{c['name']}`", "",
+                  "Filter on the value; the label is translated (see concepts/localization-notes.md).", "",
+                  "| Value | Label |" + (" Label (de) |" if de else "") + (" Meaning |" if dsc else ""),
+                  "|---|---|" + ("---|" if de else "") + ("---|" if dsc else "")]
+            for x in c["choices"]:
+                L.append(f"| `{esc(x.get('value'))}` | {esc(x.get('label'))} |"
+                         + (f" {esc(x.get('label_de'))} |" if de else "")
+                         + (f" {esc(x.get('description'))} |" if dsc else ""))
+            L += [""]
+        elif c.get("choices_note"):
+            L += [f"- `{c['name']}` choice list: {c['choices_note']}; query `sys_choice` for the values.", ""]
     out_refs = [c for c in cols if c.get("type") in ("reference", "glide_list") and c.get("reference")]
     if out_refs:
         L += [f"## Outgoing references from `{t}` (resolve these to display values)", "",
@@ -276,8 +317,10 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
     if d.get("notes"):
         L += ["## Notes for models", ""] + [f"- {n}" for n in d["notes"]] + [""]
     L += ["## Confidence legend", "",
+          "instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); "
           "documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general "
-          "platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.", ""]
+          "platform knowledge. \"NOT on base instance\" = docs/third-party name that a base instance lacks "
+          "(plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.", ""]
     L += ["## Sources", ""] + [f"- {u}" for u in d["doc_sources"]] + [""]
     return "\n".join(L)
 

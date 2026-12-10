@@ -42,11 +42,13 @@
       "type": "reference",
       "reference": "cmdb_ci",
       "description": "Parent CI of the relationship.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "child",
@@ -54,11 +56,13 @@
       "type": "reference",
       "reference": "cmdb_ci",
       "description": "Child CI of the relationship.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "type",
@@ -66,11 +70,13 @@
       "type": "reference",
       "reference": "cmdb_rel_type",
       "description": "Relationship type record.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "connection_strength",
@@ -78,19 +84,42 @@
       "type": "string",
       "reference": null,
       "description": "Strength of the connection (used in impact calculation).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "choice": true,
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "cluster",
+          "label": "Cluster"
+        },
+        {
+          "value": "infrequent",
+          "label": "Infrequent"
+        },
+        {
+          "value": "occasional",
+          "label": "Occasional"
+        }
+      ]
     },
     {
       "name": "percent_outage",
       "label": "Percent outage",
-      "type": "string",
+      "type": "integer",
       "reference": null,
       "description": "Share of outage propagated to the parent (used in impact calculation).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "port",
@@ -98,9 +127,11 @@
       "type": "integer",
       "reference": null,
       "description": "Port used by the connection, when applicable.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     }
   ]
 }

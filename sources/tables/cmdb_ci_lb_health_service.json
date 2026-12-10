@@ -11,7 +11,8 @@
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
   ],
   "notes": [
-    "Docs call it Cloud Load Balancer Health Service. Hosted on::Hosts the NSX/cloud LB; pool Used by::Uses it. Parent not documented."
+    "Docs call it Cloud Load Balancer Health Service. Hosted on::Hosts the NSX/cloud LB; pool Used by::Uses it. Parent not documented.",
+    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
   ],
   "related_tables": [],
   "columns": [
@@ -138,5 +139,6 @@
       ],
       "name_basis": "docs"
     }
-  ]
+  ],
+  "instance_status": "absent"
 }

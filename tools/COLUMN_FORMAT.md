@@ -34,11 +34,25 @@ One file per in-scope table. It lists **only the columns the table itself define
 }
 ```
 
+## Fields written by `tools/merge_instance.py`
+- Table: `source: "instance"` marks a stub table created from the export (no docs page). `instance_status: "absent"` means the class is not on a base instance (plugin or Store app). `label_de` is optional.
+- Column: `confidence: "instance"` means the column was verified in `sys_dictionary`. The other fields:
+  - `doc_confidence` keeps the earlier level.
+  - `instance_status: "absent"` means a base instance lacks it.
+  - `inactive: true` means the dictionary entry is inactive.
+  - `former_name` is the docs name before a rename.
+  - `label_de` is the German label.
+  - `max_length` is the column length.
+  - `choices_note` is used when a choice list is too long to inline.
+  - Choice items may carry `label_de`.
+- Hand edits survive a re-merge. Facts the instance holds (type, reference, label, choices) are overwritten from it; descriptions, notes and sources are kept.
+
 ## Field rules
 - `type`: a ServiceNow **internal** type name, such as `string`, `integer`, `decimal`, `float`, `currency`, `price`, `boolean`, `glide_date`, `glide_date_time`, `due_date`, `glide_duration`, `reference`, `glide_list`, `journal`, `journal_input`, `html`, `url`, `email`, `ip_addr`, `sys_class_name`, `GUID`, `document_id`, `table_name`, `domain_id`, `translated_text`, `translated_field`, `user_image`, `conditions`, `script`, `phone_number_e164`. Use `"unknown"` if no source supports a type.
 - Choice fields are `type: "string"` (or `integer`) with `choice: true`. Add `choices` only when a source lists the values.
 - `reference` is the **target table name** for `reference` and `glide_list` (for example `sys_user`). Otherwise it is null.
 - `confidence` describes how sure we are that the column exists with this name and meaning:
+  - `instance`: verified in `sys_dictionary` of a Brazil instance (set by `tools/merge_instance.py`, not by hand).
   - `documented`: a Brazil docs page in `sources/raw/` names it. Cite the page URL in `sources`.
   - `crosscheck`: only a third-party schema listing confirms it (CData or Fivetran). Cite that URL.
   - `inferred`: general ServiceNow platform knowledge with no source. Keep these few, and only for well-known columns.

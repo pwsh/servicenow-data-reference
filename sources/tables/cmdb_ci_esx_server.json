@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_esx_server",
   "label": "ESX Server",
-  "extends": "cmdb_ci_virtualization_server",
+  "extends": "cmdb_ci_vcenter_server_obj",
   "group": "cmdb-virtual",
   "description": "Physical host running VMware ESXi.",
   "display_field": "name",
@@ -22,6 +22,62 @@
       "why": "VM instances registered on the host"
     }
   ],
-  "columns": [],
+  "columns": [
+    {
+      "name": "connection_state",
+      "label": "Connection State",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "hyper_threading",
+      "label": "HyperThreading",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "logical_processor",
+      "label": "Logical Processor",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "power_state",
+      "label": "Power State",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "url",
+      "label": "URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024
+    }
+  ],
   "identification": "Modelled as bare-metal server (virtual = false), so the server identification rule applies."
 }

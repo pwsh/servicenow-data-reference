@@ -24,27 +24,43 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | documented | Company name; display value. |
-| `parent` | Parent | reference | `core_company` | crosscheck | Parent company. |
-| `vendor` | Vendor | boolean |  | documented | True if the company is a vendor. |
-| `manufacturer` | Manufacturer | boolean |  | documented | True if the company is a manufacturer. |
-| `customer` | Customer | boolean |  | crosscheck | True if the company is a customer. |
-| `stock_symbol` | Stock symbol | string |  | documented | Ticker symbol. |
-| `stock_price` | Stock price | string |  | documented | Current stock price. |
-| `phone` | Phone | phone_number_e164 |  | documented | Company phone. |
-| `fax_phone` | Fax phone | phone_number_e164 |  | documented | Company fax. |
-| `street` | Street | string |  | documented | Street address. |
-| `city` | City | string |  | documented | City. |
-| `state` | State / Province | string |  | documented | State or province. |
-| `zip` | Zip / Postal code | string |  | documented | Postal code. |
-| `country` | Country | string |  | crosscheck | Country. |
-| `notes` | Notes | string |  | documented | Free-text notes. |
-| `latitude` | Latitude | float |  | documented | Latitude (optional field, filled by a geocoding rule). |
-| `longitude` | Longitude | float |  | documented | Longitude (optional field). |
-| `website` | Website | url |  | crosscheck | Web site. |
-| `contact` | Contact | reference | `sys_user` | crosscheck | Primary contact person. |
-| `publicly_traded` | Publicly traded | boolean |  | crosscheck | Whether the company is listed. |
-| `num_employees` | Number of employees | integer |  | crosscheck | Employee count. |
+| `name` | Name | string |  | instance | Company name; display value. |
+| `parent` | Parent | reference | `core_company` | instance | Parent company. |
+| `vendor` | Vendor | boolean |  | instance | True if the company is a vendor. |
+| `manufacturer` | Manufacturer | boolean |  | instance | True if the company is a manufacturer. |
+| `customer` | Customer | boolean |  | instance | True if the company is a customer. |
+| `stock_symbol` | Stock symbol | string |  | instance | Ticker symbol. |
+| `stock_price` | Stock price | string |  | instance | Current stock price. |
+| `phone` | Phone | ph_number |  | instance | Company phone. |
+| `fax_phone` | Fax phone | ph_number |  | instance | Company fax. |
+| `street` | Street | multi_two_lines |  | instance | Street address. |
+| `city` | City | string |  | instance | City. |
+| `state` | State / Province | string |  | instance | State or province. |
+| `zip` | Zip / Postal code | string |  | instance | Postal code. |
+| `country` | Country | string |  | instance | Country. |
+| `notes` | Notes | string |  | instance | Free-text notes. |
+| `latitude` | Latitude | float |  | instance | Latitude (optional field, filled by a geocoding rule). |
+| `longitude` | Longitude | float |  | instance | Longitude (optional field). |
+| `website` | Website | url |  | instance | Web site. |
+| `contact` | Contact | reference | `sys_user` | instance | Primary contact person. |
+| `publicly_traded` | Publicly traded | boolean |  | instance | Whether the company is listed. |
+| `num_employees` | Number of employees | integer |  | instance | Employee count. |
+| `apple_icon` | Apple icon | user_image |  | instance |  |
+| `banner_image` | Banner image | user_image |  | instance |  |
+| `banner_image_light` | UI16 Banner Image | user_image |  | instance |  |
+| `banner_text` | Banner text | string |  | instance |  |
+| `coordinates_retrieved_on` | Coordinates retrieved on | glide_date_time |  | instance |  |
+| `discount` | Discount | decimal |  | instance |  |
+| `fiscal_year` | Fiscal year | glide_date |  | instance |  |
+| `lat_long_error` | Lat long error | string |  | instance |  |
+| `market_cap` | Market cap | currency |  | instance |  |
+| `primary` | Primary | boolean |  | instance |  |
+| `profits` | Profits | currency |  | instance |  |
+| `rank_tier` | Rank tier | string (choice) |  | instance |  |
+| `revenue_per_year` | Revenue per year | currency |  | instance |  |
+| `theme` | Theme | reference | `sys_ui_theme` | instance |  |
+| `vendor_manager` | Vendor manager | glide_list | `sys_user` | instance |  |
+| `vendor_type` | Vendor type | glide_list | `vendor_type` | instance |  |
 
 ## Inherited columns available on `core_company`
 
@@ -62,18 +78,34 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `core_company.rank_tier`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `strategic` | Strategic Partner |
+| `valued` | Valued Partner |
+| `tactical` | Tactical Supplier |
+| `blacklist` | Excluded Supplier |
+| `other` | Other |
+
 ## Outgoing references from `core_company` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
 | `parent` | `core_company` | `parent.name` |
 | `contact` | `sys_user` | `contact.name` |
+| `theme` | `sys_ui_theme` | `theme.?` |
+| `vendor_manager` | `sys_user` | comma-separated sys_ids; split then join |
+| `vendor_type` | `vendor_type` | comma-separated sys_ids; split then join |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `core_company` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
+| `alm_asset` | `beneficiary` | `core_company` |
 | `alm_asset` | `company` | `core_company` |
 | `alm_asset` | `vendor` | `core_company` |
 | `business_unit` | `company` | `core_company` |
@@ -83,10 +115,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci_business_app` | `support_vendor` | `core_company` |
 | `cmdb_ci_business_app` | `vendor` | `core_company` |
 | `cmdb_ci_computer` | `cpu_manufacturer` | `core_company` |
+| `cmdb_ci_netgear` | `cpu_manufacturer` | `core_company` |
+| `cmdb_ci_netgear` | `firmware_manufacturer` | `core_company` |
+| `cmdb_ci_network_adapter` | `mac_manufacturer` | `core_company` |
 | `cmdb_model` | `manufacturer` | `core_company` |
 | `cmn_department` | `company` | `core_company` |
 | `cmn_location` | `company` | `core_company` |
+| `contract_sla` | `vendor` | `core_company` |
 | `core_company` | `parent` | `core_company` |
+| `problem_task` | `vendor` | `core_company` |
 | `sc_cat_item` | `vendor` | `core_company` |
 | `sys_user` | `company` | `core_company` |
 | `task` | `company` | `core_company` |
@@ -105,7 +142,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

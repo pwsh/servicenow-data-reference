@@ -14,8 +14,7 @@ uses:
   - cmdb_ci_lb_service.name
   - cmdb_ci_lb_service.ip_address
   - cmdb_ci_lb_service.port
-  - cmdb_ci_lb_service.service_port
-  - cmdb_ci_lb_service.service_protocol
+  - cmdb_ci_lb_service.server_protocol
   - cmdb_ci_lb_service.load_balancer
   - cmdb_ci_lb_service.pool
   - cmdb_ci_lb_service.support_group
@@ -84,7 +83,7 @@ rest_paths:
 
 **TL;DR for models:** Use the **reference columns** first:
 
-- `cmdb_ci_lb_service.load_balancer` → device (`cmdb_ci_lb`)
+- `cmdb_ci_lb_service.load_balancer` → device. On the instance the column references `cmdb_ci`, not `cmdb_ci_lb`, so it can also hold a software LB (`cmdb_ci_lb_appl`) or another CI; check `load_balancer.sys_class_name`.
 - `cmdb_ci_lb_service.pool` → `cmdb_ci_lb_pool`
 - `cmdb_ci_lb_pool_member.pool` → pool (also `cmdb_ci_lb_pool.load_balancer` and `cmdb_ci_lb_pool_member.load_balancer` → device)
 
@@ -113,13 +112,13 @@ operational_status=1^ORDERBYname
 (`operational_status=1` is assumed to mean Operational. That value is not in the harvested sources. Drop the filter if unsure.)
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/cmdb_ci_lb_service?sysparm_query=operational_status%3D1%5EORDERBYname&sysparm_fields=sys_id,name,ip_address,port,service_port,service_protocol,support_group,owned_by,load_balancer,load_balancer.sys_id,load_balancer.sys_class_name,load_balancer.support_group,pool,pool.sys_id,pool.load_balancing_method&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_limit=500&sysparm_offset=0
+GET https://<instance>.service-now.com/api/now/table/cmdb_ci_lb_service?sysparm_query=operational_status%3D1%5EORDERBYname&sysparm_fields=sys_id,name,ip_address,port,server_protocol,support_group,owned_by,load_balancer,load_balancer.sys_id,load_balancer.sys_class_name,load_balancer.support_group,pool,pool.sys_id,pool.load_balancing_method&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_limit=500&sysparm_offset=0
 ```
 
 ```json
 { "result": [
   { "sys_id": "c1d2...", "name": "f5-prod-01:443", "ip_address": "10.10.0.50", "port": "443",
-    "service_protocol": "HTTPS", "support_group": "Network LB Team", "owned_by": "Ahmed Khan",
+    "server_protocol": "HTTPS", "support_group": "Network LB Team", "owned_by": "Ahmed Khan",
     "load_balancer": "f5-prod-01", "load_balancer.sys_id": "e9f0...", "load_balancer.sys_class_name": "F5 BigIP LTM",
     "load_balancer.support_group": "Network LB Team",
     "pool": "pool_web_443", "pool.sys_id": "7a8b...", "pool.load_balancing_method": "Round Robin" } ] }
@@ -179,13 +178,13 @@ View `u_lb_topology_v`. The device is the base, so `ci_sys_id` = load balancer d
 Fields:
 
 - `ci_sys_id`, `ci_name`, `ci_sys_class_name`, `ci_support_group`
-- `vs_sys_id`, `vs_name`, `vs_ip_address`, `vs_port`, `vs_service_protocol`, `vs_support_group`
+- `vs_sys_id`, `vs_name`, `vs_ip_address`, `vs_port`, `vs_server_protocol`, `vs_support_group`
 - `pl_sys_id`, `pl_name`, `pl_load_balancing_method`
 - `pm_sys_id`, `pm_name`, `pm_ip_address`, `pm_service_port`
 - `bs_sys_id`, `bs_name`, `bsg_name`
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/u_lb_topology_v?sysparm_query=ci_name%3Df5-prod-01%5EORDERBYvs_name&sysparm_fields=ci_sys_id,ci_name,ci_sys_class_name,ci_support_group,vs_sys_id,vs_name,vs_ip_address,vs_port,vs_service_protocol,vs_support_group,pl_name,pl_load_balancing_method,pm_name,pm_ip_address,pm_service_port,bs_sys_id,bs_name,bsg_name&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_limit=1000
+GET https://<instance>.service-now.com/api/now/table/u_lb_topology_v?sysparm_query=ci_name%3Df5-prod-01%5EORDERBYvs_name&sysparm_fields=ci_sys_id,ci_name,ci_sys_class_name,ci_support_group,vs_sys_id,vs_name,vs_ip_address,vs_port,vs_server_protocol,vs_support_group,pl_name,pl_load_balancing_method,pm_name,pm_ip_address,pm_service_port,bs_sys_id,bs_name,bsg_name&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_limit=1000
 ```
 
 - Order 500 joins on **IP address, not sys_id**. It is a heuristic, and `ip_address` may not be indexed, which the docs warn makes views slow. Drop that row (and 600) if performance suffers, and resolve the backend in a second call.
@@ -238,7 +237,7 @@ SELECT
   vs.name                   AS vip_name,
   vs.ip_address             AS vip_ip,
   vs.port                   AS vip_port,
-  vs.service_protocol       AS vip_protocol,         -- choice value; join sys_choice for label
+  vs.server_protocol       AS vip_protocol,         -- choice value; join sys_choice for label
   vs_sg.name                AS vip_support_group,
   vs_own.name               AS vip_owner,
   pl.sys_id                 AS pool_sys_id,
@@ -284,7 +283,7 @@ VIPs whose `load_balancer` is empty but that have a `Runs on::Runs` row to the d
 - **Backend server is a guess.** The IP match can hit several CIs (a VM and its host, or duplicates) or none (NAT, cloud targets). AWS pool members are named by target id (instance id, IP or ARN), and `cmdb_ci_lb_pool_member.object_id` is `<target>#<port>`. Report `backend_ci_sys_id` as "candidate".
 - **Two places for the same link.** A pool can be linked by both the reference and a relationship row. `UNION` (not `UNION ALL`) removes the duplicate.
 - **Direction differs by vendor pattern.** The fallback CTEs accept both directions and filter on classes instead of type names.
-- **`operational_status` / `service_protocol` / `load_balancing_method`** are choice columns. Labels need `sysparm_display_value=true` (REST/view) or a `sys_choice` join (SQL, `name` = the defining table, for example `cmdb_ci_lb_service`).
+- **`operational_status` / `server_protocol` / `load_balancing_method`** are choice columns. Labels need `sysparm_display_value=true` (REST/view) or a `sys_choice` join (SQL, `name` = the defining table, for example `cmdb_ci_lb_service`).
 
 ## Gaps
 

@@ -1,6 +1,6 @@
 ---
 table: task_cmdb_ci_service
-label: "Task Affected Service"
+label: "Impacted Services"
 extends: null
 ancestors: []
 group: task-link
@@ -13,11 +13,11 @@ sources:
   - https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html
 ---
 
-# Task Affected Service [`task_cmdb_ci_service`]
+# Impacted Services [`task_cmdb_ci_service`]
 
 **TL;DR:** Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automatically from CI relationships.
 
-- Table name: `task_cmdb_ci_service`  |  Label: Task Affected Service  |  Release: Brazil
+- Table name: `task_cmdb_ci_service`  |  Label: Impacted Services  |  Release: Brazil
 - Class chain: `task_cmdb_ci_service`
 - Display field: `cmdb_ci_service` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
@@ -26,9 +26,9 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `task` | Task | reference | `task` | inferred (name inferred) | The task the service is impacted by. |
-| `cmdb_ci_service` | Configuration item | reference | `cmdb_ci_service` | inferred (name inferred) | The impacted service or CI. |
-| `manually_added` | Manually added | boolean |  | inferred (name inferred) | True if a user added the row rather than impact calculation. |
+| `task` | Task | reference | `task` | instance | The task the service is impacted by. |
+| `cmdb_ci_service` | Configuration Item | reference | `cmdb_ci` | instance | The impacted service or CI. |
+| `manually_added` | Manually added | boolean |  | instance | True if a user added the row rather than impact calculation. |
 
 ## Inherited columns available on `task_cmdb_ci_service`
 
@@ -51,7 +51,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | Column | → Table | Display with |
 |---|---|---|
 | `task` | `task` | `task.number` |
-| `cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci_service.name` |
+| `cmdb_ci_service` | `cmdb_ci` | `cmdb_ci_service.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths
@@ -64,10 +64,11 @@ These come from parent classes (or are platform system fields) and can be querie
 - task.cmdb_ci = single primary CI; task_ci = affected CIs; task_cmdb_ci_service = impacted business/technical services, often auto-populated from CI relationships (see 'Refresh impacted services and CIs' pages). All three link tables must be checked to find every task touching a CI: task.cmdb_ci (single primary CI), task_ci (many affected CIs), task_cmdb_ci_service (impacted services/CIs); for requested items (sc_req_item) also check cmdb_ci. Related-list tables copied by 'copy incident' and change copy properties: task_ci, task_cmdb_ci_service, task_service_offering, task_cmdb_ci_business_app.
 - Docs name the table and the related list 'Impacted Services/CIs' (list-control entry task_cmdb_ci_service.task) but no columns. Despite the name, the target column may reference any cmdb_ci, not only services.
 - Column names task, cmdb_ci_service and manually_added are inferred and not cross-checked (CData redirected).
+- Instance check: label: The docs call this table "Task Affected Service"; the instance label is "Impacted Services".
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

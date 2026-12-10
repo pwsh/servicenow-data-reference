@@ -2,19 +2,25 @@
  "table": "cmdb_rel_type",
  "label": "CI Relationship Type",
  "release": "brazil",
- "extends": null,
- "ancestors": [],
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
  "children": [],
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-rel",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
    "type": "string",
+   "max_length": 100,
    "defined_on": "cmdb_rel_type",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Combined descriptor name, 'parent_descriptor::child_descriptor'.",
    "sources": [
@@ -25,20 +31,90 @@
   {
    "name": "parent_descriptor",
    "label": "Parent descriptor",
-   "type": "string",
+   "type": "translated_field",
+   "max_length": 40,
    "defined_on": "cmdb_rel_type",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Wording read from parent to child."
   },
   {
    "name": "child_descriptor",
    "label": "Child descriptor",
-   "type": "string",
+   "type": "translated_field",
+   "max_length": 40,
    "defined_on": "cmdb_rel_type",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Wording read from child to parent."
+  },
+  {
+   "name": "end_point",
+   "label": "End point",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_rel_type",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

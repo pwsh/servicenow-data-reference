@@ -24,8 +24,8 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `group` | Group | reference | `sys_user_group` | crosscheck | The group. |
-| `user` | User | reference | `sys_user` | crosscheck | The member. |
+| `group` | Group | reference | `sys_user_group` | instance | The group. |
+| `user` | User | reference | `sys_user` | instance | The member. |
 
 ## Inherited columns available on `sys_user_grmember`
 
@@ -62,7 +62,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

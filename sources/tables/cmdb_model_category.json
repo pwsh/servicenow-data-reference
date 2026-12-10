@@ -1,11 +1,11 @@
 {
   "table": "cmdb_model_category",
   "label": "Model Category",
-  "extends": null,
+  "extends": "sys_metadata",
   "group": "asset",
   "description": "Maps a model grouping to the CI class, asset class and model class its records use; also links Asset, CI and Install Base Item for sync.",
   "display_field": "name",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
     "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html",
@@ -34,41 +34,47 @@
     {
       "name": "name",
       "label": "Name",
-      "type": "string",
+      "type": "translated_text",
       "choice": false,
       "reference": null,
       "description": "Category name.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "inferred"
     },
     {
       "name": "cmdb_ci_class",
-      "label": "CMDB CI class",
+      "label": "CI class",
       "type": "table_name",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "CI class for this category (optional).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "documented"
     },
     {
       "name": "asset_class",
       "label": "Asset class",
       "type": "table_name",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Table storing assets of this category.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "documented"
     },
     {
       "name": "model_class",
@@ -82,7 +88,8 @@
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/enterprise-model-categories.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
     },
     {
       "name": "parent",
@@ -95,7 +102,139 @@
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
+    },
+    {
+      "name": "allow_as_master",
+      "label": "Allow as main",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "allow_in_bundle",
+      "label": "Allow in bundle",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "allow_pre_allocation",
+      "label": "Allow pre-allocation",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "bundle",
+      "label": "Bundle",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "code",
+      "label": "UNSPSC code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "enforce_verification",
+      "label": "Enforce CI verification",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "is_product_instance",
+      "label": "Is product instance",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "ootb_category",
+      "label": "Out of the box category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "n",
+          "label": "No"
+        },
+        {
+          "value": "y",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "parent_cateogry",
+      "label": "Parent category",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model_category",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "picture",
+      "label": "Picture or icon",
+      "type": "user_image",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "product_model_class",
+      "label": "Product model class",
+      "type": "table_name",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
     }
   ]
 }

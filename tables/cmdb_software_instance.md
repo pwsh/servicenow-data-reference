@@ -24,8 +24,11 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `installed_on` | Installed on | reference | `cmdb_ci_server` | inferred (name inferred) | Server CI the software is installed on. |
-| `software` | Software | reference | `cmdb_ci_spkg` | inferred (name inferred) | The software package (label Product Name in docs). |
+| `installed_on` | Installed on | reference | `cmdb_ci` | instance | Server CI the software is installed on. |
+| `software` | Product Name | reference | `cmdb_ci_spkg` | instance | The software package (label Product Name in docs). |
+| `install_date` | Install date | glide_date |  | instance |  |
+| `name` | Name | string |  | instance |  |
+| `uninstall_string` | Uninstall string | string |  | instance |  |
 
 ## Inherited columns available on `cmdb_software_instance`
 
@@ -47,8 +50,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
-| `installed_on` | `cmdb_ci_server` | `installed_on.name` |
-| `software` | `cmdb_ci_spkg` | `software.name` |
+| `installed_on` | `cmdb_ci` | `installed_on.name` |
+| `software` | `cmdb_ci_spkg` | `software.package_name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths
@@ -63,7 +66,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

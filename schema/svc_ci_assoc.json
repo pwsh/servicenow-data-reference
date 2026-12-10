@@ -1,6 +1,6 @@
 {
  "table": "svc_ci_assoc",
- "label": "Service CI Association",
+ "label": "Service Configuration Item Association",
  "release": "brazil",
  "extends": null,
  "ancestors": [],
@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "ci_id",
  "group": "cmdb-service",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "service_id",
-   "label": "Service",
+   "label": "Service Id",
    "type": "reference",
    "reference": "cmdb_ci_service",
+   "max_length": 32,
    "defined_on": "svc_ci_assoc",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The application service.",
    "sources": [
@@ -24,16 +28,27 @@
   },
   {
    "name": "ci_id",
-   "label": "CI",
+   "label": "Configuration Item Id",
    "type": "reference",
    "reference": "cmdb_ci",
+   "max_length": 32,
    "defined_on": "svc_ci_assoc",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The CI that is part of the service.",
    "sources": [
     "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
    ]
+  },
+  {
+   "name": "ignore_errors",
+   "label": "Ignore errors",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "svc_ci_assoc",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

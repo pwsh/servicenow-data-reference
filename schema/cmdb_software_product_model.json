@@ -1,0 +1,1091 @@
+{
+ "table": "cmdb_software_product_model",
+ "label": "Software Model",
+ "release": "brazil",
+ "extends": "cmdb_model",
+ "ancestors": [
+  "cmdb_model"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "display_name",
+ "group": "asset",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "activation_status",
+   "label": "Activation status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "activated",
+     "label": "Activated"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "application_model",
+   "label": "Application model",
+   "type": "reference",
+   "reference": "cmdb_application_product_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "build_version",
+   "label": "Build",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "edition",
+   "label": "Edition",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "end_of_life_date",
+   "label": "End of life date",
+   "type": "glide_date",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "ga_release_date",
+   "label": "GA release date",
+   "type": "glide_date",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "id",
+   "label": "ISO id",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "inference",
+   "label": "Inference percent",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "is_option",
+   "label": "Is an option",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "license_type",
+   "label": "License type",
+   "type": "reference",
+   "reference": "cmdb_sw_license_calculation",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "major_version",
+   "label": "Major",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "max_sockets",
+   "label": "Maximum socket count",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "max_users",
+   "label": "Maximum users",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "min_users",
+   "label": "Minimum users",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "minor_version",
+   "label": "Minor",
+   "type": "string",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "next_version",
+   "label": "Next version",
+   "type": "reference",
+   "reference": "cmdb_software_product_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "review_version",
+   "label": "Review",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "rights",
+   "label": "Rights",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "serial_number",
+   "label": "ISO serial number",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "single",
+   "label": "Single or multi license",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Multiple",
+     "label": "Multiple"
+    },
+    {
+     "value": "single",
+     "label": "Single"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "software_category",
+   "label": "Software category",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "title",
+   "label": "Title",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "track",
+   "label": "Track",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "version",
+   "label": "Version",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Model name.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "display_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Generated from manufacturer and name.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "manufacturer",
+   "label": "Manufacturer",
+   "type": "reference",
+   "reference": "core_company",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Company that makes the model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "model_number",
+   "label": "Model number",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Manufacturer or internal model number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Short description.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "cmdb_model_category",
+   "label": "Model categories",
+   "type": "glide_list",
+   "reference": "cmdb_model_category",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Categories the model can belong to; drive CI/asset creation.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/model-hierarchy.html"
+   ]
+  },
+  {
+   "name": "status",
+   "label": "Status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Build",
+     "label": "Build"
+    },
+    {
+     "value": "In Production",
+     "label": "In Production"
+    },
+    {
+     "value": "Retired",
+     "label": "Retired"
+    },
+    {
+     "value": "Sold",
+     "label": "Sold"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Model status; EAM options Build, In Production, Retired, Sold.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "owner",
+   "label": "Owner",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Person responsible.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "cost",
+   "label": "Cost",
+   "type": "price",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Cost of one unit.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "asset_tracking_strategy",
+   "label": "Asset tracking strategy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "leave_to_category",
+     "label": "Leave to category"
+    },
+    {
+     "value": "track_as_consumable",
+     "label": "Create consumable asset"
+    },
+    {
+     "value": "do_not_track",
+     "label": "Don't create assets"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Whether and how assets are created for the model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "acquisition_method",
+   "label": "Acquisition method",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Both",
+     "label": "Both"
+    },
+    {
+     "value": "Buy",
+     "label": "Buy"
+    },
+    {
+     "value": "Lease",
+     "label": "Lease"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Buy, lease or both (EAM).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "barcode",
+   "label": "Barcode",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Manufacturer barcode.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "certified",
+   "label": "Certified",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Whether the model is approved for use.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "expenditure_type",
+   "label": "Expenditure type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "capex",
+     "label": "Capex"
+    },
+    {
+     "value": "opex",
+     "label": "Opex"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Capex or Opex.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "comments",
+   "label": "Comments",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Comments.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/eam-model-fields.html"
+   ]
+  },
+  {
+   "name": "asset_tracking_unit",
+   "label": "Asset tracking unit",
+   "type": "reference",
+   "reference": "cmdb_model_unit",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "bundle",
+   "label": "Bundle",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ci_class",
+   "label": "CMDB CI class",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "current",
+   "label": "Current",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "current_unit",
+   "label": "Current Unit",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "mA",
+     "label": "Milliamperes (mA)"
+    },
+    {
+     "value": "A",
+     "label": "Amperes (A)"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "depreciation",
+   "label": "Depreciation",
+   "type": "reference",
+   "reference": "cmdb_depreciation",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "depth",
+   "label": "Depth",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "translated_html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "dimensions_unit",
+   "label": "Dimensions Unit",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "energy_star",
+   "label": "Energy Star",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "energy_use",
+   "label": "Energy use",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "eol_emission",
+   "label": "End-of-life emission (kgCO2e)",
+   "type": "decimal",
+   "max_length": 22,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "expected_lifespan",
+   "label": "Expected lifespan",
+   "type": "decimal",
+   "max_length": 17,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "expected_lifetime_co2e",
+   "label": "Expected lifetime CO2e",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "flow_rate",
+   "label": "Flow Rate (cfm)",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "full_name",
+   "label": "Full name",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "height",
+   "label": "Height",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "length",
+   "label": "Length",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "life_cycle_stage",
+   "label": "Life Cycle Stage",
+   "type": "reference",
+   "reference": "life_cycle_stage",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "life_cycle_stage_status",
+   "label": "Life Cycle Stage Status",
+   "type": "reference",
+   "reference": "life_cycle_stage_status",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "main_component",
+   "label": "Main component",
+   "type": "reference",
+   "reference": "cmdb_m2m_model_component",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "manufacturing_emission",
+   "label": "Manufacturing emission (kgCO2e)",
+   "type": "decimal",
+   "max_length": 22,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "picture",
+   "label": "Picture",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "power_consumption",
+   "label": "Power (watts)",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "power_unit",
+   "label": "Power unit",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "W",
+     "label": "Watts (W)"
+    },
+    {
+     "value": "kW",
+     "label": "Kilowatts (kW)"
+    },
+    {
+     "value": "mW",
+     "label": "Megawatts (mW)"
+    },
+    {
+     "value": "HP",
+     "label": "Horsepower (HP)"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "product_catalog_item",
+   "label": "Catalog Item",
+   "type": "reference",
+   "reference": "sc_cat_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "rack_units",
+   "label": "Height (U)",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "rated_power",
+   "label": "Rated Power",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "salvage_value",
+   "label": "Salvage value",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "sla",
+   "label": "SLA",
+   "type": "string",
+   "max_length": 30,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "sound_power",
+   "label": "Sound Power (bels)",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "transportation_emission",
+   "label": "Transportation emission (kgCO2e)",
+   "type": "decimal",
+   "max_length": 22,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Generic",
+     "label": "Generic"
+    },
+    {
+     "value": "Product",
+     "label": "Product"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "typical_energy_consumption",
+   "label": "Typical energy consumption (kWh)",
+   "type": "decimal",
+   "max_length": 22,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "unit_of_measure_system",
+   "label": "Unit of Measure System",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "metric",
+     "label": "Metric"
+    },
+    {
+     "value": "us imperial",
+     "label": "US Imperial"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "usage_emission",
+   "label": "Usage emission (kgCO2e)",
+   "type": "decimal",
+   "max_length": 22,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "voltage",
+   "label": "Voltage",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "voltage_unit",
+   "label": "Voltage unit",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "V",
+     "label": "Volts (V)"
+    },
+    {
+     "value": "kV",
+     "label": "Kilovolts (kV)"
+    },
+    {
+     "value": "mV",
+     "label": "Megavolts (mV)"
+    }
+   ],
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "volume",
+   "label": "Volume",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "volume_unit",
+   "label": "Volume unit",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "weight",
+   "label": "Weight (lbs)",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "weight_decimal",
+   "label": "Weight",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "weight_unit",
+   "label": "Weight unit",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "width",
+   "label": "Width",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": []
+}

@@ -1,6 +1,6 @@
 {
   "table": "cmdb_ci_app_server_websphere",
-  "label": "IBM Websphere",
+  "label": "IBM WebSphere AS",
   "extends": "cmdb_ci_app_server",
   "group": "cmdb-app",
   "description": "An IBM WebSphere application server instance.",
@@ -11,7 +11,8 @@
     "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebSphereServers.html"
   ],
   "notes": [
-    "No own columns documented beyond name. Relationships: cmdb_ci_websphere_cell 'Contains::Contained by' this; this 'Contains::Contained by' cmdb_ci_web_application; web service 'Runs on::Runs' this."
+    "No own columns documented beyond name. Relationships: cmdb_ci_websphere_cell 'Contains::Contained by' this; this 'Contains::Contained by' cmdb_ci_web_application; web service 'Runs on::Runs' this.",
+    "Instance check: label: The docs call this table \"IBM Websphere\"; the instance label is \"IBM WebSphere AS\"."
   ],
   "related_tables": [
     {
@@ -25,5 +26,39 @@
       "why": "Apps"
     }
   ],
-  "columns": []
+  "columns": [
+    {
+      "name": "cell",
+      "label": "Cell",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "node",
+      "label": "Node",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "server_root",
+      "label": "Server root",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    }
+  ]
 }

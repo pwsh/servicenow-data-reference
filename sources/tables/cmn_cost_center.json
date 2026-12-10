@@ -42,11 +42,13 @@
       "choice": false,
       "reference": null,
       "description": "Cost center name; display value.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 100,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "code",
@@ -55,11 +57,13 @@
       "choice": false,
       "reference": null,
       "description": "Short code of the cost center.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "account_number",
@@ -68,11 +72,13 @@
       "choice": false,
       "reference": null,
       "description": "Finance account number.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "manager",
@@ -81,11 +87,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Person accountable for the cost center.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "parent",
@@ -94,11 +102,13 @@
       "choice": false,
       "reference": "cmn_cost_center",
       "description": "Parent cost center.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "location",
@@ -107,11 +117,13 @@
       "choice": false,
       "reference": "cmn_location",
       "description": "Associated location.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "valid_from",
@@ -120,11 +132,13 @@
       "choice": false,
       "reference": null,
       "description": "Start of validity.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "valid_to",
@@ -133,11 +147,13 @@
       "choice": false,
       "reference": null,
       "description": "End of validity.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-cmncostcenter.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     }
   ]
 }

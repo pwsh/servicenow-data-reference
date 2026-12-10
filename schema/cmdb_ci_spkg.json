@@ -4,19 +4,24 @@
  "release": "brazil",
  "extends": "cmdb_ci",
  "ancestors": [
-  "cmdb_ci"
+  "cmdb_ci",
+  "cmdb"
  ],
  "children": [],
  "descendants": [],
- "display_field": "name",
+ "display_field": "package_name",
  "group": "cmdb-app",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "version",
    "label": "Version",
    "type": "string",
+   "max_length": 255,
    "defined_on": "cmdb_ci_spkg",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Package version.",
    "sources": [
@@ -27,8 +32,10 @@
    "name": "package_name",
    "label": "Package name",
    "type": "string",
+   "max_length": 255,
    "defined_on": "cmdb_ci_spkg",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Name of the package.",
    "sources": [
@@ -39,8 +46,10 @@
    "name": "install_count",
    "label": "Install count",
    "type": "integer",
+   "max_length": 40,
    "defined_on": "cmdb_ci_spkg",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Number of installs.",
    "sources": [
@@ -51,8 +60,10 @@
    "name": "license_count",
    "label": "License count",
    "type": "integer",
+   "max_length": 40,
    "defined_on": "cmdb_ci_spkg",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Licenses owned.",
    "sources": [
@@ -63,8 +74,10 @@
    "name": "key",
    "label": "Key",
    "type": "string",
+   "max_length": 1000,
    "defined_on": "cmdb_ci_spkg",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Software key when SAM is enabled.",
    "sources": [
@@ -72,12 +85,41 @@
    ]
   },
   {
+   "name": "license_available",
+   "label": "Licenses Available",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_spkg",
+   "confidence": "instance"
+  },
+  {
+   "name": "msft_sms_id",
+   "label": "MSFT SMS ProductID",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_spkg",
+   "confidence": "instance"
+  },
+  {
+   "name": "part_of",
+   "label": "Part Of",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_spkg",
+   "confidence": "instance"
+  },
+  {
    "name": "name",
    "label": "Name",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Name of the CI; for servers this is the hostname.",
    "sources": [
@@ -89,9 +131,11 @@
    "name": "asset_tag",
    "label": "Asset tag",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Asset or service tag of the CI.",
    "sources": [
@@ -103,9 +147,11 @@
    "name": "serial_number",
    "label": "Serial number",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "System serial number. Other serial types belong in cmdb_serial_number.",
    "sources": [
@@ -117,9 +163,11 @@
    "name": "model_number",
    "label": "Model number",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Manufacturer model number.",
    "sources": [
@@ -132,9 +180,11 @@
    "label": "Model ID",
    "type": "reference",
    "reference": "cmdb_model",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Product model of the CI.",
    "sources": [
@@ -147,9 +197,11 @@
    "label": "Manufacturer",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Company that makes the CI.",
    "sources": [
@@ -162,9 +214,11 @@
    "label": "Vendor",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Company the CI was acquired from.",
    "sources": [
@@ -177,9 +231,11 @@
    "label": "Company",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Company the CI belongs to.",
    "sources": [
@@ -192,9 +248,11 @@
    "label": "Owned by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "User who owns the CI.",
    "sources": [
@@ -207,9 +265,11 @@
    "label": "Managed by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "User who manages the CI.",
    "sources": [
@@ -222,9 +282,11 @@
    "label": "Assigned to",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "User the CI is assigned to.",
    "sources": [
@@ -237,9 +299,11 @@
    "label": "Supported by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "User who supports the CI.",
    "sources": [
@@ -252,9 +316,11 @@
    "label": "Support group",
    "type": "reference",
    "reference": "sys_user_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Group that supports the CI.",
    "sources": [
@@ -264,12 +330,14 @@
   },
   {
    "name": "assignment_group",
-   "label": "Approval group",
+   "label": "Change group",
    "type": "reference",
    "reference": "sys_user_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Group used for approvals / default task assignment (docs label it Approval Group).",
    "sources": [
@@ -279,12 +347,14 @@
   },
   {
    "name": "change_control",
-   "label": "Change group",
+   "label": "Approval group",
    "type": "reference",
    "reference": "sys_user_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Group that handles changes to the CI (docs label: Change Group).",
    "sources": [
@@ -298,9 +368,11 @@
    "label": "Cost center",
    "type": "reference",
    "reference": "cmn_cost_center",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Cost center charged for the CI.",
    "sources": [
@@ -313,9 +385,11 @@
    "label": "Department",
    "type": "reference",
    "reference": "cmn_department",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Department that uses the CI.",
    "sources": [
@@ -328,9 +402,11 @@
    "label": "Location",
    "type": "reference",
    "reference": "cmn_location",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Physical location of the CI.",
    "sources": [
@@ -343,9 +419,11 @@
    "label": "Asset",
    "type": "reference",
    "reference": "alm_asset",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Linked asset record; kept in sync with the CI unless skip_sync is set.",
    "sources": [
@@ -358,9 +436,11 @@
    "label": "Maintenance schedule",
    "type": "reference",
    "reference": "cmn_schedule",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Schedule of maintenance windows for the CI.",
    "sources": [
@@ -373,9 +453,11 @@
    "label": "Schedule",
    "type": "reference",
    "reference": "cmn_schedule",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Schedule used for normal processing.",
    "sources": [
@@ -385,11 +467,51 @@
   },
   {
    "name": "install_status",
-   "label": "Status",
+   "label": "Install Status",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Installed"
+    },
+    {
+     "value": "100",
+     "label": "Absent"
+    },
+    {
+     "value": "2",
+     "label": "On Order"
+    },
+    {
+     "value": "3",
+     "label": "In Maintenance"
+    },
+    {
+     "value": "4",
+     "label": "Pending Install"
+    },
+    {
+     "value": "5",
+     "label": "Pending Repair"
+    },
+    {
+     "value": "6",
+     "label": "In Stock"
+    },
+    {
+     "value": "7",
+     "label": "Retired"
+    },
+    {
+     "value": "8",
+     "label": "Stolen"
+    }
+   ],
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Install/lifecycle status (for example installed, retired, absent). Service Mapping ignores hosts with status absent (100).",
    "sources": [
@@ -401,9 +523,37 @@
    "name": "operational_status",
    "label": "Operational status",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Operational"
+    },
+    {
+     "value": "2",
+     "label": "Non-Operational"
+    },
+    {
+     "value": "3",
+     "label": "Repair in Progress"
+    },
+    {
+     "value": "4",
+     "label": "DR Standby"
+    },
+    {
+     "value": "5",
+     "label": "Ready"
+    },
+    {
+     "value": "6",
+     "label": "Retired"
+    }
+   ],
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Current operational state; 1 means Operational. Service Mapping ignores hosts that are not 1.",
    "sources": [
@@ -415,9 +565,11 @@
    "name": "category",
    "label": "Category",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Category of the CI.",
    "sources": [
@@ -429,9 +581,11 @@
    "name": "subcategory",
    "label": "Subcategory",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Subcategory of the CI.",
    "sources": [
@@ -443,9 +597,11 @@
    "name": "short_description",
    "label": "Description",
    "type": "string",
+   "max_length": 1000,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Short free-text description (Discovery often stores the uname/process description here).",
    "sources": [
@@ -457,9 +613,11 @@
    "name": "comments",
    "label": "Comments",
    "type": "string",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Free-text comments.",
    "sources": [
@@ -471,9 +629,11 @@
    "name": "attributes",
    "label": "Attributes",
    "type": "string",
+   "max_length": 65000,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Free-text notes about how the CI attributes are used.",
    "sources": [
@@ -483,11 +643,13 @@
   },
   {
    "name": "ip_address",
-   "label": "IP address",
+   "label": "IP Address",
    "type": "ip_addr",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Primary IP address of the CI. Per-interface addresses live in cmdb_ci_ip_address / cmdb_ci_network_adapter.",
    "sources": [
@@ -497,11 +659,13 @@
   },
   {
    "name": "mac_address",
-   "label": "MAC address",
+   "label": "MAC Address",
    "type": "string",
+   "max_length": 24,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "MAC address of the CI. For computers/servers use cmdb_ci_network_adapter instead.",
    "sources": [
@@ -513,9 +677,11 @@
    "name": "fqdn",
    "label": "Fully qualified domain name",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Fully qualified domain name.",
    "sources": [
@@ -525,11 +691,13 @@
   },
   {
    "name": "dns_domain",
-   "label": "DNS domain",
+   "label": "DNS Domain",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "DNS domain the CI belongs to.",
    "sources": [
@@ -541,9 +709,93 @@
    "name": "discovery_source",
    "label": "Discovery source",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "ACC-Visibility",
+     "label": "ACC-Visibility"
+    },
+    {
+     "value": "AgentClientCollector",
+     "label": "AgentClientCollector"
+    },
+    {
+     "value": "Altiris",
+     "label": "Altiris"
+    },
+    {
+     "value": "Cloud Insights Billing",
+     "label": "Cloud Insights Billing"
+    },
+    {
+     "value": "CredentiallessDiscovery",
+     "label": "CredentiallessDiscovery"
+    },
+    {
+     "value": "EventManagement",
+     "label": "EventManagement"
+    },
+    {
+     "value": "Health Log Analytics",
+     "label": "Health Log Analytics"
+    },
+    {
+     "value": "ImportSet",
+     "label": "ImportSet"
+    },
+    {
+     "value": "LANDesk",
+     "label": "LANDesk"
+    },
+    {
+     "value": "MS SMS",
+     "label": "MS SMS"
+    },
+    {
+     "value": "Manual Entry",
+     "label": "Manual Entry"
+    },
+    {
+     "value": "Manual via IRE",
+     "label": "Manual via IRE"
+    },
+    {
+     "value": "ManualStagingTable",
+     "label": "ManualStagingTable"
+    },
+    {
+     "value": "OpenView",
+     "label": "OpenView"
+    },
+    {
+     "value": "Other Automated",
+     "label": "Other Automated"
+    },
+    {
+     "value": "PatternDesigner",
+     "label": "PatternDesigner"
+    },
+    {
+     "value": "SNAssetManagement",
+     "label": "SNAssetManagement"
+    },
+    {
+     "value": "ServiceNow",
+     "label": "ServiceNow"
+    },
+    {
+     "value": "ServiceWatch",
+     "label": "ServiceWatch"
+    },
+    {
+     "value": "Tivoli",
+     "label": "Tivoli"
+    }
+   ],
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Most trusted source that discovered/populated the CI.",
    "sources": [
@@ -555,9 +807,11 @@
    "name": "first_discovered",
    "label": "First discovered",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "When the CI was first discovered.",
    "sources": [
@@ -569,9 +823,11 @@
    "name": "last_discovered",
    "label": "Most recent discovery",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "When the CI was last discovered; used for staleness.",
    "sources": [
@@ -583,9 +839,11 @@
    "name": "correlation_id",
    "label": "Correlation ID",
    "type": "string",
+   "max_length": 512,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "ID of the CI in another data source.",
    "sources": [
@@ -597,9 +855,11 @@
    "name": "start_date",
    "label": "Start date",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "When the CI was last started (Discovery fills it from uptime).",
    "sources": [
@@ -611,9 +871,11 @@
    "name": "install_date",
    "label": "Installed",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "When the CI was installed.",
    "sources": [
@@ -625,9 +887,11 @@
    "name": "assigned",
    "label": "Assigned",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "When the CI was assigned to the user.",
    "sources": [
@@ -639,9 +903,11 @@
    "name": "checked_in",
    "label": "Checked in",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "When the CI was checked in.",
    "sources": [
@@ -653,9 +919,11 @@
    "name": "checked_out",
    "label": "Checked out",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "When the CI was checked out.",
    "sources": [
@@ -667,9 +935,11 @@
    "name": "due",
    "label": "Due",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Date the CI is due back.",
    "sources": [
@@ -681,9 +951,25 @@
    "name": "due_in",
    "label": "Due in",
    "type": "string",
-   "choice": false,
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1 Day",
+     "label": "1 Day"
+    },
+    {
+     "value": "1 Hour",
+     "label": "1 Hour"
+    },
+    {
+     "value": "1 Week",
+     "label": "1 Week"
+    }
+   ],
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Textual description of when the CI is due.",
    "sources": [
@@ -695,9 +981,11 @@
    "name": "order_date",
    "label": "Ordered",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "When the CI was ordered.",
    "sources": [
@@ -709,9 +997,11 @@
    "name": "delivery_date",
    "label": "Order received",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "When the ordered CI was received.",
    "sources": [
@@ -723,9 +1013,11 @@
    "name": "purchase_date",
    "label": "Purchased",
    "type": "glide_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Purchase date.",
    "sources": [
@@ -737,9 +1029,11 @@
    "name": "warranty_expiration",
    "label": "Warranty expiration",
    "type": "glide_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Date the warranty ends.",
    "sources": [
@@ -750,10 +1044,12 @@
   {
    "name": "cost",
    "label": "Cost",
-   "type": "currency",
+   "type": "float",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Cost in the currency given by cost_cc.",
    "sources": [
@@ -765,9 +1061,25 @@
    "name": "cost_cc",
    "label": "Cost currency",
    "type": "string",
-   "choice": false,
+   "max_length": 3,
+   "choice": true,
+   "choices": [
+    {
+     "value": "EUR",
+     "label": "EUR"
+    },
+    {
+     "value": "GBP",
+     "label": "GBP"
+    },
+    {
+     "value": "USD",
+     "label": "USD"
+    }
+   ],
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Currency code for cost.",
    "sources": [
@@ -779,9 +1091,11 @@
    "name": "gl_account",
    "label": "GL account",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "General ledger account.",
    "sources": [
@@ -793,9 +1107,11 @@
    "name": "po_number",
    "label": "PO number",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Purchase order number.",
    "sources": [
@@ -807,9 +1123,11 @@
    "name": "invoice_number",
    "label": "Invoice number",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Invoice number for the purchase.",
    "sources": [
@@ -821,9 +1139,11 @@
    "name": "lease_id",
    "label": "Lease contract",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Lease contract number.",
    "sources": [
@@ -835,9 +1155,45 @@
    "name": "justification",
    "label": "Justification",
    "type": "string",
-   "choice": false,
+   "max_length": 80,
+   "choice": true,
+   "choices": [
+    {
+     "value": "New employee hire",
+     "label": "New employee hire"
+    },
+    {
+     "value": "Replace in repair",
+     "label": "Replace in repair"
+    },
+    {
+     "value": "Replace stolen",
+     "label": "Replace stolen"
+    },
+    {
+     "value": "Replacement",
+     "label": "Replacement"
+    },
+    {
+     "value": "Stock replenishment",
+     "label": "Stock replenishment"
+    },
+    {
+     "value": "Swap",
+     "label": "Swap"
+    },
+    {
+     "value": "Testing",
+     "label": "Testing"
+    },
+    {
+     "value": "Upgrade",
+     "label": "Upgrade"
+    }
+   ],
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Why the CI exists.",
    "sources": [
@@ -849,9 +1205,11 @@
    "name": "fault_count",
    "label": "Fault count",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Number of faults recorded against the CI.",
    "sources": [
@@ -861,11 +1219,13 @@
   },
   {
    "name": "can_print",
-   "label": "Can print",
+   "label": "Can Print",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Whether the CI can print.",
    "sources": [
@@ -877,9 +1237,11 @@
    "name": "monitor",
    "label": "Monitor",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Whether the CI is monitored.",
    "sources": [
@@ -891,9 +1253,11 @@
    "name": "skip_sync",
    "label": "Skip sync",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "If true, asset/CI synchronisation is skipped.",
    "sources": [
@@ -905,9 +1269,11 @@
    "name": "unverified",
    "label": "Requires verification",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Flags CIs that need verification.",
    "sources": [
@@ -917,14 +1283,148 @@
   },
   {
    "name": "duplicate_of",
-   "label": "Duplicate of",
+   "label": "Duplicate Of",
    "type": "reference",
    "reference": "cmdb_ci",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Points at the CI this record duplicates (used by duplicate remediation)."
+  },
+  {
+   "name": "attestation_score",
+   "label": "Attestation Score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "attestation_status",
+   "label": "Attestation Status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Not Yet Reviewed",
+     "label": "Not Yet Reviewed"
+    },
+    {
+     "value": "Attested",
+     "label": "Attested"
+    },
+    {
+     "value": "Rejected",
+     "label": "Rejected"
+    }
+   ],
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "attested",
+   "label": "Attested",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "attested_by",
+   "label": "Attested By",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "attested_date",
+   "label": "Attested Date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "business_unit",
+   "label": "Business Unit",
+   "type": "reference",
+   "reference": "business_unit",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "environment",
+   "label": "Environment",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Development",
+     "label": "Development"
+    },
+    {
+     "value": "Production",
+     "label": "Production"
+    },
+    {
+     "value": "Test",
+     "label": "Test"
+    }
+   ],
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "life_cycle_stage",
+   "label": "Life Cycle Stage",
+   "type": "reference",
+   "reference": "life_cycle_stage",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "life_cycle_stage_status",
+   "label": "Life Cycle Stage Status",
+   "type": "reference",
+   "reference": "life_cycle_stage_status",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "managed_by_group",
+   "label": "Managed by group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
+  },
+  {
+   "name": "product_instance_id",
+   "label": "Product instance identifier",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

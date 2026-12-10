@@ -26,11 +26,15 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `user` | User | reference | `sys_user` | inferred (name inferred) | Holder of the role. |
-| `role` | Role | reference | `sys_user_role` | inferred (name inferred) | The role held. |
-| `inherited` | Inherited | boolean |  | inferred (name inferred) | True if the grant comes from a group or containing role. |
-| `granted_by` | Granted by | reference | `sys_user` | inferred (name inferred) | User who directly granted the role. |
-| `state` | State | string (choice) |  | inferred (name inferred) | Grant state; used for time-limited roles. |
+| `user` | User | reference | `sys_user` | instance | Holder of the role. |
+| `role` | Role | reference | `sys_user_role` | instance | The role held. |
+| `inherited` | Inherited | boolean |  | instance | True if the grant comes from a group or containing role. |
+| `granted_by` | Granted by | reference | `sys_user_group` | instance | User who directly granted the role. |
+| `state` | State | string (choice) |  | instance | Grant state; used for time-limited roles. |
+| `included_in_role` | Included in role | reference | `sys_user_has_role` | instance |  |
+| `included_in_role_instance` | Included in role instance | reference | `sys_user_role_contains` | instance |  |
+| `inh_count` | Inheritance Count | integer |  | instance |  |
+| `inh_map` | Inheritance Map | glide_action_list |  | instance |  |
 
 ## Inherited columns available on `sys_user_has_role`
 
@@ -48,14 +52,31 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `sys_user_has_role.state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `active` | Active |
+| `pending_approval` | Pending approval |
+
 ## Outgoing references from `sys_user_has_role` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
 | `user` | `sys_user` | `user.name` |
 | `role` | `sys_user_role` | `role.name` |
-| `granted_by` | `sys_user` | `granted_by.name` |
+| `granted_by` | `sys_user_group` | `granted_by.name` |
+| `included_in_role` | `sys_user_has_role` | `included_in_role.role` |
+| `included_in_role_instance` | `sys_user_role_contains` | `included_in_role_instance.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
+
+## Incoming references (tables that point at `sys_user_has_role` or its parents)
+
+| From table | Column | Points at |
+|---|---|---|
+| `sys_user_has_role` | `included_in_role` | `sys_user_has_role` |
 
 ## Related tables and join paths
 
@@ -71,7 +92,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

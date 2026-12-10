@@ -1,0 +1,26 @@
+{
+  "table": "cmdb_ci_infra_service",
+  "label": "Infrastructure Service",
+  "extends": "cmdb_ci_appl",
+  "group": "cmdb-app",
+  "source": "instance",
+  "description": "Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its columns are inherited by every subclass.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "provided_by",
+      "label": "Provided by",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_computer",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    }
+  ]
+}

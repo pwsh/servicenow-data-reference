@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_aix_server",
   "label": "AIX Server",
-  "extends": "cmdb_ci_server",
+  "extends": "cmdb_ci_unix_server",
   "group": "cmdb-hardware",
   "description": "Server running AIX.",
   "display_field": "name",
@@ -15,6 +15,18 @@
     "Adds no columns. Docs list it under Server; the real hierarchy may route through cmdb_ci_unix_server (not stated)."
   ],
   "related_tables": [],
-  "columns": [],
+  "columns": [
+    {
+      "name": "mainframe",
+      "label": "Logical Partition Host",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_server",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    }
+  ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."
 }

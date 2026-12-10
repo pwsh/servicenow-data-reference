@@ -1,6 +1,6 @@
 {
   "table": "cmdb_ci_lb_ace",
-  "label": "Cisco ACE",
+  "label": "ACE",
   "extends": "cmdb_ci_lb",
   "group": "cmdb-lb",
   "description": "Cisco Application Control Engine load balancer.",
@@ -10,7 +10,8 @@
     "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
   ],
   "notes": [
-    "Adds no columns per docs."
+    "Adds no columns per docs.",
+    "Instance check: label: The docs call this table \"Cisco ACE\"; the instance label is \"ACE\"."
   ],
   "related_tables": [],
   "columns": []

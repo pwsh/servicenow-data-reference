@@ -20,5 +20,168 @@
       "why": "Members"
     }
   ],
-  "columns": []
+  "columns": [
+    {
+      "name": "discovery_status",
+      "label": "Discovery status",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "0",
+          "label": "Done"
+        },
+        {
+          "value": "1",
+          "label": "In Progress"
+        },
+        {
+          "value": "2",
+          "label": "Pending"
+        }
+      ]
+    },
+    {
+      "name": "priority",
+      "label": "Priority",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "process_status",
+      "label": "Process Status",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "0",
+          "label": "Data Gathering"
+        },
+        {
+          "value": "1",
+          "label": "Finished Questionnaire"
+        },
+        {
+          "value": "2",
+          "label": "In Progress"
+        },
+        {
+          "value": "3",
+          "label": "In Review"
+        },
+        {
+          "value": "4",
+          "label": "Rejected"
+        },
+        {
+          "value": "5",
+          "label": "Approved"
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "traffic_discovery",
+      "label": "Traffic based discovery",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "type",
+      "label": "Service Type",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "0",
+          "label": "Empty"
+        },
+        {
+          "value": "1",
+          "label": "Created Manually"
+        },
+        {
+          "value": "2",
+          "label": "Discovered"
+        },
+        {
+          "value": "3",
+          "label": "Calculated"
+        },
+        {
+          "value": "4",
+          "label": "Tag-Based"
+        },
+        {
+          "value": "5",
+          "label": "Dynamic"
+        },
+        {
+          "value": "6",
+          "label": "3rd Party"
+        },
+        {
+          "value": "7",
+          "label": "Unified"
+        }
+      ]
+    },
+    {
+      "name": "view_map",
+      "label": "View map",
+      "type": "glide_action_list",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "work_notes",
+      "label": "Notes",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    }
+  ]
 }

@@ -17,15 +17,15 @@ sources:
 
 - Table name: `sys_user_group_type`  |  Label: Group Type  |  Release: Brazil
 - Class chain: `sys_user_group_type`
-- Display field: `name` (reference fields pointing here show this value) — inferred
+- Display field: `name` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `sys_user_group_type`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | documented (name inferred) | Type name, for example itil. |
-| `description` | Description | string |  | documented (name inferred) | What the type is for. |
+| `name` | Name | string |  | instance | Type name, for example itil. |
+| `description` | Description | string |  | instance | What the type is for. |
 
 ## Inherited columns available on `sys_user_group_type`
 
@@ -66,7 +66,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

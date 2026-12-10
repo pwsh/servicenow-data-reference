@@ -20,26 +20,29 @@ sources:
 
 - Table name: `sc_req_item`  |  Label: Requested Item  |  Release: Brazil
 - Class chain: `sc_req_item` → `task`
-- Display field: `number` (reference fields pointing here show this value) — inferred
+- Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `sc_req_item`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `request` | Request | reference | `sc_request` | inferred (name inferred) | Parent request (REQ) this item belongs to. |
-| `cat_item` | Item | reference | `sc_cat_item` | inferred (name inferred) | Catalog item that was ordered. |
-| `requested_for` | Requested for | reference | `sys_user` | inferred (name inferred) | User the item is ordered for; may differ from opened_by. |
-| `quantity` | Quantity | integer |  | inferred (name inferred) | Number of units ordered. |
-| `price` | Price | price |  | inferred (name inferred) | One-time price of this item (times quantity). |
-| `recurring_price` | Recurring price | price |  | inferred (name inferred) | Recurring charge for the item, if any. |
-| `stage` | Stage | string |  | inferred (name inferred) | Progress label from the fulfillment or approval process; not a state. |
-| `configuration_item` | Configuration item | reference | `cmdb_ci` | inferred (name inferred) | Optional CI the item relates to; separate from the inherited cmdb_ci. |
-| `order_guide` | Order guide | reference | `sc_cat_item_guide` | inferred (name inferred) | Order guide the item was ordered through, if any. |
-| `backordered` | Backordered | boolean |  | inferred (name inferred) | True if the item is waiting on stock. |
-| `context` | Context | reference | `wf_context` | inferred (name inferred) | Workflow context driving fulfillment of this item. |
-| `billable` | Billable | boolean |  | inferred (name inferred) | Whether the item is billable. |
-| `estimated_delivery` | Estimated delivery | glide_date_time |  | inferred (name inferred) | Expected delivery date and time. |
+| `request` | Request | reference | `sc_request` | instance | Parent request (REQ) this item belongs to. |
+| `cat_item` | Item | reference | `sc_cat_item` | instance | Catalog item that was ordered. |
+| `requested_for` | Requested for | reference | `sys_user` | instance | User the item is ordered for; may differ from opened_by. |
+| `quantity` | Quantity | integer |  | instance | Number of units ordered. |
+| `price` | Price | currency |  | instance | One-time price of this item (times quantity). |
+| `recurring_price` | Recurring price | price |  | instance | Recurring charge for the item, if any. |
+| `stage` | Stage | workflow (choice) |  | instance | Progress label from the fulfillment or approval process; not a state. |
+| `configuration_item` | Configuration item | reference | `cmdb_ci` | instance | Optional CI the item relates to; separate from the inherited cmdb_ci. |
+| `order_guide` | Order Guide | reference | `sc_cat_item_guide` | instance | Order guide the item was ordered through, if any. |
+| `backordered` | Backordered | boolean |  | instance | True if the item is waiting on stock. |
+| `context` | Context | reference | `wf_context` | instance | Workflow context driving fulfillment of this item. |
+| `billable` | Billable | boolean |  | instance | Whether the item is billable. |
+| `estimated_delivery` | Estimated delivery | glide_date_time |  | instance | Expected delivery date and time. |
+| `flow_context` | Flow Context | reference | `sys_flow_context` | instance |  |
+| `recurring_frequency` | Recurring price frequency | string (choice) |  | instance |  |
+| `sc_catalog` | Catalog | reference | `sc_catalog` | instance |  |
 
 ## Inherited columns available on `sc_req_item`
 
@@ -80,7 +83,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `work_start` | glide_date_time |  | `task` |
 | `work_end` | glide_date_time |  | `task` |
 | `follow_up` | glide_date_time |  | `task` |
-| `sla_due` | glide_date_time |  | `task` |
+| `sla_due` | due_date |  | `task` |
 | `made_sla` | boolean |  | `task` |
 | `escalation` | integer |  | `task` |
 | `time_worked` | timer |  | `task` |
@@ -98,11 +101,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | `order` | integer |  | `task` |
 | `delivery_plan` | reference | `sc_cat_item_delivery_plan` | `task` |
 | `delivery_task` | reference | `sc_cat_item_delivery_task` | `task` |
-| `activity_due` | glide_date_time |  | `task` |
+| `activity_due` | due_date |  | `task` |
 | `approval_set` | glide_date_time |  | `task` |
-| `user_input` | string |  | `task` |
+| `user_input` | user_input |  | `task` |
 | `wf_activity` | reference | `wf_activity` | `task` |
 | `rejection_goto` | reference | `task` | `task` |
+| `route_reason` | integer |  | `task` |
+| `contract` | reference | `ast_contract` | `task` |
+| `task_effective_number` | string |  | `task` |
+| `universal_request` | reference | `task` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -113,6 +120,16 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `sc_req_item.stage`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `waiting_for_approval` | Waiting for Approval |
+| `fulfillment` | Fulfillment |
+| `delivery` | Delivery |
+
 ## Outgoing references from `sc_req_item` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -121,8 +138,10 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cat_item` | `sc_cat_item` | `cat_item.name` |
 | `requested_for` | `sys_user` | `requested_for.name` |
 | `configuration_item` | `cmdb_ci` | `configuration_item.name` |
-| `order_guide` | `sc_cat_item_guide` | `order_guide.?` |
+| `order_guide` | `sc_cat_item_guide` | `order_guide.name` |
 | `context` | `wf_context` | `context.?` |
+| `flow_context` | `sys_flow_context` | `flow_context.?` |
+| `sc_catalog` | `sc_catalog` | `sc_catalog.?` |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -141,6 +160,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
+| `contract` | `ast_contract` | `contract.?` |
+| `universal_request` | `task` | `universal_request.number` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sc_req_item` or its parents)
@@ -154,6 +175,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |
+| `task` | `universal_request` | `task` |
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
@@ -183,7 +205,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

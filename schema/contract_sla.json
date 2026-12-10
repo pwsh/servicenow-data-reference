@@ -2,20 +2,26 @@
  "table": "contract_sla",
  "label": "SLA Definition",
  "release": "brazil",
- "extends": null,
- "ancestors": [],
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
  "children": [],
  "descendants": [],
  "display_field": "name",
  "group": "task",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "name",
    "label": "Name",
-   "type": "string",
+   "type": "translated_text",
+   "max_length": 40,
    "choice": false,
    "defined_on": "contract_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "SLA name."
   },
@@ -23,9 +29,11 @@
    "name": "collection",
    "label": "Table",
    "type": "table_name",
+   "max_length": 80,
    "choice": false,
    "defined_on": "contract_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Task table the SLA applies to."
   },
@@ -33,9 +41,11 @@
    "name": "duration",
    "label": "Duration",
    "type": "glide_duration",
+   "max_length": 40,
    "choice": false,
    "defined_on": "contract_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Target duration."
   },
@@ -44,9 +54,11 @@
    "label": "Schedule",
    "type": "reference",
    "reference": "cmn_schedule",
-   "choice": false,
+   "max_length": 32,
+   "choice": true,
    "defined_on": "contract_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Business schedule for the timer."
   },
@@ -54,9 +66,11 @@
    "name": "start_condition",
    "label": "Start condition",
    "type": "conditions",
+   "max_length": 1000,
    "choice": false,
    "defined_on": "contract_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Attach when these match."
   },
@@ -64,9 +78,11 @@
    "name": "pause_condition",
    "label": "Pause condition",
    "type": "conditions",
+   "max_length": 1000,
    "choice": false,
    "defined_on": "contract_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Pause the timer while these match."
   },
@@ -74,9 +90,11 @@
    "name": "stop_condition",
    "label": "Stop condition",
    "type": "conditions",
+   "max_length": 1000,
    "choice": false,
    "defined_on": "contract_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Complete the SLA when these match."
   },
@@ -84,11 +102,393 @@
    "name": "cancel_condition",
    "label": "Cancel condition",
    "type": "conditions",
+   "max_length": 1000,
    "choice": false,
    "defined_on": "contract_sla",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Cancel the SLA when these match."
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "condition_class",
+   "label": "Condition type",
+   "type": "reference",
+   "reference": "sla_condition_class",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "duration_type",
+   "label": "Duration type",
+   "type": "reference",
+   "reference": "cmn_relative_duration",
+   "max_length": 32,
+   "choice": true,
+   "choices": [
+    {
+     "value": "NULL_OVERRIDE",
+     "label": "User specified duration"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "enable_logging",
+   "label": "Enable logging",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "flow",
+   "label": "Flow",
+   "type": "reference",
+   "reference": "sys_hub_flow",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "relative_duration_works_on",
+   "label": "Relative duration works on",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Task record",
+     "label": "Task record"
+    },
+    {
+     "value": "SLA record",
+     "label": "SLA record"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "reset_action",
+   "label": "Reset action",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "cancel",
+     "label": "Cancel existing Task SLA"
+    },
+    {
+     "value": "complete",
+     "label": "Complete existing Task SLA"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "reset_condition",
+   "label": "Reset condition",
+   "type": "conditions",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "resume_condition",
+   "label": "Resume condition",
+   "type": "conditions",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "retroactive",
+   "label": "Retroactive start",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "retroactive_pause",
+   "label": "Retroactive pause",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "schedule_source",
+   "label": "Schedule source",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "no_schedule",
+     "label": "No schedule"
+    },
+    {
+     "value": "sla_definition",
+     "label": "SLA definition"
+    },
+    {
+     "value": "task_field",
+     "label": "Task field"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "schedule_source_field",
+   "label": "Schedule source field",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "set_start_to",
+   "label": "Set start to",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_overrides",
+   "label": "Overrides",
+   "type": "reference",
+   "reference": "contract_sla",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "target",
+   "label": "Target",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "response",
+     "label": "Response"
+    },
+    {
+     "value": "resolution",
+     "label": "Resolution"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "timezone",
+   "label": "Timezone",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "timezone_source",
+   "label": "Timezone source",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "task.caller_id.time_zone",
+     "label": "The caller's time zone"
+    },
+    {
+     "value": "sla.timezone",
+     "label": "The SLA definition's time zone"
+    },
+    {
+     "value": "task.cmdb_ci.location.time_zone",
+     "label": "The CI's location's time zone"
+    },
+    {
+     "value": "task.location.time_zone",
+     "label": "The task's location's time zone"
+    },
+    {
+     "value": "task.caller_id.location.time_zone",
+     "label": "The caller's location's time zone"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "SLA",
+     "label": "SLA"
+    },
+    {
+     "value": "OLA",
+     "label": "OLA"
+    },
+    {
+     "value": "Underpinning contract",
+     "label": "Underpinning contract"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "vendor",
+   "label": "Vendor",
+   "type": "reference",
+   "reference": "core_company",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "when_to_cancel",
+   "label": "When to cancel",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "no_match",
+     "label": "Start conditions are not met"
+    },
+    {
+     "value": "on_condition",
+     "label": "Cancel conditions are met"
+    },
+    {
+     "value": "never",
+     "label": "Never"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "when_to_resume",
+   "label": "When to resume",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "no_match",
+     "label": "Pause conditions are not met"
+    },
+    {
+     "value": "on_condition",
+     "label": "Resume conditions are met"
+    }
+   ],
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "workflow",
+   "label": "Workflow",
+   "type": "reference",
+   "reference": "wf_workflow",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "contract_sla",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

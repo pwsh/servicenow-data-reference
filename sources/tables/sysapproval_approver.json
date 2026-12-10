@@ -4,8 +4,8 @@
   "extends": null,
   "group": "task",
   "description": "One approval record: a single approver (user) asked to approve or reject a specific record, often a task. A group approval creates one row per member plus a group link.",
-  "display_field": "approver",
-  "display_field_confidence": "inferred",
+  "display_field": "document_id",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html",
     "https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalStatus.html",
@@ -39,11 +39,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who must approve or reject.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "state",
@@ -78,12 +80,14 @@
       ],
       "reference": null,
       "description": "Approval decision state.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/approvals/c_ApprovalStatus.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "sysapproval",
@@ -92,23 +96,27 @@
       "choice": false,
       "reference": "task",
       "description": "The record being approved, on any table. Typed as a reference to task, so it can be dot-walked (sysapproval.number); for approvals on non-task records use document_id + source_table instead (type: general platform knowledge — verify on instance).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html",
         "https://www.servicenow.com/docs/r/it-service-management/change-management/state-model-activate-tasks.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "document_id",
-      "label": "Document",
+      "label": "Approving",
       "type": "document_id",
       "choice": false,
       "reference": null,
       "description": "Approved record when the approval is set up with a generic document reference rather than sysapproval.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "source_table",
@@ -117,33 +125,167 @@
       "choice": false,
       "reference": null,
       "description": "Table of the approved record.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "comments",
       "label": "Comments",
-      "type": "journal",
+      "type": "journal_input",
       "choice": false,
       "reference": null,
       "description": "Comments left with the decision.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/approvals/r_Approvals.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "group",
       "label": "Group",
       "type": "reference",
       "choice": false,
-      "reference": "sys_user_group",
+      "reference": "sysapproval_group",
       "description": "Approval group when the approval came from a group approval.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "approval_column",
+      "label": "Approval Column",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "approval_journal_column",
+      "label": "Approval Journal Column",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "approval_reason",
+      "label": "Approval Reason",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160
+    },
+    {
+      "name": "approval_source",
+      "label": "Approval source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "ui.mobile",
+          "label": "Mobile UI"
+        },
+        {
+          "value": "ui.tablet",
+          "label": "Tablet UI"
+        },
+        {
+          "value": "ui.desktop",
+          "label": "Desktop UI"
+        }
+      ]
+    },
+    {
+      "name": "due_date",
+      "label": "Due date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "expected_start",
+      "label": "Expected start",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "iteration",
+      "label": "Iteration",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "process_step",
+      "label": "Process step",
+      "type": "reference",
+      "choice": false,
+      "reference": "process_step",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "state_binding",
+      "label": "State binding",
+      "type": "reference",
+      "choice": false,
+      "reference": "state_binding",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

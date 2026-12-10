@@ -27,42 +27,38 @@ sources:
 
 - Table name: `incident`  |  Label: Incident  |  Release: Brazil
 - Class chain: `incident` → `task`
-- Display field: `number` (reference fields pointing here show this value) — inferred
+- Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `incident`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `caller_id` | Caller | reference | `sys_user` | crosscheck | User on whose behalf the incident is raised. |
-| `category` | Category | string (choice) |  | documented | Classification of the incident. Base values listed; admins can add more. |
-| `subcategory` | Subcategory | string (choice) |  | documented | Finer classification depending on category. Base pairs: Inquiry/Help: Antivirus, Email, Internal Application; Software: Email, Operating System; Hardware: CPU, Disk, Keyboard, Memory, Monitor, Mouse; Network: DHCP, DNS, IP Address, VPN, Wireless; Database: DB2, MS SQL Server, Oracle. |
-| `incident_state` | Incident state | integer (choice) |  | documented | Legacy lifecycle field that drives active and state rules (not the reverse). Documented values: Active 2, Resolved 6, Closed 7; values >= 7 are inactive. New 1, On Hold 3, Canceled 8 are inferred. |
-| `severity` | Severity | integer (choice) |  | crosscheck | Severity of the incident (1 High, 2 Medium, 3 Low by common default; values not in sources). |
-| `hold_reason` | On hold reason | integer (choice) |  | crosscheck | Why the incident is On Hold. Documented labels: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor; integer values are not in sources. |
-| `problem_id` | Problem | reference | `problem` | crosscheck | Problem this incident is linked to. |
-| `rfc` | Change request | reference | `change_request` | crosscheck | Change request raised to resolve the incident. |
-| `caused_by` | Caused by change | reference | `change_request` | crosscheck | Change request that caused the incident. |
-| `parent_incident` | Parent incident | reference | `incident` | crosscheck | Parent of this child incident; the child follows the parent state in most cases. |
-| `child_incidents` | Child incidents | integer |  | crosscheck | Count of child incidents. |
-| `close_code` | Resolution code | string (choice) |  | crosscheck | Category of resolution (form label Resolution code). Only 'Resolved - No response from caller' is documented (set by auto-resolve); other choices are instance-defined. |
-| `resolved_by` | Resolved by | reference | `sys_user` | crosscheck | User who resolved the incident. |
-| `resolved_at` | Resolved | glide_date_time |  | crosscheck | When the incident was resolved. |
-| `reopen_count` | Reopen count | integer |  | crosscheck | How many times the incident was reopened. |
-| `reopened_by` | Reopened by | reference | `sys_user` | crosscheck | User who last reopened the incident. |
-| `reopened_time` | Reopened time | glide_date_time |  | crosscheck | When the incident was last reopened. |
-| `business_impact` | Business impact | string |  | crosscheck | Free-text business impact. |
-| `cause` | Cause | string |  | crosscheck | Recorded cause of the incident. |
-| `notify` | Notify | integer (choice) |  | crosscheck | Notification preference; values not in sources. |
-| `origin_table` | Origin table | table_name |  | crosscheck | Table of the record the incident was created from (e.g. an interaction). |
-| `origin_id` | Origin ID | document_id |  | crosscheck | sys_id of the record the incident was created from. |
-| `route_reason` | Route reason | integer |  | crosscheck | Reason code for routing. |
-| `calendar_stc` | Resolve time | integer |  | crosscheck | Seconds from open to resolve (calendar). |
-| `business_stc` | Business resolve time | integer |  | crosscheck | Business seconds from open to resolve. |
-| `contract` | Contract | reference | `ast_contract` | crosscheck | Contract linked to the incident. |
-| `skills` | Skills | glide_list | `cmn_skill` | crosscheck | Skills needed for skill-based routing. |
-| `task_effective_number` | Task effective number | string |  | crosscheck | Effective number used in universal request handling. |
-| `universal_request` | Universal request | reference | `universal_request` | crosscheck | Universal request the incident belongs to. |
+| `caller_id` | Caller | reference | `sys_user` | instance | User on whose behalf the incident is raised. |
+| `category` | Category | string (choice) |  | instance | Classification of the incident. Base values listed; admins can add more. |
+| `subcategory` | Subcategory | string (choice) |  | instance | Finer classification depending on category. Base pairs: Inquiry/Help: Antivirus, Email, Internal Application; Software: Email, Operating System; Hardware: CPU, Disk, Keyboard, Memory, Monitor, Mouse; Network: DHCP, DNS, IP Address, VPN, Wireless; Database: DB2, MS SQL Server, Oracle. |
+| `incident_state` | Incident state | integer (choice) |  | instance | Legacy lifecycle field that drives active and state rules (not the reverse). Documented values: Active 2, Resolved 6, Closed 7; values >= 7 are inactive. New 1, On Hold 3, Canceled 8 are inferred. |
+| `severity` | Severity | integer (choice) |  | instance | Severity of the incident (1 High, 2 Medium, 3 Low by common default; values not in sources). |
+| `hold_reason` | On hold reason | integer (choice) |  | instance | Why the incident is On Hold. Documented labels: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor; integer values are not in sources. |
+| `problem_id` | Problem | reference | `problem` | crosscheck, NOT on base instance | Problem this incident is linked to. |
+| `rfc` | Change request | reference | `change_request` | crosscheck, NOT on base instance | Change request raised to resolve the incident. |
+| `caused_by` | Caused by change | reference | `change_request` | crosscheck, NOT on base instance | Change request that caused the incident. |
+| `parent_incident` | Parent Incident | reference | `incident` | instance | Parent of this child incident; the child follows the parent state in most cases. |
+| `child_incidents` | Child Incidents | integer |  | instance | Count of child incidents. |
+| `close_code` | Resolution code | string (choice) |  | instance | Category of resolution (form label Resolution code). Only 'Resolved - No response from caller' is documented (set by auto-resolve); other choices are instance-defined. |
+| `resolved_by` | Resolved by | reference | `sys_user` | instance | User who resolved the incident. |
+| `resolved_at` | Resolved | glide_date_time |  | instance | When the incident was resolved. |
+| `reopen_count` | Reopen count | integer |  | instance | How many times the incident was reopened. |
+| `reopened_by` | Last reopened by | reference | `sys_user` | instance | User who last reopened the incident. |
+| `reopened_time` | Last reopened at | glide_date_time |  | instance | When the incident was last reopened. |
+| `business_impact` | Business impact | string |  | instance | Free-text business impact. |
+| `cause` | Probable cause | string |  | instance | Recorded cause of the incident. |
+| `notify` | Notify | integer (choice) |  | instance | Notification preference; values not in sources. |
+| `origin_table` | Origin table | table_name |  | instance | Table of the record the incident was created from (e.g. an interaction). |
+| `origin_id` | Origin | document_id |  | instance | sys_id of the record the incident was created from. |
+| `calendar_stc` | Resolve time | integer |  | instance | Seconds from open to resolve (calendar). |
+| `business_stc` | Business resolve time | integer |  | instance | Business seconds from open to resolve. |
+| `skills` | Skills | glide_list | `cmn_skill` | crosscheck, NOT on base instance | Skills needed for skill-based routing. |
 
 ## Inherited columns available on `incident`
 
@@ -103,7 +99,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `work_start` | glide_date_time |  | `task` |
 | `work_end` | glide_date_time |  | `task` |
 | `follow_up` | glide_date_time |  | `task` |
-| `sla_due` | glide_date_time |  | `task` |
+| `sla_due` | due_date |  | `task` |
 | `made_sla` | boolean |  | `task` |
 | `escalation` | integer |  | `task` |
 | `time_worked` | timer |  | `task` |
@@ -121,11 +117,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | `order` | integer |  | `task` |
 | `delivery_plan` | reference | `sc_cat_item_delivery_plan` | `task` |
 | `delivery_task` | reference | `sc_cat_item_delivery_task` | `task` |
-| `activity_due` | glide_date_time |  | `task` |
+| `activity_due` | due_date |  | `task` |
 | `approval_set` | glide_date_time |  | `task` |
-| `user_input` | string |  | `task` |
+| `user_input` | user_input |  | `task` |
 | `wf_activity` | reference | `wf_activity` | `task` |
 | `rejection_goto` | reference | `task` | `task` |
+| `route_reason` | integer |  | `task` |
+| `contract` | reference | `ast_contract` | `task` |
+| `task_effective_number` | string |  | `task` |
+| `universal_request` | reference | `task` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -138,15 +138,27 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `incident.category`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
-| `Inquiry / Help` | Inquiry / Help |
-| `Software` | Software |
-| `Hardware` | Hardware |
-| `Network` | Network |
-| `Database` | Database |
+| `access` | Access & Password |
+| `cloud_services` | Cloud Services |
+| `collaboration_tools` | Collaboration Tools |
+| `database` | Database |
+| `hardware` | Hardware |
+| `inquiry` | Inquiry |
+| `internal_applications` | Internal Applications |
+| `network` | Network |
+| `performance` | Performance |
+| `security` | Security |
+| `service_requests` | Service Requests |
+| `software` | Software |
+| `vendor_outage` | Vendor/System Outage |
 
 ### Choice values for `incident.incident_state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
 
 | Value | Label |
 |---|---|
@@ -159,11 +171,52 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `incident.severity`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
 | `1` | 1 - High |
 | `2` | 2 - Medium |
 | `3` | 3 - Low |
+
+### Choice values for `incident.hold_reason`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1` | Awaiting Caller |
+| `5` | Awaiting Change |
+| `3` | Awaiting Problem |
+| `4` | Awaiting Vendor |
+
+### Choice values for `incident.close_code`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Duplicate` | Duplicate |
+| `Known error` | Known error |
+| `Resolved by caller` | Resolved – Fixed by Caller |
+| `Resolved by problem` | Resolved – Fixed by Problem |
+| `Resolved – Fixed by Vendor` | Resolved – Fixed by Vendor |
+| `Resolved – Fixed Without Action` | Resolved – Fixed Without Action |
+| `Resolved – Permanent Fix Applied` | Resolved – Permanent Fix Applied |
+| `Workaround provided` | Resolved – Workaround Applied |
+| `Resolved - No response from caller` | Resolved – No response from caller |
+| `Not Resolved – Not Reproducible` | Not Resolved – Not Reproducible |
+| `Not Resolved – Problem Raised` | Not Resolved – Problem Raised |
+
+### Choice values for `incident.notify`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1` | Do Not Notify |
+| `2` | Send Email |
+| `3` | Telephone |
 
 ## Outgoing references from `incident` (resolve these to display values)
 
@@ -176,9 +229,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `parent_incident` | `incident` | `parent_incident.number` |
 | `resolved_by` | `sys_user` | `resolved_by.name` |
 | `reopened_by` | `sys_user` | `reopened_by.name` |
-| `contract` | `ast_contract` | `contract.?` |
 | `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
-| `universal_request` | `universal_request` | `universal_request.?` |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -197,6 +248,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
+| `contract` | `ast_contract` | `contract.?` |
+| `universal_request` | `task` | `universal_request.number` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `incident` or its parents)
@@ -210,6 +263,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |
+| `task` | `universal_request` | `task` |
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
@@ -239,7 +293,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

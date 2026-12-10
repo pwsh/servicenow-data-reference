@@ -54,11 +54,47 @@
       "choice": true,
       "reference": null,
       "description": "Environment/purpose choice such as Production, Staging, QA; also reused on servers.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "Production",
+          "label": "Production"
+        },
+        {
+          "value": "Staging",
+          "label": "Staging"
+        },
+        {
+          "value": "QA",
+          "label": "QA"
+        },
+        {
+          "value": "Test",
+          "label": "Test"
+        },
+        {
+          "value": "Development",
+          "label": "Development"
+        },
+        {
+          "value": "Demonstration",
+          "label": "Demonstration"
+        },
+        {
+          "value": "Training",
+          "label": "Training"
+        },
+        {
+          "value": "Disaster recovery",
+          "label": "Disaster recovery"
+        }
+      ]
     },
     {
       "name": "service_classification",
@@ -67,12 +103,438 @@
       "choice": true,
       "reference": null,
       "description": "Classifies the service as Business Service, Technical Service, Application Service etc.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/sell-consume-domain.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "Business Service",
+          "label": "Business Service"
+        },
+        {
+          "value": "Technical Service",
+          "label": "Technology Management Service"
+        },
+        {
+          "value": "Application Service",
+          "label": "Application Service"
+        }
+      ]
+    },
+    {
+      "name": "aliases",
+      "label": "Aliases",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "busines_criticality",
+      "label": "Business criticality",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1 - most critical",
+          "label": "1 - most critical"
+        },
+        {
+          "value": "2 - somewhat critical",
+          "label": "2 - somewhat critical"
+        },
+        {
+          "value": "3 - less critical",
+          "label": "3 - less critical"
+        },
+        {
+          "value": "4 - not critical",
+          "label": "4 - not critical"
+        }
+      ]
+    },
+    {
+      "name": "business_contact",
+      "label": "Business contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "business_need",
+      "label": "Business need",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "business_relation_manager",
+      "label": "Business relation manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "checkout",
+      "label": "Checkout",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "true",
+          "label": "True"
+        },
+        {
+          "value": "false",
+          "label": "False"
+        }
+      ]
+    },
+    {
+      "name": "compatibility_dependencies",
+      "label": "Compatibility dependencies",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "consumer_type",
+      "label": "Consumer type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "internal",
+          "label": "Internal"
+        },
+        {
+          "value": "external",
+          "label": "External"
+        },
+        {
+          "value": "both",
+          "label": "Internal and External"
+        }
+      ]
+    },
+    {
+      "name": "delivery_manager",
+      "label": "Delivery manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "end_date",
+      "label": "End date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "last_review_date",
+      "label": "Last review date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "monitoring_requirements",
+      "label": "Monitoring requirements",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "portfolio_status",
+      "label": "Phase",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "pipeline",
+          "label": "Pipeline"
+        },
+        {
+          "value": "catalog",
+          "label": "Catalog"
+        },
+        {
+          "value": "retired",
+          "label": "Retired"
+        }
+      ]
+    },
+    {
+      "name": "prerequisites",
+      "label": "Prerequisites",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65536
+    },
+    {
+      "name": "price_model",
+      "label": "Price model",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "fixed",
+          "label": "Fixed"
+        },
+        {
+          "value": "per_unit",
+          "label": "Per Unit"
+        }
+      ]
+    },
+    {
+      "name": "price_unit",
+      "label": "Price unit",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "published_ref",
+      "label": "Published Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "service_level_requirement",
+      "label": "Service level requirement",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    },
+    {
+      "name": "service_owner_delegate",
+      "label": "Delegate",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "service_status",
+      "label": "Status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "sla",
+      "label": "SLA",
+      "type": "reference",
+      "choice": false,
+      "reference": "sla",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "spm_service_portfolio",
+      "label": "Service portfolio",
+      "type": "reference",
+      "choice": false,
+      "reference": "spm_service_portfolio",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "spm_taxonomy_node",
+      "label": "Taxonomy node",
+      "type": "reference",
+      "choice": false,
+      "reference": "spm_taxonomy_node",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "stakeholders",
+      "label": "Stakeholders",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "published",
+          "label": "Published"
+        },
+        {
+          "value": "draft",
+          "label": "Draft"
+        },
+        {
+          "value": "publishing",
+          "label": "Publishing"
+        }
+      ]
+    },
+    {
+      "name": "unit_description",
+      "label": "Unit description",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "user_group",
+      "label": "Users supported",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

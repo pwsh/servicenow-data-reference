@@ -21,22 +21,31 @@ sources:
 
 - Table name: `problem_task`  |  Label: Problem Task  |  Release: Brazil
 - Class chain: `problem_task` → `task`
-- Display field: `number` (reference fields pointing here show this value) — inferred
+- Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `problem_task`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `problem` | Source problem | reference | `problem` | documented | Parent problem the task investigates. |
-| `problem_task_type` | Type | string (choice) |  | documented (name inferred) | Root Cause Analysis versus General task. |
-| `state` | State | integer (choice) |  | documented | Task lifecycle state; overrides task.state. 151, 154, 157 documented; legacy values from the migration mapping. |
-| `close_code` | Close code | string (choice) |  | documented (name inferred) | Whether the task was completed or canceled (new state model). |
-| `cause_code` | Cause code | string (choice) |  | documented (name inferred) | Cause category such as environmental disaster, hardware issue, people/process/documentation. |
-| `workaround` | Workaround | string |  | documented (name inferred) | Workaround found (Root Cause Analysis tasks only). |
-| `fix_notes` | Proposed fix notes | string |  | documented (name inferred) | Proposed fix (Root Cause Analysis tasks only). |
-| `completed_by` | Completed by | reference | `sys_user` | documented (name inferred) | User who completed the task (read-only). |
-| `completed_at` | Completed | glide_date_time |  | documented (name inferred) | When the task was completed or canceled. |
+| `problem` | Problem | reference | `problem` | instance | Parent problem the task investigates. |
+| `problem_task_type` | Type | string (choice) |  | instance | Root Cause Analysis versus General task. |
+| `state` | State | integer (choice) |  | instance | Task lifecycle state; overrides task.state. 151, 154, 157 documented; legacy values from the migration mapping. |
+| `close_code` | Close code | string (choice) |  | instance | Whether the task was completed or canceled (new state model). |
+| `cause_code` | Cause code | string (choice) |  | instance | Cause category such as environmental disaster, hardware issue, people/process/documentation. |
+| `workaround` | Workaround | html |  | instance | Workaround found (Root Cause Analysis tasks only). |
+| `fix_notes` | Proposed fix notes | html |  | instance | Proposed fix (Root Cause Analysis tasks only). |
+| `completed_by` | Completed by | reference | `sys_user` | documented, NOT on base instance (name inferred) | User who completed the task (read-only). |
+| `completed_at` | Completed | glide_date_time |  | documented, NOT on base instance (name inferred) | When the task was completed or canceled. |
+| `cause_notes` | Cause notes | html |  | instance |  |
+| `other_reason` | Other reason | string |  | instance |  |
+| `prb_task_model` | Model | reference | `prb_task_model` | instance |  |
+| `reopen_count` | Reopen count | integer |  | instance |  |
+| `reopened_at` | Last reopened at | glide_date_time |  | instance |  |
+| `reopened_by` | Last reopened by | reference | `sys_user` | instance |  |
+| `started_at` | Started at | glide_date_time |  | instance |  |
+| `started_by` | Started by | reference | `sys_user` | instance |  |
+| `vendor` | Vendor | reference | `core_company` | instance |  |
 
 ## Inherited columns available on `problem_task`
 
@@ -76,7 +85,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `work_start` | glide_date_time |  | `task` |
 | `work_end` | glide_date_time |  | `task` |
 | `follow_up` | glide_date_time |  | `task` |
-| `sla_due` | glide_date_time |  | `task` |
+| `sla_due` | due_date |  | `task` |
 | `made_sla` | boolean |  | `task` |
 | `escalation` | integer |  | `task` |
 | `time_worked` | timer |  | `task` |
@@ -94,11 +103,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | `order` | integer |  | `task` |
 | `delivery_plan` | reference | `sc_cat_item_delivery_plan` | `task` |
 | `delivery_task` | reference | `sc_cat_item_delivery_task` | `task` |
-| `activity_due` | glide_date_time |  | `task` |
+| `activity_due` | due_date |  | `task` |
 | `approval_set` | glide_date_time |  | `task` |
-| `user_input` | string |  | `task` |
+| `user_input` | user_input |  | `task` |
 | `wf_activity` | reference | `wf_activity` | `task` |
 | `rejection_goto` | reference | `task` | `task` |
+| `route_reason` | integer |  | `task` |
+| `contract` | reference | `ast_contract` | `task` |
+| `task_effective_number` | string |  | `task` |
+| `universal_request` | reference | `task` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -111,12 +124,17 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `problem_task.problem_task_type`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
-| `root_cause_analysis` | Root Cause Analysis |
 | `general` | General |
+| `rca` | Root Cause Analysis |
+| `model` | Model |
 
 ### Choice values for `problem_task.state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
 
 | Value | Label |
 |---|---|
@@ -124,19 +142,28 @@ These come from parent classes (or are platform system fields) and can be querie
 | `152` | Assess |
 | `154` | Work in Progress |
 | `157` | Closed |
-| `-5` | Pending (legacy) |
-| `1` | Open (legacy) |
-| `2` | Work in Progress (legacy) |
-| `3` | Closed Complete (legacy) |
-| `4` | Closed Incomplete (legacy) |
-| `7` | Closed Skipped (legacy) |
 
 ### Choice values for `problem_task.close_code`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
 
 | Value | Label |
 |---|---|
 | `completed` | Completed |
 | `canceled` | Canceled |
+
+### Choice values for `problem_task.cause_code`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `environmental disaster` | Environmental disaster |
+| `hardware issue` | Hardware issue |
+| `people process documentation` | People / Process / Documentation |
+| `software issue` | Software issue |
+| `vendor issue` | Vendor issue |
+| `other` | Other |
 
 ## Outgoing references from `problem_task` (resolve these to display values)
 
@@ -144,6 +171,10 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `problem` | `problem` | `problem.number` |
 | `completed_by` | `sys_user` | `completed_by.name` |
+| `prb_task_model` | `prb_task_model` | `prb_task_model.?` |
+| `reopened_by` | `sys_user` | `reopened_by.name` |
+| `started_by` | `sys_user` | `started_by.name` |
+| `vendor` | `core_company` | `vendor.name` |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -162,6 +193,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
+| `contract` | `ast_contract` | `contract.?` |
+| `universal_request` | `task` | `universal_request.number` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `problem_task` or its parents)
@@ -173,6 +206,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |
+| `task` | `universal_request` | `task` |
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
@@ -195,7 +229,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

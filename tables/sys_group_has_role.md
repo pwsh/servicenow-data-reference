@@ -25,10 +25,11 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `group` | Group | reference | `sys_user_group` | inferred (name inferred) | Group receiving the role. |
-| `role` | Role | reference | `sys_user_role` | inferred (name inferred) | Role granted. |
-| `inherits` | Inherits | boolean |  | inferred (name inferred) | Whether the role is passed on to members. |
-| `include_members` | Include members | boolean |  | inferred (name inferred) | Whether members get the role. |
+| `group` | Group | reference | `sys_user_group` | instance | Group receiving the role. |
+| `role` | Role | reference | `sys_user_role` | instance | Role granted. |
+| `inherits` | Inherits | boolean |  | instance | Whether the role is passed on to members. |
+| `include_members` | Include members | boolean |  | inferred, NOT on base instance (name inferred) | Whether members get the role. |
+| `granted_by` | Granted by | reference | `sys_user_group` | instance |  |
 
 ## Inherited columns available on `sys_group_has_role`
 
@@ -52,6 +53,7 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `group` | `sys_user_group` | `group.name` |
 | `role` | `sys_user_role` | `role.name` |
+| `granted_by` | `sys_user_group` | `granted_by.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths
@@ -66,7 +68,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

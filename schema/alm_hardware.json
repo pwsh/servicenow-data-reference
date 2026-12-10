@@ -10,6 +10,8 @@
  "descendants": [],
  "display_field": "display_name",
  "group": "asset",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "mac_address",
@@ -18,6 +20,7 @@
    "choice": false,
    "defined_on": "alm_hardware",
    "confidence": "documented",
+   "instance_status": "absent",
    "name_basis": "docs",
    "description": "Deprecated MAC column on hardware assets; superseded by alm_asset.mac_addr.",
    "sources": [
@@ -26,12 +29,23 @@
    ]
   },
   {
+   "name": "eligible_for_refresh",
+   "label": "Eligible for refresh",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "alm_hardware",
+   "confidence": "instance"
+  },
+  {
    "name": "asset_tag",
    "label": "Asset tag",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Organisation tag used to track the asset.",
    "sources": [
@@ -45,9 +59,11 @@
    "name": "display_name",
    "label": "Display name",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Auto-generated from asset tag and model.",
    "sources": [
@@ -61,9 +77,11 @@
    "name": "serial_number",
    "label": "Serial number",
    "type": "string",
+   "max_length": 100,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Serial number; empty when quantity > 1.",
    "sources": [
@@ -78,9 +96,11 @@
    "label": "Model",
    "type": "reference",
    "reference": "cmdb_model",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Product model.",
    "sources": [
@@ -95,9 +115,11 @@
    "label": "Model category",
    "type": "reference",
    "reference": "cmdb_model_category",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Grouping that decides asset/CI class mapping.",
    "sources": [
@@ -109,12 +131,14 @@
   },
   {
    "name": "ci",
-   "label": "Configuration item",
+   "label": "Configuration Item",
    "type": "reference",
    "reference": "cmdb_ci",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "The linked CI.",
    "sources": [
@@ -128,9 +152,11 @@
    "name": "quantity",
    "label": "Quantity",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Number of items represented; >1 means group-managed.",
    "sources": [
@@ -144,9 +170,49 @@
    "name": "install_status",
    "label": "State",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "2",
+     "label": "On order"
+    },
+    {
+     "value": "6",
+     "label": "In stock"
+    },
+    {
+     "value": "9",
+     "label": "In transit"
+    },
+    {
+     "value": "1",
+     "label": "In use"
+    },
+    {
+     "value": "10",
+     "label": "Consumed"
+    },
+    {
+     "value": "3",
+     "label": "In maintenance"
+    },
+    {
+     "value": "7",
+     "label": "Retired"
+    },
+    {
+     "value": "8",
+     "label": "Missing"
+    },
+    {
+     "value": "11",
+     "label": "Build"
+    }
+   ],
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Asset state; column name install_status, label State. Third-party listing types it as integer choice. Choice labels per docs: Build, On order, In stock, In transit, In use, In maintenance, Retired, Missing. Stored values not documented.",
    "sources": [
@@ -160,9 +226,11 @@
    "name": "substatus",
    "label": "Substate",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Substate; options depend on state (Retired has Disposed, Sold, Donated, Vendor credit).",
    "sources": [
@@ -175,9 +243,11 @@
    "label": "Assigned to",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "User who uses the item; shown for In use and cleared on moving to On order/In stock/In transit.",
    "sources": [
@@ -192,9 +262,11 @@
    "label": "Owned by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Financial owner.",
    "sources": [
@@ -209,9 +281,11 @@
    "label": "Managed by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Person who maintains the asset.",
    "sources": [
@@ -226,9 +300,11 @@
    "label": "Supported by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Person managing support/contract.",
    "sources": [
@@ -243,9 +319,11 @@
    "label": "Support group",
    "type": "reference",
    "reference": "sys_user_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Group supporting the asset.",
    "sources": [
@@ -260,9 +338,11 @@
    "label": "Company",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Owning company.",
    "sources": [
@@ -277,9 +357,11 @@
    "label": "Department",
    "type": "reference",
    "reference": "cmn_department",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Owning department.",
    "sources": [
@@ -294,9 +376,11 @@
    "label": "Location",
    "type": "reference",
    "reference": "cmn_location",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Current physical location (place, floor, building or campus).",
    "sources": [
@@ -311,9 +395,11 @@
    "label": "Stockroom",
    "type": "reference",
    "reference": "alm_stockroom",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Stockroom holding the asset when in stock or build.",
    "sources": [
@@ -328,9 +414,11 @@
    "label": "Cost center",
    "type": "reference",
    "reference": "cmn_cost_center",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Cost center financially responsible; synced with the CI.",
    "sources": [
@@ -344,9 +432,11 @@
    "name": "cost",
    "label": "Cost",
    "type": "currency",
+   "max_length": 20,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Purchase price.",
    "sources": [
@@ -360,9 +450,11 @@
    "name": "gl_account",
    "label": "GL account",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "General ledger account.",
    "sources": [
@@ -376,9 +468,11 @@
    "name": "po_number",
    "label": "PO number",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Purchase order number.",
    "sources": [
@@ -392,9 +486,11 @@
    "name": "invoice_number",
    "label": "Invoice number",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Invoice number.",
    "sources": [
@@ -409,9 +505,11 @@
    "label": "Vendor",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Vendor the asset was bought from.",
    "sources": [
@@ -426,9 +524,11 @@
    "label": "Request line",
    "type": "reference",
    "reference": "sc_req_item",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Requested item the asset came from.",
    "sources": [
@@ -442,9 +542,33 @@
    "name": "acquisition_method",
    "label": "Acquisition method",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "purchase",
+     "label": "Purchase"
+    },
+    {
+     "value": "lease",
+     "label": "Lease"
+    },
+    {
+     "value": "rental",
+     "label": "Rental"
+    },
+    {
+     "value": "loan",
+     "label": "Loan"
+    },
+    {
+     "value": "daas",
+     "label": "Device as a Service"
+    }
+   ],
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "How acquired; base choices Purchase, Lease, Rental, Bring Your Own Asset, Loan (EAM adds RMA Replacement). Choice labels per docs: Purchase, Lease, Rental, Loan. Stored values not documented.",
    "sources": [
@@ -458,9 +582,21 @@
    "name": "expenditure_type",
    "label": "Expenditure type",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "capex",
+     "label": "Capex"
+    },
+    {
+     "value": "opex",
+     "label": "Opex"
+    }
+   ],
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Capex or Opex.",
    "sources": [
@@ -472,9 +608,11 @@
    "name": "purchase_date",
    "label": "Purchased",
    "type": "glide_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Purchase date.",
    "sources": [
@@ -486,9 +624,11 @@
    "name": "order_date",
    "label": "Ordered",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Date ordered.",
    "sources": [
@@ -498,11 +638,13 @@
   },
   {
    "name": "delivery_date",
-   "label": "Delivery date",
+   "label": "Order received",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Delivery date.",
    "sources": [
@@ -514,9 +656,11 @@
    "name": "install_date",
    "label": "Installed",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Install date.",
    "sources": [
@@ -529,9 +673,11 @@
    "name": "assigned",
    "label": "Assigned",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "When assigned to a user.",
    "sources": [
@@ -543,9 +689,11 @@
    "name": "warranty_expiration",
    "label": "Warranty expiration",
    "type": "glide_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Warranty end date.",
    "sources": [
@@ -559,10 +707,12 @@
    "name": "depreciation",
    "label": "Depreciation",
    "type": "reference",
-   "reference": "cmn_depreciation",
+   "reference": "cmdb_depreciation",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Depreciation method (declining balance or straight line in base).",
    "sources": [
@@ -576,9 +726,11 @@
    "name": "salvage_value",
    "label": "Salvage value",
    "type": "currency",
+   "max_length": 20,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Estimated end-of-life value.",
    "sources": [
@@ -592,9 +744,11 @@
    "name": "depreciated_amount",
    "label": "Depreciated amount",
    "type": "currency",
+   "max_length": 20,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Amount depreciated.",
    "sources": [
@@ -608,9 +762,11 @@
    "name": "residual",
    "label": "Residual value",
    "type": "currency",
+   "max_length": 20,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Residual value.",
    "sources": [
@@ -622,9 +778,11 @@
    "name": "residual_date",
    "label": "Residual date",
    "type": "glide_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Date residual value computed.",
    "sources": [
@@ -636,9 +794,11 @@
    "name": "retirement_date",
    "label": "Scheduled retirement",
    "type": "glide_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Scheduled retirement date.",
    "sources": [
@@ -650,9 +810,11 @@
    "name": "retired",
    "label": "Retired date",
    "type": "glide_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Actual retirement date.",
    "sources": [
@@ -664,9 +826,11 @@
    "name": "disposal_reason",
    "label": "Disposal reason",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Why retired.",
    "sources": [
@@ -677,10 +841,12 @@
   {
    "name": "resale_price",
    "label": "Resale price",
-   "type": "currency",
+   "type": "price",
+   "max_length": 20,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Value on retirement.",
    "sources": [
@@ -691,10 +857,13 @@
   {
    "name": "beneficiary",
    "label": "Beneficiary",
-   "type": "string",
+   "type": "reference",
+   "reference": "core_company",
+   "max_length": 255,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Receiver of the asset on retirement.",
    "sources": [
@@ -707,9 +876,11 @@
    "label": "Parent",
    "type": "reference",
    "reference": "alm_asset",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Parent asset; child assignment/state then follow the parent.",
    "sources": [
@@ -724,9 +895,11 @@
    "label": "Reserved for",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "User the asset is reserved for.",
    "sources": [
@@ -738,9 +911,11 @@
    "name": "pre_allocated",
    "label": "Pre-allocated",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Pre-allocated (quantity-based) asset.",
    "sources": [
@@ -750,11 +925,13 @@
   },
   {
    "name": "lease_id",
-   "label": "Lease ID",
+   "label": "Lease contract",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Lease contract id.",
    "sources": [
@@ -766,9 +943,45 @@
    "name": "justification",
    "label": "Justification",
    "type": "string",
-   "choice": false,
+   "max_length": 80,
+   "choice": true,
+   "choices": [
+    {
+     "value": "New employee hire",
+     "label": "New employee hire"
+    },
+    {
+     "value": "Replace in repair",
+     "label": "Replace in repair"
+    },
+    {
+     "value": "Replace stolen",
+     "label": "Replace stolen"
+    },
+    {
+     "value": "Replacement",
+     "label": "Replacement"
+    },
+    {
+     "value": "Stock replenishment",
+     "label": "Stock replenishment"
+    },
+    {
+     "value": "Swap",
+     "label": "Swap"
+    },
+    {
+     "value": "Testing",
+     "label": "Testing"
+    },
+    {
+     "value": "Upgrade",
+     "label": "Upgrade"
+    }
+   ],
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Justification.",
    "sources": [
@@ -780,9 +993,11 @@
    "name": "comments",
    "label": "Comments",
    "type": "string",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Comments.",
    "sources": [
@@ -796,9 +1011,11 @@
    "name": "work_notes",
    "label": "Work notes",
    "type": "journal_input",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Work notes.",
    "sources": [
@@ -813,6 +1030,7 @@
    "choice": false,
    "defined_on": "alm_asset",
    "confidence": "documented",
+   "instance_status": "absent",
    "name_basis": "docs",
    "description": "MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets.",
    "sources": [
@@ -827,6 +1045,7 @@
    "choice": false,
    "defined_on": "alm_asset",
    "confidence": "documented",
+   "instance_status": "absent",
    "name_basis": "docs",
    "description": "True when the linked CI is an OT entity; irreversible once set.",
    "sources": [
@@ -837,9 +1056,11 @@
    "name": "skip_sync",
    "label": "Skip sync",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Suppresses asset/CI sync for the record.",
    "sources": [
@@ -850,9 +1071,11 @@
    "name": "old_status",
    "label": "Old status",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Legacy previous status.",
    "sources": [
@@ -863,14 +1086,155 @@
    "name": "old_substatus",
    "label": "Old substatus",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Legacy previous substatus.",
    "sources": [
     "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/alm_asset.htm"
    ]
+  },
+  {
+   "name": "active_to",
+   "label": "Active transfer order",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "asset_function",
+   "label": "Asset function",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "primary",
+     "label": "Primary"
+    },
+    {
+     "value": "secondary",
+     "label": "Secondary"
+    },
+    {
+     "value": "shared",
+     "label": "Shared"
+    }
+   ],
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "checked_in",
+   "label": "Checked in",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "checked_out",
+   "label": "Checked out",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "depreciation_date",
+   "label": "Depreciation effective date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "due",
+   "label": "Due",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "due_in",
+   "label": "Due in",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1 Day",
+     "label": "1 Day"
+    },
+    {
+     "value": "1 Hour",
+     "label": "1 Hour"
+    },
+    {
+     "value": "1 Week",
+     "label": "1 Week"
+    }
+   ],
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "life_cycle_stage",
+   "label": "Life Cycle Stage",
+   "type": "reference",
+   "reference": "life_cycle_stage",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "life_cycle_stage_status",
+   "label": "Life Cycle Stage Status",
+   "type": "reference",
+   "reference": "life_cycle_stage_status",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "model_component_id",
+   "label": "Model component",
+   "type": "reference",
+   "reference": "cmdb_m2m_model_component",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "product_instance_id",
+   "label": "Product instance identifier",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
+  },
+  {
+   "name": "resold_value",
+   "label": "Resold value",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

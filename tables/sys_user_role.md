@@ -1,8 +1,8 @@
 ---
 table: sys_user_role
 label: "Role"
-extends: null
-ancestors: []
+extends: sys_metadata
+ancestors: [sys_metadata]
 group: people
 display_field: name
 release: brazil
@@ -18,7 +18,7 @@ sources:
 **TL;DR:** A named permission bundle granted to users (sys_user_has_role) and groups (sys_group_has_role); roles can contain other roles.
 
 - Table name: `sys_user_role`  |  Label: Role  |  Release: Brazil
-- Class chain: `sys_user_role`
+- Class chain: `sys_user_role` → `sys_metadata`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
 
@@ -26,12 +26,16 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | inferred (name inferred) | Role name, for example itil or admin. |
-| `description` | Description | string |  | inferred (name inferred) | What the role grants. |
-| `includes_roles` | Contains roles | string |  | inferred (name inferred) | Comma-separated roles contained in this role. |
-| `elevated_privilege` | Elevated privilege | boolean |  | inferred (name inferred) | Role needs elevation before use. |
-| `assignable_by` | Assignable by | reference | `sys_user_role` | inferred (name inferred) | Role allowed to grant this role. |
-| `grantable` | Can delegate | boolean |  | inferred (name inferred) | Whether holders may delegate the role. |
+| `name` | Name | string |  | instance | Role name, for example itil or admin. |
+| `description` | Description | string |  | instance | What the role grants. |
+| `includes_roles` | Includes roles | string |  | instance | Comma-separated roles contained in this role. |
+| `elevated_privilege` | Elevated privilege | boolean |  | instance | Role needs elevation before use. |
+| `assignable_by` | Assignable by | reference | `sys_user_role` | instance | Role allowed to grant this role. |
+| `grantable` | Grantable | boolean |  | instance | Whether holders may delegate the role. |
+| `can_delegate` | Can delegate | boolean |  | instance |  |
+| `federated_id` | Federated Role ID | string |  | instance |  |
+| `scoped_admin` | Application Administrator | boolean |  | instance |  |
+| `suffix` | Suffix | string |  | instance |  |
 
 ## Inherited columns available on `sys_user_role`
 
@@ -39,6 +43,11 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | Type | References | Defined on |
 |---|---|---|---|
+| `sys_name` | string |  | `sys_metadata` |
+| `sys_package` | reference | `sys_package` | `sys_metadata` |
+| `sys_policy` | string |  | `sys_metadata` |
+| `sys_scope` | reference | `sys_scope` | `sys_metadata` |
+| `sys_update_name` | string |  | `sys_metadata` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -54,12 +63,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | Column | → Table | Display with |
 |---|---|---|
 | `assignable_by` | `sys_user_role` | `assignable_by.name` |
+| `sys_package` | `sys_package` | `sys_package.?` |
+| `sys_scope` | `sys_scope` | `sys_scope.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sys_user_role` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
+| `sys_db_object` | `user_role` | `sys_user_role` |
 | `sys_group_has_role` | `role` | `sys_user_role` |
 | `sys_user_has_role` | `role` | `sys_user_role` |
 | `sys_user_role` | `assignable_by` | `sys_user_role` |
@@ -78,7 +90,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

@@ -24,52 +24,61 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `user_name` | User ID | string |  | crosscheck | Unique login identifier; not the display name. |
-| `first_name` | First name | string |  | crosscheck | Given name. |
-| `middle_name` | Middle name | string |  | crosscheck | Middle name. |
-| `last_name` | Last name | string |  | crosscheck | Family name. |
-| `name` | Name | string |  | crosscheck | Full display name; the record display value. |
-| `email` | Email | email |  | crosscheck | Primary email address, used for notifications. |
-| `employee_number` | Employee ID | string |  | crosscheck | Organisation-assigned employee identifier; good key for HR matching. |
-| `title` | Title | string |  | crosscheck | Job title. |
-| `manager` | Manager | reference | `sys_user` | crosscheck | Person this user reports to. |
-| `department` | Department | reference | `cmn_department` | crosscheck | Department the user belongs to. |
-| `cost_center` | Cost center | reference | `cmn_cost_center` | crosscheck | Cost center charged for this user. |
-| `company` | Company | reference | `core_company` | crosscheck | Company the user works for. |
-| `location` | Location | reference | `cmn_location` | crosscheck | Primary location of the user. |
-| `building` | Building | reference | `cmn_building` | crosscheck | Building the user sits in. |
-| `active` | Active | boolean |  | crosscheck | False means the account is deactivated and normally cannot sign in. |
-| `locked_out` | Locked out | boolean |  | documented | True when the account is locked, for example after repeated failed logins. |
-| `failed_attempts` | Failed login attempts | integer |  | documented | Counter of failed sign-ins. |
-| `last_login` | Last login | glide_date |  | documented | Date of the latest sign-in. |
-| `last_login_time` | Last login time | glide_date_time |  | documented | Timestamp of the latest sign-in. |
-| `phone` | Business phone | phone_number_e164 |  | crosscheck | Business phone number. |
-| `mobile_phone` | Mobile phone | phone_number_e164 |  | crosscheck | Mobile phone number. |
-| `home_phone` | Home phone | phone_number_e164 |  | crosscheck | Private phone number. |
-| `vip` | VIP | boolean |  | crosscheck | Flags a user whose records get priority handling. |
-| `source` | Source | string |  | crosscheck | Free-form origin marker, for example the directory or import the account came from. |
-| `ldap_server` | LDAP server | reference | `ldap_server_config` | crosscheck | LDAP server the account was synchronised from, if any. Target table name is inferred. |
-| `sso_source` | SSO source | string |  | crosscheck | Single sign-on source marker. |
-| `time_zone` | Time zone | string |  | documented | Time zone used to render the user date/time values. |
-| `date_format` | Date format | string |  | documented | Preferred date display format. |
-| `time_format` | Time format | string |  | documented | Preferred time display format. |
-| `preferred_language` | Language | string |  | crosscheck | Language code for the UI and translated content. Relevant for localization. |
-| `country` | Country | string |  | crosscheck | Country of the address. |
-| `city` | City | string |  | crosscheck | City. |
-| `state` | State / Province | string |  | crosscheck | State or province. |
-| `street` | Street | string |  | crosscheck | Street address. |
-| `zip` | Zip / Postal code | string |  | crosscheck | Postal code. |
-| `gender` | Gender | string (choice) |  | crosscheck | Gender value when captured. |
-| `schedule` | Schedule | reference | `cmn_schedule` | crosscheck | Working schedule of the user. |
-| `roles` | Roles | string |  | crosscheck | Denormalised comma-separated cache of role names; use sys_user_has_role for real queries. |
-| `password_needs_reset` | Password needs reset | boolean |  | crosscheck | Forces a password change at next login. |
-| `web_service_access_only` | Web service access only | boolean |  | crosscheck | Account may call APIs but not use the UI. |
-| `internal_integration_user` | Internal Integration User | boolean |  | crosscheck | Marks a non-person integration account. |
-| `user_password` | Password | password |  | crosscheck | Stored credential for local accounts; not readable. |
-| `calendar_integration` | Calendar integration | integer (choice) |  | crosscheck | Choice-based calendar integration setting; values not sourced. |
-| `notification` | Notification | integer (choice) |  | crosscheck | Choice-based notification setting; values not sourced. |
-| `introduction` | Introduction | string |  | crosscheck | Free-text introduction. |
-| `photo` | Photo | user_image |  | crosscheck | Profile picture. |
+| `user_name` | User ID | string |  | instance | Unique login identifier; not the display name. |
+| `first_name` | First name | string |  | instance | Given name. |
+| `middle_name` | Middle name | string |  | instance | Middle name. |
+| `last_name` | Last name | string |  | instance | Family name. |
+| `name` | Name | string |  | instance | Full display name; the record display value. |
+| `email` | Email | email |  | instance | Primary email address, used for notifications. |
+| `employee_number` | Employee number | string |  | instance | Organisation-assigned employee identifier; good key for HR matching. |
+| `title` | Title | string (choice) |  | instance | Job title. |
+| `manager` | Manager | reference | `sys_user` | instance | Person this user reports to. |
+| `department` | Department | reference | `cmn_department` | instance | Department the user belongs to. |
+| `cost_center` | Cost center | reference | `cmn_cost_center` | instance | Cost center charged for this user. |
+| `company` | Company | reference | `core_company` | instance | Company the user works for. |
+| `location` | Location | reference | `cmn_location` | instance | Primary location of the user. |
+| `building` | Building | reference | `cmn_building` | instance | Building the user sits in. |
+| `active` | Active | boolean |  | instance | False means the account is deactivated and normally cannot sign in. |
+| `locked_out` | Locked out | boolean |  | instance | True when the account is locked, for example after repeated failed logins. |
+| `failed_attempts` | Failed login attempts | integer |  | instance | Counter of failed sign-ins. |
+| `last_login` | Last login | glide_date |  | instance | Date of the latest sign-in. |
+| `last_login_time` | Last login time | glide_date_time |  | instance | Timestamp of the latest sign-in. |
+| `phone` | Business phone | ph_number |  | instance | Business phone number. |
+| `mobile_phone` | Mobile phone | ph_number |  | instance | Mobile phone number. |
+| `home_phone` | Home phone | ph_number |  | instance | Private phone number. |
+| `vip` | VIP | boolean |  | instance | Flags a user whose records get priority handling. |
+| `source` | Source | string |  | instance | Free-form origin marker, for example the directory or import the account came from. |
+| `ldap_server` | LDAP server | reference | `ldap_server_config` | instance | LDAP server the account was synchronised from, if any. Target table name is inferred. |
+| `sso_source` | SSO source | string |  | crosscheck, NOT on base instance | Single sign-on source marker. |
+| `time_zone` | Time zone | string (choice) |  | instance | Time zone used to render the user date/time values. |
+| `date_format` | Date format | string (choice) |  | instance | Preferred date display format. |
+| `time_format` | Time format | string (choice) |  | instance | Preferred time display format. |
+| `preferred_language` | Language | string (choice) |  | instance | Language code for the UI and translated content. Relevant for localization. |
+| `country` | Country code | string (choice) |  | instance | Country of the address. |
+| `city` | City | string |  | instance | City. |
+| `state` | State / Province | string |  | instance | State or province. |
+| `street` | Street | multi_two_lines |  | instance | Street address. |
+| `zip` | Zip / Postal code | string |  | instance | Postal code. |
+| `gender` | Gender | string (choice) |  | instance | Gender value when captured. |
+| `schedule` | Schedule | reference | `cmn_schedule` | instance | Working schedule of the user. |
+| `roles` | Roles | user_roles |  | instance | Denormalised comma-separated cache of role names; use sys_user_has_role for real queries. |
+| `password_needs_reset` | Password needs reset | boolean |  | instance | Forces a password change at next login. |
+| `web_service_access_only` | Web service access only | boolean |  | instance | Account may call APIs but not use the UI. |
+| `internal_integration_user` | Internal Integration User | boolean |  | instance | Marks a non-person integration account. |
+| `user_password` | Password | password |  | instance | Stored credential for local accounts; not readable. |
+| `calendar_integration` | Calendar integration | integer (choice) |  | instance | Choice-based calendar integration setting; values not sourced. |
+| `notification` | Notification | integer (choice) |  | instance | Choice-based notification setting; values not sourced. |
+| `introduction` | Prefix | string (choice) |  | instance | Free-text introduction. |
+| `photo` | Photo | user_image |  | instance | Profile picture. |
+| `accumulated_roles` | Accumulated roles | string |  | instance |  |
+| `avatar` | Avatar | user_image |  | instance |  |
+| `default_perspective` | Default perspective | reference | `sys_perspective` | instance |  |
+| `enable_multifactor_authn` | Enable Multifactor Authentication | boolean |  | instance |  |
+| `fax` | Fax | phone_number_e164 |  | instance |  |
+| `federated_id` | Federated ID | string |  | instance |  |
+| `hashed_user_id` | Hashed User ID | string |  | instance |  |
+| `identity_type` | Identity type | string (choice) |  | instance |  |
+| `manager_hp1` | Manager HP1 | record_hierarchy_path |  | instance |  |
 
 ## Inherited columns available on `sys_user`
 
@@ -87,6 +96,165 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `sys_user.title`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Administrative Assistant` | Administrative Assistant |
+| `Chief Executive Officer` | Chief Executive Officer |
+| `Chief Financial Officer` | Chief Financial Officer |
+| `Chief Technology Officer` | Chief Technology Officer |
+| `Director` | Director |
+| `IT Technician` | IT Technician |
+| `Junior Developer` | Junior Developer |
+| `Sales Executive` | Sales Executive |
+| `Senior Developer` | Senior Developer |
+| `Solution Consultant` | Solution Consultant |
+| `System Administrator` | System Administrator |
+| `Vice President` | Vice President |
+
+### Choice values for `sys_user.time_zone`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `NULL_OVERRIDE` | javascript:gs.getMessage('System ({0})', gs.getSysTimeZone()) |
+| `Canada/Atlantic` | Canada/Atlantic |
+| `Canada/Central` | Canada/Central |
+| `Canada/Eastern` | Canada/Eastern |
+| `Canada/Mountain` | Canada/Mountain |
+| `Canada/Pacific` | Canada/Pacific |
+| `Europe/Amsterdam` | Europe/Amsterdam |
+| `Europe/Berlin` | Europe/Berlin |
+| `Europe/Brussels` | Europe/Brussels |
+| `Europe/Copenhagen` | Europe/Copenhagen |
+| `Europe/Dublin` | Europe/Dublin |
+| `Europe/London` | Europe/London |
+| `Europe/Madrid` | Europe/Madrid |
+| `Europe/Paris` | Europe/Paris |
+| `Europe/Rome` | Europe/Rome |
+| `Europe/Stockholm` | Europe/Stockholm |
+| `Europe/Zurich` | Europe/Zurich |
+| `GMT` | GMT |
+| `Hongkong` | Hongkong |
+| `US/Arizona` | US/Arizona |
+| `US/Central` | US/Central |
+| `US/Eastern` | US/Eastern |
+| `US/Hawaii` | US/Hawaii |
+| `US/Mountain` | US/Mountain |
+| `US/Pacific` | US/Pacific |
+
+### Choice values for `sys_user.date_format`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `NULL_OVERRIDE` | javascript:gs.getMessage('System ({0})', gs.getSession().getUser().getDateFormat()) |
+| `MM/dd/yy` | MM/dd/yy |
+| `dd/MM/yy` | dd/MM/yy |
+| `MM-dd-yyyy` | MM-dd-yyyy |
+| `MM/dd/yyyy` | MM/dd/yyyy |
+| `dd-MM-yyyy` | dd-MM-yyyy |
+| `dd/MM/yyyy` | dd/MM/yyyy |
+| `dd.MM.yyyy` | dd.MM.yyyy |
+| `yyyy/MM/dd` | yyyy/MM/dd |
+| `yyyy.MM.dd` | yyyy.MM.dd |
+| `yyyy-MM-dd` | yyyy-MM-dd |
+
+### Choice values for `sys_user.time_format`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `HH:mm:ss` | hh:mm:ss (24 hour) |
+| `HH.mm.ss` | hh.mm.ss (24 hour) |
+| `hh:mm:ss a` | hh:mm:ss (12 hour) |
+| `hh.mm.ss a` | hh.mm.ss (12 hour) |
+| `NULL_OVERRIDE` | javascript:gs.getMessage('System ({0})', gs.getSession().getUser().getTimeFormat()) |
+| `HH:mm` | HH:mm (24 hour) |
+| `HH.mm` | HH.mm (24 hour) |
+| `hh:mm a` | hh:mm (12 hour) |
+| `hh.mm a` | hh.mm (12 hour) |
+
+### Choice values for `sys_user.preferred_language`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `en` | English |
+
+### Choice values for `sys_user.country`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `BR` | Brazil |
+| `CN` | China |
+| `DE` | Germany |
+| `ES` | Spain |
+| `FR` | France |
+| `GB` | United Kingdom |
+| `IT` | Italy |
+| `JP` | Japan |
+| `NULL_OVERRIDE` | javascript:gs.getMessage('System ({0})', GlideLocale.get().getCurrent().getCountry()) |
+| `US` | United States |
+
+### Choice values for `sys_user.gender`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Female` | Female |
+| `Male` | Male |
+| `Not Specified` | Not Specified |
+
+### Choice values for `sys_user.calendar_integration`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1` | Outlook |
+
+### Choice values for `sys_user.notification`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1` | Disable |
+| `2` | Enable |
+
+### Choice values for `sys_user.introduction`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Dr.` | Dr. |
+| `Mr.` | Mr. |
+| `Mrs.` | Mrs. |
+| `Ms.` | Ms. |
+
+### Choice values for `sys_user.identity_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `human` | Human |
+| `machine` | Machine |
+| `ai_agent` | AI |
+| `unclassified` | - |
+
 ## Outgoing references from `sys_user` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -99,6 +267,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `building` | `cmn_building` | `building.?` |
 | `ldap_server` | `ldap_server_config` | `ldap_server.?` |
 | `schedule` | `cmn_schedule` | `schedule.?` |
+| `default_perspective` | `sys_perspective` | `default_perspective.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sys_user` or its parents)
@@ -111,36 +280,54 @@ These come from parent classes (or are platform system fields) and can be querie
 | `alm_asset` | `reserved_for` | `sys_user` |
 | `alm_asset` | `supported_by` | `sys_user` |
 | `business_unit` | `bu_head` | `sys_user` |
+| `change_request` | `cab_delegate` | `sys_user` |
+| `change_request` | `change_manager` | `sys_user` |
 | `change_request` | `requested_by` | `sys_user` |
 | `cmdb_ci` | `assigned_to` | `sys_user` |
+| `cmdb_ci` | `attested_by` | `sys_user` |
 | `cmdb_ci` | `managed_by` | `sys_user` |
 | `cmdb_ci` | `owned_by` | `sys_user` |
 | `cmdb_ci` | `supported_by` | `sys_user` |
+| `cmdb_ci_business_app` | `application_manager` | `sys_user` |
+| `cmdb_ci_business_app` | `it_application_owner` | `sys_user` |
+| `cmdb_ci_hardware` | `most_frequent_user` | `sys_user` |
+| `cmdb_ci_service` | `business_contact` | `sys_user` |
+| `cmdb_ci_service` | `business_relation_manager` | `sys_user` |
+| `cmdb_ci_service` | `delivery_manager` | `sys_user` |
+| `cmdb_ci_service` | `service_owner_delegate` | `sys_user` |
+| `cmdb_ci_service` | `stakeholders` | `sys_user` |
 | `cmdb_model` | `owner` | `sys_user` |
 | `cmn_cost_center` | `manager` | `sys_user` |
 | `cmn_department` | `dept_head` | `sys_user` |
 | `cmn_department` | `primary_contact` | `sys_user` |
 | `cmn_location` | `contact` | `sys_user` |
 | `core_company` | `contact` | `sys_user` |
+| `core_company` | `vendor_manager` | `sys_user` |
 | `incident` | `caller_id` | `sys_user` |
 | `incident` | `reopened_by` | `sys_user` |
 | `incident` | `resolved_by` | `sys_user` |
+| `kb_knowledge` | `author` | `sys_user` |
+| `kb_knowledge` | `revised_by` | `sys_user` |
 | `problem` | `confirmed_by` | `sys_user` |
 | `problem` | `fix_by` | `sys_user` |
 | `problem` | `fix_communicated_by` | `sys_user` |
+| `problem` | `reopened_by` | `sys_user` |
 | `problem` | `resolved_by` | `sys_user` |
 | `problem` | `workaround_communicated_by` | `sys_user` |
 | `problem_task` | `completed_by` | `sys_user` |
+| `problem_task` | `reopened_by` | `sys_user` |
+| `problem_task` | `started_by` | `sys_user` |
 | `sc_cat_item` | `owner` | `sys_user` |
 | `sc_req_item` | `requested_for` | `sys_user` |
 | `sc_request` | `requested_for` | `sys_user` |
+| `service_offering` | `technical_contact` | `sys_user` |
 | `sys_user` | `manager` | `sys_user` |
 | `sys_user_grmember` | `user` | `sys_user` |
 | `sys_user_group` | `default_assignee` | `sys_user` |
 | `sys_user_group` | `manager` | `sys_user` |
-| `sys_user_has_role` | `granted_by` | `sys_user` |
 | `sys_user_has_role` | `user` | `sys_user` |
 | `sysapproval_approver` | `approver` | `sys_user` |
+| `sysapproval_group` | `approval_user` | `sys_user` |
 | `task` | `additional_assignee_list` | `sys_user` |
 | `task` | `assigned_to` | `sys_user` |
 | `task` | `closed_by` | `sys_user` |
@@ -171,7 +358,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

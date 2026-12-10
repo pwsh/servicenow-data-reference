@@ -5,7 +5,7 @@
   "group": "task",
   "description": "Base table for all work-item records (incident, problem, change, requests, tasks); holds the shared fields such as number, state, priority and assignment.",
   "display_field": "number",
-  "display_field_confidence": "documented",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html",
     "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTable.html",
@@ -62,24 +62,70 @@
       "choice": false,
       "reference": null,
       "description": "System-generated identifier; the display value of the table. Prefix depends on the child table (see notes).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "short_description",
       "label": "Short description",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "One-line human-readable title.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 160,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "Issue with a web page",
+          "label": "Issue with a web page"
+        },
+        {
+          "value": "Issue with email",
+          "label": "Issue with email"
+        },
+        {
+          "value": "Issue with networking",
+          "label": "Issue with networking"
+        },
+        {
+          "value": "New employee hire",
+          "label": "New employee hire"
+        },
+        {
+          "value": "Request for a Blackberry",
+          "label": "Request for a Blackberry"
+        },
+        {
+          "value": "Request for a new service",
+          "label": "Request for a new service"
+        },
+        {
+          "value": "Request for help",
+          "label": "Request for help"
+        },
+        {
+          "value": "Request for new or upgraded hardware",
+          "label": "Request for new or upgraded hardware"
+        },
+        {
+          "value": "Request for new or upgraded software",
+          "label": "Request for new or upgraded software"
+        },
+        {
+          "value": "Reset my password",
+          "label": "Reset my password"
+        }
+      ]
     },
     {
       "name": "description",
@@ -88,11 +134,13 @@
       "choice": false,
       "reference": null,
       "description": "Multi-line description of the work.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "state",
@@ -101,6 +149,10 @@
       "choice": true,
       "reference": null,
       "choices": [
+        {
+          "value": "-5",
+          "label": "Pending"
+        },
         {
           "value": "1",
           "label": "Open"
@@ -116,16 +168,22 @@
         {
           "value": "4",
           "label": "Closed Incomplete"
+        },
+        {
+          "value": "7",
+          "label": "Closed Skipped"
         }
       ],
       "description": "Task state as an integer. Base choices are Open, Work in Progress, Closed Complete, Closed Incomplete (docs also mention Pending and Closed Skipped, values not given), but every child table overrides the list. Always interpret per sys_class_name.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html",
         "https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html",
         "https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "active",
@@ -134,11 +192,13 @@
       "choice": false,
       "reference": null,
       "description": "True while work is ongoing; business rules set it false when the task reaches a closed state.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "priority",
@@ -169,12 +229,14 @@
         }
       ],
       "description": "Calculated from impact and urgency (read-only by default through Data Lookup rules). 1 is most urgent.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html",
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "impact",
@@ -197,12 +259,14 @@
         }
       ],
       "description": "Effect on the business. 1 High, 2 Medium, 3 Low.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "urgency",
@@ -225,12 +289,14 @@
         }
       ],
       "description": "How long resolution can wait. 1 High, 2 Medium, 3 Low.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "assignment_group",
@@ -239,12 +305,14 @@
       "choice": false,
       "reference": "sys_user_group",
       "description": "Group responsible for the task.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "assigned_to",
@@ -253,11 +321,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User assigned to do the work (default qualifier: users with the itil role).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "opened_by",
@@ -266,11 +336,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who opened the record.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "opened_at",
@@ -279,11 +351,13 @@
       "choice": false,
       "reference": null,
       "description": "When a human first opened the record.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "closed_by",
@@ -292,11 +366,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User who closed the task.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "closed_at",
@@ -305,11 +381,13 @@
       "choice": false,
       "reference": null,
       "description": "When the task was closed.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "close_notes",
@@ -318,11 +396,13 @@
       "choice": false,
       "reference": null,
       "description": "Notes recorded at closure.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "cmdb_ci",
@@ -331,27 +411,31 @@
       "choice": false,
       "reference": "cmdb_ci",
       "description": "The ONE primary CI of the task. Further affected CIs live in task_ci, impacted services/CIs in task_cmdb_ci_service.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html",
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "business_service",
-      "label": "Business service",
+      "label": "Service",
       "type": "reference",
       "choice": false,
       "reference": "cmdb_ci_service",
       "description": "Service the task relates to (form label: Service).",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "service_offering",
@@ -360,12 +444,14 @@
       "choice": false,
       "reference": "service_offering",
       "description": "Service offering the task relates to.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "company",
@@ -374,11 +460,13 @@
       "choice": false,
       "reference": "core_company",
       "description": "Company the task is for.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "location",
@@ -387,11 +475,13 @@
       "choice": false,
       "reference": "cmn_location",
       "description": "Location the task relates to.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "parent",
@@ -400,12 +490,14 @@
       "choice": false,
       "reference": "task",
       "description": "Parent task in a generic task hierarchy.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTable.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "work_notes",
@@ -414,11 +506,13 @@
       "choice": false,
       "reference": null,
       "description": "Input for internal notes visible to itil users. Text is stored as journal entries in sys_journal_field, not as a column value.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "comments",
@@ -427,11 +521,13 @@
       "choice": false,
       "reference": null,
       "description": "Input for customer-visible comments. Stored in sys_journal_field, not as a column value.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "work_notes_list",
@@ -440,11 +536,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Users notified when work notes are added.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "watch_list",
@@ -453,24 +551,28 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Users notified of updates (email/SMS); by default only incident, change and catalog use it.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "comments_and_work_notes",
-      "label": "Comments and work notes",
+      "label": "Comments and Work notes",
       "type": "journal_list",
       "choice": false,
       "reference": null,
       "description": "Read-only combined journal view of comments and work notes.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "approval_history",
@@ -479,11 +581,13 @@
       "choice": false,
       "reference": null,
       "description": "History of approvals for the record.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 4000,
+      "doc_confidence": "documented"
     },
     {
       "name": "approval",
@@ -492,11 +596,31 @@
       "choice": true,
       "reference": null,
       "description": "Approval status of the task (choice: not requested, requested, approved, rejected style).",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "not requested",
+          "label": "Not Yet Requested"
+        },
+        {
+          "value": "requested",
+          "label": "Requested"
+        },
+        {
+          "value": "approved",
+          "label": "Approved"
+        },
+        {
+          "value": "rejected",
+          "label": "Rejected"
+        }
+      ]
     },
     {
       "name": "due_date",
@@ -505,11 +629,13 @@
       "choice": false,
       "reference": null,
       "description": "When the task is due.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "expected_start",
@@ -518,11 +644,13 @@
       "choice": false,
       "reference": null,
       "description": "Expected start of work.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "work_start",
@@ -531,11 +659,13 @@
       "choice": false,
       "reference": null,
       "description": "Actual start of work.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "work_end",
@@ -544,11 +674,13 @@
       "choice": false,
       "reference": null,
       "description": "Actual end of work.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "follow_up",
@@ -557,24 +689,28 @@
       "choice": false,
       "reference": null,
       "description": "Date for follow-up.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "sla_due",
       "label": "SLA due",
-      "type": "glide_date_time",
+      "type": "due_date",
       "choice": false,
       "reference": null,
       "description": "Deadline from the SLA that breaches first.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "made_sla",
@@ -583,24 +719,46 @@
       "choice": false,
       "reference": null,
       "description": "Whether the task met its SLA.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "escalation",
       "label": "Escalation",
       "type": "integer",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Escalation level driven by SLAs: Normal, Moderate, High, Overdue.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Normal"
+        },
+        {
+          "value": "1",
+          "label": "Moderate"
+        },
+        {
+          "value": "2",
+          "label": "High"
+        },
+        {
+          "value": "3",
+          "label": "Overdue"
+        }
+      ]
     },
     {
       "name": "time_worked",
@@ -609,11 +767,13 @@
       "choice": false,
       "reference": null,
       "description": "Timer of how long the record was open in the form.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "contact_type",
@@ -622,11 +782,35 @@
       "choice": true,
       "reference": null,
       "description": "How the task was raised (phone, email, self-service...).",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "self-service",
+          "label": "Self-service"
+        },
+        {
+          "value": "virtual_agent",
+          "label": "Virtual Agent"
+        },
+        {
+          "value": "walk-in",
+          "label": "Walk-in"
+        }
+      ]
     },
     {
       "name": "correlation_id",
@@ -635,11 +819,13 @@
       "choice": false,
       "reference": null,
       "description": "Identifier of the task in an external system.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 100,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "correlation_display",
@@ -648,11 +834,13 @@
       "choice": false,
       "reference": null,
       "description": "Display label for the correlation ID.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 100,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "upon_approval",
@@ -661,11 +849,23 @@
       "choice": true,
       "reference": null,
       "description": "What happens when approved (proceed / do nothing).",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "proceed",
+          "label": "Proceed to Next Task"
+        },
+        {
+          "value": "do_nothing",
+          "label": "Wait for a User to Close this task"
+        }
+      ]
     },
     {
       "name": "upon_reject",
@@ -674,11 +874,23 @@
       "choice": true,
       "reference": null,
       "description": "What happens when rejected (cancel / go to).",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "cancel",
+          "label": "Cancel all future Tasks"
+        },
+        {
+          "value": "goto",
+          "label": "Go to a previous Task"
+        }
+      ]
     },
     {
       "name": "knowledge",
@@ -687,11 +899,13 @@
       "choice": false,
       "reference": null,
       "description": "Marks that a knowledge article is to be or was created from the task.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "reassignment_count",
@@ -700,11 +914,13 @@
       "choice": false,
       "reference": null,
       "description": "Number of reassignments.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "group_list",
@@ -713,11 +929,13 @@
       "choice": false,
       "reference": "sys_user_group",
       "description": "Additional groups on the task.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "additional_assignee_list",
@@ -726,11 +944,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "Additional assigned users.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "business_duration",
@@ -739,11 +959,13 @@
       "choice": false,
       "reference": null,
       "description": "Elapsed business time open.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "calendar_duration",
@@ -752,11 +974,13 @@
       "choice": false,
       "reference": null,
       "description": "Elapsed calendar time open.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "order",
@@ -765,11 +989,13 @@
       "choice": false,
       "reference": null,
       "description": "Sort order of the task.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "delivery_plan",
@@ -778,11 +1004,13 @@
       "choice": false,
       "reference": "sc_cat_item_delivery_plan",
       "description": "Execution plan of the task.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "delivery_task",
@@ -791,24 +1019,28 @@
       "choice": false,
       "reference": "sc_cat_item_delivery_task",
       "description": "Execution plan task.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "activity_due",
       "label": "Activity due",
-      "type": "glide_date_time",
+      "type": "due_date",
       "choice": false,
       "reference": null,
       "description": "Due time of the current activity.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "approval_set",
@@ -817,24 +1049,28 @@
       "choice": false,
       "reference": null,
       "description": "When approval was last set.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "user_input",
       "label": "User input",
-      "type": "string",
+      "type": "user_input",
       "choice": false,
       "reference": null,
       "description": "Workflow user-input storage.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "wf_activity",
@@ -843,11 +1079,13 @@
       "choice": false,
       "reference": "wf_activity",
       "description": "Workflow activity that created the task.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "inactive": true,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "rejection_goto",
@@ -856,11 +1094,83 @@
       "choice": false,
       "reference": "task",
       "description": "Task to go to on rejection.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "inactive": true,
+      "doc_confidence": "crosscheck"
+    },
+    {
+      "name": "route_reason",
+      "label": "Transfer reason",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Reason code for routing.",
+      "confidence": "instance",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Transfer with Resolution"
+        },
+        {
+          "value": "2",
+          "label": "Transfer without Resolution"
+        }
+      ]
+    },
+    {
+      "name": "contract",
+      "label": "Contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Contract linked to the incident.",
+      "confidence": "instance",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
+    },
+    {
+      "name": "task_effective_number",
+      "label": "Effective number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Effective number used in universal request handling.",
+      "confidence": "instance",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
+    },
+    {
+      "name": "universal_request",
+      "label": "Universal Request",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Universal request the incident belongs to.",
+      "confidence": "instance",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     }
   ]
 }

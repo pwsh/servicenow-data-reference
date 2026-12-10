@@ -11,7 +11,8 @@
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
   ],
   "notes": [
-    "LB services Run on::Runs the cluster; pools Hosted on::Hosts it."
+    "LB services Run on::Runs the cluster; pools Hosted on::Hosts it.",
+    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
   ],
   "related_tables": [],
   "columns": [
@@ -28,5 +29,6 @@
       ],
       "name_basis": "docs"
     }
-  ]
+  ],
+  "instance_status": "absent"
 }

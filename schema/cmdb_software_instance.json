@@ -8,14 +8,18 @@
  "descendants": [],
  "display_field": "software",
  "group": "cmdb-app",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "installed_on",
    "label": "Installed on",
    "type": "reference",
-   "reference": "cmdb_ci_server",
+   "reference": "cmdb_ci",
+   "max_length": 32,
    "defined_on": "cmdb_software_instance",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Server CI the software is installed on.",
    "sources": [
@@ -24,16 +28,45 @@
   },
   {
    "name": "software",
-   "label": "Software",
+   "label": "Product Name",
    "type": "reference",
    "reference": "cmdb_ci_spkg",
+   "max_length": 32,
    "defined_on": "cmdb_software_instance",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "The software package (label Product Name in docs).",
    "sources": [
     "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
    ]
+  },
+  {
+   "name": "install_date",
+   "label": "Install date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_instance",
+   "confidence": "instance"
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "cmdb_software_instance",
+   "confidence": "instance"
+  },
+  {
+   "name": "uninstall_string",
+   "label": "Uninstall string",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_software_instance",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

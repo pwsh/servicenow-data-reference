@@ -1,0 +1,81 @@
+{
+  "table": "alm_license",
+  "label": "Software License",
+  "extends": "alm_asset",
+  "group": "asset",
+  "source": "instance",
+  "description": "Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.",
+  "display_field": "display_name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "assigned_condition",
+      "label": "Assigned condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "entitlement_condition",
+      "label": "Allocated condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "is_merged_license",
+      "label": "Is merged license",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "license_key",
+      "label": "License Key",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "merged_into",
+      "label": "Merged into",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_license",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "rights",
+      "label": "Rights",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ]
+}

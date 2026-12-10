@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_lb_network",
   "label": "Network Load Balancer",
-  "extends": "cmdb_ci_server",
+  "extends": "cmdb_ci_lb",
   "group": "cmdb-lb",
   "description": "Server doing network load balancing.",
   "display_field": "name",

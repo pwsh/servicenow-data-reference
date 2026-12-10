@@ -1,6 +1,6 @@
 ---
 table: task_cmdb_ci_business_app
-label: "Task Business Application"
+label: "Impacted Business Applications"
 extends: null
 ancestors: []
 group: task-link
@@ -12,11 +12,11 @@ sources:
   - https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html
 ---
 
-# Task Business Application [`task_cmdb_ci_business_app`]
+# Impacted Business Applications [`task_cmdb_ci_business_app`]
 
 **TL;DR:** Link between a task and a business application; one of the related lists copyable from an originating incident or change.
 
-- Table name: `task_cmdb_ci_business_app`  |  Label: Task Business Application  |  Release: Brazil
+- Table name: `task_cmdb_ci_business_app`  |  Label: Impacted Business Applications  |  Release: Brazil
 - Class chain: `task_cmdb_ci_business_app`
 - Display field: `business_application` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
@@ -25,8 +25,9 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `task` | Task | reference | `task` | inferred (name inferred) | The task. |
-| `business_application` | Business application | reference | `cmdb_ci_business_app` | inferred (name inferred) | The linked business application. |
+| `task` | Task | reference | `task` | instance | The task. |
+| `business_application` | Business application | reference | `cmdb_ci_business_app` | instance | The linked business application. |
+| `manually_added` | Manually added | boolean |  | instance |  |
 
 ## Inherited columns available on `task_cmdb_ci_business_app`
 
@@ -60,10 +61,11 @@ These come from parent classes (or are platform system fields) and can be querie
 
 - Named in docs only (Business Applications related list, copy-related-list property); no columns documented. Business application CIs are also in cmdb_ci, so also consider task_ci. All three link tables must be checked to find every task touching a CI: task.cmdb_ci (single primary CI), task_ci (many affected CIs), task_cmdb_ci_service (impacted services/CIs); for requested items (sc_req_item) also check cmdb_ci. Related-list tables copied by 'copy incident' and change copy properties: task_ci, task_cmdb_ci_service, task_service_offering, task_cmdb_ci_business_app.
 - Columns inferred, target table name uncertain (cmdb_ci_business_app likely).
+- Instance check: label: The docs call this table "Task Business Application"; the instance label is "Impacted Business Applications".
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

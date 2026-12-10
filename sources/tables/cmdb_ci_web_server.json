@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_web_server",
   "label": "Web Server",
-  "extends": "cmdb_ci_appl",
+  "extends": "cmdb_ci_infra_service",
   "group": "cmdb-app",
   "description": "A web server application (HTTP processing software) installed on a host, e.g. Apache or IIS. Represents the software, not the machine.",
   "display_field": "name",
@@ -36,12 +36,45 @@
       "type": "string",
       "reference": null,
       "description": "Product type label of the web server, for example Apache or IIS.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "choice": true,
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "Apache",
+          "label": "Apache"
+        },
+        {
+          "value": "Cisco",
+          "label": "Cisco"
+        },
+        {
+          "value": "IBM-Domino",
+          "label": "IBM-Domino"
+        },
+        {
+          "value": "Microsoft-IIS",
+          "label": "Microsoft-IIS"
+        },
+        {
+          "value": "Nginx",
+          "label": "Nginx"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "iPlanet",
+          "label": "iPlanet"
+        }
+      ]
     }
   ]
 }

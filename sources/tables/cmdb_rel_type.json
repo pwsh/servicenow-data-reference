@@ -1,7 +1,7 @@
 {
   "table": "cmdb_rel_type",
   "label": "CI Relationship Type",
-  "extends": null,
+  "extends": "sys_metadata",
   "group": "cmdb-rel",
   "description": "Definition of a relationship type with a descriptor for each direction.",
   "display_field": "name",
@@ -29,32 +29,49 @@
       "type": "string",
       "reference": null,
       "description": "Combined descriptor name, 'parent_descriptor::child_descriptor'.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_SuggestedRelationshipModel.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "inferred"
     },
     {
       "name": "parent_descriptor",
       "label": "Parent descriptor",
-      "type": "string",
+      "type": "translated_field",
       "reference": null,
       "description": "Wording read from parent to child.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "child_descriptor",
       "label": "Child descriptor",
-      "type": "string",
+      "type": "translated_field",
       "reference": null,
       "description": "Wording read from child to parent.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "end_point",
+      "label": "End point",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

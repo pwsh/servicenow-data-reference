@@ -20,27 +20,33 @@ sources:
 
 - Table name: `task_sla`  |  Label: Task SLA  |  Release: Brazil
 - Class chain: `task_sla`
-- Display field: `sla` (reference fields pointing here show this value) — inferred
+- Display field: `sla` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `task_sla`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `task` | Task | reference | `task` | documented (name inferred) | Task the SLA is attached to. |
-| `sla` | SLA | reference | `contract_sla` | inferred (name inferred) | SLA definition being tracked. |
-| `stage` | Stage | string (choice) |  | documented (name inferred) | Where the SLA is in its life. |
-| `has_breached` | Has breached | boolean |  | documented | True if the SLA has breached. |
-| `start_time` | Start time | glide_date_time |  | documented (name inferred) | When the SLA started. |
-| `end_time` | Stop time | glide_date_time |  | documented (name inferred) | When the SLA ended. |
-| `planned_end_time` | Breach time | glide_date_time |  | documented (name inferred) | When the SLA will breach (planned end time), pause-adjusted. |
-| `original_breach_time` | Original breach time | glide_date_time |  | documented (name inferred) | Breach time computed at first attachment. |
-| `duration` | Actual elapsed time | glide_duration |  | documented (name inferred) | Elapsed time excluding pauses. |
-| `percentage` | Actual elapsed percentage | decimal |  | documented (name inferred) | Percent of the SLA used. |
-| `time_left` | Actual time left | glide_duration |  | documented (name inferred) | Time until breach. |
-| `business_duration` | Business elapsed time | glide_duration |  | documented (name inferred) | Elapsed time within the schedule. |
-| `business_percentage` | Business elapsed percentage | decimal |  | documented (name inferred) | Percent used within the schedule. |
-| `business_time_left` | Business time left | glide_duration |  | documented (name inferred) | Schedule time remaining until breach. |
+| `task` | Task | reference | `task` | instance | Task the SLA is attached to. |
+| `sla` | SLA definition | reference | `contract_sla` | instance | SLA definition being tracked. |
+| `stage` | Stage | string (choice) |  | instance | Where the SLA is in its life. |
+| `has_breached` | Has breached | boolean |  | instance | True if the SLA has breached. |
+| `start_time` | Start time | glide_date_time |  | instance | When the SLA started. |
+| `end_time` | Stop time | glide_date_time |  | instance | When the SLA ended. |
+| `planned_end_time` | Breach time | glide_date_time |  | instance | When the SLA will breach (planned end time), pause-adjusted. |
+| `original_breach_time` | Original breach time | glide_date_time |  | instance | Breach time computed at first attachment. |
+| `duration` | Actual elapsed time | glide_duration |  | instance | Elapsed time excluding pauses. |
+| `percentage` | Actual elapsed percentage | percent_complete |  | instance | Percent of the SLA used. |
+| `time_left` | Actual time left | glide_duration |  | instance | Time until breach. |
+| `business_duration` | Business elapsed time | glide_duration |  | instance | Elapsed time within the schedule. |
+| `business_percentage` | Business elapsed percentage | percent_complete |  | instance | Percent used within the schedule. |
+| `business_time_left` | Business time left | glide_duration |  | instance | Schedule time remaining until breach. |
+| `active` | Active | boolean |  | instance |  |
+| `business_pause_duration` | Business pause duration | glide_duration |  | instance |  |
+| `pause_duration` | Pause duration | glide_duration |  | instance |  |
+| `pause_time` | Pause time | glide_date_time |  | instance |  |
+| `schedule` | Schedule | reference | `cmn_schedule` | instance |  |
+| `timezone` | Timezone | string (choice) |  | instance |  |
 
 ## Inherited columns available on `task_sla`
 
@@ -60,13 +66,16 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `task_sla.stage`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
 | `in_progress` | In progress |
+| `achieved` | Achieved |
+| `breached` | Breached |
+| `cancelled` | Cancelled |
 | `paused` | Paused |
 | `completed` | Completed |
-| `cancelled` | Cancelled |
-| `breached` | Breached (2010 engine/compatibility only) |
 
 ## Outgoing references from `task_sla` (resolve these to display values)
 
@@ -74,6 +83,7 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `task` | `task` | `task.number` |
 | `sla` | `contract_sla` | `sla.name` |
+| `schedule` | `cmn_schedule` | `schedule.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths
@@ -94,7 +104,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

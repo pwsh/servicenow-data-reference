@@ -34,10 +34,12 @@
 ### platform
 
 - [kb_knowledge](tables/kb_knowledge.md) — Knowledge: Knowledge article. Only the columns relevant to known error articles from problems are listed here; the full knowledge m
+- [kb_template_known_error_article](tables/kb_template_known_error_article.md) — Known Error article: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [sys_choice](tables/sys_choice.md) — Choice: Choice-list entries: the stored value and its per-language label for a table column. Use it to turn install_status=1 int
 - [sys_db_object](tables/sys_db_object.md) — Table: One row per table. Use it to get a table's label and its parent (super_class) to walk the class hierarchy.
 - [sys_dictionary](tables/sys_dictionary.md) — Dictionary Entry: One row per column (plus one 'collection' row per table). The authoritative column list, type, reference target and leng
 - [sys_documentation](tables/sys_documentation.md) — Field Label: Per-language labels, plurals and hints for columns (and tables). Use it to show column labels in a non-English language.
+- [sys_metadata](tables/sys_metadata.md) — Application File: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
 
 ### people
 
@@ -61,12 +63,17 @@
 
 - [alm_asset](tables/alm_asset.md) — Asset: Financial and ownership record for a tracked item (hardware, license, consumable, facility, and so on). Each asset is pa
 - [alm_hardware](tables/alm_hardware.md) — Hardware: Asset subclass for physical hardware; most queried columns (tag, serial, assigned_to, cost center) live on alm_asset.
+- [alm_license](tables/alm_license.md) — Software License: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [cmdb_application_product_model](tables/cmdb_application_product_model.md) — Application Model: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_model](tables/cmdb_model.md) — Product Model: Product model: catalogue definition (manufacturer plus model) from which assets and CIs are created. Hardware and enterp
 - [cmdb_model_category](tables/cmdb_model_category.md) — Model Category: Maps a model grouping to the CI class, asset class and model class its records use; also links Asset, CI and Install Bas
+- [cmdb_software_product_model](tables/cmdb_software_product_model.md) — Software Model: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 
 ### cmdb-core
 
+- [cmdb](tables/cmdb.md) — Base Configuration Item: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
 - [cmdb_ci](tables/cmdb_ci.md) — Configuration Item: Root of the CMDB class hierarchy; every CI row (server, switch, application, service...) lives here or in a descendant, 
+- [cmdb_ci_business_process](tables/cmdb_ci_business_process.md) — Business Process: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_serial_number](tables/cmdb_serial_number.md) — Serial Number: Typed serial numbers of a hardware CI (many rows per CI).
 
 ### cmdb-hardware
@@ -99,7 +106,7 @@
 - [cmdb_ci_lb](tables/cmdb_ci_lb.md) — Load Balancer: Server functioning as a load balancer device; base for vendor classes.
 - [cmdb_ci_lb_a10](tables/cmdb_ci_lb_a10.md) — A10 Load Balancer: A10 load balancer.
 - [cmdb_ci_lb_a10_partition](tables/cmdb_ci_lb_a10_partition.md) — A10 Load Balancer Partition: Partition of an A10 device.
-- [cmdb_ci_lb_ace](tables/cmdb_ci_lb_ace.md) — Cisco ACE: Cisco Application Control Engine load balancer.
+- [cmdb_ci_lb_ace](tables/cmdb_ci_lb_ace.md) — ACE: Cisco Application Control Engine load balancer.
 - [cmdb_ci_lb_alteon](tables/cmdb_ci_lb_alteon.md) — Alteon: Radware Alteon load balancer.
 - [cmdb_ci_lb_appl](tables/cmdb_ci_lb_appl.md) — Load Balancer Application: Software providing load balancing (HAProxy, NGINX, Apache mod_jk/mod_proxy) running on a host.
 - [cmdb_ci_lb_backend_server](tables/cmdb_ci_lb_backend_server.md) — LB Backend Server: Server functioning as a backend of a load balancer.
@@ -115,7 +122,7 @@
 - [cmdb_ci_lb_isa](tables/cmdb_ci_lb_isa.md) — ISA Server: Microsoft ISA server acting as load balancer.
 - [cmdb_ci_lb_modjk](tables/cmdb_ci_lb_modjk.md) — Modjk Load Balancer: Apache mod_jk load balancer.
 - [cmdb_ci_lb_modproxy](tables/cmdb_ci_lb_modproxy.md) — ModProxy Load Balancer: Apache mod_proxy load balancer.
-- [cmdb_ci_lb_netscaler](tables/cmdb_ci_lb_netscaler.md) — Citrix NetScaler: Citrix NetScaler load balancer, including GSLB.
+- [cmdb_ci_lb_netscaler](tables/cmdb_ci_lb_netscaler.md) — Citrix Netscaler: Citrix NetScaler load balancer, including GSLB.
 - [cmdb_ci_lb_network](tables/cmdb_ci_lb_network.md) — Network Load Balancer: Server doing network load balancing.
 - [cmdb_ci_lb_nginx](tables/cmdb_ci_lb_nginx.md) — Nginx Load Balancer: NGINX acting as load balancer.
 - [cmdb_ci_lb_pool](tables/cmdb_ci_lb_pool.md) — Load Balancer Pool: Group of backend members that the traffic of a service is distributed over.
@@ -128,6 +135,7 @@
 ### cmdb-virtual
 
 - [cmdb_ci_esx_server](tables/cmdb_ci_esx_server.md) — ESX Server: Physical host running VMware ESXi.
+- [cmdb_ci_vcenter_server_obj](tables/cmdb_ci_vcenter_server_obj.md) — VMware vCenter Server Object: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
 - [cmdb_ci_virtualization_server](tables/cmdb_ci_virtualization_server.md) — Virtualization Server: Abstract base for hypervisor hosts (ESX server, Hyper-V server).
 - [cmdb_ci_vm_instance](tables/cmdb_ci_vm_instance.md) — Virtual Machine Instance: Hypervisor/cloud-side record of a VM (as opposed to the guest OS server CI).
 - [cmdb_ci_vm_object](tables/cmdb_ci_vm_object.md) — Virtual Machine Object: Base class for objects of virtualization platforms (VM instances, templates, Avi components, KVM/Hyper-V objects).
@@ -139,8 +147,8 @@
 - [cmdb_ci_app_server](tables/cmdb_ci_app_server.md) — Application Server: Base table for application servers such as Tomcat, JBoss, WebLogic and WebSphere. Each row is the middleware software, n
 - [cmdb_ci_app_server_jboss](tables/cmdb_ci_app_server_jboss.md) — JBoss: A JBoss application server instance discovered on a host.
 - [cmdb_ci_app_server_tomcat](tables/cmdb_ci_app_server_tomcat.md) — Tomcat: An Apache Tomcat server instance discovered on a host.
-- [cmdb_ci_app_server_weblogic](tables/cmdb_ci_app_server_weblogic.md) — BEA Weblogic: An Oracle/BEA WebLogic server instance discovered on a Windows or Linux host.
-- [cmdb_ci_app_server_websphere](tables/cmdb_ci_app_server_websphere.md) — IBM Websphere: An IBM WebSphere application server instance.
+- [cmdb_ci_app_server_weblogic](tables/cmdb_ci_app_server_weblogic.md) — Oracle WebLogic: An Oracle/BEA WebLogic server instance discovered on a Windows or Linux host.
+- [cmdb_ci_app_server_websphere](tables/cmdb_ci_app_server_websphere.md) — IBM WebSphere AS: An IBM WebSphere application server instance.
 - [cmdb_ci_appl](tables/cmdb_ci_appl.md) — Application: A deployed, discoverable software application or middleware running on infrastructure, such as a web server, app server 
 - [cmdb_ci_business_app](tables/cmdb_ci_business_app.md) — Business Application: CSDM Business Application: a logical, business-level view of software across all its environments (dev, test, prod), use
 - [cmdb_ci_db_catalog](tables/cmdb_ci_db_catalog.md) — Database Catalog: A catalog (database) inside a database instance, holding objects like tables, views and indexes. Most vendors say catalo
@@ -149,7 +157,9 @@
 - [cmdb_ci_db_mysql_instance](tables/cmdb_ci_db_mysql_instance.md) — MySQL Instance: A MySQL database instance.
 - [cmdb_ci_db_ora_instance](tables/cmdb_ci_db_ora_instance.md) — Oracle Instance: An Oracle database instance discovered on UNIX or Windows.
 - [cmdb_ci_db_postgresql_instance](tables/cmdb_ci_db_postgresql_instance.md) — PostgreSQL Instance: A PostgreSQL database instance.
+- [cmdb_ci_infra_service](tables/cmdb_ci_infra_service.md) — Infrastructure Service: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
 - [cmdb_ci_spkg](tables/cmdb_ci_spkg.md) — Software: A generic software package definition (name, version, counts), not a running application.
+- [cmdb_ci_vcenter](tables/cmdb_ci_vcenter.md) — VMware vCenter Instance: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_ci_web_server](tables/cmdb_ci_web_server.md) — Web Server: A web server application (HTTP processing software) installed on a host, e.g. Apache or IIS. Represents the software, no
 - [cmdb_software_instance](tables/cmdb_software_instance.md) — Software Instance: One install of a software package on a server CI.
 
@@ -163,8 +173,8 @@
 - [cmdb_ci_service_calculated](tables/cmdb_ci_service_calculated.md) — Calculated Application Service: Dynamic application service whose members follow cmdb_rel_ci relationships automatically; legacy business services conve
 - [cmdb_ci_service_discovered](tables/cmdb_ci_service_discovered.md) — Mapped Application Service: Application service created by Service Mapping (top-down), by manual population, or by the application service API; each
 - [cmdb_ci_service_technical](tables/cmdb_ci_service_technical.md) — Technology Management Service: CSDM Technology Management Service (formerly Technical Service): provider-focused technology published to service owners
-- [service_offering](tables/service_offering.md) — Service Offering: A stratified option of a service (availability, geography, environment, pricing, support) that consumers actually pick. 
-- [svc_ci_assoc](tables/svc_ci_assoc.md) — Service CI Association: Binds an application service to a CI to record which CIs belong to the service.
+- [service_offering](tables/service_offering.md) — Offering: A stratified option of a service (availability, geography, environment, pricing, support) that consumers actually pick. 
+- [svc_ci_assoc](tables/svc_ci_assoc.md) — Service Configuration Item Association: Binds an application service to a CI to record which CIs belong to the service.
 
 ### cmdb-rel
 
@@ -184,25 +194,27 @@
 - [sc_request](tables/sc_request.md) — Request: Header record of a catalog order (REQ number). One request groups the requested items (RITMs) ordered together in one ch
 - [sc_task](tables/sc_task.md) — Catalog Task: Work step (SCTASK number) generated to fulfil a requested item, for example a technician task. It is the lowest level of
 - [sysapproval_approver](tables/sysapproval_approver.md) — Approval: One approval record: a single approver (user) asked to approve or reject a specific record, often a task. A group approv
+- [sysapproval_group](tables/sysapproval_group.md) — Group approval: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [task](tables/task.md) — Task: Base table for all work-item records (incident, problem, change, requests, tasks); holds the shared fields such as numbe
 - [task_sla](tables/task_sla.md) — Task SLA: One SLA instance attached to a task; each task can have several. Use it to report on timers and breaches of incidents, r
 
 ### task-link
 
-- [task_ci](tables/task_ci.md) — Task CI: Many-to-many link between a task (incident, change request, problem, etc.) and an affected configuration item. Backs the
-- [task_cmdb_ci_business_app](tables/task_cmdb_ci_business_app.md) — Task Business Application: Link between a task and a business application; one of the related lists copyable from an originating incident or change
-- [task_cmdb_ci_service](tables/task_cmdb_ci_service.md) — Task Affected Service: Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automat
-- [task_service_offering](tables/task_service_offering.md) — Task Service Offering: Link between a task and a service offering; backs the Service Offerings related list on tasks.
+- [task_ci](tables/task_ci.md) — CIs Affected: Many-to-many link between a task (incident, change request, problem, etc.) and an affected configuration item. Backs the
+- [task_cmdb_ci_business_app](tables/task_cmdb_ci_business_app.md) — Impacted Business Applications: Link between a task and a business application; one of the related lists copyable from an originating incident or change
+- [task_cmdb_ci_service](tables/task_cmdb_ci_service.md) — Impacted Services: Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automat
+- [task_service_offering](tables/task_service_offering.md) — Service Offerings: Link between a task and a service offering; backs the Service Offerings related list on tasks.
 
 ### journal
 
 - [sys_attachment](tables/sys_attachment.md) — Attachment: Metadata of a file attached to a record. File bytes are stored in chunks elsewhere (sys_attachment_doc).
-- [sys_audit](tables/sys_audit.md) — Audit Record: One audited field change on a record: which table/record, which field, old and new value, and who changed it. Only for t
+- [sys_audit](tables/sys_audit.md) — Sys Audit: One audited field change on a record: which table/record, which field, old and new value, and who changed it. Only for t
 - [sys_journal_field](tables/sys_journal_field.md) — Journal Entry: One journal entry (a single work note or additional comment) for a record. Journal text lives here, not on the parent ro
 
 ### catalog
 
 - [sc_cat_item](tables/sc_cat_item.md) — Catalog Item: Definition of something orderable in the Service Catalog. Ordering one creates a requested item (sc_req_item) under a re
+- [sc_cat_item_guide](tables/sc_cat_item_guide.md) — Order guide: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 
 ## Queries
 

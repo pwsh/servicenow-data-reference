@@ -35,29 +35,33 @@
   "columns": [
     {
       "name": "cd_rom",
-      "label": "CD-ROM",
+      "label": "CD",
       "type": "boolean",
       "choice": false,
       "reference": null,
       "description": "Whether a CD-ROM drive exists.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cd_speed",
-      "label": "CD speed",
+      "label": "CD Speed",
       "type": "integer",
       "choice": false,
       "reference": null,
       "description": "Speed of the CD-ROM drive.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "chassis_type",
@@ -66,12 +70,112 @@
       "choice": true,
       "reference": null,
       "description": "Type of computer chassis.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "All in One",
+          "label": "All in One"
+        },
+        {
+          "value": "Bus Expansion Chassis",
+          "label": "Bus Expansion Chassis"
+        },
+        {
+          "value": "Desktop",
+          "label": "Desktop"
+        },
+        {
+          "value": "Docking Station",
+          "label": "Docking Station"
+        },
+        {
+          "value": "Expansion Chassis",
+          "label": "Expansion Chassis"
+        },
+        {
+          "value": "Hand Held",
+          "label": "Hand Held"
+        },
+        {
+          "value": "Laptop",
+          "label": "Laptop"
+        },
+        {
+          "value": "Low Profile Desktop",
+          "label": "Low Profile Desktop"
+        },
+        {
+          "value": "Lunch Box",
+          "label": "Lunch Box"
+        },
+        {
+          "value": "Main System Chassis",
+          "label": "Main System Chassis"
+        },
+        {
+          "value": "Mini Tower",
+          "label": "Mini Tower"
+        },
+        {
+          "value": "Notebook",
+          "label": "Notebook"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "Peripheral Chassis",
+          "label": "Peripheral Chassis"
+        },
+        {
+          "value": "Pizza Box",
+          "label": "Pizza Box"
+        },
+        {
+          "value": "Portable",
+          "label": "Portable"
+        },
+        {
+          "value": "Rack Mount Chassis",
+          "label": "Rack Mount Chassis"
+        },
+        {
+          "value": "Sealed-Case PC",
+          "label": "Sealed-Case PC"
+        },
+        {
+          "value": "Space-Saving",
+          "label": "Space-Saving"
+        },
+        {
+          "value": "Storage Chassis",
+          "label": "Storage Chassis"
+        },
+        {
+          "value": "Sub Notebook",
+          "label": "Sub Notebook"
+        },
+        {
+          "value": "SubChassis",
+          "label": "SubChassis"
+        },
+        {
+          "value": "Tower",
+          "label": "Tower"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
     },
     {
       "name": "cpu_core_count",
@@ -80,12 +184,14 @@
       "choice": false,
       "reference": null,
       "description": "Cores per CPU.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cpu_core_thread",
@@ -94,12 +200,14 @@
       "choice": false,
       "reference": null,
       "description": "Threads per core.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cpu_count",
@@ -108,12 +216,14 @@
       "choice": false,
       "reference": null,
       "description": "Number of CPUs.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cpu_name",
@@ -122,26 +232,30 @@
       "choice": false,
       "reference": null,
       "description": "Name of the CPU.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 100,
+      "doc_confidence": "documented"
     },
     {
       "name": "cpu_speed",
       "label": "CPU speed (MHz)",
-      "type": "integer",
+      "type": "decimal",
       "choice": false,
       "reference": null,
       "description": "CPU speed in MHz.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 15,
+      "doc_confidence": "documented"
     },
     {
       "name": "cpu_type",
@@ -150,12 +264,14 @@
       "choice": false,
       "reference": null,
       "description": "CPU type.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "cpu_manufacturer",
@@ -164,12 +280,14 @@
       "choice": false,
       "reference": "core_company",
       "description": "Company that makes the CPU.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "disk_space",
@@ -178,25 +296,43 @@
       "choice": false,
       "reference": null,
       "description": "Total non-removable disk capacity in GB.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 15,
+      "doc_confidence": "documented"
     },
     {
       "name": "floppy",
       "label": "Floppy",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Type of floppy drive.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "3.5 inch",
+          "label": "3.5 inch"
+        },
+        {
+          "value": "5.25 inch",
+          "label": "5.25 inch"
+        },
+        {
+          "value": "None",
+          "label": "None"
+        }
+      ]
     },
     {
       "name": "form_factor",
@@ -205,11 +341,39 @@
       "choice": true,
       "reference": null,
       "description": "Form factor of the computer.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "Blade",
+          "label": "Blade"
+        },
+        {
+          "value": "Desktop",
+          "label": "Desktop"
+        },
+        {
+          "value": "Hand Held",
+          "label": "Hand Held"
+        },
+        {
+          "value": "Laptop",
+          "label": "Laptop"
+        },
+        {
+          "value": "Rack Mount",
+          "label": "Rack Mount"
+        },
+        {
+          "value": "Stand Alone",
+          "label": "Stand Alone"
+        }
+      ]
     },
     {
       "name": "object_id",
@@ -218,80 +382,248 @@
       "choice": false,
       "reference": null,
       "description": "Identifier of the computer in its source, for example a VM id.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 512,
+      "doc_confidence": "documented"
     },
     {
       "name": "os",
-      "label": "Operating system",
+      "label": "Operating System",
       "type": "string",
       "choice": true,
       "reference": null,
       "description": "Operating system name.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 50,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "AIX",
+          "label": "AIX"
+        },
+        {
+          "value": "EMC",
+          "label": "OneFS"
+        },
+        {
+          "value": "ESX",
+          "label": "ESX"
+        },
+        {
+          "value": "GNU/Linux",
+          "label": "GNU/Linux"
+        },
+        {
+          "value": "HP/UX",
+          "label": "HP/UX"
+        },
+        {
+          "value": "Hyper-V",
+          "label": "Hyper-V"
+        },
+        {
+          "value": "Hyper-V 2012",
+          "label": "Hyper-V 2012"
+        },
+        {
+          "value": "Linux Fedora",
+          "label": "Linux Fedora"
+        },
+        {
+          "value": "Linux Oracle",
+          "label": "Linux Oracle"
+        },
+        {
+          "value": "Linux Red Hat",
+          "label": "Linux Red Hat"
+        },
+        {
+          "value": "Linux SuSE",
+          "label": "Linux SuSE"
+        },
+        {
+          "value": "Mac OS 10 (OS/X)",
+          "label": "Mac OS 10 (OS/X)"
+        },
+        {
+          "value": "Mac OS 8",
+          "label": "Mac OS 8"
+        },
+        {
+          "value": "Mac OS 9",
+          "label": "Mac OS 9"
+        },
+        {
+          "value": "Mac OS/X",
+          "label": "Mac OS/X"
+        },
+        {
+          "value": "OS/400",
+          "label": "OS/400"
+        },
+        {
+          "value": "Solaris",
+          "label": "Solaris"
+        },
+        {
+          "value": "SunOS",
+          "label": "SunOS"
+        },
+        {
+          "value": "Windows",
+          "label": "Windows"
+        },
+        {
+          "value": "Windows 2000",
+          "label": "Windows 2000"
+        },
+        {
+          "value": "Windows 2000 Advanced Server",
+          "label": "Windows 2000 Advanced Server"
+        },
+        {
+          "value": "Windows 2000 Datacenter Server",
+          "label": "Windows 2000 Datacenter Server"
+        },
+        {
+          "value": "Windows 2000 Professional",
+          "label": "Windows 2000 Professional"
+        },
+        {
+          "value": "Windows 2000 Server",
+          "label": "Windows 2000 Server"
+        },
+        {
+          "value": "Windows 2003 Datacenter",
+          "label": "Windows 2003 Datacenter"
+        },
+        {
+          "value": "Windows 2003 Enterprise",
+          "label": "Windows 2003 Enterprise"
+        },
+        {
+          "value": "Windows 2003 Standard",
+          "label": "Windows 2003 Standard"
+        },
+        {
+          "value": "Windows 2003 Web",
+          "label": "Windows 2003 Web"
+        },
+        {
+          "value": "Windows 2008 R2 Datacenter",
+          "label": "Windows 2008 R2 Datacenter"
+        },
+        {
+          "value": "Windows 95",
+          "label": "Windows 95"
+        },
+        {
+          "value": "Windows 98",
+          "label": "Windows 98"
+        },
+        {
+          "value": "Windows ME",
+          "label": "Windows ME"
+        },
+        {
+          "value": "Windows NT 4.0",
+          "label": "Windows NT 4.0"
+        },
+        {
+          "value": "Windows XP",
+          "label": "Windows XP"
+        },
+        {
+          "value": "Windows XP Home",
+          "label": "Windows XP Home"
+        },
+        {
+          "value": "Windows XP Professional",
+          "label": "Windows XP Professional"
+        }
+      ]
     },
     {
       "name": "os_address_width",
-      "label": "OS address width (bits)",
+      "label": "OS Address Width (bits)",
       "type": "integer",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "32 or 64.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "32",
+          "label": "32"
+        },
+        {
+          "value": "64",
+          "label": "64"
+        }
+      ]
     },
     {
       "name": "os_domain",
-      "label": "OS domain",
+      "label": "OS Domain",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "OS domain (Windows domain).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "os_service_pack",
-      "label": "OS service pack",
+      "label": "OS Service Pack",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Installed service pack.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoWindowsComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "os_version",
-      "label": "OS version",
+      "label": "OS Version",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Operating system version.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "ram",
@@ -300,26 +632,30 @@
       "choice": false,
       "reference": null,
       "description": "Memory in MB.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "virtual",
-      "label": "Is virtual",
+      "label": "Is Virtual",
       "type": "boolean",
       "choice": false,
       "reference": null,
       "description": "True when the computer runs as a virtual machine (docs label: IsVirtual).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     }
   ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."

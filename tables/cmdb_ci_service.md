@@ -2,7 +2,7 @@
 table: cmdb_ci_service
 label: "Service"
 extends: cmdb_ci
-ancestors: [cmdb_ci]
+ancestors: [cmdb_ci, cmdb]
 group: cmdb-service
 display_field: name
 release: brazil
@@ -19,18 +19,48 @@ sources:
 **TL;DR:** Base service table: an IT service that supports a business process. Parent of business, technical and service-instance tables; historically also holds legacy business services.
 
 - Table name: `cmdb_ci_service`  |  Label: Service  |  Release: Brazil
-- Class chain: `cmdb_ci_service` → `cmdb_ci`
+- Class chain: `cmdb_ci_service` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — documented
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `cmdb_ci_service_auto`, `cmdb_ci_query_based_service`, `cmdb_ci_service_by_tags`, `cmdb_ci_service_calculated`, `cmdb_ci_service_discovered`, `cmdb_ci_service_business`, `cmdb_ci_service_technical`, `service_offering`
+- Subclasses (in this reference): `cmdb_ci_service_auto`, `cmdb_ci_query_based_service`, `cmdb_ci_service_by_tags`, `cmdb_ci_service_discovered`, `cmdb_ci_service_calculated`, `cmdb_ci_service_business`, `cmdb_ci_service_technical`, `service_offering`
 
 ## Columns defined on `cmdb_ci_service`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `used_for` | Used for | string (choice) |  | documented | Environment/purpose choice such as Production, Staging, QA; also reused on servers. |
-| `service_classification` | Service classification | string (choice) |  | inferred (name inferred) | Classifies the service as Business Service, Technical Service, Application Service etc. |
+| `used_for` | Used for | string (choice) |  | instance | Environment/purpose choice such as Production, Staging, QA; also reused on servers. |
+| `service_classification` | Service classification | string (choice) |  | instance | Classifies the service as Business Service, Technical Service, Application Service etc. |
+| `aliases` | Aliases | string |  | instance |  |
+| `busines_criticality` | Business criticality | string (choice) |  | instance |  |
+| `business_contact` | Business contact | reference | `sys_user` | instance |  |
+| `business_need` | Business need | string |  | instance |  |
+| `business_relation_manager` | Business relation manager | reference | `sys_user` | instance |  |
+| `checkout` | Checkout | string (choice) |  | instance |  |
+| `compatibility_dependencies` | Compatibility dependencies | string |  | instance |  |
+| `consumer_type` | Consumer type | string (choice) |  | instance |  |
+| `delivery_manager` | Delivery manager | reference | `sys_user` | instance |  |
+| `end_date` | End date | glide_date_time |  | instance |  |
+| `last_review_date` | Last review date | glide_date_time |  | instance |  |
+| `monitoring_requirements` | Monitoring requirements | string |  | instance |  |
+| `number` | Number | string |  | instance |  |
+| `parent` | Parent | reference | `cmdb_ci_service` | instance |  |
+| `portfolio_status` | Phase | string (choice) |  | instance |  |
+| `prerequisites` | Prerequisites | translated_html |  | instance |  |
+| `price_model` | Price model | string (choice) |  | instance |  |
+| `price_unit` | Price unit | string |  | instance |  |
+| `published_ref` | Published Item | reference | `cmdb_ci_service` | instance |  |
+| `service_level_requirement` | Service level requirement | translated_html |  | instance |  |
+| `service_owner_delegate` | Delegate | reference | `sys_user` | instance |  |
+| `service_status` | Status | string (choice) |  | instance |  |
+| `sla` | SLA | reference | `sla` | instance |  |
+| `spm_service_portfolio` | Service portfolio | reference | `spm_service_portfolio` | instance |  |
+| `spm_taxonomy_node` | Taxonomy node | reference | `spm_taxonomy_node` | instance |  |
+| `stakeholders` | Stakeholders | glide_list | `sys_user` | instance |  |
+| `state` | State | string (choice) |  | instance |  |
+| `unit_description` | Unit description | html |  | instance |  |
+| `user_group` | Users supported | reference | `sys_user_group` | instance |  |
+| `version` | Version | string |  | instance |  |
 
 ## Inherited columns available on `cmdb_ci_service`
 
@@ -85,7 +115,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_date` | glide_date_time |  | `cmdb_ci` |
 | `purchase_date` | glide_date |  | `cmdb_ci` |
 | `warranty_expiration` | glide_date |  | `cmdb_ci` |
-| `cost` | currency |  | `cmdb_ci` |
+| `cost` | float |  | `cmdb_ci` |
 | `cost_cc` | string |  | `cmdb_ci` |
 | `gl_account` | string |  | `cmdb_ci` |
 | `po_number` | string |  | `cmdb_ci` |
@@ -98,6 +128,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `skip_sync` | boolean |  | `cmdb_ci` |
 | `unverified` | boolean |  | `cmdb_ci` |
 | `duplicate_of` | reference | `cmdb_ci` | `cmdb_ci` |
+| `attestation_score` | integer |  | `cmdb_ci` |
+| `attestation_status` | string |  | `cmdb_ci` |
+| `attested` | boolean |  | `cmdb_ci` |
+| `attested_by` | reference | `sys_user` | `cmdb_ci` |
+| `attested_date` | glide_date_time |  | `cmdb_ci` |
+| `business_unit` | reference | `business_unit` | `cmdb_ci` |
+| `environment` | string |  | `cmdb_ci` |
+| `life_cycle_stage` | reference | `life_cycle_stage` | `cmdb_ci` |
+| `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
+| `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
+| `product_instance_id` | string |  | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -108,10 +149,105 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `cmdb_ci_service.used_for`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Production` | Production |
+| `Staging` | Staging |
+| `QA` | QA |
+| `Test` | Test |
+| `Development` | Development |
+| `Demonstration` | Demonstration |
+| `Training` | Training |
+| `Disaster recovery` | Disaster recovery |
+
+### Choice values for `cmdb_ci_service.service_classification`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Business Service` | Business Service |
+| `Technical Service` | Technology Management Service |
+| `Application Service` | Application Service |
+
+### Choice values for `cmdb_ci_service.busines_criticality`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1 - most critical` | 1 - most critical |
+| `2 - somewhat critical` | 2 - somewhat critical |
+| `3 - less critical` | 3 - less critical |
+| `4 - not critical` | 4 - not critical |
+
+### Choice values for `cmdb_ci_service.checkout`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `true` | True |
+| `false` | False |
+
+### Choice values for `cmdb_ci_service.consumer_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `internal` | Internal |
+| `external` | External |
+| `both` | Internal and External |
+
+### Choice values for `cmdb_ci_service.portfolio_status`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `pipeline` | Pipeline |
+| `catalog` | Catalog |
+| `retired` | Retired |
+
+### Choice values for `cmdb_ci_service.price_model`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `fixed` | Fixed |
+| `per_unit` | Per Unit |
+
+### Choice values for `cmdb_ci_service.state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `published` | Published |
+| `draft` | Draft |
+| `publishing` | Publishing |
+
 ## Outgoing references from `cmdb_ci_service` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
+| `business_contact` | `sys_user` | `business_contact.name` |
+| `business_relation_manager` | `sys_user` | `business_relation_manager.name` |
+| `delivery_manager` | `sys_user` | `delivery_manager.name` |
+| `parent` | `cmdb_ci_service` | `parent.name` |
+| `published_ref` | `cmdb_ci_service` | `published_ref.name` |
+| `service_owner_delegate` | `sys_user` | `service_owner_delegate.name` |
+| `sla` | `sla` | `sla.?` |
+| `spm_service_portfolio` | `spm_service_portfolio` | `spm_service_portfolio.?` |
+| `spm_taxonomy_node` | `spm_taxonomy_node` | `spm_taxonomy_node.?` |
+| `stakeholders` | `sys_user` | comma-separated sys_ids; split then join |
+| `user_group` | `sys_user_group` | `user_group.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -130,26 +266,41 @@ These come from parent classes (or are platform system fields) and can be querie
 | `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
+| `attested_by` | `sys_user` | `attested_by.name` |
+| `business_unit` | `business_unit` | `business_unit.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_service` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
+| `cmdb_ci_service` | `parent` | `cmdb_ci_service` |
+| `cmdb_ci_service` | `published_ref` | `cmdb_ci_service` |
 | `service_offering` | `parent` | `cmdb_ci_service` |
 | `svc_ci_assoc` | `service_id` | `cmdb_ci_service` |
 | `task` | `business_service` | `cmdb_ci_service` |
-| `task_cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci_service` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |
 | `task_ci` | `swapped_ci` | `cmdb_ci` |
+| `task_cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci` |
 
 ## Related tables and join paths
 
@@ -169,7 +320,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

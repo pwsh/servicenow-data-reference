@@ -19,7 +19,7 @@ uses:
   - problem.problem_state
   - problem.resolution_code
   - problem.known_error
-  - problem.known_error_article
+  - problem.primary_known_error_article
   - problem.major_problem
   - problem.active
   - problem.opened_at
@@ -50,7 +50,7 @@ uses:
   - sys_db_object.label
 rest_paths:
   - problem:cmdb_ci.sys_class_name
-  - problem:known_error_article.workflow_state
+  - problem:primary_known_error_article.workflow_state
   - task_ci:task.sys_class_name
   - task_ci:task.number
   - task_ci:task.active
@@ -58,11 +58,13 @@ rest_paths:
   - incident:problem_id.state
   - incident:problem_id.active
   - incident:problem_id.known_error
-  - incident:problem_id.known_error_article
+  - incident:problem_id.primary_known_error_article
   - incident:problem_id.major_problem
 ---
 
 # CI → problems and known errors
+
+> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
 
 **TL;DR for models:** Reverse of [16](16-problem-with-incidents-changes-cis.md), problem-flavoured version of [11](11-ci-to-tasks-reverse.md). From one CI, a list, or all servers, find problems through three paths and label each row with `link_path`:
 
@@ -74,7 +76,7 @@ rest_paths:
 
 Output one row per (CI, problem, `link_path`) with `ci_sys_id`, `task_sys_id` (problem sys_id), `number`, state label, open/closed, `known_error`, an `is_known_error` flag, the primary known error article number, and for `via_incident` the incident count and a sample incident number. Then count per CI: open problems, known errors, open known errors. Background: [concepts/problem-management.md](../concepts/problem-management.md), [concepts/task-ci-links.md](../concepts/task-ci-links.md).
 
-**Known error, defined.** `is_known_error` = `problem.known_error = true` (inferred column) **or** `problem.known_error_article` is set **or** legacy `state = 2` / `problem_state = 2`. Show the parts separately if your instance uses only one model. **Inferred columns:** `problem.known_error`, `problem.problem_state`, `task_ci.task`. `incident.problem_id` is `crosscheck`; `problem.known_error_article` is documented (name inferred).
+**Known error, defined.** `is_known_error` = `problem.known_error = true` (inferred column) **or** `problem.primary_known_error_article` is set **or** legacy `state = 2` / `problem_state = 2`. Show the parts separately if your instance uses only one model. **Inferred columns:** `problem.known_error`, `problem.problem_state`, `task_ci.task`. `incident.problem_id` is `crosscheck`; `problem.primary_known_error_article` is documented (name inferred).
 
 ## Starting from a CI name
 
@@ -89,7 +91,7 @@ cmdb_ci=<ci>^ORDERBYDESCopened_at
 ```
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=cmdb_ci%3D<ci>%5EORDERBYDESCopened_at&sysparm_fields=sys_id,number,short_description,state,problem_state,resolution_code,active,known_error,known_error_article,known_error_article.workflow_state,major_problem,opened_at,resolved_at,assignment_group,cmdb_ci,cmdb_ci.sys_class_name&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
+GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=cmdb_ci%3D<ci>%5EORDERBYDESCopened_at&sysparm_fields=sys_id,number,short_description,state,problem_state,resolution_code,active,known_error,primary_known_error_article,primary_known_error_article.workflow_state,major_problem,opened_at,resolved_at,assignment_group,cmdb_ci,cmdb_ci.sys_class_name&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
 ```
 
 ### Step 2, `problem_affected`
@@ -102,7 +104,7 @@ ci_item=<ci>^task.sys_class_name=problem
 GET https://<instance>.service-now.com/api/now/table/task_ci?sysparm_query=ci_item%3D<ci>%5Etask.sys_class_name%3Dproblem&sysparm_fields=ci_item,task,task.number,task.active&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
 ```
 
-`task` points at `task`, so problem-only columns (`known_error`, `known_error_article`) cannot be dot-walked from here. Collect `task.value` and read them in step 5.
+`task` points at `task`, so problem-only columns (`known_error`, `primary_known_error_article`) cannot be dot-walked from here. Collect `task.value` and read them in step 5.
 
 ### Step 3, `via_incident` from the incident's primary CI
 
@@ -111,10 +113,10 @@ cmdb_ci=<ci>^problem_idISNOTEMPTY
 ```
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/incident?sysparm_query=cmdb_ci%3D<ci>%5Eproblem_idISNOTEMPTY&sysparm_fields=sys_id,number,active,cmdb_ci,problem_id,problem_id.number,problem_id.state,problem_id.active,problem_id.known_error,problem_id.known_error_article,problem_id.major_problem&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
+GET https://<instance>.service-now.com/api/now/table/incident?sysparm_query=cmdb_ci%3D<ci>%5Eproblem_idISNOTEMPTY&sysparm_fields=sys_id,number,active,cmdb_ci,problem_id,problem_id.number,problem_id.state,problem_id.active,problem_id.known_error,problem_id.primary_known_error_article,problem_id.major_problem&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
 ```
 
-`incident.problem_id` → `problem`, so the problem columns can be dot-walked here. `problem_id.known_error_article.display_value` is the article number.
+`incident.problem_id` → `problem`, so the problem columns can be dot-walked here. `problem_id.primary_known_error_article.display_value` is the article number.
 
 ### Step 4, `via_incident` from the incident's Affected CIs
 
@@ -131,7 +133,7 @@ Then read those incidents' problems: `incident?sysparm_query=sys_idIN<incident i
 ### Step 5, one problem read for uniform labels
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=sys_idIN<all problem ids from steps 1-4>&sysparm_fields=sys_id,number,short_description,state,problem_state,resolution_code,active,known_error,known_error_article,known_error_article.workflow_state,major_problem,opened_at,resolved_at,assignment_group&sysparm_display_value=all&sysparm_exclude_reference_link=true
+GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=sys_idIN<all problem ids from steps 1-4>&sysparm_fields=sys_id,number,short_description,state,problem_state,resolution_code,active,known_error,primary_known_error_article,primary_known_error_article.workflow_state,major_problem,opened_at,resolved_at,assignment_group&sysparm_display_value=all&sysparm_exclude_reference_link=true
 ```
 
 Combine: rows (`ci_sys_id`, `task_sys_id`, `link_path`), with `via_incident_count` = number of distinct incidents per (CI, problem) from steps 3–4. A problem can appear under several `link_path`s for one CI: keep one row per path, and count CIs' problems with distinct problem sys_ids.
@@ -150,7 +152,7 @@ One view per path (a view cannot UNION). Each starts at the CI with prefix `ci`,
 |---|---|---|---|---|
 | 100 | `cmdb_ci` | `ci` | *(blank)* | — |
 | 200 | `problem` | `prb` | `prb_cmdb_ci=ci_sys_id` | false |
-| 300 | `kb_knowledge` | `kb` | `kb_sys_id=prb_known_error_article` | true |
+| 300 | `kb_knowledge` | `kb` | `kb_sys_id=prb_primary_known_error_article` | true |
 
 `u_ci_problem_affected_v` (`problem_affected`): `cmdb_ci` (`ci`), `task_ci` (`tci`, `tci_ci_item=ci_sys_id`), `problem` (`prb`, `prb_sys_id=tci_task`), `kb_knowledge` as above.
 
@@ -215,7 +217,7 @@ SELECT
   CASE WHEN p.active = true THEN 'open' ELSE 'closed' END AS open_closed,
   p.known_error,
   CASE WHEN p.known_error = true
-         OR p.known_error_article IS NOT NULL
+         OR p.primary_known_error_article IS NOT NULL
          OR p.state = 2 OR p.problem_state = 2 THEN 'Y' ELSE 'N' END AS is_known_error,
   kb.number                                 AS known_error_article_number,
   kb.workflow_state                         AS known_error_article_state,
@@ -230,7 +232,7 @@ FROM hits h
 JOIN problem p               ON p.sys_id   = h.problem_sys_id
 JOIN cmdb_ci ci              ON ci.sys_id  = h.ci_sys_id
 LEFT JOIN sys_db_object ccls ON ccls.name  = ci.sys_class_name
-LEFT JOIN kb_knowledge kb    ON kb.sys_id  = p.known_error_article
+LEFT JOIN kb_knowledge kb    ON kb.sys_id  = p.primary_known_error_article
 LEFT JOIN sys_user_group ag  ON ag.sys_id  = p.assignment_group
 LEFT JOIN choice_en pst      ON pst.name = 'problem' AND pst.element = 'state'
                             AND pst.value = CAST(p.state AS VARCHAR(40))
@@ -257,11 +259,11 @@ SELECT
   cc.name                                                         AS ci_cost_center,
   COUNT(DISTINCT p.sys_id)                                        AS problems_total,
   COUNT(DISTINCT CASE WHEN p.active = true THEN p.sys_id END)     AS problems_open,
-  COUNT(DISTINCT CASE WHEN p.known_error = true OR p.known_error_article IS NOT NULL
+  COUNT(DISTINCT CASE WHEN p.known_error = true OR p.primary_known_error_article IS NOT NULL
                         OR p.state = 2 OR p.problem_state = 2
                       THEN p.sys_id END)                          AS known_errors,
   COUNT(DISTINCT CASE WHEN p.active = true
-                       AND (p.known_error = true OR p.known_error_article IS NOT NULL
+                       AND (p.known_error = true OR p.primary_known_error_article IS NOT NULL
                             OR p.state = 2 OR p.problem_state = 2)
                       THEN p.sys_id END)                          AS known_errors_open,
   COUNT(DISTINCT CASE WHEN h.link_path IN ('problem_primary', 'problem_affected')
@@ -282,7 +284,7 @@ ORDER BY problems_open DESC, known_errors_open DESC, problems_total DESC;
 
 ### Replicator notes
 
-- Needs `problem` and `incident` with inherited columns (`active`, `state`, `cmdb_ci`). With only a `task` table, use `task WHERE sys_class_name = 'problem'` and join the class tables for `problem_id`, `known_error`, `known_error_article`, `problem_state`.
+- Needs `problem` and `incident` with inherited columns (`active`, `state`, `cmdb_ci`). With only a `task` table, use `task WHERE sys_class_name = 'problem'` and join the class tables for `problem_id`, `known_error`, `primary_known_error_article`, `problem_state`.
 - Booleans may arrive as `0/1` or `'true'/'false'`; adjust `= true`.
 - `p.state = 2` is safe only because new-model values start at 101. On an instance that customised problem states, drop that test and use `known_error` / the article.
 

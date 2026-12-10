@@ -45,6 +45,8 @@ updated: December 10, 2026
 
 # Problem management
 
+> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
+
 **TL;DR for models:** A **problem** (`problem`, extends `task`, prefix `PRB` by default) is the underlying cause of one or more **incidents**. An incident restores service; a problem finds and removes the cause. A **known error** is a problem whose cause (and usually a workaround) is known but which is not permanently fixed; in the current model it is documented as a **known error article** in the knowledge base (`kb_knowledge`, template table `kb_template_known_error_article`). Incidents point **to** the problem via `incident.problem_id`. Fixing changes point to it via `change_request.parent` (and legacy `problem.rfc`). CIs: `problem.cmdb_ci` (primary/causal) plus `task_ci` (affected CIs). Problem work items are `problem_task` (`problem_task.problem` → `problem`, documented in a property default). New-model `problem.state` values are 101–107 (New … Closed); legacy values are 1–4. Map by value, never by label.
 
 ## Problem vs incident vs known error

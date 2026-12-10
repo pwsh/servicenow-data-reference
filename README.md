@@ -61,13 +61,18 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 
 ## Confidence and provenance
 
-Column lists are built from **Brazil product documentation**, not from a live instance's dictionary. Every column carries a confidence level:
+Column lists were built from **Brazil product documentation**, then checked against the dictionary of a Brazil Patch 2 developer instance (`tools/export_instance.py` → `tools/merge_instance.py`). Every column carries a confidence level:
 
 | Confidence | Meaning |
 |---|---|
+| `instance` | Verified in `sys_dictionary` of a Brazil instance: name, type, reference target and label come from it. `doc_confidence` keeps the pre-check level |
 | `documented` | Named on a Brazil docs page (URL cited) |
 | `crosscheck` | Confirmed only by a third-party schema listing |
 | `inferred` | General platform knowledge. Verify before relying on it |
+
+Columns with any other level carry `NOT on base instance` in the table pages (`instance_status: "absent"` in `schema/`): docs or third-party names that a base instance lacks. They may come from a plugin. Tables with the same flag (Avi, NSX, A10 and a few other load-balancer classes, and `cmdb_ci_service_by_tags`) exist only after their plugin or Store app is installed. Renamed columns keep the docs name in `former_name`. Choice lists come from the instance's `sys_choice` (English label, plus `label_de` where German differs).
+
+**Known gap:** on a base Brazil instance `incident` has no `problem_id`, `rfc` or `caused_by` column. Queries 16–18 flag the steps that depend on them.
 
 Docs class pages often give column **labels** rather than names. Where a name was derived from a label, it is marked `name inferred`. The authoritative check is `sys_dictionary` on your instance; [concepts/dictionary-and-metadata-tables.md](concepts/dictionary-and-metadata-tables.md) shows how to query it.
 
@@ -81,6 +86,15 @@ python -I tools/fetch_docs.py toc platcap platadm ...   # tables of contents
 python -I tools/fetch_docs.py fetch sources/topic_list.txt
 # curate sources/tables/*.json  (format: tools/COLUMN_FORMAT.md)
 python -I tools/build.py                                # regenerate schema/, tables/, graph/, llms.txt
+python -I tools/check_queries.py                        # static check of queries/ against schema/
+```
+
+Validate against an instance (read-only REST, credentials from env vars `SN_INSTANCE`, `SN_USER`, `SN_PASSWORD`):
+
+```bash
+python -I tools/export_instance.py      # -> sources/instance/ (dictionary, labels, choices, row counts)
+python -I tools/compare_instance.py     # -> sources/instance/compare_report.md
+python -I tools/merge_instance.py       # updates sources/tables/*.json; review the git diff, then build
 ```
 
 For a new release, branch off, set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-run the fetch, and diff `sources/raw/`.

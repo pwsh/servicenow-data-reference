@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_solaris_server",
   "label": "Solaris Server",
-  "extends": "cmdb_ci_server",
+  "extends": "cmdb_ci_unix_server",
   "group": "cmdb-hardware",
   "description": "Physical server running Solaris.",
   "display_field": "name",

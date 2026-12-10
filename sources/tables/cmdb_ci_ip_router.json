@@ -26,7 +26,8 @@
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoNWRouteAndSwitch.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "instance_status": "absent"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "group": "journal",
   "description": "Metadata of a file attached to a record. File bytes are stored in chunks elsewhere (sys_attachment_doc).",
   "display_field": "file_name",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/platform-administration/set-global-text-search-properties.html"
   ],
@@ -27,19 +27,23 @@
       "type": "string",
       "reference": null,
       "description": "Table of the record the file is attached to.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "table_sys_id",
-      "label": "Table sys_id",
-      "type": "GUID",
+      "label": "Table sys ID",
+      "type": "char",
       "reference": null,
       "description": "sys_id of that record.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "file_name",
@@ -47,9 +51,11 @@
       "type": "string",
       "reference": null,
       "description": "Original name of the file.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "inferred"
     },
     {
       "name": "content_type",
@@ -57,19 +63,129 @@
       "type": "string",
       "reference": null,
       "description": "MIME type.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "inferred"
     },
     {
       "name": "size_bytes",
-      "label": "Size (bytes)",
-      "type": "integer",
+      "label": "Size bytes",
+      "type": "longint",
       "reference": null,
       "description": "File size in bytes.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "average_image_color",
+      "label": "Average image color",
+      "type": "color",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "chunk_size_bytes",
+      "label": "Chunk size bytes",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "compressed",
+      "label": "Compressed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "hash",
+      "label": "Hash",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 64
+    },
+    {
+      "name": "image_height",
+      "label": "Image height",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "image_width",
+      "label": "Image width",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "size_compressed",
+      "label": "Size compressed",
+      "type": "longint",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "pending",
+          "label": "Pending"
+        },
+        {
+          "value": "available",
+          "label": "Available"
+        },
+        {
+          "value": "not_available",
+          "label": "Not available"
+        },
+        {
+          "value": "available_conditionally",
+          "label": "Available Conditionally"
+        }
+      ]
     }
   ]
 }

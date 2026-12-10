@@ -12,9 +12,11 @@
       "type": "table_name",
       "reference": null,
       "description": "Table the choice list belongs to (a subclass may override its parent's list).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "element",
@@ -22,9 +24,11 @@
       "type": "string",
       "reference": null,
       "description": "Column name, e.g. install_status.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "value",
@@ -32,9 +36,11 @@
       "type": "string",
       "reference": null,
       "description": "Stored value (language-invariant; filter on this).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "label",
@@ -42,9 +48,11 @@
       "type": "string",
       "reference": null,
       "description": "Display label in the row's language.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "inferred"
     },
     {
       "name": "language",
@@ -52,9 +60,11 @@
       "type": "string",
       "reference": null,
       "description": "Language code, e.g. en, de.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "sequence",
@@ -62,9 +72,11 @@
       "type": "integer",
       "reference": null,
       "description": "Display order.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "inactive",
@@ -72,9 +84,11 @@
       "type": "boolean",
       "reference": null,
       "description": "Inactive choices should not be offered but may still appear in old data.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "dependent_value",
@@ -82,9 +96,33 @@
       "type": "string",
       "reference": null,
       "description": "For dependent choice lists, the controlling field's value.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 100,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "hint",
+      "label": "Hint",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "synonyms",
+      "label": "Synonyms",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4001
     }
   ],
   "notes": [
@@ -94,6 +132,6 @@
   "table": "sys_choice",
   "extends": null,
   "group": "platform",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "related_tables": []
 }

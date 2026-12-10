@@ -17,27 +17,42 @@
   "columns": [
     {
       "name": "data_dir",
-      "label": "Data directory",
+      "label": "Data Directory",
       "type": "string",
       "reference": null,
       "description": "Data directory from the process command line.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "postgres_conf",
-      "label": "Config file",
+      "label": "Config File",
       "type": "string",
       "reference": null,
       "description": "Path to postgresql.conf.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 8000,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "instance",
+      "label": "Instance Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

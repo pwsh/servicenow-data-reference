@@ -25,12 +25,12 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `parent` | Parent | reference | `cmdb_ci` | inferred (name inferred) | Parent CI of the relationship. |
-| `child` | Child | reference | `cmdb_ci` | inferred (name inferred) | Child CI of the relationship. |
-| `type` | Type | reference | `cmdb_rel_type` | inferred (name inferred) | Relationship type record. |
-| `connection_strength` | Connection strength | string |  | inferred (name inferred) | Strength of the connection (used in impact calculation). |
-| `percent_outage` | Percent outage | string |  | inferred (name inferred) | Share of outage propagated to the parent (used in impact calculation). |
-| `port` | Port | integer |  | inferred (name inferred) | Port used by the connection, when applicable. |
+| `parent` | Parent | reference | `cmdb_ci` | instance | Parent CI of the relationship. |
+| `child` | Child | reference | `cmdb_ci` | instance | Child CI of the relationship. |
+| `type` | Type | reference | `cmdb_rel_type` | instance | Relationship type record. |
+| `connection_strength` | Connection strength | string (choice) |  | instance | Strength of the connection (used in impact calculation). |
+| `percent_outage` | Percent outage | integer |  | instance | Share of outage propagated to the parent (used in impact calculation). |
+| `port` | Port | integer |  | instance | Port used by the connection, when applicable. |
 
 ## Inherited columns available on `cmdb_rel_ci`
 
@@ -47,6 +47,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_mod_count` | integer |  | `(system)` |
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
+
+### Choice values for `cmdb_rel_ci.connection_strength`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `always` | Always |
+| `cluster` | Cluster |
+| `infrequent` | Infrequent |
+| `occasional` | Occasional |
 
 ## Outgoing references from `cmdb_rel_ci` (resolve these to display values)
 
@@ -74,7 +85,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

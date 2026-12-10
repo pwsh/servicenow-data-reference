@@ -1,6 +1,6 @@
 {
   "table": "service_offering",
-  "label": "Service Offering",
+  "label": "Offering",
   "extends": "cmdb_ci_service",
   "group": "cmdb-service",
   "description": "A stratified option of a service (availability, geography, environment, pricing, support) that consumers actually pick. Covers both business service offerings and technology management offerings.",
@@ -16,7 +16,8 @@
     "Which kind it is depends on service_classification (Business Service vs Technical Service), not on the table.",
     "parent points at the service the offering belongs to (cmdb_ci_service, i.e. business or technical service). Parent field name is inferred.",
     "Business service offering 'Depends on::Used by' service instance; technology management offering 'Contains::Contained by' service instance or dynamic CI group.",
-    "Support group and change approval group come from inherited cmdb_ci columns (support_group -> sys_user_group, change_control -> sys_user_group). Catalog items link to one business service offering. Commitments and subscriptions are separate tables."
+    "Support group and change approval group come from inherited cmdb_ci columns (support_group -> sys_user_group, change_control -> sys_user_group). Catalog items link to one business service offering. Commitments and subscriptions are separate tables.",
+    "Instance check: label: The docs call this table \"Service Offering\"; the instance label is \"Offering\"."
   ],
   "related_tables": [
     {
@@ -37,12 +38,94 @@
       "type": "reference",
       "reference": "cmdb_ci_service",
       "description": "The service this offering belongs to.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/sell-consume-domain.html",
         "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/manage-tech-servs-domain.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "billing",
+      "label": "Billing",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "weekly",
+          "label": "Weekly"
+        },
+        {
+          "value": "yearly",
+          "label": "Yearly"
+        }
+      ]
+    },
+    {
+      "name": "contract",
+      "label": "Contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "price",
+      "label": "Price",
+      "type": "price",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20
+    },
+    {
+      "name": "technical_contact",
+      "label": "Technical contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

@@ -26,10 +26,11 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `cmdb_ci` | Configuration item | reference | `cmdb_ci_hardware` | documented | The hardware CI the serial belongs to. |
-| `serial_number` | Serial number | string |  | documented | The serial value. |
-| `serial_number_type` | Serial number type | string (choice) |  | documented | Kind of serial: system, uuid, chassis, bios, baseboard; SNMP discovery adds others such as cisco_stack, cisco_chassis, foundry, apc_pdu. |
-| `valid` | Valid | boolean |  | documented | Whether the serial is considered valid. |
+| `cmdb_ci` | Configuration Item | reference | `cmdb_ci` | instance | The hardware CI the serial belongs to. |
+| `serial_number` | Serial Number | string |  | instance | The serial value. |
+| `serial_number_type` | Serial Number Type | string (choice) |  | instance | Kind of serial: system, uuid, chassis, bios, baseboard; SNMP discovery adds others such as cisco_stack, cisco_chassis, foundry, apc_pdu. |
+| `valid` | Valid | boolean |  | instance | Whether the serial is considered valid. |
+| `absent` | Absent | boolean |  | instance |  |
 
 ## Inherited columns available on `cmdb_serial_number`
 
@@ -49,6 +50,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `cmdb_serial_number.serial_number_type`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
 | `system` | system |
@@ -61,7 +64,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
-| `cmdb_ci` | `cmdb_ci_hardware` | `cmdb_ci.name` |
+| `cmdb_ci` | `cmdb_ci` | `cmdb_ci.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Notes for models
@@ -73,7 +76,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

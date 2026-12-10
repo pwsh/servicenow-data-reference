@@ -28,7 +28,7 @@ uses:
   - problem.duplicate_of
   - problem.cmdb_ci
   - problem.rfc
-  - problem.known_error_article
+  - problem.primary_known_error_article
   - problem.cause_notes
   - problem.workaround
   - problem.fix_notes
@@ -111,7 +111,7 @@ rest_paths:
   - problem:rfc.state
   - problem:rfc.active
   - problem:rfc.closed_at
-  - problem:known_error_article.workflow_state
+  - problem:primary_known_error_article.workflow_state
   - incident:problem_id.number
   - incident:problem_id.active
   - change_request:parent.sys_class_name
@@ -130,6 +130,8 @@ rest_paths:
 
 # Problem → incidents, fixing changes, problem tasks, CIs and known error article
 
+> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
+
 **TL;DR for models:** Start from one problem (`number = PRB…`) or all open problems (`active = true`). A problem's links live in **different places and directions**:
 
 | Related object | Where the link is | Direction | Confidence |
@@ -141,7 +143,7 @@ rest_paths:
 | Primary CI | `problem.cmdb_ci` (inherited from `task`) | problem points at CI | documented |
 | Affected CIs | `task_ci.task` = problem, `task_ci.ci_item` → `cmdb_ci` | link table | `task_ci.task` inferred |
 | Impacted services | `task_cmdb_ci_service.task` = problem | link table | inferred |
-| Primary known error article | `problem.known_error_article` → `kb_knowledge` | problem points at article | documented (name inferred) |
+| Primary known error article | `problem.primary_known_error_article` → `kb_knowledge` | problem points at article | instance |
 | Other articles from the problem | `kb_knowledge.source` → `task` (= the problem) | article points at problem | documented |
 
 Every output keeps `task_sys_id` (the problem's sys_id) and `number`; rows that carry a CI also keep `ci_sys_id`. Labels: state (new model 101–107, legacy `problem_state`), resolution code, assignment group and its cost center, coordinator (`assigned_to`) and the other people stamps. Background: [concepts/problem-management.md](../concepts/problem-management.md), [tables/problem.md](../tables/problem.md), [concepts/task-ci-links.md](../concepts/task-ci-links.md).
@@ -174,12 +176,12 @@ number=PRB0040001
 All open problems: `active=true^ORDERBYnumber`.
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=number%3DPRB0040001&sysparm_fields=sys_id,number,short_description,state,problem_state,resolution_code,known_error,major_problem,priority,active,opened_at,resolved_at,closed_at,assignment_group,assignment_group.cost_center,assigned_to,opened_by,confirmed_by,fix_by,resolved_by,first_reported_by_task,first_reported_by_task.sys_class_name,duplicate_of,cmdb_ci,cmdb_ci.sys_class_name,rfc,rfc.state,rfc.active,rfc.closed_at,known_error_article,known_error_article.workflow_state,cause_notes,workaround,fix_notes,related_incidents&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
+GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=number%3DPRB0040001&sysparm_fields=sys_id,number,short_description,state,problem_state,resolution_code,known_error,major_problem,priority,active,opened_at,resolved_at,closed_at,assignment_group,assignment_group.cost_center,assigned_to,opened_by,confirmed_by,fix_by,resolved_by,first_reported_by_task,first_reported_by_task.sys_class_name,duplicate_of,cmdb_ci,cmdb_ci.sys_class_name,rfc,rfc.state,rfc.active,rfc.closed_at,primary_known_error_article,primary_known_error_article.workflow_state,cause_notes,workaround,fix_notes,related_incidents&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
 ```
 
 - `state.display_value` is the label (new or legacy list, whichever the instance has). If both `state` and `problem_state` have values, show both and say which model the instance uses.
 - `rfc.display_value` is the change number; `rfc.value` the change sys_id.
-- `known_error_article.display_value` is the article number (display field of `kb_knowledge` is `number`, inferred).
+- `primary_known_error_article.display_value` is the article number (display field of `kb_knowledge` is `display_number`, verified on the instance; it usually shows the number plus version, e.g. `KB0010001 v2.0`).
 - Notes presence: `cause_notes`, `workaround`, `fix_notes` come back as full text. Compute `has_cause_notes` etc. client-side (non-empty). To filter instead: `cause_notesISNOTEMPTY`.
 - `related_incidents` is a stored count (inferred) and may be stale. Count from step 2.
 
@@ -245,7 +247,7 @@ All open problems: `task.sys_class_name=problem^task.active=true`. Output rows: 
 
 ### Step 6, known error and other articles
 
-The primary article is step 1 `known_error_article`. Every article created from the problem (including older versions and non-known-error articles):
+The primary article is step 1 `primary_known_error_article`. Every article created from the problem (including older versions and non-known-error articles):
 
 ```http
 GET https://<instance>.service-now.com/api/now/table/kb_knowledge?sysparm_query=source%3D<prb>%5EORDERBYDESCsys_created_on&sysparm_fields=sys_id,number,short_description,workflow_state,kb_knowledge_base,valid_to,sys_class_name,source&sysparm_display_value=all&sysparm_exclude_reference_link=true
@@ -271,7 +273,7 @@ View `u_problem_incident_v`: one row per problem × related incident; problems w
 | 200 | `incident` | `inc` | `inc_problem_id=prb_sys_id` | true |
 | 300 | `cmdb_ci` | `ci` | `ci_sys_id=prb_cmdb_ci` | true |
 | 400 | `change_request` | `chg` | `chg_sys_id=prb_rfc` | true |
-| 500 | `kb_knowledge` | `kb` | `kb_sys_id=prb_known_error_article` | true |
+| 500 | `kb_knowledge` | `kb` | `kb_sys_id=prb_primary_known_error_article` | true |
 | 600 | `sys_user_group` | `ag` | `ag_sys_id=prb_assignment_group` | true |
 | 700 | `sys_user` | `asg` | `asg_sys_id=prb_assigned_to` | true |
 
@@ -345,10 +347,10 @@ related AS (
          ts.sys_id, NULL, NULL, NULL, NULL, NULL, ts.cmdb_ci_service
   FROM task_cmdb_ci_service ts JOIN prb p ON p.sys_id = ts.task
   UNION ALL
-  -- primary known error article (problem.known_error_article)
-  SELECT p.sys_id, 'kb_article', 'problem.known_error_article', 'kb_knowledge', 'workflow_state',
+  -- primary known error article (problem.primary_known_error_article)
+  SELECT p.sys_id, 'kb_article', 'problem.primary_known_error_article', 'kb_knowledge', 'workflow_state',
          kb.sys_id, kb.number, kb.workflow_state, NULL, kb.sys_created_on, NULL, NULL
-  FROM prb p JOIN kb_knowledge kb ON kb.sys_id = p.known_error_article
+  FROM prb p JOIN kb_knowledge kb ON kb.sys_id = p.primary_known_error_article
   UNION ALL
   -- any article created from the problem (kb_knowledge.source)
   SELECT kb.source, 'kb_article', 'kb_knowledge.source', 'kb_knowledge', 'workflow_state',
@@ -459,7 +461,7 @@ LEFT JOIN sys_user fxb         ON fxb.sys_id = p.fix_by
 LEFT JOIN sys_user rsv         ON rsv.sys_id = p.resolved_by
 LEFT JOIN cmdb_ci ci           ON ci.sys_id  = p.cmdb_ci
 LEFT JOIN change_request rfc   ON rfc.sys_id = p.rfc
-LEFT JOIN kb_knowledge kb      ON kb.sys_id  = p.known_error_article
+LEFT JOIN kb_knowledge kb      ON kb.sys_id  = p.primary_known_error_article
 LEFT JOIN choice_en pst        ON pst.name = 'problem' AND pst.element = 'state'
                               AND pst.value = CAST(p.state AS VARCHAR(40))
 LEFT JOIN choice_en pst_task   ON pst_task.name = 'task' AND pst_task.element = 'state'

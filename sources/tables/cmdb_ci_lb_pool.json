@@ -39,15 +39,17 @@
       "label": "Load balancer",
       "type": "reference",
       "choice": false,
-      "reference": "cmdb_ci_lb",
+      "reference": "cmdb_ci",
       "description": "Load balancer device this record belongs to.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_LoadBalancerFields.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html",
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/haproxy-lb-discovery-pattern.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 32,
+      "doc_confidence": "documented"
     },
     {
       "name": "load_balancing_method",
@@ -56,7 +58,7 @@
       "choice": true,
       "reference": null,
       "description": "Algorithm, e.g. round robin or least connections.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerF5BIGIP.html",
@@ -64,7 +66,119 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/haproxy-lb-discovery-pattern.html",
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "bybusyness",
+          "label": "Pending Request Counting"
+        },
+        {
+          "value": "byrequests",
+          "label": "Request Counting"
+        },
+        {
+          "value": "bytraffic",
+          "label": "Weighted Traffic Counting"
+        },
+        {
+          "value": "dynamic-ratio-member",
+          "label": "Dynamic Ratio: Member"
+        },
+        {
+          "value": "dynamic-ratio-node",
+          "label": "Dynamic Ratio: Node"
+        },
+        {
+          "value": "fastest-application",
+          "label": "Fastest: Application"
+        },
+        {
+          "value": "fastest-node",
+          "label": "Fastest: Node"
+        },
+        {
+          "value": "ip-hash",
+          "label": "IP Hash"
+        },
+        {
+          "value": "l3-address",
+          "label": "L3 Address"
+        },
+        {
+          "value": "least-connections",
+          "label": "Least Connections"
+        },
+        {
+          "value": "least-connections-member",
+          "label": "Least Connections: Member"
+        },
+        {
+          "value": "least-connections-node",
+          "label": "Least Connections: Node"
+        },
+        {
+          "value": "least-sessions",
+          "label": "Least Sessions"
+        },
+        {
+          "value": "observed-member",
+          "label": "Observed: Member"
+        },
+        {
+          "value": "observed-node",
+          "label": "Observed: Node"
+        },
+        {
+          "value": "predictive-member",
+          "label": "Predictive: Member"
+        },
+        {
+          "value": "predictive-node",
+          "label": "Predictive: Node"
+        },
+        {
+          "value": "ratio-member",
+          "label": "Ratio: Member"
+        },
+        {
+          "value": "ratio-node",
+          "label": "Ratio: Node"
+        },
+        {
+          "value": "ratio-session",
+          "label": "Ratio: Session"
+        },
+        {
+          "value": "round-robin",
+          "label": "Round Robin"
+        },
+        {
+          "value": "source",
+          "label": "Source"
+        },
+        {
+          "value": "static-rr",
+          "label": "Satic Round Robin"
+        },
+        {
+          "value": "uri",
+          "label": "URI"
+        },
+        {
+          "value": "url-param",
+          "label": "URL Parameter"
+        },
+        {
+          "value": "weighted-least-connections-member",
+          "label": "Weighted Least Connections: Member"
+        },
+        {
+          "value": "weighted-least-connections-node",
+          "label": "Weighted Least Connections: Node"
+        }
+      ]
     },
     {
       "name": "index",
@@ -77,20 +191,23 @@
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/alteon-load-balancer-discovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "instance_status": "absent"
     },
     {
       "name": "server_id",
-      "label": "Server ID",
+      "label": "Server Id",
       "type": "string",
       "choice": false,
       "reference": null,
       "description": "Unique pool id (Avi).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 100,
+      "doc_confidence": "documented"
     },
     {
       "name": "object_id",
@@ -99,13 +216,37 @@
       "choice": false,
       "reference": null,
       "description": "Platform-assigned unique id (cloud/NSX/Avi patterns).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-service-pattern.html",
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 512,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "pool_status",
+      "label": "Pool Status",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "service",
+      "label": "Service",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_lb_service",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

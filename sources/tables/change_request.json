@@ -5,7 +5,7 @@
   "group": "task",
   "description": "A request to add, modify or remove something in the environment, typed normal/standard/emergency and driven by the change state model.",
   "display_field": "number",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html",
     "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html",
@@ -56,25 +56,31 @@
       "reference": null,
       "choices": [
         {
-          "value": "normal",
-          "label": "Normal"
-        },
-        {
           "value": "standard",
           "label": "Standard"
         },
         {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
           "value": "emergency",
           "label": "Emergency"
+        },
+        {
+          "value": "model",
+          "label": "Model"
         }
       ],
       "description": "Change type: normal, standard or emergency; sets the state path and approvals. Changeable only in New with no approvals. Stored values assumed lower-case; docs give only the names.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html",
         "https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "state",
@@ -117,38 +123,44 @@
         }
       ],
       "description": "Overrides task.state with the change state model; active states are negative. Normal uses all; Standard goes New -> Scheduled; Emergency goes to Authorize. Cancel is disabled in Review.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/c_ChangeStateModel.html",
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "phase",
       "label": "Phase",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "Process phase of the change.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "phase_state",
       "label": "Phase state",
       "type": "string",
-      "choice": false,
+      "choice": true,
       "reference": null,
       "description": "State within the phase.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "risk",
@@ -157,13 +169,29 @@
       "choice": true,
       "reference": null,
       "description": "Risk level, set manually or by the risk calculator (highest engine result wins). Integer values not in sources.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "2",
+          "label": "High"
+        },
+        {
+          "value": "3",
+          "label": "Moderate"
+        },
+        {
+          "value": "4",
+          "label": "Low"
+        }
+      ]
     },
     {
       "name": "category",
@@ -172,12 +200,52 @@
       "choice": true,
       "reference": null,
       "description": "Change category.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "Hardware",
+          "label": "Hardware"
+        },
+        {
+          "value": "Software",
+          "label": "Software"
+        },
+        {
+          "value": "Service",
+          "label": "Service"
+        },
+        {
+          "value": "System Software",
+          "label": "System Software"
+        },
+        {
+          "value": "Applications Software",
+          "label": "Applications Software"
+        },
+        {
+          "value": "Network",
+          "label": "Network"
+        },
+        {
+          "value": "Telecom",
+          "label": "Telecom"
+        },
+        {
+          "value": "Documentation",
+          "label": "Documentation"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ]
     },
     {
       "name": "start_date",
@@ -186,13 +254,15 @@
       "choice": false,
       "reference": null,
       "description": "Planned start of the change window.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html",
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "end_date",
@@ -201,13 +271,15 @@
       "choice": false,
       "reference": null,
       "description": "Planned end of the change window.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/create-a-change-task.html",
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "requested_by",
@@ -216,12 +288,14 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User requesting the change.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "requested_by_date",
@@ -230,11 +304,13 @@
       "choice": false,
       "reference": null,
       "description": "Date by which the change is requested.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "reason",
@@ -243,96 +319,156 @@
       "choice": true,
       "reference": null,
       "description": "Reason for the change.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "Problem resolution",
+          "label": "Problem resolution"
+        },
+        {
+          "value": "User requested",
+          "label": "User requested"
+        },
+        {
+          "value": "New or removed CI",
+          "label": "New or removed CI"
+        },
+        {
+          "value": "Hardware upgrade",
+          "label": "Hardware upgrade"
+        },
+        {
+          "value": "Software upgrade",
+          "label": "Software upgrade"
+        },
+        {
+          "value": "Network requirements",
+          "label": "Network requirements"
+        },
+        {
+          "value": "Business requirements",
+          "label": "Business requirements"
+        },
+        {
+          "value": "Legislation",
+          "label": "Legislation"
+        },
+        {
+          "value": "Location changed",
+          "label": "Location changed"
+        },
+        {
+          "value": "Product or service changed",
+          "label": "Product or service changed"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ]
     },
     {
       "name": "justification",
       "label": "Justification",
-      "type": "html",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Why the change is needed (shown to approvers).",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "implementation_plan",
       "label": "Implementation plan",
-      "type": "html",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Steps to implement.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "backout_plan",
       "label": "Backout plan",
-      "type": "html",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "How to roll back.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "test_plan",
       "label": "Test plan",
-      "type": "html",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "How the change is verified.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "change_plan",
       "label": "Change plan",
-      "type": "html",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Overall change plan.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/r_ChangeManagementProperties.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "risk_impact_analysis",
       "label": "Risk and impact analysis",
-      "type": "html",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Free-text risk/impact analysis.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "conflict_status",
@@ -341,11 +477,27 @@
       "choice": true,
       "reference": null,
       "description": "Result of conflict detection.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "Not Run",
+          "label": "Not Run"
+        },
+        {
+          "value": "Conflict",
+          "label": "Conflict"
+        },
+        {
+          "value": "No Conflict",
+          "label": "No Conflict"
+        }
+      ]
     },
     {
       "name": "conflict_last_run",
@@ -354,11 +506,13 @@
       "choice": false,
       "reference": null,
       "description": "When conflict detection last ran.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "on_hold",
@@ -367,11 +521,13 @@
       "choice": false,
       "reference": null,
       "description": "Whether the change is on hold.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "on_hold_reason",
@@ -380,11 +536,13 @@
       "choice": false,
       "reference": null,
       "description": "Reason for the hold.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "close_code",
@@ -393,12 +551,28 @@
       "choice": true,
       "reference": null,
       "description": "Closure outcome chosen when closing; choices not in sources.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/change-management/t_ProcessAChangeRequest.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "successful",
+          "label": "Successful"
+        },
+        {
+          "value": "successful_issues",
+          "label": "Successful with issues"
+        },
+        {
+          "value": "unsuccessful",
+          "label": "Unsuccessful"
+        }
+      ]
     },
     {
       "name": "cab_date",
@@ -407,11 +581,13 @@
       "choice": false,
       "reference": null,
       "description": "Date of the CAB meeting for this change.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "inactive": true,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "cab_recommendation",
@@ -420,24 +596,38 @@
       "choice": false,
       "reference": null,
       "description": "CAB's recommendation.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "review_status",
       "label": "Review status",
-      "type": "string",
+      "type": "integer",
       "choice": true,
       "reference": null,
       "description": "Post-implementation review status.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Success"
+        },
+        {
+          "value": "2",
+          "label": "Fail"
+        }
+      ]
     },
     {
       "name": "review_date",
@@ -446,11 +636,13 @@
       "choice": false,
       "reference": null,
       "description": "Date of review.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "review_comments",
@@ -459,11 +651,13 @@
       "choice": false,
       "reference": null,
       "description": "Review comments.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "scope",
@@ -472,11 +666,35 @@
       "choice": true,
       "reference": null,
       "description": "Size/scope of the change.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Massive"
+        },
+        {
+          "value": "2",
+          "label": "Large"
+        },
+        {
+          "value": "3",
+          "label": "Medium"
+        },
+        {
+          "value": "4",
+          "label": "Small"
+        },
+        {
+          "value": "5",
+          "label": "Tiny"
+        }
+      ]
     },
     {
       "name": "production_system",
@@ -485,11 +703,13 @@
       "choice": false,
       "reference": null,
       "description": "Whether production systems are affected.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "outside_maintenance_schedule",
@@ -498,35 +718,41 @@
       "choice": false,
       "reference": null,
       "description": "True when the planned window falls outside the CI maintenance schedule.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 40,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "std_change_producer_version",
-      "label": "Standard change producer version",
+      "label": "Standard Change Template version",
       "type": "reference",
       "choice": false,
       "reference": "std_change_producer_version",
       "description": "Standard change template version used to create the change.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://cdn.cdata.com/help/BNN/cis/pg_table-changerequest.htm"
       ],
-      "name_basis": "crosscheck"
+      "name_basis": "crosscheck",
+      "max_length": 32,
+      "doc_confidence": "crosscheck"
     },
     {
       "name": "chg_model",
-      "label": "Change model",
+      "label": "Model",
       "type": "reference",
       "choice": false,
       "reference": "chg_model",
       "description": "Change model governing states and approvals. Docs describe change models; the column name is not confirmed.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "cab_required",
@@ -535,9 +761,121 @@
       "choice": false,
       "reference": null,
       "description": "Whether CAB approval is needed. Docs say CAB is required by type; the column is not confirmed.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "cab_date_time",
+      "label": "CAB date/time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "cab_delegate",
+      "label": "CAB delegate",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "change_manager",
+      "label": "Change manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "chg_model_template",
+      "label": "Change Model Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "chg_template",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "copied_from",
+      "label": "Copied from",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "exclude_from_conflict_detection",
+      "label": "Exclude from conflict detection",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "on_hold_task",
+      "label": "On Hold Change Tasks",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "change_task",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "risk_and_compliance_attributes",
+      "label": "Risk and compliance attributes",
+      "type": "dynamic_attribute_store",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 5000
+    },
+    {
+      "name": "risk_and_compliance_category",
+      "label": "Risk and compliance category",
+      "type": "reference",
+      "choice": false,
+      "reference": "dynamic_category",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 222
+    },
+    {
+      "name": "unauthorized",
+      "label": "Unauthorized",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

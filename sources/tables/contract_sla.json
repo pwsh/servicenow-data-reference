@@ -1,11 +1,11 @@
 {
   "table": "contract_sla",
   "label": "SLA Definition",
-  "extends": null,
+  "extends": "sys_metadata",
   "group": "task",
   "description": "Definition of an SLA: the target duration and the conditions that start, pause, stop and cancel it on a table of tasks.",
   "display_field": "name",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html",
     "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_SLATransitions.html"
@@ -27,13 +27,15 @@
     {
       "name": "name",
       "label": "Name",
-      "type": "string",
+      "type": "translated_text",
       "choice": false,
       "reference": null,
       "description": "SLA name.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "collection",
@@ -42,9 +44,11 @@
       "choice": false,
       "reference": null,
       "description": "Task table the SLA applies to.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "duration",
@@ -53,20 +57,24 @@
       "choice": false,
       "reference": null,
       "description": "Target duration.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
     },
     {
       "name": "schedule",
       "label": "Schedule",
       "type": "reference",
-      "choice": false,
+      "choice": true,
       "reference": "cmn_schedule",
       "description": "Business schedule for the timer.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "start_condition",
@@ -75,9 +83,11 @@
       "choice": false,
       "reference": null,
       "description": "Attach when these match.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 1000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "pause_condition",
@@ -86,9 +96,11 @@
       "choice": false,
       "reference": null,
       "description": "Pause the timer while these match.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 1000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "stop_condition",
@@ -97,9 +109,11 @@
       "choice": false,
       "reference": null,
       "description": "Complete the SLA when these match.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 1000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "cancel_condition",
@@ -108,9 +122,374 @@
       "choice": false,
       "reference": null,
       "description": "Cancel the SLA when these match.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 1000,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "condition_class",
+      "label": "Condition type",
+      "type": "reference",
+      "choice": true,
+      "reference": "sla_condition_class",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "duration_type",
+      "label": "Duration type",
+      "type": "reference",
+      "choice": true,
+      "reference": "cmn_relative_duration",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "choices": [
+        {
+          "value": "NULL_OVERRIDE",
+          "label": "User specified duration"
+        }
+      ]
+    },
+    {
+      "name": "enable_logging",
+      "label": "Enable logging",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "flow",
+      "label": "Flow",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_hub_flow",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "relative_duration_works_on",
+      "label": "Relative duration works on",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "Task record",
+          "label": "Task record"
+        },
+        {
+          "value": "SLA record",
+          "label": "SLA record"
+        }
+      ]
+    },
+    {
+      "name": "reset_action",
+      "label": "Reset action",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "cancel",
+          "label": "Cancel existing Task SLA"
+        },
+        {
+          "value": "complete",
+          "label": "Complete existing Task SLA"
+        }
+      ]
+    },
+    {
+      "name": "reset_condition",
+      "label": "Reset condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "resume_condition",
+      "label": "Resume condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "retroactive",
+      "label": "Retroactive start",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "retroactive_pause",
+      "label": "Retroactive pause",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "schedule_source",
+      "label": "Schedule source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "no_schedule",
+          "label": "No schedule"
+        },
+        {
+          "value": "sla_definition",
+          "label": "SLA definition"
+        },
+        {
+          "value": "task_field",
+          "label": "Task field"
+        }
+      ]
+    },
+    {
+      "name": "schedule_source_field",
+      "label": "Schedule source field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "set_start_to",
+      "label": "Set start to",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "sys_overrides",
+      "label": "Overrides",
+      "type": "reference",
+      "choice": false,
+      "reference": "contract_sla",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "target",
+      "label": "Target",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "response",
+          "label": "Response"
+        },
+        {
+          "value": "resolution",
+          "label": "Resolution"
+        }
+      ]
+    },
+    {
+      "name": "timezone",
+      "label": "Timezone",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "timezone_source",
+      "label": "Timezone source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "task.caller_id.time_zone",
+          "label": "The caller's time zone"
+        },
+        {
+          "value": "sla.timezone",
+          "label": "The SLA definition's time zone"
+        },
+        {
+          "value": "task.cmdb_ci.location.time_zone",
+          "label": "The CI's location's time zone"
+        },
+        {
+          "value": "task.location.time_zone",
+          "label": "The task's location's time zone"
+        },
+        {
+          "value": "task.caller_id.location.time_zone",
+          "label": "The caller's location's time zone"
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "SLA",
+          "label": "SLA"
+        },
+        {
+          "value": "OLA",
+          "label": "OLA"
+        },
+        {
+          "value": "Underpinning contract",
+          "label": "Underpinning contract"
+        }
+      ]
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "when_to_cancel",
+      "label": "When to cancel",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "no_match",
+          "label": "Start conditions are not met"
+        },
+        {
+          "value": "on_condition",
+          "label": "Cancel conditions are met"
+        },
+        {
+          "value": "never",
+          "label": "Never"
+        }
+      ]
+    },
+    {
+      "name": "when_to_resume",
+      "label": "When to resume",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "no_match",
+          "label": "Pause conditions are not met"
+        },
+        {
+          "value": "on_condition",
+          "label": "Resume conditions are met"
+        }
+      ]
+    },
+    {
+      "name": "workflow",
+      "label": "Workflow",
+      "type": "reference",
+      "choice": false,
+      "reference": "wf_workflow",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

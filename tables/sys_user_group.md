@@ -27,19 +27,20 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `name` | Name | string |  | documented | Group name; display value. |
-| `manager` | Manager | reference | `sys_user` | documented | Group manager or lead. |
-| `parent` | Parent | reference | `sys_user_group` | documented | Parent group; the child inherits the parent roles. |
-| `type` | Type | glide_list | `sys_user_group_type` | documented | Categories of the group (base values catalog, itil, survey). Multi-valued. |
-| `email` | Group email | email |  | documented | Distribution list or contact address. |
-| `active` | Active | boolean |  | documented | Whether the group is in use. |
-| `description` | Description | string |  | documented | Free-text description. |
-| `exclude_manager` | Exclude manager | boolean |  | documented | If true the manager does not receive the group email notifications. |
-| `include_members` | Include members | boolean |  | documented | If true members each receive mail sent to the group email. |
-| `cost_center` | Cost center | reference | `cmn_cost_center` | crosscheck | Cost center associated with the group. |
-| `default_assignee` | Default assignee | reference | `sys_user` | crosscheck | Person work defaults to when routed to the group. |
-| `roles` | Roles | string |  | crosscheck | Denormalised list of role names; use sys_group_has_role for queries. |
-| `source` | Source | string |  | crosscheck | Origin marker such as a directory sync. |
+| `name` | Name | string |  | instance | Group name; display value. |
+| `manager` | Manager | reference | `sys_user` | instance | Group manager or lead. |
+| `parent` | Parent | reference | `sys_user_group` | instance | Parent group; the child inherits the parent roles. |
+| `type` | Type | glide_list | `sys_user_group_type` | instance | Categories of the group (base values catalog, itil, survey). Multi-valued. |
+| `email` | Group email | email |  | instance | Distribution list or contact address. |
+| `active` | Active | boolean |  | instance | Whether the group is in use. |
+| `description` | Description | string |  | instance | Free-text description. |
+| `exclude_manager` | Exclude manager | boolean |  | instance | If true the manager does not receive the group email notifications. |
+| `include_members` | Include members | boolean |  | instance | If true members each receive mail sent to the group email. |
+| `cost_center` | Cost center | reference | `cmn_cost_center` | instance | Cost center associated with the group. |
+| `default_assignee` | Default assignee | reference | `sys_user` | instance | Person work defaults to when routed to the group. |
+| `roles` | Roles | user_roles |  | instance | Denormalised list of role names; use sys_group_has_role for queries. |
+| `source` | Source | string |  | instance | Origin marker such as a directory sync. |
+| `parent_hp1` | Parent HP1 | record_hierarchy_path |  | instance |  |
 
 ## Inherited columns available on `sys_user_group`
 
@@ -75,12 +76,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `alm_asset` | `support_group` | `sys_user_group` |
 | `cmdb_ci` | `assignment_group` | `sys_user_group` |
 | `cmdb_ci` | `change_control` | `sys_user_group` |
+| `cmdb_ci` | `managed_by_group` | `sys_user_group` |
 | `cmdb_ci` | `support_group` | `sys_user_group` |
+| `cmdb_ci_service` | `user_group` | `sys_user_group` |
+| `cmn_location` | `managed_by_group` | `sys_user_group` |
+| `kb_knowledge` | `ownership_group` | `sys_user_group` |
 | `sc_cat_item` | `group` | `sys_user_group` |
+| `sys_group_has_role` | `granted_by` | `sys_user_group` |
 | `sys_group_has_role` | `group` | `sys_user_group` |
 | `sys_user_grmember` | `group` | `sys_user_group` |
 | `sys_user_group` | `parent` | `sys_user_group` |
-| `sysapproval_approver` | `group` | `sys_user_group` |
+| `sys_user_has_role` | `granted_by` | `sys_user_group` |
 | `task` | `assignment_group` | `sys_user_group` |
 | `task` | `group_list` | `sys_user_group` |
 
@@ -101,7 +107,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

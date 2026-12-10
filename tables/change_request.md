@@ -23,46 +23,56 @@ sources:
 
 - Table name: `change_request`  |  Label: Change Request  |  Release: Brazil
 - Class chain: `change_request` → `task`
-- Display field: `number` (reference fields pointing here show this value) — inferred
+- Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `change_request`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `type` | Type | string (choice) |  | documented | Change type: normal, standard or emergency; sets the state path and approvals. Changeable only in New with no approvals. Stored values assumed lower-case; docs give only the names. |
-| `state` | State | integer (choice) |  | documented | Overrides task.state with the change state model; active states are negative. Normal uses all; Standard goes New -> Scheduled; Emergency goes to Authorize. Cancel is disabled in Review. |
-| `phase` | Phase | string |  | crosscheck | Process phase of the change. |
-| `phase_state` | Phase state | string |  | crosscheck | State within the phase. |
-| `risk` | Risk | integer (choice) |  | crosscheck | Risk level, set manually or by the risk calculator (highest engine result wins). Integer values not in sources. |
-| `category` | Category | string (choice) |  | crosscheck | Change category. |
-| `start_date` | Planned start date | glide_date_time |  | crosscheck | Planned start of the change window. |
-| `end_date` | Planned end date | glide_date_time |  | crosscheck | Planned end of the change window. |
-| `requested_by` | Requested by | reference | `sys_user` | crosscheck | User requesting the change. |
-| `requested_by_date` | Requested by date | glide_date_time |  | crosscheck | Date by which the change is requested. |
-| `reason` | Reason | string (choice) |  | crosscheck | Reason for the change. |
-| `justification` | Justification | html |  | crosscheck | Why the change is needed (shown to approvers). |
-| `implementation_plan` | Implementation plan | html |  | crosscheck | Steps to implement. |
-| `backout_plan` | Backout plan | html |  | crosscheck | How to roll back. |
-| `test_plan` | Test plan | html |  | crosscheck | How the change is verified. |
-| `change_plan` | Change plan | html |  | crosscheck | Overall change plan. |
-| `risk_impact_analysis` | Risk and impact analysis | html |  | crosscheck | Free-text risk/impact analysis. |
-| `conflict_status` | Conflict status | string (choice) |  | crosscheck | Result of conflict detection. |
-| `conflict_last_run` | Conflict last run | glide_date_time |  | crosscheck | When conflict detection last ran. |
-| `on_hold` | On hold | boolean |  | crosscheck | Whether the change is on hold. |
-| `on_hold_reason` | On hold reason | string |  | crosscheck | Reason for the hold. |
-| `close_code` | Close code | string (choice) |  | crosscheck | Closure outcome chosen when closing; choices not in sources. |
-| `cab_date` | CAB date | glide_date_time |  | crosscheck | Date of the CAB meeting for this change. |
-| `cab_recommendation` | CAB recommendation | string |  | crosscheck | CAB's recommendation. |
-| `review_status` | Review status | string (choice) |  | crosscheck | Post-implementation review status. |
-| `review_date` | Review date | glide_date |  | crosscheck | Date of review. |
-| `review_comments` | Review comments | string |  | crosscheck | Review comments. |
-| `scope` | Scope | integer (choice) |  | crosscheck | Size/scope of the change. |
-| `production_system` | Production system | boolean |  | crosscheck | Whether production systems are affected. |
-| `outside_maintenance_schedule` | Outside maintenance schedule | boolean |  | crosscheck | True when the planned window falls outside the CI maintenance schedule. |
-| `std_change_producer_version` | Standard change producer version | reference | `std_change_producer_version` | crosscheck | Standard change template version used to create the change. |
-| `chg_model` | Change model | reference | `chg_model` | inferred (name inferred) | Change model governing states and approvals. Docs describe change models; the column name is not confirmed. |
-| `cab_required` | CAB required | boolean |  | inferred (name inferred) | Whether CAB approval is needed. Docs say CAB is required by type; the column is not confirmed. |
+| `type` | Type | string (choice) |  | instance | Change type: normal, standard or emergency; sets the state path and approvals. Changeable only in New with no approvals. Stored values assumed lower-case; docs give only the names. |
+| `state` | State | integer (choice) |  | instance | Overrides task.state with the change state model; active states are negative. Normal uses all; Standard goes New -> Scheduled; Emergency goes to Authorize. Cancel is disabled in Review. |
+| `phase` | Phase | string (choice) |  | instance | Process phase of the change. |
+| `phase_state` | Phase state | string (choice) |  | instance | State within the phase. |
+| `risk` | Risk | integer (choice) |  | instance | Risk level, set manually or by the risk calculator (highest engine result wins). Integer values not in sources. |
+| `category` | Category | string (choice) |  | instance | Change category. |
+| `start_date` | Planned start date | glide_date_time |  | instance | Planned start of the change window. |
+| `end_date` | Planned end date | glide_date_time |  | instance | Planned end of the change window. |
+| `requested_by` | Requested by | reference | `sys_user` | instance | User requesting the change. |
+| `requested_by_date` | Requested by date | glide_date_time |  | instance | Date by which the change is requested. |
+| `reason` | Reason | string (choice) |  | instance | Reason for the change. |
+| `justification` | Justification | string |  | instance | Why the change is needed (shown to approvers). |
+| `implementation_plan` | Implementation plan | string |  | instance | Steps to implement. |
+| `backout_plan` | Backout plan | string |  | instance | How to roll back. |
+| `test_plan` | Test plan | string |  | instance | How the change is verified. |
+| `change_plan` | Change plan | string |  | instance | Overall change plan. |
+| `risk_impact_analysis` | Risk and impact analysis | string |  | instance | Free-text risk/impact analysis. |
+| `conflict_status` | Conflict status | string (choice) |  | instance | Result of conflict detection. |
+| `conflict_last_run` | Conflict last run | glide_date_time |  | instance | When conflict detection last ran. |
+| `on_hold` | On hold | boolean |  | instance | Whether the change is on hold. |
+| `on_hold_reason` | On hold reason | string |  | instance | Reason for the hold. |
+| `close_code` | Close code | string (choice) |  | instance | Closure outcome chosen when closing; choices not in sources. |
+| `cab_date` | CAB date | glide_date_time |  | instance, inactive | Date of the CAB meeting for this change. |
+| `cab_recommendation` | CAB recommendation | string |  | instance | CAB's recommendation. |
+| `review_status` | Review status | integer (choice) |  | instance | Post-implementation review status. |
+| `review_date` | Review date | glide_date |  | instance | Date of review. |
+| `review_comments` | Review comments | string |  | instance | Review comments. |
+| `scope` | Scope | integer (choice) |  | instance | Size/scope of the change. |
+| `production_system` | Production system | boolean |  | instance | Whether production systems are affected. |
+| `outside_maintenance_schedule` | Outside maintenance schedule | boolean |  | instance | True when the planned window falls outside the CI maintenance schedule. |
+| `std_change_producer_version` | Standard Change Template version | reference | `std_change_producer_version` | instance | Standard change template version used to create the change. |
+| `chg_model` | Model | reference | `chg_model` | instance | Change model governing states and approvals. Docs describe change models; the column name is not confirmed. |
+| `cab_required` | CAB required | boolean |  | instance | Whether CAB approval is needed. Docs say CAB is required by type; the column is not confirmed. |
+| `cab_date_time` | CAB date/time | glide_date_time |  | instance |  |
+| `cab_delegate` | CAB delegate | reference | `sys_user` | instance |  |
+| `change_manager` | Change manager | reference | `sys_user` | instance |  |
+| `chg_model_template` | Change Model Template | reference | `chg_template` | instance |  |
+| `copied_from` | Copied from | reference | `change_request` | instance |  |
+| `exclude_from_conflict_detection` | Exclude from conflict detection | boolean |  | instance |  |
+| `on_hold_task` | On Hold Change Tasks | glide_list | `change_task` | instance |  |
+| `risk_and_compliance_attributes` | Risk and compliance attributes | dynamic_attribute_store |  | instance |  |
+| `risk_and_compliance_category` | Risk and compliance category | reference | `dynamic_category` | instance |  |
+| `unauthorized` | Unauthorized | boolean |  | instance |  |
 
 ## Inherited columns available on `change_request`
 
@@ -102,7 +112,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `work_start` | glide_date_time |  | `task` |
 | `work_end` | glide_date_time |  | `task` |
 | `follow_up` | glide_date_time |  | `task` |
-| `sla_due` | glide_date_time |  | `task` |
+| `sla_due` | due_date |  | `task` |
 | `made_sla` | boolean |  | `task` |
 | `escalation` | integer |  | `task` |
 | `time_worked` | timer |  | `task` |
@@ -120,11 +130,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | `order` | integer |  | `task` |
 | `delivery_plan` | reference | `sc_cat_item_delivery_plan` | `task` |
 | `delivery_task` | reference | `sc_cat_item_delivery_task` | `task` |
-| `activity_due` | glide_date_time |  | `task` |
+| `activity_due` | due_date |  | `task` |
 | `approval_set` | glide_date_time |  | `task` |
-| `user_input` | string |  | `task` |
+| `user_input` | user_input |  | `task` |
 | `wf_activity` | reference | `wf_activity` | `task` |
 | `rejection_goto` | reference | `task` | `task` |
+| `route_reason` | integer |  | `task` |
+| `contract` | reference | `ast_contract` | `task` |
+| `task_effective_number` | string |  | `task` |
+| `universal_request` | reference | `task` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -137,13 +151,18 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `change_request.type`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
-| `normal` | Normal |
 | `standard` | Standard |
+| `normal` | Normal |
 | `emergency` | Emergency |
+| `model` | Model |
 
 ### Choice values for `change_request.state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
 
 | Value | Label |
 |---|---|
@@ -156,6 +175,91 @@ These come from parent classes (or are platform system fields) and can be querie
 | `3` | Closed |
 | `4` | Canceled |
 
+### Choice values for `change_request.risk`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `2` | High |
+| `3` | Moderate |
+| `4` | Low |
+
+### Choice values for `change_request.category`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Hardware` | Hardware |
+| `Software` | Software |
+| `Service` | Service |
+| `System Software` | System Software |
+| `Applications Software` | Applications Software |
+| `Network` | Network |
+| `Telecom` | Telecom |
+| `Documentation` | Documentation |
+| `Other` | Other |
+
+### Choice values for `change_request.reason`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Problem resolution` | Problem resolution |
+| `User requested` | User requested |
+| `New or removed CI` | New or removed CI |
+| `Hardware upgrade` | Hardware upgrade |
+| `Software upgrade` | Software upgrade |
+| `Network requirements` | Network requirements |
+| `Business requirements` | Business requirements |
+| `Legislation` | Legislation |
+| `Location changed` | Location changed |
+| `Product or service changed` | Product or service changed |
+| `Other` | Other |
+
+### Choice values for `change_request.conflict_status`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `Not Run` | Not Run |
+| `Conflict` | Conflict |
+| `No Conflict` | No Conflict |
+
+### Choice values for `change_request.close_code`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `successful` | Successful |
+| `successful_issues` | Successful with issues |
+| `unsuccessful` | Unsuccessful |
+
+### Choice values for `change_request.review_status`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1` | Success |
+| `2` | Fail |
+
+### Choice values for `change_request.scope`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1` | Massive |
+| `2` | Large |
+| `3` | Medium |
+| `4` | Small |
+| `5` | Tiny |
+
 ## Outgoing references from `change_request` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -163,6 +267,12 @@ These come from parent classes (or are platform system fields) and can be querie
 | `requested_by` | `sys_user` | `requested_by.name` |
 | `std_change_producer_version` | `std_change_producer_version` | `std_change_producer_version.?` |
 | `chg_model` | `chg_model` | `chg_model.?` |
+| `cab_delegate` | `sys_user` | `cab_delegate.name` |
+| `change_manager` | `sys_user` | `change_manager.name` |
+| `chg_model_template` | `chg_template` | `chg_model_template.?` |
+| `copied_from` | `change_request` | `copied_from.number` |
+| `on_hold_task` | `change_task` | comma-separated sys_ids; split then join |
+| `risk_and_compliance_category` | `dynamic_category` | `risk_and_compliance_category.?` |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -181,12 +291,15 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
+| `contract` | `ast_contract` | `contract.?` |
+| `universal_request` | `task` | `universal_request.number` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `change_request` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
+| `change_request` | `copied_from` | `change_request` |
 | `change_task` | `change_request` | `change_request` |
 | `incident` | `caused_by` | `change_request` |
 | `incident` | `rfc` | `change_request` |
@@ -196,6 +309,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |
+| `task` | `universal_request` | `task` |
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
@@ -222,7 +336,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

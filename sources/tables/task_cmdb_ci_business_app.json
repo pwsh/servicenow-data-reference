@@ -1,6 +1,6 @@
 {
   "table": "task_cmdb_ci_business_app",
-  "label": "Task Business Application",
+  "label": "Impacted Business Applications",
   "extends": null,
   "group": "task-link",
   "description": "Link between a task and a business application; one of the related lists copyable from an originating incident or change.",
@@ -12,7 +12,8 @@
   ],
   "notes": [
     "Named in docs only (Business Applications related list, copy-related-list property); no columns documented. Business application CIs are also in cmdb_ci, so also consider task_ci. All three link tables must be checked to find every task touching a CI: task.cmdb_ci (single primary CI), task_ci (many affected CIs), task_cmdb_ci_service (impacted services/CIs); for requested items (sc_req_item) also check cmdb_ci. Related-list tables copied by 'copy incident' and change copy properties: task_ci, task_cmdb_ci_service, task_service_offering, task_cmdb_ci_business_app.",
-    "Columns inferred, target table name uncertain (cmdb_ci_business_app likely)."
+    "Columns inferred, target table name uncertain (cmdb_ci_business_app likely).",
+    "Instance check: label: The docs call this table \"Task Business Application\"; the instance label is \"Impacted Business Applications\"."
   ],
   "related_tables": [
     {
@@ -28,11 +29,13 @@
       "type": "reference",
       "reference": "task",
       "description": "The task.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "business_application",
@@ -40,9 +43,22 @@
       "type": "reference",
       "reference": "cmdb_ci_business_app",
       "description": "The linked business application.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "manually_added",
+      "label": "Manually added",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

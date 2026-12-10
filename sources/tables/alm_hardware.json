@@ -5,7 +5,7 @@
   "group": "asset",
   "description": "Asset subclass for physical hardware; most queried columns (tag, serial, assigned_to, cost center) live on alm_asset.",
   "display_field": "display_name",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html",
     "https://www.servicenow.com/docs/r/it-asset-management/asset-management/c_ManagingAssets.html",
@@ -44,7 +44,19 @@
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html",
         "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/asset-record-fields.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "instance_status": "absent"
+    },
+    {
+      "name": "eligible_for_refresh",
+      "label": "Eligible for refresh",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

@@ -30,7 +30,19 @@
       "description": "The database instance holding this catalog.",
       "confidence": "inferred",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
+    },
+    {
+      "name": "database_instance",
+      "label": "Database instance",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_db_instance",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
     }
   ]
 }

@@ -1,0 +1,728 @@
+{
+ "table": "kb_template_known_error_article",
+ "label": "Known Error article",
+ "release": "brazil",
+ "extends": "kb_knowledge",
+ "ancestors": [
+  "kb_knowledge"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "display_number",
+ "group": "platform",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "kb_cause",
+   "label": "Cause",
+   "type": "html",
+   "max_length": 16777215,
+   "choice": false,
+   "defined_on": "kb_template_known_error_article",
+   "confidence": "instance"
+  },
+  {
+   "name": "kb_description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 16777215,
+   "choice": false,
+   "defined_on": "kb_template_known_error_article",
+   "confidence": "instance"
+  },
+  {
+   "name": "kb_workaround",
+   "label": "Workaround",
+   "type": "html",
+   "max_length": 16777215,
+   "choice": false,
+   "defined_on": "kb_template_known_error_article",
+   "confidence": "instance"
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Unique article number (read-only).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Brief description of the article or known error.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "text",
+   "label": "Article body",
+   "type": "translated_html",
+   "max_length": 65000,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
+   "name_basis": "inferred",
+   "description": "Article content (the form calls it Description for known error articles)."
+  },
+  {
+   "name": "kb_knowledge_base",
+   "label": "Knowledge base",
+   "type": "reference",
+   "reference": "kb_knowledge_base",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Knowledge base holding the article; known error articles default to the Known Error base.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "kb_category",
+   "label": "Category",
+   "type": "reference",
+   "reference": "kb_category",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Knowledge category; for known errors it is copied from the problem category.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "workflow_state",
+   "label": "Workflow",
+   "type": "workflow",
+   "max_length": 80,
+   "choice": true,
+   "choices": [
+    {
+     "value": "draft",
+     "label": "Draft"
+    },
+    {
+     "value": "review",
+     "label": "Review"
+    },
+    {
+     "value": "scheduled_publish",
+     "label": "Scheduled for publish"
+    },
+    {
+     "value": "published",
+     "label": "Published"
+    },
+    {
+     "value": "pending_retirement",
+     "label": "Pending retirement"
+    },
+    {
+     "value": "retired",
+     "label": "Retired"
+    },
+    {
+     "value": "outdated",
+     "label": "Outdated"
+    }
+   ],
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Publishing state of the article (read-only on the form).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "source",
+   "label": "Source task",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Task from which the article was created (read-only).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "valid_to",
+   "label": "Valid to",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Date after which the article is removed from search.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "version",
+   "label": "Version",
+   "type": "reference",
+   "reference": "kb_version",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "inferred",
+   "description": "Article version managed by Knowledge Management.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/known-error-article-form.html"
+   ]
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "article_id",
+   "label": "Article ID",
+   "type": "string",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "article_type",
+   "label": "Article type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "text",
+     "label": "HTML"
+    },
+    {
+     "value": "wiki",
+     "label": "Wiki"
+    },
+    {
+     "value": "markdown",
+     "label": "MarkDown"
+    }
+   ],
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "author",
+   "label": "Author",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "base_version",
+   "label": "Base Version",
+   "type": "reference",
+   "reference": "kb_knowledge",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "can_read_user_criteria",
+   "label": "Can Read",
+   "type": "glide_list",
+   "reference": "user_criteria",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "cannot_read_user_criteria",
+   "label": "Cannot Read",
+   "type": "glide_list",
+   "reference": "user_criteria",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "comments",
+   "label": "Comments",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "direct",
+   "label": "Attachment link",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "disable_commenting",
+   "label": "Disable commenting",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "disable_suggesting",
+   "label": "Disable suggesting",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "display_attachments",
+   "label": "Display attachments",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "display_number",
+   "label": "Display number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "editor_type",
+   "label": "Editor Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "TinyMCE",
+     "label": "TinyMCE"
+    },
+    {
+     "value": "ECE",
+     "label": "ECE"
+    }
+   ],
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "flagged",
+   "label": "Flagged",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "generated_with_now_assist",
+   "label": "Generated With AI",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "helpful_count",
+   "label": "Helpful count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "image",
+   "label": "Image",
+   "type": "image",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "instrumentation_metadata",
+   "label": "Instrumentation metadata",
+   "type": "json",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "latest",
+   "label": "Latest",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "latest_aqi",
+   "label": "Latest AQI",
+   "type": "reference",
+   "reference": "kb_article_checklist_summary",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "markdown",
+   "label": "Markdown",
+   "type": "markdown",
+   "max_length": 65000,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "meta",
+   "label": "Meta",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "meta_description",
+   "label": "Meta Description",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "ownership_group",
+   "label": "Ownership Group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "published",
+   "label": "Published",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "rating",
+   "label": "Rating",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "replacement_article",
+   "label": "Replacement Article",
+   "type": "reference",
+   "reference": "kb_knowledge",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "retired",
+   "label": "Retired",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "revised_by",
+   "label": "Revised By",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "roles",
+   "label": "Roles",
+   "type": "user_roles",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "scheduled_publish_date",
+   "label": "Scheduled publish date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "summary",
+   "label": "Summary",
+   "type": "reference",
+   "reference": "kb_knowledge_summary",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_view_count",
+   "label": "View count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "taxonomy_topic",
+   "label": "Taxonomy topic",
+   "type": "reference",
+   "reference": "topic",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "topic",
+   "label": "Topic",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "General",
+     "label": "General"
+    },
+    {
+     "value": "Desktop",
+     "label": "Desktop"
+    },
+    {
+     "value": "Applications",
+     "label": "Applications"
+    },
+    {
+     "value": "Email",
+     "label": "Email"
+    },
+    {
+     "value": "Policies",
+     "label": "Policies"
+    },
+    {
+     "value": "FAQ",
+     "label": "FAQ"
+    },
+    {
+     "value": "News",
+     "label": "News"
+    }
+   ],
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "use_count",
+   "label": "Use count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "view_as_allowed",
+   "label": "View as allowed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "wiki",
+   "label": "Wiki",
+   "type": "wiki_text",
+   "max_length": 65000,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": []
+}

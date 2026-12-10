@@ -10,8 +10,10 @@
     "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html"
   ],
   "notes": [
-    "Complements top-down mapping; covers containers and not-fully-discovered VMs. Own columns not documented."
+    "Complements top-down mapping; covers containers and not-fully-discovered VMs. Own columns not documented.",
+    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
   ],
   "related_tables": [],
-  "columns": []
+  "columns": [],
+  "instance_status": "absent"
 }

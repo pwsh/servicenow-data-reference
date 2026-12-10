@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_lb_f5_ltm",
   "label": "F5 BigIP LTM",
-  "extends": "cmdb_ci_lb_bigip",
+  "extends": "cmdb_ci_lb",
   "group": "cmdb-lb",
   "description": "F5 BIG-IP Local Traffic Manager.",
   "display_field": "name",
@@ -13,5 +13,17 @@
     "Parent cmdb_ci_lb_bigip is inferred; docs only name the class."
   ],
   "related_tables": [],
-  "columns": []
+  "columns": [
+    {
+      "name": "virtual_ip_host_name",
+      "label": "Virtual IP host name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ]
 }

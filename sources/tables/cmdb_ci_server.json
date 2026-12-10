@@ -30,11 +30,39 @@
       "choice": true,
       "reference": null,
       "description": "Kind of server such as production, development, DR or UAT.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "Critical Infrastructure",
+          "label": "Critical Infrastructure"
+        },
+        {
+          "value": "Development",
+          "label": "Development"
+        },
+        {
+          "value": "Development Test",
+          "label": "Development Test"
+        },
+        {
+          "value": "Disaster Recovery",
+          "label": "Disaster Recovery"
+        },
+        {
+          "value": "Production",
+          "label": "Production"
+        },
+        {
+          "value": "UAT",
+          "label": "UAT"
+        }
+      ]
     },
     {
       "name": "firewall_status",
@@ -43,11 +71,27 @@
       "choice": true,
       "reference": null,
       "description": "Whether the server is internet or intranet facing.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented",
+      "choices": [
+        {
+          "value": "DMZ",
+          "label": "DMZ"
+        },
+        {
+          "value": "Internet",
+          "label": "Internet"
+        },
+        {
+          "value": "Intranet",
+          "label": "Intranet"
+        }
+      ]
     },
     {
       "name": "host_name",
@@ -56,12 +100,14 @@
       "choice": false,
       "reference": null,
       "description": "Legacy hostname column; docs say to store the hostname in name instead.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoLinuxComputers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "used_for",
@@ -70,24 +116,29 @@
       "choice": true,
       "reference": null,
       "description": "Purpose of the server, such as production, staging or QA.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
-      "name": "disaster_backup",
+      "name": "dr_backup",
       "label": "Disaster backup",
       "type": "reference",
       "choice": false,
       "reference": "cmdb_ci_server",
       "description": "Another server acting as backup for this one.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-server.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "former_name": "disaster_backup",
+      "max_length": 32,
+      "doc_confidence": "documented"
     }
   ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."

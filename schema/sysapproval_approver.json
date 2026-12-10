@@ -6,17 +6,21 @@
  "ancestors": [],
  "children": [],
  "descendants": [],
- "display_field": "approver",
+ "display_field": "document_id",
  "group": "task",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "approver",
    "label": "Approver",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sysapproval_approver",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "User who must approve or reject.",
    "sources": [
@@ -27,6 +31,7 @@
    "name": "state",
    "label": "State",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
@@ -55,7 +60,8 @@
     }
    ],
    "defined_on": "sysapproval_approver",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Approval decision state.",
    "sources": [
@@ -68,9 +74,11 @@
    "label": "Approval for",
    "type": "reference",
    "reference": "task",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sysapproval_approver",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "The record being approved, on any table. Typed as a reference to task, so it can be dot-walked (sysapproval.number); for approvals on non-task records use document_id + source_table instead (type: general platform knowledge — verify on instance).",
    "sources": [
@@ -80,11 +88,13 @@
   },
   {
    "name": "document_id",
-   "label": "Document",
+   "label": "Approving",
    "type": "document_id",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sysapproval_approver",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Approved record when the approval is set up with a generic document reference rather than sysapproval."
   },
@@ -92,19 +102,23 @@
    "name": "source_table",
    "label": "Source table",
    "type": "table_name",
+   "max_length": 80,
    "choice": false,
    "defined_on": "sysapproval_approver",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Table of the approved record."
   },
   {
    "name": "comments",
    "label": "Comments",
-   "type": "journal",
+   "type": "journal_input",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "sysapproval_approver",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "inferred",
    "description": "Comments left with the decision.",
    "sources": [
@@ -115,12 +129,124 @@
    "name": "group",
    "label": "Group",
    "type": "reference",
-   "reference": "sys_user_group",
+   "reference": "sysapproval_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "sysapproval_approver",
-   "confidence": "inferred",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
    "name_basis": "inferred",
    "description": "Approval group when the approval came from a group approval."
+  },
+  {
+   "name": "approval_column",
+   "label": "Approval Column",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "approval_journal_column",
+   "label": "Approval Journal Column",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "approval_reason",
+   "label": "Approval Reason",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "approval_source",
+   "label": "Approval source",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "email",
+     "label": "Email"
+    },
+    {
+     "value": "ui.mobile",
+     "label": "Mobile UI"
+    },
+    {
+     "value": "ui.tablet",
+     "label": "Tablet UI"
+    },
+    {
+     "value": "ui.desktop",
+     "label": "Desktop UI"
+    }
+   ],
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "due_date",
+   "label": "Due date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "expected_start",
+   "label": "Expected start",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "iteration",
+   "label": "Iteration",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "order",
+   "label": "Order",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "process_step",
+   "label": "Process step",
+   "type": "reference",
+   "reference": "process_step",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
+  },
+  {
+   "name": "state_binding",
+   "label": "State binding",
+   "type": "reference",
+   "reference": "state_binding",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_lb_backend_server",
   "label": "LB Backend Server",
-  "extends": "cmdb_ci_lb",
+  "extends": "cmdb_ci_vm_object",
   "group": "cmdb-lb",
   "description": "Server functioning as a backend of a load balancer.",
   "display_field": "name",
@@ -13,5 +13,28 @@
     "Parent not documented; modelled under cmdb_ci_lb."
   ],
   "related_tables": [],
-  "columns": []
+  "columns": [
+    {
+      "name": "instance_id",
+      "label": "Instance ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "lb_status",
+      "label": "LB Status",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    }
+  ]
 }

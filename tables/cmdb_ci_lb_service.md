@@ -2,7 +2,7 @@
 table: cmdb_ci_lb_service
 label: "Load Balancer Service"
 extends: cmdb_ci
-ancestors: [cmdb_ci]
+ancestors: [cmdb_ci, cmdb]
 group: cmdb-lb
 display_field: name
 release: brazil
@@ -22,7 +22,7 @@ sources:
 **TL;DR:** Virtual service (VIP/listener/virtual server) that the balancer exposes and forwards to a pool.
 
 - Table name: `cmdb_ci_lb_service`  |  Label: Load Balancer Service  |  Release: Brazil
-- Class chain: `cmdb_ci_lb_service` → `cmdb_ci`
+- Class chain: `cmdb_ci_lb_service` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
 
@@ -30,18 +30,24 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `load_balancer` | Load balancer | reference | `cmdb_ci_lb` | documented | Load balancer device this record belongs to. |
-| `ip_address` | IP address | ip_addr |  | documented | IP of the virtual service. |
-| `port` | Port | integer |  | documented | Listening port. |
-| `service_port` | Service port | integer |  | documented | Listening port (the AWS pattern fills both). |
-| `service_protocol` | Server protocol | string (choice) |  | documented | Routing protocol: HTTP, HTTPS, TCP or SSL (AWS). |
-| `listener_protocol` | Listener protocol | string |  | documented | Listener protocol, e.g. HTTP/HTTPS (NSX, GCP). |
-| `service_type` | Service type | string (choice) |  | documented | Frontend or Backend (GCP). |
-| `hit_count` | Hit count | integer |  | documented | Connections received. |
-| `pool` | Pool | reference | `cmdb_ci_lb_pool` | documented | Pool the service forwards to (filled by some patterns only). |
-| `last_port` | Last port | integer |  | documented | Highest port of a port range (HAProxy). |
-| `input_url` | Input URL | string |  | documented | Input URL seen by probe discovery. |
-| `object_id` | Object ID | string |  | documented | Platform-assigned unique id (cloud/NSX/Avi patterns). |
+| `load_balancer` | Load balancer | reference | `cmdb_ci` | instance | Load balancer device this record belongs to. |
+| `ip_address` | IP Address | ip_addr |  | instance | IP of the virtual service. |
+| `port` | Port | integer |  | instance | Listening port. |
+| `service_port` | Service port | integer |  | documented, NOT on base instance | Listening port (the AWS pattern fills both). |
+| `server_protocol` | Server Protocol | string (choice) |  | instance | Routing protocol: HTTP, HTTPS, TCP or SSL (AWS). (Docs/older name: `service_protocol`.) |
+| `listener_protocol` | Listener Protocol | string |  | instance | Listener protocol, e.g. HTTP/HTTPS (NSX, GCP). |
+| `service_type` | Service type | string (choice) |  | documented, NOT on base instance | Frontend or Backend (GCP). |
+| `hit_count` | Hit Count | integer |  | instance | Connections received. |
+| `pool` | Pool | reference | `cmdb_ci_lb_pool` | instance | Pool the service forwards to (filled by some patterns only). |
+| `last_port` | Last port | integer |  | instance | Highest port of a port range (HAProxy). |
+| `input_url` | Input URL | string |  | instance | Input URL seen by probe discovery. |
+| `object_id` | Object ID | string |  | instance | Platform-assigned unique id (cloud/NSX/Avi patterns). |
+| `back_end_port` | Back End Port | string |  | instance |  |
+| `front_end_port` | Front End Port | string |  | instance |  |
+| `host_name` | Host Name | string |  | instance |  |
+| `server_port` | Server Port | integer |  | instance |  |
+| `ssl_certificate_id` | SSL Certificate ID | string |  | instance |  |
+| `traffic_domain` | Traffic Domain | string |  | instance |  |
 
 ## Inherited columns available on `cmdb_ci_lb_service`
 
@@ -95,7 +101,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `delivery_date` | glide_date_time |  | `cmdb_ci` |
 | `purchase_date` | glide_date |  | `cmdb_ci` |
 | `warranty_expiration` | glide_date |  | `cmdb_ci` |
-| `cost` | currency |  | `cmdb_ci` |
+| `cost` | float |  | `cmdb_ci` |
 | `cost_cc` | string |  | `cmdb_ci` |
 | `gl_account` | string |  | `cmdb_ci` |
 | `po_number` | string |  | `cmdb_ci` |
@@ -108,6 +114,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `skip_sync` | boolean |  | `cmdb_ci` |
 | `unverified` | boolean |  | `cmdb_ci` |
 | `duplicate_of` | reference | `cmdb_ci` | `cmdb_ci` |
+| `attestation_score` | integer |  | `cmdb_ci` |
+| `attestation_status` | string |  | `cmdb_ci` |
+| `attested` | boolean |  | `cmdb_ci` |
+| `attested_by` | reference | `sys_user` | `cmdb_ci` |
+| `attested_date` | glide_date_time |  | `cmdb_ci` |
+| `business_unit` | reference | `business_unit` | `cmdb_ci` |
+| `environment` | string |  | `cmdb_ci` |
+| `life_cycle_stage` | reference | `life_cycle_stage` | `cmdb_ci` |
+| `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
+| `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
+| `product_instance_id` | string |  | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -122,7 +139,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
-| `load_balancer` | `cmdb_ci_lb` | `load_balancer.name` |
+| `load_balancer` | `cmdb_ci` | `load_balancer.name` |
 | `pool` | `cmdb_ci_lb_pool` | `pool.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
@@ -142,22 +159,37 @@ These come from parent classes (or are platform system fields) and can be querie
 | `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
+| `attested_by` | `sys_user` | `attested_by.name` |
+| `business_unit` | `business_unit` | `business_unit.name` |
+| `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
+| `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
+| `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_lb_service` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
+| `cmdb_ci_lb_pool` | `service` | `cmdb_ci_lb_service` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
+| `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |
 | `task_ci` | `swapped_ci` | `cmdb_ci` |
+| `task_cmdb_ci_service` | `cmdb_ci_service` | `cmdb_ci` |
 
 ## Related tables and join paths
 
@@ -173,7 +205,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

@@ -1,6 +1,6 @@
 {
   "table": "cmdb_ci_app_server_weblogic",
-  "label": "BEA Weblogic",
+  "label": "Oracle WebLogic",
   "extends": "cmdb_ci_app_server",
   "group": "cmdb-app",
   "description": "An Oracle/BEA WebLogic server instance discovered on a Windows or Linux host.",
@@ -11,7 +11,8 @@
     "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html"
   ],
   "notes": [
-    "AdminServer to managed server uses 'Depends on::Used by' between WebLogic records."
+    "AdminServer to managed server uses 'Depends on::Used by' between WebLogic records.",
+    "Instance check: label: The docs call this table \"BEA Weblogic\"; the instance label is \"Oracle WebLogic\"."
   ],
   "related_tables": [
     {
@@ -23,15 +24,50 @@
   "columns": [
     {
       "name": "weblogic_domain",
-      "label": "Weblogic domain",
+      "label": "Weblogic Domain",
       "type": "string",
       "reference": null,
       "description": "Name of the WebLogic domain read from config.xml.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 30,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "domain_directory",
+      "label": "Domain folder",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "server_name",
+      "label": "Server Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "wls_home",
+      "label": "WLS Home",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

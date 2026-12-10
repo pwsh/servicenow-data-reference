@@ -28,35 +28,41 @@
       "type": "string",
       "reference": null,
       "description": "Oracle system identifier.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "oracle_home",
-      "label": "Oracle home",
+      "label": "Oracle Home",
       "type": "string",
       "reference": null,
       "description": "ORACLE_HOME path.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "pfile",
-      "label": "Parameter file",
+      "label": "Pfile",
       "type": "string",
       "reference": null,
       "description": "Location of the system parameter file.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 8000,
+      "doc_confidence": "documented"
     },
     {
       "name": "edition",
@@ -64,71 +70,94 @@
       "type": "string",
       "reference": null,
       "description": "Oracle edition.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 100,
+      "doc_confidence": "documented"
     },
     {
       "name": "db_unique_name",
-      "label": "DB unique name",
+      "label": "DB Unique Name",
       "type": "string",
       "reference": null,
       "description": "Unique database name (extension).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "database_name",
-      "label": "DB name",
+      "label": "DB Name",
       "type": "string",
       "reference": null,
       "description": "Database name (extension).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "cdb_yn",
-      "label": "Is CDB",
+      "label": "IS_CDB",
       "type": "string",
       "reference": null,
       "description": "Whether the database is a container database (extension).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "documented"
     },
     {
       "name": "replication_enabled",
-      "label": "Replication enabled",
+      "label": "Replication Enabled",
       "type": "string",
       "reference": null,
       "description": "Replication flag (extension).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 40,
+      "doc_confidence": "documented"
     },
     {
       "name": "host_name",
-      "label": "Host name",
+      "label": "Host Name",
       "type": "string",
       "reference": null,
       "description": "Host name reported by the instance (extension).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_OracleDatabaseDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 1000,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "instance",
+      "label": "Instance",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

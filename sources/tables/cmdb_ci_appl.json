@@ -37,25 +37,29 @@
       "type": "string",
       "reference": null,
       "description": "Product version string of the application.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "inferred"
     },
     {
       "name": "install_directory",
-      "label": "Install directory",
+      "label": "Installation directory",
       "type": "string",
       "reference": null,
       "description": "Directory the application is installed in.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoTomcatServers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "inferred"
     },
     {
       "name": "running_process_command",
@@ -63,12 +67,14 @@
       "type": "string",
       "reference": null,
       "description": "Command line used to start the running process.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 65000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "running_process_key_parameters",
@@ -76,12 +82,14 @@
       "type": "string",
       "reference": null,
       "description": "Key parameters taken from the process command line.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoApacheWebServers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoMicrosoftIISServers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 65000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "tcp_port",
@@ -89,7 +97,7 @@
       "type": "string",
       "reference": null,
       "description": "Port or ports the application listens on.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoWebLogicServers.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_DataCollDiscoJBossServers.html",
@@ -97,7 +105,108 @@
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_MySQLDiscovery.html",
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DiscoverPostgreSQLInstances.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 255,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "cl_port",
+      "label": "Credentialless Discovery Port",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "config_directory",
+      "label": "Configuration directory",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "config_file",
+      "label": "Configuration file",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "edition",
+      "label": "Edition",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "is_clustered",
+      "label": "Is clustered",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "pid",
+      "label": "PID",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "rp_command_hash",
+      "label": "Running process command hash",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "rp_key_parameters_hash",
+      "label": "Running process key parameters hash",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "used_for",
+      "label": "Used for",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

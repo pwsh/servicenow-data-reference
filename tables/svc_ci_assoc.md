@@ -1,6 +1,6 @@
 ---
 table: svc_ci_assoc
-label: "Service CI Association"
+label: "Service Configuration Item Association"
 extends: null
 ancestors: []
 group: cmdb-service
@@ -11,11 +11,11 @@ sources:
   - https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html
 ---
 
-# Service CI Association [`svc_ci_assoc`]
+# Service Configuration Item Association [`svc_ci_assoc`]
 
 **TL;DR:** Binds an application service to a CI to record which CIs belong to the service.
 
-- Table name: `svc_ci_assoc`  |  Label: Service CI Association  |  Release: Brazil
+- Table name: `svc_ci_assoc`  |  Label: Service Configuration Item Association  |  Release: Brazil
 - Class chain: `svc_ci_assoc`
 - Display field: `ci_id` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
@@ -24,8 +24,9 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `service_id` | Service | reference | `cmdb_ci_service` | inferred (name inferred) | The application service. |
-| `ci_id` | CI | reference | `cmdb_ci` | inferred (name inferred) | The CI that is part of the service. |
+| `service_id` | Service Id | reference | `cmdb_ci_service` | instance | The application service. |
+| `ci_id` | Configuration Item Id | reference | `cmdb_ci` | instance | The CI that is part of the service. |
+| `ignore_errors` | Ignore errors | boolean |  | instance |  |
 
 ## Inherited columns available on `svc_ci_assoc`
 
@@ -60,10 +61,11 @@ These come from parent classes (or are platform system fields) and can be querie
 
 - Use with cmdb_ci_service_auto to list membership. Column names are inferred; verify with the dictionary.
 - Relationships between members remain in cmdb_rel_ci.
+- Instance check: label: The docs call this table "Service CI Association"; the instance label is "Service Configuration Item Association".
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

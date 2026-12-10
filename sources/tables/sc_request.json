@@ -5,7 +5,7 @@
   "group": "task",
   "description": "Header record of a catalog order (REQ number). One request groups the requested items (RITMs) ordered together in one checkout; it carries who it is for and the overall request state.",
   "display_field": "number",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "doc_sources": [
     "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html",
     "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html",
@@ -46,11 +46,13 @@
       "choice": false,
       "reference": "sys_user",
       "description": "User the request is made for; may differ from opened_by.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "request_state",
@@ -60,11 +62,71 @@
       "choices": [
         {
           "value": "requested",
-          "label": "Requested"
+          "label": "Pending Approval"
         },
         {
           "value": "in_process",
-          "label": "In Process"
+          "label": "Approved"
+        },
+        {
+          "value": "closed_complete",
+          "label": "Closed Complete"
+        },
+        {
+          "value": "closed_incomplete",
+          "label": "Closed Incomplete"
+        },
+        {
+          "value": "closed_cancelled",
+          "label": "Closed Cancelled"
+        },
+        {
+          "value": "closed_rejected",
+          "label": "Closed Rejected"
+        },
+        {
+          "value": "closed_skipped",
+          "label": "Closed Skipped"
+        }
+      ],
+      "reference": null,
+      "description": "Lifecycle state of the whole request, rolled up from its requested items. Values are inferred.",
+      "confidence": "instance",
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html"
+      ],
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "stage",
+      "label": "Stage",
+      "type": "workflow",
+      "choice": true,
+      "reference": null,
+      "description": "Progress label set by the fulfillment/approval process; free-ish text, not a reliable status.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred",
+      "choices": [
+        {
+          "value": "requested",
+          "label": "Requested"
+        },
+        {
+          "value": "approval",
+          "label": "Approval"
+        },
+        {
+          "value": "fulfillment",
+          "label": "Fulfillment"
+        },
+        {
+          "value": "delivery",
+          "label": "Delivery"
         },
         {
           "value": "closed_complete",
@@ -77,45 +139,21 @@
         {
           "value": "closed_skipped",
           "label": "Closed Skipped"
-        },
-        {
-          "value": "closed_cancelled",
-          "label": "Closed Cancelled"
-        },
-        {
-          "value": "closed_rejected",
-          "label": "Closed Rejected"
         }
-      ],
-      "reference": null,
-      "description": "Lifecycle state of the whole request, rolled up from its requested items. Values are inferred.",
-      "confidence": "inferred",
-      "sources": [
-        "https://www.servicenow.com/docs/r/it-service-management/request-management/state-closure-request.html"
-      ],
-      "name_basis": "inferred"
-    },
-    {
-      "name": "stage",
-      "label": "Stage",
-      "type": "string",
-      "choice": false,
-      "reference": null,
-      "description": "Progress label set by the fulfillment/approval process; free-ish text, not a reliable status.",
-      "confidence": "inferred",
-      "sources": [],
-      "name_basis": "inferred"
+      ]
     },
     {
       "name": "price",
       "label": "Price",
-      "type": "price",
+      "type": "currency",
       "choice": false,
       "reference": null,
       "description": "Total one-time price of the request.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 20,
+      "doc_confidence": "inferred"
     },
     {
       "name": "special_instructions",
@@ -124,9 +162,11 @@
       "choice": false,
       "reference": null,
       "description": "Free-text notes the requester typed at checkout.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "inferred"
     },
     {
       "name": "delivery_address",
@@ -135,9 +175,44 @@
       "choice": false,
       "reference": null,
       "description": "Address the requester wants the items delivered to.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 4000,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "calendar_stc",
+      "label": "Resolve Time",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "parent_interaction",
+      "label": "Parent interaction",
+      "type": "reference",
+      "choice": false,
+      "reference": "interaction",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "requested_date",
+      "label": "Requested for date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

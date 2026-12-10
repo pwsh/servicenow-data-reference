@@ -13,5 +13,28 @@
     "Adds no documented columns. Parent cmdb_ci assumed (docs give no parent)."
   ],
   "related_tables": [],
-  "columns": []
+  "columns": [
+    {
+      "name": "object_id",
+      "label": "Object ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512
+    },
+    {
+      "name": "server",
+      "label": "Server",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_server",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    }
+  ]
 }

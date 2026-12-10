@@ -1,6 +1,6 @@
 {
   "table": "svc_ci_assoc",
-  "label": "Service CI Association",
+  "label": "Service Configuration Item Association",
   "extends": null,
   "group": "cmdb-service",
   "description": "Binds an application service to a CI to record which CIs belong to the service.",
@@ -11,7 +11,8 @@
   ],
   "notes": [
     "Use with cmdb_ci_service_auto to list membership. Column names are inferred; verify with the dictionary.",
-    "Relationships between members remain in cmdb_rel_ci."
+    "Relationships between members remain in cmdb_rel_ci.",
+    "Instance check: label: The docs call this table \"Service CI Association\"; the instance label is \"Service Configuration Item Association\"."
   ],
   "related_tables": [
     {
@@ -28,27 +29,42 @@
   "columns": [
     {
       "name": "service_id",
-      "label": "Service",
+      "label": "Service Id",
       "type": "reference",
       "reference": "cmdb_ci_service",
       "description": "The application service.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "ci_id",
-      "label": "CI",
+      "label": "Configuration Item Id",
       "type": "reference",
       "reference": "cmdb_ci",
       "description": "The CI that is part of the service.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
       ],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "ignore_errors",
+      "label": "Ignore errors",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ]
 }

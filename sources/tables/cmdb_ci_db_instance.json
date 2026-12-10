@@ -36,7 +36,8 @@
       "description": "Database product type label.",
       "confidence": "inferred",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "instance_status": "absent"
     },
     {
       "name": "version",
@@ -44,9 +45,22 @@
       "type": "string",
       "reference": null,
       "description": "Database version.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 255,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "listener_name",
+      "label": "Listener name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

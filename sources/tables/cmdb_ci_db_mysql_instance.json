@@ -17,15 +17,61 @@
   "columns": [
     {
       "name": "myconf",
-      "label": "MySQL configuration",
+      "label": "Myconf",
       "type": "string",
       "reference": null,
       "description": "MySQL configuration read from my.cnf.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_MySQLDiscovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "max_length": 8000,
+      "doc_confidence": "documented"
+    },
+    {
+      "name": "cluster_connection",
+      "label": "Cluster connection",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "cluster_node",
+      "label": "Cluster node id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "data_directory",
+      "label": "Data directory",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "jdbc_port",
+      "label": "JDBC port",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
     }
   ]
 }

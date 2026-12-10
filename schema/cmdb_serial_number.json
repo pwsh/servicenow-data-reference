@@ -8,15 +8,19 @@
  "descendants": [],
  "display_field": "serial_number",
  "group": "cmdb-core",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "cmdb_ci",
-   "label": "Configuration item",
+   "label": "Configuration Item",
    "type": "reference",
-   "reference": "cmdb_ci_hardware",
+   "reference": "cmdb_ci",
+   "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_serial_number",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "The hardware CI the serial belongs to.",
    "sources": [
@@ -26,11 +30,13 @@
   },
   {
    "name": "serial_number",
-   "label": "Serial number",
+   "label": "Serial Number",
    "type": "string",
+   "max_length": 100,
    "choice": false,
    "defined_on": "cmdb_serial_number",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "The serial value.",
    "sources": [
@@ -40,8 +46,9 @@
   },
   {
    "name": "serial_number_type",
-   "label": "Serial number type",
+   "label": "Serial Number Type",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
@@ -66,7 +73,8 @@
     }
    ],
    "defined_on": "cmdb_serial_number",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Kind of serial: system, uuid, chassis, bios, baseboard; SNMP discovery adds others such as cisco_stack, cisco_chassis, foundry, apc_pdu.",
    "sources": [
@@ -79,14 +87,25 @@
    "name": "valid",
    "label": "Valid",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_serial_number",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Whether the serial is considered valid.",
    "sources": [
     "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/c_LoadBalancerCitrixNetscaler.html"
    ]
+  },
+  {
+   "name": "absent",
+   "label": "Absent",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_serial_number",
+   "confidence": "instance"
   },
   {
    "name": "sys_id",

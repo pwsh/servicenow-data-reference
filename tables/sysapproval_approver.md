@@ -4,7 +4,7 @@ label: "Approval"
 extends: null
 ancestors: []
 group: task
-display_field: approver
+display_field: document_id
 release: brazil
 kind: table
 sources:
@@ -20,20 +20,30 @@ sources:
 
 - Table name: `sysapproval_approver`  |  Label: Approval  |  Release: Brazil
 - Class chain: `sysapproval_approver`
-- Display field: `approver` (reference fields pointing here show this value) — inferred
+- Display field: `document_id` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `sysapproval_approver`
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `approver` | Approver | reference | `sys_user` | documented (name inferred) | User who must approve or reject. |
-| `state` | State | string (choice) |  | documented (name inferred) | Approval decision state. |
-| `sysapproval` | Approval for | reference | `task` | documented | The record being approved, on any table. Typed as a reference to task, so it can be dot-walked (sysapproval.number); for approvals on non-task records use document_id + source_table instead (type: general platform knowledge — verify on instance). |
-| `document_id` | Document | document_id |  | inferred (name inferred) | Approved record when the approval is set up with a generic document reference rather than sysapproval. |
-| `source_table` | Source table | table_name |  | inferred (name inferred) | Table of the approved record. |
-| `comments` | Comments | journal |  | documented (name inferred) | Comments left with the decision. |
-| `group` | Group | reference | `sys_user_group` | inferred (name inferred) | Approval group when the approval came from a group approval. |
+| `approver` | Approver | reference | `sys_user` | instance | User who must approve or reject. |
+| `state` | State | string (choice) |  | instance | Approval decision state. |
+| `sysapproval` | Approval for | reference | `task` | instance | The record being approved, on any table. Typed as a reference to task, so it can be dot-walked (sysapproval.number); for approvals on non-task records use document_id + source_table instead (type: general platform knowledge — verify on instance). |
+| `document_id` | Approving | document_id |  | instance | Approved record when the approval is set up with a generic document reference rather than sysapproval. |
+| `source_table` | Source table | table_name |  | instance | Table of the approved record. |
+| `comments` | Comments | journal_input |  | instance | Comments left with the decision. |
+| `group` | Group | reference | `sysapproval_group` | instance | Approval group when the approval came from a group approval. |
+| `approval_column` | Approval Column | field_name |  | instance |  |
+| `approval_journal_column` | Approval Journal Column | field_name |  | instance |  |
+| `approval_reason` | Approval Reason | string |  | instance |  |
+| `approval_source` | Approval source | string (choice) |  | instance |  |
+| `due_date` | Due date | glide_date_time |  | instance |  |
+| `expected_start` | Expected start | glide_date_time |  | instance |  |
+| `iteration` | Iteration | integer |  | instance |  |
+| `order` | Order | integer |  | instance |  |
+| `process_step` | Process step | reference | `process_step` | instance |  |
+| `state_binding` | State binding | reference | `state_binding` | instance |  |
 
 ## Inherited columns available on `sysapproval_approver`
 
@@ -53,6 +63,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ### Choice values for `sysapproval_approver.state`
 
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
 | Value | Label |
 |---|---|
 | `not requested` | Not Yet Requested |
@@ -62,13 +74,26 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cancelled` | Cancelled |
 | `not_required` | No Longer Required |
 
+### Choice values for `sysapproval_approver.approval_source`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `email` | Email |
+| `ui.mobile` | Mobile UI |
+| `ui.tablet` | Tablet UI |
+| `ui.desktop` | Desktop UI |
+
 ## Outgoing references from `sysapproval_approver` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
 | `approver` | `sys_user` | `approver.name` |
 | `sysapproval` | `task` | `sysapproval.number` |
-| `group` | `sys_user_group` | `group.name` |
+| `group` | `sysapproval_group` | `group.number` |
+| `process_step` | `process_step` | `process_step.?` |
+| `state_binding` | `state_binding` | `state_binding.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths
@@ -86,7 +111,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Confidence legend
 
-documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. Column lists are docs-derived: verify against `sys_dictionary` on your instance.
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
 
 ## Sources
 

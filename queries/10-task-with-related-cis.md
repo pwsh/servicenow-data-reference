@@ -86,8 +86,6 @@ uses:
   - sys_choice.inactive
   - sys_db_object.name
   - sys_db_object.label
-  - task_ci.asset_action
-  - task_ci.swapped_ci
   - change_task.cmdb_ci
 rest_paths:
   - incident:cmdb_ci.sys_class_name
@@ -382,5 +380,5 @@ LEFT JOIN sys_user clr       ON clr.sys_id = s.caller_id;
 
 - `task_cmdb_ci_business_app` column for the app is `business_application` in schema/; [concepts/task-ci-links.md](../concepts/task-ci-links.md) calls it `business_app`. Both are inferred. Verify before using the optional branch.
 - `change_task.cmdb_ci`, `problem` and `incident_task` links are not covered (problem and incident_task are not in schema/).
-- No column tells *why* a CI is affected (role, impact level). The `task_ci` HAM columns `asset_action` / `swapped_ci` are inferred and not used.
+- No column tells *why* a CI is affected (role, impact level). The HAM columns `asset_action` / `swapped_ci` that some sources list are not on a base instance.
 - `sys_choice` and `sys_db_object` columns are platform metadata, not covered by schema/.

@@ -1,0 +1,87 @@
+{
+  "table": "sysapproval_group",
+  "label": "Group approval",
+  "extends": "task",
+  "group": "task",
+  "source": "instance",
+  "description": "Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "admin_override",
+      "label": "Admin override",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "approval_user",
+      "label": "Approval user",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "reject_handling",
+      "label": "Handle a rejection by",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "reject",
+          "label": "Rejecting group approval"
+        },
+        {
+          "value": "wait",
+          "label": "Waiting for other responses before deciding"
+        }
+      ]
+    },
+    {
+      "name": "wait_for",
+      "label": "Wait for",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "any",
+          "label": "Anyone to approve"
+        },
+        {
+          "value": "all",
+          "label": "Everyone to approve"
+        },
+        {
+          "value": "workflow",
+          "label": "Workflow"
+        },
+        {
+          "value": "process_flow",
+          "label": "Process Flow"
+        }
+      ]
+    }
+  ]
+}

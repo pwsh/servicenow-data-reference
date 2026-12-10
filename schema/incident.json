@@ -10,15 +10,19 @@
  "descendants": [],
  "display_field": "number",
  "group": "task",
+ "instance_status": null,
+ "label_de": null,
  "columns": [
   {
    "name": "caller_id",
    "label": "Caller",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "User on whose behalf the incident is raised.",
    "sources": [
@@ -29,31 +33,65 @@
    "name": "category",
    "label": "Category",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
-     "value": "Inquiry / Help",
-     "label": "Inquiry / Help"
+     "value": "access",
+     "label": "Access & Password"
     },
     {
-     "value": "Software",
-     "label": "Software"
+     "value": "cloud_services",
+     "label": "Cloud Services"
     },
     {
-     "value": "Hardware",
+     "value": "collaboration_tools",
+     "label": "Collaboration Tools"
+    },
+    {
+     "value": "database",
+     "label": "Database"
+    },
+    {
+     "value": "hardware",
      "label": "Hardware"
     },
     {
-     "value": "Network",
+     "value": "inquiry",
+     "label": "Inquiry"
+    },
+    {
+     "value": "internal_applications",
+     "label": "Internal Applications"
+    },
+    {
+     "value": "network",
      "label": "Network"
     },
     {
-     "value": "Database",
-     "label": "Database"
+     "value": "performance",
+     "label": "Performance"
+    },
+    {
+     "value": "security",
+     "label": "Security"
+    },
+    {
+     "value": "service_requests",
+     "label": "Service Requests"
+    },
+    {
+     "value": "software",
+     "label": "Software"
+    },
+    {
+     "value": "vendor_outage",
+     "label": "Vendor/System Outage"
     }
    ],
    "defined_on": "incident",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Classification of the incident. Base values listed; admins can add more.",
    "sources": [
@@ -65,9 +103,11 @@
    "name": "subcategory",
    "label": "Subcategory",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "defined_on": "incident",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Finer classification depending on category. Base pairs: Inquiry/Help: Antivirus, Email, Internal Application; Software: Email, Operating System; Hardware: CPU, Disk, Keyboard, Memory, Monitor, Mouse; Network: DHCP, DNS, IP Address, VPN, Wireless; Database: DB2, MS SQL Server, Oracle.",
    "sources": [
@@ -79,6 +119,7 @@
    "name": "incident_state",
    "label": "Incident state",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
@@ -107,7 +148,8 @@
     }
    ],
    "defined_on": "incident",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "Legacy lifecycle field that drives active and state rules (not the reverse). Documented values: Active 2, Resolved 6, Closed 7; values >= 7 are inactive. New 1, On Hold 3, Canceled 8 are inferred.",
    "sources": [
@@ -121,6 +163,7 @@
    "name": "severity",
    "label": "Severity",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
@@ -137,7 +180,8 @@
     }
    ],
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Severity of the incident (1 High, 2 Medium, 3 Low by common default; values not in sources).",
    "sources": [
@@ -148,9 +192,29 @@
    "name": "hold_reason",
    "label": "On hold reason",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Awaiting Caller"
+    },
+    {
+     "value": "5",
+     "label": "Awaiting Change"
+    },
+    {
+     "value": "3",
+     "label": "Awaiting Problem"
+    },
+    {
+     "value": "4",
+     "label": "Awaiting Vendor"
+    }
+   ],
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Why the incident is On Hold. Documented labels: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor; integer values are not in sources.",
    "sources": [
@@ -166,6 +230,7 @@
    "choice": false,
    "defined_on": "incident",
    "confidence": "crosscheck",
+   "instance_status": "absent",
    "name_basis": "crosscheck",
    "description": "Problem this incident is linked to.",
    "sources": [
@@ -181,6 +246,7 @@
    "choice": false,
    "defined_on": "incident",
    "confidence": "crosscheck",
+   "instance_status": "absent",
    "name_basis": "crosscheck",
    "description": "Change request raised to resolve the incident.",
    "sources": [
@@ -196,6 +262,7 @@
    "choice": false,
    "defined_on": "incident",
    "confidence": "crosscheck",
+   "instance_status": "absent",
    "name_basis": "crosscheck",
    "description": "Change request that caused the incident.",
    "sources": [
@@ -205,12 +272,14 @@
   },
   {
    "name": "parent_incident",
-   "label": "Parent incident",
+   "label": "Parent Incident",
    "type": "reference",
    "reference": "incident",
+   "max_length": 32,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Parent of this child incident; the child follows the parent state in most cases.",
    "sources": [
@@ -221,11 +290,13 @@
   },
   {
    "name": "child_incidents",
-   "label": "Child incidents",
+   "label": "Child Incidents",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Count of child incidents.",
    "sources": [
@@ -236,9 +307,57 @@
    "name": "close_code",
    "label": "Resolution code",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "Duplicate",
+     "label": "Duplicate"
+    },
+    {
+     "value": "Known error",
+     "label": "Known error"
+    },
+    {
+     "value": "Resolved by caller",
+     "label": "Resolved – Fixed by Caller"
+    },
+    {
+     "value": "Resolved by problem",
+     "label": "Resolved – Fixed by Problem"
+    },
+    {
+     "value": "Resolved – Fixed by Vendor",
+     "label": "Resolved – Fixed by Vendor"
+    },
+    {
+     "value": "Resolved – Fixed Without Action",
+     "label": "Resolved – Fixed Without Action"
+    },
+    {
+     "value": "Resolved – Permanent Fix Applied",
+     "label": "Resolved – Permanent Fix Applied"
+    },
+    {
+     "value": "Workaround provided",
+     "label": "Resolved – Workaround Applied"
+    },
+    {
+     "value": "Resolved - No response from caller",
+     "label": "Resolved – No response from caller"
+    },
+    {
+     "value": "Not Resolved – Not Reproducible",
+     "label": "Not Resolved – Not Reproducible"
+    },
+    {
+     "value": "Not Resolved – Problem Raised",
+     "label": "Not Resolved – Problem Raised"
+    }
+   ],
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Category of resolution (form label Resolution code). Only 'Resolved - No response from caller' is documented (set by auto-resolve); other choices are instance-defined.",
    "sources": [
@@ -251,9 +370,11 @@
    "label": "Resolved by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "User who resolved the incident.",
    "sources": [
@@ -265,9 +386,11 @@
    "name": "resolved_at",
    "label": "Resolved",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "When the incident was resolved.",
    "sources": [
@@ -279,9 +402,11 @@
    "name": "reopen_count",
    "label": "Reopen count",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "How many times the incident was reopened.",
    "sources": [
@@ -290,12 +415,14 @@
   },
   {
    "name": "reopened_by",
-   "label": "Reopened by",
+   "label": "Last reopened by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "User who last reopened the incident.",
    "sources": [
@@ -304,11 +431,13 @@
   },
   {
    "name": "reopened_time",
-   "label": "Reopened time",
+   "label": "Last reopened at",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "When the incident was last reopened.",
    "sources": [
@@ -319,9 +448,11 @@
    "name": "business_impact",
    "label": "Business impact",
    "type": "string",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Free-text business impact.",
    "sources": [
@@ -330,11 +461,13 @@
   },
   {
    "name": "cause",
-   "label": "Cause",
+   "label": "Probable cause",
    "type": "string",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Recorded cause of the incident.",
    "sources": [
@@ -345,9 +478,25 @@
    "name": "notify",
    "label": "Notify",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Do Not Notify"
+    },
+    {
+     "value": "2",
+     "label": "Send Email"
+    },
+    {
+     "value": "3",
+     "label": "Telephone"
+    }
+   ],
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Notification preference; values not in sources.",
    "sources": [
@@ -358,9 +507,11 @@
    "name": "origin_table",
    "label": "Origin table",
    "type": "table_name",
+   "max_length": 80,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Table of the record the incident was created from (e.g. an interaction).",
    "sources": [
@@ -369,26 +520,15 @@
   },
   {
    "name": "origin_id",
-   "label": "Origin ID",
+   "label": "Origin",
    "type": "document_id",
+   "max_length": 32,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "sys_id of the record the incident was created from.",
-   "sources": [
-    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
-   ]
-  },
-  {
-   "name": "route_reason",
-   "label": "Route reason",
-   "type": "integer",
-   "choice": false,
-   "defined_on": "incident",
-   "confidence": "crosscheck",
-   "name_basis": "crosscheck",
-   "description": "Reason code for routing.",
    "sources": [
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]
@@ -397,9 +537,11 @@
    "name": "calendar_stc",
    "label": "Resolve time",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Seconds from open to resolve (calendar).",
    "sources": [
@@ -410,25 +552,13 @@
    "name": "business_stc",
    "label": "Business resolve time",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Business seconds from open to resolve.",
-   "sources": [
-    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
-   ]
-  },
-  {
-   "name": "contract",
-   "label": "Contract",
-   "type": "reference",
-   "reference": "ast_contract",
-   "choice": false,
-   "defined_on": "incident",
-   "confidence": "crosscheck",
-   "name_basis": "crosscheck",
-   "description": "Contract linked to the incident.",
    "sources": [
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]
@@ -441,35 +571,9 @@
    "choice": false,
    "defined_on": "incident",
    "confidence": "crosscheck",
+   "instance_status": "absent",
    "name_basis": "crosscheck",
    "description": "Skills needed for skill-based routing.",
-   "sources": [
-    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
-   ]
-  },
-  {
-   "name": "task_effective_number",
-   "label": "Task effective number",
-   "type": "string",
-   "choice": false,
-   "defined_on": "incident",
-   "confidence": "crosscheck",
-   "name_basis": "crosscheck",
-   "description": "Effective number used in universal request handling.",
-   "sources": [
-    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
-   ]
-  },
-  {
-   "name": "universal_request",
-   "label": "Universal request",
-   "type": "reference",
-   "reference": "universal_request",
-   "choice": false,
-   "defined_on": "incident",
-   "confidence": "crosscheck",
-   "name_basis": "crosscheck",
-   "description": "Universal request the incident belongs to.",
    "sources": [
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]
@@ -478,9 +582,11 @@
    "name": "number",
    "label": "Number",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "System-generated identifier; the display value of the table. Prefix depends on the child table (see notes).",
    "sources": [
@@ -491,9 +597,53 @@
    "name": "short_description",
    "label": "Short description",
    "type": "string",
-   "choice": false,
+   "max_length": 160,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Issue with a web page",
+     "label": "Issue with a web page"
+    },
+    {
+     "value": "Issue with email",
+     "label": "Issue with email"
+    },
+    {
+     "value": "Issue with networking",
+     "label": "Issue with networking"
+    },
+    {
+     "value": "New employee hire",
+     "label": "New employee hire"
+    },
+    {
+     "value": "Request for a Blackberry",
+     "label": "Request for a Blackberry"
+    },
+    {
+     "value": "Request for a new service",
+     "label": "Request for a new service"
+    },
+    {
+     "value": "Request for help",
+     "label": "Request for help"
+    },
+    {
+     "value": "Request for new or upgraded hardware",
+     "label": "Request for new or upgraded hardware"
+    },
+    {
+     "value": "Request for new or upgraded software",
+     "label": "Request for new or upgraded software"
+    },
+    {
+     "value": "Reset my password",
+     "label": "Reset my password"
+    }
+   ],
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "One-line human-readable title.",
    "sources": [
@@ -504,9 +654,11 @@
    "name": "description",
    "label": "Description",
    "type": "string",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Multi-line description of the work.",
    "sources": [
@@ -517,8 +669,13 @@
    "name": "state",
    "label": "State",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
    "choices": [
+    {
+     "value": "-5",
+     "label": "Pending"
+    },
     {
      "value": "1",
      "label": "Open"
@@ -534,10 +691,15 @@
     {
      "value": "4",
      "label": "Closed Incomplete"
+    },
+    {
+     "value": "7",
+     "label": "Closed Skipped"
     }
    ],
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Task state as an integer. Base choices are Open, Work in Progress, Closed Complete, Closed Incomplete (docs also mention Pending and Closed Skipped, values not given), but every child table overrides the list. Always interpret per sys_class_name.",
    "sources": [
@@ -550,9 +712,11 @@
    "name": "active",
    "label": "Active",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "True while work is ongoing; business rules set it false when the task reaches a closed state.",
    "sources": [
@@ -563,6 +727,7 @@
    "name": "priority",
    "label": "Priority",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
@@ -587,7 +752,8 @@
     }
    ],
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Calculated from impact and urgency (read-only by default through Data Lookup rules). 1 is most urgent.",
    "sources": [
@@ -599,6 +765,7 @@
    "name": "impact",
    "label": "Impact",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
@@ -615,7 +782,8 @@
     }
    ],
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Effect on the business. 1 High, 2 Medium, 3 Low.",
    "sources": [
@@ -627,6 +795,7 @@
    "name": "urgency",
    "label": "Urgency",
    "type": "integer",
+   "max_length": 40,
    "choice": true,
    "choices": [
     {
@@ -643,7 +812,8 @@
     }
    ],
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "How long resolution can wait. 1 High, 2 Medium, 3 Low.",
    "sources": [
@@ -656,9 +826,11 @@
    "label": "Assignment group",
    "type": "reference",
    "reference": "sys_user_group",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Group responsible for the task.",
    "sources": [
@@ -671,9 +843,11 @@
    "label": "Assigned to",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "User assigned to do the work (default qualifier: users with the itil role).",
    "sources": [
@@ -685,9 +859,11 @@
    "label": "Opened by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "User who opened the record.",
    "sources": [
@@ -698,9 +874,11 @@
    "name": "opened_at",
    "label": "Opened",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "When a human first opened the record.",
    "sources": [
@@ -712,9 +890,11 @@
    "label": "Closed by",
    "type": "reference",
    "reference": "sys_user",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "User who closed the task.",
    "sources": [
@@ -725,9 +905,11 @@
    "name": "closed_at",
    "label": "Closed",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "When the task was closed.",
    "sources": [
@@ -738,9 +920,11 @@
    "name": "close_notes",
    "label": "Close notes",
    "type": "string",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Notes recorded at closure.",
    "sources": [
@@ -752,9 +936,11 @@
    "label": "Configuration item",
    "type": "reference",
    "reference": "cmdb_ci",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "crosscheck",
    "description": "The ONE primary CI of the task. Further affected CIs live in task_ci, impacted services/CIs in task_cmdb_ci_service.",
    "sources": [
@@ -765,12 +951,14 @@
   },
   {
    "name": "business_service",
-   "label": "Business service",
+   "label": "Service",
    "type": "reference",
    "reference": "cmdb_ci_service",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Service the task relates to (form label: Service).",
    "sources": [
@@ -783,9 +971,11 @@
    "label": "Service offering",
    "type": "reference",
    "reference": "service_offering",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Service offering the task relates to.",
    "sources": [
@@ -798,9 +988,11 @@
    "label": "Company",
    "type": "reference",
    "reference": "core_company",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Company the task is for.",
    "sources": [
@@ -812,9 +1004,11 @@
    "label": "Location",
    "type": "reference",
    "reference": "cmn_location",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Location the task relates to.",
    "sources": [
@@ -826,9 +1020,11 @@
    "label": "Parent",
    "type": "reference",
    "reference": "task",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Parent task in a generic task hierarchy.",
    "sources": [
@@ -840,9 +1036,11 @@
    "name": "work_notes",
    "label": "Work notes",
    "type": "journal_input",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Input for internal notes visible to itil users. Text is stored as journal entries in sys_journal_field, not as a column value.",
    "sources": [
@@ -853,9 +1051,11 @@
    "name": "comments",
    "label": "Additional comments",
    "type": "journal_input",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Input for customer-visible comments. Stored in sys_journal_field, not as a column value.",
    "sources": [
@@ -867,9 +1067,11 @@
    "label": "Work notes list",
    "type": "glide_list",
    "reference": "sys_user",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Users notified when work notes are added.",
    "sources": [
@@ -881,9 +1083,11 @@
    "label": "Watch list",
    "type": "glide_list",
    "reference": "sys_user",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Users notified of updates (email/SMS); by default only incident, change and catalog use it.",
    "sources": [
@@ -892,11 +1096,13 @@
   },
   {
    "name": "comments_and_work_notes",
-   "label": "Comments and work notes",
+   "label": "Comments and Work notes",
    "type": "journal_list",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Read-only combined journal view of comments and work notes.",
    "sources": [
@@ -907,9 +1113,11 @@
    "name": "approval_history",
    "label": "Approval history",
    "type": "journal",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "History of approvals for the record.",
    "sources": [
@@ -920,9 +1128,29 @@
    "name": "approval",
    "label": "Approval",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "not requested",
+     "label": "Not Yet Requested"
+    },
+    {
+     "value": "requested",
+     "label": "Requested"
+    },
+    {
+     "value": "approved",
+     "label": "Approved"
+    },
+    {
+     "value": "rejected",
+     "label": "Rejected"
+    }
+   ],
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Approval status of the task (choice: not requested, requested, approved, rejected style).",
    "sources": [
@@ -933,9 +1161,11 @@
    "name": "due_date",
    "label": "Due date",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "When the task is due.",
    "sources": [
@@ -946,9 +1176,11 @@
    "name": "expected_start",
    "label": "Expected start",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Expected start of work.",
    "sources": [
@@ -959,9 +1191,11 @@
    "name": "work_start",
    "label": "Actual start",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Actual start of work.",
    "sources": [
@@ -972,9 +1206,11 @@
    "name": "work_end",
    "label": "Actual end",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Actual end of work.",
    "sources": [
@@ -985,9 +1221,11 @@
    "name": "follow_up",
    "label": "Follow up",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Date for follow-up.",
    "sources": [
@@ -997,10 +1235,12 @@
   {
    "name": "sla_due",
    "label": "SLA due",
-   "type": "glide_date_time",
+   "type": "due_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Deadline from the SLA that breaches first.",
    "sources": [
@@ -1011,9 +1251,11 @@
    "name": "made_sla",
    "label": "Made SLA",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Whether the task met its SLA.",
    "sources": [
@@ -1024,9 +1266,29 @@
    "name": "escalation",
    "label": "Escalation",
    "type": "integer",
-   "choice": false,
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Normal"
+    },
+    {
+     "value": "1",
+     "label": "Moderate"
+    },
+    {
+     "value": "2",
+     "label": "High"
+    },
+    {
+     "value": "3",
+     "label": "Overdue"
+    }
+   ],
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Escalation level driven by SLAs: Normal, Moderate, High, Overdue.",
    "sources": [
@@ -1037,9 +1299,11 @@
    "name": "time_worked",
    "label": "Time worked",
    "type": "timer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
    "name_basis": "docs",
    "description": "Timer of how long the record was open in the form.",
    "sources": [
@@ -1050,9 +1314,33 @@
    "name": "contact_type",
    "label": "Contact type",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "email",
+     "label": "Email"
+    },
+    {
+     "value": "phone",
+     "label": "Phone"
+    },
+    {
+     "value": "self-service",
+     "label": "Self-service"
+    },
+    {
+     "value": "virtual_agent",
+     "label": "Virtual Agent"
+    },
+    {
+     "value": "walk-in",
+     "label": "Walk-in"
+    }
+   ],
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "How the task was raised (phone, email, self-service...).",
    "sources": [
@@ -1063,9 +1351,11 @@
    "name": "correlation_id",
    "label": "Correlation ID",
    "type": "string",
+   "max_length": 100,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Identifier of the task in an external system.",
    "sources": [
@@ -1076,9 +1366,11 @@
    "name": "correlation_display",
    "label": "Correlation display",
    "type": "string",
+   "max_length": 100,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Display label for the correlation ID.",
    "sources": [
@@ -1089,9 +1381,21 @@
    "name": "upon_approval",
    "label": "Upon approval",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "proceed",
+     "label": "Proceed to Next Task"
+    },
+    {
+     "value": "do_nothing",
+     "label": "Wait for a User to Close this task"
+    }
+   ],
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "What happens when approved (proceed / do nothing).",
    "sources": [
@@ -1102,9 +1406,21 @@
    "name": "upon_reject",
    "label": "Upon reject",
    "type": "string",
+   "max_length": 40,
    "choice": true,
+   "choices": [
+    {
+     "value": "cancel",
+     "label": "Cancel all future Tasks"
+    },
+    {
+     "value": "goto",
+     "label": "Go to a previous Task"
+    }
+   ],
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "What happens when rejected (cancel / go to).",
    "sources": [
@@ -1115,9 +1431,11 @@
    "name": "knowledge",
    "label": "Knowledge",
    "type": "boolean",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Marks that a knowledge article is to be or was created from the task.",
    "sources": [
@@ -1128,9 +1446,11 @@
    "name": "reassignment_count",
    "label": "Reassignment count",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Number of reassignments.",
    "sources": [
@@ -1142,9 +1462,11 @@
    "label": "Group list",
    "type": "glide_list",
    "reference": "sys_user_group",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Additional groups on the task.",
    "sources": [
@@ -1156,9 +1478,11 @@
    "label": "Additional assignee list",
    "type": "glide_list",
    "reference": "sys_user",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Additional assigned users.",
    "sources": [
@@ -1169,9 +1493,11 @@
    "name": "business_duration",
    "label": "Business duration",
    "type": "glide_duration",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Elapsed business time open.",
    "sources": [
@@ -1182,9 +1508,11 @@
    "name": "calendar_duration",
    "label": "Duration",
    "type": "glide_duration",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Elapsed calendar time open.",
    "sources": [
@@ -1195,9 +1523,11 @@
    "name": "order",
    "label": "Order",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Sort order of the task.",
    "sources": [
@@ -1209,9 +1539,11 @@
    "label": "Delivery plan",
    "type": "reference",
    "reference": "sc_cat_item_delivery_plan",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Execution plan of the task.",
    "sources": [
@@ -1223,9 +1555,11 @@
    "label": "Delivery task",
    "type": "reference",
    "reference": "sc_cat_item_delivery_task",
+   "max_length": 32,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Execution plan task.",
    "sources": [
@@ -1235,10 +1569,12 @@
   {
    "name": "activity_due",
    "label": "Activity due",
-   "type": "glide_date_time",
+   "type": "due_date",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Due time of the current activity.",
    "sources": [
@@ -1249,9 +1585,11 @@
    "name": "approval_set",
    "label": "Approval set",
    "type": "glide_date_time",
+   "max_length": 40,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "When approval was last set.",
    "sources": [
@@ -1261,10 +1599,12 @@
   {
    "name": "user_input",
    "label": "User input",
-   "type": "string",
+   "type": "user_input",
+   "max_length": 4000,
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Workflow user-input storage.",
    "sources": [
@@ -1278,7 +1618,9 @@
    "reference": "wf_activity",
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "inactive": true,
    "name_basis": "crosscheck",
    "description": "Workflow activity that created the task.",
    "sources": [
@@ -1292,11 +1634,85 @@
    "reference": "task",
    "choice": false,
    "defined_on": "task",
-   "confidence": "crosscheck",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "inactive": true,
    "name_basis": "crosscheck",
    "description": "Task to go to on rejection.",
    "sources": [
     "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "route_reason",
+   "label": "Transfer reason",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Transfer with Resolution"
+    },
+    {
+     "value": "2",
+     "label": "Transfer without Resolution"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Reason code for routing.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "contract",
+   "label": "Contract",
+   "type": "reference",
+   "reference": "ast_contract",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Contract linked to the incident.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "task_effective_number",
+   "label": "Effective number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Effective number used in universal request handling.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "universal_request",
+   "label": "Universal Request",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Universal request the incident belongs to.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]
   },
   {

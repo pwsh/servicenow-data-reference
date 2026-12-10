@@ -12,19 +12,23 @@
       "type": "string",
       "reference": null,
       "description": "Internal table name, e.g. cmdb_ci_server. Join target for sys_class_name.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "label",
       "label": "Label",
-      "type": "translated_field",
+      "type": "documentation_field",
       "reference": null,
       "description": "Human-readable table/class label (translated per language).",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 80,
+      "doc_confidence": "inferred"
     },
     {
       "name": "super_class",
@@ -32,9 +36,11 @@
       "type": "reference",
       "reference": "sys_db_object",
       "description": "The parent table; follow repeatedly to reach the root.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 32,
+      "doc_confidence": "inferred"
     },
     {
       "name": "is_extendable",
@@ -42,9 +48,287 @@
       "type": "boolean",
       "reference": null,
       "description": "Whether other tables can extend this one.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [],
-      "name_basis": "inferred"
+      "name_basis": "inferred",
+      "max_length": 40,
+      "doc_confidence": "inferred"
+    },
+    {
+      "name": "access",
+      "label": "Accessible from",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "public",
+          "label": "All application scopes"
+        },
+        {
+          "value": "package_private",
+          "label": "This application scope only"
+        }
+      ]
+    },
+    {
+      "name": "actions_access",
+      "label": "Allow UI actions",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "alter_access",
+      "label": "Allow new fields",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "caller_access",
+      "label": "Caller Access",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1",
+          "label": "Caller Tracking"
+        },
+        {
+          "value": "2",
+          "label": "Caller Restriction"
+        }
+      ]
+    },
+    {
+      "name": "client_scripts_access",
+      "label": "Allow client scripts",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "configuration_access",
+      "label": "Allow configuration",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "create_access",
+      "label": "Can create",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "create_access_controls",
+      "label": "Create access controls",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "delete_access",
+      "label": "Can delete",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "extension_model",
+      "label": "Extension model",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "class",
+          "label": "Table per class"
+        },
+        {
+          "value": "hierarchy",
+          "label": "Table per hierarchy"
+        },
+        {
+          "value": "partition",
+          "label": "Table per partition"
+        }
+      ]
+    },
+    {
+      "name": "filter_extension",
+      "label": "Filter extension",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255
+    },
+    {
+      "name": "is_data_interface",
+      "label": "Is Data Interface",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "is_df_table",
+      "label": "DataFabric Table",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "live_feed_enabled",
+      "label": "Live feed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "number_ref",
+      "label": "Auto number",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_number",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "provider_class",
+      "label": "Provider class",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "read_access",
+      "label": "Can read",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "scriptable_table",
+      "label": "Remote Table",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "sys_class_code",
+      "label": "Sys class code",
+      "type": "sys_class_code",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "update_access",
+      "label": "Can update",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "user_role",
+      "label": "User role",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_role",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "ws_access",
+      "label": "Allow access to this table via web services",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
     }
   ],
   "notes": [
@@ -52,8 +336,8 @@
     "Labels in sys_db_object.label are translated; for a specific language read sys_documentation (element empty/collection row) — verify on instance."
   ],
   "table": "sys_db_object",
-  "extends": null,
+  "extends": "sys_metadata",
   "group": "platform",
-  "display_field_confidence": "inferred",
+  "display_field_confidence": "instance",
   "related_tables": []
 }
