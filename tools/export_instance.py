@@ -51,12 +51,13 @@ PAGE = 1000          # records per request
 CHUNK = 40           # table names per IN-query (keeps URLs short)
 DELAY_S = 0.2
 
+NO_SUBCLASS_EXPANSION = {"sys_metadata", "cmdb"}
 DICT_FIELDS = ["name", "element", "column_label", "internal_type", "reference", "max_length", "display",
                "mandatory", "active", "read_only", "choice", "default_value", "attributes", "virtual",
-               "dependent", "sys_id"]
+               "dependent", "sys_package", "sys_scope", "sys_id"]
 DOC_FIELDS = ["name", "element", "language", "label", "plural", "hint", "sys_id"]
 CHOICE_FIELDS = ["name", "element", "language", "value", "label", "sequence", "inactive", "dependent_value", "sys_id"]
-OBJ_FIELDS = ["name", "label", "super_class", "is_extendable", "number_ref", "sys_id"]
+OBJ_FIELDS = ["name", "label", "super_class", "is_extendable", "number_ref", "sys_package", "sys_scope", "sys_id"]
 REL_FIELDS = ["name", "parent_descriptor", "child_descriptor", "sys_id"]
 # Always useful even if not curated: the metadata tables themselves and common link/history tables.
 DEFAULT_EXTRA = ["sys_db_object", "sys_dictionary", "sys_documentation", "sys_choice", "cmdb_rel_type",
@@ -230,7 +231,8 @@ def export(args) -> None:
 
     # 2. optional: direct subclasses of wanted tables (discover classes we have not curated)
     if args.subclasses and not args.dry_run:
-        ids = [objects[t]["sys_id"] for t in wanted if t in objects]
+        # sys_metadata and cmdb are huge generic parents: expanding them pulls thousands of unrelated tables
+        ids = [objects[t]["sys_id"] for t in wanted if t in objects and t not in NO_SUBCLASS_EXPANSION]
         for part in chunks(ids, CHUNK):
             for r in c.table("sys_db_object", in_query("super_class", part), OBJ_FIELDS):
                 r = flat(r)
@@ -261,10 +263,11 @@ def export(args) -> None:
     except Exception:  # noqa: BLE001
         pass
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
 
     def dump(name, data):
-        (OUT / name).write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        (out / name).write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
     key = lambda r: (r.get("name") or "", r.get("element") or "", r.get("language") or "", str(r.get("value") or ""))
     dump("sys_db_object.json", sorted(objects.values(), key=lambda r: r["name"]))
@@ -305,6 +308,8 @@ def main() -> None:
     ap.add_argument("--counts", action="store_true", help="also record row counts per table (Aggregate API)")
     ap.add_argument("--extra-tables", default="", help="comma-separated extra tables to include")
     ap.add_argument("--dry-run", action="store_true", help="print the requests, call nothing, write nothing")
+    ap.add_argument("--out", default=str(OUT), help="output folder (default sources/instance); use a separate "
+                    "folder per plugin set, e.g. sources/instance-discovery")
     run(ap.parse_args())
 
 

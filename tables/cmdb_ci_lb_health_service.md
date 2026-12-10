@@ -1,26 +1,26 @@
 ---
 table: cmdb_ci_lb_health_service
-label: "Load Balancer Health Service"
-extends: cmdb_ci
-ancestors: [cmdb_ci, cmdb]
+label: "Cloud Load Balancer Health Service"
+extends: cmdb_ci_vm_object
+ancestors: [cmdb_ci_vm_object, cmdb_ci, cmdb]
 group: cmdb-lb
 display_field: name
 release: brazil
 kind: table
-availability: plugin_or_store_app (not on a base instance)
+availability: plugin (Discovery and Service Mapping Patterns)
 sources:
   - https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html
   - https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html
 ---
 
-# Load Balancer Health Service [`cmdb_ci_lb_health_service`]
+# Cloud Load Balancer Health Service [`cmdb_ci_lb_health_service`]
 
-> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that provides it is installed. Check `sys_db_object` before querying it.
+> **Plugin table:** created by the **Discovery and Service Mapping Patterns** plugin; not on a base instance.
 
 **TL;DR:** Health monitor/check used by pools of NSX and cloud load balancers.
 
-- Table name: `cmdb_ci_lb_health_service`  |  Label: Load Balancer Health Service  |  Release: Brazil
-- Class chain: `cmdb_ci_lb_health_service` → `cmdb_ci` → `cmdb`
+- Table name: `cmdb_ci_lb_health_service`  |  Label: Cloud Load Balancer Health Service  |  Release: Brazil
+- Class chain: `cmdb_ci_lb_health_service` → `cmdb_ci_vm_object` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
 
@@ -28,15 +28,15 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `monitor_type` | Monitor type | string |  | documented | Protocol, e.g. HTTP, HTTPS, TCP. |
-| `timeout_sec` | Timeout (s) | integer |  | documented | Seconds to wait for a response. |
-| `check_interval_sec` | Interval (s) | integer |  | documented | Seconds between checks. |
-| `request_path` | Request path | string |  | documented | Path requested by HTTP checks. |
-| `max_retries` | Max retries | integer |  | documented | Failed tests before marking down (NSX). |
-| `unhealthy_threshold` | Unhealthy threshold | integer |  | documented | Consecutive failures to mark unhealthy (GCP). |
-| `healthy_threshold` | Healthy threshold | integer |  | documented | Consecutive successes to mark healthy (GCP). |
-| `port` | Port | integer |  | documented | Health-check port (GCP). |
-| `object_id` | Object ID | string |  | documented | Platform-assigned unique id (cloud/NSX/Avi patterns). |
+| `monitor_type` | Monitor type | string |  | instance, inactive | Protocol, e.g. HTTP, HTTPS, TCP. |
+| `timeout_sec` | Timeout (s) | integer |  | instance, inactive | Seconds to wait for a response. |
+| `check_interval_sec` | Interval (s) | integer |  | instance, inactive | Seconds between checks. |
+| `request_path` | Request path | string |  | instance, inactive | Path requested by HTTP checks. |
+| `max_retries` | Max retries | integer |  | instance, inactive | Failed tests before marking down (NSX). |
+| `unhealthy_threshold` | Unhealthy threshold | integer |  | instance, inactive | Consecutive failures to mark unhealthy (GCP). |
+| `healthy_threshold` | Healthy threshold | integer |  | instance, inactive | Consecutive successes to mark healthy (GCP). |
+| `port` | Port | integer |  | instance, inactive | Health-check port (GCP). |
+| `object_id` | Object ID | string |  | instance, plugin: Discovery and Service Mapping Patterns | Platform-assigned unique id (cloud/NSX/Avi patterns). |
 
 ## Inherited columns available on `cmdb_ci_lb_health_service`
 
@@ -44,6 +44,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | Type | References | Defined on |
 |---|---|---|---|
+| `server` | reference | `cmdb_ci_server` | `cmdb_ci_vm_object` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -129,6 +130,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
+| `server` | `cmdb_ci_server` | `server.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -181,7 +183,8 @@ These come from parent classes (or are platform system fields) and can be querie
 ## Notes for models
 
 - Docs call it Cloud Load Balancer Health Service. Hosted on::Hosts the NSX/cloud LB; pool Used by::Uses it. Parent not documented.
-- Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only.
+- Instance check: plugin: Not on a base instance; created by the Discovery and Service Mapping Patterns plugin.
+- Instance check: label: The docs call this table "Load Balancer Health Service"; the instance label is "Cloud Load Balancer Health Service".
 
 ## Confidence legend
 

@@ -7,8 +7,8 @@ Thumbs.db
 # Harvested ServiceNow docs text (copyrighted) - regenerate with tools/fetch_docs.py
 sources/raw/
 # raw instance dumps (large; sys_documentation holds ServiceNow-written help text). Regenerate with tools/export_instance.py
-sources/instance/sys_dictionary.json
-sources/instance/sys_documentation.json
-sources/instance/sys_choice.json
-sources/instance/sys_db_object.json
-sources/instance/compare.json
+sources/instance*/sys_dictionary.json
+sources/instance*/sys_documentation.json
+sources/instance*/sys_choice.json
+sources/instance*/sys_db_object.json
+sources/instance*/compare.json

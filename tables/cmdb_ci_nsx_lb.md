@@ -7,7 +7,7 @@ group: cmdb-lb
 display_field: name
 release: brazil
 kind: table
-availability: plugin_or_store_app (not on a base instance)
+availability: plugin (CMDB CI Class Models)
 sources:
   - https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-vmware-nsx.html
   - https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html
@@ -15,7 +15,7 @@ sources:
 
 # NSX Load Balancer [`cmdb_ci_nsx_lb`]
 
-> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that provides it is installed. Check `sys_db_object` before querying it.
+> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
 
 **TL;DR:** VMware NSX load balancer (edge); added by the CMDB CI Class Models app.
 
@@ -65,6 +65,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `default_gateway` | string |  | `cmdb_ci_hardware` |
 | `internet_facing` | boolean |  | `cmdb_ci_hardware` |
 | `most_frequent_user` | reference | `sys_user` | `cmdb_ci_hardware` |
+| `processor_name` | reference | `samp_processor_definition` | `cmdb_ci_hardware` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -153,6 +154,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `dr_backup` | `cmdb_ci_server` | `dr_backup.name` |
 | `cpu_manufacturer` | `core_company` | `cpu_manufacturer.name` |
 | `most_frequent_user` | `sys_user` | `most_frequent_user.name` |
+| `processor_name` | `samp_processor_definition` | `processor_name.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -209,7 +211,7 @@ These come from parent classes (or are platform system fields) and can be querie
 ## Notes for models
 
 - Documented parent cmdb_ci_lb; only inherited columns. name = edge name, object_id = edge id. Services Run on it; pools are Hosted on it.
-- Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only.
+- Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin.
 
 ## Confidence legend
 

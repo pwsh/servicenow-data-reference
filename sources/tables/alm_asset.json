@@ -1039,13 +1039,14 @@
       "choice": false,
       "reference": null,
       "description": "MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-ci-sync-ot-assets.html",
         "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-fields-eam.html"
       ],
       "name_basis": "docs",
-      "instance_status": "absent"
+      "inactive": true,
+      "doc_confidence": "documented"
     },
     {
       "name": "ot_entity",

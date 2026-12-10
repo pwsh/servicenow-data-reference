@@ -228,6 +228,39 @@
    "confidence": "instance"
   },
   {
+   "name": "classifier",
+   "label": "Classifier",
+   "type": "reference",
+   "reference": "discovery_classy_proc",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_appl",
+   "confidence": "instance",
+   "plugin": "Discovery - IP Based"
+  },
+  {
+   "name": "running_process",
+   "label": "Running process",
+   "type": "reference",
+   "reference": "cmdb_running_process",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_appl",
+   "confidence": "instance",
+   "plugin": "Discovery - IP Based"
+  },
+  {
+   "name": "software_install",
+   "label": "Software Install",
+   "type": "reference",
+   "reference": "cmdb_sam_sw_install",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_appl",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Core"
+  },
+  {
    "name": "name",
    "label": "Name",
    "type": "string",

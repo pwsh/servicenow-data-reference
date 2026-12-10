@@ -50,6 +50,37 @@
    "description": "True if a user added the row rather than impact calculation."
   },
   {
+   "name": "discovery",
+   "label": "TD Discovery",
+   "type": "reference",
+   "reference": "discovery_status",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task_cmdb_ci_service",
+   "confidence": "instance",
+   "plugin": "Discovery"
+  },
+  {
+   "name": "discovery_last_updated",
+   "label": "TD Discovery Last Updated",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_cmdb_ci_service",
+   "confidence": "instance",
+   "plugin": "Discovery"
+  },
+  {
+   "name": "discovery_state",
+   "label": "TD Discovery State",
+   "type": "string",
+   "max_length": 400,
+   "choice": false,
+   "defined_on": "task_cmdb_ci_service",
+   "confidence": "instance",
+   "plugin": "Discovery"
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

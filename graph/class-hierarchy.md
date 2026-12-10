@@ -11,7 +11,7 @@ Indented = extends the table above. Querying a parent returns rows of all childr
 ```text
 alm_asset  (Asset)
   alm_hardware  (Hardware)
-  alm_license  (Software License)
+  alm_license  (Software Entitlement)
 business_unit  (Business Unit)
 cmdb  (Base Configuration Item)
   cmdb_ci  (Configuration Item)
@@ -35,7 +35,6 @@ cmdb  (Base Configuration Item)
         cmdb_ci_lb_modproxy  (ModProxy Load Balancer)
         cmdb_ci_lb_nginx  (Nginx Load Balancer)
       cmdb_ci_vcenter  (VMware vCenter Instance)
-    cmdb_ci_avi_tenant  (Avi Tenant)
     cmdb_ci_business_app  (Business Application)
     cmdb_ci_business_process  (Business Process)
     cmdb_ci_db_catalog  (Database Catalog)
@@ -72,7 +71,6 @@ cmdb  (Base Configuration Item)
         cmdb_ci_ip_switch  (IP Switch)
     cmdb_ci_ip_address  (IP Address)
     cmdb_ci_lb_a10_partition  (A10 Load Balancer Partition)
-    cmdb_ci_lb_health_service  (Load Balancer Health Service)
     cmdb_ci_lb_interface  (Load Balancer Interface)
     cmdb_ci_lb_pool  (Load Balancer Pool)
     cmdb_ci_lb_pool_member  (Load Balancer Pool Member)
@@ -90,10 +88,12 @@ cmdb  (Base Configuration Item)
       service_offering  (Offering)
     cmdb_ci_spkg  (Software)
     cmdb_ci_vm_object  (Virtual Machine Object)
-      cmdb_ci_avi_controller  (Avi Controller)
-      cmdb_ci_avi_controller_cluster  (Avi Controller Cluster)
-      cmdb_ci_avi_service_engine  (Avi Service Engine)
+      cmdb_ci_avi_controller  (AVI Controller)
+      cmdb_ci_avi_controller_cluster  (AVI Controller Cluster)
+      cmdb_ci_avi_service_engine  (AVI Service Engine)
+      cmdb_ci_avi_tenant  (AVI Tenant)
       cmdb_ci_lb_backend_server  (LB Backend Server)
+      cmdb_ci_lb_health_service  (Cloud Load Balancer Health Service)
       cmdb_ci_vm_instance  (Virtual Machine Instance)
         cmdb_ci_vmware_instance  (VMware Virtual Machine Instance)
 cmdb_model  (Product Model)
@@ -173,7 +173,6 @@ graph TD
   cmdb_ci_lb_appl --> cmdb_ci_lb_modproxy
   cmdb_ci_lb_appl --> cmdb_ci_lb_nginx
   cmdb_ci_appl --> cmdb_ci_vcenter
-  cmdb_ci --> cmdb_ci_avi_tenant
   cmdb_ci --> cmdb_ci_business_app
   cmdb_ci --> cmdb_ci_business_process
   cmdb_ci --> cmdb_ci_db_catalog
@@ -210,7 +209,6 @@ graph TD
   cmdb_ci_netgear --> cmdb_ci_ip_switch
   cmdb_ci --> cmdb_ci_ip_address
   cmdb_ci --> cmdb_ci_lb_a10_partition
-  cmdb_ci --> cmdb_ci_lb_health_service
   cmdb_ci --> cmdb_ci_lb_interface
   cmdb_ci --> cmdb_ci_lb_pool
   cmdb_ci --> cmdb_ci_lb_pool_member
@@ -231,7 +229,9 @@ graph TD
   cmdb_ci_vm_object --> cmdb_ci_avi_controller
   cmdb_ci_vm_object --> cmdb_ci_avi_controller_cluster
   cmdb_ci_vm_object --> cmdb_ci_avi_service_engine
+  cmdb_ci_vm_object --> cmdb_ci_avi_tenant
   cmdb_ci_vm_object --> cmdb_ci_lb_backend_server
+  cmdb_ci_vm_object --> cmdb_ci_lb_health_service
   cmdb_ci_vm_object --> cmdb_ci_vm_instance
   cmdb_ci_vm_instance --> cmdb_ci_vmware_instance
   cmdb_model --> cmdb_application_product_model

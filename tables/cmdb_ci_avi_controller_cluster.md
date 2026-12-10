@@ -1,25 +1,25 @@
 ---
 table: cmdb_ci_avi_controller_cluster
-label: "Avi Controller Cluster"
+label: "AVI Controller Cluster"
 extends: cmdb_ci_vm_object
 ancestors: [cmdb_ci_vm_object, cmdb_ci, cmdb]
 group: cmdb-lb
 display_field: name
 release: brazil
 kind: table
-availability: plugin_or_store_app (not on a base instance)
+availability: plugin (CMDB CI Class Models)
 sources:
   - https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html
   - https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html
 ---
 
-# Avi Controller Cluster [`cmdb_ci_avi_controller_cluster`]
+# AVI Controller Cluster [`cmdb_ci_avi_controller_cluster`]
 
-> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that provides it is installed. Check `sys_db_object` before querying it.
+> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
 
 **TL;DR:** Cluster of Avi controllers.
 
-- Table name: `cmdb_ci_avi_controller_cluster`  |  Label: Avi Controller Cluster  |  Release: Brazil
+- Table name: `cmdb_ci_avi_controller_cluster`  |  Label: AVI Controller Cluster  |  Release: Brazil
 - Class chain: `cmdb_ci_avi_controller_cluster` → `cmdb_ci_vm_object` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
@@ -28,7 +28,7 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `cluster_id` | Cluster ID | string |  | documented | Unique cluster id. |
+| `cluster_id` | Cluster ID | string |  | documented, NOT on base instance | Unique cluster id. |
 
 ## Inherited columns available on `cmdb_ci_avi_controller_cluster`
 
@@ -176,7 +176,8 @@ These come from parent classes (or are platform system fields) and can be querie
 ## Notes for models
 
 - LB services Run on::Runs the cluster; pools Hosted on::Hosts it.
-- Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only.
+- Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin.
+- Instance check: label: The docs call this table "Avi Controller Cluster"; the instance label is "AVI Controller Cluster".
 
 ## Confidence legend
 

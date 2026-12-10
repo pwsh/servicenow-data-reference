@@ -11,7 +11,7 @@
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-lb",
- "instance_status": "absent",
+ "instance_status": null,
  "label_de": null,
  "columns": [
   {
@@ -20,7 +20,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_a10_partition",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Partition id assigned by the admin.",
    "sources": [
@@ -33,7 +35,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_a10_partition",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Maximum aFleX scripts in the partition.",
    "sources": [
@@ -46,7 +50,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_a10_partition",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Admins assigned to the partition.",
    "sources": [
@@ -59,7 +65,9 @@
    "type": "boolean",
    "choice": false,
    "defined_on": "cmdb_ci_lb_a10_partition",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Whether Layer 2/3 virtualization is enabled.",
    "sources": [
@@ -1458,5 +1466,6 @@
  ],
  "doc_sources": [
   "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
- ]
+ ],
+ "plugin": "CMDB CI Class Models"
 }

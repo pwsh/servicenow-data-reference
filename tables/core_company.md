@@ -61,6 +61,8 @@ sources:
 | `theme` | Theme | reference | `sys_ui_theme` | instance |  |
 | `vendor_manager` | Vendor manager | glide_list | `sys_user` | instance |  |
 | `vendor_type` | Vendor type | glide_list | `vendor_type` | instance |  |
+| `canonical` | Normalized | boolean |  | instance, plugin: Normalization Data Services Client |  |
+| `hash` | Hash | string |  | instance, plugin: Normalization Data Services Client |  |
 
 ## Inherited columns available on `core_company`
 

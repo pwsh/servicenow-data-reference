@@ -67,6 +67,42 @@
       "name_basis": "inferred",
       "max_length": 40,
       "doc_confidence": "inferred"
+    },
+    {
+      "name": "discovery",
+      "label": "TD Discovery",
+      "type": "reference",
+      "choice": false,
+      "reference": "discovery_status",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery"
+    },
+    {
+      "name": "discovery_last_updated",
+      "label": "TD Discovery Last Updated",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Discovery"
+    },
+    {
+      "name": "discovery_state",
+      "label": "TD Discovery State",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 400,
+      "plugin": "Discovery"
     }
   ]
 }

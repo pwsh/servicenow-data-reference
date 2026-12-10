@@ -32,6 +32,7 @@ sources:
 | `default_gateway` | Default Gateway | string |  | instance | Default gateway the computer routes through. |
 | `internet_facing` | Internet Facing | boolean |  | instance |  |
 | `most_frequent_user` | Most frequent logged in user | reference | `sys_user` | instance |  |
+| `processor_name` | Processor name | reference | `samp_processor_definition` | instance, plugin: Software Asset Management Professional Core |  |
 
 ## Inherited columns available on `cmdb_ci_hardware`
 
@@ -145,6 +146,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | Column | → Table | Display with |
 |---|---|---|
 | `most_frequent_user` | `sys_user` | `most_frequent_user.name` |
+| `processor_name` | `samp_processor_definition` | `processor_name.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |

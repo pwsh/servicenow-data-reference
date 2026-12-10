@@ -196,11 +196,13 @@ def build(check_only: bool = False) -> int:
             "instance_status": d.get("instance_status"), "label_de": d.get("label_de"),
             "columns": [{k: c.get(k) for k in ("name", "label", "label_de", "type", "reference", "max_length",
                                                 "choice", "choices", "choices_note", "defined_on", "confidence",
-                                                "doc_confidence", "instance_status", "inactive", "former_name",
+                                                "doc_confidence", "instance_status", "plugin", "inactive", "former_name",
                                                 "name_basis", "description", "sources")
                          if c.get(k) not in (None, [], "")} for c in cols],
             "doc_sources": d["doc_sources"],
         }
+        if d.get("plugin"):
+            schema["plugin"] = d["plugin"]
         (ROOT / "schema" / f"{t}.json").write_text(json.dumps(schema, indent=1, ensure_ascii=False), encoding="utf-8")
         (ROOT / "tables" / f"{t}.md").write_text(render_md(t, d, ch, cols, children, incoming, tables, descendants(t)),
                                                  encoding="utf-8")
@@ -220,11 +222,15 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
           f"release: {RELEASE}", "kind: table"]
     if d.get("instance_status") == "absent":
         fm.append("availability: plugin_or_store_app (not on a base instance)")
+    elif d.get("plugin"):
+        fm.append(f"availability: plugin ({d['plugin']})")
     fm += ["sources:"] + [f"  - {u}" for u in d["doc_sources"]] + ["---", ""]
     L = fm + [f"# {d.get('label') or t} [`{t}`]", ""]
     if d.get("instance_status") == "absent":
         L += ["> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that "
               "provides it is installed. Check `sys_db_object` before querying it.", ""]
+    elif d.get("plugin"):
+        L += [f"> **Plugin table:** created by the **{d['plugin']}** plugin; not on a base instance.", ""]
     L += [f"**TL;DR:** {d.get('description', '').strip()}", ""]
     L += [f"- Table name: `{t}`  |  Label: {d.get('label')}  |  Release: Brazil",
           f"- Class chain: {' → '.join(f'`{x}`' for x in ch)}" + ("" if ch[-1] in tables else " (root not curated)"),
@@ -241,6 +247,8 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
             s += ", NOT on base instance"
         elif c.get("inactive"):
             s += ", inactive"
+        if c.get("plugin"):
+            s += f", plugin: {c['plugin']}"
         if c.get("name_basis") == "inferred" and s.split(",")[0] != "instance":
             s += " (name inferred)"
         return s
@@ -277,14 +285,17 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
         if c.get("choices"):
             de = any(x.get("label_de") for x in c["choices"])
             dsc = any(x.get("description") for x in c["choices"])
+            plg = any(x.get("plugin") for x in c["choices"])
             L += [f"### Choice values for `{t}.{c['name']}`", "",
                   "Filter on the value; the label is translated (see concepts/localization-notes.md).", "",
-                  "| Value | Label |" + (" Label (de) |" if de else "") + (" Meaning |" if dsc else ""),
-                  "|---|---|" + ("---|" if de else "") + ("---|" if dsc else "")]
+                  "| Value | Label |" + (" Label (de) |" if de else "") + (" Meaning |" if dsc else "")
+                  + (" Added by |" if plg else ""),
+                  "|---|---|" + ("---|" if de else "") + ("---|" if dsc else "") + ("---|" if plg else "")]
             for x in c["choices"]:
                 L.append(f"| `{esc(x.get('value'))}` | {esc(x.get('label'))} |"
                          + (f" {esc(x.get('label_de'))} |" if de else "")
-                         + (f" {esc(x.get('description'))} |" if dsc else ""))
+                         + (f" {esc(x.get('description'))} |" if dsc else "")
+                         + (f" {esc(x.get('plugin') or 'base')} |" if plg else ""))
             L += [""]
         elif c.get("choices_note"):
             L += [f"- `{c['name']}` choice list: {c['choices_note']}; query `sys_choice` for the values.", ""]

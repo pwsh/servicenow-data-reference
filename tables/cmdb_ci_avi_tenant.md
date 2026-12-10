@@ -1,25 +1,25 @@
 ---
 table: cmdb_ci_avi_tenant
-label: "Avi Tenant"
-extends: cmdb_ci
-ancestors: [cmdb_ci, cmdb]
+label: "AVI Tenant"
+extends: cmdb_ci_vm_object
+ancestors: [cmdb_ci_vm_object, cmdb_ci, cmdb]
 group: cmdb-lb
 display_field: name
 release: brazil
 kind: table
-availability: plugin_or_store_app (not on a base instance)
+availability: plugin (CMDB CI Class Models)
 sources:
   - https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html
 ---
 
-# Avi Tenant [`cmdb_ci_avi_tenant`]
+# AVI Tenant [`cmdb_ci_avi_tenant`]
 
-> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that provides it is installed. Check `sys_db_object` before querying it.
+> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
 
 **TL;DR:** Tenant in an Avi controller cluster.
 
-- Table name: `cmdb_ci_avi_tenant`  |  Label: Avi Tenant  |  Release: Brazil
-- Class chain: `cmdb_ci_avi_tenant` → `cmdb_ci` → `cmdb`
+- Table name: `cmdb_ci_avi_tenant`  |  Label: AVI Tenant  |  Release: Brazil
+- Class chain: `cmdb_ci_avi_tenant` → `cmdb_ci_vm_object` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
 
@@ -27,8 +27,8 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `object_id` | Object ID | string |  | documented | Tenant id. |
-| `tenant_url` | Tenant URL | url |  | documented | URL of the tenant. |
+| `object_id` | Object ID | string |  | instance, plugin: CMDB CI Class Models | Tenant id. |
+| `tenant_url` | Tenant URL | url |  | documented, NOT on base instance | URL of the tenant. |
 
 ## Inherited columns available on `cmdb_ci_avi_tenant`
 
@@ -36,6 +36,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | Type | References | Defined on |
 |---|---|---|---|
+| `server` | reference | `cmdb_ci_server` | `cmdb_ci_vm_object` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -121,6 +122,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
+| `server` | `cmdb_ci_server` | `server.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -173,7 +175,8 @@ These come from parent classes (or are platform system fields) and can be querie
 ## Notes for models
 
 - Parent not documented. Hosted on cluster; Contains services and pools.
-- Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only.
+- Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin.
+- Instance check: label: The docs call this table "Avi Tenant"; the instance label is "AVI Tenant".
 
 ## Confidence legend
 

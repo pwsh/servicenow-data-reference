@@ -63,7 +63,7 @@
 
 - [alm_asset](tables/alm_asset.md) — Asset: Financial and ownership record for a tracked item (hardware, license, consumable, facility, and so on). Each asset is pa
 - [alm_hardware](tables/alm_hardware.md) — Hardware: Asset subclass for physical hardware; most queried columns (tag, serial, assigned_to, cost center) live on alm_asset.
-- [alm_license](tables/alm_license.md) — Software License: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [alm_license](tables/alm_license.md) — Software Entitlement: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_application_product_model](tables/cmdb_application_product_model.md) — Application Model: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_model](tables/cmdb_model.md) — Product Model: Product model: catalogue definition (manufacturer plus model) from which assets and CIs are created. Hardware and enterp
 - [cmdb_model_category](tables/cmdb_model_category.md) — Model Category: Maps a model grouping to the CI class, asset class and model class its records use; also links Asset, CI and Install Bas
@@ -99,10 +99,10 @@
 
 ### cmdb-lb
 
-- [cmdb_ci_avi_controller](tables/cmdb_ci_avi_controller.md) — Avi Controller: Management/control node of Avi Vantage (usually a 3-node cluster).
-- [cmdb_ci_avi_controller_cluster](tables/cmdb_ci_avi_controller_cluster.md) — Avi Controller Cluster: Cluster of Avi controllers.
-- [cmdb_ci_avi_service_engine](tables/cmdb_ci_avi_service_engine.md) — Avi Service Engine: Data-plane node of Avi executing controller instructions.
-- [cmdb_ci_avi_tenant](tables/cmdb_ci_avi_tenant.md) — Avi Tenant: Tenant in an Avi controller cluster.
+- [cmdb_ci_avi_controller](tables/cmdb_ci_avi_controller.md) — AVI Controller: Management/control node of Avi Vantage (usually a 3-node cluster).
+- [cmdb_ci_avi_controller_cluster](tables/cmdb_ci_avi_controller_cluster.md) — AVI Controller Cluster: Cluster of Avi controllers.
+- [cmdb_ci_avi_service_engine](tables/cmdb_ci_avi_service_engine.md) — AVI Service Engine: Data-plane node of Avi executing controller instructions.
+- [cmdb_ci_avi_tenant](tables/cmdb_ci_avi_tenant.md) — AVI Tenant: Tenant in an Avi controller cluster.
 - [cmdb_ci_lb](tables/cmdb_ci_lb.md) — Load Balancer: Server functioning as a load balancer device; base for vendor classes.
 - [cmdb_ci_lb_a10](tables/cmdb_ci_lb_a10.md) — A10 Load Balancer: A10 load balancer.
 - [cmdb_ci_lb_a10_partition](tables/cmdb_ci_lb_a10_partition.md) — A10 Load Balancer Partition: Partition of an A10 device.
@@ -117,7 +117,7 @@
 - [cmdb_ci_lb_f5_gtm](tables/cmdb_ci_lb_f5_gtm.md) — F5 BigIP GTM: F5 BIG-IP Global Traffic Manager (DNS/WideIP).
 - [cmdb_ci_lb_f5_ltm](tables/cmdb_ci_lb_f5_ltm.md) — F5 BigIP LTM: F5 BIG-IP Local Traffic Manager.
 - [cmdb_ci_lb_haproxy](tables/cmdb_ci_lb_haproxy.md) — HAProxy Load Balancer: HAProxy load balancer on Linux (HTTP mode only).
-- [cmdb_ci_lb_health_service](tables/cmdb_ci_lb_health_service.md) — Load Balancer Health Service: Health monitor/check used by pools of NSX and cloud load balancers.
+- [cmdb_ci_lb_health_service](tables/cmdb_ci_lb_health_service.md) — Cloud Load Balancer Health Service: Health monitor/check used by pools of NSX and cloud load balancers.
 - [cmdb_ci_lb_interface](tables/cmdb_ci_lb_interface.md) — Load Balancer Interface: Network interface of a load balancer.
 - [cmdb_ci_lb_isa](tables/cmdb_ci_lb_isa.md) — ISA Server: Microsoft ISA server acting as load balancer.
 - [cmdb_ci_lb_modjk](tables/cmdb_ci_lb_modjk.md) — Modjk Load Balancer: Apache mod_jk load balancer.

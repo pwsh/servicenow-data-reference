@@ -937,6 +937,17 @@
    "confidence": "instance"
   },
   {
+   "name": "processor_name",
+   "label": "Processor name",
+   "type": "reference",
+   "reference": "samp_processor_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_hardware",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
    "name": "name",
    "label": "Name",
    "type": "string",

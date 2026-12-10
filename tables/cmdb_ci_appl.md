@@ -42,6 +42,9 @@ sources:
 | `rp_command_hash` | Running process command hash | string |  | instance |  |
 | `rp_key_parameters_hash` | Running process key parameters hash | string |  | instance |  |
 | `used_for` | Used for | string (choice) |  | instance |  |
+| `classifier` | Classifier | reference | `discovery_classy_proc` | instance, plugin: Discovery - IP Based |  |
+| `running_process` | Running process | reference | `cmdb_running_process` | instance, plugin: Discovery - IP Based |  |
+| `software_install` | Software Install | reference | `cmdb_sam_sw_install` | instance, plugin: Software Asset Management Core |  |
 
 ## Inherited columns available on `cmdb_ci_appl`
 
@@ -134,6 +137,9 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
+| `classifier` | `discovery_classy_proc` | `classifier.?` |
+| `running_process` | `cmdb_running_process` | `running_process.?` |
+| `software_install` | `cmdb_sam_sw_install` | `software_install.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |

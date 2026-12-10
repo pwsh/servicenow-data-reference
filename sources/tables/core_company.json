@@ -558,6 +558,30 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 1024
+    },
+    {
+      "name": "canonical",
+      "label": "Normalized",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Normalization Data Services Client"
+    },
+    {
+      "name": "hash",
+      "label": "Hash",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Normalization Data Services Client"
     }
   ]
 }

@@ -20,6 +20,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_license` | `merged_into` | reference | 0 |
+| `alm_license` | `source_entitlement` | reference | 0 |
 | `cmdb_ci_business_app` | `software_license` | reference | 0 |
 
 ## → `alm_stockroom` (display field `?`)
@@ -166,7 +167,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `cmdb_ci_aix_server` | `mainframe` | reference | 0 |
 | `cmdb_ci_server` | `dr_backup` | reference | 25 |
-| `cmdb_ci_vm_object` | `server` | reference | 6 |
+| `cmdb_ci_vm_object` | `server` | reference | 8 |
 
 ## → `cmdb_ci_service` (display field `name`)
 
@@ -240,10 +241,23 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `cmdb_rel_ci` | `type` | reference | 0 |
 
+## → `cmdb_running_process` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_appl` | `running_process` | reference | 19 |
+
+## → `cmdb_sam_sw_install` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_appl` | `software_install` | reference | 19 |
+
 ## → `cmdb_software_product_model` (display field `display_name`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `alm_license` | `software_model` | reference | 0 |
 | `cmdb_ci_business_app` | `cmdb_software_product_model` | reference | 0 |
 | `cmdb_software_product_model` | `next_version` | reference | 0 |
 
@@ -348,6 +362,19 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sc_cat_item` | `vendor` | reference | 1 |
 | `sys_user` | `company` | reference | 0 |
 | `task` | `company` | reference | 10 |
+
+## → `discovery_classy_proc` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_appl` | `classifier` | reference | 19 |
+
+## → `discovery_status` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `task_ci` | `discovery` | reference | 0 |
+| `task_cmdb_ci_service` | `discovery` | reference | 0 |
 
 ## → `dynamic_category` (display field `?`)
 
@@ -460,6 +487,84 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sysapproval_approver` | `process_step` | reference | 0 |
+
+## → `sam_saas_consumption_summary` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_software_product_model` | `consumption_summary` | reference | 0 |
+
+## → `samp_language` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_software_product_model` | `language` | reference | 0 |
+
+## → `samp_license_metric_result` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `alm_license` | `license_metric_result` | reference | 0 |
+
+## → `samp_named_user_type` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_software_product_model` | `named_user_type` | reference | 0 |
+
+## → `samp_oracle_option_set` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_software_product_model` | `database_option` | reference | 0 |
+
+## → `samp_processor_definition` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_hardware` | `processor_name` | reference | 30 |
+
+## → `samp_subscription_usage_summary` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_software_product_model` | `usage_summary` | reference | 0 |
+
+## → `samp_sw_entitlement_definition` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_software_product_model` | `discovery_map` | reference | 0 |
+
+## → `samp_sw_license_metric` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `alm_license` | `license_metric` | reference | 0 |
+
+## → `samp_sw_metric_group` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `alm_license` | `metric_group` | reference | 0 |
+
+## → `samp_sw_product` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_software_product_model` | `product` | reference | 0 |
+
+## → `samp_sw_product_definition` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `alm_license` | `publisher_part_number` | reference | 0 |
+
+## → `samp_upgraded_entitlement` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `alm_license` | `upgrade_entitlement` | reference | 0 |
 
 ## → `sc_cat_item` (display field `name`)
 

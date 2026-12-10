@@ -86,7 +86,7 @@ sources:
 | `justification` | Justification | string (choice) |  | instance | Justification. |
 | `comments` | Comments | string |  | instance | Comments. |
 | `work_notes` | Work notes | journal_input |  | instance | Work notes. |
-| `mac_addr` | MAC address | string |  | documented, NOT on base instance | MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets. |
+| `mac_addr` | MAC address | string |  | instance, inactive | MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets. |
 | `ot_entity` | OT entity | boolean |  | documented, NOT on base instance | True when the linked CI is an OT entity; irreversible once set. |
 | `skip_sync` | Skip sync | boolean |  | instance | Suppresses asset/CI sync for the record. |
 | `old_status` | Old status | string |  | instance | Legacy previous status. |

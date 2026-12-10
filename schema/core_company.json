@@ -512,6 +512,26 @@
    "confidence": "instance"
   },
   {
+   "name": "canonical",
+   "label": "Normalized",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Normalization Data Services Client"
+  },
+  {
+   "name": "hash",
+   "label": "Hash",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Normalization Data Services Client"
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

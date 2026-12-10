@@ -37,6 +37,10 @@ sources:
 | `applied_date` | Applied date | glide_date_time |  | instance |  |
 | `manual_proposed_change` | Manual proposed change | boolean |  | instance |  |
 | `xml` | XML | string |  | instance |  |
+| `discovery` | Discovery | reference | `discovery_status` | instance, plugin: Discovery |  |
+| `discovery_last_updated` | Discovery Last Updated | glide_date_time |  | instance, plugin: Discovery |  |
+| `discovery_manually_triggered` | Discovery Manually Triggered | boolean |  | instance, plugin: Discovery |  |
+| `discovery_state` | Discovery State | string |  | instance, plugin: Discovery |  |
 
 ## Inherited columns available on `task_ci`
 
@@ -73,6 +77,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `ci_item` | `cmdb_ci` | `ci_item.name` |
 | `swapped_ci` | `cmdb_ci` | `swapped_ci.name` |
 | `added_from_dynamic_ci` | `cmdb_ci_query_based_service` | `added_from_dynamic_ci.name` |
+| `discovery` | `discovery_status` | `discovery.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths

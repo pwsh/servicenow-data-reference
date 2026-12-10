@@ -207,6 +207,42 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 40
+    },
+    {
+      "name": "classifier",
+      "label": "Classifier",
+      "type": "reference",
+      "choice": false,
+      "reference": "discovery_classy_proc",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery - IP Based"
+    },
+    {
+      "name": "running_process",
+      "label": "Running process",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_running_process",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery - IP Based"
+    },
+    {
+      "name": "software_install",
+      "label": "Software Install",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_sam_sw_install",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
     }
   ]
 }

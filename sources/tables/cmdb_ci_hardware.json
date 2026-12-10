@@ -152,6 +152,18 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 32
+    },
+    {
+      "name": "processor_name",
+      "label": "Processor name",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_processor_definition",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Professional Core"
     }
   ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."

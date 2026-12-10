@@ -1,6 +1,6 @@
 {
  "table": "cmdb_ci_avi_service_engine",
- "label": "Avi Service Engine",
+ "label": "AVI Service Engine",
  "release": "brazil",
  "extends": "cmdb_ci_vm_object",
  "ancestors": [
@@ -12,7 +12,7 @@
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-lb",
- "instance_status": "absent",
+ "instance_status": null,
  "label_de": null,
  "columns": [
   {
@@ -21,7 +21,9 @@
    "type": "string",
    "choice": false,
    "defined_on": "cmdb_ci_avi_service_engine",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Service engine version.",
    "sources": [
@@ -33,9 +35,12 @@
    "name": "object_id",
    "label": "Object ID",
    "type": "string",
+   "max_length": 512,
    "choice": false,
    "defined_on": "cmdb_ci_avi_service_engine",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "plugin": "CMDB CI Class Models",
    "name_basis": "docs",
    "description": "Unique id.",
    "sources": [
@@ -1445,5 +1450,6 @@
  "doc_sources": [
   "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html",
   "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
- ]
+ ],
+ "plugin": "CMDB CI Class Models"
 }

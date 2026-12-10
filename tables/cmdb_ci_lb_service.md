@@ -36,7 +36,7 @@ sources:
 | `service_port` | Service port | integer |  | documented, NOT on base instance | Listening port (the AWS pattern fills both). |
 | `server_protocol` | Server Protocol | string (choice) |  | instance | Routing protocol: HTTP, HTTPS, TCP or SSL (AWS). (Docs/older name: `service_protocol`.) |
 | `listener_protocol` | Listener Protocol | string |  | instance | Listener protocol, e.g. HTTP/HTTPS (NSX, GCP). |
-| `service_type` | Service type | string (choice) |  | documented, NOT on base instance | Frontend or Backend (GCP). |
+| `service_type` | Service type | string (choice) |  | instance, inactive | Frontend or Backend (GCP). |
 | `hit_count` | Hit Count | integer |  | instance | Connections received. |
 | `pool` | Pool | reference | `cmdb_ci_lb_pool` | instance | Pool the service forwards to (filled by some patterns only). |
 | `last_port` | Last port | integer |  | instance | Highest port of a port range (HAProxy). |

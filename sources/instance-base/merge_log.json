@@ -1,0 +1,2028 @@
+{
+ "stub_tables": [
+  "sc_cat_item_guide",
+  "cmdb",
+  "cmdb_ci_infra_service",
+  "cmdb_ci_vcenter_server_obj",
+  "sys_metadata",
+  "cmdb_ci_business_process",
+  "kb_template_known_error_article",
+  "sysapproval_group",
+  "alm_license",
+  "cmdb_ci_vcenter",
+  "cmdb_software_product_model",
+  "cmdb_application_product_model"
+ ],
+ "extends": [
+  [
+   "cmdb_ci",
+   null,
+   "cmdb"
+  ],
+  [
+   "cmdb_ci_aix_server",
+   "cmdb_ci_server",
+   "cmdb_ci_unix_server"
+  ],
+  [
+   "cmdb_ci_esx_server",
+   "cmdb_ci_virtualization_server",
+   "cmdb_ci_vcenter_server_obj"
+  ],
+  [
+   "cmdb_ci_hpux_server",
+   "cmdb_ci_server",
+   "cmdb_ci_unix_server"
+  ],
+  [
+   "cmdb_ci_lb_backend_server",
+   "cmdb_ci_lb",
+   "cmdb_ci_vm_object"
+  ],
+  [
+   "cmdb_ci_lb_f5_gtm",
+   "cmdb_ci_lb_bigip",
+   "cmdb_ci_lb"
+  ],
+  [
+   "cmdb_ci_lb_f5_ltm",
+   "cmdb_ci_lb_bigip",
+   "cmdb_ci_lb"
+  ],
+  [
+   "cmdb_ci_lb_network",
+   "cmdb_ci_server",
+   "cmdb_ci_lb"
+  ],
+  [
+   "cmdb_ci_service_calculated",
+   "cmdb_ci_service_auto",
+   "cmdb_ci_service_discovered"
+  ],
+  [
+   "cmdb_ci_solaris_server",
+   "cmdb_ci_server",
+   "cmdb_ci_unix_server"
+  ],
+  [
+   "cmdb_ci_web_server",
+   "cmdb_ci_appl",
+   "cmdb_ci_infra_service"
+  ],
+  [
+   "cmdb_model_category",
+   null,
+   "sys_metadata"
+  ],
+  [
+   "cmdb_rel_type",
+   null,
+   "sys_metadata"
+  ],
+  [
+   "contract_sla",
+   null,
+   "sys_metadata"
+  ],
+  [
+   "sc_cat_item",
+   null,
+   "sys_metadata"
+  ],
+  [
+   "sys_db_object",
+   null,
+   "sys_metadata"
+  ],
+  [
+   "sys_dictionary",
+   null,
+   "sys_metadata"
+  ],
+  [
+   "sys_documentation",
+   null,
+   "sys_metadata"
+  ],
+  [
+   "sys_user_role",
+   null,
+   "sys_metadata"
+  ]
+ ],
+ "labels": [
+  [
+   "cmdb_ci_app_server_weblogic",
+   "BEA Weblogic",
+   "Oracle WebLogic"
+  ],
+  [
+   "cmdb_ci_app_server_websphere",
+   "IBM Websphere",
+   "IBM WebSphere AS"
+  ],
+  [
+   "cmdb_ci_lb_ace",
+   "Cisco ACE",
+   "ACE"
+  ],
+  [
+   "cmdb_ci_lb_netscaler",
+   "Citrix NetScaler",
+   "Citrix Netscaler"
+  ],
+  [
+   "service_offering",
+   "Service Offering",
+   "Offering"
+  ],
+  [
+   "svc_ci_assoc",
+   "Service CI Association",
+   "Service Configuration Item Association"
+  ],
+  [
+   "sys_audit",
+   "Audit Record",
+   "Sys Audit"
+  ],
+  [
+   "task_ci",
+   "Task CI",
+   "CIs Affected"
+  ],
+  [
+   "task_cmdb_ci_business_app",
+   "Task Business Application",
+   "Impacted Business Applications"
+  ],
+  [
+   "task_cmdb_ci_service",
+   "Task Affected Service",
+   "Impacted Services"
+  ],
+  [
+   "task_service_offering",
+   "Task Service Offering",
+   "Service Offerings"
+  ]
+ ],
+ "tables_absent": [
+  "cmdb_ci_avi_controller",
+  "cmdb_ci_avi_controller_cluster",
+  "cmdb_ci_avi_service_engine",
+  "cmdb_ci_avi_tenant",
+  "cmdb_ci_lb_a10_partition",
+  "cmdb_ci_lb_health_service",
+  "cmdb_ci_nsx_lb",
+  "cmdb_ci_service_by_tags"
+ ],
+ "display_field": [
+  [
+   "cmdb_ci_spkg",
+   "name",
+   "package_name"
+  ],
+  [
+   "kb_knowledge",
+   "number",
+   "display_number"
+  ],
+  [
+   "sysapproval_approver",
+   "approver",
+   "document_id"
+  ]
+ ],
+ "column_changes": [
+  {
+   "column": "alm_asset.ci",
+   "label": [
+    "Configuration item",
+    "Configuration Item"
+   ]
+  },
+  {
+   "column": "alm_asset.delivery_date",
+   "label": [
+    "Delivery date",
+    "Order received"
+   ]
+  },
+  {
+   "column": "alm_asset.depreciation",
+   "reference": [
+    "cmn_depreciation",
+    "cmdb_depreciation"
+   ]
+  },
+  {
+   "column": "alm_asset.resale_price",
+   "type": [
+    "currency",
+    "price"
+   ]
+  },
+  {
+   "column": "alm_asset.beneficiary",
+   "type": [
+    "string",
+    "reference"
+   ],
+   "reference": [
+    null,
+    "core_company"
+   ]
+  },
+  {
+   "column": "alm_asset.lease_id",
+   "label": [
+    "Lease ID",
+    "Lease contract"
+   ]
+  },
+  {
+   "column": "business_unit.bu_head",
+   "label": [
+    "Business unit head",
+    "Business Unit Head"
+   ]
+  },
+  {
+   "column": "business_unit.description",
+   "type": [
+    "string",
+    "wide_text"
+   ]
+  },
+  {
+   "column": "change_request.justification",
+   "type": [
+    "html",
+    "string"
+   ]
+  },
+  {
+   "column": "change_request.implementation_plan",
+   "type": [
+    "html",
+    "string"
+   ]
+  },
+  {
+   "column": "change_request.backout_plan",
+   "type": [
+    "html",
+    "string"
+   ]
+  },
+  {
+   "column": "change_request.test_plan",
+   "type": [
+    "html",
+    "string"
+   ]
+  },
+  {
+   "column": "change_request.change_plan",
+   "type": [
+    "html",
+    "string"
+   ]
+  },
+  {
+   "column": "change_request.risk_impact_analysis",
+   "type": [
+    "html",
+    "string"
+   ]
+  },
+  {
+   "column": "change_request.review_status",
+   "type": [
+    "string",
+    "integer"
+   ]
+  },
+  {
+   "column": "change_request.std_change_producer_version",
+   "label": [
+    "Standard change producer version",
+    "Standard Change Template version"
+   ]
+  },
+  {
+   "column": "change_request.chg_model",
+   "label": [
+    "Change model",
+    "Model"
+   ]
+  },
+  {
+   "column": "change_task.change_task_type",
+   "label": [
+    "Change task type",
+    "Type"
+   ]
+  },
+  {
+   "column": "cmdb_ci.assignment_group",
+   "label": [
+    "Approval group",
+    "Change group"
+   ]
+  },
+  {
+   "column": "cmdb_ci.change_control",
+   "label": [
+    "Change group",
+    "Approval group"
+   ]
+  },
+  {
+   "column": "cmdb_ci.install_status",
+   "label": [
+    "Status",
+    "Install Status"
+   ]
+  },
+  {
+   "column": "cmdb_ci.ip_address",
+   "label": [
+    "IP address",
+    "IP Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci.mac_address",
+   "label": [
+    "MAC address",
+    "MAC Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci.dns_domain",
+   "label": [
+    "DNS domain",
+    "DNS Domain"
+   ]
+  },
+  {
+   "column": "cmdb_ci.cost",
+   "type": [
+    "currency",
+    "float"
+   ]
+  },
+  {
+   "column": "cmdb_ci.can_print",
+   "label": [
+    "Can print",
+    "Can Print"
+   ]
+  },
+  {
+   "column": "cmdb_ci.duplicate_of",
+   "label": [
+    "Duplicate of",
+    "Duplicate Of"
+   ]
+  },
+  {
+   "column": "cmdb_ci_app_server_weblogic.weblogic_domain",
+   "label": [
+    "Weblogic domain",
+    "Weblogic Domain"
+   ]
+  },
+  {
+   "column": "cmdb_ci_appl.install_directory",
+   "label": [
+    "Install directory",
+    "Installation directory"
+   ]
+  },
+  {
+   "column": "cmdb_ci_business_app.business_unit",
+   "label": [
+    "Business unit",
+    "Business Unit"
+   ]
+  },
+  {
+   "column": "cmdb_ci_business_app.apm_business_process",
+   "type": [
+    "string",
+    "reference"
+   ],
+   "reference": [
+    null,
+    "cmdb_ci_business_process"
+   ]
+  },
+  {
+   "column": "cmdb_ci_business_app.platform_host",
+   "label": [
+    "Platform host",
+    "Platform Host"
+   ]
+  },
+  {
+   "column": "cmdb_ci_business_app.user_base",
+   "type": [
+    "integer",
+    "string"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.cd_rom",
+   "label": [
+    "CD-ROM",
+    "CD"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.cd_speed",
+   "label": [
+    "CD speed",
+    "CD Speed"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.cpu_speed",
+   "type": [
+    "integer",
+    "decimal"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.os",
+   "label": [
+    "Operating system",
+    "Operating System"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.os_address_width",
+   "label": [
+    "OS address width (bits)",
+    "OS Address Width (bits)"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.os_domain",
+   "label": [
+    "OS domain",
+    "OS Domain"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.os_service_pack",
+   "label": [
+    "OS service pack",
+    "OS Service Pack"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.os_version",
+   "label": [
+    "OS version",
+    "OS Version"
+   ]
+  },
+  {
+   "column": "cmdb_ci_computer.virtual",
+   "label": [
+    "Is virtual",
+    "Is Virtual"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_mssql_instance.instance_name",
+   "label": [
+    "Instance name",
+    "Instance Name"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_mssql_instance.tcp_port",
+   "label": [
+    "TCP port",
+    "TCP port(s)"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_mysql_instance.myconf",
+   "label": [
+    "MySQL configuration",
+    "Myconf"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_ora_instance.oracle_home",
+   "label": [
+    "Oracle home",
+    "Oracle Home"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_ora_instance.pfile",
+   "label": [
+    "Parameter file",
+    "Pfile"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_ora_instance.db_unique_name",
+   "label": [
+    "DB unique name",
+    "DB Unique Name"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_ora_instance.database_name",
+   "label": [
+    "DB name",
+    "DB Name"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_ora_instance.cdb_yn",
+   "label": [
+    "Is CDB",
+    "IS_CDB"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_ora_instance.replication_enabled",
+   "label": [
+    "Replication enabled",
+    "Replication Enabled"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_ora_instance.host_name",
+   "label": [
+    "Host name",
+    "Host Name"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_postgresql_instance.data_dir",
+   "label": [
+    "Data directory",
+    "Data Directory"
+   ]
+  },
+  {
+   "column": "cmdb_ci_db_postgresql_instance.postgres_conf",
+   "label": [
+    "Config file",
+    "Config File"
+   ]
+  },
+  {
+   "column": "cmdb_ci_hardware.hardware_substatus",
+   "label": [
+    "Hardware substatus",
+    "Substatus"
+   ]
+  },
+  {
+   "column": "cmdb_ci_hardware.default_gateway",
+   "label": [
+    "Default gateway",
+    "Default Gateway"
+   ]
+  },
+  {
+   "column": "cmdb_ci_ip_address.ip_address",
+   "label": [
+    "IP address",
+    "IP Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci_ip_address.nic",
+   "label": [
+    "NIC",
+    "Nic"
+   ]
+  },
+  {
+   "column": "cmdb_ci_ip_switch.stack",
+   "type": [
+    "unknown",
+    "boolean"
+   ]
+  },
+  {
+   "column": "cmdb_ci_ip_switch.stack_mode",
+   "label": [
+    "Stack mode",
+    "Stack Mode"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_bigip.failover_peer",
+   "type": [
+    "string",
+    "reference"
+   ],
+   "reference": [
+    null,
+    "cmdb_ci_lb_bigip"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_interface.load_balancer",
+   "reference": [
+    "cmdb_ci_lb",
+    "cmdb_ci"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_interface.mac_address",
+   "label": [
+    "MAC address",
+    "MAC Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_pool.load_balancer",
+   "reference": [
+    "cmdb_ci_lb",
+    "cmdb_ci"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_pool.server_id",
+   "label": [
+    "Server ID",
+    "Server Id"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_pool_member.load_balancer",
+   "reference": [
+    "cmdb_ci_lb",
+    "cmdb_ci"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_pool_member.ip_address",
+   "label": [
+    "IP address",
+    "IP Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_service.load_balancer",
+   "reference": [
+    "cmdb_ci_lb",
+    "cmdb_ci"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_service.ip_address",
+   "label": [
+    "IP address",
+    "IP Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_service.server_protocol",
+   "label": [
+    "Server protocol",
+    "Server Protocol"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_service.listener_protocol",
+   "label": [
+    "Listener protocol",
+    "Listener Protocol"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_service.hit_count",
+   "label": [
+    "Hit count",
+    "Hit Count"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_vlan.load_balancer",
+   "reference": [
+    "cmdb_ci_lb",
+    "cmdb_ci"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_vlan.mac_address",
+   "label": [
+    "MAC address",
+    "MAC Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci_netgear.can_hub",
+   "label": [
+    "Can hub",
+    "Can hub IP"
+   ]
+  },
+  {
+   "column": "cmdb_ci_network_adapter.cmdb_ci",
+   "label": [
+    "Configuration item",
+    "Configuration Item"
+   ]
+  },
+  {
+   "column": "cmdb_ci_network_adapter.mac_address",
+   "label": [
+    "MAC address",
+    "MAC Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci_network_adapter.ip_address",
+   "label": [
+    "IP address",
+    "IP Address"
+   ]
+  },
+  {
+   "column": "cmdb_ci_network_adapter.dhcp_enabled",
+   "label": [
+    "DHCP enabled",
+    "DHCP Enabled"
+   ]
+  },
+  {
+   "column": "cmdb_ci_vm_instance.vm_inst_id",
+   "label": [
+    "VM instance ID",
+    "VM Instance ID"
+   ]
+  },
+  {
+   "column": "cmdb_ci_vm_instance.disks_size",
+   "label": [
+    "Disks size",
+    "Disks size (GB)"
+   ]
+  },
+  {
+   "column": "cmdb_model.cost",
+   "type": [
+    "currency",
+    "price"
+   ]
+  },
+  {
+   "column": "cmdb_model_category.name",
+   "type": [
+    "string",
+    "translated_text"
+   ]
+  },
+  {
+   "column": "cmdb_model_category.cmdb_ci_class",
+   "label": [
+    "CMDB CI class",
+    "CI class"
+   ]
+  },
+  {
+   "column": "cmdb_rel_ci.percent_outage",
+   "type": [
+    "string",
+    "integer"
+   ]
+  },
+  {
+   "column": "cmdb_rel_type.parent_descriptor",
+   "type": [
+    "string",
+    "translated_field"
+   ]
+  },
+  {
+   "column": "cmdb_rel_type.child_descriptor",
+   "type": [
+    "string",
+    "translated_field"
+   ]
+  },
+  {
+   "column": "cmdb_serial_number.cmdb_ci",
+   "reference": [
+    "cmdb_ci_hardware",
+    "cmdb_ci"
+   ],
+   "label": [
+    "Configuration item",
+    "Configuration Item"
+   ]
+  },
+  {
+   "column": "cmdb_serial_number.serial_number",
+   "label": [
+    "Serial number",
+    "Serial Number"
+   ]
+  },
+  {
+   "column": "cmdb_serial_number.serial_number_type",
+   "label": [
+    "Serial number type",
+    "Serial Number Type"
+   ]
+  },
+  {
+   "column": "cmdb_software_instance.installed_on",
+   "reference": [
+    "cmdb_ci_server",
+    "cmdb_ci"
+   ]
+  },
+  {
+   "column": "cmdb_software_instance.software",
+   "label": [
+    "Software",
+    "Product Name"
+   ]
+  },
+  {
+   "column": "cmn_location.street",
+   "type": [
+    "string",
+    "multi_two_lines"
+   ]
+  },
+  {
+   "column": "cmn_location.zip",
+   "label": [
+    "Zip / Postal code",
+    "Zip / Postal Code"
+   ]
+  },
+  {
+   "column": "cmn_location.lat_long_error",
+   "label": [
+    "Lat Long error",
+    "Lat long error"
+   ]
+  },
+  {
+   "column": "cmn_location.phone",
+   "type": [
+    "phone_number_e164",
+    "string"
+   ]
+  },
+  {
+   "column": "cmn_location.fax_phone",
+   "type": [
+    "phone_number_e164",
+    "string"
+   ]
+  },
+  {
+   "column": "cmn_location.phone_territory",
+   "type": [
+    "string",
+    "reference"
+   ],
+   "reference": [
+    null,
+    "sys_phone_territory"
+   ]
+  },
+  {
+   "column": "contract_sla.name",
+   "type": [
+    "string",
+    "translated_text"
+   ]
+  },
+  {
+   "column": "core_company.phone",
+   "type": [
+    "phone_number_e164",
+    "ph_number"
+   ]
+  },
+  {
+   "column": "core_company.fax_phone",
+   "type": [
+    "phone_number_e164",
+    "ph_number"
+   ]
+  },
+  {
+   "column": "core_company.street",
+   "type": [
+    "string",
+    "multi_two_lines"
+   ]
+  },
+  {
+   "column": "incident.parent_incident",
+   "label": [
+    "Parent incident",
+    "Parent Incident"
+   ]
+  },
+  {
+   "column": "incident.child_incidents",
+   "label": [
+    "Child incidents",
+    "Child Incidents"
+   ]
+  },
+  {
+   "column": "incident.reopened_by",
+   "label": [
+    "Reopened by",
+    "Last reopened by"
+   ]
+  },
+  {
+   "column": "incident.reopened_time",
+   "label": [
+    "Reopened time",
+    "Last reopened at"
+   ]
+  },
+  {
+   "column": "incident.cause",
+   "label": [
+    "Cause",
+    "Probable cause"
+   ]
+  },
+  {
+   "column": "incident.origin_id",
+   "label": [
+    "Origin ID",
+    "Origin"
+   ]
+  },
+  {
+   "column": "task.route_reason",
+   "label": [
+    "Route reason",
+    "Transfer reason"
+   ]
+  },
+  {
+   "column": "task.task_effective_number",
+   "label": [
+    "Task effective number",
+    "Effective number"
+   ]
+  },
+  {
+   "column": "task.universal_request",
+   "reference": [
+    "universal_request",
+    "task"
+   ],
+   "label": [
+    "Universal request",
+    "Universal Request"
+   ]
+  },
+  {
+   "column": "kb_knowledge.text",
+   "type": [
+    "html",
+    "translated_html"
+   ]
+  },
+  {
+   "column": "kb_knowledge.workflow_state",
+   "type": [
+    "string",
+    "workflow"
+   ]
+  },
+  {
+   "column": "kb_knowledge.source",
+   "label": [
+    "Source Task",
+    "Source task"
+   ]
+  },
+  {
+   "column": "problem.related_incidents",
+   "label": [
+    "Related incidents",
+    "Related Incidents"
+   ]
+  },
+  {
+   "column": "problem.primary_known_error_article",
+   "reference": [
+    "kb_knowledge",
+    "kb_template_known_error_article"
+   ]
+  },
+  {
+   "column": "problem.workaround",
+   "type": [
+    "string",
+    "html"
+   ]
+  },
+  {
+   "column": "problem.workaround_communicated_at",
+   "label": [
+    "Workaround communicated at",
+    "Workaround communicated"
+   ]
+  },
+  {
+   "column": "problem.cause_notes",
+   "type": [
+    "string",
+    "html"
+   ]
+  },
+  {
+   "column": "problem.fix_notes",
+   "type": [
+    "string",
+    "html"
+   ]
+  },
+  {
+   "column": "problem.fix_communicated_at",
+   "label": [
+    "Fix communicated at",
+    "Fix communicated"
+   ]
+  },
+  {
+   "column": "problem.review_outcome",
+   "label": [
+    "Review outcome",
+    "Major problem review notes"
+   ]
+  },
+  {
+   "column": "problem_task.problem",
+   "label": [
+    "Source problem",
+    "Problem"
+   ]
+  },
+  {
+   "column": "problem_task.workaround",
+   "type": [
+    "string",
+    "html"
+   ]
+  },
+  {
+   "column": "problem_task.fix_notes",
+   "type": [
+    "string",
+    "html"
+   ]
+  },
+  {
+   "column": "sc_cat_item.name",
+   "type": [
+    "string",
+    "translated_text"
+   ]
+  },
+  {
+   "column": "sc_cat_item.short_description",
+   "type": [
+    "string",
+    "translated_text"
+   ]
+  },
+  {
+   "column": "sc_cat_item.description",
+   "type": [
+    "html",
+    "translated_html"
+   ]
+  },
+  {
+   "column": "sc_cat_item.delivery_plan",
+   "label": [
+    "Execution plan",
+    "Execution Plan"
+   ]
+  },
+  {
+   "column": "sc_cat_item.recurring_frequency",
+   "label": [
+    "Recurring frequency",
+    "Recurring price frequency"
+   ]
+  },
+  {
+   "column": "sc_cat_item.list_price",
+   "type": [
+    "price",
+    "currency"
+   ],
+   "label": [
+    "List price",
+    "List Price"
+   ]
+  },
+  {
+   "column": "sc_cat_item.cost",
+   "type": [
+    "price",
+    "decimal"
+   ]
+  },
+  {
+   "column": "sc_cat_item.roles",
+   "type": [
+    "string",
+    "user_roles"
+   ]
+  },
+  {
+   "column": "sc_cat_item.group",
+   "label": [
+    "Group",
+    "Fulfillment group"
+   ]
+  },
+  {
+   "column": "sc_cat_item.visible_standalone",
+   "label": [
+    "Visible standalone",
+    "Visible elsewhere"
+   ]
+  },
+  {
+   "column": "sc_cat_item.visible_guide",
+   "label": [
+    "Visible on guide",
+    "Visible on Guides"
+   ]
+  },
+  {
+   "column": "sc_cat_item.visible_bundle",
+   "label": [
+    "Visible bundle",
+    "Visible on Bundles"
+   ]
+  },
+  {
+   "column": "sc_req_item.price",
+   "type": [
+    "price",
+    "currency"
+   ]
+  },
+  {
+   "column": "sc_req_item.stage",
+   "type": [
+    "string",
+    "workflow"
+   ]
+  },
+  {
+   "column": "sc_req_item.order_guide",
+   "label": [
+    "Order guide",
+    "Order Guide"
+   ]
+  },
+  {
+   "column": "sc_request.stage",
+   "type": [
+    "string",
+    "workflow"
+   ]
+  },
+  {
+   "column": "sc_request.price",
+   "type": [
+    "price",
+    "currency"
+   ]
+  },
+  {
+   "column": "svc_ci_assoc.service_id",
+   "label": [
+    "Service",
+    "Service Id"
+   ]
+  },
+  {
+   "column": "svc_ci_assoc.ci_id",
+   "label": [
+    "CI",
+    "Configuration Item Id"
+   ]
+  },
+  {
+   "column": "sys_attachment.table_sys_id",
+   "type": [
+    "GUID",
+    "char"
+   ],
+   "label": [
+    "Table sys_id",
+    "Table sys ID"
+   ]
+  },
+  {
+   "column": "sys_attachment.size_bytes",
+   "type": [
+    "integer",
+    "longint"
+   ],
+   "label": [
+    "Size (bytes)",
+    "Size bytes"
+   ]
+  },
+  {
+   "column": "sys_audit.tablename",
+   "type": [
+    "string",
+    "short_table_name"
+   ],
+   "label": [
+    "Table name",
+    "Table Name"
+   ]
+  },
+  {
+   "column": "sys_audit.documentkey",
+   "type": [
+    "GUID",
+    "char"
+   ],
+   "label": [
+    "Document key",
+    "Document Key"
+   ]
+  },
+  {
+   "column": "sys_audit.fieldname",
+   "type": [
+    "string",
+    "short_field_name"
+   ],
+   "label": [
+    "Field name",
+    "Field Name"
+   ]
+  },
+  {
+   "column": "sys_audit.record_checkpoint",
+   "label": [
+    "Record checkpoint",
+    "Update count"
+   ]
+  },
+  {
+   "column": "sys_audit.internal_checkpoint",
+   "type": [
+    "integer",
+    "string"
+   ],
+   "label": [
+    "Internal checkpoint",
+    "Record internal checkpoint"
+   ]
+  },
+  {
+   "column": "sys_db_object.label",
+   "type": [
+    "translated_field",
+    "documentation_field"
+   ]
+  },
+  {
+   "column": "sys_dictionary.column_label",
+   "type": [
+    "string",
+    "documentation_field"
+   ]
+  },
+  {
+   "column": "sys_journal_field.name",
+   "type": [
+    "table_name",
+    "short_table_name"
+   ],
+   "label": [
+    "Table name",
+    "Name"
+   ]
+  },
+  {
+   "column": "sys_journal_field.element_id",
+   "type": [
+    "GUID",
+    "char"
+   ]
+  },
+  {
+   "column": "sys_journal_field.element",
+   "type": [
+    "string",
+    "short_field_name"
+   ]
+  },
+  {
+   "column": "sys_user.employee_number",
+   "label": [
+    "Employee ID",
+    "Employee number"
+   ]
+  },
+  {
+   "column": "sys_user.phone",
+   "type": [
+    "phone_number_e164",
+    "ph_number"
+   ]
+  },
+  {
+   "column": "sys_user.mobile_phone",
+   "type": [
+    "phone_number_e164",
+    "ph_number"
+   ]
+  },
+  {
+   "column": "sys_user.home_phone",
+   "type": [
+    "phone_number_e164",
+    "ph_number"
+   ]
+  },
+  {
+   "column": "sys_user.country",
+   "label": [
+    "Country",
+    "Country code"
+   ]
+  },
+  {
+   "column": "sys_user.street",
+   "type": [
+    "string",
+    "multi_two_lines"
+   ]
+  },
+  {
+   "column": "sys_user.roles",
+   "type": [
+    "string",
+    "user_roles"
+   ]
+  },
+  {
+   "column": "sys_user.introduction",
+   "label": [
+    "Introduction",
+    "Prefix"
+   ]
+  },
+  {
+   "column": "sys_user_group.roles",
+   "type": [
+    "string",
+    "user_roles"
+   ]
+  },
+  {
+   "column": "sys_user_has_role.granted_by",
+   "reference": [
+    "sys_user",
+    "sys_user_group"
+   ]
+  },
+  {
+   "column": "sys_user_role.includes_roles",
+   "label": [
+    "Contains roles",
+    "Includes roles"
+   ]
+  },
+  {
+   "column": "sys_user_role.grantable",
+   "label": [
+    "Can delegate",
+    "Grantable"
+   ]
+  },
+  {
+   "column": "sysapproval_approver.document_id",
+   "label": [
+    "Document",
+    "Approving"
+   ]
+  },
+  {
+   "column": "sysapproval_approver.comments",
+   "type": [
+    "journal",
+    "journal_input"
+   ]
+  },
+  {
+   "column": "sysapproval_approver.group",
+   "reference": [
+    "sys_user_group",
+    "sysapproval_group"
+   ]
+  },
+  {
+   "column": "task.business_service",
+   "label": [
+    "Business service",
+    "Service"
+   ]
+  },
+  {
+   "column": "task.comments_and_work_notes",
+   "label": [
+    "Comments and work notes",
+    "Comments and Work notes"
+   ]
+  },
+  {
+   "column": "task.sla_due",
+   "type": [
+    "glide_date_time",
+    "due_date"
+   ]
+  },
+  {
+   "column": "task.activity_due",
+   "type": [
+    "glide_date_time",
+    "due_date"
+   ]
+  },
+  {
+   "column": "task.user_input",
+   "type": [
+    "string",
+    "user_input"
+   ]
+  },
+  {
+   "column": "task_ci.ci_item",
+   "label": [
+    "Configuration item",
+    "Configuration Item"
+   ]
+  },
+  {
+   "column": "task_cmdb_ci_service.cmdb_ci_service",
+   "reference": [
+    "cmdb_ci_service",
+    "cmdb_ci"
+   ],
+   "label": [
+    "Configuration item",
+    "Configuration Item"
+   ]
+  },
+  {
+   "column": "task_sla.sla",
+   "label": [
+    "SLA",
+    "SLA definition"
+   ]
+  },
+  {
+   "column": "task_sla.percentage",
+   "type": [
+    "decimal",
+    "percent_complete"
+   ]
+  },
+  {
+   "column": "task_sla.business_percentage",
+   "type": [
+    "decimal",
+    "percent_complete"
+   ]
+  }
+ ],
+ "columns_absent": [
+  "alm_asset.mac_addr",
+  "alm_asset.ot_entity",
+  "alm_hardware.mac_address",
+  "cmdb_ci_business_app.application_category",
+  "cmdb_ci_business_app.application_family",
+  "cmdb_ci_business_app.planned_disposition",
+  "cmdb_ci_db_catalog.instance",
+  "cmdb_ci_db_instance.type",
+  "cmdb_ci_ip_router.port",
+  "cmdb_ci_lb_interface.index",
+  "cmdb_ci_lb_pool.index",
+  "cmdb_ci_lb_service.service_port",
+  "cmdb_ci_lb_service.service_type",
+  "cmdb_model_category.model_class",
+  "cmdb_model_category.parent",
+  "incident.problem_id",
+  "incident.rfc",
+  "incident.caused_by",
+  "incident.skills",
+  "problem_task.completed_by",
+  "problem_task.completed_at",
+  "sys_group_has_role.include_members",
+  "sys_user.sso_source",
+  "task_ci.asset_action",
+  "task_ci.swapped_ci"
+ ],
+ "inactive": [
+  "change_request.cab_date",
+  "task.wf_activity",
+  "task.rejection_goto"
+ ],
+ "choice_values_dropped": [
+  "cmdb_ci_vm_instance.state=On",
+  "cmdb_ci_vm_instance.state=Off",
+  "cmdb_ci_vm_instance.state=Terminated",
+  "incident.category=Inquiry / Help",
+  "incident.category=Software",
+  "incident.category=Hardware",
+  "incident.category=Network",
+  "incident.category=Database",
+  "problem.state=1",
+  "problem.state=2",
+  "problem.state=3",
+  "problem.state=4",
+  "problem_task.problem_task_type=root_cause_analysis",
+  "problem_task.state=-5",
+  "problem_task.state=1",
+  "problem_task.state=2",
+  "problem_task.state=3",
+  "problem_task.state=4",
+  "problem_task.state=7"
+ ],
+ "moved": [
+  [
+   "incident.route_reason",
+   "task"
+  ],
+  [
+   "incident.contract",
+   "task"
+  ],
+  [
+   "incident.task_effective_number",
+   "task"
+  ],
+  [
+   "incident.universal_request",
+   "task"
+  ]
+ ],
+ "dropped_duplicate": [
+  [
+   "problem.knowledge",
+   "task"
+  ]
+ ],
+ "renamed": [
+  [
+   "cmdb_ci_business_app",
+   "business_process",
+   "apm_business_process"
+  ],
+  [
+   "cmdb_ci_business_app",
+   "architecture",
+   "architecture_type"
+  ],
+  [
+   "cmdb_ci_lb_service",
+   "service_protocol",
+   "server_protocol"
+  ],
+  [
+   "cmdb_ci_server",
+   "disaster_backup",
+   "dr_backup"
+  ],
+  [
+   "problem",
+   "known_error_article",
+   "primary_known_error_article"
+  ]
+ ],
+ "columns_added": [
+  [
+   "alm_asset",
+   12
+  ],
+  [
+   "alm_hardware",
+   1
+  ],
+  [
+   "business_unit",
+   1
+  ],
+  [
+   "change_request",
+   10
+  ],
+  [
+   "change_task",
+   1
+  ],
+  [
+   "cmdb_ci",
+   11
+  ],
+  [
+   "cmdb_ci_aix_server",
+   1
+  ],
+  [
+   "cmdb_ci_apache_web_server",
+   6
+  ],
+  [
+   "cmdb_ci_app_server",
+   1
+  ],
+  [
+   "cmdb_ci_app_server_weblogic",
+   3
+  ],
+  [
+   "cmdb_ci_app_server_websphere",
+   3
+  ],
+  [
+   "cmdb_ci_appl",
+   9
+  ],
+  [
+   "cmdb_ci_business_app",
+   20
+  ],
+  [
+   "cmdb_ci_db_catalog",
+   1
+  ],
+  [
+   "cmdb_ci_db_instance",
+   1
+  ],
+  [
+   "cmdb_ci_db_mssql_instance",
+   4
+  ],
+  [
+   "cmdb_ci_db_mysql_instance",
+   4
+  ],
+  [
+   "cmdb_ci_db_ora_instance",
+   1
+  ],
+  [
+   "cmdb_ci_db_postgresql_instance",
+   1
+  ],
+  [
+   "cmdb_ci_esx_server",
+   5
+  ],
+  [
+   "cmdb_ci_hardware",
+   2
+  ],
+  [
+   "cmdb_ci_lb_backend_server",
+   2
+  ],
+  [
+   "cmdb_ci_lb_f5_gtm",
+   1
+  ],
+  [
+   "cmdb_ci_lb_f5_ltm",
+   1
+  ],
+  [
+   "cmdb_ci_lb_isa",
+   1
+  ],
+  [
+   "cmdb_ci_lb_pool",
+   2
+  ],
+  [
+   "cmdb_ci_lb_pool_member",
+   2
+  ],
+  [
+   "cmdb_ci_lb_radware",
+   1
+  ],
+  [
+   "cmdb_ci_lb_service",
+   6
+  ],
+  [
+   "cmdb_ci_linux_server",
+   1
+  ],
+  [
+   "cmdb_ci_netgear",
+   17
+  ],
+  [
+   "cmdb_ci_network_adapter",
+   3
+  ],
+  [
+   "cmdb_ci_query_based_service",
+   8
+  ],
+  [
+   "cmdb_ci_service",
+   30
+  ],
+  [
+   "cmdb_ci_service_auto",
+   5
+  ],
+  [
+   "cmdb_ci_service_calculated",
+   6
+  ],
+  [
+   "cmdb_ci_service_discovered",
+   8
+  ],
+  [
+   "cmdb_ci_spkg",
+   3
+  ],
+  [
+   "cmdb_ci_vm_instance",
+   3
+  ],
+  [
+   "cmdb_ci_vm_object",
+   2
+  ],
+  [
+   "cmdb_ci_vmware_instance",
+   8
+  ],
+  [
+   "cmdb_model",
+   44
+  ],
+  [
+   "cmdb_model_category",
+   11
+  ],
+  [
+   "cmdb_rel_type",
+   1
+  ],
+  [
+   "cmdb_serial_number",
+   1
+  ],
+  [
+   "cmdb_software_instance",
+   3
+  ],
+  [
+   "cmn_department",
+   2
+  ],
+  [
+   "cmn_location",
+   9
+  ],
+  [
+   "contract_sla",
+   23
+  ],
+  [
+   "core_company",
+   16
+  ],
+  [
+   "kb_knowledge",
+   42
+  ],
+  [
+   "problem",
+   4
+  ],
+  [
+   "problem_task",
+   9
+  ],
+  [
+   "sc_cat_item",
+   48
+  ],
+  [
+   "sc_req_item",
+   3
+  ],
+  [
+   "sc_request",
+   3
+  ],
+  [
+   "sc_task",
+   3
+  ],
+  [
+   "service_offering",
+   6
+  ],
+  [
+   "svc_ci_assoc",
+   1
+  ],
+  [
+   "sys_attachment",
+   8
+  ],
+  [
+   "sys_choice",
+   2
+  ],
+  [
+   "sys_db_object",
+   22
+  ],
+  [
+   "sys_dictionary",
+   49
+  ],
+  [
+   "sys_documentation",
+   3
+  ],
+  [
+   "sys_group_has_role",
+   1
+  ],
+  [
+   "sys_user",
+   9
+  ],
+  [
+   "sys_user_group",
+   1
+  ],
+  [
+   "sys_user_has_role",
+   4
+  ],
+  [
+   "sys_user_role",
+   4
+  ],
+  [
+   "sysapproval_approver",
+   10
+  ],
+  [
+   "task_ci",
+   4
+  ],
+  [
+   "task_cmdb_ci_business_app",
+   1
+  ],
+  [
+   "task_service_offering",
+   1
+  ],
+  [
+   "task_sla",
+   6
+  ],
+  [
+   "sc_cat_item_guide",
+   6
+  ],
+  [
+   "cmdb_ci_infra_service",
+   1
+  ],
+  [
+   "cmdb_ci_vcenter_server_obj",
+   3
+  ],
+  [
+   "sys_metadata",
+   5
+  ],
+  [
+   "cmdb_ci_business_process",
+   8
+  ],
+  [
+   "kb_template_known_error_article",
+   3
+  ],
+  [
+   "sysapproval_group",
+   4
+  ],
+  [
+   "alm_license",
+   6
+  ],
+  [
+   "cmdb_ci_vcenter",
+   4
+  ],
+  [
+   "cmdb_software_product_model",
+   24
+  ]
+ ],
+ "types_seen": [
+  "boolean",
+  "catalog_preview",
+  "char",
+  "color",
+  "conditions",
+  "currency",
+  "decimal",
+  "document_id",
+  "documentation_field",
+  "due_date",
+  "dynamic_attribute_store",
+  "email",
+  "expression",
+  "field_name",
+  "float",
+  "glide_action_list",
+  "glide_date",
+  "glide_date_time",
+  "glide_duration",
+  "glide_list",
+  "hash",
+  "html",
+  "image",
+  "integer",
+  "ip_addr",
+  "journal",
+  "journal_input",
+  "journal_list",
+  "json",
+  "longint",
+  "markdown",
+  "multi_two_lines",
+  "password",
+  "percent_complete",
+  "ph_number",
+  "phone_number_e164",
+  "price",
+  "record_hierarchy_path",
+  "reference",
+  "script",
+  "script_plain",
+  "short_field_name",
+  "short_table_name",
+  "string",
+  "sys_class_code",
+  "table_name",
+  "timer",
+  "translated_field",
+  "translated_html",
+  "translated_text",
+  "unknown",
+  "url",
+  "user_image",
+  "user_input",
+  "user_roles",
+  "wide_text",
+  "wiki_text",
+  "workflow"
+ ]
+}

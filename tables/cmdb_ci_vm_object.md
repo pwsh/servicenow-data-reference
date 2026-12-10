@@ -20,7 +20,7 @@ sources:
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `cmdb_ci_avi_controller`, `cmdb_ci_avi_controller_cluster`, `cmdb_ci_avi_service_engine`, `cmdb_ci_lb_backend_server`, `cmdb_ci_vm_instance`, `cmdb_ci_vmware_instance`
+- Subclasses (in this reference): `cmdb_ci_avi_controller`, `cmdb_ci_avi_controller_cluster`, `cmdb_ci_avi_service_engine`, `cmdb_ci_avi_tenant`, `cmdb_ci_lb_backend_server`, `cmdb_ci_lb_health_service`, `cmdb_ci_vm_instance`, `cmdb_ci_vmware_instance`
 
 ## Columns defined on `cmdb_ci_vm_object`
 

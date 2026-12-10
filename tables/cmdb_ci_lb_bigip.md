@@ -67,6 +67,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `default_gateway` | string |  | `cmdb_ci_hardware` |
 | `internet_facing` | boolean |  | `cmdb_ci_hardware` |
 | `most_frequent_user` | reference | `sys_user` | `cmdb_ci_hardware` |
+| `processor_name` | reference | `samp_processor_definition` | `cmdb_ci_hardware` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -165,6 +166,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `dr_backup` | `cmdb_ci_server` | `dr_backup.name` |
 | `cpu_manufacturer` | `core_company` | `cpu_manufacturer.name` |
 | `most_frequent_user` | `sys_user` | `most_frequent_user.name` |
+| `processor_name` | `samp_processor_definition` | `processor_name.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |

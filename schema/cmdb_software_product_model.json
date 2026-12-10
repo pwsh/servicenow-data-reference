@@ -249,6 +249,485 @@
    "confidence": "instance"
   },
   {
+   "name": "allow_content_updates",
+   "label": "Allow automated content update",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "apply_to_subscriptions",
+   "label": "Apply to subscriptions",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "auto_generate_client_access_for_allocations",
+   "label": "Auto-generate client access for allocations",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "blacklisted",
+   "label": "Restricted software",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "condition_name",
+   "label": "Condition name",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "consumption_summary",
+   "label": "Consumption summary",
+   "type": "reference",
+   "reference": "sam_saas_consumption_summary",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "created_source",
+   "label": "Created source",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "system_property",
+     "label": "System property"
+    },
+    {
+     "value": "guided_setup",
+     "label": "Guided setup"
+    },
+    {
+     "value": "entitlement_import",
+     "label": "Entitlement Import"
+    },
+    {
+     "value": "software_model_suites",
+     "label": "Software Model Suites"
+    },
+    {
+     "value": "downgrade_rights",
+     "label": "Downgrade Rights"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "database_option",
+   "label": "Database option",
+   "type": "reference",
+   "reference": "samp_oracle_option_set",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "database_option_condition",
+   "label": "Database option condition",
+   "type": "conditions",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "discovery_map",
+   "label": "Discovery map",
+   "type": "reference",
+   "reference": "samp_sw_entitlement_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "downgrade_rank",
+   "label": "Downgrade rank",
+   "type": "integer",
+   "max_length": 4,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "edition_operator",
+   "label": "Edition condition",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "starts_with",
+     "label": "starts with"
+    },
+    {
+     "value": "is",
+     "label": "is"
+    },
+    {
+     "value": "is_anything",
+     "label": "is anything"
+    },
+    {
+     "value": "is_empty",
+     "label": "is empty"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "inference_number",
+   "label": "Inference number",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "inference_option",
+   "label": "Inference option",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "number",
+     "label": "Number"
+    },
+    {
+     "value": "percent",
+     "label": "Percent"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "install_condition",
+   "label": "Software install condition",
+   "type": "conditions",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "install_count",
+   "label": "Install count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "language",
+   "label": "Language",
+   "type": "reference",
+   "reference": "samp_language",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "language_operator",
+   "label": "Language condition",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "is",
+     "label": "is"
+    },
+    {
+     "value": "is_anything",
+     "label": "is anything"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "license_all_installs_accessed_by_clients",
+   "label": "License all installs",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "license_under_management",
+   "label": "License under management",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "lifecycles_generated",
+   "label": "Lifecycles generated",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "missing_downgrade_rights",
+   "label": "Missing downgrade rights",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "missing_entitlements",
+   "label": "Missing entitlements",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "named_user_type",
+   "label": "Named user type",
+   "type": "reference",
+   "reference": "samp_named_user_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "platform",
+   "label": "Platform",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "anything",
+     "label": "-- Anything --"
+    },
+    {
+     "value": "windows",
+     "label": "Windows"
+    },
+    {
+     "value": "mac",
+     "label": "Mac"
+    },
+    {
+     "value": "unix",
+     "label": "Unix"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "platform_operator",
+   "label": "Platform condition",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "is",
+     "label": "is"
+    },
+    {
+     "value": "is_anything",
+     "label": "is anything"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "product",
+   "label": "Product",
+   "type": "reference",
+   "reference": "samp_sw_product",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "rank",
+   "label": "Rank",
+   "type": "integer",
+   "max_length": 4,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "subscription_condition",
+   "label": "Subscription condition",
+   "type": "conditions",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "sw_product_type",
+   "label": "Product type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "child",
+     "label": "Child"
+    },
+    {
+     "value": "driver",
+     "label": "Driver"
+    },
+    {
+     "value": "licensable",
+     "label": "Licensable"
+    },
+    {
+     "value": "not licensable",
+     "label": "Not Licensable"
+    },
+    {
+     "value": "patch",
+     "label": "Patch"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "unit_of_consumption",
+   "label": "Unit of consumption",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "usage_summary",
+   "label": "Usage summary",
+   "type": "reference",
+   "reference": "samp_subscription_usage_summary",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
+  },
+  {
+   "name": "version_operator",
+   "label": "Version condition",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "starts_with",
+     "label": "starts with"
+    },
+    {
+     "value": "is",
+     "label": "is"
+    },
+    {
+     "value": "is_anything",
+     "label": "is anything"
+    },
+    {
+     "value": "is_empty",
+     "label": "is empty"
+    }
+   ],
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
+   "name": "work_notes",
+   "label": "Work notes",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_software_product_model",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Foundation"
+  },
+  {
    "name": "name",
    "label": "Name",
    "type": "string",

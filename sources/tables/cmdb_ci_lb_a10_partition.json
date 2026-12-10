@@ -11,7 +11,7 @@
   ],
   "notes": [
     "Parent not documented; modelled under cmdb_ci. Types inferred from descriptions.",
-    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
+    "Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin."
   ],
   "related_tables": [],
   "columns": [
@@ -22,11 +22,13 @@
       "choice": false,
       "reference": null,
       "description": "Partition id assigned by the admin.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "inactive": true,
+      "doc_confidence": "documented"
     },
     {
       "name": "max_aflex",
@@ -35,11 +37,13 @@
       "choice": false,
       "reference": null,
       "description": "Maximum aFleX scripts in the partition.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "inactive": true,
+      "doc_confidence": "documented"
     },
     {
       "name": "admin_count",
@@ -48,11 +52,13 @@
       "choice": false,
       "reference": null,
       "description": "Admins assigned to the partition.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "inactive": true,
+      "doc_confidence": "documented"
     },
     {
       "name": "l3v",
@@ -61,12 +67,14 @@
       "choice": false,
       "reference": null,
       "description": "Whether Layer 2/3 virtualization is enabled.",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "inactive": true,
+      "doc_confidence": "documented"
     }
   ],
-  "instance_status": "absent"
+  "plugin": "CMDB CI Class Models"
 }

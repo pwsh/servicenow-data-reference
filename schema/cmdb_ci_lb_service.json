@@ -118,8 +118,9 @@
    "type": "string",
    "choice": true,
    "defined_on": "cmdb_ci_lb_service",
-   "confidence": "documented",
-   "instance_status": "absent",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Frontend or Backend (GCP).",
    "sources": [

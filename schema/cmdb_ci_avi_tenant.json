@@ -1,9 +1,10 @@
 {
  "table": "cmdb_ci_avi_tenant",
- "label": "Avi Tenant",
+ "label": "AVI Tenant",
  "release": "brazil",
- "extends": "cmdb_ci",
+ "extends": "cmdb_ci_vm_object",
  "ancestors": [
+  "cmdb_ci_vm_object",
   "cmdb_ci",
   "cmdb"
  ],
@@ -11,16 +12,19 @@
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-lb",
- "instance_status": "absent",
+ "instance_status": null,
  "label_de": null,
  "columns": [
   {
    "name": "object_id",
    "label": "Object ID",
    "type": "string",
+   "max_length": 512,
    "choice": false,
    "defined_on": "cmdb_ci_avi_tenant",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "plugin": "CMDB CI Class Models",
    "name_basis": "docs",
    "description": "Tenant id.",
    "sources": [
@@ -34,11 +38,22 @@
    "choice": false,
    "defined_on": "cmdb_ci_avi_tenant",
    "confidence": "documented",
+   "instance_status": "absent",
    "name_basis": "docs",
    "description": "URL of the tenant.",
    "sources": [
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
    ]
+  },
+  {
+   "name": "server",
+   "label": "Server",
+   "type": "reference",
+   "reference": "cmdb_ci_server",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_vm_object",
+   "confidence": "instance"
   },
   {
    "name": "name",
@@ -1432,5 +1447,6 @@
  ],
  "doc_sources": [
   "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
- ]
+ ],
+ "plugin": "CMDB CI Class Models"
 }

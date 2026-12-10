@@ -1,0 +1,278 @@
+[
+ {
+  "child_descriptor": "Allocated to",
+  "name": "Allocated from::Allocated to",
+  "parent_descriptor": "Allocated from",
+  "sys_id": "04180212371a200032ff8c00dfbe5d08"
+ },
+ {
+  "child_descriptor": "Allocated from",
+  "name": "Allocated to::Allocated from",
+  "parent_descriptor": "Allocated to",
+  "sys_id": "51678212371a200032ff8c00dfbe5d39"
+ },
+ {
+  "child_descriptor": "Applicative Flow From",
+  "name": "Applicative Flow To::Applicative Flow From",
+  "parent_descriptor": "Applicative Flow To",
+  "sys_id": "85d98503ff100200d699ffffffffff8c"
+ },
+ {
+  "child_descriptor": "Cluster",
+  "name": "Cluster of::Cluster",
+  "parent_descriptor": "Cluster of",
+  "sys_id": "a99d39118f10310091769012cbbe4429"
+ },
+ {
+  "child_descriptor": "Connects",
+  "name": "Connected by::Connects",
+  "parent_descriptor": "Connected by",
+  "sys_id": "3deab95338a02000c18673032c71b876"
+ },
+ {
+  "child_descriptor": "Connected by",
+  "name": "Connects to::Connected by",
+  "parent_descriptor": "Connects to",
+  "sys_id": "5599a965c0a8010e00da3b58b113d70e"
+ },
+ {
+  "child_descriptor": "Consumes",
+  "name": "Consumed by::Consumes",
+  "parent_descriptor": "Consumed by",
+  "sys_id": "c57e96cdff602000dada361332f49d18"
+ },
+ {
+  "child_descriptor": "Consumed by",
+  "name": "Consumes::Consumed by",
+  "parent_descriptor": "Consumes",
+  "sys_id": "41008aa6ef32010098d5925495c0fb94"
+ },
+ {
+  "child_descriptor": "Contained by",
+  "name": "Contains::Contained by",
+  "parent_descriptor": "Contains",
+  "sys_id": "55c95bf6c0a8010e0118ec7056ebc54d"
+ },
+ {
+  "child_descriptor": "Controlled by",
+  "name": "Controller for::Controlled by",
+  "parent_descriptor": "Controller for",
+  "sys_id": "9aac679137303100dcd445cbbebe5d7f"
+ },
+ {
+  "child_descriptor": "Cooled By",
+  "name": "Cools::Cooled By",
+  "parent_descriptor": "Cools",
+  "sys_id": "015633570a0a0bc70029121512d46ede"
+ },
+ {
+  "child_descriptor": "Provides DR for",
+  "name": "DR provided by::Provides DR for",
+  "parent_descriptor": "DR provided by",
+  "sys_id": "63032f62c0a8010e0081e1f99c876bf7"
+ },
+ {
+  "child_descriptor": "Gets resources from",
+  "name": "Defines resources for::Gets resources from",
+  "parent_descriptor": "Defines resources for",
+  "sys_id": "de5aeb6a0ab3015854626f204fb7b1c0"
+ },
+ {
+  "child_descriptor": "Used by",
+  "name": "Depends on::Used by",
+  "parent_descriptor": "Depends on",
+  "sys_id": "1a9cb166f1571100a92eb60da2bce5c5"
+ },
+ {
+  "child_descriptor": "Discovered from",
+  "name": "Discovers::Discovered from",
+  "parent_descriptor": "Discovers",
+  "sys_id": "061398a637432100dcd445cbbebe5da6"
+ },
+ {
+  "child_descriptor": "Distributes",
+  "name": "Distributed by::Distributes",
+  "parent_descriptor": "Distributed by",
+  "sys_id": "0898719c37020100dcd48c00dfbe5d43"
+ },
+ {
+  "child_descriptor": "Exchanges data with",
+  "name": "Exchanges data with::Exchanges data with",
+  "parent_descriptor": "Exchanges data with",
+  "sys_id": "607ad1b2c0a8010e01941856b365af90"
+ },
+ {
+  "child_descriptor": "Imports from",
+  "name": "Exports to::Imports from",
+  "parent_descriptor": "Exports to",
+  "sys_id": "0e8ffb1537303100dcd445cbbebe5d40"
+ },
+ {
+  "child_descriptor": "Fed By",
+  "name": "Feeds::Fed By",
+  "parent_descriptor": "Feeds",
+  "sys_id": "01567b060a0a0bc700870af37e0dbe43"
+ },
+ {
+  "child_descriptor": "Template for",
+  "name": "From template::Template for",
+  "parent_descriptor": "From template",
+  "sys_id": "ab351acc0ab30154086e6528005fe44d"
+ },
+ {
+  "child_descriptor": "Hosts",
+  "name": "Hosted on::Hosts",
+  "parent_descriptor": "Hosted on",
+  "sys_id": "5f985e0ec0a8010e00a9714f2a172815"
+ },
+ {
+  "child_descriptor": "IP Connection",
+  "name": "IP Connection::IP Connection",
+  "parent_descriptor": "IP Connection",
+  "sys_id": "281d7566f1571100a92eb60da2bce50d"
+ },
+ {
+  "child_descriptor": "Impacted By",
+  "name": "Impacts::Impacted By",
+  "parent_descriptor": "Impacts",
+  "sys_id": "11ee47317f723100ed1c3b19befa91f9"
+ },
+ {
+  "child_descriptor": "Implement End Point From",
+  "name": "Implement End Point To::Implement End Point From",
+  "parent_descriptor": "Implement End Point To",
+  "sys_id": "45e94a74532221007c949096a11c0861"
+ },
+ {
+  "child_descriptor": "Rack contains",
+  "name": "In Rack::Rack contains",
+  "parent_descriptor": "In Rack",
+  "sys_id": "e76b8c7b0a0a0aa70082c9f7c2f9dc64"
+ },
+ {
+  "child_descriptor": "Instance of",
+  "name": "Instantiates::Instance of",
+  "parent_descriptor": "Instantiates",
+  "sys_id": "7f3598c2a9fe156100bf97e8d77a89e3"
+ },
+ {
+  "child_descriptor": "Instantiated by",
+  "name": "Instantiates::Instantiated by",
+  "parent_descriptor": "Instantiates",
+  "sys_id": "1bb40e370a0a0b323d85a1ce84f8feae"
+ },
+ {
+  "child_descriptor": "Contains Room",
+  "name": "Located In::Contains Room",
+  "parent_descriptor": "Located In",
+  "sys_id": "e8254c8e0a0a0aa7008e7b4550e49047"
+ },
+ {
+  "child_descriptor": "Zone contains",
+  "name": "Located in Zone::Zone contains",
+  "parent_descriptor": "Located in Zone",
+  "sys_id": "e7f235380a0a0aa7000e410d8c6a9a54"
+ },
+ {
+  "child_descriptor": "Houses",
+  "name": "Located in::Houses",
+  "parent_descriptor": "Located in",
+  "sys_id": "e81e87c30a0a0aa7002dd03d09af0f6a"
+ },
+ {
+  "child_descriptor": "Manages",
+  "name": "Managed by::Manages",
+  "parent_descriptor": "Managed by",
+  "sys_id": "bf83653c0ab30150761028c73a4de0f4"
+ },
+ {
+  "child_descriptor": "Stack Member of",
+  "name": "Master of::Stack Member of",
+  "parent_descriptor": "Master of",
+  "sys_id": "c8c685710b22130005d90d2835673aa8"
+ },
+ {
+  "child_descriptor": "Member of",
+  "name": "Members::Member of",
+  "parent_descriptor": "Members",
+  "sys_id": "55c913d3c0a8010e012d1563182d6050"
+ },
+ {
+  "child_descriptor": "Owned by",
+  "name": "Owns::Owned by",
+  "parent_descriptor": "Owns",
+  "sys_id": "25242fb2377a9200738d021a54990e88"
+ },
+ {
+  "child_descriptor": "Powered by",
+  "name": "Powers::Powered by",
+  "parent_descriptor": "Powers",
+  "sys_id": "55ba4972c0a8010e01c5feb5ca39c04c"
+ },
+ {
+  "child_descriptor": "Provides",
+  "name": "Provided By::Provides",
+  "parent_descriptor": "Provided By",
+  "sys_id": "4afd799338a02000c18673032c71b817"
+ },
+ {
+  "child_descriptor": "Stored on",
+  "name": "Provides storage for::Stored on",
+  "parent_descriptor": "Provides storage for",
+  "sys_id": "c6fd799338a02000c18673032c71b81d"
+ },
+ {
+  "child_descriptor": "Provided by",
+  "name": "Provides::Provided by",
+  "parent_descriptor": "Provides",
+  "sys_id": "f67e9ecdff602000dada361332f49d35"
+ },
+ {
+  "child_descriptor": "Provisioned",
+  "name": "Provisioned From::Provisioned",
+  "parent_descriptor": "Provisioned From",
+  "sys_id": "72e003db0b032200639be0d425673aa1"
+ },
+ {
+  "child_descriptor": "Sends data to",
+  "name": "Receives data from::Sends data to",
+  "parent_descriptor": "Receives data from",
+  "sys_id": "607b15e1c0a8010e00a4413059767eec"
+ },
+ {
+  "child_descriptor": "Has registered",
+  "name": "Registered on::Has registered",
+  "parent_descriptor": "Registered on",
+  "sys_id": "aa9434870ab301544ce2943bf03fd7a8"
+ },
+ {
+  "child_descriptor": "Runs",
+  "name": "Runs on::Runs",
+  "parent_descriptor": "Runs on",
+  "sys_id": "60bc4e22c0a8010e01f074cbe6bd73c3"
+ },
+ {
+  "child_descriptor": "Use End Point From",
+  "name": "Use End Point To::Use End Point From",
+  "parent_descriptor": "Use End Point To",
+  "sys_id": "e7490a74532221007c949096a11c08b2"
+ },
+ {
+  "child_descriptor": "Uses",
+  "name": "Used by::Uses",
+  "parent_descriptor": "Used by",
+  "sys_id": "6afd799338a02000c18673032c71b87b"
+ },
+ {
+  "child_descriptor": "Used by",
+  "name": "Uses::Used by",
+  "parent_descriptor": "Uses",
+  "sys_id": "cb5592603751200032ff8c00dfbe5d17"
+ },
+ {
+  "child_descriptor": "Virtualizes",
+  "name": "Virtualized by::Virtualizes",
+  "parent_descriptor": "Virtualized by",
+  "sys_id": "d93304fb0a0a0b78006081a72ef08444"
+ }
+]

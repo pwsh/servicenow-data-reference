@@ -1,25 +1,25 @@
 ---
 table: cmdb_ci_avi_service_engine
-label: "Avi Service Engine"
+label: "AVI Service Engine"
 extends: cmdb_ci_vm_object
 ancestors: [cmdb_ci_vm_object, cmdb_ci, cmdb]
 group: cmdb-lb
 display_field: name
 release: brazil
 kind: table
-availability: plugin_or_store_app (not on a base instance)
+availability: plugin (CMDB CI Class Models)
 sources:
   - https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html
   - https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html
 ---
 
-# Avi Service Engine [`cmdb_ci_avi_service_engine`]
+# AVI Service Engine [`cmdb_ci_avi_service_engine`]
 
-> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that provides it is installed. Check `sys_db_object` before querying it.
+> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
 
 **TL;DR:** Data-plane node of Avi executing controller instructions.
 
-- Table name: `cmdb_ci_avi_service_engine`  |  Label: Avi Service Engine  |  Release: Brazil
+- Table name: `cmdb_ci_avi_service_engine`  |  Label: AVI Service Engine  |  Release: Brazil
 - Class chain: `cmdb_ci_avi_service_engine` → `cmdb_ci_vm_object` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID).
@@ -28,8 +28,8 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `version` | Version | string |  | documented | Service engine version. |
-| `object_id` | Object ID | string |  | documented | Unique id. |
+| `version` | Version | string |  | instance, inactive | Service engine version. |
+| `object_id` | Object ID | string |  | instance, plugin: CMDB CI Class Models | Unique id. |
 
 ## Inherited columns available on `cmdb_ci_avi_service_engine`
 
@@ -176,7 +176,8 @@ These come from parent classes (or are platform system fields) and can be querie
 ## Notes for models
 
 - Services Used by::Uses the engine; hosted on the controller cluster.
-- Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only.
+- Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin.
+- Instance check: label: The docs call this table "Avi Service Engine"; the instance label is "AVI Service Engine".
 
 ## Confidence legend
 

@@ -138,12 +138,13 @@
       "choice": true,
       "reference": null,
       "description": "Frontend or Backend (GCP).",
-      "confidence": "documented",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "instance_status": "absent"
+      "inactive": true,
+      "doc_confidence": "documented"
     },
     {
       "name": "hit_count",

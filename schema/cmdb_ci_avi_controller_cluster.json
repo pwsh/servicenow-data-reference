@@ -1,6 +1,6 @@
 {
  "table": "cmdb_ci_avi_controller_cluster",
- "label": "Avi Controller Cluster",
+ "label": "AVI Controller Cluster",
  "release": "brazil",
  "extends": "cmdb_ci_vm_object",
  "ancestors": [
@@ -12,7 +12,7 @@
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-lb",
- "instance_status": "absent",
+ "instance_status": null,
  "label_de": null,
  "columns": [
   {
@@ -22,6 +22,7 @@
    "choice": false,
    "defined_on": "cmdb_ci_avi_controller_cluster",
    "confidence": "documented",
+   "instance_status": "absent",
    "name_basis": "docs",
    "description": "Unique cluster id.",
    "sources": [
@@ -1440,5 +1441,6 @@
  "doc_sources": [
   "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html",
   "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
- ]
+ ],
+ "plugin": "CMDB CI Class Models"
 }

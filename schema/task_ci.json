@@ -136,6 +136,47 @@
    "confidence": "instance"
   },
   {
+   "name": "discovery",
+   "label": "Discovery",
+   "type": "reference",
+   "reference": "discovery_status",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task_ci",
+   "confidence": "instance",
+   "plugin": "Discovery"
+  },
+  {
+   "name": "discovery_last_updated",
+   "label": "Discovery Last Updated",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_ci",
+   "confidence": "instance",
+   "plugin": "Discovery"
+  },
+  {
+   "name": "discovery_manually_triggered",
+   "label": "Discovery Manually Triggered",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task_ci",
+   "confidence": "instance",
+   "plugin": "Discovery"
+  },
+  {
+   "name": "discovery_state",
+   "label": "Discovery State",
+   "type": "string",
+   "max_length": 400,
+   "choice": false,
+   "defined_on": "task_ci",
+   "confidence": "instance",
+   "plugin": "Discovery"
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

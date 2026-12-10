@@ -25,7 +25,12 @@ What it does
 Note: on Brazil, sys_dictionary repeats inherited columns on many CMDB child classes (separate rows).
 A column therefore counts as "defined on" the highest instance ancestor that has it.
 
-Usage: python -I tools/merge_instance.py [--instance-dir sources/instance] [--dry-run]
+Plugin exports: pass --base-dir with a base-instance export. Tables, columns and choice values present in
+--instance-dir but not in the base get "plugin": "<plugin name>" (from sys_package, else --plugin-label), so
+plugin-provided structure never passes for base platform. Always merge a plugin export with --base-dir.
+
+Usage: python -I tools/merge_instance.py [--instance-dir sources/instance] [--base-dir DIR --plugin-label NAME]
+                                         [--dry-run]
 Writes sources/instance/merge_log.json. Standard library only.
 """
 from __future__ import annotations
@@ -140,10 +145,52 @@ class Instance:
         return None
 
 
+BASE: "Instance | None" = None   # base-instance export when merging a plugin export
+PLUGIN_LABEL = "plugin"
+
+
+BASE_TABLE_PKGS: set = set()   # packages that own at least one table of the base export
+NO_STUB_VIA = {"sys_metadata"}  # never stub reference targets just because they extend these
+
+
+def pkg(rec):
+    return (rec or {}).get("sys_package__display") or None
+
+
+def label_of(p) -> str:
+    return p if p and p not in ("Global", "?") else PLUGIN_LABEL
+
+
+def table_plugin(t, inst) -> str | None:
+    """Plugin that creates table t; None for base tables (also base tables the base export did not include)."""
+    if BASE is None or t in BASE.objects or t not in inst.objects:
+        return None
+    p = pkg(inst.objects[t])
+    return None if p in BASE_TABLE_PKGS else label_of(p)
+
+
+def col_plugin(t, name, inst) -> str | None:
+    """Plugin that provides column t.name, or None when the base instance has it too."""
+    if BASE is None or BASE.entry(t, name)[1] or any(name in BASE.inactive.get(a, {}) for a in BASE.chain(t)):
+        return None
+    p = pkg(inst.entry(t, name)[1])
+    if t in BASE.objects:                  # known base table, column appeared with the plugins
+        return label_of(p)
+    tp = table_plugin(t, inst)
+    if tp:                                 # plugin table: its own package, or the table's for repeated base rows
+        return tp if (not p or p in BASE_TABLE_PKGS) else label_of(p)
+    return None if (not p or p in BASE_TABLE_PKGS) else label_of(p)
+
+
 def set_note(d, key, text):
     """Idempotent note keyed by '<prefix> <key>:'."""
     tag = f"{NOTE_PREFIX} {key}:"
-    d["notes"] = [n for n in d.get("notes", []) if not n.startswith(tag)] + [f"{tag} {text}"]
+    notes = d.setdefault("notes", [])
+    idx = next((i for i, n in enumerate(notes) if n.startswith(tag)), None)
+    if idx is None:
+        notes.append(f"{tag} {text}")
+    else:
+        notes[idx] = f"{tag} {text}"
 
 
 def apply_instance(c, t, inst: Instance, log):
@@ -182,6 +229,11 @@ def apply_instance(c, t, inst: Instance, log):
         c["confidence"] = "instance"
     c.pop("instance_status", None)
     c.pop("inactive", None)
+    plug = col_plugin(t, c["name"], inst)
+    if plug:
+        c["plugin"] = plug
+    elif BASE is not None:
+        c.pop("plugin", None)
     # choices
     src, inst_ch = inst.choice_list(t, c["name"])
     if inst_ch and (c.get("choices") or len(inst_ch) <= MAX_NEW_CHOICES):
@@ -197,6 +249,13 @@ def apply_instance(c, t, inst: Instance, log):
         for v in old:
             if v not in inst_vals:   # docs often list labels as values; the instance list is authoritative
                 log["choice_values_dropped"].append(f"{t}.{c['name']}={v}")
+        if BASE is not None:
+            base_vals = {x["value"] for x in BASE.choice_list(t, c["name"])[1]}
+            for x in new:
+                if x["value"] not in base_vals and not c.get("plugin"):
+                    x["plugin"] = PLUGIN_LABEL
+                else:
+                    x.pop("plugin", None)
         c["choices"] = new
         c["choice"] = True
     elif inst_ch:
@@ -218,9 +277,17 @@ def new_column(t, e, inst: Instance):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--instance-dir", default=str(ROOT / "sources" / "instance"))
+    ap.add_argument("--base-dir", help="base-instance export; marks what the plugin export adds")
+    ap.add_argument("--plugin-label", default="plugin", help="name for plugin additions without sys_package")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    global BASE, PLUGIN_LABEL
+    PLUGIN_LABEL = args.plugin_label
+    if args.base_dir:
+        BASE = Instance(Path(args.base_dir))
     inst = Instance(Path(args.instance_dir))
+    if BASE is not None:
+        BASE_TABLE_PKGS.update(pkg(o) for n, o in inst.objects.items() if n in BASE.objects and pkg(o))
     build = (inst.meta.get("build") or {}).get("glide.war", "")
     log = defaultdict(list)
 
@@ -239,12 +306,15 @@ def main():
                      "display_field": inst.display_field(a) or ("name" if inst.entry(a, "name")[1] else None),
                      "display_field_confidence": "instance" if inst.display_field(a) else "inferred",
                      "doc_sources": [], "notes": [], "related_tables": [], "columns": []}
+        if table_plugin(a, inst):
+            tables[a]["plugin"] = table_plugin(a, inst)
         log["stub_tables"].append(a)
 
     def add_stubs():
         targets = sorted({c.get("reference") for d in tables.values() for c in d["columns"] if c.get("reference")})
         for r in targets:
-            if r not in tables and r in inst.objects and any(x in tables for x in inst.ancestors(r)):
+            if r not in tables and r in inst.objects and any(x in tables and x not in NO_STUB_VIA
+                                                              for x in inst.ancestors(r)):
                 stub(r, "Subclass found on the instance export (no docs page curated). Columns in this reference "
                         "point at it; it inherits every column of its parent classes.")
         for t in list(tables):
@@ -272,6 +342,15 @@ def main():
             log["tables_absent"].append(t)
             continue
         d.pop("instance_status", None)
+        d["notes"] = [n for n in d.get("notes", []) if not n.startswith(f"{NOTE_PREFIX} absent:")]
+        plug = table_plugin(t, inst)
+        if plug:
+            d["plugin"] = plug
+            set_note(d, "plugin", f"Not on a base instance; created by the {plug} plugin.")
+            log["tables_from_plugin"].append([t, plug])
+        elif BASE is not None:
+            d.pop("plugin", None)
+            d["notes"] = [n for n in d["notes"] if not n.startswith(f"{NOTE_PREFIX} plugin:")]
         o = inst.objects[t]
         parent = o.get("super_class_name") or None
         if (d.get("extends") or None) != parent:
@@ -366,6 +445,8 @@ def main():
                     continue
                 d["columns"].append(new_column(t, e, inst))
                 added.append(e)
+                if d["columns"][-1].get("plugin"):
+                    log["plugin_columns_added"].append(f"{t}.{e}")
             if added:
                 log["columns_added"].append([t, len(added)])
                 curated_all[t] |= set(added)

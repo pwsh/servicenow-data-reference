@@ -45,6 +45,7 @@ One file per in-scope table. It lists **only the columns the table itself define
   - `max_length` is the column length.
   - `choices_note` is used when a choice list is too long to inline.
   - Choice items may carry `label_de`.
+- `plugin` (table, column, or choice item): set when merging a plugin export with `--base-dir`. It names the plugin (from `sys_package`) that adds the structure; a base instance lacks it.
 - Hand edits survive a re-merge. Facts the instance holds (type, reference, label, choices) are overwritten from it; descriptions, notes and sources are kept.
 
 ## Field rules

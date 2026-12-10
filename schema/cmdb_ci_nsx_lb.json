@@ -15,7 +15,7 @@
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-lb",
- "instance_status": "absent",
+ "instance_status": null,
  "label_de": null,
  "columns": [
   {
@@ -879,6 +879,17 @@
    "choice": false,
    "defined_on": "cmdb_ci_hardware",
    "confidence": "instance"
+  },
+  {
+   "name": "processor_name",
+   "label": "Processor name",
+   "type": "reference",
+   "reference": "samp_processor_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_hardware",
+   "confidence": "instance",
+   "plugin": "Software Asset Management Professional Core"
   },
   {
    "name": "name",
@@ -2273,5 +2284,6 @@
  "doc_sources": [
   "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-vmware-nsx.html",
   "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html"
- ]
+ ],
+ "plugin": "CMDB CI Class Models"
 }

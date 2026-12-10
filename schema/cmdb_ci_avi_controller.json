@@ -1,6 +1,6 @@
 {
  "table": "cmdb_ci_avi_controller",
- "label": "Avi Controller",
+ "label": "AVI Controller",
  "release": "brazil",
  "extends": "cmdb_ci_vm_object",
  "ancestors": [
@@ -12,7 +12,7 @@
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-lb",
- "instance_status": "absent",
+ "instance_status": null,
  "label_de": null,
  "columns": [
   {
@@ -1427,5 +1427,6 @@
  "doc_sources": [
   "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-avi-lb.html",
   "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
- ]
+ ],
+ "plugin": "CMDB CI Class Models"
 }

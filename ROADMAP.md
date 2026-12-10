@@ -39,10 +39,15 @@
 - About 600 uncurated columns were added, with 12 parent and subclass tables.
 - 25 docs-only columns and 8 plugin classes are flagged rather than removed.
 
+### Discovery plugin pass
+- Re-exported after activating Discovery. Its dependencies came with it: CMDB CI Class Models, Software Asset Management and Discovery patterns.
+- Merged against the base export. The 7 load-balancer classes that were missing are confirmed, with their providing package. The plugin-added columns are tagged with their package.
+- The incident → problem/change link columns are still absent.
+
 ## Candidates for later
 - `sys_history_set` / `sys_history_line` structure, once a source documents it.
 - Catalog variables: `sc_item_option`, `sc_item_option_mtom`, `item_option_new`. These let search cover the answers on request forms.
 - Find the incident → problem / change link on Brazil. A base instance has no `incident.problem_id`, `rfc` or `caused_by`. Search `sys_dictionary` on the instance for `reference=problem` across all tables, then rework queries 16–18.
-- Validate the plugin-only classes (Avi, NSX, A10, `cmdb_ci_lb_health_service`, `cmdb_ci_service_by_tags`) on an instance with those plugins.
+- Service Mapping export: check `cmdb_ci_service_by_tags` and the service-map tables, and merge with `--base-dir`.
 - Descriptions for the ~600 columns added from the instance (they have names, types and labels only).
 - Next release: a new branch from `brazil`. Set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-fetch, and diff.

@@ -1,6 +1,6 @@
 {
   "table": "cmdb_ci_avi_controller_cluster",
-  "label": "Avi Controller Cluster",
+  "label": "AVI Controller Cluster",
   "extends": "cmdb_ci_vm_object",
   "group": "cmdb-lb",
   "description": "Cluster of Avi controllers.",
@@ -12,7 +12,8 @@
   ],
   "notes": [
     "LB services Run on::Runs the cluster; pools Hosted on::Hosts it.",
-    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
+    "Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin.",
+    "Instance check: label: The docs call this table \"Avi Controller Cluster\"; the instance label is \"AVI Controller Cluster\"."
   ],
   "related_tables": [],
   "columns": [
@@ -27,8 +28,9 @@
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
       ],
-      "name_basis": "docs"
+      "name_basis": "docs",
+      "instance_status": "absent"
     }
   ],
-  "instance_status": "absent"
+  "plugin": "CMDB CI Class Models"
 }

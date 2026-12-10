@@ -47,6 +47,40 @@ sources:
 | `title` | Title | string |  | instance |  |
 | `track` | Track | boolean |  | instance |  |
 | `version` | Version | string |  | instance |  |
+| `allow_content_updates` | Allow automated content update | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `apply_to_subscriptions` | Apply to subscriptions | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `auto_generate_client_access_for_allocations` | Auto-generate client access for allocations | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `blacklisted` | Restricted software | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `condition_name` | Condition name | string |  | instance, plugin: Software Asset Management Foundation |  |
+| `consumption_summary` | Consumption summary | reference | `sam_saas_consumption_summary` | instance, plugin: Software Asset Management Professional Core |  |
+| `created_source` | Created source | string (choice) |  | instance, plugin: Software Asset Management Professional Core |  |
+| `database_option` | Database option | reference | `samp_oracle_option_set` | instance, plugin: Software Asset Management Foundation |  |
+| `database_option_condition` | Database option condition | conditions |  | instance, plugin: Software Asset Management Foundation |  |
+| `discovery_map` | Discovery map | reference | `samp_sw_entitlement_definition` | instance, plugin: Software Asset Management Professional Core |  |
+| `downgrade_rank` | Downgrade rank | integer |  | instance, plugin: Software Asset Management Foundation |  |
+| `edition_operator` | Edition condition | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `inference_number` | Inference number | integer |  | instance, plugin: Software Asset Management Foundation |  |
+| `inference_option` | Inference option | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `install_condition` | Software install condition | conditions |  | instance, plugin: Software Asset Management Foundation |  |
+| `install_count` | Install count | integer |  | instance, plugin: Software Asset Management Professional Core |  |
+| `language` | Language | reference (choice) | `samp_language` | instance, plugin: Software Asset Management Foundation |  |
+| `language_operator` | Language condition | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `license_all_installs_accessed_by_clients` | License all installs | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `license_under_management` | License under management | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `lifecycles_generated` | Lifecycles generated | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `missing_downgrade_rights` | Missing downgrade rights | boolean |  | instance, plugin: Software Asset Management Foundation |  |
+| `missing_entitlements` | Missing entitlements | boolean |  | instance, plugin: Software Asset Management Foundation |  |
+| `named_user_type` | Named user type | reference | `samp_named_user_type` | instance, plugin: Software Asset Management Foundation |  |
+| `platform` | Platform | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `platform_operator` | Platform condition | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `product` | Product | reference | `samp_sw_product` | instance, plugin: Software Asset Management Foundation |  |
+| `rank` | Rank | integer |  | instance, plugin: Software Asset Management Foundation |  |
+| `subscription_condition` | Subscription condition | conditions |  | instance, plugin: Software Asset Management Foundation |  |
+| `sw_product_type` | Product type | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `unit_of_consumption` | Unit of consumption | string |  | instance, plugin: Software Asset Management Foundation |  |
+| `usage_summary` | Usage summary | reference | `samp_subscription_usage_summary` | instance, plugin: Software Asset Management Professional Core |  |
+| `version_operator` | Version condition | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `work_notes` | Work notes | journal_input |  | instance, plugin: Software Asset Management Foundation |  |
 
 ## Inherited columns available on `cmdb_software_product_model`
 
@@ -140,6 +174,91 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `Multiple` | Multiple |
 | `single` | Single |
 
+### Choice values for `cmdb_software_product_model.created_source`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `system_property` | System property |
+| `guided_setup` | Guided setup |
+| `entitlement_import` | Entitlement Import |
+| `software_model_suites` | Software Model Suites |
+| `downgrade_rights` | Downgrade Rights |
+
+### Choice values for `cmdb_software_product_model.edition_operator`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `starts_with` | starts with |
+| `is` | is |
+| `is_anything` | is anything |
+| `is_empty` | is empty |
+
+### Choice values for `cmdb_software_product_model.inference_option`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `number` | Number |
+| `percent` | Percent |
+
+### Choice values for `cmdb_software_product_model.language_operator`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `is` | is |
+| `is_anything` | is anything |
+
+### Choice values for `cmdb_software_product_model.platform`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `anything` | -- Anything -- |
+| `windows` | Windows |
+| `mac` | Mac |
+| `unix` | Unix |
+
+### Choice values for `cmdb_software_product_model.platform_operator`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `is` | is |
+| `is_anything` | is anything |
+
+### Choice values for `cmdb_software_product_model.sw_product_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `child` | Child |
+| `driver` | Driver |
+| `licensable` | Licensable |
+| `not licensable` | Not Licensable |
+| `patch` | Patch |
+| `unknown` | Unknown |
+
+### Choice values for `cmdb_software_product_model.version_operator`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `starts_with` | starts with |
+| `is` | is |
+| `is_anything` | is anything |
+| `is_empty` | is empty |
+
 ## Outgoing references from `cmdb_software_product_model` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -147,6 +266,13 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `application_model` | `cmdb_application_product_model` | `application_model.display_name` |
 | `license_type` | `cmdb_sw_license_calculation` | `license_type.?` |
 | `next_version` | `cmdb_software_product_model` | `next_version.display_name` |
+| `consumption_summary` | `sam_saas_consumption_summary` | `consumption_summary.?` |
+| `database_option` | `samp_oracle_option_set` | `database_option.?` |
+| `discovery_map` | `samp_sw_entitlement_definition` | `discovery_map.?` |
+| `language` | `samp_language` | `language.?` |
+| `named_user_type` | `samp_named_user_type` | `named_user_type.?` |
+| `product` | `samp_sw_product` | `product.?` |
+| `usage_summary` | `samp_subscription_usage_summary` | `usage_summary.?` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `cmdb_model_category` | `cmdb_model_category` | comma-separated sys_ids; split then join |
 | `owner` | `sys_user` | `owner.name` |
@@ -162,6 +288,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | From table | Column | Points at |
 |---|---|---|
+| `alm_license` | `software_model` | `cmdb_software_product_model` |
 | `cmdb_ci_business_app` | `cmdb_software_product_model` | `cmdb_software_product_model` |
 | `cmdb_software_product_model` | `next_version` | `cmdb_software_product_model` |
 | `alm_asset` | `model` | `cmdb_model` |

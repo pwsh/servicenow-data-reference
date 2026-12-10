@@ -57,6 +57,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `rp_command_hash` | string |  | `cmdb_ci_appl` |
 | `rp_key_parameters_hash` | string |  | `cmdb_ci_appl` |
 | `used_for` | string |  | `cmdb_ci_appl` |
+| `classifier` | reference | `discovery_classy_proc` | `cmdb_ci_appl` |
+| `running_process` | reference | `cmdb_running_process` | `cmdb_ci_appl` |
+| `software_install` | reference | `cmdb_sam_sw_install` | `cmdb_ci_appl` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -142,6 +145,9 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
+| `classifier` | `discovery_classy_proc` | `classifier.?` |
+| `running_process` | `cmdb_running_process` | `running_process.?` |
+| `software_install` | `cmdb_sam_sw_install` | `software_install.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |

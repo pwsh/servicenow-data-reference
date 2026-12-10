@@ -29,6 +29,9 @@ sources:
 | `task` | Task | reference | `task` | instance | The task the service is impacted by. |
 | `cmdb_ci_service` | Configuration Item | reference | `cmdb_ci` | instance | The impacted service or CI. |
 | `manually_added` | Manually added | boolean |  | instance | True if a user added the row rather than impact calculation. |
+| `discovery` | TD Discovery | reference | `discovery_status` | instance, plugin: Discovery |  |
+| `discovery_last_updated` | TD Discovery Last Updated | glide_date_time |  | instance, plugin: Discovery |  |
+| `discovery_state` | TD Discovery State | string |  | instance, plugin: Discovery |  |
 
 ## Inherited columns available on `task_cmdb_ci_service`
 
@@ -52,6 +55,7 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `task` | `task` | `task.number` |
 | `cmdb_ci_service` | `cmdb_ci` | `cmdb_ci_service.name` |
+| `discovery` | `discovery_status` | `discovery.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths

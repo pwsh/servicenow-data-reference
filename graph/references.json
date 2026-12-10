@@ -21,6 +21,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "alm_license",
+  "column": "source_entitlement",
+  "to_table": "alm_license",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_business_app",
   "column": "software_license",
   "to_table": "alm_license",
@@ -539,6 +546,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_appl",
+  "column": "running_process",
+  "to_table": "cmdb_running_process",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_appl",
+  "column": "software_install",
+  "to_table": "cmdb_sam_sw_install",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_license",
+  "column": "software_model",
+  "to_table": "cmdb_software_product_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_business_app",
   "column": "cmdb_software_product_model",
   "to_table": "cmdb_software_product_model",
@@ -917,6 +945,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_appl",
+  "column": "classifier",
+  "to_table": "discovery_classy_proc",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "task_ci",
+  "column": "discovery",
+  "to_table": "discovery_status",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "task_cmdb_ci_service",
+  "column": "discovery",
+  "to_table": "discovery_status",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "change_request",
   "column": "risk_and_compliance_category",
   "to_table": "dynamic_category",
@@ -1102,6 +1151,97 @@
   "from_table": "sysapproval_approver",
   "column": "process_step",
   "to_table": "process_step",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_software_product_model",
+  "column": "consumption_summary",
+  "to_table": "sam_saas_consumption_summary",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_software_product_model",
+  "column": "language",
+  "to_table": "samp_language",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_license",
+  "column": "license_metric_result",
+  "to_table": "samp_license_metric_result",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_software_product_model",
+  "column": "named_user_type",
+  "to_table": "samp_named_user_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_software_product_model",
+  "column": "database_option",
+  "to_table": "samp_oracle_option_set",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_hardware",
+  "column": "processor_name",
+  "to_table": "samp_processor_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_software_product_model",
+  "column": "usage_summary",
+  "to_table": "samp_subscription_usage_summary",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_software_product_model",
+  "column": "discovery_map",
+  "to_table": "samp_sw_entitlement_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_license",
+  "column": "license_metric",
+  "to_table": "samp_sw_license_metric",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_license",
+  "column": "metric_group",
+  "to_table": "samp_sw_metric_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_software_product_model",
+  "column": "product",
+  "to_table": "samp_sw_product",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_license",
+  "column": "publisher_part_number",
+  "to_table": "samp_sw_product_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_license",
+  "column": "upgrade_entitlement",
+  "to_table": "samp_upgraded_entitlement",
   "type": "reference",
   "confidence": "instance"
  },

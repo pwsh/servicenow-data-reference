@@ -1,6 +1,6 @@
 ---
 table: alm_license
-label: "Software License"
+label: "Software Entitlement"
 extends: alm_asset
 ancestors: [alm_asset]
 group: asset
@@ -10,11 +10,11 @@ kind: table
 sources:
 ---
 
-# Software License [`alm_license`]
+# Software Entitlement [`alm_license`]
 
 **TL;DR:** Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.
 
-- Table name: `alm_license`  |  Label: Software License  |  Release: Brazil
+- Table name: `alm_license`  |  Label: Software Entitlement  |  Release: Brazil
 - Class chain: `alm_license` → `alm_asset`
 - Display field: `display_name` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID).
@@ -28,7 +28,34 @@ sources:
 | `is_merged_license` | Is merged license | boolean |  | instance |  |
 | `license_key` | License Key | string |  | instance |  |
 | `merged_into` | Merged into | reference | `alm_license` | instance |  |
-| `rights` | Rights | integer |  | instance |  |
+| `rights` | Active rights | integer |  | instance |  |
+| `agreement_type` | Agreement type | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `allocations_available` | Allocations available | integer |  | instance, plugin: Software Asset Management Foundation |  |
+| `data_source` | Data source | string (choice) |  | instance, plugin: Software Asset Management Professional Core |  |
+| `end_date` | End date | glide_date |  | instance, plugin: Software Asset Management Foundation |  |
+| `license_duration` | License duration | string (choice) |  | instance, plugin: Software Asset Management Professional Core |  |
+| `license_metric` | License metric | reference (choice) | `samp_sw_license_metric` | instance, plugin: Software Asset Management Foundation |  |
+| `license_metric_result` | License metric result | reference | `samp_license_metric_result` | instance, plugin: Software Asset Management Foundation |  |
+| `license_yearly_cost` | Yearly cost | currency |  | instance, plugin: Software Asset Management Foundation |  |
+| `maintenance` | Active maintenance | boolean |  | instance, plugin: Software Asset Management Foundation |  |
+| `maintenance_expiration_date` | Maintenance expiration date | glide_date |  | instance, plugin: Software Asset Management Professional Core |  |
+| `metric_group` | Metric group | reference (choice) | `samp_sw_metric_group` | instance, plugin: Software Asset Management Foundation |  |
+| `number_of_packs` | Number of packs | integer |  | instance, plugin: Software Asset Management Professional Core |  |
+| `product_type` | License type | string (choice) |  | instance, plugin: Software Asset Management Professional Core |  |
+| `publisher_part_number` | Publisher part number | reference | `samp_sw_product_definition` | instance, plugin: Software Asset Management Foundation |  |
+| `purchased_rights` | Purchased rights | integer |  | instance, plugin: Software Asset Management Foundation |  |
+| `reservation_number` | Reservation number | string |  | instance, plugin: Software Asset Management Professional Core |  |
+| `reserve_entitlement` | Reserve entitlement | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `rights_per_license_pack` | Rights per license pack | integer |  | instance, plugin: Software Asset Management Professional Core |  |
+| `software_model` | Software model | reference | `cmdb_software_product_model` | instance, plugin: Software Asset Management Foundation |  |
+| `source_entitlement` | Source entitlement | reference | `alm_license` | instance, plugin: Software Asset Management Professional Core |  |
+| `specific_version_updated` | Updated to specific version | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
+| `start_date` | Start date | glide_date |  | instance, plugin: Software Asset Management Foundation |  |
+| `subscription_period` | Subscription period | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
+| `unit_cost` | Unit cost | currency |  | instance, plugin: Software Asset Management Foundation |  |
+| `unlimited_license` | Unlimited license | boolean |  | instance, plugin: Software Asset Management Foundation |  |
+| `unrestricted_consumption` | Unrestricted consumption | boolean |  | instance, plugin: Software Asset Management Foundation |  |
+| `upgrade_entitlement` | Upgraded Entitlements | reference | `samp_upgraded_entitlement` | instance, plugin: Software Asset Management Foundation |  |
 
 ## Inherited columns available on `alm_license`
 
@@ -113,11 +140,66 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_tags` | glide_list | `label` | `(system)` |
 | `sys_domain` | domain_id | `domain` | `(system)` |
 
+### Choice values for `alm_license.data_source`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `manual` | Manual |
+| `custom` | Standard Import Document |
+
+### Choice values for `alm_license.license_duration`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1` | Perpetual |
+| `2` | Subscription |
+| `3` | Contractual |
+
+### Choice values for `alm_license.product_type`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `full` | Perpetual |
+| `subscription` | Subscription |
+| `upgrade` | Upgrade |
+| `perpetual_maintenance` | Perpetual + Maintenance |
+| `perpetual_software_assurance` | Perpetual + Software Assurance |
+| `maintenance` | Maintenance |
+| `software_assurance` | Software Assurance |
+| `step_up` | Step-up |
+| `subscription_step_up` | Subscription Step-up |
+| `add_on` | Add-on |
+| `from_sa` | From SA |
+
+### Choice values for `alm_license.subscription_period`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `monthly` | Monthly |
+| `quarterly` | Quarterly |
+| `annually` | Annually |
+| `entire_subscription_period` | Entire Subscription Period |
+
 ## Outgoing references from `alm_license` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
 | `merged_into` | `alm_license` | `merged_into.display_name` |
+| `license_metric` | `samp_sw_license_metric` | `license_metric.?` |
+| `license_metric_result` | `samp_license_metric_result` | `license_metric_result.?` |
+| `metric_group` | `samp_sw_metric_group` | `metric_group.?` |
+| `publisher_part_number` | `samp_sw_product_definition` | `publisher_part_number.?` |
+| `software_model` | `cmdb_software_product_model` | `software_model.display_name` |
+| `source_entitlement` | `alm_license` | `source_entitlement.display_name` |
+| `upgrade_entitlement` | `samp_upgraded_entitlement` | `upgrade_entitlement.?` |
 | `model` | `cmdb_model` | `model.display_name` |
 | `model_category` | `cmdb_model_category` | `model_category.name` |
 | `ci` | `cmdb_ci` | `ci.name` |
@@ -147,9 +229,14 @@ These come from parent classes (or are platform system fields) and can be querie
 | From table | Column | Points at |
 |---|---|---|
 | `alm_license` | `merged_into` | `alm_license` |
+| `alm_license` | `source_entitlement` | `alm_license` |
 | `cmdb_ci_business_app` | `software_license` | `alm_license` |
 | `alm_asset` | `parent` | `alm_asset` |
 | `cmdb_ci` | `asset` | `alm_asset` |
+
+## Notes for models
+
+- Instance check: label: The docs call this table "Software License"; the instance label is "Software Entitlement".
 
 ## Confidence legend
 

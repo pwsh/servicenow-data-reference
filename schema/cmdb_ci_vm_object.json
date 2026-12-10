@@ -11,14 +11,18 @@
   "cmdb_ci_avi_controller",
   "cmdb_ci_avi_controller_cluster",
   "cmdb_ci_avi_service_engine",
+  "cmdb_ci_avi_tenant",
   "cmdb_ci_lb_backend_server",
+  "cmdb_ci_lb_health_service",
   "cmdb_ci_vm_instance"
  ],
  "descendants": [
   "cmdb_ci_avi_controller",
   "cmdb_ci_avi_controller_cluster",
   "cmdb_ci_avi_service_engine",
+  "cmdb_ci_avi_tenant",
   "cmdb_ci_lb_backend_server",
+  "cmdb_ci_lb_health_service",
   "cmdb_ci_vm_instance",
   "cmdb_ci_vmware_instance"
  ],

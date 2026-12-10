@@ -70,7 +70,7 @@ Column lists were built from **Brazil product documentation**, then checked agai
 | `crosscheck` | Confirmed only by a third-party schema listing |
 | `inferred` | General platform knowledge. Verify before relying on it |
 
-Columns with any other level carry `NOT on base instance` in the table pages (`instance_status: "absent"` in `schema/`): docs or third-party names that a base instance lacks. They may come from a plugin. Tables with the same flag (Avi, NSX, A10 and a few other load-balancer classes, and `cmdb_ci_service_by_tags`) exist only after their plugin or Store app is installed. Renamed columns keep the docs name in `former_name`. Choice lists come from the instance's `sys_choice` (English label, plus `label_de` where German differs).
+Columns with any other level carry `NOT on base instance` in the table pages (`instance_status: "absent"` in `schema/`): docs or third-party names that a base instance lacks. They may come from a plugin. Structure that only appears after activating plugins is tagged with the providing package: `plugin: CMDB CI Class Models` for the Avi, NSX and A10 classes, `Discovery and Service Mapping Patterns` for `cmdb_ci_lb_health_service`, and the Software Asset Management packages for license and software-model columns. These were checked on the same instance with Discovery activated. `cmdb_ci_service_by_tags` was still missing there. Renamed columns keep the docs name in `former_name`. Choice lists come from the instance's `sys_choice` (English label, plus `label_de` where German differs).
 
 **Known gap:** on a base Brazil instance `incident` has no `problem_id`, `rfc` or `caused_by` column. Queries 16–18 flag the steps that depend on them.
 
@@ -95,6 +95,13 @@ Validate against an instance (read-only REST, credentials from env vars `SN_INST
 python -I tools/export_instance.py      # -> sources/instance/ (dictionary, labels, choices, row counts)
 python -I tools/compare_instance.py     # -> sources/instance/compare_report.md
 python -I tools/merge_instance.py       # updates sources/tables/*.json; review the git diff, then build
+```
+
+After activating plugins, export to a separate folder. Then merge against the base export, so plugin structure is tagged (`plugin: Discovery`) instead of passing for base platform:
+
+```bash
+python -I tools/export_instance.py --languages en,de --subclasses --counts --out sources/instance-discovery
+python -I tools/merge_instance.py --instance-dir sources/instance-discovery --base-dir sources/instance-base --plugin-label Discovery
 ```
 
 For a new release, branch off, set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-run the fetch, and diff `sources/raw/`.

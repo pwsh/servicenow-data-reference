@@ -1,6 +1,6 @@
 {
   "table": "alm_license",
-  "label": "Software License",
+  "label": "Software Entitlement",
   "extends": "alm_asset",
   "group": "asset",
   "source": "instance",
@@ -8,7 +8,9 @@
   "display_field": "display_name",
   "display_field_confidence": "instance",
   "doc_sources": [],
-  "notes": [],
+  "notes": [
+    "Instance check: label: The docs call this table \"Software License\"; the instance label is \"Software Entitlement\"."
+  ],
   "related_tables": [],
   "columns": [
     {
@@ -68,7 +70,7 @@
     },
     {
       "name": "rights",
-      "label": "Rights",
+      "label": "Active rights",
       "type": "integer",
       "choice": false,
       "reference": null,
@@ -76,6 +78,418 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 40
+    },
+    {
+      "name": "agreement_type",
+      "label": "Agreement type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "allocations_available",
+      "label": "Allocations available",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "data_source",
+      "label": "Data source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core",
+      "choices": [
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "custom",
+          "label": "Standard Import Document"
+        }
+      ]
+    },
+    {
+      "name": "end_date",
+      "label": "End date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "license_duration",
+      "label": "License duration",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Perpetual"
+        },
+        {
+          "value": "2",
+          "label": "Subscription"
+        },
+        {
+          "value": "3",
+          "label": "Contractual"
+        }
+      ]
+    },
+    {
+      "name": "license_metric",
+      "label": "License metric",
+      "type": "reference",
+      "choice": true,
+      "reference": "samp_sw_license_metric",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "license_metric_result",
+      "label": "License metric result",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_license_metric_result",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "license_yearly_cost",
+      "label": "Yearly cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "maintenance",
+      "label": "Active maintenance",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "maintenance_expiration_date",
+      "label": "Maintenance expiration date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core"
+    },
+    {
+      "name": "metric_group",
+      "label": "Metric group",
+      "type": "reference",
+      "choice": true,
+      "reference": "samp_sw_metric_group",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "number_of_packs",
+      "label": "Number of packs",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core"
+    },
+    {
+      "name": "product_type",
+      "label": "License type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core",
+      "choices": [
+        {
+          "value": "full",
+          "label": "Perpetual"
+        },
+        {
+          "value": "subscription",
+          "label": "Subscription"
+        },
+        {
+          "value": "upgrade",
+          "label": "Upgrade"
+        },
+        {
+          "value": "perpetual_maintenance",
+          "label": "Perpetual + Maintenance"
+        },
+        {
+          "value": "perpetual_software_assurance",
+          "label": "Perpetual + Software Assurance"
+        },
+        {
+          "value": "maintenance",
+          "label": "Maintenance"
+        },
+        {
+          "value": "software_assurance",
+          "label": "Software Assurance"
+        },
+        {
+          "value": "step_up",
+          "label": "Step-up"
+        },
+        {
+          "value": "subscription_step_up",
+          "label": "Subscription Step-up"
+        },
+        {
+          "value": "add_on",
+          "label": "Add-on"
+        },
+        {
+          "value": "from_sa",
+          "label": "From SA"
+        }
+      ]
+    },
+    {
+      "name": "publisher_part_number",
+      "label": "Publisher part number",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_sw_product_definition",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "purchased_rights",
+      "label": "Purchased rights",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "reservation_number",
+      "label": "Reservation number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core"
+    },
+    {
+      "name": "reserve_entitlement",
+      "label": "Reserve entitlement",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core"
+    },
+    {
+      "name": "rights_per_license_pack",
+      "label": "Rights per license pack",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core"
+    },
+    {
+      "name": "software_model",
+      "label": "Software model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_software_product_model",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "source_entitlement",
+      "label": "Source entitlement",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_license",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Professional Core"
+    },
+    {
+      "name": "specific_version_updated",
+      "label": "Updated to specific version",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Professional Core"
+    },
+    {
+      "name": "start_date",
+      "label": "Start date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "subscription_period",
+      "label": "Subscription period",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation",
+      "choices": [
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "quarterly",
+          "label": "Quarterly"
+        },
+        {
+          "value": "annually",
+          "label": "Annually"
+        },
+        {
+          "value": "entire_subscription_period",
+          "label": "Entire Subscription Period"
+        }
+      ]
+    },
+    {
+      "name": "unit_cost",
+      "label": "Unit cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "unlimited_license",
+      "label": "Unlimited license",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "unrestricted_consumption",
+      "label": "Unrestricted consumption",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Foundation"
+    },
+    {
+      "name": "upgrade_entitlement",
+      "label": "Upgraded Entitlements",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_upgraded_entitlement",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Foundation"
     }
   ]
 }

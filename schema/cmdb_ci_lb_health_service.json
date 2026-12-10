@@ -1,9 +1,10 @@
 {
  "table": "cmdb_ci_lb_health_service",
- "label": "Load Balancer Health Service",
+ "label": "Cloud Load Balancer Health Service",
  "release": "brazil",
- "extends": "cmdb_ci",
+ "extends": "cmdb_ci_vm_object",
  "ancestors": [
+  "cmdb_ci_vm_object",
   "cmdb_ci",
   "cmdb"
  ],
@@ -11,7 +12,7 @@
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-lb",
- "instance_status": "absent",
+ "instance_status": null,
  "label_de": null,
  "columns": [
   {
@@ -20,7 +21,9 @@
    "type": "string",
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Protocol, e.g. HTTP, HTTPS, TCP.",
    "sources": [
@@ -34,7 +37,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Seconds to wait for a response.",
    "sources": [
@@ -48,7 +53,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Seconds between checks.",
    "sources": [
@@ -62,7 +69,9 @@
    "type": "string",
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Path requested by HTTP checks.",
    "sources": [
@@ -76,7 +85,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Failed tests before marking down (NSX).",
    "sources": [
@@ -89,7 +100,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Consecutive failures to mark unhealthy (GCP).",
    "sources": [
@@ -102,7 +115,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Consecutive successes to mark healthy (GCP).",
    "sources": [
@@ -115,7 +130,9 @@
    "type": "integer",
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "inactive": true,
    "name_basis": "docs",
    "description": "Health-check port (GCP).",
    "sources": [
@@ -126,9 +143,12 @@
    "name": "object_id",
    "label": "Object ID",
    "type": "string",
+   "max_length": 512,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
-   "confidence": "documented",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Platform-assigned unique id (cloud/NSX/Avi patterns).",
    "sources": [
@@ -136,6 +156,16 @@
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
    ]
+  },
+  {
+   "name": "server",
+   "label": "Server",
+   "type": "reference",
+   "reference": "cmdb_ci_server",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_vm_object",
+   "confidence": "instance"
   },
   {
    "name": "name",
@@ -1530,5 +1560,6 @@
  "doc_sources": [
   "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
   "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
- ]
+ ],
+ "plugin": "Discovery and Service Mapping Patterns"
 }

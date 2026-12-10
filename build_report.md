@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 137  Edges: 308
+Tables: 137  Edges: 328
 
 ## Errors
 
@@ -13,6 +13,11 @@ Tables: 137  Edges: 308
 - alm_asset.life_cycle_stage_status: reference target life_cycle_stage_status not curated
 - alm_asset.model_component_id: reference target cmdb_m2m_model_component not curated
 - alm_asset.stockroom: reference target alm_stockroom not curated
+- alm_license.license_metric: reference target samp_sw_license_metric not curated
+- alm_license.license_metric_result: reference target samp_license_metric_result not curated
+- alm_license.metric_group: reference target samp_sw_metric_group not curated
+- alm_license.publisher_part_number: reference target samp_sw_product_definition not curated
+- alm_license.upgrade_entitlement: reference target samp_upgraded_entitlement not curated
 - change_request.chg_model: reference target chg_model not curated
 - change_request.chg_model_template: reference target chg_template not curated
 - change_request.risk_and_compliance_category: reference target dynamic_category not curated
@@ -21,6 +26,10 @@ Tables: 137  Edges: 308
 - cmdb_ci.life_cycle_stage_status: reference target life_cycle_stage_status not curated
 - cmdb_ci.maintenance_schedule: reference target cmn_schedule not curated
 - cmdb_ci.schedule: reference target cmn_schedule not curated
+- cmdb_ci_appl.classifier: reference target discovery_classy_proc not curated
+- cmdb_ci_appl.running_process: reference target cmdb_running_process not curated
+- cmdb_ci_appl.software_install: reference target cmdb_sam_sw_install not curated
+- cmdb_ci_hardware.processor_name: reference target samp_processor_definition not curated
 - cmdb_ci_query_based_service.cmdb_group: reference target cmdb_group not curated
 - cmdb_ci_service.sla: reference target sla not curated
 - cmdb_ci_service.spm_service_portfolio: reference target spm_service_portfolio not curated
@@ -32,7 +41,14 @@ Tables: 137  Edges: 308
 - cmdb_model.life_cycle_stage: reference target life_cycle_stage not curated
 - cmdb_model.life_cycle_stage_status: reference target life_cycle_stage_status not curated
 - cmdb_model.main_component: reference target cmdb_m2m_model_component not curated
+- cmdb_software_product_model.consumption_summary: reference target sam_saas_consumption_summary not curated
+- cmdb_software_product_model.database_option: reference target samp_oracle_option_set not curated
+- cmdb_software_product_model.discovery_map: reference target samp_sw_entitlement_definition not curated
+- cmdb_software_product_model.language: reference target samp_language not curated
 - cmdb_software_product_model.license_type: reference target cmdb_sw_license_calculation not curated
+- cmdb_software_product_model.named_user_type: reference target samp_named_user_type not curated
+- cmdb_software_product_model.product: reference target samp_sw_product not curated
+- cmdb_software_product_model.usage_summary: reference target samp_subscription_usage_summary not curated
 - cmn_location.life_cycle_stage: reference target life_cycle_stage not curated
 - cmn_location.life_cycle_stage_status: reference target life_cycle_stage_status not curated
 - cmn_location.phone_territory: reference target sys_phone_territory not curated
@@ -90,11 +106,13 @@ Tables: 137  Edges: 308
 - task.delivery_plan: reference target sc_cat_item_delivery_plan not curated
 - task.delivery_task: reference target sc_cat_item_delivery_task not curated
 - task.wf_activity: reference target wf_activity not curated
+- task_ci.discovery: reference target discovery_status not curated
+- task_cmdb_ci_service.discovery: reference target discovery_status not curated
 - task_sla.schedule: reference target cmn_schedule not curated
 
 ## Column confidence
 
 - crosscheck: 5
-- documented: 30
+- documented: 12
 - inferred: 8
-- instance: 1347
+- instance: 1439

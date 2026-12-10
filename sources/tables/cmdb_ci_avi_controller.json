@@ -1,6 +1,6 @@
 {
   "table": "cmdb_ci_avi_controller",
-  "label": "Avi Controller",
+  "label": "AVI Controller",
   "extends": "cmdb_ci_vm_object",
   "group": "cmdb-lb",
   "description": "Management/control node of Avi Vantage (usually a 3-node cluster).",
@@ -12,9 +12,10 @@
   ],
   "notes": [
     "Contains::Contained by Avi service engines; cluster Cluster of::Cluster controller. Uses inherited fqdn/ip_address.",
-    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
+    "Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin.",
+    "Instance check: label: The docs call this table \"Avi Controller\"; the instance label is \"AVI Controller\"."
   ],
   "related_tables": [],
   "columns": [],
-  "instance_status": "absent"
+  "plugin": "CMDB CI Class Models"
 }

@@ -7,14 +7,14 @@ group: cmdb-lb
 display_field: name
 release: brazil
 kind: table
-availability: plugin_or_store_app (not on a base instance)
+availability: plugin (CMDB CI Class Models)
 sources:
   - https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html
 ---
 
 # A10 Load Balancer Partition [`cmdb_ci_lb_a10_partition`]
 
-> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that provides it is installed. Check `sys_db_object` before querying it.
+> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
 
 **TL;DR:** Partition of an A10 device.
 
@@ -27,10 +27,10 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `index` | Index | integer |  | documented | Partition id assigned by the admin. |
-| `max_aflex` | Max aFleX | integer |  | documented | Maximum aFleX scripts in the partition. |
-| `admin_count` | Admin count | integer |  | documented | Admins assigned to the partition. |
-| `l3v` | L3V | boolean |  | documented | Whether Layer 2/3 virtualization is enabled. |
+| `index` | Index | integer |  | instance, inactive | Partition id assigned by the admin. |
+| `max_aflex` | Max aFleX | integer |  | instance, inactive | Maximum aFleX scripts in the partition. |
+| `admin_count` | Admin count | integer |  | instance, inactive | Admins assigned to the partition. |
+| `l3v` | L3V | boolean |  | instance, inactive | Whether Layer 2/3 virtualization is enabled. |
 
 ## Inherited columns available on `cmdb_ci_lb_a10_partition`
 
@@ -175,7 +175,7 @@ These come from parent classes (or are platform system fields) and can be querie
 ## Notes for models
 
 - Parent not documented; modelled under cmdb_ci. Types inferred from descriptions.
-- Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only.
+- Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin.
 
 ## Confidence legend
 
