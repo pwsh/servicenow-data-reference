@@ -1435,6 +1435,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_service_by_tags",
+  "column": "service_family",
+  "to_table": "svc_by_tags_service_families",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_service_auto",
   "column": "layer",
   "to_table": "svc_layer",

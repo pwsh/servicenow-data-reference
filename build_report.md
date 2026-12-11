@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 137  Edges: 328
+Tables: 137  Edges: 329
 
 ## Errors
 
@@ -35,6 +35,7 @@ Tables: 137  Edges: 328
 - cmdb_ci_service.spm_service_portfolio: reference target spm_service_portfolio not curated
 - cmdb_ci_service.spm_taxonomy_node: reference target spm_taxonomy_node not curated
 - cmdb_ci_service_auto.layer: reference target svc_layer not curated
+- cmdb_ci_service_by_tags.service_family: reference target svc_by_tags_service_families not curated
 - cmdb_ci_service_calculated.service_populator: reference target sys_script_include not curated
 - cmdb_model.asset_tracking_unit: reference target cmdb_model_unit not curated
 - cmdb_model.depreciation: reference target cmdb_depreciation not curated
@@ -115,4 +116,4 @@ Tables: 137  Edges: 328
 - crosscheck: 5
 - documented: 12
 - inferred: 8
-- instance: 1439
+- instance: 1440

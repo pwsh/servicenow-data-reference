@@ -231,7 +231,8 @@ def apply_instance(c, t, inst: Instance, log):
     c.pop("inactive", None)
     plug = col_plugin(t, c["name"], inst)
     if plug:
-        c["plugin"] = plug
+        # a fallback label (generic package) must not overwrite a tag from an earlier plugin pass
+        c["plugin"] = c["plugin"] if (plug == PLUGIN_LABEL and c.get("plugin")) else plug
     elif BASE is not None:
         c.pop("plugin", None)
     # choices
@@ -253,7 +254,7 @@ def apply_instance(c, t, inst: Instance, log):
             base_vals = {x["value"] for x in BASE.choice_list(t, c["name"])[1]}
             for x in new:
                 if x["value"] not in base_vals and not c.get("plugin"):
-                    x["plugin"] = PLUGIN_LABEL
+                    x["plugin"] = old.get(x["value"], {}).get("plugin") or PLUGIN_LABEL
                 else:
                     x.pop("plugin", None)
         c["choices"] = new
@@ -345,6 +346,7 @@ def main():
         d["notes"] = [n for n in d.get("notes", []) if not n.startswith(f"{NOTE_PREFIX} absent:")]
         plug = table_plugin(t, inst)
         if plug:
+            plug = d["plugin"] if (plug == PLUGIN_LABEL and d.get("plugin")) else plug
             d["plugin"] = plug
             set_note(d, "plugin", f"Not on a base instance; created by the {plug} plugin.")
             log["tables_from_plugin"].append([t, plug])

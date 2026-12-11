@@ -1,31 +1,33 @@
 ---
 table: cmdb_ci_service_by_tags
-label: "Tag-based Application Service"
-extends: cmdb_ci_service_auto
-ancestors: [cmdb_ci_service_auto, cmdb_ci_service, cmdb_ci, cmdb]
+label: "Tag-Based Application Service"
+extends: cmdb_ci_service_calculated
+ancestors: [cmdb_ci_service_calculated, cmdb_ci_service_discovered, cmdb_ci_service_auto, cmdb_ci_service, cmdb_ci, cmdb]
 group: cmdb-service
 display_field: name
 release: brazil
 kind: table
-availability: plugin_or_store_app (not on a base instance)
+availability: plugin (Service Mapping)
 sources:
   - https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html
 ---
 
-# Tag-based Application Service [`cmdb_ci_service_by_tags`]
+# Tag-Based Application Service [`cmdb_ci_service_by_tags`]
 
-> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that provides it is installed. Check `sys_db_object` before querying it.
+> **Plugin table:** created by the **Service Mapping** plugin; not on a base instance.
 
 **TL;DR:** Application service built from tags on cloud and container assets; membership has no connection mapping.
 
-- Table name: `cmdb_ci_service_by_tags`  |  Label: Tag-based Application Service  |  Release: Brazil
-- Class chain: `cmdb_ci_service_by_tags` → `cmdb_ci_service_auto` → `cmdb_ci_service` → `cmdb_ci` → `cmdb`
+- Table name: `cmdb_ci_service_by_tags`  |  Label: Tag-Based Application Service  |  Release: Brazil
+- Class chain: `cmdb_ci_service_by_tags` → `cmdb_ci_service_calculated` → `cmdb_ci_service_discovered` → `cmdb_ci_service_auto` → `cmdb_ci_service` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — documented
 - Primary key: `sys_id` (32-char GUID).
 
 ## Columns defined on `cmdb_ci_service_by_tags`
 
-_No table-specific columns documented; see inherited columns._
+| Column | Label | Type | References | Confidence | Description |
+|---|---|---|---|---|---|
+| `service_family` | Service family | reference | `svc_by_tags_service_families` | instance, plugin: Service Mapping |  |
 
 ## Inherited columns available on `cmdb_ci_service_by_tags`
 
@@ -33,6 +35,20 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | Type | References | Defined on |
 |---|---|---|---|
+| `calculation_mode` | string |  | `cmdb_ci_service_calculated` |
+| `calculation_status` | integer |  | `cmdb_ci_service_calculated` |
+| `last_calculated` | glide_date_time |  | `cmdb_ci_service_calculated` |
+| `metadata` | string |  | `cmdb_ci_service_calculated` |
+| `populator_status` | integer |  | `cmdb_ci_service_calculated` |
+| `service_populator` | reference | `sys_script_include` | `cmdb_ci_service_calculated` |
+| `discovery_status` | integer |  | `cmdb_ci_service_discovered` |
+| `priority` | integer |  | `cmdb_ci_service_discovered` |
+| `process_status` | integer |  | `cmdb_ci_service_discovered` |
+| `source` | string |  | `cmdb_ci_service_discovered` |
+| `traffic_discovery` | boolean |  | `cmdb_ci_service_discovered` |
+| `type` | integer |  | `cmdb_ci_service_discovered` |
+| `view_map` | glide_action_list |  | `cmdb_ci_service_discovered` |
+| `work_notes` | journal_input |  | `cmdb_ci_service_discovered` |
 | `bucket` | integer |  | `cmdb_ci_service_auto` |
 | `hide_from_dashboard` | boolean |  | `cmdb_ci_service_auto` |
 | `layer` | reference | `svc_layer` | `cmdb_ci_service_auto` |
@@ -155,6 +171,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
+| `service_family` | `svc_by_tags_service_families` | `service_family.?` |
+| `service_populator` | `sys_script_include` | `service_populator.?` |
 | `layer` | `svc_layer` | `layer.?` |
 | `business_contact` | `sys_user` | `business_contact.name` |
 | `business_relation_manager` | `sys_user` | `business_relation_manager.name` |
@@ -224,7 +242,8 @@ These come from parent classes (or are platform system fields) and can be querie
 ## Notes for models
 
 - Complements top-down mapping; covers containers and not-fully-discovered VMs. Own columns not documented.
-- Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only.
+- Instance check: plugin: Not on a base instance; created by the Service Mapping plugin.
+- Instance check: label: The docs call this table "Tag-based Application Service"; the instance label is "Tag-Based Application Service".
 
 ## Confidence legend
 

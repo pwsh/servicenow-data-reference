@@ -1,7 +1,7 @@
 {
   "table": "cmdb_ci_service_by_tags",
-  "label": "Tag-based Application Service",
-  "extends": "cmdb_ci_service_auto",
+  "label": "Tag-Based Application Service",
+  "extends": "cmdb_ci_service_calculated",
   "group": "cmdb-service",
   "description": "Application service built from tags on cloud and container assets; membership has no connection mapping.",
   "display_field": "name",
@@ -11,9 +11,23 @@
   ],
   "notes": [
     "Complements top-down mapping; covers containers and not-fully-discovered VMs. Own columns not documented.",
-    "Instance check: absent: This class is not on a base Brazil PDI (build glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip). It is created by a plugin or Store app (usually the discovery pattern that populates it); its columns are docs-derived only."
+    "Instance check: plugin: Not on a base instance; created by the Service Mapping plugin.",
+    "Instance check: label: The docs call this table \"Tag-based Application Service\"; the instance label is \"Tag-Based Application Service\"."
   ],
   "related_tables": [],
-  "columns": [],
-  "instance_status": "absent"
+  "columns": [
+    {
+      "name": "service_family",
+      "label": "Service family",
+      "type": "reference",
+      "choice": false,
+      "reference": "svc_by_tags_service_families",
+      "description": "",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Mapping"
+    }
+  ],
+  "plugin": "Service Mapping"
 }

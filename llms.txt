@@ -169,7 +169,7 @@
 - [cmdb_ci_service](tables/cmdb_ci_service.md) — Service: Base service table: an IT service that supports a business process. Parent of business, technical and service-instance t
 - [cmdb_ci_service_auto](tables/cmdb_ci_service_auto.md) — Service Instance: CSDM Service Instance (formerly Application Service): a logical, monitorable representation of a deployed application st
 - [cmdb_ci_service_business](tables/cmdb_ci_service_business.md) — Business Service: CSDM Business Service: published to business users, implements business capabilities, orderable via the service catalog;
-- [cmdb_ci_service_by_tags](tables/cmdb_ci_service_by_tags.md) — Tag-based Application Service: Application service built from tags on cloud and container assets; membership has no connection mapping.
+- [cmdb_ci_service_by_tags](tables/cmdb_ci_service_by_tags.md) — Tag-Based Application Service: Application service built from tags on cloud and container assets; membership has no connection mapping.
 - [cmdb_ci_service_calculated](tables/cmdb_ci_service_calculated.md) — Calculated Application Service: Dynamic application service whose members follow cmdb_rel_ci relationships automatically; legacy business services conve
 - [cmdb_ci_service_discovered](tables/cmdb_ci_service_discovered.md) — Mapped Application Service: Application service created by Service Mapping (top-down), by manual population, or by the application service API; each
 - [cmdb_ci_service_technical](tables/cmdb_ci_service_technical.md) — Technology Management Service: CSDM Technology Management Service (formerly Technical Service): provider-focused technology published to service owners

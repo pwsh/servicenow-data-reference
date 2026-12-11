@@ -10,8 +10,12 @@
   "cmdb_ci",
   "cmdb"
  ],
- "children": [],
- "descendants": [],
+ "children": [
+  "cmdb_ci_service_by_tags"
+ ],
+ "descendants": [
+  "cmdb_ci_service_by_tags"
+ ],
  "display_field": "name",
  "group": "cmdb-service",
  "instance_status": null,

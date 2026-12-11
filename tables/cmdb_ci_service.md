@@ -23,7 +23,7 @@ sources:
 - Display field: `name` (reference fields pointing here show this value) — documented
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `cmdb_ci_service_auto`, `cmdb_ci_query_based_service`, `cmdb_ci_service_by_tags`, `cmdb_ci_service_discovered`, `cmdb_ci_service_calculated`, `cmdb_ci_service_business`, `cmdb_ci_service_technical`, `service_offering`
+- Subclasses (in this reference): `cmdb_ci_service_auto`, `cmdb_ci_query_based_service`, `cmdb_ci_service_discovered`, `cmdb_ci_service_calculated`, `cmdb_ci_service_by_tags`, `cmdb_ci_service_business`, `cmdb_ci_service_technical`, `service_offering`
 
 ## Columns defined on `cmdb_ci_service`
 

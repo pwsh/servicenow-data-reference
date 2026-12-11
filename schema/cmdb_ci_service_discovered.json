@@ -13,7 +13,8 @@
   "cmdb_ci_service_calculated"
  ],
  "descendants": [
-  "cmdb_ci_service_calculated"
+  "cmdb_ci_service_calculated",
+  "cmdb_ci_service_by_tags"
  ],
  "display_field": "name",
  "group": "cmdb-service",

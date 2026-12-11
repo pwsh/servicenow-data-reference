@@ -19,7 +19,9 @@ sources:
 - Table name: `cmdb_ci_service_calculated`  |  Label: Calculated Application Service  |  Release: Brazil
 - Class chain: `cmdb_ci_service_calculated` → `cmdb_ci_service_discovered` → `cmdb_ci_service_auto` → `cmdb_ci_service` → `cmdb_ci` → `cmdb`
 - Display field: `name` (reference fields pointing here show this value) — documented
-- Primary key: `sys_id` (32-char GUID).
+- Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
+
+- Subclasses (in this reference): `cmdb_ci_service_by_tags`
 
 ## Columns defined on `cmdb_ci_service_calculated`
 

@@ -10,14 +10,13 @@
  ],
  "children": [
   "cmdb_ci_query_based_service",
-  "cmdb_ci_service_by_tags",
   "cmdb_ci_service_discovered"
  ],
  "descendants": [
   "cmdb_ci_query_based_service",
-  "cmdb_ci_service_by_tags",
   "cmdb_ci_service_discovered",
-  "cmdb_ci_service_calculated"
+  "cmdb_ci_service_calculated",
+  "cmdb_ci_service_by_tags"
  ],
  "display_field": "name",
  "group": "cmdb-service",

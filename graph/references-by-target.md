@@ -683,6 +683,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `change_request` | `std_change_producer_version` | reference | 0 |
 
+## → `svc_by_tags_service_families` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_service_by_tags` | `service_family` | reference | 0 |
+
 ## → `svc_layer` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
@@ -756,7 +762,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `cmdb_ci_service_calculated` | `service_populator` | reference | 0 |
+| `cmdb_ci_service_calculated` | `service_populator` | reference | 1 |
 
 ## → `sys_template` (display field `?`)
 

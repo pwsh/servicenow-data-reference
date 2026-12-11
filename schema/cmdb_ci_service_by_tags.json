@@ -1,9 +1,11 @@
 {
  "table": "cmdb_ci_service_by_tags",
- "label": "Tag-based Application Service",
+ "label": "Tag-Based Application Service",
  "release": "brazil",
- "extends": "cmdb_ci_service_auto",
+ "extends": "cmdb_ci_service_calculated",
  "ancestors": [
+  "cmdb_ci_service_calculated",
+  "cmdb_ci_service_discovered",
   "cmdb_ci_service_auto",
   "cmdb_ci_service",
   "cmdb_ci",
@@ -13,9 +15,245 @@
  "descendants": [],
  "display_field": "name",
  "group": "cmdb-service",
- "instance_status": "absent",
+ "instance_status": null,
  "label_de": null,
  "columns": [
+  {
+   "name": "service_family",
+   "label": "Service family",
+   "type": "reference",
+   "reference": "svc_by_tags_service_families",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_by_tags",
+   "confidence": "instance",
+   "plugin": "Service Mapping"
+  },
+  {
+   "name": "calculation_mode",
+   "label": "Calculation Mode",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_calculated",
+   "confidence": "instance"
+  },
+  {
+   "name": "calculation_status",
+   "label": "Calculation Status",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Done"
+    },
+    {
+     "value": "1",
+     "label": "Waiting for Calculation"
+    },
+    {
+     "value": "2",
+     "label": "Calculating"
+    }
+   ],
+   "defined_on": "cmdb_ci_service_calculated",
+   "confidence": "instance"
+  },
+  {
+   "name": "last_calculated",
+   "label": "Last Calculated at",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_calculated",
+   "confidence": "instance"
+  },
+  {
+   "name": "metadata",
+   "label": "Metadata",
+   "type": "string",
+   "max_length": 4096,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_calculated",
+   "confidence": "instance"
+  },
+  {
+   "name": "populator_status",
+   "label": "Service Populator Status",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Draft"
+    },
+    {
+     "value": "1",
+     "label": "Ready"
+    }
+   ],
+   "defined_on": "cmdb_ci_service_calculated",
+   "confidence": "instance"
+  },
+  {
+   "name": "service_populator",
+   "label": "Service Populator",
+   "type": "reference",
+   "reference": "sys_script_include",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_calculated",
+   "confidence": "instance"
+  },
+  {
+   "name": "discovery_status",
+   "label": "Discovery status",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Done"
+    },
+    {
+     "value": "1",
+     "label": "In Progress"
+    },
+    {
+     "value": "2",
+     "label": "Pending"
+    }
+   ],
+   "defined_on": "cmdb_ci_service_discovered",
+   "confidence": "instance"
+  },
+  {
+   "name": "priority",
+   "label": "Priority",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_discovered",
+   "confidence": "instance"
+  },
+  {
+   "name": "process_status",
+   "label": "Process Status",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Data Gathering"
+    },
+    {
+     "value": "1",
+     "label": "Finished Questionnaire"
+    },
+    {
+     "value": "2",
+     "label": "In Progress"
+    },
+    {
+     "value": "3",
+     "label": "In Review"
+    },
+    {
+     "value": "4",
+     "label": "Rejected"
+    },
+    {
+     "value": "5",
+     "label": "Approved"
+    }
+   ],
+   "defined_on": "cmdb_ci_service_discovered",
+   "confidence": "instance"
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_discovered",
+   "confidence": "instance"
+  },
+  {
+   "name": "traffic_discovery",
+   "label": "Traffic based discovery",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_discovered",
+   "confidence": "instance"
+  },
+  {
+   "name": "type",
+   "label": "Service Type",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Empty"
+    },
+    {
+     "value": "1",
+     "label": "Created Manually"
+    },
+    {
+     "value": "2",
+     "label": "Discovered"
+    },
+    {
+     "value": "3",
+     "label": "Calculated"
+    },
+    {
+     "value": "4",
+     "label": "Tag-Based"
+    },
+    {
+     "value": "5",
+     "label": "Dynamic"
+    },
+    {
+     "value": "6",
+     "label": "3rd Party"
+    },
+    {
+     "value": "7",
+     "label": "Unified"
+    }
+   ],
+   "defined_on": "cmdb_ci_service_discovered",
+   "confidence": "instance"
+  },
+  {
+   "name": "view_map",
+   "label": "View map",
+   "type": "glide_action_list",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_discovered",
+   "confidence": "instance"
+  },
+  {
+   "name": "work_notes",
+   "label": "Notes",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_ci_service_discovered",
+   "confidence": "instance"
+  },
   {
    "name": "bucket",
    "label": "Bucket",
@@ -1920,5 +2158,6 @@
  ],
  "doc_sources": [
   "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/application-services.html"
- ]
+ ],
+ "plugin": "Service Mapping"
 }

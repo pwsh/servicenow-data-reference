@@ -80,9 +80,9 @@ cmdb  (Base Configuration Item)
     cmdb_ci_service  (Service)
       cmdb_ci_service_auto  (Service Instance)
         cmdb_ci_query_based_service  (Dynamic CI Group)
-        cmdb_ci_service_by_tags  (Tag-based Application Service)
         cmdb_ci_service_discovered  (Mapped Application Service)
           cmdb_ci_service_calculated  (Calculated Application Service)
+            cmdb_ci_service_by_tags  (Tag-Based Application Service)
       cmdb_ci_service_business  (Business Service)
       cmdb_ci_service_technical  (Technology Management Service)
       service_offering  (Offering)
@@ -218,9 +218,9 @@ graph TD
   cmdb_ci --> cmdb_ci_service
   cmdb_ci_service --> cmdb_ci_service_auto
   cmdb_ci_service_auto --> cmdb_ci_query_based_service
-  cmdb_ci_service_auto --> cmdb_ci_service_by_tags
   cmdb_ci_service_auto --> cmdb_ci_service_discovered
   cmdb_ci_service_discovered --> cmdb_ci_service_calculated
+  cmdb_ci_service_calculated --> cmdb_ci_service_by_tags
   cmdb_ci_service --> cmdb_ci_service_business
   cmdb_ci_service --> cmdb_ci_service_technical
   cmdb_ci_service --> service_offering

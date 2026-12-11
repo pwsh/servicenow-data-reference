@@ -1,0 +1,167 @@
+{
+ "tables_from_plugin": [
+  [
+   "cmdb_ci_avi_controller",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_controller_cluster",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_service_engine",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_tenant",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_lb_a10_partition",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_lb_health_service",
+   "Discovery and Service Mapping Patterns"
+  ],
+  [
+   "cmdb_ci_nsx_lb",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_service_by_tags",
+   "Service Mapping"
+  ]
+ ],
+ "extends": [
+  [
+   "cmdb_ci_service_by_tags",
+   "cmdb_ci_service_auto",
+   "cmdb_ci_service_calculated"
+  ]
+ ],
+ "labels": [
+  [
+   "cmdb_ci_service_by_tags",
+   "Tag-based Application Service",
+   "Tag-Based Application Service"
+  ]
+ ],
+ "inactive": [
+  "alm_asset.mac_addr",
+  "change_request.cab_date",
+  "cmdb_ci_avi_service_engine.version",
+  "cmdb_ci_lb_a10_partition.index",
+  "cmdb_ci_lb_a10_partition.max_aflex",
+  "cmdb_ci_lb_a10_partition.admin_count",
+  "cmdb_ci_lb_a10_partition.l3v",
+  "cmdb_ci_lb_health_service.monitor_type",
+  "cmdb_ci_lb_health_service.timeout_sec",
+  "cmdb_ci_lb_health_service.check_interval_sec",
+  "cmdb_ci_lb_health_service.request_path",
+  "cmdb_ci_lb_health_service.max_retries",
+  "cmdb_ci_lb_health_service.unhealthy_threshold",
+  "cmdb_ci_lb_health_service.healthy_threshold",
+  "cmdb_ci_lb_health_service.port",
+  "cmdb_ci_lb_service.service_type",
+  "task.wf_activity",
+  "task.rejection_goto"
+ ],
+ "columns_absent": [
+  "alm_asset.ot_entity",
+  "alm_hardware.mac_address",
+  "cmdb_ci_avi_controller_cluster.cluster_id",
+  "cmdb_ci_avi_tenant.tenant_url",
+  "cmdb_ci_business_app.application_category",
+  "cmdb_ci_business_app.application_family",
+  "cmdb_ci_business_app.planned_disposition",
+  "cmdb_ci_db_catalog.instance",
+  "cmdb_ci_db_instance.type",
+  "cmdb_ci_ip_router.port",
+  "cmdb_ci_lb_interface.index",
+  "cmdb_ci_lb_pool.index",
+  "cmdb_ci_lb_service.service_port",
+  "cmdb_model_category.model_class",
+  "cmdb_model_category.parent",
+  "incident.problem_id",
+  "incident.rfc",
+  "incident.caused_by",
+  "incident.skills",
+  "problem_task.completed_by",
+  "problem_task.completed_at",
+  "sys_group_has_role.include_members",
+  "sys_user.sso_source",
+  "task_ci.asset_action",
+  "task_ci.swapped_ci"
+ ],
+ "renamed": [],
+ "plugin_columns_added": [
+  "cmdb_ci_service_by_tags.service_family"
+ ],
+ "columns_added": [
+  [
+   "cmdb_ci_service_by_tags",
+   1
+  ]
+ ],
+ "types_seen": [
+  "boolean",
+  "catalog_preview",
+  "char",
+  "color",
+  "conditions",
+  "currency",
+  "decimal",
+  "document_id",
+  "documentation_field",
+  "due_date",
+  "dynamic_attribute_store",
+  "email",
+  "expression",
+  "field_name",
+  "float",
+  "glide_action_list",
+  "glide_date",
+  "glide_date_time",
+  "glide_duration",
+  "glide_list",
+  "hash",
+  "html",
+  "image",
+  "integer",
+  "ip_addr",
+  "journal",
+  "journal_input",
+  "journal_list",
+  "json",
+  "longint",
+  "markdown",
+  "multi_two_lines",
+  "password",
+  "percent_complete",
+  "ph_number",
+  "phone_number_e164",
+  "price",
+  "record_hierarchy_path",
+  "reference",
+  "script",
+  "script_plain",
+  "short_field_name",
+  "short_table_name",
+  "string",
+  "sys_class_code",
+  "table_name",
+  "timer",
+  "translated_field",
+  "translated_html",
+  "translated_text",
+  "unknown",
+  "url",
+  "user_image",
+  "user_input",
+  "user_roles",
+  "wide_text",
+  "wiki_text",
+  "workflow"
+ ]
+}
