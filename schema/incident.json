@@ -270,7 +270,7 @@
    "doc_confidence": "crosscheck",
    "plugin": "SOW ITSM Advanced Applications",
    "name_basis": "crosscheck",
-   "description": "Change request that caused the incident.",
+   "description": "Change request that caused the incident (form label Caused by Change). Verified on the instance: set to CHG0040018 on INC0000014.",
    "sources": [
     "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"

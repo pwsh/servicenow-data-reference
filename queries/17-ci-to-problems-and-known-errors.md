@@ -3,7 +3,7 @@ title: "CI → problems and known errors (reverse): problems linked directly or 
 kind: query
 release: brazil
 base_table: cmdb_ci
-tags: [reverse, ci-to-problem, problem, known-error, kb_knowledge, incident, task_ci, first_reported_by_task, parent, problem_id, itsm-foundation, link_path, link_source, via_incident, counts, open-vs-closed]
+tags: [reverse, ci-to-problem, problem, known-error, kb_knowledge, incident, task_ci, first_reported_by_task, parent, problem_id, itsm-apps, link_path, link_source, via_incident, counts, open-vs-closed]
 uses:
   - cmdb_ci.sys_id
   - cmdb_ci.name

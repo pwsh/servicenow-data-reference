@@ -312,7 +312,7 @@
       "type": "reference",
       "choice": false,
       "reference": "change_request",
-      "description": "Change request that caused the incident.",
+      "description": "Change request that caused the incident (form label Caused by Change). Verified on the instance: set to CHG0040018 on INC0000014.",
       "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
