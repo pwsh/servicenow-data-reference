@@ -231,6 +231,7 @@
    "defined_on": "incident",
    "confidence": "crosscheck",
    "instance_status": "absent",
+   "plugin": "ITSM - Foundation (unconfirmed)",
    "name_basis": "crosscheck",
    "description": "Problem this incident is linked to.",
    "sources": [
@@ -247,6 +248,7 @@
    "defined_on": "incident",
    "confidence": "crosscheck",
    "instance_status": "absent",
+   "plugin": "ITSM - Foundation (unconfirmed)",
    "name_basis": "crosscheck",
    "description": "Change request raised to resolve the incident.",
    "sources": [
@@ -263,6 +265,7 @@
    "defined_on": "incident",
    "confidence": "crosscheck",
    "instance_status": "absent",
+   "plugin": "ITSM - Foundation (unconfirmed)",
    "name_basis": "crosscheck",
    "description": "Change request that caused the incident.",
    "sources": [

@@ -50,8 +50,10 @@
 - Service Mapping adds only 3 tables in total. The incident link columns are still absent.
 
 ### Incident ↔ problem links
-- Every column on the instance that references `problem`, `change_request`, `incident` and `task` was listed (`export_instance.py --references-to`). Brazil has no incident → problem/change column and no `task_rel_task`.
+- Every column on the instance that references `problem`, `change_request`, `incident` and `task` was listed (`export_instance.py --references-to`). The checked instance had no incident → problem/change column (`incident.problem_id`, `rfc`, `caused_by`) and no `task_rel_task`. The ITSM - Foundation app (2.4.4) showed "Installation blocked" on that instance, which is the likely (unconfirmed) reason. The three columns are tagged `plugin: ITSM - Foundation (unconfirmed)`.
 - Queries 16–18 and the concept pages were rebuilt on `problem.first_reported_by_task`, `task.parent`, `problem.rfc` and `change_request.parent`. On the demo data, 7 of 24 problems have an origin task set, and no incident has a problem as parent.
+- Queries 16–18 were then extended with `incident.problem_id`, `incident.rfc` and `incident.caused_by` as the standard ITSM links, caveated as needing ITSM - Foundation.
+- Follow-up: install ITSM - Foundation, re-export, confirm the three columns (and check whether `task_rel_task` appears).
 
 ## Candidates for later
 - `sys_history_set` / `sys_history_line` structure, once a source documents it.

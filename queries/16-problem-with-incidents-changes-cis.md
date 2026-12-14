@@ -3,7 +3,7 @@ title: "Problem with its incidents, fixing changes, problem tasks, CIs and known
 kind: query
 release: brazil
 base_table: problem
-tags: [problem, incident, change_request, problem_task, kb_knowledge, known-error, major-problem, task_ci, task_cmdb_ci_service, first_reported_by_task, parent, origin-task, root-cause, display-values, choice-labels, counts]
+tags: [problem, incident, change_request, problem_task, kb_knowledge, known-error, major-problem, task_ci, task_cmdb_ci_service, first_reported_by_task, parent, problem_id, itsm-foundation, origin-task, root-cause, display-values, choice-labels, counts]
 uses:
   - problem.sys_id
   - problem.number
@@ -43,6 +43,7 @@ uses:
   - incident.closed_at
   - incident.cmdb_ci
   - incident.parent
+  - incident.problem_id
   - incident_task.incident
   - change_request.sys_id
   - change_request.number
@@ -120,6 +121,8 @@ rest_paths:
   - incident:parent.sys_class_name
   - incident:parent.number
   - incident:parent.active
+  - incident:problem_id.number
+  - incident:problem_id.active
   - change_request:parent.sys_class_name
   - change_request:parent.active
   - change_request:parent.number
@@ -136,13 +139,14 @@ rest_paths:
 
 # Problem → incidents, fixing changes, problem tasks, CIs and known error article
 
-> **How incidents and changes link to a problem on Brazil (checked on a Brazil Patch 2 instance):** `incident` has no `problem_id`, `rfc` or `caused_by` column, and no task relationship table exists. Incidents link through `problem.first_reported_by_task` (the problem's origin task, usually an incident; one per problem) and through `task.parent` (`incident.parent` = the problem). Fixing changes link through `problem.rfc` and `change_request.parent` = the problem. On the demo data only `first_reported_by_task` is populated; real instances may also use `incident.parent`.
+> **How incidents and changes link to a problem on Brazil:** on a normal Brazil instance with ITSM, `incident.problem_id` → `problem` is the primary incident → problem link. It was missing on the checked Brazil Patch 2 instance, where the ITSM - Foundation app showed "Installation blocked"; that attribution is unconfirmed, so confirm the column in `sys_dictionary` before relying on it. Verified on that instance: incidents also link through `problem.first_reported_by_task` (the problem's origin task, usually an incident; one per problem; set on 7 of 24 demo problems) and `incident.parent` = the problem (0 rows in demo data). Fixing changes link through `problem.rfc` and `change_request.parent` = the problem. These queries read all three incident links; if `incident.problem_id` is missing, drop its branches.
 
 **TL;DR for models:** Start from one problem (`number = PRB…`) or all open problems (`active = true`). A problem's links live in **different places and directions**:
 
 | Related object | Where the link is | Direction | Confidence |
 |---|---|---|---|
 | Origin incident | `problem.first_reported_by_task` → `task` (label "Origin task"), with `sys_class_name = incident` | problem points at its originating task (at most one) | instance |
+| Linked incidents | `incident.problem_id` → `problem` | incident points at problem (many) | documented (Brazil docs, CData); needs ITSM - Foundation, missing on the checked instance |
 | Child incidents | `incident.parent` → `task` (= the problem) | incident points at problem (many) | instance (column exists; may be empty) |
 | Fixing change (single) | `problem.rfc` → `change_request` | problem points at change | documented (name inferred) |
 | Fixing changes (list) | `change_request.parent` → `task` (= the problem) | change points at problem | **probable**: the "Change Requests" related list column is not named in the docs; `problem.fix.records` defaults to `change_request.parent` |
@@ -153,7 +157,7 @@ rest_paths:
 | Primary known error article | `problem.primary_known_error_article` → `kb_template_known_error_article` (extends `kb_knowledge`) | problem points at article | instance |
 | Other articles from the problem | `kb_knowledge.source` → `task` (= the problem) | article points at problem | documented |
 
-`link_source` names the column each incident or change came from (`problem.first_reported_by_task`, `incident.parent`, `problem.rfc`, `change_request.parent`). Every output keeps `task_sys_id` (the problem's sys_id) and `number`; rows that carry a CI also keep `ci_sys_id`. Labels: state (new model 101–107, legacy `problem_state`), resolution code, assignment group and its cost center, coordinator (`assigned_to`) and the other people stamps. Background: [concepts/problem-management.md](../concepts/problem-management.md), [tables/problem.md](../tables/problem.md), [concepts/task-ci-links.md](../concepts/task-ci-links.md).
+`link_source` names the column each incident or change came from (`incident.problem_id`, `problem.first_reported_by_task`, `incident.parent`, `problem.rfc`, `change_request.parent`). Every output keeps `task_sys_id` (the problem's sys_id) and `number`; rows that carry a CI also keep `ci_sys_id`. Labels: state (new model 101–107, legacy `problem_state`), resolution code, assignment group and its cost center, coordinator (`assigned_to`) and the other people stamps. Background: [concepts/problem-management.md](../concepts/problem-management.md), [tables/problem.md](../tables/problem.md), [concepts/task-ci-links.md](../concepts/task-ci-links.md).
 
 **Owner fields that exist.** There is no "problem owner" column in schema/. Use `assigned_to` (the problem coordinator), `assignment_group`, `opened_by`, `confirmed_by`, `fix_by`, `resolved_by` and `closed_by`. **Inferred columns used here:** `problem.known_error`, `problem.problem_state`, `problem.related_incidents`, `task_ci.task`, all `task_cmdb_ci_service` columns, `kb_knowledge.workflow_state` values. Most other problem columns are "documented (name inferred)": the label is in the docs, the column name is not. Verify in `sys_dictionary`.
 
@@ -191,31 +195,37 @@ GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=numbe
 - `primary_known_error_article.display_value` is the article number (display field of `kb_knowledge` is `display_number`, verified on the instance; it usually shows the number plus version, e.g. `KB0010001 v2.0`).
 - `first_reported_by_task.value` is the origin task's sys_id. It is an incident only if `first_reported_by_task.sys_class_name.value` = `incident`; it can also be another task type (for example a case).
 - Notes presence: `cause_notes`, `workaround`, `fix_notes` come back as full text. Compute `has_cause_notes` etc. client-side (non-empty). To filter instead: `cause_notesISNOTEMPTY`.
-- `related_incidents` is a stored count (inferred) and may be stale. Count from step 2.
+- `related_incidents` is a stored count (inferred), most likely fed by `incident.problem_id`, and may be stale. Count from step 2.
 
-### Step 2, related incidents (both mechanisms)
+### Step 2, related incidents (three mechanisms)
 
-The origin incident is step 1 `first_reported_by_task` (when its class is `incident`). Child incidents have `parent` = the problem. Read both in one call with `^NQ`:
+Incidents with `problem_id` = the problem (needs ITSM - Foundation). The origin incident is step 1 `first_reported_by_task` (when its class is `incident`). Child incidents have `parent` = the problem. Read all three in one call with `^NQ`:
 
 ```text
-parent=<prb>^NQsys_id=<first_reported_by_task sys_id from step 1>
+problem_id=<prb>^NQparent=<prb>^NQsys_id=<first_reported_by_task sys_id from step 1>
 ```
 
-For all open problems: `parent.sys_class_name=problem^parent.active=true`, then add the origin incidents with `^NQsys_idIN<ids>` (the `first_reported_by_task.value`s whose class is `incident`).
+If `incident.problem_id` is missing, drop `problem_id=<prb>^NQ` and `problem_id` from the fields. For all open problems: `problem_id.active=true^NQparent.sys_class_name=problem^parent.active=true`, then add the origin incidents with `^NQsys_idIN<ids>` (the `first_reported_by_task.value`s whose class is `incident`).
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/incident?sysparm_query=parent%3D<prb>%5ENQsys_id%3D<origin>&sysparm_fields=sys_id,number,state,active,priority,opened_at,closed_at,cmdb_ci,parent,parent.number,parent.sys_class_name,parent.active&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
+GET https://<instance>.service-now.com/api/now/table/incident?sysparm_query=problem_id%3D<prb>%5ENQparent%3D<prb>%5ENQsys_id%3D<origin>&sysparm_fields=sys_id,number,state,active,priority,opened_at,closed_at,cmdb_ci,problem_id,problem_id.number,problem_id.active,parent,parent.number,parent.sys_class_name,parent.active&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
 ```
 
-Set `link_source` client-side: `problem.first_reported_by_task` if `sys_id.value` = the problem's `first_reported_by_task.value`, `incident.parent` if `parent.value` = `<prb>`, both if both.
+Set `link_source` client-side: `incident.problem_id` if `problem_id.value` = `<prb>`, `problem.first_reported_by_task` if `sys_id.value` = the problem's `first_reported_by_task.value`, `incident.parent` if `parent.value` = `<prb>`; list all that match.
 
-Child-incident counts per problem without reading rows (Aggregate API):
+Incident counts per problem without reading rows (Aggregate API). With `incident.problem_id`:
+
+```http
+GET https://<instance>.service-now.com/api/now/stats/incident?sysparm_query=problem_id.active%3Dtrue&sysparm_count=true&sysparm_group_by=problem_id,active&sysparm_display_value=true
+```
+
+Child incidents (`parent`):
 
 ```http
 GET https://<instance>.service-now.com/api/now/stats/incident?sysparm_query=parent.sys_class_name%3Dproblem%5Eparent.active%3Dtrue&sysparm_count=true&sysparm_group_by=parent,active&sysparm_display_value=true
 ```
 
-`active=true` groups are the open child incidents; sum both groups for the total. Group by `parent` returns its display value (the problem number) with `display_value=true`; use `false` to get sys_ids. Add 1 for the origin incident if it is not also a child (step 1 tells you whether it exists).
+`active=true` groups are the open child incidents; sum both groups for the total. Group by `parent` returns its display value (the problem number) with `display_value=true`; use `false` to get sys_ids. Add 1 for the origin incident if it is not also counted. An incident with both `problem_id` and `parent` set to the problem is counted in both calls; for exact totals read the rows and count distinct sys_ids.
 
 ### Step 3, fixing changes (both mechanisms)
 
@@ -300,6 +310,7 @@ GET https://<instance>.service-now.com/api/now/table/u_problem_incident_v?syspar
 - `prb_sys_id` is `task_sys_id`; `ci_sys_id` is the problem's primary CI (the view exposes it because the CI table has prefix `ci`).
 - `prb_state`, `inc_state`, `chg_state`, `ci_sys_class_name` are raw values in the view; `sysparm_display_value=true` labels them.
 - Joining `incident` on `prb_first_reported_by_task` keeps only origin tasks that are incidents; other origin classes give empty `inc_*` columns.
+- Linked incidents (`incident.problem_id` = problem; needs ITSM - Foundation): a sibling view with order 200 replaced by `incident` (`inc`, `inc_problem_id=prb_sys_id`, left join). One row per problem × linked incident.
 - Child incidents (`incident.parent` = problem): build a sibling view with order 200 replaced by `incident` (`inc`, `inc_parent=prb_sys_id`, left join). That gives one row per problem × child incident; count them with the Aggregate API on the view: `/api/now/stats/u_problem_child_inc_v?sysparm_query=prb_active=true^inc_sys_idISNOTEMPTY&sysparm_count=true&sysparm_group_by=prb_number,inc_active`.
 - Problem tasks, `change_request.parent` changes, `task_ci` rows and `kb_knowledge.source` articles each multiply rows. Build sibling views with the same first table (for example `problem_task` prefix `ptk`, `ptk_problem=prb_sys_id`, left join) or use REST steps 3–6.
 
@@ -329,6 +340,11 @@ related AS (
          CAST(i.state AS VARCHAR(40)) AS related_state_value, i.active AS related_active,
          i.opened_at AS related_opened_at, i.closed_at AS related_closed_at, i.cmdb_ci AS ci_sys_id
   FROM prb p JOIN incident i ON i.sys_id = p.first_reported_by_task
+  UNION ALL
+  -- linked incidents (incident.problem_id = problem; needs ITSM - Foundation, drop if the column is missing)
+  SELECT i.problem_id, 'incident', 'incident.problem_id', 'incident', 'state',
+         i.sys_id, i.number, CAST(i.state AS VARCHAR(40)), i.active, i.opened_at, i.closed_at, i.cmdb_ci
+  FROM incident i JOIN prb p ON p.sys_id = i.problem_id
   UNION ALL
   -- child incidents (incident.parent = problem)
   SELECT i.parent, 'incident', 'incident.parent', 'incident', 'state',
@@ -420,7 +436,7 @@ LEFT JOIN choice_en rst_task  ON rst_task.name = 'task' AND rst_task.element = '
 ORDER BY p.number, r.related_type, r.related_number, ci.name;
 ```
 
-- An incident or change linked both ways appears twice (`problem.first_reported_by_task` and `incident.parent`; `problem.rfc` and `change_request.parent`). Collapse on (`task_sys_id`, `related_sys_id`) with `MIN(link_source)` / a list if you want one row.
+- An incident or change linked several ways appears once per link (`incident.problem_id`, `problem.first_reported_by_task`, `incident.parent`; `problem.rfc`, `change_request.parent`). Collapse on (`task_sys_id`, `related_sys_id`) with `MIN(link_source)` / a list if you want one row.
 - `kb_knowledge.workflow_state` labels come from `sys_choice` (`name = kb_knowledge`) if the instance defines them; otherwise the raw value is shown.
 
 ### Summary: one row per problem
@@ -455,10 +471,12 @@ SELECT
   CASE WHEN COALESCE(p.cause_notes, '') <> '' THEN 'Y' ELSE 'N' END AS has_cause_notes,
   CASE WHEN COALESCE(p.workaround,  '') <> '' THEN 'Y' ELSE 'N' END AS has_workaround,
   CASE WHEN COALESCE(p.fix_notes,   '') <> '' THEN 'Y' ELSE 'N' END AS has_fix_notes,
+  (SELECT COUNT(*) FROM incident i                -- drop i.problem_id if the column is missing
+     WHERE i.problem_id = p.sys_id OR i.sys_id = p.first_reported_by_task
+        OR i.parent = p.sys_id)                                                         AS incidents_total,
   (SELECT COUNT(*) FROM incident i
-     WHERE i.sys_id = p.first_reported_by_task OR i.parent = p.sys_id)                  AS incidents_total,
-  (SELECT COUNT(*) FROM incident i
-     WHERE (i.sys_id = p.first_reported_by_task OR i.parent = p.sys_id)
+     WHERE (i.problem_id = p.sys_id OR i.sys_id = p.first_reported_by_task
+            OR i.parent = p.sys_id)
        AND i.active = true)                                                             AS incidents_open,
   ot.number                                   AS origin_task_number,
   ot.sys_class_name                           AS origin_task_class,
@@ -498,29 +516,29 @@ WHERE p.active = true               -- or: p.number = 'PRB0040001'
 ORDER BY incidents_open DESC, p.number;
 ```
 
-Incident tasks are work under **incidents**, not problems. To count them for a problem's incidents add `(SELECT COUNT(*) FROM incident_task it JOIN incident i ON i.sys_id = it.incident WHERE i.sys_id = p.first_reported_by_task OR i.parent = p.sys_id)`.
+Incident tasks are work under **incidents**, not problems. To count them for a problem's incidents add `(SELECT COUNT(*) FROM incident_task it JOIN incident i ON i.sys_id = it.incident WHERE i.problem_id = p.sys_id OR i.sys_id = p.first_reported_by_task OR i.parent = p.sys_id)`.
 
 ### Replicator notes
 
-- **Per-class tables.** The SQL reads `problem`, `incident`, `change_request`, `problem_task` with their inherited columns (`active`, `state`, `cmdb_ci`, `parent`). If your replicator writes only `task`, replace each with `task WHERE sys_class_name = '<table>'` and join the class table for class-only columns (`first_reported_by_task`, `rfc`, `known_error`, `problem_task_type`, `type`). `origin_task_number` reads `task` directly; with per-class tables only, look the origin up in `incident` (and any other origin class you use).
+- **Per-class tables.** The SQL reads `problem`, `incident`, `change_request`, `problem_task` with their inherited columns (`active`, `state`, `cmdb_ci`, `parent`). If your replicator writes only `task`, replace each with `task WHERE sys_class_name = '<table>'` and join the class table for class-only columns (`problem_id`, `first_reported_by_task`, `rfc`, `known_error`, `problem_task_type`, `type`). `origin_task_number` reads `task` directly; with per-class tables only, look the origin up in `incident` (and any other origin class you use).
 - **Long text.** `cause_notes`, `workaround`, `fix_notes` may be truncated or stored as CLOB; the `COALESCE(..., '') <> ''` test may need `LENGTH(...) > 0` or a CLOB-safe function in your dialect.
 - **`dv_` columns** (`dv_state`, `dv_assignment_group`) replace the `choice_en` and lookup joins; keep raw columns for filters.
 - **JSON references** `{"link","value"}`: extract `value` first.
 
 ## Notes / pitfalls
 
-- **Incident → problem lives in two places.** `problem.first_reported_by_task` holds one origin task (check its class; it is not always an incident). `incident.parent` holds any number of child incidents. Brazil has no `incident.problem_id` and no task relationship table. `related_incidents` is a stored counter (inferred), not a link.
+- **Incident → problem lives in three places.** `incident.problem_id` is the standard link on an ITSM instance (needs ITSM - Foundation; missing on the checked instance, so confirm with `sys_dictionary?sysparm_query=name=incident^element=problem_id`). `problem.first_reported_by_task` holds one origin task (check its class; it is not always an incident). `incident.parent` holds any number of child incidents. `task_rel_task` was not on the checked instance. `related_incidents` is a stored counter (inferred), not a link.
 - **`parent` is generic.** `incident.parent` points at `task`; it may hold another task type. Filter `parent.sys_class_name = problem` (REST) or join to `problem` (SQL).
 - **Two change mechanisms.** `problem.rfc` holds one change; the related list (probably `change_request.parent`) holds many. Read both. A change's `parent` can point at any task, so filter `parent.sys_class_name = problem` when starting from changes.
 - **Known error.** New model: `known_error = true` (inferred) or a linked article. Legacy model: `state` or `problem_state` = 2. A problem closed with Risk Accepted is the new-model equivalent of legacy Known Error (migration maps 2 → 107 Risk Accepted).
-- **Duplicates.** A problem closed as Duplicate has its tasks moved to `duplicate_of` (the default `problem.duplicate.records_to_move` lists `incident.problem_id`, which does not exist on Brazil, so incidents may not move). Follow `duplicate_of` to the surviving problem if counts look empty.
+- **Duplicates.** A problem closed as Duplicate has its tasks moved to `duplicate_of` (`incident.problem_id` is the default entry in `problem.duplicate.records_to_move`, so incidents linked by `problem_id` move; incidents linked only by `parent` or `first_reported_by_task` are not in the default list and most likely stay, so without `problem_id` probably no incidents move). Follow `duplicate_of` to the surviving problem if counts look empty.
 - **State labels.** Map `problem.state` with `name = problem` first, then `task`. The `task` base list has different meanings for the same numbers.
 - **Open counts** use `active`. Resolved incidents can still be `active = true` until Closed.
 
 ## Gaps
 
 - No "problem owner" or "problem manager" column in schema/. `assigned_to` is the coordinator.
-- No column lists all incidents of a problem. If an instance links incidents only by a customisation (a plugin-added `problem_id`, a custom M2M table), these queries miss them; check `sys_dictionary?sysparm_query=reference=problem`.
+- No column on `problem` lists all its incidents. If an instance links incidents by another column or a custom M2M table, these queries miss them; check `sys_dictionary?sysparm_query=reference=problem`.
 - The "Change Requests" related list column is not documented. `change_request.parent` is probable (from `problem.fix.records`). No dedicated problem ↔ change link table is known.
 - `problem.known_error`, `problem.problem_state`, `problem.related_incidents`, `problem.reopen_count`, `workaround_communicated_*`, `fix_communicated_*` are inferred.
 - `kb_template_known_error_article` (extends `kb_knowledge`) adds `kb_description`, `kb_cause` and `kb_workaround` (see tables/kb_template_known_error_article.md). This query reads only the `kb_knowledge` columns; join the child table on `sys_id` for the article's cause and workaround text. `workflow_state` values are not documented.

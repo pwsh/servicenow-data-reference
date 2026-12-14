@@ -244,7 +244,7 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc) -> str:
     def conf(c):
         s = c.get("confidence") or ""
         if c.get("instance_status") == "absent":
-            s += ", NOT on base instance"
+            s += ", not on checked instance" if c.get("plugin") else ", NOT on base instance"
         elif c.get("inactive"):
             s += ", inactive"
         if c.get("plugin"):

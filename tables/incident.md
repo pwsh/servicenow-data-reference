@@ -40,9 +40,9 @@ sources:
 | `incident_state` | Incident state | integer (choice) |  | instance | Legacy lifecycle field that drives active and state rules (not the reverse). Documented values: Active 2, Resolved 6, Closed 7; values >= 7 are inactive. New 1, On Hold 3, Canceled 8 are inferred. |
 | `severity` | Severity | integer (choice) |  | instance | Severity of the incident (1 High, 2 Medium, 3 Low by common default; values not in sources). |
 | `hold_reason` | On hold reason | integer (choice) |  | instance | Why the incident is On Hold. Documented labels: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor; integer values are not in sources. |
-| `problem_id` | Problem | reference | `problem` | crosscheck, NOT on base instance | Problem this incident is linked to. |
-| `rfc` | Change request | reference | `change_request` | crosscheck, NOT on base instance | Change request raised to resolve the incident. |
-| `caused_by` | Caused by change | reference | `change_request` | crosscheck, NOT on base instance | Change request that caused the incident. |
+| `problem_id` | Problem | reference | `problem` | crosscheck, not on checked instance, plugin: ITSM - Foundation (unconfirmed) | Problem this incident is linked to. |
+| `rfc` | Change request | reference | `change_request` | crosscheck, not on checked instance, plugin: ITSM - Foundation (unconfirmed) | Change request raised to resolve the incident. |
+| `caused_by` | Caused by change | reference | `change_request` | crosscheck, not on checked instance, plugin: ITSM - Foundation (unconfirmed) | Change request that caused the incident. |
 | `parent_incident` | Parent Incident | reference | `incident` | instance | Parent of this child incident; the child follows the parent state in most cases. |
 | `child_incidents` | Child Incidents | integer |  | instance | Count of child incidents. |
 | `close_code` | Resolution code | string (choice) |  | instance | Category of resolution (form label Resolution code). Only 'Resolved - No response from caller' is documented (set by auto-resolve); other choices are instance-defined. |
@@ -290,6 +290,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 - Affected CIs are task_ci rows, not incident columns; cmdb_ci is the single primary CI. Incident tasks (incident_task) are separate child records for other groups.
 - On closed/canceled incidents only admins can edit subcategory, service, description, contact type, watch lists, parent, problem, change request, caused-by, resolved by/at, reassignment count.
 - Most incident column names come from the CData listing plus docs form labels (close_code = 'Resolution code'). hold_reason and notify integer values were not found in sources.
+- ITSM - Foundation: incident.problem_id, incident.rfc and incident.caused_by are standard ITSM columns (Brazil docs, CData) but were missing on the checked Brazil PDI, where the ITSM - Foundation app (2.4.4) showed 'Installation blocked'. They are tagged plugin 'ITSM - Foundation (unconfirmed)': expect them on a normal ITSM instance, and confirm with sys_dictionary before relying on them. problem.related_incidents (an integer count) is present on the PDI and is most likely the counter that incident.problem_id feeds.
 
 ## Confidence legend
 

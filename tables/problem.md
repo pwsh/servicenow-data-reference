@@ -272,6 +272,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 - Closing or canceling a problem cancels its open problem tasks when problem.closed.cancel_open_tasks is true (default). Marking a problem duplicate moves related incidents, cases and problem tasks to the surviving problem (problem.duplicate.records_to_move).
 - Major problem: check box that flags a problem for review; setting it makes work notes mandatory and exposes a review outcome field (Closure Information) or Major problem review (Resolution Information, Madrid). Added only by the Jakarta best practice plugin or later.
 - Priority is derived from impact and urgency by data lookup table dl_problem_priority: High/High = 1 Critical ... Low/Low = 5 Planning. Priority is read-only on the form.
+- ITSM - Foundation: incident.problem_id, incident.rfc and incident.caused_by are standard ITSM columns (Brazil docs, CData) but were missing on the checked Brazil PDI, where the ITSM - Foundation app (2.4.4) showed 'Installation blocked'. They are tagged plugin 'ITSM - Foundation (unconfirmed)': expect them on a normal ITSM instance, and confirm with sys_dictionary before relying on them. problem.related_incidents (an integer count) is present on the PDI and is most likely the counter that incident.problem_id feeds.
 
 ## Confidence legend
 

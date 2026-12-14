@@ -28,7 +28,8 @@
     "Parent/child: a child follows the parent's state (In Progress, On Hold except Awaiting Caller, Resolved); Closed is NOT propagated. An ITIL user reopening a parent reopens children. Copy Incident / Create Child Incident copies category, subcategory, business service, CI, impact, urgency, assignment group, descriptions, problem, change request, caused-by, location, company and parent.",
     "Affected CIs are task_ci rows, not incident columns; cmdb_ci is the single primary CI. Incident tasks (incident_task) are separate child records for other groups.",
     "On closed/canceled incidents only admins can edit subcategory, service, description, contact type, watch lists, parent, problem, change request, caused-by, resolved by/at, reassignment count.",
-    "Most incident column names come from the CData listing plus docs form labels (close_code = 'Resolution code'). hold_reason and notify integer values were not found in sources."
+    "Most incident column names come from the CData listing plus docs form labels (close_code = 'Resolution code'). hold_reason and notify integer values were not found in sources.",
+    "ITSM - Foundation: incident.problem_id, incident.rfc and incident.caused_by are standard ITSM columns (Brazil docs, CData) but were missing on the checked Brazil PDI, where the ITSM - Foundation app (2.4.4) showed 'Installation blocked'. They are tagged plugin 'ITSM - Foundation (unconfirmed)': expect them on a normal ITSM instance, and confirm with sys_dictionary before relying on them. problem.related_incidents (an integer count) is present on the PDI and is most likely the counter that incident.problem_id feeds."
   ],
   "related_tables": [
     {
@@ -284,7 +285,8 @@
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",
-      "instance_status": "absent"
+      "instance_status": "absent",
+      "plugin": "ITSM - Foundation (unconfirmed)"
     },
     {
       "name": "rfc",
@@ -299,7 +301,8 @@
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",
-      "instance_status": "absent"
+      "instance_status": "absent",
+      "plugin": "ITSM - Foundation (unconfirmed)"
     },
     {
       "name": "caused_by",
@@ -314,7 +317,8 @@
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",
-      "instance_status": "absent"
+      "instance_status": "absent",
+      "plugin": "ITSM - Foundation (unconfirmed)"
     },
     {
       "name": "parent_incident",

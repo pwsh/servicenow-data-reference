@@ -114,7 +114,7 @@ def main() -> int:
             t, c = u.split(".", 1)
             if not has_col(schema, t, c):
                 errors.append(f"{name}: column {u} not in schema")
-            elif t in schema and schema[t][c].get("instance_status") == "absent":
+            elif t in schema and schema[t][c].get("instance_status") == "absent" and not schema[t][c].get("plugin"):
                 warnings.append(f"{name}: {u} is not on a base instance (keep only with a caveat in the body)")
             elif t in schema and schema[t][c].get("inactive"):
                 warnings.append(f"{name}: {u} is inactive on a base instance")

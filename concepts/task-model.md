@@ -36,7 +36,7 @@ updated: December 10, 2026
 
 # Task model
 
-> **Incident, problem and change links on Brazil (checked on a Brazil Patch 2 instance, whole column dictionary):** `incident` has **no** `problem_id`, `rfc` or `caused_by` column, and there is no task relationship table (`task_rel_task`). The task-to-task links that exist are `task.parent` → `task` (inherited by every task class), `incident.parent_incident` → `incident`, `problem.first_reported_by_task` → `task` (the problem's origin task, usually an incident), `problem.rfc` → `change_request`, `problem_task.problem`, `incident_task.incident` and `change_task.change_request`. No column records a change that caused an incident.
+> **Incident, problem and change links on Brazil:** on a normal Brazil instance with ITSM, `incident.problem_id` → `problem` is the primary incident → problem link, `incident.rfc` → `change_request` is the change raised to fix the incident, and `incident.caused_by` → `change_request` is the change that caused it. These three columns were missing on the checked Brazil Patch 2 instance (whole column dictionary), where the ITSM - Foundation app showed "Installation blocked". That attribution is unconfirmed; confirm the columns in `sys_dictionary` before relying on them. The task-to-task links verified on that instance are `task.parent` → `task` (inherited by every task class), `incident.parent_incident` → `incident`, `problem.first_reported_by_task` → `task` (the problem's origin task, usually an incident), `problem.rfc` → `change_request`, `problem_task.problem`, `incident_task.incident` and `change_task.change_request`. `task_rel_task` was not on the checked instance (it may come with ITSM - Foundation or another plugin).
 
 **TL;DR for models:** `task` is the base table for all work records. Records are never created on `task` itself but on child tables such as `incident`, `incident_task`, `problem`, `change_request`, `change_task`, `sc_request`, `sc_req_item` and `sc_task`. `task.sys_class_name` tells you the child table. `task.number` is the display value (prefix + digits, e.g. `INC0038278`). `state` is an integer choice field whose values differ **per table**: change uses negative values (`-5` New … `0` Review, `3` Closed, `4` Canceled). `active` is true while work continues. `priority` is calculated from `impact` × `urgency`. Who is involved: `opened_by` (who logged it), `caller_id` (incident's affected user), `requested_for` (request side), `assignment_group` / `assigned_to` (who works it). Filter and join on **values and sys_ids**, and only display labels.
 
@@ -45,7 +45,7 @@ updated: December 10, 2026
 | Table | Label | Extends | Key parent link (column → target) |
 |---|---|---|---|
 | `task` | Task | — | `parent` → `task` (verified on the instance) |
-| `incident` | Incident | `task` | `parent_incident` → `incident`; `parent` (from `task`) may hold a problem. No `problem_id`, `rfc` or `caused_by` on Brazil |
+| `incident` | Incident | `task` | `parent_incident` → `incident`; `parent` (from `task`) may hold a problem. With ITSM - Foundation: `problem_id` → `problem`, `rfc` → `change_request` (fix), `caused_by` → `change_request` (cause); missing on the checked instance, confirm in `sys_dictionary` |
 | `incident_task` | Incident Task | `task` | `incident` → `incident` (label "Incident"; name inferred) |
 | `problem` | Problem | `task` | `first_reported_by_task` → `task` (origin incident); `rfc` → `change_request` (fixing change); child incidents and changes point to it via `parent` |
 | `change_request` | Change Request | `task` | `parent` (from `task`) may hold the problem it fixes |
@@ -194,10 +194,10 @@ Request side: `sc_request` (REQ) → one or more `sc_req_item` (RITM, one per or
 ## Parent/child links between tasks
 
 - Generic: `task.parent` → `task` (e.g. problem with child incidents, request with child catalog tasks). Children are found with `parent=<sys_id>`.
-- Incident: `parent_incident` (Create Child Incident); major incidents mark the original incident as a child. Incident ↔ problem goes through `problem.first_reported_by_task` (origin) or `incident.parent` = the problem. Brazil has no `incident.problem_id`, `incident.rfc` or `incident.caused_by`; an incident ↔ change tie can only be `task.parent` in either direction (unverified in data).
+- Incident: `parent_incident` (Create Child Incident); major incidents mark the original incident as a child. Incident → problem is `incident.problem_id` on an ITSM instance; incident → change is `incident.rfc` (fix) and `incident.caused_by` (cause). These three need ITSM - Foundation (unconfirmed) and were missing on the checked instance; confirm them in `sys_dictionary`. Verified alternatives: `problem.first_reported_by_task` (origin) or `incident.parent` = the problem. Without the columns, an incident ↔ change tie can only be `task.parent` in either direction (unverified in data).
 - Problem → change: `problem.rfc` (one) and `change_request.parent` = the problem (many).
 - Request chain: `sc_task.request_item` → `sc_req_item.request` → `sc_request`. An incident-originated request links back via the Request Parent mapping (`sc_request.parent`; field per mapping record).
-- Many-to-many: some releases and plugins store typed task-to-task links in `task_rel_task`. It does **not** exist on the checked Brazil instance; do not rely on it.
+- Many-to-many: some releases and plugins store typed task-to-task links in `task_rel_task`. It was not on the checked Brazil instance (it may come with ITSM - Foundation or another plugin); confirm it exists before relying on it.
 - See also: concepts/problem-management.md (problem states, problem_task, incident → problem → change links).
 
 ## Storage note (flattening)
