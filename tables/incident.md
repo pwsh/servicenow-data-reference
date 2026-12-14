@@ -41,7 +41,7 @@ sources:
 | `severity` | Severity | integer (choice) |  | instance | Severity of the incident (1 High, 2 Medium, 3 Low by common default; values not in sources). |
 | `hold_reason` | On hold reason | integer (choice) |  | instance | Why the incident is On Hold. Documented labels: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor; integer values are not in sources. |
 | `problem_id` | Problem | reference | `problem` | instance, plugin: SOW ITSM Advanced Applications | Problem this incident is linked to. |
-| `rfc` | Change Request | reference | `change_request` | instance, plugin: SOW ITSM Advanced Applications | Change request raised to resolve the incident. |
+| `rfc` | Change Request | reference | `change_request` | instance, plugin: SOW ITSM Advanced Applications | Change request raised to resolve the incident. Create Normal Change on the incident fills it (verified on the instance: INC0008111 -> CHG0030002). |
 | `caused_by` | Caused by Change | reference | `change_request` | instance, plugin: SOW ITSM Advanced Applications | Change request that caused the incident. |
 | `parent_incident` | Parent Incident | reference | `incident` | instance | Parent of this child incident; the child follows the parent state in most cases. |
 | `child_incidents` | Child Incidents | integer |  | instance | Count of child incidents. |

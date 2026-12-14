@@ -139,7 +139,7 @@ rest_paths:
 
 # Problem → incidents, fixing changes, problem tasks, CIs and known error article
 
-> **How incidents and changes link to a problem on Brazil:** `incident.problem_id` → `problem` is the primary incident → problem link. It is verified on Brazil and added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them. Secondary links, also verified: incidents link through `problem.first_reported_by_task` (the problem's origin task, usually an incident; one per problem; set on 7 of 24 demo problems) and `incident.parent` = the problem (0 rows in demo data). Fixing changes link through `problem.rfc` and `change_request.parent` = the problem. These queries read all three incident links; if `incident.problem_id` is missing, drop its branches. Verified in data: adding incidents through a problem's Incidents related list sets `incident.problem_id` (73 incidents added to PRB0040001 all matched `problem_id.number=PRB0040001`; `parent.number=PRB0040001` matched none). The shipped demo data sets no `problem_id`, so on an untouched instance only `problem.first_reported_by_task` (7 of 24 problems) has rows.
+> **How incidents and changes link to a problem on Brazil:** `incident.problem_id` → `problem` is the primary incident → problem link. It is verified on Brazil and added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them. Secondary links, also verified: incidents link through `problem.first_reported_by_task` (the problem's origin task, usually an incident; one per problem; set on 7 of 24 demo problems) and `incident.parent` = the problem (0 rows in demo data). Fixing changes link through `problem.rfc` (primary; verified in data: Create Normal Change on a problem sets it) and `change_request.parent` = the problem (possible; unverified in data, not set by Create Normal Change). These queries read all three incident links; if `incident.problem_id` is missing, drop its branches. Verified in data: adding incidents through a problem's Incidents related list sets `incident.problem_id` (73 incidents added to PRB0040001 all matched `problem_id.number=PRB0040001`; `parent.number=PRB0040001` matched none). The shipped demo data sets no `problem_id`, so on an untouched instance only `problem.first_reported_by_task` (7 of 24 problems) has rows.
 
 **TL;DR for models:** Start from one problem (`number = PRB…`) or all open problems (`active = true`). A problem's links live in **different places and directions**:
 
@@ -148,14 +148,14 @@ rest_paths:
 | Origin incident | `problem.first_reported_by_task` → `task` (label "Origin task"), with `sys_class_name = incident` | problem points at its originating task (at most one) | instance |
 | Linked incidents | `incident.problem_id` → `problem` | incident points at problem (many) | instance; added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them |
 | Child incidents | `incident.parent` → `task` (= the problem) | incident points at problem (many) | instance (column exists; may be empty) |
-| Fixing change (single) | `problem.rfc` → `change_request` | problem points at change | documented (name inferred) |
-| Fixing changes (list) | `change_request.parent` → `task` (= the problem) | change points at problem | **probable**: the "Change Requests" related list column is not named in the docs; `problem.fix.records` defaults to `change_request.parent` |
+| Fixing change (primary) | `problem.rfc` → `change_request` | problem points at change | instance; verified in data (Create Normal Change on a problem sets it) |
+| Fixing changes (secondary) | `change_request.parent` → `task` (= the problem) | change points at problem | **possible, unverified in data**: not set by Create Normal Change. The "Change Requests" related list column is not named in the docs; `problem.fix.records` defaults to `change_request.parent` |
 | Problem tasks | `problem_task.problem` → `problem` | task points at problem | documented (via property) |
 | Primary CI | `problem.cmdb_ci` (inherited from `task`) | problem points at CI | documented |
 | Affected CIs | `task_ci.task` = problem, `task_ci.ci_item` → `cmdb_ci` | link table | `task_ci.task` inferred |
 | Impacted services | `task_cmdb_ci_service.task` = problem | link table | inferred |
-| Primary known error article | `problem.primary_known_error_article` → `kb_template_known_error_article` (extends `kb_knowledge`) | problem points at article | instance |
-| Other articles from the problem | `kb_knowledge.source` → `task` (= the problem) | article points at problem | documented |
+| Primary known error article | `problem.primary_known_error_article` → `kb_template_known_error_article` (extends `kb_knowledge`) | problem points at article | instance; verified in data (Create Known Error Article sets it) |
+| Other articles from the problem | `kb_knowledge.source` → `task` (= the problem) | article points at problem | documented; verified in data (the article from Create Known Error Article has `source` = the problem) |
 
 `link_source` names the column each incident or change came from (`incident.problem_id`, `problem.first_reported_by_task`, `incident.parent`, `problem.rfc`, `change_request.parent`). Every output keeps `task_sys_id` (the problem's sys_id) and `number`; rows that carry a CI also keep `ci_sys_id`. Labels: state (new model 101–107, legacy `problem_state`), resolution code, assignment group and its cost center, coordinator (`assigned_to`) and the other people stamps. Background: [concepts/problem-management.md](../concepts/problem-management.md), [tables/problem.md](../tables/problem.md), [concepts/task-ci-links.md](../concepts/task-ci-links.md).
 
@@ -229,16 +229,16 @@ GET https://<instance>.service-now.com/api/now/stats/incident?sysparm_query=pare
 
 ### Step 3, fixing changes (both mechanisms)
 
-`problem.rfc` gave at most one change in step 1. The related list is the changes whose `parent` is the problem (probable, see TL;DR). Read both in one call with `^NQ`:
+`problem.rfc` gave at most one change in step 1. It is the primary link. The secondary link is the changes whose `parent` is the problem (possible, unverified in data; see TL;DR). Read both in one call with `^NQ`, `rfc` first:
 
 ```text
-parent=<prb>^NQsys_id=<rfc sys_id from step 1>
+sys_id=<rfc sys_id from step 1>^NQparent=<prb>
 ```
 
-For all open problems: `parent.sys_class_name=problem^parent.active=true`, then add the `rfc` sys_ids with `^NQsys_idIN<ids>`.
+For all open problems: `sys_idIN<rfc ids>`, then add `^NQparent.sys_class_name=problem^parent.active=true`.
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/change_request?sysparm_query=parent%3D<prb>%5ENQsys_id%3D<rfc>&sysparm_fields=sys_id,number,type,state,active,start_date,end_date,closed_at,close_code,cmdb_ci,parent,parent.number,parent.sys_class_name&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
+GET https://<instance>.service-now.com/api/now/table/change_request?sysparm_query=sys_id%3D<rfc>%5ENQparent%3D<prb>&sysparm_fields=sys_id,number,type,state,active,start_date,end_date,closed_at,close_code,cmdb_ci,parent,parent.number,parent.sys_class_name&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
 ```
 
 Set `link_source` client-side: `problem.rfc` if `sys_id.value` = the problem's `rfc.value`, `change_request.parent` if `parent.value` = `<prb>`, both if both. Change `state` values are negative while open (-5 New … 0 Review, 3 Closed, 4 Canceled).
@@ -351,12 +351,12 @@ related AS (
          i.sys_id, i.number, CAST(i.state AS VARCHAR(40)), i.active, i.opened_at, i.closed_at, i.cmdb_ci
   FROM incident i JOIN prb p ON p.sys_id = i.parent
   UNION ALL
-  -- fixing change, single reference (problem.rfc)
+  -- fixing change, primary (problem.rfc; verified in data)
   SELECT p.sys_id, 'change', 'problem.rfc', 'change_request', 'state',
          c.sys_id, c.number, CAST(c.state AS VARCHAR(40)), c.active, c.opened_at, c.closed_at, c.cmdb_ci
   FROM prb p JOIN change_request c ON c.sys_id = p.rfc
   UNION ALL
-  -- fixing changes, related list (change_request.parent = problem; PROBABLE, verify)
+  -- fixing changes, secondary (change_request.parent = problem; possible, unverified in data)
   SELECT c.parent, 'change', 'change_request.parent', 'change_request', 'state',
          c.sys_id, c.number, CAST(c.state AS VARCHAR(40)), c.active, c.opened_at, c.closed_at, c.cmdb_ci
   FROM change_request c JOIN prb p ON p.sys_id = c.parent
@@ -529,9 +529,9 @@ Incident tasks are work under **incidents**, not problems. To count them for a p
 
 - **Incident → problem lives in three places.** `incident.problem_id` is the primary link (added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them; check with `sys_dictionary?sysparm_query=name=incident^element=problem_id` if unsure). `problem.first_reported_by_task` holds one origin task (check its class; it is not always an incident). `incident.parent` holds any number of child incidents. `task_rel_task` was not on the checked instance, even after installing the ITSM apps. `related_incidents` is a stored counter (inferred), not a link.
 - **`parent` is generic.** `incident.parent` points at `task`; it may hold another task type. Filter `parent.sys_class_name = problem` (REST) or join to `problem` (SQL).
-- **Two change mechanisms.** `problem.rfc` holds one change; the related list (probably `change_request.parent`) holds many. Read both. A change's `parent` can point at any task, so filter `parent.sys_class_name = problem` when starting from changes.
+- **Two change mechanisms.** `problem.rfc` holds one change and is the primary link; Create Normal Change on a problem sets it. `change_request.parent` = the problem can hold many, but Create Normal Change does not set it and no row has shown it. Read both, `rfc` first. A change's `parent` can point at any task, so filter `parent.sys_class_name = problem` when starting from changes.
 - **Known error.** New model: `known_error = true` (inferred) or a linked article. Legacy model: `state` or `problem_state` = 2. A problem closed with Risk Accepted is the new-model equivalent of legacy Known Error (migration maps 2 → 107 Risk Accepted).
-- **Duplicates.** A problem closed as Duplicate has its tasks moved to `duplicate_of` (`incident.problem_id` is the default entry in `problem.duplicate.records_to_move`, so incidents linked by `problem_id` move; incidents linked only by `parent` or `first_reported_by_task` are not in the default list and most likely stay, so without `problem_id` probably no incidents move). Follow `duplicate_of` to the surviving problem if counts look empty.
+- **Duplicates.** A problem closed as Duplicate has its tasks moved to `duplicate_of` (`incident.problem_id` is the default entry in `problem.duplicate.records_to_move`, so incidents linked by `problem_id` move; incidents linked only by `parent` or `first_reported_by_task` are not in the default list and most likely stay, so without `problem_id` probably no incidents move). A test of this on a Brazil PDI was attempted, but the instance would not let the problems be progressed or resolved, so the behaviour is still untested. Follow `duplicate_of` to the surviving problem if counts look empty.
 - **State labels.** Map `problem.state` with `name = problem` first, then `task`. The `task` base list has different meanings for the same numbers.
 - **Open counts** use `active`. Resolved incidents can still be `active = true` until Closed.
 
@@ -539,7 +539,7 @@ Incident tasks are work under **incidents**, not problems. To count them for a p
 
 - No "problem owner" or "problem manager" column in schema/. `assigned_to` is the coordinator.
 - No column on `problem` lists all its incidents. If an instance links incidents by another column or a custom M2M table, these queries miss them; check `sys_dictionary?sysparm_query=reference=problem`.
-- The "Change Requests" related list column is not documented. `change_request.parent` is probable (from `problem.fix.records`). No dedicated problem ↔ change link table is known.
+- The "Change Requests" related list column is not documented and not yet verified. `change_request.parent` is possible (from `problem.fix.records`) but unverified in data; Create Normal Change set `problem.rfc`, not `change_request.parent`. No dedicated problem ↔ change link table is known. CHG0030001 (in PRB0040001's `rfc`) does not appear in the problem's "Change Requests" related list, so that list is not built on `problem.rfc`; read `problem.rfc` separately, it is not covered by the list.
 - `problem.known_error`, `problem.problem_state`, `problem.related_incidents`, `problem.reopen_count`, `workaround_communicated_*`, `fix_communicated_*` are inferred.
 - `kb_template_known_error_article` (extends `kb_knowledge`) adds `kb_description`, `kb_cause` and `kb_workaround` (see tables/kb_template_known_error_article.md). This query reads only the `kb_knowledge` columns; join the child table on `sys_id` for the article's cause and workaround text. `workflow_state` values are not documented.
 - `task_service_offering` rows for problems are documented in the concept page but not used here (see [10](10-task-with-related-cis.md) for the pattern).

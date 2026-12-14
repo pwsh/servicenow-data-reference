@@ -252,7 +252,7 @@
    "doc_confidence": "crosscheck",
    "plugin": "SOW ITSM Advanced Applications",
    "name_basis": "crosscheck",
-   "description": "Change request raised to resolve the incident.",
+   "description": "Change request raised to resolve the incident. Create Normal Change on the incident fills it (verified on the instance: INC0008111 -> CHG0030002).",
    "sources": [
     "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"

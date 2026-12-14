@@ -195,7 +195,7 @@ Request side: `sc_request` (REQ) → one or more `sc_req_item` (RITM, one per or
 
 - Generic: `task.parent` → `task` (e.g. problem with child incidents, request with child catalog tasks). Children are found with `parent=<sys_id>`.
 - Incident: `parent_incident` (Create Child Incident); major incidents mark the original incident as a child. Incident → problem is `incident.problem_id`; incident → change is `incident.rfc` (fix) and `incident.caused_by` (cause). These three are verified on Brazil; they are added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them. Secondary links: `problem.first_reported_by_task` (origin) or `incident.parent` = the problem. Without the columns, an incident ↔ change tie can only be `task.parent` in either direction (unverified in data).
-- Problem → change: `problem.rfc` (one) and `change_request.parent` = the problem (many).
+- Problem → change: `problem.rfc` (one; the primary link; verified in data) and `change_request.parent` = the problem (many; possible, unverified in data; Create Normal Change does not set it).
 - Request chain: `sc_task.request_item` → `sc_req_item.request` → `sc_request`. An incident-originated request links back via the Request Parent mapping (`sc_request.parent`; field per mapping record).
 - Many-to-many: some releases and plugins store typed task-to-task links in `task_rel_task`. It was not on the checked Brazil instance, even after installing the ITSM apps; confirm it exists before relying on it.
 - See also: concepts/problem-management.md (problem states, problem_task, incident → problem → change links).

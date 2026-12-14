@@ -269,7 +269,7 @@
    "confidence": "instance",
    "doc_confidence": "documented",
    "name_basis": "inferred",
-   "description": "Single change request linked to the problem (legacy form label Change request); multiple changes use the related list.",
+   "description": "Single change request linked to the problem (form label Change Request). Create Normal Change / Create Emergency Change on the problem fill it (verified on the instance).",
    "sources": [
     "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html"
    ]
@@ -298,7 +298,7 @@
    "doc_confidence": "documented",
    "former_name": "known_error_article",
    "name_basis": "inferred",
-   "description": "Main known error article for the problem; empty field makes the Create Known Error Article link appear.",
+   "description": "Main known error article for the problem; Create Known Error Article fills it (verified on the instance). While it is empty the Create Known Error Article link appears.",
    "sources": [
     "https://www.servicenow.com/docs/r/it-service-management/problem-management/create-known-error-from-problem.html",
     "https://www.servicenow.com/docs/r/it-service-management/problem-management/investigate-root-cause.html"
