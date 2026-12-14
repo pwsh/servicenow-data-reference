@@ -95,20 +95,20 @@ rest_paths:
 
 # Root-cause chain: incident → problem → change → CIs
 
-> **How the chain links on Brazil:** on a normal Brazil instance with ITSM, `incident.problem_id` → `problem` is the primary incident → problem link, `incident.rfc` → `change_request` is the change raised to fix the incident, and `incident.caused_by` → `change_request` is the change that caused it. These three columns were missing on the checked Brazil Patch 2 instance, where the ITSM - Foundation app showed "Installation blocked". That attribution is unconfirmed, so confirm the columns in `sys_dictionary` (`name=incident^elementINproblem_id,rfc,caused_by`) before relying on them. The links verified on that instance still hold: `problem.first_reported_by_task` (the incident is the problem's origin task; set on 7 of 24 demo problems), `incident.parent` = the problem (0 rows in demo data), `problem.rfc` and `change_request.parent` = the problem. If the three columns are missing, drop their branches; the `task.parent` section at the end is the fallback for incident ↔ change.
+> **How the chain links on Brazil:** `incident.problem_id` → `problem` (label "Problem") is the primary incident → problem link, `incident.rfc` → `change_request` (label "Change Request") is the change raised to fix the incident, and `incident.caused_by` → `change_request` (label "Caused by Change") is the change that caused it. All three are verified on Brazil. They are added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them. Check with `sys_dictionary` (`name=incident^elementINproblem_id,rfc,caused_by`) if unsure. The other verified links stay as secondary or fallback paths: `problem.first_reported_by_task` (the incident is the problem's origin task; set on 7 of 24 demo problems), `incident.parent` = the problem (0 rows in demo data), `problem.rfc` and `change_request.parent` = the problem. If the three columns are missing, drop their branches; the `task.parent` section at the end is the fallback for incident ↔ change.
 
 **TL;DR for models:** Follow the root cause forwards: incident → problem → fixing change → the change's CIs. Then, separately, list the changes that caused incidents (`incident.caused_by`) with counts. All links are reference columns; none is a link table except the CI step.
 
 | Hop | Column | Meaning | Confidence |
 |---|---|---|---|
-| incident → problem (primary) | `incident.problem_id` → `problem` | the incident's Problem field | documented (Brazil docs, CData); needs ITSM - Foundation, missing on the checked instance |
+| incident → problem (primary) | `incident.problem_id` → `problem` | the incident's Problem field | instance; ITSM apps |
 | incident → problem (origin) | `problem.first_reported_by_task` → `task` = the incident | the problem was raised from this incident (one origin per problem) | instance |
 | incident → problem (child) | `incident.parent` → `task` = the problem | incident attached under the problem | instance (column exists; may be empty) |
-| incident → fix change (direct) | `incident.rfc` → `change_request` | the change raised to fix the incident | documented; needs ITSM - Foundation, missing on the checked instance |
+| incident → fix change (direct) | `incident.rfc` → `change_request` | the change raised to fix the incident | instance; ITSM apps |
 | problem → fix change (single) | `problem.rfc` → `change_request` | "Change request" field on the problem | instance |
 | problem → fix changes (list) | `change_request.parent` = problem | "Change Requests" related list | instance (column); list mapping probable (from `problem.fix.records`) |
 | change → CIs | `change_request.cmdb_ci`, `task_ci` (`task` = change) | primary and affected CIs of the change | documented / `task_ci.task` inferred |
-| incident ← causing change | `incident.caused_by` → `change_request` | the change that caused the incident | documented; needs ITSM - Foundation, missing on the checked instance |
+| incident ← causing change | `incident.caused_by` → `change_request` | the change that caused the incident | instance; ITSM apps |
 | incident ↔ change (fallback) | `incident.parent` = change, or `change_request.parent` = incident | **unverified**: only says the records are parent/child; use only where `rfc` / `caused_by` are missing | instance (column); meaning unverified |
 
 `problem_link_source` says which column tied the incident to the problem: `incident.problem_id`, `problem.first_reported_by_task` or `incident.parent`. `fix_link_source` says which column gave the fix change: `incident.rfc`, `problem.rfc` or `change_request.parent`. `change_link_source` on causing changes is `incident.caused_by` (or a `task.parent` fallback). `fix_change_outcome` is `closed` (change `state` 3 and inactive), `canceled` (`state` 4), `open` (`active = true`), else `other`. Keep task numbers, state labels and dates at every level; keys are `task_sys_id` (the incident), `problem_sys_id`, `fix_change_sys_id`, and `ci_sys_id` wherever a CI appears. Background: [concepts/problem-management.md](../concepts/problem-management.md), [16](16-problem-with-incidents-changes-cis.md), [17](17-ci-to-problems-and-known-errors.md).
@@ -183,7 +183,7 @@ GET https://<instance>.service-now.com/api/now/table/task_ci?sysparm_query=taskI
 
 ### Step 5, changes that caused incidents (`incident.caused_by`)
 
-Needs ITSM - Foundation; confirm `incident.caused_by` in `sys_dictionary` first.
+`incident.caused_by` is added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them.
 
 ```text
 caused_byISNOTEMPTY^opened_at>=javascript:gs.daysAgoStart(90)
@@ -207,7 +207,7 @@ Only for instances without `rfc` / `caused_by`. `task.parent` between an inciden
 
 ## Database view (sys_db_view)
 
-View `u_inc_prb_chg_chain_v`: one row per incident with its problem (`incident.problem_id`), the problem's `rfc` change, the incident's own fix change (`incident.rfc`), its causing change (`incident.caused_by`) and the CIs. Every join is 1:1 and left, so incidents without a problem still appear. Needs ITSM - Foundation (the three incident columns).
+View `u_inc_prb_chg_chain_v`: one row per incident with its problem (`incident.problem_id`), the problem's `rfc` change, the incident's own fix change (`incident.rfc`), its causing change (`incident.caused_by`) and the CIs. Every join is 1:1 and left, so incidents without a problem still appear. Needs the three incident columns, added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them.
 
 | Order | Table | Variable prefix | Where clause | Left join |
 |---|---|---|---|---|
@@ -224,7 +224,7 @@ GET https://<instance>.service-now.com/api/now/table/u_inc_prb_chg_chain_v?syspa
 ```
 
 - `ci_sys_id` is the incident's primary CI; `fixci_sys_id` is the fix change's primary CI.
-- Without ITSM - Foundation: drop orders 600 and 700 and use the verified links for order 300: `prb_first_reported_by_task=inc_sys_id` (origin) or, in a sibling view, `prb_sys_id=inc_parent` (child; joining `problem` drops parents of other classes). Set `problem_link_source` client-side per view.
+- Without the ITSM apps (no `problem_id`, `rfc`, `caused_by`): drop orders 600 and 700 and use the verified links for order 300: `prb_first_reported_by_task=inc_sys_id` (origin) or, in a sibling view, `prb_sys_id=inc_parent` (child; joining `problem` drops parents of other classes). Set `problem_link_source` client-side per view.
 - Problems whose changes are only in the `change_request.parent` list need another sibling: replace order 400 with `change_request` (`fix`, `fix_parent=prb_sys_id`, left join). That multiplies rows per change.
 
 ## Warehouse SQL (ANSI)
@@ -244,7 +244,7 @@ inc AS (                                     -- pick ONE filter
   -- WHERE i.number = 'INC0010001'
 ),
 inc_prb AS (                                 -- incident → problem, all three links
-  -- incident.problem_id: needs ITSM - Foundation; drop this branch if the column is missing
+  -- incident.problem_id: added by the ITSM apps; drop this branch if the column is missing
   SELECT i.sys_id AS incident_sys_id, i.problem_id AS problem_sys_id,
          'incident.problem_id' AS problem_link_source
   FROM inc i JOIN problem p ON p.sys_id = i.problem_id
@@ -268,7 +268,7 @@ chain AS (
   FROM inc_prb ip
   LEFT JOIN fix_changes fc ON fc.problem_sys_id = ip.problem_sys_id
   UNION ALL
-  -- incident.rfc: direct fix change, no problem hop (needs ITSM - Foundation; drop if missing)
+  -- incident.rfc: direct fix change, no problem hop (added by the ITSM apps; drop if missing)
   SELECT i.sys_id, CAST(NULL AS VARCHAR(32)), CAST(NULL AS VARCHAR(40)), i.rfc, 'incident.rfc'
   FROM inc i WHERE i.rfc IS NOT NULL
 )
@@ -370,7 +370,7 @@ Compare these CIs with the incident's `ci_sys_id`: a fix change that does not to
 
 ### Changes that caused incidents (`incident.caused_by`), with counts
 
-Needs ITSM - Foundation. `incident.caused_by` was missing on the checked instance; confirm it in `sys_dictionary` (`name=incident^element=caused_by`) before reporting from it.
+`incident.caused_by` is added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them. If `sys_dictionary` (`name=incident^element=caused_by`) returns nothing, skip this section.
 
 ```sql
 WITH choice_en AS (
@@ -444,7 +444,7 @@ If both return nothing, look for another column with `sys_dictionary?sysparm_que
 ## Notes / pitfalls
 
 - **Direction differs per hop.** incident → problem is on the incident (`problem_id`, `parent`) **and** on the problem (`first_reported_by_task`); problem → change is on the problem (`rfc`) **and** on the change (`parent`); the incident can also point at its fix change directly (`incident.rfc`). Read all of them each time.
-- **ITSM - Foundation columns.** `incident.problem_id`, `incident.rfc` and `incident.caused_by` are the standard ITSM links but were missing on the checked Brazil instance, where that app was blocked (unconfirmed cause). Confirm them in `sys_dictionary` first. Without `caused_by`, do not report "the change that caused this incident"; the `task.parent` fallback is only an unverified parent/child tie.
+- **ITSM app columns.** `incident.problem_id`, `incident.rfc` and `incident.caused_by` are verified on Brazil. They are added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them. Without `caused_by`, do not report "the change that caused this incident"; the `task.parent` fallback is only an unverified parent/child tie.
 - **`rfc` vs `caused_by`.** `incident.rfc` is the fix; `incident.caused_by` is the cause. Keep them in separate outputs.
 - **Origin task class.** `problem.first_reported_by_task` points at `task`; joining `incident` (SQL) or filtering `first_reported_by_task.sys_class_name=incident` (REST) keeps only incident origins.
 - **Closed fix ≠ fixed problem.** A closed change does not resolve the problem automatically (`problem.fix.records` only notifies the coordinator). Show the problem's own state and `resolution_code` next to the change outcome.
@@ -454,7 +454,7 @@ If both return nothing, look for another column with `sys_dictionary?sysparm_que
 ## Gaps
 
 - The problem's change list column is not documented; `change_request.parent` is probable.
-- `incident.problem_id`, `incident.rfc` and `incident.caused_by` are documented but not seen on the checked instance (ITSM - Foundation blocked there). Install ITSM - Foundation and re-export to confirm them. Without them, `task.parent` between incident and change is the only structural option and is unverified.
+- Verified in data: adding incidents through a problem's Incidents related list sets `incident.problem_id` (73 incidents added to PRB0040001 all matched `problem_id.number=PRB0040001`; `parent.number=PRB0040001` matched none). The shipped demo data sets no `problem_id`, so on an untouched instance only `problem.first_reported_by_task` (7 of 24 problems) has rows. `incident.rfc` and `incident.caused_by` are also empty on every demo incident, so the direct fix-change and causing-change sections return no rows there. On an instance without the ITSM apps these columns are absent; then `task.parent` between incident and change is the only structural option and is unverified.
 - Change `close_code` values and `incident.state` values 1, 3, 8 are inferred.
 - `problem_task` and `incident_task` are not in the chain; see [16](16-problem-with-incidents-changes-cis.md) and [tables/incident_task.md](../tables/incident_task.md).
 - `sys_choice` and `sys_db_object` are platform metadata tables, not covered by schema/.

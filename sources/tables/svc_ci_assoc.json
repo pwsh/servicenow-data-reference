@@ -43,7 +43,7 @@
     },
     {
       "name": "ci_id",
-      "label": "Configuration Item Id",
+      "label": "Configuration Item",
       "type": "reference",
       "reference": "cmdb_ci",
       "description": "The CI that is part of the service.",

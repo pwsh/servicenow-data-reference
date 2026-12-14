@@ -165,7 +165,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `2` | Major |
 | `3` | Minor |
 | `4` | Warning |
-| `5` | Info |
+| `5` | OK |
 | `0` | Clear |
 
 ## Outgoing references from `cmdb_ci_service_auto` (resolve these to display values)

@@ -29,7 +29,7 @@
     "Affected CIs are task_ci rows, not incident columns; cmdb_ci is the single primary CI. Incident tasks (incident_task) are separate child records for other groups.",
     "On closed/canceled incidents only admins can edit subcategory, service, description, contact type, watch lists, parent, problem, change request, caused-by, resolved by/at, reassignment count.",
     "Most incident column names come from the CData listing plus docs form labels (close_code = 'Resolution code'). hold_reason and notify integer values were not found in sources.",
-    "ITSM - Foundation: incident.problem_id, incident.rfc and incident.caused_by are standard ITSM columns (Brazil docs, CData) but were missing on the checked Brazil PDI, where the ITSM - Foundation app (2.4.4) showed 'Installation blocked'. They are tagged plugin 'ITSM - Foundation (unconfirmed)': expect them on a normal ITSM instance, and confirm with sys_dictionary before relying on them. problem.related_incidents (an integer count) is present on the PDI and is most likely the counter that incident.problem_id feeds."
+    "ITSM apps: incident.problem_id, incident.rfc and incident.caused_by were missing on the checked Brazil PDI at first (the ITSM - Foundation app showed 'Installation blocked'). They appeared after installing SOW ITSM Advanced Applications (sn_sow_itsm_adv_ct 9.4.2), whose required apps include Problem Management, Change Management and Major Incident Management. Their sys_package is the generic 'Global', so which of those apps adds them is not recorded; they are tagged plugin 'SOW ITSM Advanced Applications'. The same install added the legacy problem_state choices 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved. task_rel_task was still absent."
   ],
   "related_tables": [
     {
@@ -279,46 +279,49 @@
       "choice": false,
       "reference": "problem",
       "description": "Problem this incident is linked to.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",
-      "instance_status": "absent",
-      "plugin": "ITSM - Foundation (unconfirmed)"
+      "max_length": 32,
+      "doc_confidence": "crosscheck",
+      "plugin": "SOW ITSM Advanced Applications"
     },
     {
       "name": "rfc",
-      "label": "Change request",
+      "label": "Change Request",
       "type": "reference",
       "choice": false,
       "reference": "change_request",
       "description": "Change request raised to resolve the incident.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",
-      "instance_status": "absent",
-      "plugin": "ITSM - Foundation (unconfirmed)"
+      "max_length": 32,
+      "doc_confidence": "crosscheck",
+      "plugin": "SOW ITSM Advanced Applications"
     },
     {
       "name": "caused_by",
-      "label": "Caused by change",
+      "label": "Caused by Change",
       "type": "reference",
       "choice": false,
       "reference": "change_request",
       "description": "Change request that caused the incident.",
-      "confidence": "crosscheck",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",
-      "instance_status": "absent",
-      "plugin": "ITSM - Foundation (unconfirmed)"
+      "max_length": 32,
+      "doc_confidence": "crosscheck",
+      "plugin": "SOW ITSM Advanced Applications"
     },
     {
       "name": "parent_incident",
@@ -609,20 +612,6 @@
       "name_basis": "crosscheck",
       "max_length": 40,
       "doc_confidence": "crosscheck"
-    },
-    {
-      "name": "skills",
-      "label": "Skills",
-      "type": "glide_list",
-      "choice": false,
-      "reference": "cmn_skill",
-      "description": "Skills needed for skill-based routing.",
-      "confidence": "crosscheck",
-      "sources": [
-        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
-      ],
-      "name_basis": "crosscheck",
-      "instance_status": "absent"
     }
   ]
 }

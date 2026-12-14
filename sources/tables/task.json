@@ -1171,6 +1171,22 @@
       "name_basis": "crosscheck",
       "max_length": 32,
       "doc_confidence": "crosscheck"
+    },
+    {
+      "name": "skills",
+      "label": "Skills",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmn_skill",
+      "description": "Skills needed for skill-based routing.",
+      "confidence": "instance",
+      "sources": [
+        "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+      ],
+      "name_basis": "crosscheck",
+      "max_length": 4000,
+      "doc_confidence": "crosscheck",
+      "plugin": "Skills Management"
     }
   ]
 }

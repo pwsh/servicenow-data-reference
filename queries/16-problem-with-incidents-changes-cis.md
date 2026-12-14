@@ -139,14 +139,14 @@ rest_paths:
 
 # Problem → incidents, fixing changes, problem tasks, CIs and known error article
 
-> **How incidents and changes link to a problem on Brazil:** on a normal Brazil instance with ITSM, `incident.problem_id` → `problem` is the primary incident → problem link. It was missing on the checked Brazil Patch 2 instance, where the ITSM - Foundation app showed "Installation blocked"; that attribution is unconfirmed, so confirm the column in `sys_dictionary` before relying on it. Verified on that instance: incidents also link through `problem.first_reported_by_task` (the problem's origin task, usually an incident; one per problem; set on 7 of 24 demo problems) and `incident.parent` = the problem (0 rows in demo data). Fixing changes link through `problem.rfc` and `change_request.parent` = the problem. These queries read all three incident links; if `incident.problem_id` is missing, drop its branches.
+> **How incidents and changes link to a problem on Brazil:** `incident.problem_id` → `problem` is the primary incident → problem link. It is verified on Brazil and added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them. Secondary links, also verified: incidents link through `problem.first_reported_by_task` (the problem's origin task, usually an incident; one per problem; set on 7 of 24 demo problems) and `incident.parent` = the problem (0 rows in demo data). Fixing changes link through `problem.rfc` and `change_request.parent` = the problem. These queries read all three incident links; if `incident.problem_id` is missing, drop its branches. Verified in data: adding incidents through a problem's Incidents related list sets `incident.problem_id` (73 incidents added to PRB0040001 all matched `problem_id.number=PRB0040001`; `parent.number=PRB0040001` matched none). The shipped demo data sets no `problem_id`, so on an untouched instance only `problem.first_reported_by_task` (7 of 24 problems) has rows.
 
 **TL;DR for models:** Start from one problem (`number = PRB…`) or all open problems (`active = true`). A problem's links live in **different places and directions**:
 
 | Related object | Where the link is | Direction | Confidence |
 |---|---|---|---|
 | Origin incident | `problem.first_reported_by_task` → `task` (label "Origin task"), with `sys_class_name = incident` | problem points at its originating task (at most one) | instance |
-| Linked incidents | `incident.problem_id` → `problem` | incident points at problem (many) | documented (Brazil docs, CData); needs ITSM - Foundation, missing on the checked instance |
+| Linked incidents | `incident.problem_id` → `problem` | incident points at problem (many) | instance; added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them |
 | Child incidents | `incident.parent` → `task` (= the problem) | incident points at problem (many) | instance (column exists; may be empty) |
 | Fixing change (single) | `problem.rfc` → `change_request` | problem points at change | documented (name inferred) |
 | Fixing changes (list) | `change_request.parent` → `task` (= the problem) | change points at problem | **probable**: the "Change Requests" related list column is not named in the docs; `problem.fix.records` defaults to `change_request.parent` |
@@ -199,7 +199,7 @@ GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=numbe
 
 ### Step 2, related incidents (three mechanisms)
 
-Incidents with `problem_id` = the problem (needs ITSM - Foundation). The origin incident is step 1 `first_reported_by_task` (when its class is `incident`). Child incidents have `parent` = the problem. Read all three in one call with `^NQ`:
+Incidents with `problem_id` = the problem (primary link; ITSM apps). The origin incident is step 1 `first_reported_by_task` (when its class is `incident`). Child incidents have `parent` = the problem. Read all three in one call with `^NQ`:
 
 ```text
 problem_id=<prb>^NQparent=<prb>^NQsys_id=<first_reported_by_task sys_id from step 1>
@@ -310,7 +310,7 @@ GET https://<instance>.service-now.com/api/now/table/u_problem_incident_v?syspar
 - `prb_sys_id` is `task_sys_id`; `ci_sys_id` is the problem's primary CI (the view exposes it because the CI table has prefix `ci`).
 - `prb_state`, `inc_state`, `chg_state`, `ci_sys_class_name` are raw values in the view; `sysparm_display_value=true` labels them.
 - Joining `incident` on `prb_first_reported_by_task` keeps only origin tasks that are incidents; other origin classes give empty `inc_*` columns.
-- Linked incidents (`incident.problem_id` = problem; needs ITSM - Foundation): a sibling view with order 200 replaced by `incident` (`inc`, `inc_problem_id=prb_sys_id`, left join). One row per problem × linked incident.
+- Linked incidents (`incident.problem_id` = problem; ITSM apps): a sibling view with order 200 replaced by `incident` (`inc`, `inc_problem_id=prb_sys_id`, left join). One row per problem × linked incident.
 - Child incidents (`incident.parent` = problem): build a sibling view with order 200 replaced by `incident` (`inc`, `inc_parent=prb_sys_id`, left join). That gives one row per problem × child incident; count them with the Aggregate API on the view: `/api/now/stats/u_problem_child_inc_v?sysparm_query=prb_active=true^inc_sys_idISNOTEMPTY&sysparm_count=true&sysparm_group_by=prb_number,inc_active`.
 - Problem tasks, `change_request.parent` changes, `task_ci` rows and `kb_knowledge.source` articles each multiply rows. Build sibling views with the same first table (for example `problem_task` prefix `ptk`, `ptk_problem=prb_sys_id`, left join) or use REST steps 3–6.
 
@@ -341,7 +341,7 @@ related AS (
          i.opened_at AS related_opened_at, i.closed_at AS related_closed_at, i.cmdb_ci AS ci_sys_id
   FROM prb p JOIN incident i ON i.sys_id = p.first_reported_by_task
   UNION ALL
-  -- linked incidents (incident.problem_id = problem; needs ITSM - Foundation, drop if the column is missing)
+  -- linked incidents (incident.problem_id = problem; added by the ITSM apps, drop if the column is missing)
   SELECT i.problem_id, 'incident', 'incident.problem_id', 'incident', 'state',
          i.sys_id, i.number, CAST(i.state AS VARCHAR(40)), i.active, i.opened_at, i.closed_at, i.cmdb_ci
   FROM incident i JOIN prb p ON p.sys_id = i.problem_id
@@ -527,7 +527,7 @@ Incident tasks are work under **incidents**, not problems. To count them for a p
 
 ## Notes / pitfalls
 
-- **Incident → problem lives in three places.** `incident.problem_id` is the standard link on an ITSM instance (needs ITSM - Foundation; missing on the checked instance, so confirm with `sys_dictionary?sysparm_query=name=incident^element=problem_id`). `problem.first_reported_by_task` holds one origin task (check its class; it is not always an incident). `incident.parent` holds any number of child incidents. `task_rel_task` was not on the checked instance. `related_incidents` is a stored counter (inferred), not a link.
+- **Incident → problem lives in three places.** `incident.problem_id` is the primary link (added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them; check with `sys_dictionary?sysparm_query=name=incident^element=problem_id` if unsure). `problem.first_reported_by_task` holds one origin task (check its class; it is not always an incident). `incident.parent` holds any number of child incidents. `task_rel_task` was not on the checked instance, even after installing the ITSM apps. `related_incidents` is a stored counter (inferred), not a link.
 - **`parent` is generic.** `incident.parent` points at `task`; it may hold another task type. Filter `parent.sys_class_name = problem` (REST) or join to `problem` (SQL).
 - **Two change mechanisms.** `problem.rfc` holds one change; the related list (probably `change_request.parent`) holds many. Read both. A change's `parent` can point at any task, so filter `parent.sys_class_name = problem` when starting from changes.
 - **Known error.** New model: `known_error = true` (inferred) or a linked article. Legacy model: `state` or `problem_state` = 2. A problem closed with Risk Accepted is the new-model equivalent of legacy Known Error (migration maps 2 → 107 Risk Accepted).

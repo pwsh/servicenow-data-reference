@@ -25,7 +25,7 @@ sources:
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
 | `service_id` | Service Id | reference | `cmdb_ci_service` | instance | The application service. |
-| `ci_id` | Configuration Item Id | reference | `cmdb_ci` | instance | The CI that is part of the service. |
+| `ci_id` | Configuration Item | reference | `cmdb_ci` | instance | The CI that is part of the service. |
 | `ignore_errors` | Ignore errors | boolean |  | instance |  |
 
 ## Inherited columns available on `svc_ci_assoc`

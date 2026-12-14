@@ -28,7 +28,7 @@
   },
   {
    "name": "ci_id",
-   "label": "Configuration Item Id",
+   "label": "Configuration Item",
    "type": "reference",
    "reference": "cmdb_ci",
    "max_length": 32,

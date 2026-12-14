@@ -50,10 +50,20 @@
 - Service Mapping adds only 3 tables in total. The incident link columns are still absent.
 
 ### Incident ↔ problem links
-- Every column on the instance that references `problem`, `change_request`, `incident` and `task` was listed (`export_instance.py --references-to`). The checked instance had no incident → problem/change column (`incident.problem_id`, `rfc`, `caused_by`) and no `task_rel_task`. The ITSM - Foundation app (2.4.4) showed "Installation blocked" on that instance, which is the likely (unconfirmed) reason. The three columns are tagged `plugin: ITSM - Foundation (unconfirmed)`.
+- Every column on the instance that references `problem`, `change_request`, `incident` and `task` was listed (`export_instance.py --references-to`). The checked instance had no incident → problem/change column (`incident.problem_id`, `rfc`, `caused_by`) and no `task_rel_task`. The ITSM - Foundation app (2.4.4) showed "Installation blocked" on that instance, which is the likely (unconfirmed) reason. The three columns were tagged `plugin: ITSM - Foundation (unconfirmed)` at that point (since retagged; see the ITSM applications pass).
 - Queries 16–18 and the concept pages were rebuilt on `problem.first_reported_by_task`, `task.parent`, `problem.rfc` and `change_request.parent`. On the demo data, 7 of 24 problems have an origin task set, and no incident has a problem as parent.
 - Queries 16–18 were then extended with `incident.problem_id`, `incident.rfc` and `incident.caused_by` as the standard ITSM links, caveated as needing ITSM - Foundation.
-- Follow-up: install ITSM - Foundation, re-export, confirm the three columns (and check whether `task_rel_task` appears).
+- Follow-up: install ITSM - Foundation, re-export, confirm the three columns (and check whether `task_rel_task` appears). **Resolved** via SOW ITSM Advanced Applications (see the next pass).
+
+### ITSM applications pass
+- Installed SOW ITSM Advanced Applications (`sn_sow_itsm_adv_ct`, 9.4.2) on the same instance. Its required apps: Major Incident Management, Problem Management, Change Management, Walk-up Experience, On-call Scheduling, and Collaboration Services for Service Operations Workspace.
+- Re-exported to `sources/instance-itsm` and merged against the base export (`--plugin-label "SOW ITSM Advanced Applications"`).
+- `incident.problem_id` → `problem` ("Problem"), `incident.rfc` → `change_request` ("Change Request") and `incident.caused_by` → `change_request` ("Caused by Change") now exist, confirmed in `sys_dictionary`. They are tagged `plugin: SOW ITSM Advanced Applications` with confidence `instance`. Their `sys_package` is "Global", so the providing app among those installed is not known.
+- The install also added the legacy `problem.problem_state` choices: 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved.
+- `task_rel_task` is still absent.
+- Docs and queries 16–18 now treat `incident.problem_id` as the primary incident → problem link, `incident.rfc` as the fix change and `incident.caused_by` as the causing change. The earlier links stay as secondary or fallback paths.
+- Demo data: the shipped data sets no `problem_id`, `rfc` or `caused_by` on any incident.
+- Related-list test: the user added 73 incidents to PRB0040001 through the problem's Incidents related list. All 73 have `problem_id` = PRB0040001 and none has `parent` = PRB0040001, so that list writes `incident.problem_id`.
 
 ## Candidates for later
 - `sys_history_set` / `sys_history_line` structure, once a source documents it.

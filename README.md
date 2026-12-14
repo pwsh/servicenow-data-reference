@@ -72,7 +72,7 @@ Column lists were built from **Brazil product documentation**, then checked agai
 
 Columns with any other level carry `NOT on base instance` in the table pages (`instance_status: "absent"` in `schema/`): docs or third-party names that a base instance lacks. They may come from a plugin. Structure that only appears after activating plugins is tagged with the providing package: `plugin: CMDB CI Class Models` for the Avi, NSX and A10 classes, `Discovery and Service Mapping Patterns` for `cmdb_ci_lb_health_service`, and the Software Asset Management packages for license and software-model columns. `cmdb_ci_service_by_tags` is tagged `Service Mapping`. All of these were checked on the same instance after activating Discovery and then Service Mapping. Renamed columns keep the docs name in `former_name`. Choice lists come from the instance's `sys_choice` (English label, plus `label_de` where German differs).
 
-**Incident ↔ problem on Brazil:** on a normal Brazil instance with ITSM, `incident.problem_id` → `problem` is the primary incident → problem link, `incident.rfc` → `change_request` is the change raised to fix the incident, and `incident.caused_by` → `change_request` is the change that caused it. These three columns were missing on the checked Brazil Patch 2 instance, where the ITSM - Foundation app showed "Installation blocked". That attribution is unconfirmed, so confirm the columns in `sys_dictionary` before relying on them (they are tagged `plugin: ITSM - Foundation (unconfirmed)`). The links verified on that instance still hold: `problem.first_reported_by_task` (the problem's origin task), `incident.parent` = the problem, `problem.rfc` and `change_request.parent`. `task_rel_task` was not on the checked instance either (it may come with ITSM - Foundation or another plugin). Queries 16–18 use all of these and name the column behind each row in `link_source`.
+**Incident ↔ problem on Brazil:** `incident.problem_id` → `problem` (label "Problem") is the primary incident → problem link, `incident.rfc` → `change_request` (label "Change Request") is the change raised to fix the incident, and `incident.caused_by` → `change_request` (label "Caused by Change") is the change that caused it. All three are verified on Brazil. They are added by the ITSM apps (SOW ITSM Advanced Applications / Problem and Change Management); absent on an instance without them. On the checked Brazil Patch 2 instance they appeared after installing SOW ITSM Advanced Applications and its required apps; they are tagged `plugin: SOW ITSM Advanced Applications`. Their `sys_package` is "Global", so the exact providing app is not known. The other verified links stay as secondary or fallback paths: `problem.first_reported_by_task` (the problem's origin task), `incident.parent` = the problem, `problem.rfc` and `change_request.parent`. `task_rel_task` was not on the checked instance, even after installing the ITSM apps. Queries 16–18 use all of these and name the column behind each row in `link_source`.
 
 Docs class pages often give column **labels** rather than names. Where a name was derived from a label, it is marked `name inferred`. The authoritative check is `sys_dictionary` on your instance; [concepts/dictionary-and-metadata-tables.md](concepts/dictionary-and-metadata-tables.md) shows how to query it.
 
@@ -102,6 +102,12 @@ After activating plugins, export to a separate folder. Then merge against the ba
 ```bash
 python -I tools/export_instance.py --languages en,de --subclasses --counts --out sources/instance-discovery
 python -I tools/merge_instance.py --instance-dir sources/instance-discovery --base-dir sources/instance-base --plugin-label Discovery
+```
+
+The ITSM applications pass used the same pattern:
+
+```bash
+python -I tools/merge_instance.py --instance-dir sources/instance-itsm --base-dir sources/instance-base --plugin-label "SOW ITSM Advanced Applications"
 ```
 
 For a new release, branch off, set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-run the fetch, and diff `sources/raw/`.

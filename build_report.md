@@ -60,7 +60,6 @@ Tables: 137  Edges: 329
 - contract_sla.workflow: reference target wf_workflow not curated
 - core_company.theme: reference target sys_ui_theme not curated
 - core_company.vendor_type: reference target vendor_type not curated
-- incident.skills: reference target cmn_skill not curated
 - kb_knowledge.can_read_user_criteria: reference target user_criteria not curated
 - kb_knowledge.cannot_read_user_criteria: reference target user_criteria not curated
 - kb_knowledge.kb_category: reference target kb_category not curated
@@ -106,6 +105,7 @@ Tables: 137  Edges: 329
 - task.contract: reference target ast_contract not curated
 - task.delivery_plan: reference target sc_cat_item_delivery_plan not curated
 - task.delivery_task: reference target sc_cat_item_delivery_task not curated
+- task.skills: reference target cmn_skill not curated
 - task.wf_activity: reference target wf_activity not curated
 - task_ci.discovery: reference target discovery_status not curated
 - task_cmdb_ci_service.discovery: reference target discovery_status not curated
@@ -113,7 +113,7 @@ Tables: 137  Edges: 329
 
 ## Column confidence
 
-- crosscheck: 5
+- crosscheck: 1
 - documented: 12
 - inferred: 8
-- instance: 1440
+- instance: 1444

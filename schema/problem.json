@@ -128,6 +128,11 @@
    "choice": true,
    "choices": [
     {
+     "value": "1",
+     "label": "Open",
+     "plugin": "SOW ITSM Advanced Applications"
+    },
+    {
      "value": "101",
      "label": "New"
     },
@@ -136,12 +141,27 @@
      "label": "Assess"
     },
     {
+     "value": "3",
+     "label": "Pending Change",
+     "plugin": "SOW ITSM Advanced Applications"
+    },
+    {
      "value": "103",
      "label": "Root Cause Analysis"
     },
     {
+     "value": "2",
+     "label": "Known Error",
+     "plugin": "SOW ITSM Advanced Applications"
+    },
+    {
      "value": "104",
      "label": "Fix in Progress"
+    },
+    {
+     "value": "4",
+     "label": "Closed/Resolved",
+     "plugin": "SOW ITSM Advanced Applications"
     },
     {
      "value": "106",
@@ -1630,6 +1650,23 @@
    "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Universal request the incident belongs to.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "skills",
+   "label": "Skills",
+   "type": "glide_list",
+   "reference": "cmn_skill",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "plugin": "Skills Management",
+   "name_basis": "crosscheck",
+   "description": "Skills needed for skill-based routing.",
    "sources": [
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]

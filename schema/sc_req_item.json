@@ -1362,6 +1362,23 @@
    ]
   },
   {
+   "name": "skills",
+   "label": "Skills",
+   "type": "glide_list",
+   "reference": "cmn_skill",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "plugin": "Skills Management",
+   "name_basis": "crosscheck",
+   "description": "Skills needed for skill-based routing.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

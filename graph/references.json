@@ -102,14 +102,14 @@
   "column": "caused_by",
   "to_table": "change_request",
   "type": "reference",
-  "confidence": "crosscheck"
+  "confidence": "instance"
  },
  {
   "from_table": "incident",
   "column": "rfc",
   "to_table": "change_request",
   "type": "reference",
-  "confidence": "crosscheck"
+  "confidence": "instance"
  },
  {
   "from_table": "problem",
@@ -770,11 +770,11 @@
   "confidence": "instance"
  },
  {
-  "from_table": "incident",
+  "from_table": "task",
   "column": "skills",
   "to_table": "cmn_skill",
   "type": "glide_list",
-  "confidence": "crosscheck"
+  "confidence": "instance"
  },
  {
   "from_table": "contract_sla",
@@ -1131,7 +1131,7 @@
   "column": "problem_id",
   "to_table": "problem",
   "type": "reference",
-  "confidence": "crosscheck"
+  "confidence": "instance"
  },
  {
   "from_table": "problem",

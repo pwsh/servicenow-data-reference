@@ -40,9 +40,9 @@ sources:
 | `incident_state` | Incident state | integer (choice) |  | instance | Legacy lifecycle field that drives active and state rules (not the reverse). Documented values: Active 2, Resolved 6, Closed 7; values >= 7 are inactive. New 1, On Hold 3, Canceled 8 are inferred. |
 | `severity` | Severity | integer (choice) |  | instance | Severity of the incident (1 High, 2 Medium, 3 Low by common default; values not in sources). |
 | `hold_reason` | On hold reason | integer (choice) |  | instance | Why the incident is On Hold. Documented labels: Awaiting Caller, Awaiting Change, Awaiting Problem, Awaiting Vendor; integer values are not in sources. |
-| `problem_id` | Problem | reference | `problem` | crosscheck, not on checked instance, plugin: ITSM - Foundation (unconfirmed) | Problem this incident is linked to. |
-| `rfc` | Change request | reference | `change_request` | crosscheck, not on checked instance, plugin: ITSM - Foundation (unconfirmed) | Change request raised to resolve the incident. |
-| `caused_by` | Caused by change | reference | `change_request` | crosscheck, not on checked instance, plugin: ITSM - Foundation (unconfirmed) | Change request that caused the incident. |
+| `problem_id` | Problem | reference | `problem` | instance, plugin: SOW ITSM Advanced Applications | Problem this incident is linked to. |
+| `rfc` | Change Request | reference | `change_request` | instance, plugin: SOW ITSM Advanced Applications | Change request raised to resolve the incident. |
+| `caused_by` | Caused by Change | reference | `change_request` | instance, plugin: SOW ITSM Advanced Applications | Change request that caused the incident. |
 | `parent_incident` | Parent Incident | reference | `incident` | instance | Parent of this child incident; the child follows the parent state in most cases. |
 | `child_incidents` | Child Incidents | integer |  | instance | Count of child incidents. |
 | `close_code` | Resolution code | string (choice) |  | instance | Category of resolution (form label Resolution code). Only 'Resolved - No response from caller' is documented (set by auto-resolve); other choices are instance-defined. |
@@ -58,7 +58,6 @@ sources:
 | `origin_id` | Origin | document_id |  | instance | sys_id of the record the incident was created from. |
 | `calendar_stc` | Resolve time | integer |  | instance | Seconds from open to resolve (calendar). |
 | `business_stc` | Business resolve time | integer |  | instance | Business seconds from open to resolve. |
-| `skills` | Skills | glide_list | `cmn_skill` | crosscheck, NOT on base instance | Skills needed for skill-based routing. |
 
 ## Inherited columns available on `incident`
 
@@ -126,6 +125,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `contract` | reference | `ast_contract` | `task` |
 | `task_effective_number` | string |  | `task` |
 | `universal_request` | reference | `task` | `task` |
+| `skills` | glide_list | `cmn_skill` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -229,7 +229,6 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `parent_incident` | `incident` | `parent_incident.number` |
 | `resolved_by` | `sys_user` | `resolved_by.name` |
 | `reopened_by` | `sys_user` | `reopened_by.name` |
-| `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -250,6 +249,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `rejection_goto` | `task` | `rejection_goto.number` |
 | `contract` | `ast_contract` | `contract.?` |
 | `universal_request` | `task` | `universal_request.number` |
+| `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `incident` or its parents)
@@ -290,7 +290,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 - Affected CIs are task_ci rows, not incident columns; cmdb_ci is the single primary CI. Incident tasks (incident_task) are separate child records for other groups.
 - On closed/canceled incidents only admins can edit subcategory, service, description, contact type, watch lists, parent, problem, change request, caused-by, resolved by/at, reassignment count.
 - Most incident column names come from the CData listing plus docs form labels (close_code = 'Resolution code'). hold_reason and notify integer values were not found in sources.
-- ITSM - Foundation: incident.problem_id, incident.rfc and incident.caused_by are standard ITSM columns (Brazil docs, CData) but were missing on the checked Brazil PDI, where the ITSM - Foundation app (2.4.4) showed 'Installation blocked'. They are tagged plugin 'ITSM - Foundation (unconfirmed)': expect them on a normal ITSM instance, and confirm with sys_dictionary before relying on them. problem.related_incidents (an integer count) is present on the PDI and is most likely the counter that incident.problem_id feeds.
+- ITSM apps: incident.problem_id, incident.rfc and incident.caused_by were missing on the checked Brazil PDI at first (the ITSM - Foundation app showed 'Installation blocked'). They appeared after installing SOW ITSM Advanced Applications (sn_sow_itsm_adv_ct 9.4.2), whose required apps include Problem Management, Change Management and Major Incident Management. Their sys_package is the generic 'Global', so which of those apps adds them is not recorded; they are tagged plugin 'SOW ITSM Advanced Applications'. The same install added the legacy problem_state choices 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved. task_rel_task was still absent.
 
 ## Confidence legend
 

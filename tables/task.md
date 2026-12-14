@@ -92,6 +92,7 @@ sources:
 | `contract` | Contract | reference | `ast_contract` | instance | Contract linked to the incident. |
 | `task_effective_number` | Effective number | string |  | instance | Effective number used in universal request handling. |
 | `universal_request` | Universal Request | reference | `task` | instance | Universal request the incident belongs to. |
+| `skills` | Skills | glide_list | `cmn_skill` | instance, plugin: Skills Management | Skills needed for skill-based routing. |
 
 ## Inherited columns available on `task`
 
@@ -256,6 +257,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `rejection_goto` | `task` | `rejection_goto.number` |
 | `contract` | `ast_contract` | `contract.?` |
 | `universal_request` | `task` | `universal_request.number` |
+| `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `task` or its parents)

@@ -93,6 +93,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `contract` | reference | `ast_contract` | `task` |
 | `task_effective_number` | string |  | `task` |
 | `universal_request` | reference | `task` | `task` |
+| `skills` | glide_list | `cmn_skill` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -128,6 +129,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `rejection_goto` | `task` | `rejection_goto.number` |
 | `contract` | `ast_contract` | `contract.?` |
 | `universal_request` | `task` | `universal_request.number` |
+| `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `incident_task` or its parents)

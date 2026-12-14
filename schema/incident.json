@@ -227,11 +227,12 @@
    "label": "Problem",
    "type": "reference",
    "reference": "problem",
+   "max_length": 32,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
-   "instance_status": "absent",
-   "plugin": "ITSM - Foundation (unconfirmed)",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "plugin": "SOW ITSM Advanced Applications",
    "name_basis": "crosscheck",
    "description": "Problem this incident is linked to.",
    "sources": [
@@ -241,14 +242,15 @@
   },
   {
    "name": "rfc",
-   "label": "Change request",
+   "label": "Change Request",
    "type": "reference",
    "reference": "change_request",
+   "max_length": 32,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
-   "instance_status": "absent",
-   "plugin": "ITSM - Foundation (unconfirmed)",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "plugin": "SOW ITSM Advanced Applications",
    "name_basis": "crosscheck",
    "description": "Change request raised to resolve the incident.",
    "sources": [
@@ -258,14 +260,15 @@
   },
   {
    "name": "caused_by",
-   "label": "Caused by change",
+   "label": "Caused by Change",
    "type": "reference",
    "reference": "change_request",
+   "max_length": 32,
    "choice": false,
    "defined_on": "incident",
-   "confidence": "crosscheck",
-   "instance_status": "absent",
-   "plugin": "ITSM - Foundation (unconfirmed)",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "plugin": "SOW ITSM Advanced Applications",
    "name_basis": "crosscheck",
    "description": "Change request that caused the incident.",
    "sources": [
@@ -562,21 +565,6 @@
    "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Business seconds from open to resolve.",
-   "sources": [
-    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
-   ]
-  },
-  {
-   "name": "skills",
-   "label": "Skills",
-   "type": "glide_list",
-   "reference": "cmn_skill",
-   "choice": false,
-   "defined_on": "incident",
-   "confidence": "crosscheck",
-   "instance_status": "absent",
-   "name_basis": "crosscheck",
-   "description": "Skills needed for skill-based routing.",
    "sources": [
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]
@@ -1714,6 +1702,23 @@
    "doc_confidence": "crosscheck",
    "name_basis": "crosscheck",
    "description": "Universal request the incident belongs to.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "skills",
+   "label": "Skills",
+   "type": "glide_list",
+   "reference": "cmn_skill",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "plugin": "Skills Management",
+   "name_basis": "crosscheck",
+   "description": "Skills needed for skill-based routing.",
    "sources": [
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]

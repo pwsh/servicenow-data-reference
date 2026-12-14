@@ -130,6 +130,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `contract` | reference | `ast_contract` | `task` |
 | `task_effective_number` | string |  | `task` |
 | `universal_request` | reference | `task` | `task` |
+| `skills` | glide_list | `cmn_skill` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -168,14 +169,18 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 Filter on the value; the label is translated (see concepts/localization-notes.md).
 
-| Value | Label |
-|---|---|
-| `101` | New |
-| `102` | Assess |
-| `103` | Root Cause Analysis |
-| `104` | Fix in Progress |
-| `106` | Resolved |
-| `107` | Closed |
+| Value | Label | Added by |
+|---|---|---|
+| `1` | Open | SOW ITSM Advanced Applications |
+| `101` | New | base |
+| `102` | Assess | base |
+| `3` | Pending Change | SOW ITSM Advanced Applications |
+| `103` | Root Cause Analysis | base |
+| `2` | Known Error | SOW ITSM Advanced Applications |
+| `104` | Fix in Progress | base |
+| `4` | Closed/Resolved | SOW ITSM Advanced Applications |
+| `106` | Resolved | base |
+| `107` | Closed | base |
 
 ### Choice values for `problem.resolution_code`
 
@@ -223,6 +228,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `rejection_goto` | `task` | `rejection_goto.number` |
 | `contract` | `ast_contract` | `contract.?` |
 | `universal_request` | `task` | `universal_request.number` |
+| `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `problem` or its parents)
@@ -258,7 +264,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 ## Notes for models
 
 - Number prefix PRB is the usual default, stated in task.json; the Problem pages in the Brazil docs never show a prefix. Extends task: CI, business service, service offering, impact, urgency, priority, assignment group, assigned to, short_description, description, work notes, opened by/at are inherited.
-- Incident -> problem: the link lives on the INCIDENT as incident.problem_id (single reference). One incident has at most one problem; one problem has many incidents. The 'Incidents' related list on a problem (Add / Add Selected / Add All) just sets incident.problem_id on the chosen rows. The docs confirm the column name through the property problem.duplicate.records_to_move (default incident.problem_id, sn_customerservice_case.problem, problem_task.problem). Count incidents with a query on incident where problem_id = <problem sys_id>; do not look for a list on problem.
+- Incident -> problem: the link lives on the INCIDENT as incident.problem_id (single reference). One incident has at most one problem; one problem has many incidents. The 'Incidents' related list on a problem (Add / Add Selected / Add All) just sets incident.problem_id on the chosen rows (verified on the checked instance: 73 incidents added to PRB0040001 this way all had problem_id set and none had parent set). The docs confirm the column name through the property problem.duplicate.records_to_move (default incident.problem_id, sn_customerservice_case.problem, problem_task.problem). Count incidents with a query on incident where problem_id = <problem sys_id>; do not look for a list on problem.
 - Problem -> change: two mechanisms. (1) problem.rfc is a single change-request reference (legacy form label 'Change request'; column name inferred). (2) The 'Change Requests' related list (Add multiple change requests; also 'Create Normal Change' / 'Create Emergency Change' on the problem) is the one-to-many view. The docs do not name its column, but the property problem.fix.records defaults to change_request.parent, so it is most likely change_request.parent -> problem (a change whose parent task is the problem). Treat it as probable, verify on the instance. No separate link table is named in the docs. change_request.json was not edited.
 - first_reported_by_task (form label 'Origin task') points at the TASK that first identified the problem, usually the incident it was created from. It is a reference to task, so it can hold any task class; it is not the same as incident.problem_id and a problem can have many incidents while only one origin task.
 - Creating a problem from an incident copies the attributes listed in property com.snc.problem.create_from_incident.attributes (default: number, description, short_description, cmdb_ci, impact, urgency, priority, company, sys_domain, business_service, category, subcategory).
@@ -272,7 +278,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 - Closing or canceling a problem cancels its open problem tasks when problem.closed.cancel_open_tasks is true (default). Marking a problem duplicate moves related incidents, cases and problem tasks to the surviving problem (problem.duplicate.records_to_move).
 - Major problem: check box that flags a problem for review; setting it makes work notes mandatory and exposes a review outcome field (Closure Information) or Major problem review (Resolution Information, Madrid). Added only by the Jakarta best practice plugin or later.
 - Priority is derived from impact and urgency by data lookup table dl_problem_priority: High/High = 1 Critical ... Low/Low = 5 Planning. Priority is read-only on the form.
-- ITSM - Foundation: incident.problem_id, incident.rfc and incident.caused_by are standard ITSM columns (Brazil docs, CData) but were missing on the checked Brazil PDI, where the ITSM - Foundation app (2.4.4) showed 'Installation blocked'. They are tagged plugin 'ITSM - Foundation (unconfirmed)': expect them on a normal ITSM instance, and confirm with sys_dictionary before relying on them. problem.related_incidents (an integer count) is present on the PDI and is most likely the counter that incident.problem_id feeds.
+- ITSM apps: incident.problem_id, incident.rfc and incident.caused_by were missing on the checked Brazil PDI at first (the ITSM - Foundation app showed 'Installation blocked'). They appeared after installing SOW ITSM Advanced Applications (sn_sow_itsm_adv_ct 9.4.2), whose required apps include Problem Management, Change Management and Major Incident Management. Their sys_package is the generic 'Global', so which of those apps adds them is not recorded; they are tagged plugin 'SOW ITSM Advanced Applications'. The same install added the legacy problem_state choices 1 Open, 2 Known Error, 3 Pending Change, 4 Closed/Resolved. task_rel_task was still absent.
 
 ## Confidence legend
 

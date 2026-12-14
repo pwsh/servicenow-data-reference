@@ -327,7 +327,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `incident` | `skills` | glide_list | 0 |
+| `task` | `skills` | glide_list | 10 |
 
 ## → `contract_sla` (display field `name`)
 
