@@ -201,6 +201,26 @@ def curated_tables() -> list[str]:
 
 
 # ---------------------------------------------------------------- export
+def find_references(args) -> None:
+    """Every column on the whole instance that references the given tables (no table scope)."""
+    c = make_client(args.dry_run)
+    targets = [t.strip() for t in args.references_to.split(",") if t.strip()]
+    rows = c.table("sys_dictionary", in_query("reference", targets), DICT_FIELDS)
+    if args.dry_run:
+        return
+    rows = sorted((flat(r) for r in rows), key=lambda r: (r.get("reference") or "", r.get("name") or "",
+                                                         r.get("element") or ""))
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "references_to.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False, sort_keys=True),
+                                            encoding="utf-8")
+    print(f"{len(rows)} columns reference {targets} -> {out / 'references_to.json'}")
+    for r in rows:
+        if not str(r.get("name", "")).startswith(("var__", "sys_hub", "atf_")):
+            print(f"  {r.get('name')}.{r.get('element')} -> {r.get('reference')}  active={r.get('active')}  "
+                  f"{r.get('sys_package__display') or ''}")
+
+
 def export(args) -> None:
     c = make_client(args.dry_run)
     wanted = set(curated_tables()) | set(DEFAULT_EXTRA)
@@ -296,7 +316,7 @@ def export(args) -> None:
 
 def run(args) -> None:
     try:
-        export(args)
+        find_references(args) if args.references_to else export(args)
     except PermissionError as e:
         sys.exit(str(e))
 
@@ -308,6 +328,8 @@ def main() -> None:
     ap.add_argument("--counts", action="store_true", help="also record row counts per table (Aggregate API)")
     ap.add_argument("--extra-tables", default="", help="comma-separated extra tables to include")
     ap.add_argument("--dry-run", action="store_true", help="print the requests, call nothing, write nothing")
+    ap.add_argument("--references-to", default="", help="only list every column on the instance that "
+                    "references these comma-separated tables (e.g. problem,change_request); skips the export")
     ap.add_argument("--out", default=str(OUT), help="output folder (default sources/instance); use a separate "
                     "folder per plugin set, e.g. sources/instance-discovery")
     run(ap.parse_args())

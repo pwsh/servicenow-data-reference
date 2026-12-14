@@ -36,7 +36,7 @@ updated: December 10, 2026
 
 # Task model
 
-> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
+> **Incident, problem and change links on Brazil (checked on a Brazil Patch 2 instance, whole column dictionary):** `incident` has **no** `problem_id`, `rfc` or `caused_by` column, and there is no task relationship table (`task_rel_task`). The task-to-task links that exist are `task.parent` → `task` (inherited by every task class), `incident.parent_incident` → `incident`, `problem.first_reported_by_task` → `task` (the problem's origin task, usually an incident), `problem.rfc` → `change_request`, `problem_task.problem`, `incident_task.incident` and `change_task.change_request`. No column records a change that caused an incident.
 
 **TL;DR for models:** `task` is the base table for all work records. Records are never created on `task` itself but on child tables such as `incident`, `incident_task`, `problem`, `change_request`, `change_task`, `sc_request`, `sc_req_item` and `sc_task`. `task.sys_class_name` tells you the child table. `task.number` is the display value (prefix + digits, e.g. `INC0038278`). `state` is an integer choice field whose values differ **per table**: change uses negative values (`-5` New … `0` Review, `3` Closed, `4` Canceled). `active` is true while work continues. `priority` is calculated from `impact` × `urgency`. Who is involved: `opened_by` (who logged it), `caller_id` (incident's affected user), `requested_for` (request side), `assignment_group` / `assigned_to` (who works it). Filter and join on **values and sys_ids**, and only display labels.
 
@@ -44,11 +44,11 @@ updated: December 10, 2026
 
 | Table | Label | Extends | Key parent link (column → target) |
 |---|---|---|---|
-| `task` | Task | — | `parent` → `task` (general platform knowledge — verify on instance) |
-| `incident` | Incident | `task` | `parent_incident` → `incident`; `problem_id` → `problem`; `rfc` → `change_request`; `caused_by` → `change_request` (names inferred from labels Parent Incident, Problem, Change Request, Caused by Change) |
+| `task` | Task | — | `parent` → `task` (verified on the instance) |
+| `incident` | Incident | `task` | `parent_incident` → `incident`; `parent` (from `task`) may hold a problem. No `problem_id`, `rfc` or `caused_by` on Brazil |
 | `incident_task` | Incident Task | `task` | `incident` → `incident` (label "Incident"; name inferred) |
-| `problem` | Problem | `task` | child incidents point to it via `incident.problem_id` |
-| `change_request` | Change Request | `task` | — |
+| `problem` | Problem | `task` | `first_reported_by_task` → `task` (origin incident); `rfc` → `change_request` (fixing change); child incidents and changes point to it via `parent` |
+| `change_request` | Change Request | `task` | `parent` (from `task`) may hold the problem it fixes |
 | `change_task` | Change Task | `task` | `change_request` → `change_request` (label "Change"; name inferred) |
 | `sc_request` | Request | `task` | `parent` (Request Parent mapping, e.g. from an incident) |
 | `sc_req_item` | Requested Item (RITM) | `task` | `request` → `sc_request` (documented "request reference"); `cat_item` → `sc_cat_item` (name inferred) |
@@ -194,9 +194,10 @@ Request side: `sc_request` (REQ) → one or more `sc_req_item` (RITM, one per or
 ## Parent/child links between tasks
 
 - Generic: `task.parent` → `task` (e.g. problem with child incidents, request with child catalog tasks). Children are found with `parent=<sys_id>`.
-- Incident: `parent_incident` (Create Child Incident), `problem_id`, `rfc`, `caused_by`. Major incidents mark the original incident as a child.
+- Incident: `parent_incident` (Create Child Incident); major incidents mark the original incident as a child. Incident ↔ problem goes through `problem.first_reported_by_task` (origin) or `incident.parent` = the problem. Brazil has no `incident.problem_id`, `incident.rfc` or `incident.caused_by`; an incident ↔ change tie can only be `task.parent` in either direction (unverified in data).
+- Problem → change: `problem.rfc` (one) and `change_request.parent` = the problem (many).
 - Request chain: `sc_task.request_item` → `sc_req_item.request` → `sc_request`. An incident-originated request links back via the Request Parent mapping (`sc_request.parent`; field per mapping record).
-- Many-to-many: the Task Relations plugin (`com.snc.task_relations`) stores typed task-to-task links in `task_rel_task` (table name: general platform knowledge — verify on instance).
+- Many-to-many: some releases and plugins store typed task-to-task links in `task_rel_task`. It does **not** exist on the checked Brazil instance; do not rely on it.
 - See also: concepts/problem-management.md (problem states, problem_task, incident → problem → change links).
 
 ## Storage note (flattening)

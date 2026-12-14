@@ -98,7 +98,7 @@ See table-inheritance-and-storage.md.
 
 ## Related-list and text-search queries
 
-- Related list condition (requires List v3 property): `^RLQUERYincident.problem_id,>=1,priority=1^ENDRLQUERY` — problems with ≥1 related P1 incident.
+- Related list condition (requires List v3 property): `^RLQUERYproblem_task.problem,>=1,active=true^ENDRLQUERY` on `problem` — problems with ≥1 open problem task. The form is `<child table>.<reference column back to this table>,<operator><count>[,<condition on the child>]`. (Brazil has no `incident.problem_id`; for child incidents use `incident.parent`.)
 - Keyword search: `123TEXTQUERY321=email` (text index; reserved variable).
 - Text index group: `123TEXTINDEXGROUP321=portal_index_group`.
 

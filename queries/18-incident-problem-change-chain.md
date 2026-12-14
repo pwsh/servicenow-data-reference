@@ -1,9 +1,9 @@
 ---
-title: "Root-cause chain: incident → problem → fixing change → change CIs, plus changes that caused incidents"
+title: "Root-cause chain: incident → problem → fixing change → change CIs, plus changes tied to incidents by task.parent (unverified)"
 kind: query
 release: brazil
 base_table: incident
-tags: [root-cause, chain, incident, problem, change_request, problem_id, rfc, caused_by, fix-change, change-caused-incident, task_ci, cmdb_ci, display-values, choice-labels]
+tags: [root-cause, chain, incident, problem, change_request, first_reported_by_task, parent, rfc, fix-change, task_ci, cmdb_ci, display-values, choice-labels]
 uses:
   - incident.sys_id
   - incident.number
@@ -15,9 +15,7 @@ uses:
   - incident.resolved_at
   - incident.closed_at
   - incident.cmdb_ci
-  - incident.problem_id
-  - incident.rfc
-  - incident.caused_by
+  - incident.parent
   - incident.close_code
   - problem.sys_id
   - problem.number
@@ -27,6 +25,7 @@ uses:
   - problem.active
   - problem.opened_at
   - problem.resolved_at
+  - problem.first_reported_by_task
   - problem.rfc
   - problem.known_error
   - change_request.sys_id
@@ -58,23 +57,16 @@ uses:
   - sys_db_object.label
 rest_paths:
   - incident:cmdb_ci.sys_class_name
-  - incident:problem_id.number
-  - incident:problem_id.state
-  - incident:problem_id.active
-  - incident:problem_id.resolution_code
-  - incident:problem_id.rfc
-  - incident:problem_id.rfc.state
-  - incident:problem_id.rfc.active
-  - incident:problem_id.rfc.closed_at
-  - incident:problem_id.rfc.close_code
-  - incident:rfc.state
-  - incident:rfc.active
-  - incident:rfc.closed_at
-  - incident:caused_by.number
-  - incident:caused_by.state
-  - incident:caused_by.type
-  - incident:caused_by.end_date
-  - incident:caused_by.closed_at
+  - incident:parent.number
+  - incident:parent.sys_class_name
+  - incident:parent.active
+  - problem:first_reported_by_task.number
+  - problem:first_reported_by_task.sys_class_name
+  - problem:first_reported_by_task.opened_at
+  - problem:rfc.state
+  - problem:rfc.active
+  - problem:rfc.closed_at
+  - problem:rfc.close_code
   - change_request:parent.number
   - change_request:parent.sys_class_name
   - task_ci:task.number
@@ -84,20 +76,20 @@ rest_paths:
 
 # Root-cause chain: incident → problem → change → CIs
 
-> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
+> **How the chain links on Brazil (checked on a Brazil Patch 2 instance):** `incident` has no `problem_id`, `rfc` or `caused_by` column, and no task relationship table exists. Incident → problem goes through `problem.first_reported_by_task` (the incident is the problem's origin task) or `incident.parent` = the problem. Problem → fixing change goes through `problem.rfc` or `change_request.parent` = the problem. There is no "caused by change" column; the only possible incident ↔ change link is `task.parent` in either direction, which is unverified in data. On the demo data only `first_reported_by_task` is populated on the incident → problem hop.
 
-**TL;DR for models:** Follow the root cause forwards and the cause backwards. All links are reference columns; none is a link table except the CI step.
+**TL;DR for models:** Follow the root cause forwards: incident → problem → fixing change → the change's CIs. All links are reference columns; none is a link table except the CI step.
 
 | Hop | Column | Meaning | Confidence |
 |---|---|---|---|
-| incident → problem | `incident.problem_id` → `problem` | the problem this incident is a symptom of | `crosscheck` |
-| problem → fix change (single) | `problem.rfc` → `change_request` | legacy "Change request" field | documented (name inferred) |
-| problem → fix changes (list) | `change_request.parent` = problem | "Change Requests" related list | **probable** (from `problem.fix.records`) |
-| incident → change | `incident.rfc` → `change_request` | change raised from / for the incident (form label "Change Request") | `crosscheck` |
-| incident → causing change | `incident.caused_by` → `change_request` | the change that **caused** the incident | `crosscheck` |
+| incident → problem (origin) | `problem.first_reported_by_task` → `task` = the incident | the problem was raised from this incident (one origin per problem) | instance |
+| incident → problem (child) | `incident.parent` → `task` = the problem | incident attached under the problem | instance (column exists; may be empty) |
+| problem → fix change (single) | `problem.rfc` → `change_request` | "Change request" field on the problem | instance |
+| problem → fix changes (list) | `change_request.parent` = problem | "Change Requests" related list | instance (column); list mapping probable (from `problem.fix.records`) |
 | change → CIs | `change_request.cmdb_ci`, `task_ci` (`task` = change) | primary and affected CIs of the change | documented / `task_ci.task` inferred |
+| incident ↔ change (optional) | `incident.parent` = change, or `change_request.parent` = incident | **unverified**: the platform has no "caused by" column; this only says the records are parent/child | instance (column); meaning unverified |
 
-`fix_link_source` says which column gave the fix change: `problem.rfc`, `change_request.parent` or `incident.rfc`. `fix_change_outcome` is `closed` (change `state` 3 and inactive), `canceled` (`state` 4), `open` (`active = true`), else `other`. Keep task numbers, state labels and dates at every level; keys are `task_sys_id` (the incident), `problem_sys_id`, `fix_change_sys_id`, `cause_change_sys_id`, and `ci_sys_id` wherever a CI appears. Background: [concepts/problem-management.md](../concepts/problem-management.md), [16](16-problem-with-incidents-changes-cis.md), [17](17-ci-to-problems-and-known-errors.md).
+`problem_link_source` says which column tied the incident to the problem: `problem.first_reported_by_task` or `incident.parent`. `fix_link_source` says which column gave the fix change: `problem.rfc` or `change_request.parent`. `fix_change_outcome` is `closed` (change `state` 3 and inactive), `canceled` (`state` 4), `open` (`active = true`), else `other`. Keep task numbers, state labels and dates at every level; keys are `task_sys_id` (the incident), `problem_sys_id`, `fix_change_sys_id`, and `ci_sys_id` wherever a CI appears. Background: [concepts/problem-management.md](../concepts/problem-management.md), [16](16-problem-with-incidents-changes-cis.md), [17](17-ci-to-problems-and-known-errors.md).
 
 **Inferred / probable:** `change_request.parent` as the problem's change list, `problem.problem_state`, `problem.known_error`, `task_ci.task`. Change `close_code` values (`successful`, `successful_issues`, `unsuccessful`) are general platform knowledge, not in schema/ choices.
 
@@ -111,74 +103,90 @@ rest_paths:
 
 ## REST Table API
 
-### Step 1, the incident(s) with both hops dot-walked
+REST cannot dot-walk from an incident to "its problem": `first_reported_by_task` is on the problem, and `incident.parent` points at `task`, so problem-only columns (`rfc`, `resolution_code`) are not reachable from the incident. Read incidents, then problems, then changes, and join client-side on sys_ids.
 
-One incident: `number=INC0010001`. All recent incidents with a problem or a causing change:
+### Step 1, the incident(s)
+
+One incident: `number=INC0010001`. All recent incidents that are children of a problem:
 
 ```text
-problem_idISNOTEMPTY^NQcaused_byISNOTEMPTY^opened_at>=javascript:gs.daysAgoStart(90)
+parent.sys_class_name=problem^opened_at>=javascript:gs.daysAgoStart(90)
 ```
 
-(`^NQ` ORs whole blocks, so put the date in both blocks if you need it on both: `problem_idISNOTEMPTY^opened_at>=…^NQcaused_byISNOTEMPTY^opened_at>=…`.)
+Recent incidents that are a problem's origin are found from the problem side (step 2, second form).
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/incident?sysparm_query=number%3DINC0010001&sysparm_fields=sys_id,number,short_description,state,active,priority,opened_at,resolved_at,closed_at,close_code,cmdb_ci,cmdb_ci.sys_class_name,problem_id,problem_id.number,problem_id.state,problem_id.active,problem_id.resolution_code,problem_id.rfc,problem_id.rfc.state,problem_id.rfc.active,problem_id.rfc.closed_at,problem_id.rfc.close_code,rfc,rfc.state,rfc.active,rfc.closed_at,caused_by,caused_by.number,caused_by.type,caused_by.state,caused_by.end_date,caused_by.closed_at&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
+GET https://<instance>.service-now.com/api/now/table/incident?sysparm_query=number%3DINC0010001&sysparm_fields=sys_id,number,short_description,state,active,priority,opened_at,resolved_at,closed_at,close_code,cmdb_ci,cmdb_ci.sys_class_name,parent,parent.number,parent.sys_class_name,parent.active&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
 ```
 
-- `problem_id.rfc` is a two-hop walk (incident → problem → change): `.display_value` is the change number, `.value` the change sys_id.
-- Dot-walked `state` values should be labelled from the target table's own choice list (`problem`, `change_request`), because the reference targets are the class tables, not `task` (general platform knowledge, verify on instance).
+- `parent.sys_class_name.value` = `problem` means the incident is a child of that problem; `change_request` means a parent change (see step 5).
 
-### Step 2, the problem's change list (`change_request.parent`)
+### Step 2, the problems (both links) with the `rfc` change dot-walked
 
-`<prb ids>` = distinct `problem_id.value` from step 1.
+`<inc ids>` = incident sys_ids from step 1; `<prb ids>` = `parent.value`s from step 1 whose class is `problem`.
+
+```text
+first_reported_by_taskIN<inc ids>^NQsys_idIN<prb ids>
+```
+
+Starting from the problem side instead (recent incident origins): `first_reported_by_task.sys_class_name=incident^first_reported_by_task.opened_at>=javascript:gs.daysAgoStart(90)`.
+
+```http
+GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=first_reported_by_taskIN<inc ids>%5ENQsys_idIN<prb ids>&sysparm_fields=sys_id,number,state,problem_state,active,resolution_code,known_error,opened_at,resolved_at,first_reported_by_task,first_reported_by_task.number,first_reported_by_task.sys_class_name,rfc,rfc.state,rfc.active,rfc.closed_at,rfc.close_code&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
+```
+
+- Set `problem_link_source` client-side: `problem.first_reported_by_task` if `first_reported_by_task.value` is the incident, `incident.parent` if the incident's `parent.value` is this problem, both if both.
+- `rfc.display_value` is the change number, `rfc.value` the change sys_id.
+- Label `state` from the `problem` and `change_request` choice lists, not `task`.
+
+### Step 3, the problem's change list (`change_request.parent`)
+
+`<prb ids>` = all problem sys_ids from step 2.
 
 ```http
 GET https://<instance>.service-now.com/api/now/table/change_request?sysparm_query=parentIN<prb ids>%5EORDERBYnumber&sysparm_fields=sys_id,number,type,state,active,start_date,end_date,closed_at,close_code,assignment_group,cmdb_ci,parent,parent.number,parent.sys_class_name&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=500
 ```
 
-Merge with `problem_id.rfc` from step 1 (de-duplicate on change sys_id) and with `incident.rfc`.
+Merge with `rfc` from step 2 (de-duplicate on change sys_id; `fix_link_source` = `problem.rfc`, `change_request.parent` or both).
 
-### Step 3, CIs of all changes in the chain
+### Step 4, CIs of all changes in the chain
 
-`<chg ids>` = fix changes (steps 1–2) plus causing changes (`caused_by.value`). The primary CI is `cmdb_ci` from step 2 (or read `change_request?sys_idIN<chg ids>&sysparm_fields=sys_id,number,cmdb_ci`). Affected CIs:
+`<chg ids>` = fix changes (steps 2–3). The primary CI is `cmdb_ci` from step 3 (or read `change_request?sys_idIN<chg ids>&sysparm_fields=sys_id,number,cmdb_ci`). Affected CIs:
 
 ```http
 GET https://<instance>.service-now.com/api/now/table/task_ci?sysparm_query=taskIN<chg ids>&sysparm_fields=task,task.number,task.sys_class_name,ci_item,ci_item.sys_class_name&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
 ```
 
-### Step 4, changes that caused incidents (aggregate)
+### Optional step 5, changes tied to the incident by `task.parent` (unverified)
 
-```http
-GET https://<instance>.service-now.com/api/now/stats/incident?sysparm_query=caused_byISNOTEMPTY%5Eopened_at%3E%3Djavascript%3Ags.daysAgoStart(90)&sysparm_count=true&sysparm_group_by=caused_by,active&sysparm_display_value=true
-```
+Brazil has no `incident.caused_by` or `incident.rfc`. The only column that can tie a change to an incident is `task.parent`, in either direction. It does not say whether the change caused, fixed or was raised from the incident, and it has not been seen populated in data. Label these rows `change_link_source` = `change_request.parent` or `incident.parent` and do not call them "causing changes".
 
-Each group is one change (display value = change number) split by open/closed incidents. Read change details with step 3's `change_request?sys_idIN` call (`sysparm_display_value=false` in the stats call gives sys_ids).
+- Changes whose parent is the incident: `change_request?sysparm_query=parentIN<inc ids>` (fields as step 3).
+- The incident's parent change: step 1 rows with `parent.sys_class_name.value` = `change_request`; read details with `change_request?sysparm_query=sys_idIN<parent ids>`.
 
 ## Database view (sys_db_view)
 
-View `u_inc_prb_chg_chain_v`: one row per incident, with its problem, the problem's `rfc` change, the incident's causing change and the CIs. All lookups are left joins, so incidents without a problem still appear.
+View `u_inc_prb_chg_chain_v`: one row per incident × problem it originated, with the problem's `rfc` change and the CIs. All lookups are left joins, so incidents without a problem still appear.
 
 | Order | Table | Variable prefix | Where clause | Left join |
 |---|---|---|---|---|
 | 100 | `incident` | `inc` | *(blank)* | — |
 | 200 | `cmdb_ci` | `ci` | `ci_sys_id=inc_cmdb_ci` | true |
-| 300 | `problem` | `prb` | `prb_sys_id=inc_problem_id` | true |
+| 300 | `problem` | `prb` | `prb_first_reported_by_task=inc_sys_id` | true |
 | 400 | `change_request` | `fix` | `fix_sys_id=prb_rfc` | true |
 | 500 | `cmdb_ci` | `fixci` | `fixci_sys_id=fix_cmdb_ci` | true |
-| 600 | `change_request` | `cau` | `cau_sys_id=inc_caused_by` | true |
-| 700 | `cmdb_ci` | `cauci` | `cauci_sys_id=cau_cmdb_ci` | true |
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/u_inc_prb_chg_chain_v?sysparm_query=inc_problem_idISNOTEMPTY%5EORinc_caused_byISNOTEMPTY%5EORDERBYDESCinc_opened_at&sysparm_fields=inc_sys_id,inc_number,inc_state,inc_opened_at,inc_resolved_at,ci_sys_id,ci_name,prb_sys_id,prb_number,prb_state,prb_resolution_code,fix_sys_id,fix_number,fix_state,fix_active,fix_closed_at,fix_close_code,fixci_sys_id,fixci_name,cau_sys_id,cau_number,cau_state,cau_end_date,cauci_sys_id,cauci_name&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_limit=500
+GET https://<instance>.service-now.com/api/now/table/u_inc_prb_chg_chain_v?sysparm_query=prb_sys_idISNOTEMPTY%5EORDERBYDESCinc_opened_at&sysparm_fields=inc_sys_id,inc_number,inc_state,inc_opened_at,inc_resolved_at,ci_sys_id,ci_name,prb_sys_id,prb_number,prb_state,prb_resolution_code,fix_sys_id,fix_number,fix_state,fix_active,fix_closed_at,fix_close_code,fixci_sys_id,fixci_name&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_limit=500
 ```
 
-- `ci_sys_id` is the incident's primary CI; `fixci_sys_id` / `cauci_sys_id` are the changes' primary CIs.
-- Problems whose changes are only in the `change_request.parent` list need a sibling view: replace order 400 with `change_request` (`fix`, `fix_parent=prb_sys_id`, left join). That multiplies rows per change.
-- `incident.rfc`: add `change_request` prefix `irfc` with `irfc_sys_id=inc_rfc` (left join).
+- `ci_sys_id` is the incident's primary CI; `fixci_sys_id` is the fix change's primary CI.
+- Child incidents (`incident.parent` = problem): build a sibling view with order 300 = `problem` (`prb`, `prb_sys_id=inc_parent`, left join). Joining `problem` drops parents of other classes. Set `problem_link_source` client-side per view.
+- Problems whose changes are only in the `change_request.parent` list need another sibling: replace order 400 with `change_request` (`fix`, `fix_parent=prb_sys_id`, left join). That multiplies rows per change.
 
 ## Warehouse SQL (ANSI)
 
-### Chain: one row per incident × fix change
+### Chain: one row per incident × problem × fix change
 
 ```sql
 WITH choice_en AS (
@@ -189,25 +197,29 @@ WITH choice_en AS (
 ),
 inc AS (                                     -- pick ONE filter
   SELECT i.* FROM incident i
-  WHERE (i.problem_id IS NOT NULL OR i.caused_by IS NOT NULL OR i.rfc IS NOT NULL)
-    AND i.opened_at >= TIMESTAMP '2026-09-01 00:00:00'
+  WHERE i.opened_at >= TIMESTAMP '2026-09-01 00:00:00'
   -- WHERE i.number = 'INC0010001'
+),
+inc_prb AS (                                 -- incident → problem, both Brazil links
+  SELECT p.first_reported_by_task AS incident_sys_id, p.sys_id AS problem_sys_id,
+         'problem.first_reported_by_task' AS problem_link_source
+  FROM problem p JOIN inc i ON i.sys_id = p.first_reported_by_task
+  UNION ALL
+  SELECT i.sys_id, i.parent, 'incident.parent'
+  FROM inc i JOIN problem p ON p.sys_id = i.parent
 ),
 fix_changes AS (                             -- problem → change, both mechanisms
   SELECT p.sys_id AS problem_sys_id, p.rfc AS change_sys_id, 'problem.rfc' AS fix_link_source
   FROM problem p WHERE p.rfc IS NOT NULL
   UNION ALL
-  SELECT c.parent, c.sys_id, 'change_request.parent'           -- PROBABLE, verify
+  SELECT c.parent, c.sys_id, 'change_request.parent'           -- list mapping PROBABLE
   FROM change_request c JOIN problem p ON p.sys_id = c.parent
 ),
 chain AS (
-  SELECT i.sys_id AS incident_sys_id, i.problem_id AS problem_sys_id,
+  SELECT ip.incident_sys_id, ip.problem_sys_id, ip.problem_link_source,
          fc.change_sys_id AS fix_change_sys_id, fc.fix_link_source
-  FROM inc i
-  LEFT JOIN fix_changes fc ON fc.problem_sys_id = i.problem_id
-  UNION ALL
-  SELECT i.sys_id, i.problem_id, i.rfc, 'incident.rfc'
-  FROM inc i WHERE i.rfc IS NOT NULL
+  FROM inc_prb ip
+  LEFT JOIN fix_changes fc ON fc.problem_sys_id = ip.problem_sys_id
 )
 SELECT
   i.sys_id                                   AS task_sys_id,
@@ -218,6 +230,7 @@ SELECT
   i.closed_at                                AS incident_closed_at,
   i.cmdb_ci                                  AS ci_sys_id,
   ici.name                                   AS ci_name,
+  ch.problem_link_source,
   p.sys_id                                   AS problem_sys_id,
   p.number                                   AS problem_number,
   COALESCE(pst.label, plg.label)             AS problem_state_label,
@@ -240,22 +253,13 @@ SELECT
        WHEN fx.active = true THEN 'open'
        ELSE 'other' END                      AS fix_change_outcome,
   fx.cmdb_ci                                 AS fix_change_ci_sys_id,
-  fci.name                                   AS fix_change_ci_name,
-  cau.sys_id                                 AS cause_change_sys_id,
-  cau.number                                 AS cause_change_number,
-  cst.label                                  AS cause_change_state_label,
-  cau.end_date                               AS cause_change_planned_end,
-  cau.closed_at                              AS cause_change_closed_at,
-  cau.cmdb_ci                                AS cause_change_ci_sys_id,
-  CASE WHEN cau.sys_id IS NOT NULL AND fx.sys_id = cau.sys_id
-       THEN 'Y' ELSE 'N' END                 AS fix_is_cause_change
+  fci.name                                   AS fix_change_ci_name
 FROM chain ch
 JOIN inc i                    ON i.sys_id    = ch.incident_sys_id
 LEFT JOIN cmdb_ci ici         ON ici.sys_id  = i.cmdb_ci
 LEFT JOIN problem p           ON p.sys_id    = ch.problem_sys_id
 LEFT JOIN change_request fx   ON fx.sys_id   = ch.fix_change_sys_id
 LEFT JOIN cmdb_ci fci         ON fci.sys_id  = fx.cmdb_ci
-LEFT JOIN change_request cau  ON cau.sys_id  = i.caused_by
 LEFT JOIN choice_en ist       ON ist.name = 'incident' AND ist.element = 'state'
                              AND ist.value = CAST(i.state AS VARCHAR(40))
 LEFT JOIN choice_en ist_task  ON ist_task.name = 'task' AND ist_task.element = 'state'
@@ -270,24 +274,21 @@ LEFT JOIN choice_en fst       ON fst.name = 'change_request' AND fst.element = '
                              AND fst.value = CAST(fx.state AS VARCHAR(40))
 LEFT JOIN choice_en fxt       ON fxt.name = 'change_request' AND fxt.element = 'type'
                              AND fxt.value = fx.type
-LEFT JOIN choice_en cst       ON cst.name = 'change_request' AND cst.element = 'state'
-                             AND cst.value = CAST(cau.state AS VARCHAR(40))
-ORDER BY i.number, ch.fix_link_source, fx.number;
+ORDER BY i.number, p.number, ch.fix_link_source, fx.number;
 ```
 
-- An incident with a problem but no fix change gives one row with empty `fix_*` columns (the `LEFT JOIN fix_changes`). An incident with `incident.rfc` gets an extra row with `fix_link_source = 'incident.rfc'`.
-- `incident.rfc` is not necessarily a fix: on many instances it is the change raised from the incident for any reason. Keep `fix_link_source` visible.
+- Only incidents linked to a problem appear (the chain starts from `inc_prb`). For all incidents, start from `inc` and `LEFT JOIN inc_prb`.
+- A problem with no fix change gives one row with empty `fix_*` columns (the `LEFT JOIN fix_changes`).
+- An incident linked to the same problem both ways, or a change linked both ways, appears twice. Collapse on (`task_sys_id`, `problem_sys_id`, `fix_change_sys_id`) if you want one row.
 
 ### Change CIs for every change in the chain
 
-Reuse `inc`, `fix_changes`, `chain` from above:
+Reuse `inc`, `inc_prb`, `fix_changes`, `chain` from above:
 
 ```sql
 chain_changes AS (
   SELECT DISTINCT fix_change_sys_id AS change_sys_id, 'fix' AS change_role
   FROM chain WHERE fix_change_sys_id IS NOT NULL
-  UNION
-  SELECT DISTINCT caused_by, 'cause' FROM inc WHERE caused_by IS NOT NULL
 ),
 change_cis AS (
   SELECT c.sys_id AS change_sys_id, c.cmdb_ci AS ci_sys_id, 'primary' AS link_type
@@ -316,7 +317,9 @@ ORDER BY cc.change_role, c.number, x.link_type, ci.name;
 
 Compare these CIs with the incident's `ci_sys_id`: a fix change that does not touch the incident's CI (or its parents, see [09](09-impact-upward-from-ci.md)) is worth a second look.
 
-### Changes that caused incidents (`incident.caused_by`)
+### Changes tied to incidents by `task.parent` (UNVERIFIED)
+
+There is no `incident.caused_by` on Brazil, so "changes that caused incidents" cannot be reported from a column. The closest structural link is `task.parent` between an incident and a change, in either direction. It is not verified in data and carries no cause/fix meaning. Show it only with that label.
 
 ```sql
 WITH choice_en AS (
@@ -324,10 +327,19 @@ WITH choice_en AS (
   FROM sys_choice
   WHERE language = 'en' AND inactive = false
   GROUP BY name, element, value
+),
+inc_chg AS (
+  SELECT c.parent AS incident_sys_id, c.sys_id AS change_sys_id,
+         'change_request.parent' AS change_link_source        -- change is a child of the incident
+  FROM change_request c JOIN incident i ON i.sys_id = c.parent
+  UNION ALL
+  SELECT i.sys_id, i.parent, 'incident.parent'                  -- incident is a child of the change
+  FROM incident i JOIN change_request c ON c.sys_id = i.parent
 )
 SELECT
   c.sys_id                                                     AS change_sys_id,
   c.number                                                     AS change_number,
+  x.change_link_source,                                        -- UNVERIFIED link, no cause/fix meaning
   ct.label                                                     AS change_type_label,
   cs.label                                                     AS change_state_label,
   c.start_date                                                 AS planned_start,
@@ -337,13 +349,13 @@ SELECT
   ag.name                                                      AS change_assignment_group,
   c.cmdb_ci                                                    AS ci_sys_id,
   ci.name                                                      AS ci_name,
-  COUNT(DISTINCT i.sys_id)                                     AS incidents_caused,
-  COUNT(DISTINCT CASE WHEN i.active = true THEN i.sys_id END)  AS incidents_caused_open,
-  COUNT(DISTINCT i.problem_id)                                 AS problems_linked,
+  COUNT(DISTINCT i.sys_id)                                     AS incidents_linked,
+  COUNT(DISTINCT CASE WHEN i.active = true THEN i.sys_id END)  AS incidents_linked_open,
   MIN(i.opened_at)                                             AS first_incident_opened_at,
   MIN(i.number)                                                AS sample_incident_number
-FROM incident i
-JOIN change_request c        ON c.sys_id  = i.caused_by
+FROM inc_chg x
+JOIN change_request c        ON c.sys_id  = x.change_sys_id
+JOIN incident i              ON i.sys_id  = x.incident_sys_id
 LEFT JOIN cmdb_ci ci         ON ci.sys_id = c.cmdb_ci
 LEFT JOIN sys_user_group ag  ON ag.sys_id = c.assignment_group
 LEFT JOIN choice_en cs       ON cs.name = 'change_request' AND cs.element = 'state'
@@ -351,31 +363,32 @@ LEFT JOIN choice_en cs       ON cs.name = 'change_request' AND cs.element = 'sta
 LEFT JOIN choice_en ct       ON ct.name = 'change_request' AND ct.element = 'type'
                             AND ct.value = c.type
 WHERE i.opened_at >= TIMESTAMP '2026-09-01 00:00:00'
-GROUP BY c.sys_id, c.number, ct.label, cs.label, c.start_date, c.end_date, c.closed_at,
-         c.close_code, ag.name, c.cmdb_ci, ci.name
-ORDER BY incidents_caused DESC, c.number;
+GROUP BY c.sys_id, c.number, x.change_link_source, ct.label, cs.label, c.start_date, c.end_date,
+         c.closed_at, c.close_code, ag.name, c.cmdb_ci, ci.name
+ORDER BY incidents_linked DESC, c.number;
 ```
 
-`MIN(i.opened_at) - c.end_date` (dialect-specific interval) shows how soon after the planned end the first incident came.
+If this returns nothing, the instance does not record incident ↔ change links in `task.parent`. Look for a customisation with `sys_dictionary?sysparm_query=name=incident^reference=change_request` before reporting "no changes caused incidents".
 
 ### Replicator notes
 
-- Needs `incident`, `problem`, `change_request` with inherited columns (`state`, `active`, `cmdb_ci`, `parent`, `closed_at`). With only `task`, filter `sys_class_name` and join class tables for `problem_id`, `rfc`, `caused_by`, `type`, `start_date`, `end_date`, `close_code`.
+- Needs `incident`, `problem`, `change_request` with inherited columns (`state`, `active`, `cmdb_ci`, `parent`, `closed_at`). With only `task`, filter `sys_class_name` and join class tables for `first_reported_by_task`, `rfc`, `type`, `start_date`, `end_date`, `close_code`.
 - `change_request.state` is a signed integer; some replicators store choice values as strings (`'-5'`). Keep the `CAST(... AS VARCHAR)` for the choice join and compare numbers carefully.
-- `dv_state` / `dv_problem_id` / `dv_caused_by` columns replace the label joins.
+- `dv_state` / `dv_parent` / `dv_first_reported_by_task` / `dv_rfc` columns replace the label joins.
 
 ## Notes / pitfalls
 
-- **Direction differs per hop.** incident → problem and incident → change are on the incident; problem → change is on the problem (`rfc`) **and** on the change (`parent`). Read both for changes.
-- **Fix ≠ cause.** `caused_by` is the change that broke things; `problem.rfc` / `parent` changes are the fixes. The same change can be both (a rollback), shown by `fix_is_cause_change`.
+- **Direction differs per hop.** incident → problem is on the problem (`first_reported_by_task`) **and** on the incident (`parent`); problem → change is on the problem (`rfc`) **and** on the change (`parent`). Read both each time.
+- **No cause column.** Brazil has no `incident.caused_by` or `incident.rfc`. Do not report "the change that caused this incident" from this data; the `task.parent` section shows only an unverified parent/child tie.
+- **Origin task class.** `problem.first_reported_by_task` points at `task`; joining `incident` (SQL) or filtering `first_reported_by_task.sys_class_name=incident` (REST) keeps only incident origins.
 - **Closed fix ≠ fixed problem.** A closed change does not resolve the problem automatically (`problem.fix.records` only notifies the coordinator). Show the problem's own state and `resolution_code` next to the change outcome.
 - **Change state labels.** Never reuse incident state labels for changes; values are negative while open. Use `active` for open/closed.
-- **`parent` is generic.** `change_request.parent` points at `task`; it may hold another change or an incident. Joining it to `problem` (SQL) or filtering `parent.sys_class_name=problem` (REST) keeps only problem parents.
+- **`parent` is generic.** `incident.parent` and `change_request.parent` point at `task`; they may hold any task class. Join to the intended class table (SQL) or filter `parent.sys_class_name` (REST).
 
 ## Gaps
 
 - The problem's change list column is not documented; `change_request.parent` is probable.
-- No column on `change_request` points back at incidents it caused; the only link is `incident.caused_by`.
+- No column records which change caused an incident. `task.parent` between incident and change is the only structural option and is unverified.
 - Change `close_code` values and `incident.state` values 1, 3, 8 are inferred.
 - `problem_task` and `incident_task` are not in the chain; see [16](16-problem-with-incidents-changes-cis.md) and [tables/incident_task.md](../tables/incident_task.md).
 - `sys_choice` and `sys_db_object` are platform metadata tables, not covered by schema/.

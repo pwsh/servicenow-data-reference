@@ -12,3 +12,5 @@ sources/instance*/sys_documentation.json
 sources/instance*/sys_choice.json
 sources/instance*/sys_db_object.json
 sources/instance*/compare.json
+sources/*.sys_dictionary*.json
+sources/instance*/references_to.json

@@ -49,9 +49,12 @@
 - `cmdb_ci_service_by_tags` is confirmed, created by Service Mapping. Its parent is `cmdb_ci_service_calculated`.
 - Service Mapping adds only 3 tables in total. The incident link columns are still absent.
 
+### Incident ↔ problem links
+- Every column on the instance that references `problem`, `change_request`, `incident` and `task` was listed (`export_instance.py --references-to`). Brazil has no incident → problem/change column and no `task_rel_task`.
+- Queries 16–18 and the concept pages were rebuilt on `problem.first_reported_by_task`, `task.parent`, `problem.rfc` and `change_request.parent`. On the demo data, 7 of 24 problems have an origin task set, and no incident has a problem as parent.
+
 ## Candidates for later
 - `sys_history_set` / `sys_history_line` structure, once a source documents it.
 - Catalog variables: `sc_item_option`, `sc_item_option_mtom`, `item_option_new`. These let search cover the answers on request forms.
-- Find the incident → problem / change link on Brazil. A base instance has no `incident.problem_id`, `rfc` or `caused_by`. Search `sys_dictionary` on the instance for `reference=problem` across all tables, then rework queries 16–18.
 - Descriptions for the ~600 columns added from the instance (they have names, types and labels only).
 - Next release: a new branch from `brazil`. Set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-fetch, and diff.

@@ -2,7 +2,7 @@
 title: Problem management (problem, problem_task, known errors, incident/change/CI links)
 kind: concept
 release: brazil
-tags: [problem, problem_task, incident, incident_task, change_request, kb_knowledge, kb_template_known_error_article, task_ci, task_cmdb_ci_service, task_service_offering, problem_id, rfc, first_reported_by_task, cmdb_ci, business_service, service_offering, state, problem_state, resolution_code, cause_notes, fix_notes, workaround, known_error, major_problem, duplicate_of, dl_problem_priority, root-cause-analysis, csdm]
+tags: [problem, problem_task, incident, incident_task, change_request, kb_knowledge, kb_template_known_error_article, task_ci, task_cmdb_ci_service, task_service_offering, rfc, first_reported_by_task, parent, cmdb_ci, business_service, service_offering, state, problem_state, resolution_code, cause_notes, fix_notes, workaround, known_error, major_problem, duplicate_of, dl_problem_priority, root-cause-analysis, csdm]
 sources:
   - https://www.servicenow.com/docs/r/it-service-management/problem-management/exploring-problem-management.html
   - https://www.servicenow.com/docs/r/it-service-management/problem-management/c_ProblemManagementProcess.html
@@ -45,9 +45,9 @@ updated: December 10, 2026
 
 # Problem management
 
-> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
+> **Incident and change links on Brazil (checked on a Brazil Patch 2 instance, whole column dictionary):** `incident` has **no** `problem_id`, `rfc` or `caused_by` column, and there is no task relationship table. Incident → problem: `problem.first_reported_by_task` → `task` (label "Origin task"; the problem's originating task, usually an incident; one per problem) and `incident.parent` → `task` (= the problem; many incidents). Problem → change: `problem.rfc` → `change_request` and `change_request.parent` = the problem. No column records a change that caused an incident; `task.parent` between incident and change is the only structural option and is unverified in data. On the demo data only `first_reported_by_task` is populated on the incident → problem side.
 
-**TL;DR for models:** A **problem** (`problem`, extends `task`, prefix `PRB` by default) is the underlying cause of one or more **incidents**. An incident restores service; a problem finds and removes the cause. A **known error** is a problem whose cause (and usually a workaround) is known but which is not permanently fixed; in the current model it is documented as a **known error article** in the knowledge base (`kb_knowledge`, template table `kb_template_known_error_article`). Incidents point **to** the problem via `incident.problem_id`. Fixing changes point to it via `change_request.parent` (and legacy `problem.rfc`). CIs: `problem.cmdb_ci` (primary/causal) plus `task_ci` (affected CIs). Problem work items are `problem_task` (`problem_task.problem` → `problem`, documented in a property default). New-model `problem.state` values are 101–107 (New … Closed); legacy values are 1–4. Map by value, never by label.
+**TL;DR for models:** A **problem** (`problem`, extends `task`, prefix `PRB` by default) is the underlying cause of one or more **incidents**. An incident restores service; a problem finds and removes the cause. A **known error** is a problem whose cause (and usually a workaround) is known but which is not permanently fixed; in the current model it is documented as a **known error article** in the knowledge base (`kb_knowledge`, template table `kb_template_known_error_article`). An incident is linked as the problem's origin (`problem.first_reported_by_task`) or as a child (`incident.parent` = the problem); Brazil has no `incident.problem_id`. Fixing changes point to it via `change_request.parent` (and `problem.rfc`). CIs: `problem.cmdb_ci` (primary/causal) plus `task_ci` (affected CIs). Problem work items are `problem_task` (`problem_task.problem` → `problem`, documented in a property default). New-model `problem.state` values are 101–107 (New … Closed); legacy values are 1–4. Map by value, never by label.
 
 ## Problem vs incident vs known error
 
@@ -67,7 +67,7 @@ updated: December 10, 2026
 |---|---|---|
 | `problem` | `task` | the problem record (documented: inherits all task fields, rules, policies) |
 | `problem_task` | `task` | unit of work under a problem; type Root Cause Analysis or General |
-| `incident` | `task` | symptom records linked via `problem_id` |
+| `incident` | `task` | symptom records; linked via `problem.first_reported_by_task` (origin) or `incident.parent` (child) |
 | `incident_task` | `task` | work under an **incident** (not a problem); `incident_task.incident` → `incident`. Fields documented: Number, Incident, Configuration item, State, Priority, Assignment group, Assigned to (cleared when the group changes) |
 | `change_request` | `task` | fix vehicle; linked via `change_request.parent` = problem |
 | `kb_knowledge` | — | knowledge articles; known error articles are stored in `kb_template_known_error_article` (documented), a template child of `kb_knowledge` (general platform knowledge — verify on instance) |
@@ -135,8 +135,8 @@ Legacy `problem_state` / old `state` (field name `problem_state`: general platfo
 
 ## Flow as data: which fields change when
 
-1. **Create** → `state` 101, `opened_by/opened_at`, optional `first_reported_by_task` = source incident; the source incident gets `problem_id` (general platform knowledge — verify on instance).
-2. **Assess** (102) → coordinator relates more incidents, refines `short_description`. Choices: Confirm → 103 + `confirmed_by/at`; Mark Duplicate → 107, `resolution_code` Duplicate, `duplicate_of` set, and rows listed in `problem.duplicate.records_to_move` (default `incident.problem_id, sn_customerservice_case.problem, problem_task.problem`) are re-pointed to the surviving problem; Cancel → 107, Canceled.
+1. **Create** → `state` 101, `opened_by/opened_at`, optional `first_reported_by_task` = source incident (verified on the instance as the problem → origin incident link). Brazil has no `incident.problem_id`, so the source incident gets no back-reference column.
+2. **Assess** (102) → coordinator relates more incidents, refines `short_description`. Choices: Confirm → 103 + `confirmed_by/at`; Mark Duplicate → 107, `resolution_code` Duplicate, `duplicate_of` set, and rows listed in `problem.duplicate.records_to_move` (default `incident.problem_id, sn_customerservice_case.problem, problem_task.problem`) are re-pointed to the surviving problem (`incident.problem_id` does not exist on Brazil, so that entry moves nothing); Cancel → 107, Canceled.
 3. **RCA** (103) → `cause_notes`, `workaround`, primary known error article. Accept Risk → 107 (or 106), Risk Accepted, with a risk accepted reason.
 4. **Fix** (104) → `fix_by/fix_at`, `fix_notes`, change requests created (Create Normal / Emergency Change) or linked. When all records in `problem.fix.records` (default `change_request.parent, rm_defect.parent, rm_release.parent, rm_enhancement.parent, sn_cim_register.source_id`) are complete or canceled, the coordinator is notified. It does **not** auto-resolve.
 5. **Resolve** (106, Fix Applied, `resolved_by/at`) → **Complete** (107). Re-analyze returns to 103 (role from `problem.closed.role.reanalyze_*`, default problem_manager).
@@ -178,17 +178,17 @@ Changing impact/urgency on a saved problem makes work notes mandatory (Jakarta b
 
 | Goal | Join path |
 |---|---|
-| Problem → its incidents | `incident.problem_id = problem.sys_id` |
+| Problem → its incidents | `incident.sys_id = problem.first_reported_by_task` (origin) UNION `incident.parent = problem.sys_id` (children) |
 | Problem → fixing changes | `change_request.parent = problem.sys_id` UNION legacy `change_request.sys_id = problem.rfc` |
 | Problem → CIs | `problem.cmdb_ci`, plus `task_ci.task = problem.sys_id` → `task_ci.ci_item`, plus `task_cmdb_ci_service.task = problem.sys_id` → `cmdb_ci_service`, plus `task_service_offering` (see task-ci-links.md) |
 | Problem → known error article | `kb_knowledge.source = problem.sys_id` (Source Task; name inferred) or the problem's primary known error article reference |
 | Problem → tasks | `problem_task.problem = problem.sys_id` |
 | Problem → origin | `problem.first_reported_by_task` → `task` (read `sys_class_name`) |
 | CI → problems | `problem.cmdb_ci = <ci>` UNION `task_ci.ci_item = <ci>` joined to `problem` on `task_ci.task` |
-| Incident → problem → fixing change | `incident.problem_id` → `problem` → `change_request.parent` (or `problem.rfc`); compare with `incident.caused_by` (change that caused it) |
+| Incident → problem → fixing change | (`problem.first_reported_by_task = incident.sys_id` or `incident.parent` → `problem`) → `change_request.parent` (or `problem.rfc`). No causing-change column exists; `task.parent` between incident and change is unverified |
 
 - Open problems: `active=true`, not state numbers. Known errors (current): `known_error=true` or a linked article; (legacy): `problem_state=2`.
-- REST example: `GET /api/now/table/incident?sysparm_query=problem_id=<sys_id>&sysparm_display_value=true`.
+- REST example (child incidents): `GET /api/now/table/incident?sysparm_query=parent=<problem sys_id>&sysparm_display_value=true`. Origin incident: read `first_reported_by_task` on the problem and check `first_reported_by_task.sys_class_name=incident`.
 
 ## Sources
 

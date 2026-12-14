@@ -3,7 +3,7 @@ title: "CI → problems and known errors (reverse): problems linked directly or 
 kind: query
 release: brazil
 base_table: cmdb_ci
-tags: [reverse, ci-to-problem, problem, known-error, kb_knowledge, incident, task_ci, problem_id, link_path, via_incident, counts, open-vs-closed]
+tags: [reverse, ci-to-problem, problem, known-error, kb_knowledge, incident, task_ci, first_reported_by_task, parent, link_path, link_source, via_incident, counts, open-vs-closed]
 uses:
   - cmdb_ci.sys_id
   - cmdb_ci.name
@@ -26,11 +26,12 @@ uses:
   - problem.resolved_at
   - problem.cmdb_ci
   - problem.assignment_group
+  - problem.first_reported_by_task
   - incident.sys_id
   - incident.number
   - incident.active
   - incident.cmdb_ci
-  - incident.problem_id
+  - incident.parent
   - task_ci.task
   - task_ci.ci_item
   - kb_knowledge.sys_id
@@ -54,29 +55,31 @@ rest_paths:
   - task_ci:task.sys_class_name
   - task_ci:task.number
   - task_ci:task.active
-  - incident:problem_id.number
-  - incident:problem_id.state
-  - incident:problem_id.active
-  - incident:problem_id.known_error
-  - incident:problem_id.primary_known_error_article
-  - incident:problem_id.major_problem
+  - problem:first_reported_by_task.sys_class_name
+  - problem:first_reported_by_task.number
+  - problem:first_reported_by_task.active
+  - problem:first_reported_by_task.cmdb_ci
+  - incident:parent.sys_class_name
+  - incident:parent.number
+  - incident:parent.active
 ---
 
 # CI → problems and known errors
 
-> **Instance check (Brazil Patch 2 developer instance):** a base instance's `incident` table has **no** `problem_id`, `rfc` or `caused_by` column, and the incident form has no Problem field. Third-party listings and older releases show them, and plugins or customisations may add them. Before using any incident → problem or incident → change step below, check your instance: `sys_dictionary` with `name=incident^elementINproblem_id,rfc,caused_by`. If they are missing, find the link that holds it with `sys_dictionary?sysparm_query=reference=problem^ORreference=change_request` and swap it into the joins. Confirmed on the instance: `problem.rfc` → `change_request`, `task.parent`, `problem_task.problem`, `change_task.change_request`, `task_ci`.
+> **How incidents link to problems on Brazil (checked on a Brazil Patch 2 instance):** `incident` has no `problem_id` column and no task relationship table exists. An incident is tied to a problem only through `problem.first_reported_by_task` (the problem's origin task; one per problem) or `incident.parent` = the problem. The `via_incident` path uses both and names the one it used in `link_source`. On the demo data only `first_reported_by_task` is populated.
 
-**TL;DR for models:** Reverse of [16](16-problem-with-incidents-changes-cis.md), problem-flavoured version of [11](11-ci-to-tasks-reverse.md). From one CI, a list, or all servers, find problems through three paths and label each row with `link_path`:
+**TL;DR for models:** Reverse of [16](16-problem-with-incidents-changes-cis.md), problem-flavoured version of [11](11-ci-to-tasks-reverse.md). From one CI, a list, or all servers, find problems through three paths and label each row with `link_path` and `link_source`:
 
-| `link_path` | Path | Columns |
-|---|---|---|
-| `problem_primary` | the problem's Configuration item | `problem.cmdb_ci = <ci>` |
-| `problem_affected` | the problem's Affected CIs list | `task_ci.ci_item = <ci>` and `task_ci.task` = a problem |
-| `via_incident` | an incident on the CI points at a problem | (`incident.cmdb_ci = <ci>` or `task_ci.ci_item = <ci>` with `task_ci.task` = the incident) → `incident.problem_id` → `problem` |
+| `link_path` | `link_source` | Path | Columns |
+|---|---|---|---|
+| `problem_primary` | `problem.cmdb_ci` | the problem's Configuration item | `problem.cmdb_ci = <ci>` |
+| `problem_affected` | `task_ci` | the problem's Affected CIs list | `task_ci.ci_item = <ci>` and `task_ci.task` = a problem |
+| `via_incident` | `problem.first_reported_by_task` | an incident on the CI is the problem's origin task | (`incident.cmdb_ci = <ci>` or `task_ci.ci_item = <ci>` with `task_ci.task` = the incident) and `problem.first_reported_by_task` = the incident |
+| `via_incident` | `incident.parent` | an incident on the CI is a child of the problem | same incident filter, and `incident.parent` = a problem |
 
-Output one row per (CI, problem, `link_path`) with `ci_sys_id`, `task_sys_id` (problem sys_id), `number`, state label, open/closed, `known_error`, an `is_known_error` flag, the primary known error article number, and for `via_incident` the incident count and a sample incident number. Then count per CI: open problems, known errors, open known errors. Background: [concepts/problem-management.md](../concepts/problem-management.md), [concepts/task-ci-links.md](../concepts/task-ci-links.md).
+Output one row per (CI, problem, `link_path`, `link_source`) with `ci_sys_id`, `task_sys_id` (problem sys_id), `number`, state label, open/closed, `known_error`, an `is_known_error` flag, the primary known error article number, and for `via_incident` the incident count and a sample incident number. Then count per CI: open problems, known errors, open known errors. Background: [concepts/problem-management.md](../concepts/problem-management.md), [concepts/task-ci-links.md](../concepts/task-ci-links.md).
 
-**Known error, defined.** `is_known_error` = `problem.known_error = true` (inferred column) **or** `problem.primary_known_error_article` is set **or** legacy `state = 2` / `problem_state = 2`. Show the parts separately if your instance uses only one model. **Inferred columns:** `problem.known_error`, `problem.problem_state`, `task_ci.task`. `incident.problem_id` is `crosscheck`; `problem.primary_known_error_article` is documented (name inferred).
+**Known error, defined.** `is_known_error` = `problem.known_error = true` (inferred column) **or** `problem.primary_known_error_article` is set **or** legacy `state = 2` / `problem_state = 2`. Show the parts separately if your instance uses only one model. **Inferred columns:** `problem.known_error`, `problem.problem_state`, `task_ci.task`. `problem.first_reported_by_task`, `incident.parent` and `problem.primary_known_error_article` (→ `kb_template_known_error_article`, a `kb_knowledge` child) are confirmed on the instance.
 
 ## Starting from a CI name
 
@@ -108,15 +111,29 @@ GET https://<instance>.service-now.com/api/now/table/task_ci?sysparm_query=ci_it
 
 ### Step 3, `via_incident` from the incident's primary CI
 
+3a, origin incident (`problem.first_reported_by_task`). `first_reported_by_task` points at `task`, and `cmdb_ci` is a `task` column, so the CI filter dot-walks:
+
 ```text
-cmdb_ci=<ci>^problem_idISNOTEMPTY
+first_reported_by_task.sys_class_name=incident^first_reported_by_task.cmdb_ci=<ci>
 ```
 
 ```http
-GET https://<instance>.service-now.com/api/now/table/incident?sysparm_query=cmdb_ci%3D<ci>%5Eproblem_idISNOTEMPTY&sysparm_fields=sys_id,number,active,cmdb_ci,problem_id,problem_id.number,problem_id.state,problem_id.active,problem_id.known_error,problem_id.primary_known_error_article,problem_id.major_problem&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
+GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=first_reported_by_task.sys_class_name%3Dincident%5Efirst_reported_by_task.cmdb_ci%3D<ci>&sysparm_fields=sys_id,number,state,active,known_error,primary_known_error_article,major_problem,first_reported_by_task,first_reported_by_task.number,first_reported_by_task.active,first_reported_by_task.cmdb_ci&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
 ```
 
-`incident.problem_id` → `problem`, so the problem columns can be dot-walked here. `problem_id.primary_known_error_article.display_value` is the article number.
+The problem columns come back directly. `link_source = problem.first_reported_by_task`.
+
+3b, child incidents (`incident.parent` = problem):
+
+```text
+cmdb_ci=<ci>^parent.sys_class_name=problem
+```
+
+```http
+GET https://<instance>.service-now.com/api/now/table/incident?sysparm_query=cmdb_ci%3D<ci>%5Eparent.sys_class_name%3Dproblem&sysparm_fields=sys_id,number,active,cmdb_ci,parent,parent.number,parent.active,parent.sys_class_name&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
+```
+
+`parent` points at `task`, so problem-only columns cannot be dot-walked from here. Collect `parent.value` and read them in step 5. `link_source = incident.parent`.
 
 ### Step 4, `via_incident` from the incident's Affected CIs
 
@@ -128,7 +145,7 @@ ci_item=<ci>^task.sys_class_name=incident
 GET https://<instance>.service-now.com/api/now/table/task_ci?sysparm_query=ci_item%3D<ci>%5Etask.sys_class_name%3Dincident&sysparm_fields=ci_item,task,task.number&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
 ```
 
-Then read those incidents' problems: `incident?sysparm_query=sys_idIN<incident ids>^problem_idISNOTEMPTY` with the same fields as step 3.
+Then find those incidents' problems both ways: `problem?sysparm_query=first_reported_by_taskIN<incident ids>` (fields as 3a) and `incident?sysparm_query=sys_idIN<incident ids>^parent.sys_class_name=problem` (fields as 3b).
 
 ### Step 5, one problem read for uniform labels
 
@@ -136,7 +153,7 @@ Then read those incidents' problems: `incident?sysparm_query=sys_idIN<incident i
 GET https://<instance>.service-now.com/api/now/table/problem?sysparm_query=sys_idIN<all problem ids from steps 1-4>&sysparm_fields=sys_id,number,short_description,state,problem_state,resolution_code,active,known_error,primary_known_error_article,primary_known_error_article.workflow_state,major_problem,opened_at,resolved_at,assignment_group&sysparm_display_value=all&sysparm_exclude_reference_link=true
 ```
 
-Combine: rows (`ci_sys_id`, `task_sys_id`, `link_path`), with `via_incident_count` = number of distinct incidents per (CI, problem) from steps 3–4. A problem can appear under several `link_path`s for one CI: keep one row per path, and count CIs' problems with distinct problem sys_ids.
+Combine: rows (`ci_sys_id`, `task_sys_id`, `link_path`), with `via_incident_count` = number of distinct incidents per (CI, problem, `link_source`) from steps 3–4. A problem can appear under several `link_path`s / `link_source`s for one CI: keep one row per path, and count CIs' problems with distinct problem sys_ids.
 
 **Counts** client-side: open problems = distinct `task_sys_id` with `active.value = true`; known errors = distinct with `is_known_error`. Aggregate API alternative for path 1 only: `/api/now/stats/problem?sysparm_query=cmdb_ci=<ci>&sysparm_count=true&sysparm_group_by=active,known_error`.
 
@@ -156,13 +173,17 @@ One view per path (a view cannot UNION). Each starts at the CI with prefix `ci`,
 
 `u_ci_problem_affected_v` (`problem_affected`): `cmdb_ci` (`ci`), `task_ci` (`tci`, `tci_ci_item=ci_sys_id`), `problem` (`prb`, `prb_sys_id=tci_task`), `kb_knowledge` as above.
 
-`u_ci_problem_via_inc_v` (`via_incident`): `cmdb_ci` (`ci`), `incident` (`inc`, `inc_cmdb_ci=ci_sys_id`), `problem` (`prb`, `prb_sys_id=inc_problem_id`), `kb_knowledge` as above. For incidents linked through Affected CIs add a fourth view with `task_ci` (`tci_ci_item=ci_sys_id`) then `incident` (`inc_sys_id=tci_task`).
+`u_ci_problem_via_inc_v` (`via_incident`, `link_source = problem.first_reported_by_task`): `cmdb_ci` (`ci`), `incident` (`inc`, `inc_cmdb_ci=ci_sys_id`), `problem` (`prb`, `prb_first_reported_by_task=inc_sys_id`), `kb_knowledge` as above.
+
+`u_ci_problem_child_inc_v` (`via_incident`, `link_source = incident.parent`): same, but `problem` (`prb`, `prb_sys_id=inc_parent`). Joining `problem` (not `task`) drops parents of other classes.
+
+For incidents linked through Affected CIs, add the same two views with `task_ci` (`tci_ci_item=ci_sys_id`) then `incident` (`inc_sys_id=tci_task`) in place of the `incident` step.
 
 ```http
 GET https://<instance>.service-now.com/api/now/table/u_ci_problem_via_inc_v?sysparm_query=ci_sys_id%3D<ci>%5EORDERBYprb_number&sysparm_fields=ci_sys_id,ci_name,ci_sys_class_name,inc_number,inc_active,prb_sys_id,prb_number,prb_state,prb_problem_state,prb_active,prb_known_error,prb_major_problem,kb_number&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_limit=500
 ```
 
-Add `link_path` client-side per view. For "all servers" use `cmdb_ci_server` with prefix `ci` as the first table.
+Add `link_path` and `link_source` client-side per view. For "all servers" use `cmdb_ci_server` with prefix `ci` as the first table.
 
 ## Warehouse SQL (ANSI)
 
@@ -178,36 +199,45 @@ target_ci AS (                              -- pick ONE
   -- SELECT sys_id FROM cmdb_ci WHERE sys_id = '<ci>'
   -- SELECT sys_id FROM cmdb_ci WHERE sys_id IN ('<ci1>', '<ci2>')
 ),
+inc_prb AS (                                -- incident ↔ problem, both Brazil links
+  SELECT p.first_reported_by_task AS incident_sys_id, p.sys_id AS problem_sys_id,
+         'problem.first_reported_by_task' AS link_source
+  FROM problem p JOIN incident i ON i.sys_id = p.first_reported_by_task
+  UNION ALL
+  SELECT i.sys_id, i.parent, 'incident.parent'
+  FROM incident i JOIN problem p ON p.sys_id = i.parent
+),
 prob_links AS (
   SELECT p.cmdb_ci AS ci_sys_id, p.sys_id AS problem_sys_id, 'problem_primary' AS link_path,
-         CAST(NULL AS VARCHAR(32)) AS via_incident_sys_id
+         'problem.cmdb_ci' AS link_source, CAST(NULL AS VARCHAR(32)) AS via_incident_sys_id
   FROM problem p WHERE p.cmdb_ci IS NOT NULL
   UNION ALL
-  SELECT tc.ci_item, p.sys_id, 'problem_affected', NULL
+  SELECT tc.ci_item, p.sys_id, 'problem_affected', 'task_ci', NULL
   FROM task_ci tc JOIN problem p ON p.sys_id = tc.task
   UNION ALL
-  SELECT i.cmdb_ci, i.problem_id, 'via_incident', i.sys_id            -- incident primary CI
-  FROM incident i WHERE i.cmdb_ci IS NOT NULL AND i.problem_id IS NOT NULL
+  SELECT i.cmdb_ci, ip.problem_sys_id, 'via_incident', ip.link_source, i.sys_id   -- incident primary CI
+  FROM inc_prb ip JOIN incident i ON i.sys_id = ip.incident_sys_id
+  WHERE i.cmdb_ci IS NOT NULL
   UNION ALL
-  SELECT tc.ci_item, i.problem_id, 'via_incident', i.sys_id           -- incident affected CI
-  FROM task_ci tc JOIN incident i ON i.sys_id = tc.task
-  WHERE i.problem_id IS NOT NULL
+  SELECT tc.ci_item, ip.problem_sys_id, 'via_incident', ip.link_source, ip.incident_sys_id  -- incident affected CI
+  FROM inc_prb ip JOIN task_ci tc ON tc.task = ip.incident_sys_id
 ),
 hits AS (
-  SELECT l.ci_sys_id, l.problem_sys_id, l.link_path,
+  SELECT l.ci_sys_id, l.problem_sys_id, l.link_path, l.link_source,
          COUNT(DISTINCT l.via_incident_sys_id) AS via_incident_count,
          MIN(vi.number)                        AS sample_incident_number,
          COUNT(DISTINCT CASE WHEN vi.active = true THEN vi.sys_id END) AS via_incident_open_count
   FROM prob_links l
   JOIN target_ci c        ON c.ci_sys_id = l.ci_sys_id
   LEFT JOIN incident vi   ON vi.sys_id   = l.via_incident_sys_id
-  GROUP BY l.ci_sys_id, l.problem_sys_id, l.link_path
+  GROUP BY l.ci_sys_id, l.problem_sys_id, l.link_path, l.link_source
 )
 SELECT
   h.ci_sys_id,
   ci.name                                   AS ci_name,
   ccls.label                                AS ci_class_label,
   h.link_path,
+  h.link_source,
   p.sys_id                                  AS task_sys_id,
   p.number,
   p.short_description,
@@ -245,11 +275,11 @@ LEFT JOIN choice_en rc       ON rc.name = 'problem' AND rc.element = 'resolution
 ORDER BY ci.name, p.active DESC, p.opened_at DESC;
 ```
 
-Performance: for "all servers", `prob_links` scans all problems and all incidents with a problem. Add `opened_at >= <date>` to the incident branches if you only need recent history.
+Performance: for "all servers", `inc_prb` and `prob_links` scan all problems and all incidents whose `parent` is a problem. Add `opened_at >= <date>` to the incident branches if you only need recent history.
 
 ### Counts per CI
 
-Reuse `choice_en`, `target_ci`, `prob_links`, `hits`:
+Reuse `choice_en`, `target_ci`, `inc_prb`, `prob_links`, `hits`:
 
 ```sql
 SELECT
@@ -284,21 +314,23 @@ ORDER BY problems_open DESC, known_errors_open DESC, problems_total DESC;
 
 ### Replicator notes
 
-- Needs `problem` and `incident` with inherited columns (`active`, `state`, `cmdb_ci`). With only a `task` table, use `task WHERE sys_class_name = 'problem'` and join the class tables for `problem_id`, `known_error`, `primary_known_error_article`, `problem_state`.
+- Needs `problem` and `incident` with inherited columns (`active`, `state`, `cmdb_ci`). With only a `task` table, use `task WHERE sys_class_name = 'problem'` and join the class tables for `first_reported_by_task`, `known_error`, `primary_known_error_article`, `problem_state`.
 - Booleans may arrive as `0/1` or `'true'/'false'`; adjust `= true`.
 - `p.state = 2` is safe only because new-model values start at 101. On an instance that customised problem states, drop that test and use `known_error` / the article.
 
 ## Notes / pitfalls
 
-- **Three paths, three meanings.** `problem_primary` and `problem_affected` say the problem is *about* the CI. `via_incident` only says an incident on the CI was linked to the problem; the root cause may be elsewhere. Don't add them up as "problems of this CI" without showing `link_path`.
+- **Three paths, three meanings.** `problem_primary` and `problem_affected` say the problem is *about* the CI. `via_incident` only says an incident on the CI was the problem's origin or a child of it; the root cause may be elsewhere. Don't add them up as "problems of this CI" without showing `link_path`.
 - **Incident affected CIs.** `task_ci` for incidents is filled only if `incident` is in `com.snc.task.associate_ci` (default `change_request,incident`).
 - **Known error is model-dependent.** New-model instances have no Known Error state; the article is the main signal. A Risk Accepted closure (`resolution_code = risk_accepted`) is also often reported as a known error.
+- **Origin task class.** `first_reported_by_task` points at `task`; it may be a case or another task. The SQL joins `incident`, and REST filters `first_reported_by_task.sys_class_name=incident`, so only incident origins count.
+- **No `incident.problem_id` on Brazil.** If an instance adds one by customisation, add it as a third `link_source`.
 - **Closed problems** stay linked. Filter `p.active = true` for current issues.
 - **Service CIs.** For a service, also check `task_cmdb_ci_service` (impacted services) on problems, as in [11](11-ci-to-tasks-reverse.md); not included here.
 
 ## Gaps
 
 - `problem.known_error` and `problem.problem_state` are inferred. A Brazil column for "known error" on `problem` is not documented.
-- `kb_template_known_error_article` is not in schema/; the article's own Cause/Workaround fields are not available.
+- The article's own cause and workaround text is in `kb_template_known_error_article.kb_cause` / `kb_workaround` (child of `kb_knowledge`, joined on `sys_id`); this query does not read them.
 - No relationship hop (`cmdb_rel_ci`); reuse the one-hop extension from [11](11-ci-to-tasks-reverse.md) if needed.
 - `sys_choice` and `sys_db_object` are platform metadata tables, not covered by schema/.
