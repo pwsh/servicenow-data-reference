@@ -70,6 +70,8 @@ PKG_FIELDS = ["name", "source", "version", "active", "license_category", "licens
 PLUGIN_FIELDS = ["id", "name", "description", "active", "version", "provider", "requires", "dependencies",
                  "scope", "state", "sys_id"]
 APP_FIELDS = ["name", "scope", "version", "short_description", "active", "dependencies", "vendor", "sys_id"]
+SCOPE_FIELDS = ["name", "scope", "version", "short_description", "active", "sys_class_name", "vendor", "sys_id"]
+PKG_DEP_FIELDS = ["sys_package", "dependency", "min_version", "sys_id"]
 MAX_ROWS = 200000    # safety stop for remote/scripted tables that ignore sysparm_offset
 # Always useful even if not curated: the metadata tables themselves and common link/history tables.
 DEFAULT_EXTRA = ["sys_db_object", "sys_dictionary", "sys_documentation", "sys_choice", "cmdb_rel_type",
@@ -241,18 +243,25 @@ def find_references(args) -> None:
 def catalog(args) -> None:
     """Instance-wide inventory: all tables, packages, plugins and store apps (metadata only)."""
     c = make_client(args.dry_run)
+    # Each output file has fallback sources: a PDI admin often gets HTTP 403 on sys_package and
+    # sys_store_app over REST, while sys_scope (their parent) stays readable.
     parts = {
-        "catalog_tables.json": ("sys_db_object", "", OBJ_FIELDS),
-        "catalog_packages.json": ("sys_package", "", PKG_FIELDS),
-        "catalog_plugins.json": ("v_plugin", "", PLUGIN_FIELDS),
-        "catalog_store_apps.json": ("sys_store_app", "", APP_FIELDS),
+        "catalog_tables.json": [("sys_db_object", "", OBJ_FIELDS)],
+        "catalog_packages.json": [("sys_package", "", PKG_FIELDS)],
+        "catalog_plugins.json": [("v_plugin", "", PLUGIN_FIELDS)],
+        "catalog_store_apps.json": [("sys_store_app", "", APP_FIELDS), ("sys_scope", "", SCOPE_FIELDS)],
+        "catalog_package_dependencies.json": [("sys_package_dependency_m2m", "", PKG_DEP_FIELDS)],
     }
     out = Path(args.out)
-    for fname, (table, query, fields) in parts.items():
-        try:
-            rows = [flat(r) for r in c.table(table, query, fields)]
-        except (PermissionError, RuntimeError) as e:
-            print(f"  skipped {table}: {e}", file=sys.stderr)
+    for fname, sources in parts.items():
+        rows, table = None, None
+        for table, query, fields in sources:
+            try:
+                rows = [flat(r) for r in c.table(table, query, fields)]
+                break
+            except (PermissionError, RuntimeError) as e:
+                print(f"  skipped {table}: {str(e).split(':')[0]}", file=sys.stderr)
+        if rows is None:
             continue
         if args.dry_run:
             continue
@@ -264,6 +273,8 @@ def catalog(args) -> None:
         key = lambda r: (str(r.get("name") or r.get("id") or ""), str(r.get("sys_id") or ""))
         (out / fname).write_text(json.dumps(sorted(rows, key=key), indent=1, ensure_ascii=False, sort_keys=True),
                                  encoding="utf-8")
+        for r in rows:
+            r["_source_table"] = table
         print(f"  {table}: {len(rows)} rows -> {out / fname}")
     if args.dry_run:
         print(f"dry run: {c.requests} requests shown, nothing written")
