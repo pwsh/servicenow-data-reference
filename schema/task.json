@@ -14,6 +14,11 @@
   "sc_req_item",
   "sc_request",
   "sc_task",
+  "sm_order",
+  "sm_task",
+  "sn_bia_analysis",
+  "sn_doc_task",
+  "sn_vul_vulnerability",
   "sysapproval_group"
  ],
  "descendants": [
@@ -26,6 +31,13 @@
   "sc_req_item",
   "sc_request",
   "sc_task",
+  "sm_order",
+  "sn_si_incident",
+  "sm_task",
+  "sn_si_task",
+  "sn_bia_analysis",
+  "sn_doc_task",
+  "sn_vul_vulnerability",
   "sysapproval_group"
  ],
  "display_field": "number",

@@ -1,0 +1,303 @@
+{
+  "table": "sn_bia_dependency",
+  "label": "Dependency",
+  "extends": null,
+  "group": "grc",
+  "description": "One dependency of a business impact analysis: an item (usually a CI, location or other element) that the analysed process or application needs, with the recovery time and data backup it requires from that item and, when the item has its own BIA, that BIA's RTO, RPO and tier.",
+  "display_field": "depends_on",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/installed-with-bcm.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/configure-element-definition-bia-uib-ws.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/add-dependencies-automatically.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/identify-dependent-items-bia.html"
+  ],
+  "notes": [
+    "Two different links to sn_bia_analysis: impact_analysis is the BIA that owns the row (the analysed element depends on the item); related_item_bia is the BIA of the depended-on item, if one exists. Walking related_item_bia gives a BIA-to-BIA dependency chain.",
+    "The item itself is depends_on (document_id) + depends_on_table; display field is depends_on. configuration_item (read-only) holds the same item as a cmdb_ci reference when it is a CI, so use configuration_item for CMDB joins and depends_on for non-CI elements such as locations (inferred from the field set).",
+    "recovery_time_objective, recovery_point_objective and recovery_tier on this table are COPIES of the related item's BIA values (labels 'Related item finalized RTO/RPO', 'Related item recovery tier'); they are read-only. required_recovery_timeframe and required_data_backup are what the owning BIA needs from the item. A gap exists when the related item's finalized RTO is longer (larger starts_at) than required_recovery_timeframe.",
+    "Every RTO/RPO-like column here references sn_bcm_timeframe. A timeframe's name is free text ('4 Hours', '1 Week'), so never sort or compare by name: compare sn_bcm_timeframe.starts_at (glide_duration; smaller = shorter = stricter). The reference pickers on the instance are ordered by starts_at too.",
+    "dependency_group -> sn_bia_dependency_group groups rows by element definition (for example Business applications, Locations, Servers); element_definition is copied from it. additional_details is a variable-set field whose questions come from sn_bcm_element_variable for that element definition.",
+    "Rows can be added by hand or pulled from the CMDB relationship graph by the Update dependencies action / scheduled job (sn_bia_dependency_update / snapshot). relationship_source says where a row came from (default manual), status_in_source whether the source relationship still exists, synchronized_on when it was last checked. The choice lists for relationship_source and state are not in the export; values seen elsewhere in the app are cmdb, bia_upstream and bia_downstream (sn_bcm_dependency_update.source), so treat those as likely (inferred).",
+    "Not a task and no number; extends nothing.",
+    "Instance check: plugin: Not on a base instance; created by the GRC: Business Impact Analysis plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_bia_analysis",
+      "via": "sn_bia_dependency.impact_analysis -> sn_bia_analysis",
+      "why": "Owning BIA"
+    },
+    {
+      "table": "sn_bia_analysis",
+      "via": "sn_bia_dependency.related_item_bia -> sn_bia_analysis",
+      "why": "BIA of the depended-on item"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "sn_bia_dependency.configuration_item -> cmdb_ci",
+      "why": "Depended-on CI"
+    },
+    {
+      "table": "sn_bcm_timeframe",
+      "via": "sn_bia_dependency.required_recovery_timeframe / required_data_backup / recovery_time_objective / recovery_point_objective -> sn_bcm_timeframe",
+      "why": "Required and actual recovery timeframes"
+    },
+    {
+      "table": "sn_bcm_recovery_tier",
+      "via": "sn_bia_dependency.recovery_tier -> sn_bcm_recovery_tier",
+      "why": "Tier of the related item's BIA"
+    },
+    {
+      "table": "sn_bia_dependency_group",
+      "via": "sn_bia_dependency.dependency_group -> sn_bia_dependency_group",
+      "why": "Section of the dependency assessment"
+    },
+    {
+      "table": "sn_bcm_element_definition",
+      "via": "sn_bia_dependency.element_definition -> sn_bcm_element_definition",
+      "why": "Kind of element (source table and filter)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "additional_details",
+      "label": "Additional details",
+      "type": "glide_var",
+      "choice": false,
+      "reference": null,
+      "description": "Extra answers for this dependency, defined per element definition as element variables (sn_bcm_element_variable).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "comment",
+      "label": "Comment",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free-text comment on the dependency.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "configuration_item",
+      "label": "Configuration item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "The depended-on item as a CI reference, when it is a CI; read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "dependency_group",
+      "label": "Dependency Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bia_dependency_group",
+      "description": "Dependency group (assessment section) of the owning BIA this row belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "depends_on",
+      "label": "Depends on",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "The depended-on record (document_id); display field. Pair with depends_on_table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "depends_on_table",
+      "label": "Depends on table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the depended-on record, set from the group's element definition.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "description_of_use",
+      "label": "Description of Use",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "How the analysed process uses this item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "element_definition",
+      "label": "Element definition",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_element_definition",
+      "description": "Element definition (kind of item) of the row; read-only, taken from the group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "impact_analysis",
+      "label": "Impact analysis",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bia_analysis",
+      "description": "BIA that owns this dependency; read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "recovery_point_objective",
+      "label": "Related item finalized RPO",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "Finalized RPO of the related item's BIA (copy); read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "recovery_tier",
+      "label": "Related item recovery tier",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_recovery_tier",
+      "description": "Recovery tier of the related item's BIA (copy); read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "recovery_time_objective",
+      "label": "Related item finalized RTO",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "Finalized RTO of the related item's BIA (copy); read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "related_item_bia",
+      "label": "Related item BIA",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bia_analysis",
+      "description": "The depended-on item's own BIA, if any; read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "relationship_source",
+      "label": "Primary source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Where the dependency came from; default manual, otherwise a synchronisation source such as the CMDB (values inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "required_data_backup",
+      "label": "Required Data Backup",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "Data-loss window the owning process can accept for this item (required RPO).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "required_recovery_timeframe",
+      "label": "Required Recovery Timeframe",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "How soon the owning process needs this item back (required RTO).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Assessment state of the dependency row; default pending (other values not exported).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "status_in_source",
+      "label": "Status in source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the relationship still exists in its source, such as the CMDB: valid or invalid.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis",
+      "choices": [
+        {
+          "value": "valid",
+          "label": "Valid"
+        },
+        {
+          "value": "invalid",
+          "label": "Invalid"
+        }
+      ]
+    },
+    {
+      "name": "synchronized_on",
+      "label": "Synchronized on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the row was last synchronised with its source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis"
+    }
+  ],
+  "plugin": "GRC: Business Impact Analysis"
+}

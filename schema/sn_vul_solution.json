@@ -1,0 +1,672 @@
+{
+ "table": "sn_vul_solution",
+ "label": "Vulnerability Solution",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active_nd_pot_vis",
+   "label": "Vulnerable items",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Open, non-deferred VIs for which this is a potential solution."
+  },
+  {
+   "name": "active_nd_pref_vis",
+   "label": "Vulnerable items",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Open, non-deferred VIs for which this is the preferred solution."
+  },
+  {
+   "name": "active_pot_vis",
+   "label": "Vulnerable items",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Open VIs for which this is a potential solution."
+  },
+  {
+   "name": "active_pref_vis",
+   "label": "Vulnerable items",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Open VIs for which this is the preferred solution."
+  },
+  {
+   "name": "affected_products",
+   "label": "Products",
+   "type": "glide_list",
+   "reference": "sn_vul_software",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Software products (sn_vul_software) the solution applies to (list)."
+  },
+  {
+   "name": "affected_products_text",
+   "label": "Products",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Affected products as plain text."
+  },
+  {
+   "name": "bulletin",
+   "label": "Bulletin",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Security bulletin the solution belongs to (for example a vendor advisory ID)."
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "SOLUTION",
+     "label": "Solution Integration"
+    },
+    {
+     "value": "SCANNER",
+     "label": "Scanner Integration"
+    },
+    {
+     "value": "SCANNER_BULLETIN",
+     "label": "Scanner Bulletin"
+    }
+   ],
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Where the solution came from: SOLUTION (solution integration), SCANNER (scanner integration), SCANNER_BULLETIN (scanner bulletin)."
+  },
+  {
+   "name": "date_published",
+   "label": "Date published",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the solution was published."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Full description of the solution (HTML)."
+  },
+  {
+   "name": "integration_instance",
+   "label": "Integration Instance",
+   "type": "reference",
+   "reference": "sn_sec_int_impl",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Integration instance that imported the solution."
+  },
+  {
+   "name": "internal_note",
+   "label": "Internal notes",
+   "type": "string",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Internal notes about the solution."
+  },
+  {
+   "name": "is_highest_supersedence",
+   "label": "Highest supersedence",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True when no other solution supersedes this one."
+  },
+  {
+   "name": "is_preferred",
+   "label": "Preferred",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether any active vulnerable item currently has this solution set as its preferred_solution."
+  },
+  {
+   "name": "is_user_entry",
+   "label": "User entry",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True when a user created the solution manually."
+  },
+  {
+   "name": "last_modified",
+   "label": "Last modified",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the source last changed the solution."
+  },
+  {
+   "name": "metrics_status",
+   "label": "Metrics status",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Queued"
+    },
+    {
+     "value": "2",
+     "label": "Processing"
+    },
+    {
+     "value": "1",
+     "label": "Complete"
+    }
+   ],
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "State of the roll-up calculation: 0 Queued, 2 Processing, 1 Complete."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Solution number, the display value."
+  },
+  {
+   "name": "percent_nd_pref_cis_remediated",
+   "label": "% CIs remediated",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Share of CIs remediated among non-deferred VIs that prefer this solution."
+  },
+  {
+   "name": "percent_nd_pref_vis_remediated",
+   "label": "% VIs remediated",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Share of non-deferred VIs remediated that prefer this solution."
+  },
+  {
+   "name": "percent_pref_cis_remediated",
+   "label": "% CIs remediated",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Share of CIs remediated among VIs that prefer this solution."
+  },
+  {
+   "name": "percent_pref_vis_remediated",
+   "label": "% VIs remediated",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Share of VIs remediated that prefer this solution."
+  },
+  {
+   "name": "product_category",
+   "label": "Product categories",
+   "type": "glide_list",
+   "reference": "sn_vul_product_category",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Product categories (sn_vul_product_category) of the solution (list)."
+  },
+  {
+   "name": "remaining_nd_pot_cis",
+   "label": "Remaining CIs",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CIs with open, non-deferred VIs for which this is a potential solution."
+  },
+  {
+   "name": "remaining_nd_pref_cis",
+   "label": "Remaining CIs",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CIs with open, non-deferred VIs for which this is the preferred solution."
+  },
+  {
+   "name": "remaining_pot_cis",
+   "label": "Remaining CIs",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CIs with open VIs for which this is a potential solution."
+  },
+  {
+   "name": "remaining_pref_cis",
+   "label": "Remaining CIs",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CIs with open VIs for which this is the preferred solution."
+  },
+  {
+   "name": "requires_restart",
+   "label": "Requires restart",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "YES",
+     "label": "Yes"
+    },
+    {
+     "value": "NO",
+     "label": "No"
+    },
+    {
+     "value": "MAYBE",
+     "label": "Maybe"
+    }
+   ],
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether applying the solution needs a restart: YES, NO, MAYBE."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Medium"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - None"
+    }
+   ],
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Bucket of the solution risk score: 1 Critical .. 5 None."
+  },
+  {
+   "name": "risk_score",
+   "label": "Risk score",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Solution-level score weighted by the risk and number of VIs that prefer this solution."
+  },
+  {
+   "name": "solution_type",
+   "label": "Solution type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "WORKAROUND",
+     "label": "Workaround"
+    },
+    {
+     "value": "MITIGATION",
+     "label": "Mitigation"
+    },
+    {
+     "value": "VENDOR_FIX",
+     "label": "Vendor Fix"
+    },
+    {
+     "value": "PATCH",
+     "label": "Patch"
+    },
+    {
+     "value": "ROLLUP",
+     "label": "Rollup"
+    },
+    {
+     "value": "ENTITLEMENT",
+     "label": "Entitlement"
+    },
+    {
+     "value": "WILL_NOT_FIX",
+     "label": "Will Not Fix"
+    },
+    {
+     "value": "NONE_AVAILABLE",
+     "label": "None Available"
+    },
+    {
+     "value": "NO_FIX_PLANNED",
+     "label": "No Fix Planned"
+    }
+   ],
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Kind of solution: workaround, mitigation, vendor fix, patch, rollup, entitlement, will not fix, none available, no fix planned."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Source that supplied the solution."
+  },
+  {
+   "name": "source_id",
+   "label": "Source ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Identifier of the solution in its source."
+  },
+  {
+   "name": "status_invalidated_on",
+   "label": "Metrics invalidated on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the roll-up values were last marked stale."
+  },
+  {
+   "name": "status_updated_on",
+   "label": "Metrics updated on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the roll-up values were last recalculated."
+  },
+  {
+   "name": "summary",
+   "label": "Summary",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Short summary of the solution."
+  },
+  {
+   "name": "total_nd_pref_cis",
+   "label": "Total CIs",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CIs with open or closed, non-deferred VIs that prefer this solution."
+  },
+  {
+   "name": "total_nd_pref_vis",
+   "label": "Total VIs",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Open and closed, non-deferred VIs that prefer this solution."
+  },
+  {
+   "name": "total_pref_cis",
+   "label": "Total CIs",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CIs with open or closed VIs that prefer this solution."
+  },
+  {
+   "name": "total_pref_vis",
+   "label": "Total VIs",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Open and closed VIs that prefer this solution."
+  },
+  {
+   "name": "update_status",
+   "label": "Update status",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Marked when the solution's remediation status needs updating."
+  },
+  {
+   "name": "urls",
+   "label": "Links",
+   "type": "html",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Links to vendor pages (HTML)."
+  },
+  {
+   "name": "vulnerability_notes",
+   "label": "Vulnerability notes",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_vul_solution",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Notes on the vulnerabilities this solution addresses (HTML)."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vulnerable-item-fields.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/installed-with-vr.html"
+ ],
+ "plugin": "Vulnerability Response"
+}

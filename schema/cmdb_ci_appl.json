@@ -25,6 +25,7 @@
   "cmdb_ci_db_mysql_instance",
   "cmdb_ci_db_ora_instance",
   "cmdb_ci_db_postgresql_instance",
+  "cmdb_ci_rubrik_db_ora_rac",
   "cmdb_ci_infra_service",
   "cmdb_ci_web_server",
   "cmdb_ci_apache_web_server",
@@ -924,6 +925,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1558,6 +1569,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

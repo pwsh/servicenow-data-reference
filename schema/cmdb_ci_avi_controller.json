@@ -16,6 +16,29 @@
  "label_de": null,
  "columns": [
   {
+   "name": "avi_cluster",
+   "label": "Avi Controller Cluster",
+   "type": "reference",
+   "reference": "cmdb_ci_avi_controller_cluster",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_avi_controller",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Avi controller cluster this controller is part of."
+  },
+  {
+   "name": "version",
+   "label": "AVI Controller version",
+   "type": "string",
+   "max_length": 128,
+   "choice": false,
+   "defined_on": "cmdb_ci_avi_controller",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Software version of the Avi controller."
+  },
+  {
    "name": "object_id",
    "label": "Object ID",
    "type": "string",
@@ -33,6 +56,31 @@
    "choice": false,
    "defined_on": "cmdb_ci_vm_object",
    "confidence": "instance"
+  },
+  {
+   "name": "persistence_type",
+   "label": "Persistence Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "persistent",
+     "label": "Persistent"
+    },
+    {
+     "value": "non_persistent",
+     "label": "Non Persistent"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ],
+   "defined_on": "cmdb_ci_vm_object",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Whether the virtual object is persistent (inferred from the label)."
   },
   {
    "name": "name",
@@ -714,6 +762,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1348,6 +1406,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

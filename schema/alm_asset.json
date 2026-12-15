@@ -1007,11 +1007,12 @@
    "name": "mac_addr",
    "label": "MAC address",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Expanded Model and Asset Classes",
    "name_basis": "docs",
    "description": "MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets.",
    "sources": [

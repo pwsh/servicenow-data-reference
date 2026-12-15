@@ -233,6 +233,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci_business_app` | `software_license` | `alm_license` |
 | `alm_asset` | `parent` | `alm_asset` |
 | `cmdb_ci` | `asset` | `alm_asset` |
+| `sm_order` | `asset` | `alm_asset` |
+| `sm_task` | `asset` | `alm_asset` |
 
 ## Notes for models
 

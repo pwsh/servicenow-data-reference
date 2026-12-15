@@ -1,0 +1,70 @@
+{
+  "table": "sn_bcm_timeframe",
+  "label": "Recovery Timeframe",
+  "extends": "sys_metadata",
+  "group": "grc",
+  "description": "A named recovery timeframe (for example Immediately, 4 Hours, 1 Week) with the duration at which it starts. All RTO, RPO, MTPD, disruption-duration and required-recovery fields in BCM point here.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/configure-recovery-timeframe-bia-uib-ws.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/rto-rpo-recovery-tiers.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/installed-with-bcm.html"
+  ],
+  "notes": [
+    "Sort and compare timeframes by starts_at (glide_duration, marked as the order column), never by name: '1 Week' < '4 Hours' as text. starts_at is mandatory. In REST with sysparm_display_value=false a duration comes back as a date-time offset from 1970-01-01 00:00:00 (for example 1970-01-01 04:00:00 = 4 hours); in a warehouse copy convert it to seconds before comparing.",
+    "Extends sys_metadata: timeframes are configuration records captured in update sets. Domain-separated (sys_domain).",
+    "A timeframe is listed in at most one recovery tier per the docs (sn_bcm_recovery_tier.recovery_time_objectives). Impact categories list the timeframes they rate (sn_bcm_impact_category.applicable_timeframes) and a maximum (max_rto_value).",
+    "The checked PDI had 9 timeframe rows after the install. The docs' example set is Immediately, 1 Hour, 4 Hours, 8 Hours, 24 Hours, 72 Hours, 1 Week, 2 Weeks and 1 Month; that these are the 9 rows is inferred (row values were not exported).",
+    "Instance check: plugin: Not on a base instance; created by the GRC: Business Continuity Management - Core plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_bia_analysis",
+      "via": "sn_bia_analysis.finalized_rto / finalized_rpo / recovery_time_objective / recovery_point_objective / adjusted_rto / adjusted_rpo / maximum_tolerable_period_of_disruption -> sn_bcm_timeframe",
+      "why": "Recovery objectives of a BIA"
+    },
+    {
+      "table": "sn_bia_dependency",
+      "via": "sn_bia_dependency.required_recovery_timeframe / required_data_backup / recovery_time_objective / recovery_point_objective -> sn_bcm_timeframe",
+      "why": "Required and actual recovery of a dependency"
+    },
+    {
+      "table": "sn_bia_result",
+      "via": "sn_bia_result.disruption_duration -> sn_bcm_timeframe",
+      "why": "Columns of the impact grid"
+    },
+    {
+      "table": "sn_bcm_recovery_tier",
+      "via": "sn_bcm_recovery_tier.recovery_time_objectives (glide_list) -> sn_bcm_timeframe",
+      "why": "Tier that a timeframe belongs to"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Label of the timeframe, for example '4 Hours'; display field. Free text, not sortable.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Continuity Management - Core"
+    },
+    {
+      "name": "starts_at",
+      "label": "Starts at",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Duration from the disruption at which this timeframe starts; the sort key for comparing RTOs and RPOs. Mandatory.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Continuity Management - Core"
+    }
+  ],
+  "plugin": "GRC: Business Continuity Management - Core"
+}

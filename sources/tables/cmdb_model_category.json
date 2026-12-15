@@ -235,6 +235,18 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 80
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free-text description of the model category.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Expanded Model and Asset Classes"
     }
   ]
 }

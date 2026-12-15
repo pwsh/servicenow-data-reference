@@ -136,6 +136,29 @@
    ]
   },
   {
+   "name": "cluster_id",
+   "label": "Cluster ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_server",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference)."
+  },
+  {
+   "name": "cluster_name",
+   "label": "Cluster Name",
+   "type": "reference",
+   "reference": "cmdb_ci_rubrik_cluster",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_server",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text."
+  },
+  {
    "name": "cd_rom",
    "label": "CD",
    "type": "boolean",
@@ -895,6 +918,80 @@
    ]
   },
   {
+   "name": "allotted_electric_power",
+   "label": "Allotted Electric Power",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_ci_hardware",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Electric power allotted to the device. Read it with allotted_electric_power_unit."
+  },
+  {
+   "name": "allotted_electric_power_unit",
+   "label": "Allotted Electric Power unit",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "W",
+     "label": "Watts (W)"
+    },
+    {
+     "value": "KW",
+     "label": "Kilowatts (KW)"
+    },
+    {
+     "value": "MW",
+     "label": "Megawatts (MW)"
+    },
+    {
+     "value": "HP",
+     "label": "Horsepower (HP)"
+    }
+   ],
+   "defined_on": "cmdb_ci_hardware",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Unit for allotted_electric_power."
+  },
+  {
+   "name": "frame_identification_code",
+   "label": "Frame Identification Code",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_hardware",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identification code of the frame, as text (exact use not verified)."
+  },
+  {
+   "name": "os_install",
+   "label": "OS Install",
+   "type": "reference",
+   "reference": "cmdb_sam_sw_install",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_hardware",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Software installation record for the operating system on this device."
+  },
+  {
+   "name": "service_tag",
+   "label": "Service Tag",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_hardware",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Manufacturer's service tag of the device. Compare with serial_number, which is a separate column."
+  },
+  {
    "name": "name",
    "label": "Name",
    "type": "string",
@@ -1574,6 +1671,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -2208,6 +2315,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

@@ -1,0 +1,943 @@
+{
+  "table": "sn_si_incident",
+  "label": "Security Incident",
+  "extends": "sm_order",
+  "group": "security",
+  "description": "One security incident: a suspected or confirmed security event that the security team triages, analyses, contains, eradicates, recovers from and reviews. It is the main record of the Security Incident Response (SIR) app; response tasks, affected CIs and users, observables and linked IT records all hang off it.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/what-is-sir.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/security-incident-details-form.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/c_ParentChildRelationships.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/restrict-access-security-incidents.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/t_CrtChgOrPrbFromSI.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/security-incident-response-other-records.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/show-affected-items-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/show-related-items-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/view-unmatched-affected-user-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/sec-inc-observables.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/urp-about.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/c_3rdPartyAlertMonToolInteg.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/calculate-si-severity.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/sir-records.html"
+  ],
+  "notes": [
+    "Extends sm_order (Service Order, Service Management Core), NOT incident. It is a sibling of incident under task, so incident columns (caller_id, incident_state, problem_id, caused_by, rfc) do not exist here. The requester is caller/opened_for (from sm_order) or opened_by; the main affected person is affected_user.",
+    "State values on sn_si_incident (sys_choice on this table, not task's): 10 Draft, 16 Analysis, 18 Contain, 19 Eradicate, 20 Recover, 100 Review, 3 Closed, 7 Cancelled. Use active=true for open incidents rather than state numbers. Substate: 1 Pending Problem, 2 Pending Change, 3 Pending Incident. Property sn_si.rollup_task_state (default true) moves the incident to Contain when a response task goes to Work In Progress.",
+    "Category and subcategory have their own SIR choice lists on this table (for example Phishing, Malicious code activity, Denial of Service, Unauthorized access, malware, failed_login, ai_threat). Some values are the label text itself, so store/compare the value, not the label. Choosing a category can start the matching workflow template. contact_type (label Source) has SIR values such as siem, endpoint_security, ids_ips, firewall, email, threat_intelligence_security_center, vulnerability_response.",
+    "Links to ITSM records, two mechanisms: (1) single references incident, problem and change_request on the security incident (the form's Create Incident / Create Problem / Create Change actions fill them, inferred from the column hints and the docs that say the new record is linked); (2) many-to-many tables sn_si_m2m_related_incident, sn_si_m2m_related_problem and sn_si_m2m_related_change_request (column security_incident plus incident / problem / change_request), used by the workspace's Link action under Other Records > IT records (inferred from table names and the docs). Read both. State changes on the linked IT record do not change the security incident; work notes on it are copied to the security incident (documented).",
+    "Parent links, two columns: parent_security_incident groups security incidents under a main security incident (Child Security Incidents related list). The inherited task.parent is for a parent outside SIR, such as a major incident, problem or change. Closing or cancelling a parent closes or cancels its active children and cancels their active response tasks; parent work notes go to active children.",
+    "Response tasks are sn_si_task rows whose inherited parent column points at the security incident (the task form's Parent field is the security incident; documented). There is no dedicated security_incident column on sn_si_task.",
+    "Affected CIs: the standard task_ci table (task_ci.task = the security incident, ci_item = the CI); the primary CI is the inherited cmdb_ci. Affected services: task_cmdb_ci_service (computed by Refresh Impacted Services, optionally in the background via sn_si.refresh_impacted.event). Affected users: sn_si_m2m_task_affected_user (task, user); the single affected_user column is only the main one. Users that match no sys_user row are kept as text in sn_si_unmatched_user.",
+    "Observables (IoCs such as IPs, hashes, URLs, domains, email addresses) are shared sn_ti_observable rows linked through sn_ti_m2m_task_observable (task, observable, context). The text columns source_ip, dest_ip, malware_hash, malware_url, referrer_url and other_ioc are free-text copies from the alert and are not observable records. Sightings link through sn_ti_m2m_task_sighting, IoCs through sn_ti_m2m_task_indicator, MITRE ATT&CK attack patterns through sn_ti_stix2_m2m_incident_attack.",
+    "Restricted access: when enforce_restriction is true only sn_si.admin and the users in allowed_members or members of allowed_groups can see the record, even through search. special_access_read (label Read access) and special_access_write (label Privileged access) grant read-plus-work-notes or edit rights to people outside Security Operations. These glide_list columns hold comma-separated sys_ids; ACLs, not the columns, enforce them, so a query run as an admin still returns restricted rows.",
+    "Scores: priority (task, 1 Critical to 5 Planning) orders the work; severity (1 High, 2 Medium, 3 Low), risk (1 Very High to 5 None) and business_criticality (label Business impact; 1 Critical, 2 High, 3 Non-critical) are set by severity calculators and calculator groups (sn_si_severity_calculator, sn_si_calculator); risk_score (0-100) is a separate rank recalculated when priority, business impact, affected users, services or vulnerable items change, unless risk_score_override is true. Colour bands in lists: 0-49 green, 50-79 orange, 80-100 red (properties sn_si.risk.score.*).",
+    "Security incidents arrive from many channels: analysts on the form or SIR Workspace, the Security Incident catalog (is_catalog, templates in sn_si_incident_template), conversion of a security request (sn_si_request), SIEM/EDR/monitoring integrations through the import table sn_si_incident_import and its transform map (integration_source, alert_sensor, alert_rule, incident_detection_date record the source), and user-reported phishing (phish_email points at the sn_si_phishing_email row).",
+    "vulnerability references sn_vul_entry, the Vulnerability Response library entry (for example a CVE); vulnerable items and vulnerability groups appear as related lists only when Vulnerability Response is installed.",
+    "Number prefix is SIR (for example SIR0010001; inferred from common usage, sys_number was not exported).",
+    "Instance check: plugin: Not on a base instance; created by the Security Incident Response plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_si_task",
+      "via": "sn_si_task.parent -> sn_si_incident",
+      "why": "Response tasks of the incident"
+    },
+    {
+      "table": "task_ci",
+      "via": "task_ci.task -> sn_si_incident",
+      "why": "Affected configuration items"
+    },
+    {
+      "table": "task_cmdb_ci_service",
+      "via": "task_cmdb_ci_service.task -> sn_si_incident",
+      "why": "Affected (impacted) services"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "sn_si_incident.cmdb_ci -> cmdb_ci",
+      "why": "Primary configuration item"
+    },
+    {
+      "table": "sn_si_m2m_task_affected_user",
+      "via": "sn_si_m2m_task_affected_user.task -> sn_si_incident",
+      "why": "Affected users (many)"
+    },
+    {
+      "table": "sn_si_unmatched_user",
+      "via": "sn_si_unmatched_user.security_incident -> sn_si_incident",
+      "why": "Affected users with no sys_user match"
+    },
+    {
+      "table": "sn_ti_m2m_task_observable",
+      "via": "sn_ti_m2m_task_observable.task -> sn_si_incident",
+      "why": "Observables (IoCs) of the incident"
+    },
+    {
+      "table": "sn_ti_m2m_task_sighting",
+      "via": "sn_ti_m2m_task_sighting.task -> sn_si_incident",
+      "why": "Sightings of observables"
+    },
+    {
+      "table": "sn_ti_stix2_m2m_incident_attack",
+      "via": "sn_ti_stix2_m2m_incident_attack.incident -> sn_si_incident",
+      "why": "MITRE ATT&CK attack patterns and tactics"
+    },
+    {
+      "table": "incident",
+      "via": "sn_si_incident.incident -> incident",
+      "why": "Single linked ITSM incident"
+    },
+    {
+      "table": "problem",
+      "via": "sn_si_incident.problem -> problem",
+      "why": "Single linked problem"
+    },
+    {
+      "table": "change_request",
+      "via": "sn_si_incident.change_request -> change_request",
+      "why": "Single linked change"
+    },
+    {
+      "table": "sn_si_m2m_related_incident",
+      "via": "sn_si_m2m_related_incident.security_incident -> sn_si_incident",
+      "why": "Further linked ITSM incidents (column incident)"
+    },
+    {
+      "table": "sn_si_m2m_related_problem",
+      "via": "sn_si_m2m_related_problem.security_incident -> sn_si_incident",
+      "why": "Further linked problems (column problem)"
+    },
+    {
+      "table": "sn_si_m2m_related_change_request",
+      "via": "sn_si_m2m_related_change_request.security_incident -> sn_si_incident",
+      "why": "Further linked changes (column change_request)"
+    },
+    {
+      "table": "sn_si_incident",
+      "via": "sn_si_incident.parent_security_incident -> sn_si_incident",
+      "why": "Parent and child security incidents"
+    },
+    {
+      "table": "sn_si_phishing_email",
+      "via": "sn_si_incident.phish_email -> sn_si_phishing_email; sn_si_phishing_email.security_incident -> sn_si_incident",
+      "why": "Reported phishing email(s)"
+    },
+    {
+      "table": "sn_vul_entry",
+      "via": "sn_si_incident.vulnerability -> sn_vul_entry",
+      "why": "Exploited vulnerability (Vulnerability Response)"
+    },
+    {
+      "table": "sn_si_m2m_incident_customerservice_case",
+      "via": "sn_si_m2m_incident_customerservice_case.sn_si_incident -> sn_si_incident",
+      "why": "Linked customer service cases"
+    },
+    {
+      "table": "sn_ti_m2m_case_task",
+      "via": "sn_ti_m2m_case_task.task -> sn_si_incident",
+      "why": "Security cases the incident was added to"
+    },
+    {
+      "table": "sn_si_audit_log",
+      "via": "sn_si_audit_log.task -> sn_si_incident",
+      "why": "Enrichment and user-action audit log"
+    },
+    {
+      "table": "sn_si_alert_sensor",
+      "via": "sn_si_incident.alert_sensor -> sn_si_alert_sensor",
+      "why": "Security tool the alert came from"
+    }
+  ],
+  "columns": [
+    {
+      "name": "affected_user",
+      "label": "Affected user",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The main user affected by the incident. Further affected users are rows in sn_si_m2m_task_affected_user.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "alert_rule",
+      "label": "Alert Rule",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the rule in the source security tool (SIEM, EDR) that fired and produced the incident. Free text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "alert_sensor",
+      "label": "Alert Sensor",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_si_alert_sensor",
+      "description": "The security product or sensor the alert came from (sn_si_alert_sensor, for example an EDR or SIEM name).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "allowed_groups",
+      "label": "Allowed groups",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups whose members may open the incident while enforce_restriction is true. Only groups of type security incident can be picked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "allowed_members",
+      "label": "Allowed members",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Users who may open the incident while enforce_restriction is true. Only users who already hold an sn_si role can be picked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "attack_vector",
+      "label": "Attack Vector",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_si_attack_vector",
+      "description": "How the attack got in: a list of sn_si_attack_vector entries (comma-separated sys_ids).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "automation_activity",
+      "label": "Automation activity",
+      "type": "journal",
+      "choice": false,
+      "reference": null,
+      "description": "Journal where automated steps (flows, integrations, playbooks) log what they did on the incident (inferred from the label).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "business_criticality",
+      "label": "Business impact",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Business impact (label): 1 Critical, 2 High, 3 Non-critical (default). Recalculated from priority and risk when those change.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Non-critical"
+        }
+      ]
+    },
+    {
+      "name": "change_request",
+      "label": "Change request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "One change request linked to the incident, for example created with Create Change (inferred). More changes can be linked through sn_si_m2m_related_change_request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "close_code",
+      "label": "Close code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Why the incident was closed: 100 Investigation completed, 101 Threat mitigated, 102 Patched vulnerability, 2 False positive, 1 Invalid vulnerability, -100 Not resolved. Stored as a string.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "100",
+          "label": "Investigation completed"
+        },
+        {
+          "value": "101",
+          "label": "Threat mitigated"
+        },
+        {
+          "value": "102",
+          "label": "Patched vulnerability"
+        },
+        {
+          "value": "1",
+          "label": "Invalid vulnerability"
+        },
+        {
+          "value": "-100",
+          "label": "Not resolved"
+        },
+        {
+          "value": "2",
+          "label": "False positive"
+        }
+      ]
+    },
+    {
+      "name": "confidence_score",
+      "label": "Confidence score",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only decimal confidence of an automated (machine learning or AI) assessment of the incident (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "department",
+      "label": "Business Unit",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmn_department",
+      "description": "Business units (cmn_department) affected by the incident; a list of sys_ids.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "dest_ip",
+      "label": "Destination IP",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Destination IP address taken from the alert. Free text, not an observable record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 5000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "enforce_restriction",
+      "label": "Enforce restriction",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "When true, only sn_si.admin and the allowed members and groups can see the incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "external_risk_score",
+      "label": "External risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Risk score supplied by an external security tool, kept beside the internal risk_score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "external_url",
+      "label": "External URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the alert or case in the source tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "functional_impact",
+      "label": "Functional Impact",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Functional impact: high, medium or low. Not on the base form.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "incident",
+      "label": "Incident",
+      "type": "reference",
+      "choice": false,
+      "reference": "incident",
+      "description": "One ITSM incident linked to the security incident, for example created with Create Incident (inferred). More incidents can be linked through sn_si_m2m_related_incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "incident_detection_date",
+      "label": "Incident Detection Date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the source tool detected the incident, mapped in by integrations. Can be earlier than opened_at.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "information_impact",
+      "label": "Information Impact",
+      "type": "glide_list",
+      "choice": true,
+      "reference": null,
+      "description": "Kinds of data impact: privacy_breach, proprietary_breach, integrity_loss (multi-select, stored comma-separated). Not on the base form.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "privacy_breach",
+          "label": "Privacy Breach"
+        },
+        {
+          "value": "proprietary_breach",
+          "label": "Proprietary Breach"
+        },
+        {
+          "value": "integrity_loss",
+          "label": "Integrity Loss"
+        }
+      ]
+    },
+    {
+      "name": "integration_source",
+      "label": "Integration Source",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_sec_core_integration_item",
+      "description": "Security integrations (sn_sec_core_integration_item) that created or fed the incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "last_updated_from_src",
+      "label": "Last Updated From Source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Read-only: which channel made the last update (sir_classic, sir_newui, sir_workspace or automation).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "sir_classic",
+          "label": "SIR Classic UI"
+        },
+        {
+          "value": "sir_newui",
+          "label": "SIR New UI"
+        },
+        {
+          "value": "sir_workspace",
+          "label": "SIR Workspace"
+        },
+        {
+          "value": "automation",
+          "label": "Automation"
+        }
+      ]
+    },
+    {
+      "name": "malware_hash",
+      "label": "Malware hash",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "File hash from the alert. Free text, not an observable record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 5000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "malware_url",
+      "label": "Malware URL",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Malicious URL from the alert. Free text, not an observable record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 5000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "mitre_data_source",
+      "label": "MITRE ATT&CK Data Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only text summary of the MITRE ATT&CK data sources mapped to the incident (inferred: rolled up from the linked attack patterns).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "mitre_group",
+      "label": "MITRE ATT&CK Adversary Group",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only text summary of the MITRE ATT&CK adversary groups mapped to the incident (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "mitre_malware",
+      "label": "MITRE ATT&CK Procedure (Malware)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only text summary of MITRE ATT&CK malware procedures mapped to the incident (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "mitre_platform",
+      "label": "Platforms(MITRE)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only text summary of the MITRE ATT&CK platforms involved (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 5000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "mitre_tactic",
+      "label": "MITRE ATT&CK Tactic",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only text summary of the MITRE ATT&CK tactics mapped to the incident (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "mitre_technique",
+      "label": "MITRE ATT&CK Technique",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only text summary of the MITRE ATT&CK techniques mapped to the incident (inferred). The structured links are in sn_ti_stix2_m2m_incident_attack.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "mitre_tool",
+      "label": "MITRE ATT&CK Procedure (Tool)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only text summary of MITRE ATT&CK tool procedures mapped to the incident (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "new_pir_respondents",
+      "label": "New respondents",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "System-maintained list of users newly added to the post-incident review assessment, so only they get the new request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "other_ioc",
+      "label": "Other IoC",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Any other indicator from the alert, as free text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 5000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "parent_security_incident",
+      "label": "Parent security incident",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_si_incident",
+      "description": "The main security incident this one is grouped under (child to parent). Use task.parent instead for a parent outside SIR, such as a major incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "phish_email",
+      "label": "Phish Email",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_si_phishing_email",
+      "description": "Read-only: the phishing email record (sn_si_phishing_email) this incident was created from by user-reported phishing.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "pia",
+      "label": "Post-incident analysis",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Post-incident analysis text (HTML), for example one generated with the AI assistant (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "pir",
+      "label": "Post incident report",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Read-only post-incident review report (HTML) generated at closure from the review data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 16834,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "pir_respondents",
+      "label": "Request assessments",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Users asked to fill in the post-incident review assessment (label Request assessments).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "prediction",
+      "label": "Machine learning Prediction",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Read-only machine learning prediction stored on the incident (inferred: for example a suggested category or verdict).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "problem",
+      "label": "Problem",
+      "type": "reference",
+      "choice": false,
+      "reference": "problem",
+      "description": "One problem linked to the security incident, for example created with Create Problem (inferred). More problems can be linked through sn_si_m2m_related_problem.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "recoverability",
+      "label": "Recoverability",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How hard recovery is: regular, supplemented, extended or not_recoverable. Not on the base form.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "regular",
+          "label": "Regular"
+        },
+        {
+          "value": "supplemented",
+          "label": "Supplemented"
+        },
+        {
+          "value": "extended",
+          "label": "Extended"
+        },
+        {
+          "value": "not_recoverable",
+          "label": "Not Recoverable"
+        }
+      ]
+    },
+    {
+      "name": "referrer_url",
+      "label": "Referrer URL",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Referrer URL from the alert (web traffic). Free text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 5000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "risk",
+      "label": "Risk",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Risk if not dealt with: 1 Very High, 2 High, 3 Moderate (default), 4 Low, 5 None. Set by the severity calculators or by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Very High"
+        },
+        {
+          "value": "2",
+          "label": "High"
+        },
+        {
+          "value": "3",
+          "label": "Moderate"
+        },
+        {
+          "value": "4",
+          "label": "Low"
+        },
+        {
+          "value": "5",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "name": "risk_change",
+      "label": "Risk change",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the risk score last went up or down (up, down; default down).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "up",
+          "label": "Up"
+        },
+        {
+          "value": "down",
+          "label": "Down"
+        }
+      ]
+    },
+    {
+      "name": "risk_score",
+      "label": "Risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Calculated 0-100 rank for ordering work, from priority, category, threat lookup results, affected users and services and vulnerable items. Recalculated on save unless risk_score_override is true.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "risk_score_override",
+      "label": "Override risk score",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "When true the risk score is kept as entered and not recalculated. Set automatically when someone types a risk score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "security_incident_self",
+      "label": "Security incident self",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_si_incident",
+      "description": "Internal reference of the incident to itself, used by the assessment trigger. Ignore in queries.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "security_tags",
+      "label": "Security tags",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_sec_cmn_security_tag",
+      "description": "Read-only list of security tags (sn_sec_cmn_security_tag) applied to the incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "severity",
+      "label": "Severity",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Severity: 1 High, 2 Medium (default), 3 Low. Set by the severity calculators or by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - High"
+        },
+        {
+          "value": "2",
+          "label": "2 - Medium"
+        },
+        {
+          "value": "3",
+          "label": "3 - Low"
+        }
+      ]
+    },
+    {
+      "name": "source_ip",
+      "label": "Source IP",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Source IP address taken from the alert. Free text, not an observable record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 5000,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "special_access_read",
+      "label": "Read access",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Read access (label): users outside Security Operations who may read the incident and add work notes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "special_access_write",
+      "label": "Privileged access",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Privileged access (label): users outside Security Operations who may see and edit the incident and its related data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "vulnerability",
+      "label": "Vulnerability",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_entry",
+      "description": "The vulnerability library entry (sn_vul_entry, for example a CVE) exploited in the incident. Needs Vulnerability Response for useful data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    }
+  ],
+  "plugin": "Security Incident Response"
+}

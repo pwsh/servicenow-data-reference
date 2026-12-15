@@ -44,6 +44,7 @@ sources:
 | `order` | Order | integer |  | instance |  |
 | `process_step` | Process step | reference | `process_step` | instance |  |
 | `state_binding` | State binding | reference | `state_binding` | instance |  |
+| `sn_grc_appr_approval` | GRC approval level | reference | `sn_grc_appr_approval` | instance, plugin: [GRC: Approver Configurator](../plugins/business-impact-analysis.md) | Approval level row of GRC: Approver Configurator (sn_grc_appr_approval, or a child such as sn_bia_approval for a BIA) that produced this approver record; read-only. Groups the approvals of a GRC or BCM document by level. Empty for other approvals. |
 
 ## Inherited columns available on `sysapproval_approver`
 
@@ -96,6 +97,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `group` | `sysapproval_group` | `group.number` |
 | `process_step` | `process_step` | `process_step.?` |
 | `state_binding` | `state_binding` | `state_binding.?` |
+| `sn_grc_appr_approval` | `sn_grc_appr_approval` | `sn_grc_appr_approval.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths

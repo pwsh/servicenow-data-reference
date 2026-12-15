@@ -1,0 +1,377 @@
+{
+  "table": "sm_order",
+  "label": "Service Order",
+  "extends": "task",
+  "group": "task",
+  "source": "instance",
+  "description": "A service order: requested work that is qualified, approved, assigned and done through one or more service order tasks. Base class from Service Management Core for the Service Management apps and for Security Incident Response, whose sn_si_incident extends it.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_ServiceManagement.html",
+    "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestStates.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Service Management Core plugin.",
+    "Subclasses in this reference: sn_si_incident (Security Incident). Field service and facilities orders extend it on instances with those apps.",
+    "State choices on sm_order (1 Draft, 10 Ready, 11 Awaiting Approval, 13 Approved, 15 Awaiting Qualification, 16 Assigned, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled) are not the security incident states: sn_si_incident defines its own (10 Draft, 16 Analysis, 18 Contain, 19 Eradicate, 20 Recover, 100 Review, 3 Closed, 7 Cancelled). Always read choices for the concrete class.",
+    "Columns inherited by security incidents from here: caller and opened_for (requester), category and subcategory (SIR defines its own choices on sn_si_incident), substate, is_catalog, template, initiated_from, spam and the SLA suspension columns."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "asset",
+      "label": "Asset",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_asset",
+      "description": "Asset (alm_asset) the work is about, for example the machine to be repaired.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "assigned_vendor",
+      "label": "Assigned vendor",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Outside vendor (core_company) that has been given the work.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "billable",
+      "label": "Billable",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the work is billable.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "caller",
+      "label": "Caller",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The person who asked for the work. A sys_user reference.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Free-text category (up to 100 characters); request_category is the structured value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "estimated_end",
+      "label": "Estimated end",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Estimated end time, calculated from the start and the estimated duration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "expected_end",
+      "label": "Expected end",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time by which the order is expected to be finished, as entered or promised.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "has_appointment",
+      "label": "Has appointment",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when an appointment has been booked for this record. Added by Appointment Booking.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Appointment Booking"
+    },
+    {
+      "name": "initiated_from",
+      "label": "Initiated from",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "The task record (for example an incident or request) that led to this record being created.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "is_catalog",
+      "label": "Is catalog",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the order came from a service catalog request (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "opened_for",
+      "label": "Opened for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The person the work is being done for. A sys_user reference.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "previous_agent",
+      "label": "Previous agent",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The agent who held the work before it was reassigned. Kept by the system on reassignment (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "qualification_group",
+      "label": "Qualification group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that qualifies the order, adding the technical detail before dispatch.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "request_category",
+      "label": "Category",
+      "type": "reference",
+      "choice": true,
+      "reference": "sm_category",
+      "description": "Structured category (sm_category) of the order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "request_type",
+      "label": "Request type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Corrective (fix something broken) or preventative (planned upkeep).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core",
+      "choices": [
+        {
+          "value": "preventative",
+          "label": "Preventative"
+        },
+        {
+          "value": "corrective",
+          "label": "Corrective"
+        }
+      ]
+    },
+    {
+      "name": "requested_due_by",
+      "label": "Requested due by",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date the requester wants the work finished by.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "secure_notes",
+      "label": "Secure notes",
+      "type": "glide_encrypted",
+      "choice": false,
+      "reference": null,
+      "description": "Encrypted notes, readable only by users with access to the encryption context. Use for sensitive details such as access codes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "sla_suspended",
+      "label": "Suspended",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the order's SLA clock is paused.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "sla_suspended_for",
+      "label": "Suspended for",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the party the SLA was paused for (inferred from the label).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "sla_suspended_on",
+      "label": "Suspended on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time the SLA clock was paused.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "sla_suspended_reason",
+      "label": "Suspended reason",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Why the SLA clock is paused: company, group, user or other.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core",
+      "choices": [
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "spam",
+      "label": "Spam",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks an order created by mistake or abuse, such as a bad inbound email (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "subcategory",
+      "label": "Subcategory",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Free-text subcategory (up to 100 characters).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "substate",
+      "label": "Substate",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Finer-grained status shown beside State, as an integer. Meaning is configured per application (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "task_created",
+      "label": "Task created",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once the order's tasks have been generated, so they are not created twice (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "The service model (cmdb_model) this record was created from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "template_workflow_invoked",
+      "label": "Template Workflow Invoked",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once the workflow of the service model has been started for this order (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    },
+    {
+      "name": "vendor_reference",
+      "label": "Vendor reference",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "The vendor's own reference number for the work.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Management Core"
+    }
+  ],
+  "plugin": "Service Management Core"
+}

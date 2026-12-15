@@ -1328,6 +1328,31 @@
    ]
   },
   {
+   "name": "business_criticality",
+   "label": "Business impact",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Non-critical"
+    }
+   ],
+   "defined_on": "sys_user",
+   "confidence": "instance",
+   "plugin": "Security Support Common",
+   "description": "How critical the user is to the business, as a choice value; Security Operations apps use it (use in risk scoring inferred)."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

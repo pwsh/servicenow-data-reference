@@ -73,6 +73,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `encryption_context` | `sys_encryption_context` | `encryption_context.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
+## Incoming references (tables that point at `sys_attachment` or its parents)
+
+| From table | Column | Points at |
+|---|---|---|
+| `sn_doc_task` | `pdf_document` | `sys_attachment` |
+
 ## Related tables and join paths
 
 - `task` — via sys_attachment.table_sys_id = task.sys_id. Owning record

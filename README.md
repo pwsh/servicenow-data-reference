@@ -47,6 +47,9 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 | A problem with its incidents, fixing changes, tasks, CIs, known error | [queries/16](queries/16-problem-with-incidents-changes-cis.md) | [concepts/problem-management.md](concepts/problem-management.md) |
 | Problems and known errors affecting a CI (direct or via incidents) | [queries/17](queries/17-ci-to-problems-and-known-errors.md) | [tables/problem.md](tables/problem.md) |
 | Root cause chain: incident → problem → change; changes that caused incidents | [queries/18](queries/18-incident-problem-change-chain.md) | [concepts/problem-management.md](concepts/problem-management.md) |
+| Open vulnerabilities on CIs, with owner, support group and remediation task | [queries/19](queries/19-vulnerable-items-with-ci-ownership.md) | [plugins/vulnerability-response.md](plugins/vulnerability-response.md) |
+| Security incidents with affected CIs, users and observables | [queries/20](queries/20-security-incidents-with-cis-and-observables.md) | [plugins/security-incident-response.md](plugins/security-incident-response.md) |
+| RTO, RPO and recovery tier of business applications and processes | [queries/21](queries/21-business-impact-analysis-rto-rpo.md) | [plugins/business-impact-analysis.md](plugins/business-impact-analysis.md) |
 | State, priority, number prefixes of task tables | [concepts/task-model.md](concepts/task-model.md) | `tables/incident.md`, `tables/change_request.md` |
 | Which columns exist and whether to trust them | `schema/<table>.json` (`confidence`) | [concepts/dictionary-and-metadata-tables.md](concepts/dictionary-and-metadata-tables.md) |
 
@@ -115,10 +118,10 @@ The export only reads curated tables, their ancestors and subclasses. A plugin's
 
 ```bash
 python -I tools/export_instance.py --catalog --out sources/instance-sir
-python -I tools/export_instance.py --languages en,de --subclasses --counts --prefix sn_si_ --out sources/instance-sir-app
+python -I tools/export_instance.py --languages en,de --subclasses --counts --prefix sn_vul_,sn_sec_,sn_si_,sn_ti_,sn_bia_,sn_bcm_,sn_grc_,sn_doc_ --out sources/instance-apps
 ```
 
-`tools/plugin_inventory.py` compares the per-install exports in order and writes `sources/plugins/inventory.json` (what each install added). Plugin descriptions live in `sources/plugins/<slug>.json` ([format](tools/PLUGIN_FORMAT.md)); `tools/build.py` renders them to `plugins/`.
+`tools/plugin_inventory.py` compares the per-install exports in order and writes `sources/plugins/inventory.json` (what each install added). A `--prefix` export is not compared with the previous snapshot; its tables are listed by owning package under `app_tables` and rendered to `plugins/<slug>-catalog.md`. Plugin descriptions live in `sources/plugins/<slug>.json` ([format](tools/PLUGIN_FORMAT.md)); `tools/build.py` renders them to `plugins/`.
 
 For a new release, branch off, set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-run the fetch, and diff `sources/raw/`.
 

@@ -17,12 +17,13 @@
   {
    "name": "index",
    "label": "Index",
-   "type": "integer",
+   "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_lb_a10_partition",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "CMDB CI Class Models",
    "name_basis": "docs",
    "description": "Partition id assigned by the admin.",
    "sources": [
@@ -31,13 +32,14 @@
   },
   {
    "name": "max_aflex",
-   "label": "Max aFleX",
-   "type": "integer",
+   "label": "Max Aflex",
+   "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_lb_a10_partition",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "CMDB CI Class Models",
    "name_basis": "docs",
    "description": "Maximum aFleX scripts in the partition.",
    "sources": [
@@ -46,13 +48,14 @@
   },
   {
    "name": "admin_count",
-   "label": "Admin count",
-   "type": "integer",
+   "label": "Admin Count",
+   "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_lb_a10_partition",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "CMDB CI Class Models",
    "name_basis": "docs",
    "description": "Admins assigned to the partition.",
    "sources": [
@@ -62,12 +65,13 @@
   {
    "name": "l3v",
    "label": "L3V",
-   "type": "boolean",
+   "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_lb_a10_partition",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "CMDB CI Class Models",
    "name_basis": "docs",
    "description": "Whether Layer 2/3 virtualization is enabled.",
    "sources": [
@@ -754,6 +758,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1388,6 +1402,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

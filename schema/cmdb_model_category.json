@@ -198,6 +198,17 @@
    "confidence": "instance"
   },
   {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_model_category",
+   "confidence": "instance",
+   "plugin": "Expanded Model and Asset Classes",
+   "description": "Free-text description of the model category."
+  },
+  {
    "name": "sys_name",
    "label": "Display name",
    "type": "string",

@@ -22,7 +22,7 @@ sources:
 - Display field: `name` (reference fields pointing here show this value) — documented
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `cmdb_ci_app_server`, `cmdb_ci_app_server_jboss`, `cmdb_ci_app_server_tomcat`, `cmdb_ci_app_server_weblogic`, `cmdb_ci_app_server_websphere`, `cmdb_ci_db_instance`, `cmdb_ci_db_mssql_instance`, `cmdb_ci_db_mysql_instance`, `cmdb_ci_db_ora_instance`, `cmdb_ci_db_postgresql_instance`, `cmdb_ci_infra_service`, `cmdb_ci_web_server`, `cmdb_ci_apache_web_server`, `cmdb_ci_lb_appl`, `cmdb_ci_lb_haproxy`, `cmdb_ci_lb_modjk`, `cmdb_ci_lb_modproxy`, `cmdb_ci_lb_nginx`, `cmdb_ci_vcenter`
+- Subclasses (in this reference): `cmdb_ci_app_server`, `cmdb_ci_app_server_jboss`, `cmdb_ci_app_server_tomcat`, `cmdb_ci_app_server_weblogic`, `cmdb_ci_app_server_websphere`, `cmdb_ci_db_instance`, `cmdb_ci_db_mssql_instance`, `cmdb_ci_db_mysql_instance`, `cmdb_ci_db_ora_instance`, `cmdb_ci_db_postgresql_instance`, `cmdb_ci_rubrik_db_ora_rac`, `cmdb_ci_infra_service`, `cmdb_ci_web_server`, `cmdb_ci_apache_web_server`, `cmdb_ci_lb_appl`, `cmdb_ci_lb_haproxy`, `cmdb_ci_lb_modjk`, `cmdb_ci_lb_modproxy`, `cmdb_ci_lb_nginx`, `cmdb_ci_vcenter`
 
 ## Columns defined on `cmdb_ci_appl`
 
@@ -123,6 +123,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
 | `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
 | `product_instance_id` | string |  | `cmdb_ci` |
+| `cmdb_ot_entity` | reference | `cmdb_ot_entity` | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -163,6 +164,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
+| `cmdb_ot_entity` | `cmdb_ot_entity` | `cmdb_ot_entity.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_appl` or its parents)
@@ -171,6 +173,8 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
+| `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
 | `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
@@ -183,6 +187,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

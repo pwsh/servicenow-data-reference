@@ -26,6 +26,7 @@ cmdb  (Base Configuration Item)
         cmdb_ci_db_mysql_instance  (MySQL Instance)
         cmdb_ci_db_ora_instance  (Oracle Instance)
         cmdb_ci_db_postgresql_instance  (PostgreSQL Instance)
+        cmdb_ci_rubrik_db_ora_rac  (Rubrik Oracle RAC)
       cmdb_ci_infra_service  (Infrastructure Service)
         cmdb_ci_web_server  (Web Server)
           cmdb_ci_apache_web_server  (Apache Web Server)
@@ -77,6 +78,7 @@ cmdb  (Base Configuration Item)
     cmdb_ci_lb_service  (Load Balancer Service)
     cmdb_ci_lb_vlan  (Load Balancer VLAN)
     cmdb_ci_network_adapter  (Network Adapter)
+    cmdb_ci_rubrik_sla_domain  (Rubrik SLA Domain)
     cmdb_ci_service  (Service)
       cmdb_ci_service_auto  (Service Instance)
         cmdb_ci_query_based_service  (Dynamic CI Group)
@@ -108,6 +110,18 @@ cmn_location  (Location)
 core_company  (Company)
 kb_knowledge  (Knowledge)
   kb_template_known_error_article  (Known Error article)
+sn_bia_dependency  (Dependency)
+sn_bia_result  (Result)
+sn_si_m2m_task_affected_user  (Task Affected User)
+sn_ti_m2m_task_observable  (Task Observable)
+sn_ti_observable  (Observable)
+sn_vul_detection  (Vulnerable Item Detection)
+sn_vul_entry  (Vulnerability Entry)
+  sn_vul_nvd_entry  (National Vulnerability Database Entry)
+  sn_vul_third_party_entry  (Third-Party Vulnerability Entry)
+sn_vul_m2m_vul_group_item  (Remediation Task Item)
+sn_vul_solution  (Vulnerability Solution)
+sn_vul_vulnerable_item  (Vulnerable Item)
 svc_ci_assoc  (Service Configuration Item Association)
 sys_attachment  (Attachment)
 sys_audit  (Sys Audit)
@@ -120,6 +134,9 @@ sys_metadata  (Application File)
   contract_sla  (SLA Definition)
   sc_cat_item  (Catalog Item)
     sc_cat_item_guide  (Order guide)
+  sn_bcm_recovery_tier  (Recovery Tier)
+  sn_bcm_timeframe  (Recovery Timeframe)
+  sn_bia_template  (BIA template)
   sys_db_object  (Table)
   sys_dictionary  (Dictionary Entry)
   sys_documentation  (Field Label)
@@ -140,6 +157,13 @@ task  (Task)
   sc_req_item  (Requested Item)
   sc_request  (Request)
   sc_task  (Catalog Task)
+  sm_order  (Service Order)
+    sn_si_incident  (Security Incident)
+  sm_task  (Service Order Task)
+    sn_si_task  (Security Incident Response Task)
+  sn_bia_analysis  (Impact analysis)
+  sn_doc_task  (Document Task)
+  sn_vul_vulnerability  (Vulnerability)
   sysapproval_group  (Group approval)
 task_ci  (CIs Affected)
 task_cmdb_ci_business_app  (Impacted Business Applications)
@@ -164,6 +188,7 @@ graph TD
   cmdb_ci_db_instance --> cmdb_ci_db_mysql_instance
   cmdb_ci_db_instance --> cmdb_ci_db_ora_instance
   cmdb_ci_db_instance --> cmdb_ci_db_postgresql_instance
+  cmdb_ci_db_instance --> cmdb_ci_rubrik_db_ora_rac
   cmdb_ci_appl --> cmdb_ci_infra_service
   cmdb_ci_infra_service --> cmdb_ci_web_server
   cmdb_ci_web_server --> cmdb_ci_apache_web_server
@@ -215,6 +240,7 @@ graph TD
   cmdb_ci --> cmdb_ci_lb_service
   cmdb_ci --> cmdb_ci_lb_vlan
   cmdb_ci --> cmdb_ci_network_adapter
+  cmdb_ci --> cmdb_ci_rubrik_sla_domain
   cmdb_ci --> cmdb_ci_service
   cmdb_ci_service --> cmdb_ci_service_auto
   cmdb_ci_service_auto --> cmdb_ci_query_based_service
@@ -237,11 +263,16 @@ graph TD
   cmdb_model --> cmdb_application_product_model
   cmdb_model --> cmdb_software_product_model
   kb_knowledge --> kb_template_known_error_article
+  sn_vul_entry --> sn_vul_nvd_entry
+  sn_vul_entry --> sn_vul_third_party_entry
   sys_metadata --> cmdb_model_category
   sys_metadata --> cmdb_rel_type
   sys_metadata --> contract_sla
   sys_metadata --> sc_cat_item
   sc_cat_item --> sc_cat_item_guide
+  sys_metadata --> sn_bcm_recovery_tier
+  sys_metadata --> sn_bcm_timeframe
+  sys_metadata --> sn_bia_template
   sys_metadata --> sys_db_object
   sys_metadata --> sys_dictionary
   sys_metadata --> sys_documentation
@@ -255,5 +286,12 @@ graph TD
   task --> sc_req_item
   task --> sc_request
   task --> sc_task
+  task --> sm_order
+  sm_order --> sn_si_incident
+  task --> sm_task
+  sm_task --> sn_si_task
+  task --> sn_bia_analysis
+  task --> sn_doc_task
+  task --> sn_vul_vulnerability
   task --> sysapproval_group
 ```

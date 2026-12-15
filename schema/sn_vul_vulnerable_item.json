@@ -1,0 +1,1271 @@
+{
+ "table": "sn_vul_vulnerable_item",
+ "label": "Vulnerable Item",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True while the VI is open; false once it is Closed. Use it for open vs closed filters."
+  },
+  {
+   "name": "age_closed",
+   "label": "Age closed",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Age of the VI at the moment it was last closed; reset to zero if the VI reopens."
+  },
+  {
+   "name": "age_duration",
+   "label": "Age",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How long the VI has been open since it was last opened; zero while closed."
+  },
+  {
+   "name": "assigned_to",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Person who remediates this VI, normally a member of assignment_group."
+  },
+  {
+   "name": "assignment_group",
+   "label": "Assignment group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Group that owns remediation of this VI (usually an IT group chosen by an assignment rule, for example from the CI's support group). Not the CI's support_group itself."
+  },
+  {
+   "name": "assignment_rule",
+   "label": "Assignment rule",
+   "type": "reference",
+   "reference": "sn_sec_wf_assign_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Assignment rule (sn_sec_wf_assign_rule) that set assignment_group, when assignment_type is Rule."
+  },
+  {
+   "name": "assignment_type",
+   "label": "Assignment type",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Rule"
+    },
+    {
+     "value": "2",
+     "label": "Manual"
+    },
+    {
+     "value": "3",
+     "label": "Recommendation"
+    },
+    {
+     "value": "4",
+     "label": "Unassigned"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How assignment_group was set: 1 Rule, 2 Manual, 3 Recommendation (machine-learning suggestion), 4 Unassigned."
+  },
+  {
+   "name": "auto_exception_rule",
+   "label": "Auto exception rule",
+   "type": "reference",
+   "reference": "sn_sec_exception_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Exception rule (sn_sec_exception_rule) that deferred or excepted this VI automatically."
+  },
+  {
+   "name": "backup_state",
+   "label": "Backup state",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "New"
+    },
+    {
+     "value": "1",
+     "label": "Open"
+    },
+    {
+     "value": "2",
+     "label": "Under Investigation"
+    },
+    {
+     "value": "3",
+     "label": "Closed"
+    },
+    {
+     "value": "10",
+     "label": "Awaiting Implementation"
+    },
+    {
+     "value": "11",
+     "label": "In Review"
+    },
+    {
+     "value": "12",
+     "label": "Deferred"
+    },
+    {
+     "value": "101",
+     "label": "Resolved"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Saved earlier state value, kept so the app can restore it (for example when a deferral ends). Internal; same values as state plus 0 New."
+  },
+  {
+   "name": "backup_substate",
+   "label": "Backup substate",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Saved earlier substate value that goes with backup_state. Internal."
+  },
+  {
+   "name": "business_criticality",
+   "label": "Business impact",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Non-critical"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Business impact of the VI: 1 Critical, 2 High, 3 Non-critical (default). An input to the risk score; most likely derived from the CI or its services."
+  },
+  {
+   "name": "change_approval",
+   "label": "Change approval",
+   "type": "reference",
+   "reference": "sn_sec_exception_change_approval",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Pending or past exception request (deferral, false positive, risk acceptance) for this VI and its approval trail (sn_sec_exception_change_approval)."
+  },
+  {
+   "name": "close_notes",
+   "label": "Close notes",
+   "type": "multi_two_lines",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Free text written when the VI is closed."
+  },
+  {
+   "name": "closed_at",
+   "label": "Closed",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the VI was closed."
+  },
+  {
+   "name": "closed_by",
+   "label": "Closed by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "User who closed the VI (often the VR system user when a scan closes it)."
+  },
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CMDB configuration item the vulnerability was found on, after the scanner host was matched by CI lookup rules or IRE. The key for joins to cmdb_ci (owner, support group, class)."
+  },
+  {
+   "name": "comments",
+   "label": "Additional comments",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Additional comments journal (customer-visible notes); stored in sys_journal_field."
+  },
+  {
+   "name": "defer_count",
+   "label": "Deferral count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many times the VI has been deferred; filled by a daily job."
+  },
+  {
+   "name": "defer_extend_count",
+   "label": "Extension count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many times a deferral on this VI was extended."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Longer description, usually taken from the vulnerability."
+  },
+  {
+   "name": "dns",
+   "label": "DNS name",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "DNS name of the host as the scanner reported it; used to look up a CI when the source sends none."
+  },
+  {
+   "name": "effort",
+   "label": "Remediation effort",
+   "type": "reference",
+   "reference": "sn_vul_remediation_effort",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Remediation effort (sn_vul_remediation_effort) that includes this VI."
+  },
+  {
+   "name": "external_id",
+   "label": "External ID",
+   "type": "string",
+   "max_length": 128,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Identifier of this finding in the source system (most likely the scanner's own key)."
+  },
+  {
+   "name": "field_change_history",
+   "label": "Field change history",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Text record of the last tracked field change: field name with old and new value. Internal bookkeeping."
+  },
+  {
+   "name": "field_change_time",
+   "label": "Field change time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the change in field_change_history happened."
+  },
+  {
+   "name": "first_found",
+   "label": "First found",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the source first detected this vulnerability on the CI (date only; see first_found_dt_tm)."
+  },
+  {
+   "name": "first_found_dt_tm",
+   "label": "First found",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the source first detected this vulnerability on the CI."
+  },
+  {
+   "name": "has_impacted_services",
+   "label": "Has impacted services",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "pending",
+     "label": "Pending"
+    },
+    {
+     "value": "true",
+     "label": "Has services"
+    },
+    {
+     "value": "false",
+     "label": "Does not have services"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether impacted business services were calculated for this VI: pending, true (has services), false (none)."
+  },
+  {
+   "name": "ignore_date",
+   "label": "Deferral date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the VI was deferred."
+  },
+  {
+   "name": "ignore_expiration",
+   "label": "Until",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the deferral ends (date only; see ignore_expiration_dt_tm)."
+  },
+  {
+   "name": "ignore_expiration_dt_tm",
+   "label": "Until",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the deferral ends; the VI returns to its earlier state afterwards."
+  },
+  {
+   "name": "ignore_expiration_for_risk_reduction",
+   "label": "Until date for Risk change",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date until which a risk reduction from compensating controls applies (date only)."
+  },
+  {
+   "name": "ignore_expiration_for_risk_reduction_dt_tm",
+   "label": "Until date for Risk change",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time until which a risk reduction from compensating controls applies; shown only when original_risk_score is set."
+  },
+  {
+   "name": "ignore_reason",
+   "label": "Deferral notes",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Justification entered when the VI was deferred."
+  },
+  {
+   "name": "ignored_by",
+   "label": "Deferred by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "User who deferred the VI."
+  },
+  {
+   "name": "in_effort",
+   "label": "In remediation effort",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "yes / no: whether the VI belongs to a remediation effort."
+  },
+  {
+   "name": "installation",
+   "label": "Installation",
+   "type": "reference",
+   "reference": "cmdb_sam_sw_install",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Software installation record (cmdb_sam_sw_install) that makes the CI vulnerable, for VIs created from software matching."
+  },
+  {
+   "name": "integration",
+   "label": "Integration",
+   "type": "reference",
+   "reference": "sn_sec_int_integration",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Third-party integration definition (sn_sec_int_integration, for example a Qualys, Tenable or Rapid7 connector) that produced the VI."
+  },
+  {
+   "name": "integration_fw_run",
+   "label": "Integration fw run",
+   "type": "reference",
+   "reference": "sn_vul_int_fw_integration_run",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Run of the newer Vulnerability Response Integration Framework that last wrote this VI."
+  },
+  {
+   "name": "integration_instance",
+   "label": "Integration instance",
+   "type": "reference",
+   "reference": "sn_sec_int_impl",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Configured instance of the integration (sn_sec_int_impl) that produced the VI."
+  },
+  {
+   "name": "integration_run",
+   "label": "Integration run",
+   "type": "reference",
+   "reference": "sn_vul_integration_run",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Classic integration run (sn_vul_integration_run) that last wrote this VI."
+  },
+  {
+   "name": "ip_address",
+   "label": "IP address",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "IP address of the host as reported by the scanner (plain string); used for CI lookup when no CI is sent."
+  },
+  {
+   "name": "is_in_group",
+   "label": "In remediation task",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True when the VI belongs to an active remediation task (sn_vul_vulnerability) through sn_vul_m2m_vul_group_item."
+  },
+  {
+   "name": "last_found",
+   "label": "Last found",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the source last detected this vulnerability (date only; see last_found_dt_tm)."
+  },
+  {
+   "name": "last_found_dt_tm",
+   "label": "Last found",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the source last detected this vulnerability."
+  },
+  {
+   "name": "last_opened",
+   "label": "Last opened",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the VI was last opened or reopened (date only)."
+  },
+  {
+   "name": "last_opened_dt_tm",
+   "label": "Last opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the VI was last opened or reopened; the age is counted from here."
+  },
+  {
+   "name": "last_state_changed_on",
+   "label": "State updated on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time state last changed."
+  },
+  {
+   "name": "last_updated_by_source",
+   "label": "Last updated by source",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Deprecated: last update time from the source."
+  },
+  {
+   "name": "managed_by_vul",
+   "label": "Updated by group",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True when the VI's state was last set by its remediation task rather than on the VI itself."
+  },
+  {
+   "name": "netbios",
+   "label": "NetBIOS name",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "NetBIOS name of the host as the scanner reported it; used for CI lookup when no CI is sent."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "VI number, the display value (docs call these VITs)."
+  },
+  {
+   "name": "opened_at",
+   "label": "Opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the VI record was opened."
+  },
+  {
+   "name": "opened_by",
+   "label": "Opened by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "User who created the VI (for imports, the integration's run-as user)."
+  },
+  {
+   "name": "original_risk_score",
+   "label": "Original risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Risk score before compensating controls lowered it; empty when no risk reduction applies."
+  },
+  {
+   "name": "port",
+   "label": "Port",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Port the vulnerability was found on, from the first or last open detection."
+  },
+  {
+   "name": "preferred_solution",
+   "label": "Preferred solution",
+   "type": "reference",
+   "reference": "sn_vul_solution",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Best available solution (sn_vul_solution), the one highest in the supersedence chain. Manual edits stay on the VI and are not overwritten by later imports."
+  },
+  {
+   "name": "priority",
+   "label": "Priority",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Moderate"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - Planning"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Priority 1 Critical to 5 Planning, on the task-style scale."
+  },
+  {
+   "name": "protocol",
+   "label": "Protocol",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Network protocol of the detection (for example tcp)."
+  },
+  {
+   "name": "remediation_commitment_dt_tm",
+   "label": "Remediation Commitment Date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the remediation owner committed to fix the VI by."
+  },
+  {
+   "name": "remediation_plan",
+   "label": " Remediation Plan",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Text describing how the owner plans to remediate."
+  },
+  {
+   "name": "reopened",
+   "label": "Reopened",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True if the VI was reopened after being closed."
+  },
+  {
+   "name": "reopened_count",
+   "label": "Reopened Count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many times the VI went from Closed back to active."
+  },
+  {
+   "name": "resolution_date",
+   "label": "Resolution date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the VI was resolved (date only)."
+  },
+  {
+   "name": "resolution_dt_tm",
+   "label": "Resolution date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the VI was resolved."
+  },
+  {
+   "name": "resolution_reason",
+   "label": "Resolution notes",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Resolution notes entered when the VI was resolved."
+  },
+  {
+   "name": "resolved_by",
+   "label": "Resolved by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "User who resolved the VI."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Medium"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - None"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Risk bucket from risk_score: 1 Critical, 2 High, 3 Medium, 4 Low, 5 None."
+  },
+  {
+   "name": "risk_score",
+   "label": "Risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Per-VI risk number computed by the risk calculators (severity, exploit data, asset and business criticality). Not the same as the vulnerability's severity or the solution's risk score."
+  },
+  {
+   "name": "security_tags",
+   "label": "Security tags",
+   "type": "glide_list",
+   "reference": "sn_sec_cmn_security_tag",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Security tags (sn_sec_cmn_security_tag) applied to this VI, used for metadata and restricted access."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "One-line summary, usually the vulnerability name."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Name of the scanner or source that reported the VI; read-only."
+  },
+  {
+   "name": "source_risk_score",
+   "label": "Source risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Highest scanner-supplied score among the VI's detections."
+  },
+  {
+   "name": "src_ci",
+   "label": "Discovered item (Infra)",
+   "type": "reference",
+   "reference": "sn_sec_cmn_src_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "First discovered item (sn_sec_cmn_src_ci) linked to the VI: the scanner's host record, which may be matched or unmatched to the CMDB."
+  },
+  {
+   "name": "ssl",
+   "label": "SSL",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether the detection was over SSL/TLS."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Open"
+    },
+    {
+     "value": "2",
+     "label": "Under Investigation"
+    },
+    {
+     "value": "3",
+     "label": "Closed"
+    },
+    {
+     "value": "10",
+     "label": "Awaiting Implementation"
+    },
+    {
+     "value": "11",
+     "label": "In Review"
+    },
+    {
+     "value": "12",
+     "label": "Deferred"
+    },
+    {
+     "value": "101",
+     "label": "Resolved"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "VI state: 1 Open, 2 Under Investigation, 10 Awaiting Implementation, 11 In Review, 12 Deferred, 101 Resolved, 3 Closed."
+  },
+  {
+   "name": "state_inheritance_count",
+   "label": "State inherited",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Internal counter of how often the state was set from a remediation task."
+  },
+  {
+   "name": "status",
+   "label": "Source status",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Status of the finding as the source reports it (free text, for example Active or Fixed)."
+  },
+  {
+   "name": "substate",
+   "label": "Reason",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "6",
+     "label": "Stale"
+    },
+    {
+     "value": "7",
+     "label": "Invalid"
+    },
+    {
+     "value": "8",
+     "label": "CI Decommissioned"
+    },
+    {
+     "value": "41",
+     "label": "Excluded"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Reason that goes with the state, mainly for Closed and Deferred (Fixed, False Positive, Risk Accepted, Stale, CI Decommissioned ...). See notes for the full list; only state-independent values are inlined."
+  },
+  {
+   "name": "sw_vulnerability",
+   "label": "Vulnerable software",
+   "type": "reference",
+   "reference": "sn_vul_software",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Vulnerable software (CPE) record, sn_vul_software, matched for this VI."
+  },
+  {
+   "name": "times_found",
+   "label": "Times found",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many times the source has detected this vulnerability on the CI."
+  },
+  {
+   "name": "ttr_applied_rule",
+   "label": "Remediation target rule",
+   "type": "reference",
+   "reference": "sn_sec_wf_ttr_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Remediation target rule (sn_sec_wf_ttr_rule) that set ttr_target_date."
+  },
+  {
+   "name": "ttr_status",
+   "label": "Remediation status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "no_target",
+     "label": "No Target"
+    },
+    {
+     "value": "in_flight",
+     "label": "In-flight"
+    },
+    {
+     "value": "approaching",
+     "label": "Approaching Target"
+    },
+    {
+     "value": "target_met",
+     "label": "Target Met"
+    },
+    {
+     "value": "past_due",
+     "label": "Target Missed"
+    }
+   ],
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Status against the remediation target: no_target, in_flight, approaching, target_met, past_due (label 'Target Missed')."
+  },
+  {
+   "name": "ttr_target_date",
+   "label": "Remediation target",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time by which the VI should be remediated, from the remediation target rule (the VR 'SLA')."
+  },
+  {
+   "name": "vulnerability",
+   "label": "Vulnerability",
+   "type": "reference",
+   "reference": "sn_vul_entry",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "The vulnerability (sn_vul_entry or a subclass such as sn_vul_nvd_entry or sn_vul_third_party_entry) this VI is an instance of."
+  },
+  {
+   "name": "work_notes",
+   "label": "Work notes",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Internal work notes journal; stored in sys_journal_field."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vulnerable-item-fields.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vulnerabillity-states.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vr-detections-rt-vi-states.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vr-rt-state-for-multi-grp-vi.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vr_host_detections.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vulnerability-groups.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/cj-discovered-items.html"
+ ],
+ "plugin": "Vulnerability Response"
+}

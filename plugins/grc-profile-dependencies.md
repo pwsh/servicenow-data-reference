@@ -36,10 +36,10 @@ The GRC applications (Risk, Policy and Compliance, Audit) need their own subscri
 ## On the developer instance (PDI)
 
 - Installed on the Brazil Patch 2 PDI.
-- The checked instance has no GRC application tables: sn_grc_*, sn_compliance_* and sn_risk_* were not installed.
+- This plugin brought no GRC application tables. GRC: Business Impact Analysis (sn_bia), installed later, added some sn_grc_* tables for approvals and workspaces; the Risk and Compliance applications (sn_risk_*, sn_compliance_*) have not been installed.
 - From the instance catalog (v_plugin, taken after the SIR install): planned_task is attributed to this install with confidence, because com.snc.grc_profile_dep requires com.snc.planned_task_v2. The overlap with the SIR install does not affect it.
 - From the instance catalog (v_plugin, taken after the SIR install): GRC: Risk Management Dependencies (com.snc.grc_risk_dep, which requires grc_profile_dep and com.snc.risk_asmt) is also active on the instance. It is not known whether it was installed on purpose or alongside; it added nothing in the export's scope.
-- From the instance table catalog (8,747 tables, after the SIR install): no sn_grc_*, sn_compliance_* or sn_risk_* table exists, which confirms no GRC application is installed.
+- From the instance table catalog (8,747 tables, after the SIR dependencies, before BIA): no sn_grc_*, sn_compliance_* or sn_risk_* table existed.
 
 > **Inventory caveat for `instance-grc`:** The Security Incident Response Dependencies install may already have been running while this export was taken. The instance catalog shows com.snc.grc_profile_dep requires com.snc.planned_task_v2, so planned_task belongs to this install.
 

@@ -1,0 +1,245 @@
+{
+ "tables_from_plugin": [
+  [
+   "cmdb_ci_avi_controller",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_controller_cluster",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_service_engine",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_tenant",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_lb_a10_partition",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_lb_health_service",
+   "Discovery and Service Mapping Patterns"
+  ],
+  [
+   "cmdb_ci_nsx_lb",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_rubrik_db_ora_rac",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_rubrik_sla_domain",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_service_by_tags",
+   "Service Mapping"
+  ],
+  [
+   "sm_order",
+   "Service Management Core"
+  ],
+  [
+   "sm_task",
+   "Service Management Core"
+  ],
+  [
+   "sn_bcm_recovery_tier",
+   "GRC: Business Continuity Management - Core"
+  ],
+  [
+   "sn_bcm_timeframe",
+   "GRC: Business Continuity Management - Core"
+  ],
+  [
+   "sn_bia_analysis",
+   "GRC: Business Impact Analysis"
+  ],
+  [
+   "sn_bia_dependency",
+   "GRC: Business Impact Analysis"
+  ],
+  [
+   "sn_bia_result",
+   "GRC: Business Impact Analysis"
+  ],
+  [
+   "sn_bia_template",
+   "GRC: Business Impact Analysis"
+  ],
+  [
+   "sn_doc_task",
+   "Document Templates"
+  ],
+  [
+   "sn_si_incident",
+   "Security Incident Response"
+  ],
+  [
+   "sn_si_m2m_task_affected_user",
+   "Security Incident Response"
+  ],
+  [
+   "sn_si_task",
+   "Security Incident Response"
+  ],
+  [
+   "sn_ti_m2m_task_observable",
+   "Threat Intelligence Support Common"
+  ],
+  [
+   "sn_ti_observable",
+   "Threat Intelligence Support Common"
+  ],
+  [
+   "sn_vul_detection",
+   "Vulnerability Response"
+  ],
+  [
+   "sn_vul_entry",
+   "Central Vulnerability Database"
+  ],
+  [
+   "sn_vul_m2m_vul_group_item",
+   "Vulnerability Response"
+  ],
+  [
+   "sn_vul_nvd_entry",
+   "Central Vulnerability Database"
+  ],
+  [
+   "sn_vul_solution",
+   "Vulnerability Response"
+  ],
+  [
+   "sn_vul_third_party_entry",
+   "Vulnerability Response"
+  ],
+  [
+   "sn_vul_vulnerability",
+   "Vulnerability Response"
+  ],
+  [
+   "sn_vul_vulnerable_item",
+   "Vulnerability Response"
+  ]
+ ],
+ "columns_absent": [
+  "alm_asset.ot_entity",
+  "alm_hardware.mac_address",
+  "cmdb_ci_avi_controller_cluster.cluster_id",
+  "cmdb_ci_avi_tenant.tenant_url",
+  "cmdb_ci_business_app.application_category",
+  "cmdb_ci_business_app.application_family",
+  "cmdb_ci_business_app.planned_disposition",
+  "cmdb_ci_db_catalog.instance",
+  "cmdb_ci_db_instance.type",
+  "cmdb_ci_ip_router.port",
+  "cmdb_ci_lb_interface.index",
+  "cmdb_ci_lb_pool.index",
+  "cmdb_ci_lb_service.service_port",
+  "cmdb_model_category.model_class",
+  "cmdb_model_category.parent",
+  "problem_task.completed_by",
+  "problem_task.completed_at",
+  "sys_group_has_role.include_members",
+  "sys_user.sso_source",
+  "task_ci.asset_action",
+  "task_ci.swapped_ci"
+ ],
+ "inactive": [
+  "change_request.cab_date",
+  "cmdb_ci_lb_health_service.monitor_type",
+  "cmdb_ci_lb_health_service.timeout_sec",
+  "cmdb_ci_lb_health_service.check_interval_sec",
+  "cmdb_ci_lb_health_service.request_path",
+  "cmdb_ci_lb_health_service.max_retries",
+  "cmdb_ci_lb_health_service.unhealthy_threshold",
+  "cmdb_ci_lb_health_service.healthy_threshold",
+  "cmdb_ci_lb_health_service.port",
+  "cmdb_ci_lb_service.service_type",
+  "task.wf_activity",
+  "task.rejection_goto"
+ ],
+ "renamed": [],
+ "plugin_columns_added": [
+  "sn_vul_m2m_vul_group_item.group_risk_accepted_on_add",
+  "sn_vul_m2m_vul_group_item.override_remediation_fields",
+  "sn_vul_m2m_vul_group_item.sn_vul_is_manual",
+  "sn_vul_m2m_vul_group_item.sn_vul_vulnerability",
+  "sn_vul_m2m_vul_group_item.sn_vul_vulnerable_item"
+ ],
+ "columns_added": [
+  [
+   "sn_vul_m2m_vul_group_item",
+   5
+  ]
+ ],
+ "types_seen": [
+  "boolean",
+  "catalog_preview",
+  "char",
+  "color",
+  "conditions",
+  "currency",
+  "decimal",
+  "document_id",
+  "documentation_field",
+  "due_date",
+  "dynamic_attribute_store",
+  "email",
+  "expression",
+  "field_name",
+  "float",
+  "glide_action_list",
+  "glide_date",
+  "glide_date_time",
+  "glide_duration",
+  "glide_encrypted",
+  "glide_list",
+  "glide_var",
+  "hash",
+  "html",
+  "image",
+  "integer",
+  "ip_addr",
+  "journal",
+  "journal_input",
+  "journal_list",
+  "json",
+  "longint",
+  "markdown",
+  "multi_two_lines",
+  "password",
+  "percent_complete",
+  "ph_number",
+  "phone_number_e164",
+  "price",
+  "record_hierarchy_path",
+  "reference",
+  "script",
+  "script_plain",
+  "short_field_name",
+  "short_table_name",
+  "string",
+  "sys_class_code",
+  "table_name",
+  "timer",
+  "translated_field",
+  "translated_html",
+  "translated_text",
+  "unknown",
+  "url",
+  "user_image",
+  "user_input",
+  "user_roles",
+  "wide_text",
+  "wiki_text",
+  "workflow"
+ ]
+}

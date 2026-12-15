@@ -782,6 +782,40 @@
    "confidence": "instance"
   },
   {
+   "name": "classification_code",
+   "label": "Classification",
+   "type": "reference",
+   "reference": "sn_ent_model_classification",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "plugin": "Expanded Model and Asset Classes",
+   "description": "Classification record assigned to the model."
+  },
+  {
+   "name": "max_weight_capacity",
+   "label": "Max weight capacity",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "plugin": "Expanded Model and Asset Classes",
+   "description": "Maximum weight the model can carry. Read it with max_weight_capacity_unit."
+  },
+  {
+   "name": "max_weight_capacity_unit",
+   "label": "Max weight capacity unit",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "plugin": "Expanded Model and Asset Classes",
+   "description": "Unit for max_weight_capacity."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

@@ -313,6 +313,18 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 255
+    },
+    {
+      "name": "virtual",
+      "label": "Is Virtual",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the network device is virtual rather than physical.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
     }
   ]
 }

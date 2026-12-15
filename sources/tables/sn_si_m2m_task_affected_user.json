@@ -1,0 +1,127 @@
+{
+  "table": "sn_si_m2m_task_affected_user",
+  "label": "Task Affected User",
+  "extends": null,
+  "group": "security",
+  "description": "Link table listing the users affected by a security incident or response task, with phishing-specific flags (received the email, clicked).",
+  "display_field": "user",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/show-affected-items-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/view-unmatched-affected-user-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/urp-about.html"
+  ],
+  "notes": [
+    "This is the Affected Users related list. sn_si_incident.affected_user is only one main user; read this table for all of them.",
+    "task references task: rows can belong to a security incident or to a response task. Filter task.sys_class_name=sn_si_incident for incident-level users.",
+    "Adding affected users triggers a risk score recalculation on the security incident.",
+    "People who cannot be matched to sys_user go to sn_si_unmatched_user (security_incident, user text) instead.",
+    "sn_si_user_associated_observables.affected_user points at rows of this table, recording which observable a user interacted with and when.",
+    "Instance check: plugin: Not on a base instance; created by the Security Incident Response plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_si_incident",
+      "via": "sn_si_m2m_task_affected_user.task -> sn_si_incident",
+      "why": "The security incident (task is a task reference)"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_si_m2m_task_affected_user.user -> sys_user",
+      "why": "The affected user"
+    },
+    {
+      "table": "sn_si_user_associated_observables",
+      "via": "sn_si_user_associated_observables.affected_user -> sn_si_m2m_task_affected_user",
+      "why": "Observables the user interacted with"
+    }
+  ],
+  "columns": [
+    {
+      "name": "child_incident_created",
+      "label": "Child Incident Created",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once a child security incident was created for this user (used by phishing handling).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Email address of the affected user as found in the source data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 50,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "phished",
+      "label": "Phished",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the user received the phishing email.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "The security incident or response task the user is affected by.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The affected user (sys_user). Display value of the row.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "user_id",
+      "label": "User ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "User ID as found in the source data (inferred: kept for matching).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "user_interaction",
+      "label": "User Interaction",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the user clicked links in the phishing email; default Unknown. Free text, no choice list on the instance.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Security Incident Response"
+    }
+  ],
+  "plugin": "Security Incident Response"
+}

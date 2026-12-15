@@ -1,0 +1,66 @@
+{
+  "table": "cmdb_ci_rubrik_sla_domain",
+  "label": "Rubrik SLA Domain",
+  "extends": "cmdb_ci",
+  "group": "cmdb-core",
+  "source": "instance",
+  "description": "Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "cluster_id",
+      "label": "Cluster ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "cluster_name",
+      "label": "Cluster Name",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_rubrik_cluster",
+      "description": "Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "max_local_retention_limit",
+      "label": "Max Local Retention limit",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Upper limit for keeping backups locally; the unit is not stated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "object_id",
+      "label": "Object ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the object in the source backup system (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "CMDB CI Class Models"
+    }
+  ],
+  "plugin": "CMDB CI Class Models"
+}

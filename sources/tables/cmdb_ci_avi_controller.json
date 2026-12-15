@@ -16,6 +16,31 @@
     "Instance check: label: The docs call this table \"Avi Controller\"; the instance label is \"AVI Controller\"."
   ],
   "related_tables": [],
-  "columns": [],
+  "columns": [
+    {
+      "name": "avi_cluster",
+      "label": "Avi Controller Cluster",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_avi_controller_cluster",
+      "description": "Avi controller cluster this controller is part of.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "version",
+      "label": "AVI Controller version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Software version of the Avi controller.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 128,
+      "plugin": "CMDB CI Class Models"
+    }
+  ],
   "plugin": "CMDB CI Class Models"
 }

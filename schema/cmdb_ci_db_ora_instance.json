@@ -152,6 +152,153 @@
    "confidence": "instance"
   },
   {
+   "name": "cluster_id",
+   "label": "Cluster ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference)."
+  },
+  {
+   "name": "cluster_name",
+   "label": "Cluster Name",
+   "type": "reference",
+   "reference": "cmdb_ci_rubrik_cluster",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text."
+  },
+  {
+   "name": "effective_sla_domain",
+   "label": "Effective SLA domain",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the backup SLA domain (protection policy) in effect, as text (inferred)."
+  },
+  {
+   "name": "effective_sla_domain_name",
+   "label": "Effective SLA domain name",
+   "type": "reference",
+   "reference": "cmdb_ci_rubrik_sla_domain",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Rubrik SLA domain (backup protection policy) in effect. A reference, despite the name."
+  },
+  {
+   "name": "host",
+   "label": "Host",
+   "type": "reference",
+   "reference": "cmdb_ci_server",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Server that hosts the database instance."
+  },
+  {
+   "name": "host_id",
+   "label": "Host ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the host in the source system, as text (inferred)."
+  },
+  {
+   "name": "instance_count",
+   "label": "Instance count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Number of Oracle instances counted for this database (inferred)."
+  },
+  {
+   "name": "last_snapshot",
+   "label": "Last Snapshot",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Time of the most recent backup snapshot."
+  },
+  {
+   "name": "missed_snapshot_count",
+   "label": "Missed Snapshot count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Number of scheduled backup snapshots that were missed."
+  },
+  {
+   "name": "object_id",
+   "label": "Object ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the object in the source backup system (inferred)."
+  },
+  {
+   "name": "rac_id",
+   "label": "RAC_ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the Oracle RAC the instance belongs to, as text."
+  },
+  {
+   "name": "rac_name",
+   "label": "RAC name",
+   "type": "reference",
+   "reference": "cmdb_ci_rubrik_db_ora_rac",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Oracle RAC record (Rubrik class) the instance belongs to. A reference, despite the name."
+  },
+  {
+   "name": "tablespaces_count",
+   "label": "Tablespaces count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_ora_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Number of tablespaces in the database."
+  },
+  {
    "name": "type",
    "label": "Type",
    "type": "string",
@@ -1041,6 +1188,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1675,6 +1832,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

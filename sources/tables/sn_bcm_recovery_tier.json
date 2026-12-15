@@ -1,0 +1,65 @@
+{
+  "table": "sn_bcm_recovery_tier",
+  "label": "Recovery Tier",
+  "extends": "sys_metadata",
+  "group": "grc",
+  "description": "A recovery tier (criticality class such as Mission Critical, Business Critical, Essential, Non-essential) defined by the set of RTO timeframes that fall into it. BIAs and their dependencies carry the tier that matches their RTO.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/recovery-tier-record-form.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/rto-rpo-recovery-tiers.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/rto-rpo-calculation.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/configure-recovery-tier-bia-uib-ws.html"
+  ],
+  "notes": [
+    "recovery_time_objectives is a glide_list of sn_bcm_timeframe sys_ids (comma-separated). To find the tier of an RTO, match the timeframe sys_id inside that list; to rank tiers, use the smallest starts_at among their timeframes (there is no order column on the tier).",
+    "Per the docs the application assigns the tier automatically from the calculated RTO; an RTO whose timeframe is in no tier cannot be calculated, so every timeframe used as an RTO should belong to one tier.",
+    "Extends sys_metadata: tiers are configuration records captured in update sets. The checked PDI had 0 tiers after the install (no demo data), so tiers must be created before RTOs are calculated.",
+    "Instance check: plugin: Not on a base instance; created by the GRC: Business Continuity Management - Core plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_bcm_timeframe",
+      "via": "sn_bcm_recovery_tier.recovery_time_objectives (glide_list) -> sn_bcm_timeframe",
+      "why": "RTO timeframes that make up the tier"
+    },
+    {
+      "table": "sn_bia_analysis",
+      "via": "sn_bia_analysis.recovery_tier -> sn_bcm_recovery_tier",
+      "why": "BIAs in this tier"
+    },
+    {
+      "table": "sn_bia_dependency",
+      "via": "sn_bia_dependency.recovery_tier -> sn_bcm_recovery_tier",
+      "why": "Tier of a dependency's own BIA"
+    }
+  ],
+  "columns": [
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Tier name, for example Mission Critical; display field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Continuity Management - Core"
+    },
+    {
+      "name": "recovery_time_objectives",
+      "label": "Recovery time objectives",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "Timeframes (sn_bcm_timeframe) whose RTO falls into this tier; comma-separated sys_ids. Mandatory.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Business Continuity Management - Core"
+    }
+  ],
+  "plugin": "GRC: Business Continuity Management - Core"
+}

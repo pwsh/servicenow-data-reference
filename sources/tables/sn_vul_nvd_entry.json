@@ -1,0 +1,298 @@
+{
+  "table": "sn_vul_nvd_entry",
+  "label": "National Vulnerability Database Entry",
+  "extends": "sn_vul_entry",
+  "group": "security",
+  "description": "A CVE as published in the NIST National Vulnerability Database, plus CISA KEV and threat enrichment. Extends sn_vul_entry, so the CVE ID is in id and the CVSS scores, severity and exploit flags are the inherited columns. Query it for CVE lookups or to see which scanner vulnerabilities map to a CVE.",
+  "display_field": "classification",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/vulnerability-response/nvd-vuln-integration.html",
+    "https://www.servicenow.com/docs/r/security-management/vulnerability-response/c_NVDAndCWEDataImport.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Central Vulnerability Database plugin.",
+    "Rows come from the NVD integration (per the docs a separate Vulnerability Response Integration with NVD app that runs as scheduled jobs and should run before scanner imports) and from the Central Vulnerability Database, which can merge several sources into one CVE (cvd_list, sources).",
+    "Scanner vulnerabilities point at CVEs through sn_vul_third_party_entry.cve_id / cves_list and the M2M sn_vul_m2m_entry_cve. A VI can reference an NVD entry directly or a third-party entry that maps to one.",
+    "Display field inherited from sn_vul_entry; see the display-field note there (id is most likely what users see).",
+    "Checked instance: table exists, 0 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_vul_entry",
+      "via": "sn_vul_nvd_entry extends sn_vul_entry",
+      "why": "Inherited severity, CVSS and exploit columns"
+    },
+    {
+      "table": "sn_vul_third_party_entry",
+      "via": "sn_vul_third_party_entry.cve_id -> sn_vul_nvd_entry",
+      "why": "Scanner vulnerabilities that map to this CVE"
+    },
+    {
+      "table": "sn_vul_vulnerable_item",
+      "via": "sn_vul_vulnerable_item.vulnerability -> sn_vul_entry (row of class sn_vul_nvd_entry)",
+      "why": "Findings that reference the CVE directly"
+    }
+  ],
+  "columns": [
+    {
+      "name": "cisa_required_action",
+      "label": "CISA required action",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Action CISA requires for this KEV entry.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "cisa_vul_name",
+      "label": "CISA vulnerability name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Vulnerability name used in the CISA KEV catalogue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "cna",
+      "label": "CNA (CVE Naming Authority)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "CVE Numbering Authority that assigned the CVE.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "cna_score",
+      "label": "CNA score",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "First CVSS score given by the CNA that created the CVE.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "cvd_list",
+      "label": "CVDs",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_vul_nvd_entry",
+      "description": "Other CVE records in the Central Vulnerability Database merged into or linked with this one (list).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "dark_web_mentions",
+      "label": "Dark web mentions",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when threat feeds report dark web mentions of the CVE.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "date_added",
+      "label": "Date added",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date CISA added the CVE to the KEV catalogue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "first_known_exploit_date",
+      "label": "First known exploit date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date the first exploitation of the CVE became known.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "malwares",
+      "label": "Malwares",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Malware families associated with the CVE (text).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "manual_ingestion_cvd_attributes",
+      "label": "Manual Ingestion CVD Attributes",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_manual_ingestion_cvd_attributes",
+      "description": "Attributes supplied through manual ingestion (sn_vul_manual_ingestion_cvd_attributes).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "mitre_techniques",
+      "label": "MITRE Techniques",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "MITRE ATT&CK techniques associated with the CVE (text).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "patch_available",
+      "label": "Patch Available",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when a patch is known to exist.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "poc_available",
+      "label": "PoC available",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when a proof-of-concept exploit is known.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "product",
+      "label": "Product",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Product name as listed by CISA.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "references",
+      "label": "Vulnerabilty references",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reference links for the CVE (text).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10000,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "remediation_status",
+      "label": "Remediation status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Status of handling this CVE: 1 Open, 2 In review, 3 Mitigated/Patched, 4 Closed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Open"
+        },
+        {
+          "value": "2",
+          "label": "In review"
+        },
+        {
+          "value": "3",
+          "label": "Mitigated/Patched"
+        },
+        {
+          "value": "4",
+          "label": "Closed"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "label": "Sources",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_sec_int_integration",
+      "description": "Integrations (sn_sec_int_integration) that supplied data for this CVE (list).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "threat_actors",
+      "label": "Threat Actors",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Threat actors associated with the CVE (text).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "vendor_project",
+      "label": "Vendor/Project",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Vendor or project name as listed by CISA.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "zero_day",
+      "label": "Is zero day",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the CVE is flagged as a zero-day.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    }
+  ],
+  "plugin": "Central Vulnerability Database"
+}

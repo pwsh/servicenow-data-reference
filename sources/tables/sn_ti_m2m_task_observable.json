@@ -1,0 +1,91 @@
+{
+  "table": "sn_ti_m2m_task_observable",
+  "label": "Task Observable",
+  "extends": null,
+  "group": "security",
+  "description": "Link table between a task (usually a security incident, also response tasks and security cases) and an observable, with the role (context) the observable plays in that task.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/sec-inc-observables.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/show-related-items-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/sir-records.html"
+  ],
+  "notes": [
+    "No column is flagged as display value in sys_dictionary, so references to this table show a fallback value; show observable.value instead.",
+    "task references task, so filter on task.sys_class_name (sn_si_incident, sn_si_task, sn_ti_case) when only security incidents are wanted.",
+    "context references sn_ti_observable_context_type (3 rows on the checked PDI; not curated). A Destination context is excluded by default from the Related Users and Related Configuration Items lists (property sn_si.link_dest_ip).",
+    "Similar security incidents are incidents that share an observable through this table.",
+    "Lookup and sandbox results can point back at the link row (sn_ti_sandbox_submission_results.task_observable).",
+    "Instance check: plugin: Not on a base instance; created by the Threat Intelligence Support Common plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_si_incident",
+      "via": "sn_ti_m2m_task_observable.task -> sn_si_incident",
+      "why": "The security incident (task is a task reference)"
+    },
+    {
+      "table": "sn_ti_observable",
+      "via": "sn_ti_m2m_task_observable.observable -> sn_ti_observable",
+      "why": "The observable"
+    },
+    {
+      "table": "sn_ti_observable_context_type",
+      "via": "sn_ti_m2m_task_observable.context -> sn_ti_observable_context_type",
+      "why": "Role of the observable in the task"
+    }
+  ],
+  "columns": [
+    {
+      "name": "context",
+      "label": "Context",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_ti_observable_context_type",
+      "description": "Role of the observable in this task (sn_ti_observable_context_type), for example source or destination.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Threat Intelligence Support Common"
+    },
+    {
+      "name": "lookup_requested",
+      "label": "Lookup requested",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once a threat lookup was requested for this observable from this task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Threat Intelligence Support Common"
+    },
+    {
+      "name": "observable",
+      "label": "Observable",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_ti_observable",
+      "description": "The observable (sn_ti_observable).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Threat Intelligence Support Common"
+    },
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "The task the observable belongs to: usually a security incident, also a response task or security case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Threat Intelligence Support Common"
+    }
+  ],
+  "plugin": "Threat Intelligence Support Common"
+}

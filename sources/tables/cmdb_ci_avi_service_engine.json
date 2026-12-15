@@ -30,8 +30,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
     },
     {
       "name": "object_id",

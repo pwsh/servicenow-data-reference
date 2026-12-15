@@ -43,6 +43,7 @@ sources:
 | `parent_cateogry` | Parent category | reference | `cmdb_model_category` | instance |  |
 | `picture` | Picture or icon | user_image |  | instance |  |
 | `product_model_class` | Product model class | table_name (choice) |  | instance |  |
+| `description` | Description | string |  | instance, plugin: [Expanded Model and Asset Classes](../plugins/discovery.md) | Free-text description of the model category. |
 
 ## Inherited columns available on `cmdb_model_category`
 

@@ -75,6 +75,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci` | `department` | `cmn_department` |
 | `cmdb_ci_business_app` | `department` | `cmn_department` |
 | `cmn_department` | `parent` | `cmn_department` |
+| `sn_bia_analysis` | `department` | `cmn_department` |
+| `sn_si_incident` | `department` | `cmn_department` |
 | `sys_user` | `department` | `cmn_department` |
 
 ## Related tables and join paths

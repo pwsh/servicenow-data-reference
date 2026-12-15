@@ -18,7 +18,7 @@
     {
       "name": "index",
       "label": "Index",
-      "type": "integer",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Partition id assigned by the admin.",
@@ -27,13 +27,14 @@
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
     },
     {
       "name": "max_aflex",
-      "label": "Max aFleX",
-      "type": "integer",
+      "label": "Max Aflex",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Maximum aFleX scripts in the partition.",
@@ -42,13 +43,14 @@
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
     },
     {
       "name": "admin_count",
-      "label": "Admin count",
-      "type": "integer",
+      "label": "Admin Count",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Admins assigned to the partition.",
@@ -57,13 +59,14 @@
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
     },
     {
       "name": "l3v",
       "label": "L3V",
-      "type": "boolean",
+      "type": "string",
       "choice": false,
       "reference": null,
       "description": "Whether Layer 2/3 virtualization is enabled.",
@@ -72,8 +75,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/r_DataCollDiscoA10LoadBalancers.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
     }
   ],
   "plugin": "CMDB CI Class Models"

@@ -1,0 +1,277 @@
+{
+ "table": "sn_bia_template",
+ "label": "BIA template",
+ "release": "brazil",
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "grc",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "assessment_type",
+   "label": "Assessment type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "legacy_assessment",
+     "label": "Legacy assessment"
+    },
+    {
+     "value": "smart_assessment",
+     "label": "Smart assessment"
+    }
+   ],
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "Legacy assessment (built-in grid) or smart assessment (Smart Assessment Engine); default legacy."
+  },
+  {
+   "name": "dependency_assessments",
+   "label": "Dependency assessments",
+   "type": "glide_list",
+   "reference": "sn_bcm_element_definition",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "Ordered list of element definitions whose dependencies are assessed (for example applications, locations, servers)."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "What the template is for."
+  },
+  {
+   "name": "expires_in_days",
+   "label": "Expires in (Days)",
+   "type": "integer",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "Validity of a BIA in days; sets sn_bia_analysis.expires. Default 365."
+  },
+  {
+   "name": "impact_assessment_template",
+   "label": "Impact assessment templates",
+   "type": "glide_list",
+   "reference": "sn_smart_asmt_template",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "Smart Assessment templates used for impact questions when the type is smart assessment."
+  },
+  {
+   "name": "impact_categories",
+   "label": "Impact categories",
+   "type": "glide_list",
+   "reference": "sn_bcm_impact_category",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "Ordered list of impact categories (revenue, legal, reputation ...) rated in the BIA."
+  },
+  {
+   "name": "include_cia",
+   "label": "Include CIA",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "yes or no: whether the BIA also rates confidentiality, integrity and availability. Default no; only offered when the primary element needs data backup."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "Template name."
+  },
+  {
+   "name": "primary_element_assessed",
+   "label": "Primary element assessed",
+   "type": "reference",
+   "reference": "sn_bcm_element_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_bia_template",
+   "confidence": "instance",
+   "plugin": "GRC: Business Impact Analysis",
+   "description": "Element definition of the thing analysed; its source table becomes the BIA's applies-to table. Mandatory."
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/governance-risk-compliance/bia-template-new-record-form.html",
+  "https://www.servicenow.com/docs/r/governance-risk-compliance/configure-bia-template-uib-ws.html",
+  "https://www.servicenow.com/docs/r/governance-risk-compliance/installed-with-bcm.html"
+ ],
+ "plugin": "GRC: Business Impact Analysis"
+}

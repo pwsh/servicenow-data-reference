@@ -35,6 +35,32 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 32
+    },
+    {
+      "name": "persistence_type",
+      "label": "Persistence Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the virtual object is persistent (inferred from the label).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models",
+      "choices": [
+        {
+          "value": "persistent",
+          "label": "Persistent"
+        },
+        {
+          "value": "non_persistent",
+          "label": "Non Persistent"
+        },
+        {
+          "value": "unknown",
+          "label": "Unknown"
+        }
+      ]
     }
   ]
 }

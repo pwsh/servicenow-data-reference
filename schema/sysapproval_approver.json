@@ -259,6 +259,18 @@
    "confidence": "instance"
   },
   {
+   "name": "sn_grc_appr_approval",
+   "label": "GRC approval level",
+   "type": "reference",
+   "reference": "sn_grc_appr_approval",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sysapproval_approver",
+   "confidence": "instance",
+   "plugin": "GRC: Approver Configurator",
+   "description": "Approval level row of GRC: Approver Configurator (sn_grc_appr_approval, or a child such as sn_bia_approval for a BIA) that produced this approver record; read-only. Groups the approvals of a GRC or BCM document by level. Empty for other approvals."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

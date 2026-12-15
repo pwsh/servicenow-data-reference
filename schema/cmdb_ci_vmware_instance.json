@@ -90,6 +90,85 @@
    "confidence": "instance"
   },
   {
+   "name": "cluster_id",
+   "label": "Cluster ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_vmware_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference)."
+  },
+  {
+   "name": "cluster_name",
+   "label": "Cluster Name",
+   "type": "reference",
+   "reference": "cmdb_ci_rubrik_cluster",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_vmware_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text."
+  },
+  {
+   "name": "effective_sla_domain",
+   "label": "Effective SLA domain",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_vmware_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the backup SLA domain (protection policy) in effect, as text (inferred)."
+  },
+  {
+   "name": "effective_sla_domain_name",
+   "label": "Effective SLA domain name",
+   "type": "reference",
+   "reference": "cmdb_ci_rubrik_sla_domain",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_vmware_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Rubrik SLA domain (backup protection policy) in effect. A reference, despite the name."
+  },
+  {
+   "name": "host_id",
+   "label": "Host ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_vmware_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Identifier of the host in the source system, as text (inferred)."
+  },
+  {
+   "name": "host_name",
+   "label": "Host name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_vmware_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Name of the host that runs the virtual machine, as text."
+  },
+  {
+   "name": "vm_cluster_name",
+   "label": "VM Cluster name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_vmware_instance",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Name of the VMware cluster, as text. cluster_name is the Rubrik cluster."
+  },
+  {
    "name": "object_id",
    "label": "Object ID",
    "type": "string",
@@ -295,6 +374,31 @@
    "choice": false,
    "defined_on": "cmdb_ci_vm_object",
    "confidence": "instance"
+  },
+  {
+   "name": "persistence_type",
+   "label": "Persistence Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "persistent",
+     "label": "Persistent"
+    },
+    {
+     "value": "non_persistent",
+     "label": "Non Persistent"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ],
+   "defined_on": "cmdb_ci_vm_object",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Whether the virtual object is persistent (inferred from the label)."
   },
   {
    "name": "name",
@@ -976,6 +1080,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1610,6 +1724,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

@@ -1,0 +1,176 @@
+{
+  "table": "sn_bia_template",
+  "label": "BIA template",
+  "extends": "sys_metadata",
+  "group": "grc",
+  "description": "Configuration record that defines a kind of business impact analysis: which element type is analysed, which impact categories are rated, which dependency assessments are asked, whether CIA is included and how long a BIA stays valid. Every sn_bia_analysis references one.",
+  "display_field": null,
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/bia-template-new-record-form.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/configure-bia-template-uib-ws.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/installed-with-bcm.html"
+  ],
+  "notes": [
+    "Extends sys_metadata, so templates are application files captured in update sets and moved between instances like code; they are not transactional data.",
+    "primary_element_assessed -> sn_bcm_element_definition decides what a BIA from this template analyses: the element definition's source_table becomes sn_bia_analysis.applies_to_table (for example a business process or business application class).",
+    "impact_categories (glide_list of sn_bcm_impact_category) and dependency_assessments (glide_list of sn_bcm_element_definition) are comma-separated sys_id lists in the order shown to users; a new BIA gets one sn_bia_category_result per category and one sn_bia_dependency_group per dependency element definition (inferred from the table shapes).",
+    "For smart assessments, impact_assessment_template lists Smart Assessment Engine templates (sn_smart_asmt_template); sn_bia_m2m_asmt_template_field maps their answers to BIA fields, and sn_bia_score_timeframe_mapping (template -> this) maps score ranges to timeframes for the RPO calculation.",
+    "No column is marked as display field in the dictionary; the platform falls back to name (inferred).",
+    "The checked PDI had 0 templates: demo data was not loaded.",
+    "Instance check: plugin: Not on a base instance; created by the GRC: Business Impact Analysis plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_bia_analysis",
+      "via": "sn_bia_analysis.template -> sn_bia_template",
+      "why": "Analyses created from this template"
+    },
+    {
+      "table": "sn_bcm_element_definition",
+      "via": "sn_bia_template.primary_element_assessed -> sn_bcm_element_definition; sn_bia_template.dependency_assessments (glide_list) -> sn_bcm_element_definition",
+      "why": "Analysed element type and dependency element types"
+    },
+    {
+      "table": "sn_bcm_impact_category",
+      "via": "sn_bia_template.impact_categories (glide_list) -> sn_bcm_impact_category",
+      "why": "Impact categories rated in the BIA"
+    },
+    {
+      "table": "sn_bia_score_timeframe_mapping",
+      "via": "sn_bia_score_timeframe_mapping.template -> sn_bia_template",
+      "why": "Score-to-timeframe bands for RPO"
+    }
+  ],
+  "columns": [
+    {
+      "name": "assessment_type",
+      "label": "Assessment type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Legacy assessment (built-in grid) or smart assessment (Smart Assessment Engine); default legacy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis",
+      "choices": [
+        {
+          "value": "legacy_assessment",
+          "label": "Legacy assessment"
+        },
+        {
+          "value": "smart_assessment",
+          "label": "Smart assessment"
+        }
+      ]
+    },
+    {
+      "name": "dependency_assessments",
+      "label": "Dependency assessments",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_bcm_element_definition",
+      "description": "Ordered list of element definitions whose dependencies are assessed (for example applications, locations, servers).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the template is for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "expires_in_days",
+      "label": "Expires in (Days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Validity of a BIA in days; sets sn_bia_analysis.expires. Default 365.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "impact_assessment_template",
+      "label": "Impact assessment templates",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_smart_asmt_template",
+      "description": "Smart Assessment templates used for impact questions when the type is smart assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "impact_categories",
+      "label": "Impact categories",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_bcm_impact_category",
+      "description": "Ordered list of impact categories (revenue, legal, reputation ...) rated in the BIA.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "include_cia",
+      "label": "Include CIA",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "yes or no: whether the BIA also rates confidentiality, integrity and availability. Default no; only offered when the primary element needs data backup.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Template name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "primary_element_assessed",
+      "label": "Primary element assessed",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_element_definition",
+      "description": "Element definition of the thing analysed; its source table becomes the BIA's applies-to table. Mandatory.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    }
+  ],
+  "plugin": "GRC: Business Impact Analysis"
+}

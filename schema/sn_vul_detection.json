@@ -1,0 +1,545 @@
+{
+ "table": "sn_vul_detection",
+ "label": "Vulnerable Item Detection",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CMDB configuration item the detection was matched to."
+  },
+  {
+   "name": "confirmed",
+   "label": "Confirmed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether the scanner reports the finding as confirmed rather than potential (most likely the Qualys-style confirmed/potential flag)."
+  },
+  {
+   "name": "detection_key",
+   "label": "Detection key",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Hashed combination of the attributes that identify this detection uniquely; used to match re-imports and pair detections with a VI."
+  },
+  {
+   "name": "detection_method",
+   "label": "Detection method",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How the scanner detected the finding, as reported by the source."
+  },
+  {
+   "name": "dns",
+   "label": "DNS name",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "DNS name of the scanned host."
+  },
+  {
+   "name": "first_found",
+   "label": "First found",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the scanner first found this detection on the host."
+  },
+  {
+   "name": "fixed_version",
+   "label": "Fixed version",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Software version that fixes the issue, when the scanner reports one."
+  },
+  {
+   "name": "import_q_entry",
+   "label": "Import queue entry",
+   "type": "reference",
+   "reference": "sn_vul_ds_import_q_entry",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Import queue entry (classic integrations) the detection came from."
+  },
+  {
+   "name": "import_q_entry_v2",
+   "label": "Import queue entry V2",
+   "type": "reference",
+   "reference": "sn_vul_int_fw_ds_import_q_entry",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Import queue entry of the newer integration framework the detection came from."
+  },
+  {
+   "name": "integration_fw_run",
+   "label": "Integration run",
+   "type": "reference",
+   "reference": "sn_vul_int_fw_integration_run",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Integration framework run that imported the detection."
+  },
+  {
+   "name": "integration_instance",
+   "label": "Integration instance",
+   "type": "reference",
+   "reference": "sn_sec_int_impl",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Configured integration instance (sn_sec_int_impl) that imported the detection."
+  },
+  {
+   "name": "integration_run",
+   "label": "Integration run",
+   "type": "reference",
+   "reference": "sn_vul_integration_run",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Classic integration run that imported the detection."
+  },
+  {
+   "name": "ip_address",
+   "label": "IP address",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "IP address of the scanned host (plain string)."
+  },
+  {
+   "name": "is_disabled",
+   "label": "Is disabled",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Scanner-side flag that the detection is disabled (inferred from the name)."
+  },
+  {
+   "name": "is_ignored",
+   "label": "Is ignored",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Scanner-side flag that the detection is ignored (inferred from the name)."
+  },
+  {
+   "name": "last_found",
+   "label": "Last found",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the scanner last found this detection."
+  },
+  {
+   "name": "last_opened",
+   "label": "Last opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When this detection was last opened or reopened."
+  },
+  {
+   "name": "netbios",
+   "label": "NetBIOS name",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "NetBIOS name of the scanned host."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Detection number, the display value."
+  },
+  {
+   "name": "port",
+   "label": "Port",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Port the finding was detected on."
+  },
+  {
+   "name": "proof",
+   "label": "Proof",
+   "type": "html",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Evidence text the scanner returned (HTML)."
+  },
+  {
+   "name": "protocol",
+   "label": "Protocol",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Network protocol of the detection."
+  },
+  {
+   "name": "sn_vul_cmn_auto_exclusion_rule",
+   "label": "Exclusion rule",
+   "type": "reference",
+   "reference": "sn_vul_cmn_auto_exclusion_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Exclusion rule (sn_vul_cmn_auto_exclusion_rule) that matched this detection, so it is excluded from normal processing."
+  },
+  {
+   "name": "solution",
+   "label": "Solution",
+   "type": "reference",
+   "reference": "sn_vul_solution",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Solution record linked to the detection."
+  },
+  {
+   "name": "solution_summary",
+   "label": "Solution summary",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Short fix text from the scanner."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Name of the scanner that reported the detection."
+  },
+  {
+   "name": "source_detection_score",
+   "label": "Source detection score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Score the scanner assigned to this detection; the VI keeps the highest as source_risk_score."
+  },
+  {
+   "name": "source_severity",
+   "label": "Source severity",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Severity as the scanner states it (scanner's own scale, string)."
+  },
+  {
+   "name": "source_status",
+   "label": "Source status",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Raw status from the scanner (for example active, fixed, reopened)."
+  },
+  {
+   "name": "source_type",
+   "label": "Source type",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Type of finding as the scanner classifies it (scanner-specific)."
+  },
+  {
+   "name": "src_ci",
+   "label": "Discovered item",
+   "type": "reference",
+   "reference": "sn_sec_cmn_src_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Discovered item (sn_sec_cmn_src_ci) the detection belongs to."
+  },
+  {
+   "name": "ssl",
+   "label": "SSL",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether the detection was over SSL/TLS."
+  },
+  {
+   "name": "status",
+   "label": "Status",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "3",
+     "label": "Invalid"
+    },
+    {
+     "value": "0",
+     "label": "Open"
+    },
+    {
+     "value": "1",
+     "label": "Closed"
+    },
+    {
+     "value": "2",
+     "label": "Stale"
+    },
+    {
+     "value": "4",
+     "label": "CI Decommissioned"
+    }
+   ],
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Detection status: 0 Open, 1 Closed, 2 Stale, 3 Invalid, 4 CI Decommissioned."
+  },
+  {
+   "name": "times_found",
+   "label": "Times found",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many scans have found this detection."
+  },
+  {
+   "name": "validated_in_runtime",
+   "label": "Validated in runtime",
+   "type": "string",
+   "max_length": 10,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "yes / no: whether the finding was confirmed at runtime by the source (most likely a runtime or agent validation flag)."
+  },
+  {
+   "name": "vulnerability",
+   "label": "Vulnerability",
+   "type": "reference",
+   "reference": "sn_vul_entry",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Vulnerability (sn_vul_entry family) the detection reports."
+  },
+  {
+   "name": "vulnerable_item",
+   "label": "Vulnerable item",
+   "type": "reference",
+   "reference": "sn_vul_vulnerable_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_detection",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Vulnerable item this detection is paired with."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vr_host_detections.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vr-detections-rt-vi-states.html",
+  "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vulnerable-item-fields.html"
+ ],
+ "plugin": "Vulnerability Response"
+}

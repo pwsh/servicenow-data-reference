@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 137  Edges: 332  Plugin files: 8
+Tables: 161  Edges: 499  Plugin files: 11
 
 ## Errors
 
@@ -22,6 +22,7 @@ Tables: 137  Edges: 332  Plugin files: 8
 - change_request.chg_model_template: reference target chg_template not curated
 - change_request.risk_and_compliance_category: reference target dynamic_category not curated
 - change_request.std_change_producer_version: reference target std_change_producer_version not curated
+- cmdb_ci.cmdb_ot_entity: reference target cmdb_ot_entity not curated
 - cmdb_ci.life_cycle_stage: reference target life_cycle_stage not curated
 - cmdb_ci.life_cycle_stage_status: reference target life_cycle_stage_status not curated
 - cmdb_ci.maintenance_schedule: reference target cmn_schedule not curated
@@ -29,15 +30,23 @@ Tables: 137  Edges: 332  Plugin files: 8
 - cmdb_ci_appl.classifier: reference target discovery_classy_proc not curated
 - cmdb_ci_appl.running_process: reference target cmdb_running_process not curated
 - cmdb_ci_appl.software_install: reference target cmdb_sam_sw_install not curated
+- cmdb_ci_db_mssql_instance.cluster_name: reference target cmdb_ci_rubrik_cluster not curated
+- cmdb_ci_db_ora_instance.cluster_name: reference target cmdb_ci_rubrik_cluster not curated
+- cmdb_ci_hardware.os_install: reference target cmdb_sam_sw_install not curated
 - cmdb_ci_hardware.processor_name: reference target samp_processor_definition not curated
 - cmdb_ci_query_based_service.cmdb_group: reference target cmdb_group not curated
+- cmdb_ci_rubrik_db_ora_rac.cluster_name: reference target cmdb_ci_rubrik_cluster not curated
+- cmdb_ci_rubrik_sla_domain.cluster_name: reference target cmdb_ci_rubrik_cluster not curated
+- cmdb_ci_server.cluster_name: reference target cmdb_ci_rubrik_cluster not curated
 - cmdb_ci_service.sla: reference target sla not curated
 - cmdb_ci_service.spm_service_portfolio: reference target spm_service_portfolio not curated
 - cmdb_ci_service.spm_taxonomy_node: reference target spm_taxonomy_node not curated
 - cmdb_ci_service_auto.layer: reference target svc_layer not curated
 - cmdb_ci_service_by_tags.service_family: reference target svc_by_tags_service_families not curated
 - cmdb_ci_service_calculated.service_populator: reference target sys_script_include not curated
+- cmdb_ci_vmware_instance.cluster_name: reference target cmdb_ci_rubrik_cluster not curated
 - cmdb_model.asset_tracking_unit: reference target cmdb_model_unit not curated
+- cmdb_model.classification_code: reference target sn_ent_model_classification not curated
 - cmdb_model.depreciation: reference target cmdb_depreciation not curated
 - cmdb_model.life_cycle_stage: reference target life_cycle_stage not curated
 - cmdb_model.life_cycle_stage_status: reference target life_cycle_stage_status not curated
@@ -70,7 +79,6 @@ Tables: 137  Edges: 332  Plugin files: 8
 - kb_knowledge.version: reference target kb_version not curated
 - plugins: instance-discovery: 2 choice values are on columns no plugin file claims (the inventory has no package for choices)
 - plugins: instance-discovery: package '01681f828305d31021889730ceaad310' is not covered by any plugin file (1 tables/columns)
-- plugins: instance-discovery: package 'Event Management and Service Mapping Core' is not covered by any plugin file (3 tables/columns)
 - problem.prb_model: reference target prb_model not curated
 - problem_task.prb_task_model: reference target prb_task_model not curated
 - sc_cat_item.category: reference target sc_category not curated
@@ -91,6 +99,70 @@ Tables: 137  Edges: 332  Plugin files: 8
 - sc_request.parent_interaction: reference target interaction not curated
 - sc_task.sc_catalog: reference target sc_catalog not curated
 - service_offering.contract: reference target ast_contract not curated
+- sm_order.request_category: reference target sm_category not curated
+- sm_task.appointment: reference target sn_apptmnt_booking_appointment_booking not curated
+- sn_bia_dependency.dependency_group: reference target sn_bia_dependency_group not curated
+- sn_bia_dependency.element_definition: reference target sn_bcm_element_definition not curated
+- sn_bia_result.category_result: reference target sn_bia_category_result not curated
+- sn_bia_result.impact_rating: reference target sn_bcm_impact_rating not curated
+- sn_bia_template.dependency_assessments: reference target sn_bcm_element_definition not curated
+- sn_bia_template.impact_assessment_template: reference target sn_smart_asmt_template not curated
+- sn_bia_template.impact_categories: reference target sn_bcm_impact_category not curated
+- sn_bia_template.primary_element_assessed: reference target sn_bcm_element_definition not curated
+- sn_bia_template: no display_field
+- sn_doc_task.checked_notes: reference target sn_doc_task_note not curated
+- sn_doc_task.document_task_execution: reference target sn_doc_task_execution not curated
+- sn_doc_task.document_template: reference target sn_doc_template not curated
+- sn_doc_task.participant: reference target sn_doc_participant not curated
+- sn_si_incident.alert_sensor: reference target sn_si_alert_sensor not curated
+- sn_si_incident.attack_vector: reference target sn_si_attack_vector not curated
+- sn_si_incident.integration_source: reference target sn_sec_core_integration_item not curated
+- sn_si_incident.phish_email: reference target sn_si_phishing_email not curated
+- sn_si_incident.security_tags: reference target sn_sec_cmn_security_tag not curated
+- sn_si_task.flow_context_id: reference target sys_flow_context not curated
+- sn_si_task.security_tags: reference target sn_sec_cmn_security_tag not curated
+- sn_ti_m2m_task_observable.context: reference target sn_ti_observable_context_type not curated
+- sn_ti_m2m_task_observable: no display_field
+- sn_ti_observable.malicious_attachment: reference target sn_ti_attachment not curated
+- sn_ti_observable.security_tags: reference target sn_sec_cmn_security_tag not curated
+- sn_ti_observable.type: reference target sn_ti_observable_type not curated
+- sn_ti_observable.type_category: reference target sn_ti_observable_type_category not curated
+- sn_vul_detection.import_q_entry: reference target sn_vul_ds_import_q_entry not curated
+- sn_vul_detection.import_q_entry_v2: reference target sn_vul_int_fw_ds_import_q_entry not curated
+- sn_vul_detection.integration_fw_run: reference target sn_vul_int_fw_integration_run not curated
+- sn_vul_detection.integration_instance: reference target sn_sec_int_impl not curated
+- sn_vul_detection.integration_run: reference target sn_vul_integration_run not curated
+- sn_vul_detection.sn_vul_cmn_auto_exclusion_rule: reference target sn_vul_cmn_auto_exclusion_rule not curated
+- sn_vul_detection.src_ci: reference target sn_sec_cmn_src_ci not curated
+- sn_vul_entry.classification_rule: reference target sn_sec_wf_classification_rule not curated
+- sn_vul_entry.cwe_id: reference target sn_vul_cwe not curated
+- sn_vul_entry.integration_fw_run: reference target sn_vul_int_fw_integration_run not curated
+- sn_vul_entry.integration_run: reference target sn_vul_integration_run not curated
+- sn_vul_entry.source_instance: reference target sn_sec_int_impl not curated
+- sn_vul_m2m_vul_group_item: no display_field
+- sn_vul_m2m_vul_group_item: no doc_sources
+- sn_vul_nvd_entry.manual_ingestion_cvd_attributes: reference target sn_vul_manual_ingestion_cvd_attributes not curated
+- sn_vul_nvd_entry.sources: reference target sn_sec_int_integration not curated
+- sn_vul_solution.affected_products: reference target sn_vul_software not curated
+- sn_vul_solution.integration_instance: reference target sn_sec_int_impl not curated
+- sn_vul_solution.product_category: reference target sn_vul_product_category not curated
+- sn_vul_vulnerability.change_approval: reference target sn_sec_exception_change_approval not curated
+- sn_vul_vulnerability.effort: reference target sn_vul_remediation_effort not curated
+- sn_vul_vulnerability.filter_group: reference target sn_sec_cmn_filter_group not curated
+- sn_vul_vulnerability.vulnerability_group_rule: reference target sn_vul_grouping_rule not curated
+- sn_vul_vulnerable_item.assignment_rule: reference target sn_sec_wf_assign_rule not curated
+- sn_vul_vulnerable_item.auto_exception_rule: reference target sn_sec_exception_rule not curated
+- sn_vul_vulnerable_item.change_approval: reference target sn_sec_exception_change_approval not curated
+- sn_vul_vulnerable_item.effort: reference target sn_vul_remediation_effort not curated
+- sn_vul_vulnerable_item.installation: reference target cmdb_sam_sw_install not curated
+- sn_vul_vulnerable_item.integration: reference target sn_sec_int_integration not curated
+- sn_vul_vulnerable_item.integration_fw_run: reference target sn_vul_int_fw_integration_run not curated
+- sn_vul_vulnerable_item.integration_instance: reference target sn_sec_int_impl not curated
+- sn_vul_vulnerable_item.integration_run: reference target sn_vul_integration_run not curated
+- sn_vul_vulnerable_item.security_tags: reference target sn_sec_cmn_security_tag not curated
+- sn_vul_vulnerable_item.src_ci: reference target sn_sec_cmn_src_ci not curated
+- sn_vul_vulnerable_item.sw_vulnerability: reference target sn_vul_software not curated
+- sn_vul_vulnerable_item.ttr_applied_rule: reference target sn_sec_wf_ttr_rule not curated
 - sys_attachment.encryption_context: reference target sys_encryption_context not curated
 - sys_db_object.number_ref: reference target sys_number not curated
 - sys_dictionary.dynamic_default_value: reference target sys_filter_option_dynamic not curated
@@ -106,6 +178,7 @@ Tables: 137  Edges: 332  Plugin files: 8
 - sys_user_has_role.included_in_role_instance: reference target sys_user_role_contains not curated
 - sys_user_role.encryption_context: reference target sys_encryption_context not curated
 - sysapproval_approver.process_step: reference target process_step not curated
+- sysapproval_approver.sn_grc_appr_approval: reference target sn_grc_appr_approval not curated
 - sysapproval_approver.state_binding: reference target state_binding not curated
 - task.contract: reference target ast_contract not curated
 - task.delivery_plan: reference target sc_cat_item_delivery_plan not curated
@@ -121,4 +194,4 @@ Tables: 137  Edges: 332  Plugin files: 8
 - crosscheck: 1
 - documented: 12
 - inferred: 8
-- instance: 1454
+- instance: 2126

@@ -22,7 +22,7 @@ sources:
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `cmdb_ci_appl`, `cmdb_ci_app_server`, `cmdb_ci_app_server_jboss`, `cmdb_ci_app_server_tomcat`, `cmdb_ci_app_server_weblogic`, `cmdb_ci_app_server_websphere`, `cmdb_ci_db_instance`, `cmdb_ci_db_mssql_instance`, `cmdb_ci_db_mysql_instance`, `cmdb_ci_db_ora_instance`, `cmdb_ci_db_postgresql_instance`, `cmdb_ci_infra_service`, `cmdb_ci_web_server`, `cmdb_ci_apache_web_server`, `cmdb_ci_lb_appl`, `cmdb_ci_lb_haproxy`, `cmdb_ci_lb_modjk`, `cmdb_ci_lb_modproxy`, `cmdb_ci_lb_nginx`, `cmdb_ci_vcenter`, `cmdb_ci_business_app`, `cmdb_ci_business_process`, `cmdb_ci_db_catalog`, `cmdb_ci_hardware`, `cmdb_ci_computer`, `cmdb_ci_server`, `cmdb_ci_lb`, `cmdb_ci_lb_a10`, `cmdb_ci_lb_ace`, `cmdb_ci_lb_alteon`, `cmdb_ci_lb_bigip`, `cmdb_ci_lb_cisco_csm`, `cmdb_ci_lb_cisco_css`, `cmdb_ci_lb_cisco_gss`, `cmdb_ci_lb_f5_gtm`, `cmdb_ci_lb_f5_ltm`, `cmdb_ci_lb_isa`, `cmdb_ci_lb_netscaler`, `cmdb_ci_lb_network`, `cmdb_ci_lb_radware`, `cmdb_ci_nsx_lb`, `cmdb_ci_linux_server`, `cmdb_ci_mainframe`, `cmdb_ci_unix_server`, `cmdb_ci_aix_server`, `cmdb_ci_hpux_server`, `cmdb_ci_solaris_server`, `cmdb_ci_virtualization_server`, `cmdb_ci_vcenter_server_obj`, `cmdb_ci_esx_server`, `cmdb_ci_win_server`, `cmdb_ci_netgear`, `cmdb_ci_ip_router`, `cmdb_ci_ip_switch`, `cmdb_ci_ip_address`, `cmdb_ci_lb_a10_partition`, `cmdb_ci_lb_interface`, `cmdb_ci_lb_pool`, `cmdb_ci_lb_pool_member`, `cmdb_ci_lb_service`, `cmdb_ci_lb_vlan`, `cmdb_ci_network_adapter`, `cmdb_ci_service`, `cmdb_ci_service_auto`, `cmdb_ci_query_based_service`, `cmdb_ci_service_discovered`, `cmdb_ci_service_calculated`, `cmdb_ci_service_by_tags`, `cmdb_ci_service_business`, `cmdb_ci_service_technical`, `service_offering`, `cmdb_ci_spkg`, `cmdb_ci_vm_object`, `cmdb_ci_avi_controller`, `cmdb_ci_avi_controller_cluster`, `cmdb_ci_avi_service_engine`, `cmdb_ci_avi_tenant`, `cmdb_ci_lb_backend_server`, `cmdb_ci_lb_health_service`, `cmdb_ci_vm_instance`, `cmdb_ci_vmware_instance`
+- Subclasses (in this reference): `cmdb_ci_appl`, `cmdb_ci_app_server`, `cmdb_ci_app_server_jboss`, `cmdb_ci_app_server_tomcat`, `cmdb_ci_app_server_weblogic`, `cmdb_ci_app_server_websphere`, `cmdb_ci_db_instance`, `cmdb_ci_db_mssql_instance`, `cmdb_ci_db_mysql_instance`, `cmdb_ci_db_ora_instance`, `cmdb_ci_db_postgresql_instance`, `cmdb_ci_rubrik_db_ora_rac`, `cmdb_ci_infra_service`, `cmdb_ci_web_server`, `cmdb_ci_apache_web_server`, `cmdb_ci_lb_appl`, `cmdb_ci_lb_haproxy`, `cmdb_ci_lb_modjk`, `cmdb_ci_lb_modproxy`, `cmdb_ci_lb_nginx`, `cmdb_ci_vcenter`, `cmdb_ci_business_app`, `cmdb_ci_business_process`, `cmdb_ci_db_catalog`, `cmdb_ci_hardware`, `cmdb_ci_computer`, `cmdb_ci_server`, `cmdb_ci_lb`, `cmdb_ci_lb_a10`, `cmdb_ci_lb_ace`, `cmdb_ci_lb_alteon`, `cmdb_ci_lb_bigip`, `cmdb_ci_lb_cisco_csm`, `cmdb_ci_lb_cisco_css`, `cmdb_ci_lb_cisco_gss`, `cmdb_ci_lb_f5_gtm`, `cmdb_ci_lb_f5_ltm`, `cmdb_ci_lb_isa`, `cmdb_ci_lb_netscaler`, `cmdb_ci_lb_network`, `cmdb_ci_lb_radware`, `cmdb_ci_nsx_lb`, `cmdb_ci_linux_server`, `cmdb_ci_mainframe`, `cmdb_ci_unix_server`, `cmdb_ci_aix_server`, `cmdb_ci_hpux_server`, `cmdb_ci_solaris_server`, `cmdb_ci_virtualization_server`, `cmdb_ci_vcenter_server_obj`, `cmdb_ci_esx_server`, `cmdb_ci_win_server`, `cmdb_ci_netgear`, `cmdb_ci_ip_router`, `cmdb_ci_ip_switch`, `cmdb_ci_ip_address`, `cmdb_ci_lb_a10_partition`, `cmdb_ci_lb_interface`, `cmdb_ci_lb_pool`, `cmdb_ci_lb_pool_member`, `cmdb_ci_lb_service`, `cmdb_ci_lb_vlan`, `cmdb_ci_network_adapter`, `cmdb_ci_rubrik_sla_domain`, `cmdb_ci_service`, `cmdb_ci_service_auto`, `cmdb_ci_query_based_service`, `cmdb_ci_service_discovered`, `cmdb_ci_service_calculated`, `cmdb_ci_service_by_tags`, `cmdb_ci_service_business`, `cmdb_ci_service_technical`, `service_offering`, `cmdb_ci_spkg`, `cmdb_ci_vm_object`, `cmdb_ci_avi_controller`, `cmdb_ci_avi_controller_cluster`, `cmdb_ci_avi_service_engine`, `cmdb_ci_avi_tenant`, `cmdb_ci_lb_backend_server`, `cmdb_ci_lb_health_service`, `cmdb_ci_vm_instance`, `cmdb_ci_vmware_instance`
 
 ## Columns defined on `cmdb_ci`
 
@@ -99,6 +99,7 @@ sources:
 | `life_cycle_stage_status` | Life Cycle Stage Status | reference | `life_cycle_stage_status` | instance |  |
 | `managed_by_group` | Managed by group | reference | `sys_user_group` | instance |  |
 | `product_instance_id` | Product instance identifier | string |  | instance |  |
+| `cmdb_ot_entity` | OT device details | reference | `cmdb_ot_entity` | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Operational technology (OT) details record for the CI, when it is an industrial device. |
 
 ## Inherited columns available on `cmdb_ci`
 
@@ -149,28 +150,30 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 Filter on the value; the label is translated (see concepts/localization-notes.md).
 
-| Value | Label |
-|---|---|
-| `ACC-Visibility` | ACC-Visibility |
-| `AgentClientCollector` | AgentClientCollector |
-| `Altiris` | Altiris |
-| `Cloud Insights Billing` | Cloud Insights Billing |
-| `CredentiallessDiscovery` | CredentiallessDiscovery |
-| `EventManagement` | EventManagement |
-| `Health Log Analytics` | Health Log Analytics |
-| `ImportSet` | ImportSet |
-| `LANDesk` | LANDesk |
-| `MS SMS` | MS SMS |
-| `Manual Entry` | Manual Entry |
-| `Manual via IRE` | Manual via IRE |
-| `ManualStagingTable` | ManualStagingTable |
-| `OpenView` | OpenView |
-| `Other Automated` | Other Automated |
-| `PatternDesigner` | PatternDesigner |
-| `SNAssetManagement` | SNAssetManagement |
-| `ServiceNow` | ServiceNow |
-| `ServiceWatch` | ServiceWatch |
-| `Tivoli` | Tivoli |
+| Value | Label | Added by |
+|---|---|---|
+| `ACC-Visibility` | ACC-Visibility | base |
+| `AgentClientCollector` | AgentClientCollector | base |
+| `Altiris` | Altiris | base |
+| `Cloud Insights Billing` | Cloud Insights Billing | base |
+| `CredentiallessDiscovery` | CredentiallessDiscovery | base |
+| `EventManagement` | EventManagement | base |
+| `Health Log Analytics` | Health Log Analytics | base |
+| `ImportSet` | ImportSet | base |
+| `LANDesk` | LANDesk | base |
+| `MS SMS` | MS SMS | base |
+| `Manual Entry` | Manual Entry | base |
+| `Manual via IRE` | Manual via IRE | base |
+| `ManualStagingTable` | ManualStagingTable | base |
+| `OpenView` | OpenView | base |
+| `Other Automated` | Other Automated | base |
+| `PatternDesigner` | PatternDesigner | base |
+| `SNAssetManagement` | SNAssetManagement | base |
+| `ServiceNow` | ServiceNow | base |
+| `ServiceWatch` | ServiceWatch | base |
+| `Tivoli` | Tivoli | base |
+| `VR-Manual` | VR-Manual | [Vulnerability Response](../plugins/vulnerability-response.md) |
+| `VR-Unknown` | VR-Unknown | [Vulnerability Response](../plugins/vulnerability-response.md) |
 
 ### Choice values for `cmdb_ci.due_in`
 
@@ -254,6 +257,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
+| `cmdb_ot_entity` | `cmdb_ot_entity` | `cmdb_ot_entity.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci` or its parents)
@@ -262,6 +266,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
+| `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
 | `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
@@ -274,6 +280,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

@@ -85,6 +85,7 @@ sources:
 | `latitude` | Latitude | float |  | instance, plugin: [Geolocation](../plugins/security-incident-response-dependencies.md) | Last recorded latitude of the user in decimal degrees. Written by the Geolocation features when geolocation_tracked is true (task forms, mobile app); each change also adds a row to the geolocation history table. Empty when tracking is off. Added by the Geolocation plugin. |
 | `longitude` | Longitude | float |  | instance, plugin: [Geolocation](../plugins/security-incident-response-dependencies.md) | Last recorded longitude of the user in decimal degrees. Written together with latitude by the Geolocation features while tracking is on, and mirrored into the geolocation history table. Empty when tracking is off. Added by the Geolocation plugin. |
 | `on_schedule` | On schedule | string (choice) |  | instance, plugin: [Service Management Core](../plugins/security-incident-response-dependencies.md) | How the agent says their day is going against the plan: on time, ahead, or behind by under 30 minutes, 30 to 60 minutes, or over an hour. The agent sets it from the Profile page or the mobile Schedule Status screen, and the dispatcher sees it in Dispatcher Workspace. Use it as a hint for re-planning, not as a measured value. Added by Service Management Core. |
+| `business_criticality` | Business impact | integer (choice) |  | instance, plugin: [Security Support Common](../plugins/vulnerability-response.md) | How critical the user is to the business, as a choice value; Security Operations apps use it (use in risk scoring inferred). |
 
 ## Inherited columns available on `sys_user`
 
@@ -287,6 +288,16 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `behind_more60` | Behind schedule, more than an hour |
 | `ahead` | Ahead of schedule |
 
+### Choice values for `sys_user.business_criticality`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `1` | 1 - Critical |
+| `2` | 2 - High |
+| `3` | 3 - Non-critical |
+
 ## Outgoing references from `sys_user` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -353,19 +364,20 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sc_req_item` | `requested_for` | `sys_user` |
 | `sc_request` | `requested_for` | `sys_user` |
 | `service_offering` | `technical_contact` | `sys_user` |
-| `sys_user` | `manager` | `sys_user` |
-| `sys_user_grmember` | `user` | `sys_user` |
-| `sys_user_group` | `default_assignee` | `sys_user` |
-| `sys_user_group` | `manager` | `sys_user` |
-| `sys_user_has_role` | `user` | `sys_user` |
-| `sysapproval_approver` | `approver` | `sys_user` |
-| `sysapproval_group` | `approval_user` | `sys_user` |
-| `task` | `additional_assignee_list` | `sys_user` |
-| `task` | `assigned_to` | `sys_user` |
-| `task` | `closed_by` | `sys_user` |
-| `task` | `opened_by` | `sys_user` |
-| `task` | `watch_list` | `sys_user` |
-| `task` | `work_notes_list` | `sys_user` |
+| `sm_order` | `caller` | `sys_user` |
+| `sm_order` | `opened_for` | `sys_user` |
+| `sm_order` | `previous_agent` | `sys_user` |
+| `sm_task` | `opened_for` | `sys_user` |
+| `sm_task` | `previous_agent` | `sys_user` |
+| `sn_bia_analysis` | `bcm_lead` | `sys_user` |
+| `sn_si_incident` | `affected_user` | `sys_user` |
+| `sn_si_incident` | `allowed_members` | `sys_user` |
+| `sn_si_incident` | `new_pir_respondents` | `sys_user` |
+| `sn_si_incident` | `pir_respondents` | `sys_user` |
+| `sn_si_incident` | `special_access_read` | `sys_user` |
+| `sn_si_incident` | `special_access_write` | `sys_user` |
+| `sn_si_m2m_task_affected_user` | `user` | `sys_user` |
+| … | 21 more in graph/references.json | |
 
 ## Related tables and join paths
 

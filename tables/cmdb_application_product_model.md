@@ -88,6 +88,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `weight_decimal` | decimal |  | `cmdb_model` |
 | `weight_unit` | string |  | `cmdb_model` |
 | `width` | decimal |  | `cmdb_model` |
+| `classification_code` | reference | `sn_ent_model_classification` | `cmdb_model` |
+| `max_weight_capacity` | decimal |  | `cmdb_model` |
+| `max_weight_capacity_unit` | string |  | `cmdb_model` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -111,6 +114,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `main_component` | `cmdb_m2m_model_component` | `main_component.?` |
 | `product_catalog_item` | `sc_cat_item` | `product_catalog_item.name` |
+| `classification_code` | `sn_ent_model_classification` | `classification_code.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_application_product_model` or its parents)
@@ -121,6 +125,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `alm_asset` | `model` | `cmdb_model` |
 | `cmdb_ci` | `model_id` | `cmdb_model` |
 | `sc_cat_item` | `model` | `cmdb_model` |
+| `sm_order` | `template` | `cmdb_model` |
+| `sm_task` | `template` | `cmdb_model` |
 
 ## Confidence legend
 

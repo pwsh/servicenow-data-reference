@@ -36,6 +36,10 @@ sources:
 | `database` | DataBase | string |  | instance |  |
 | `engine_edition` | Engine edition | string (choice) |  | instance |  |
 | `port_dynamic` | Port dynamic | boolean |  | instance |  |
+| `cluster_id` | Cluster ID | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). |
+| `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. |
+| `host` | Host | reference | `cmdb_ci_server` | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Server that hosts the database instance. |
+| `host_id` | Host ID | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identifier of the host in the source system, as text (inferred). |
 
 ## Inherited columns available on `cmdb_ci_db_mssql_instance`
 
@@ -129,6 +133,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
 | `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
 | `product_instance_id` | string |  | `cmdb_ci` |
+| `cmdb_ot_entity` | reference | `cmdb_ot_entity` | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -143,21 +148,37 @@ These come from parent classes (or are platform system fields) and can be querie
 
 Filter on the value; the label is translated (see concepts/localization-notes.md).
 
-| Value | Label |
-|---|---|
-| `2022` | 2022 |
-| `2019` | 2019 |
-| `2017` | 2017 |
-| `2016` | 2016 |
-| `2012` | 2012 |
-| `2008` | 2008 |
-| `2005` | 2005 |
-| `2000` | 2000 |
+| Value | Label | Added by |
+|---|---|---|
+| `2022` | 2022 | base |
+| `2019` | 2019 | base |
+| `2017` | 2017 | base |
+| `2016` | 2016 | base |
+| `2012` | 2012 | base |
+| `2008` | 2008 | base |
+| `2005` | 2005 | base |
+| `2000` | 2000 | base |
+| `2008 R2` | 2008 R2 | [Vulnerability Response](../plugins/vulnerability-response.md) |
+| `2014` | 2014 | [Vulnerability Response](../plugins/vulnerability-response.md) |
+
+### Choice values for `cmdb_ci_db_mssql_instance.engine_edition`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label | Added by |
+|---|---|---|
+| `Enterprise` | Enterprise | [Vulnerability Response](../plugins/vulnerability-response.md) |
+| `Standard` | Standard | [Vulnerability Response](../plugins/vulnerability-response.md) |
+| `Developer` | Developer | [Vulnerability Response](../plugins/vulnerability-response.md) |
+| `Express` | Express | [Vulnerability Response](../plugins/vulnerability-response.md) |
+| `Web` | Web | [Vulnerability Response](../plugins/vulnerability-response.md) |
 
 ## Outgoing references from `cmdb_ci_db_mssql_instance` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
+| `cluster_name` | `cmdb_ci_rubrik_cluster` | `cluster_name.?` |
+| `host` | `cmdb_ci_server` | `host.name` |
 | `classifier` | `discovery_classy_proc` | `classifier.?` |
 | `running_process` | `cmdb_running_process` | `running_process.?` |
 | `software_install` | `cmdb_sam_sw_install` | `software_install.?` |
@@ -184,16 +205,18 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
+| `cmdb_ot_entity` | `cmdb_ot_entity` | `cmdb_ot_entity.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_db_mssql_instance` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
-| `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci_db_instance` |
 | `cmdb_ci_db_catalog` | `instance` | `cmdb_ci_db_instance` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
+| `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
 | `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
@@ -206,6 +229,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

@@ -1,83 +1,12 @@
 {
-  "about": "Plugins and store apps worth installing on the developer instance next, ordered by popularity in real deployments and by how much their data links to the tables already in the reference (CMDB CIs, people, groups, assets, task-based records). Security and GRC apps come first because only their dependency plugins are installed, not the applications. Names marked (unverified) were not confirmed in the docs read.",
+  "about": "Plugins and store apps worth installing on the developer instance next, ordered by popularity in real deployments and by how much their data links to the tables already in the reference (CMDB CIs, people, groups, assets, task-based records). Vulnerability Response, Security Incident Response and Business Impact Analysis are already covered and no longer listed. Names marked (unverified) were not confirmed in the docs read.",
   "items": [
-    {
-      "name": "Vulnerability Response",
-      "id": "sn_vul (store app)",
-      "kind": "store_app",
-      "area": "Security Operations",
-      "why": "The most widely deployed security app. Every vulnerable item points at a CI, so it ties directly to the CMDB tree already curated, and remediation tasks extend task. The installed dependency plugin com.snc.vul_dep is only a prerequisite: it does not install sn_vul, so the sn_vul_* tables are still absent. Note the docs describe a migration path to Unified Security Exposure Management; versions below v30 stay on classic VR.",
-      "key_tables": [
-        "sn_vul_vulnerable_item",
-        "sn_vul_vulnerability",
-        "sn_vul_remediation_task",
-        "sn_vul_entry",
-        "sn_vul_third_party_entry",
-        "sn_vul_nvd_entry",
-        "sn_vul_detection",
-        "sn_vul_scanner",
-        "sn_vul_solution",
-        "sn_vul_software",
-        "sn_vul_assignment_rule"
-      ],
-      "links_to": [
-        "cmdb_ci (sn_vul_vulnerable_item.cmdb_ci)",
-        "task (remediation task, unverified parent)",
-        "sys_user",
-        "sys_user_group",
-        "change_request (sn_vul_action_create_cr flow, unverified link)",
-        "cmdb_software_instance (unverified)"
-      ],
-      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Needs the Vulnerability Response Dependencies plugin (already present as com.snc.vul_dep) and benefits from demo data. Third-party scanner integrations (Qualys, Rapid7, Tenable) are separate store apps and are not needed to get the tables.",
-      "export_hint": "--prefix sn_vul_",
-      "priority": "high",
-      "doc_sources": [
-        "https://www.servicenow.com/docs/r/security-management/vulnerability-response/install-and-configure-vr.html",
-        "https://www.servicenow.com/docs/r/security-management/vulnerability-response/installed-with-vr.html",
-        "https://www.servicenow.com/docs/r/security-management/vulnerability-response/cj-vr-setup.html"
-      ]
-    },
-    {
-      "name": "Security Incident Response",
-      "id": "sn_si (store app); dependency plugin com.snc.si_dep",
-      "kind": "store_app",
-      "area": "Security Operations",
-      "why": "Second most common security app, and a direct sibling of incident. sn_si_incident extends task, so the task model, task_ci links, journals, approvals and SLAs already curated carry over. The installed com.snc.si_dep is only the dependency plugin. Installing sn_si pulls in the Security Incident Response Workspace and the shared sn_sec_cmn and sn_ti (threat intelligence) tables.",
-      "key_tables": [
-        "sn_si_incident",
-        "sn_si_task",
-        "sn_si_request",
-        "sn_si_scan_request",
-        "sn_si_incident_template",
-        "sn_si_task_template",
-        "sn_si_calculator",
-        "sn_si_m2m_task_affected_user (seen in a property value)",
-        "sn_ti_m2m_task_observables (seen in a property value)"
-      ],
-      "links_to": [
-        "task",
-        "incident (related records, unverified)",
-        "sys_user",
-        "sys_user_group",
-        "cmdb_ci (affected CIs, table name unverified)",
-        "sys_journal_field",
-        "task_sla",
-        "sysapproval_approver"
-      ],
-      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Install from the store, then run Security Incident > Analyst Workspace Setup > Setup Assistant (needs sn_secops_setup.admin). Version 13.4.5 and later auto-installs the workspace.",
-      "export_hint": "--prefix sn_si_  (also --prefix sn_ti_ and sn_sec_cmn_)",
-      "priority": "high",
-      "doc_sources": [
-        "https://www.servicenow.com/docs/r/security-management/security-incident-response/install-and-configure-sir.html",
-        "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html"
-      ]
-    },
     {
       "name": "Configuration Compliance",
       "id": "sn_vulc (store app, scope from table prefix; plugin id unverified)",
       "kind": "store_app",
       "area": "Security Operations",
-      "why": "Pairs with Vulnerability Response: it records test results for policies and benchmarks against CIs and groups results into remediation tasks. Useful once sn_vul exists, so the CI-to-findings pattern can be shown for both vulnerabilities and misconfigurations.",
+      "why": "Pairs with Vulnerability Response: it records test results for policies and benchmarks against CIs and groups results into remediation tasks. With sn_vul now in the reference, the CI-to-findings pattern can be shown for both vulnerabilities and misconfigurations.",
       "key_tables": [
         "sn_vulc_result",
         "sn_vulc_test",

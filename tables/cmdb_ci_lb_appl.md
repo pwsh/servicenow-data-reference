@@ -123,6 +123,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
 | `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
 | `product_instance_id` | string |  | `cmdb_ci` |
+| `cmdb_ot_entity` | reference | `cmdb_ot_entity` | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -163,6 +164,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
+| `cmdb_ot_entity` | `cmdb_ot_entity` | `cmdb_ot_entity.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_lb_appl` or its parents)
@@ -171,6 +173,8 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
+| `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
 | `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
@@ -183,6 +187,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

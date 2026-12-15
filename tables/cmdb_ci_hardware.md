@@ -33,6 +33,11 @@ sources:
 | `internet_facing` | Internet Facing | boolean |  | instance |  |
 | `most_frequent_user` | Most frequent logged in user | reference | `sys_user` | instance |  |
 | `processor_name` | Processor name | reference | `samp_processor_definition` | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Normalized processor definition for the hardware, used by SAM for per-processor and per-core license metrics. Set by SAM normalization of discovered CPU data. |
+| `allotted_electric_power` | Allotted Electric Power | decimal |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Electric power allotted to the device. Read it with allotted_electric_power_unit. |
+| `allotted_electric_power_unit` | Allotted Electric Power unit | string (choice) |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Unit for allotted_electric_power. |
+| `frame_identification_code` | Frame Identification Code | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identification code of the frame, as text (exact use not verified). |
+| `os_install` | OS Install | reference | `cmdb_sam_sw_install` | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Software installation record for the operating system on this device. |
+| `service_tag` | Service Tag | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Manufacturer's service tag of the device. Compare with serial_number, which is a separate column. |
 
 ## Inherited columns available on `cmdb_ci_hardware`
 
@@ -111,6 +116,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
 | `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
 | `product_instance_id` | string |  | `cmdb_ci` |
+| `cmdb_ot_entity` | reference | `cmdb_ot_entity` | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -141,12 +147,24 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `pending_transfer` | Pending Transfer |
 | `stolen` | Stolen |
 
+### Choice values for `cmdb_ci_hardware.allotted_electric_power_unit`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `W` | Watts (W) |
+| `KW` | Kilowatts (KW) |
+| `MW` | Megawatts (MW) |
+| `HP` | Horsepower (HP) |
+
 ## Outgoing references from `cmdb_ci_hardware` (resolve these to display values)
 
 | Column | → Table | Display with |
 |---|---|---|
 | `most_frequent_user` | `sys_user` | `most_frequent_user.name` |
 | `processor_name` | `samp_processor_definition` | `processor_name.?` |
+| `os_install` | `cmdb_sam_sw_install` | `os_install.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -170,6 +188,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
+| `cmdb_ot_entity` | `cmdb_ot_entity` | `cmdb_ot_entity.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_hardware` or its parents)
@@ -178,6 +197,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
+| `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
 | `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
@@ -190,6 +211,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

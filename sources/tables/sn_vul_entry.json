@@ -1,0 +1,2858 @@
+{
+  "table": "sn_vul_entry",
+  "label": "Vulnerability Entry",
+  "extends": null,
+  "group": "security",
+  "description": "The vulnerability catalogue: one row per known vulnerability (a CVE from NVD, a scanner-specific ID such as a Qualys QID or Tenable plugin, or an application vulnerability), with severity, CVSS v2/v3/v4 scores and exploit data. Vulnerable items point here. Query the base table to get every kind of vulnerability; sys_class_name tells which subclass a row is.",
+  "display_field": "classification",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/vulnerability-response/c_NVDAndCWEDataImport.html",
+    "https://www.servicenow.com/docs/r/security-management/vulnerability-response/nvd-vuln-integration.html",
+    "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vulnerable-item-fields.html",
+    "https://www.servicenow.com/docs/r/security-management/vulnerability-response/installed-with-vr.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Central Vulnerability Database plugin.",
+    "Extendable base table (created by the Central Vulnerability Database package). Subclasses on the checked instance: sn_vul_nvd_entry (NVD CVEs), sn_vul_third_party_entry (scanner vulnerabilities such as QIDs or plugins) and sn_vul_app_vul_entry (application vulnerabilities, not curated).",
+    "Severity vs risk: normalized_severity (label 'Modified severity') is the severity VR uses, on a 1 Critical .. 5 None scale; source_normalized_severity is the source's severity mapped to that scale; source_severity is the source's raw value; is_severity_recasted shows a manual recast. CVSS scores are in score (v2), v3_base_score and v4_base_score with the matching *_base_severity strings. risk_score / risk_rating here are roll-ups of the risk of the active VIs, not properties of the vulnerability.",
+    "Roll-up columns (count_active_vi, active_nd_vis, total_vis, total_nd_vis, percent_*, max_risk_score, risk_score, risk_rating) are stored and refreshed by the app; *_nd_* excludes deferred findings.",
+    "Exploit intelligence: exploit, malware_kit, public_exploit, active_exploit, easily_exploitable, exploit_attack_vector, exploit_skill_level, cisa_exists (CISA KEV) with due_date, ransomware, epss_score / epss_percentile, and the SSVC-style automatable, exploitation, technical_impact.",
+    "A third-party entry links to the CVEs it covers through sn_vul_third_party_entry.cve_id / cves_list and the M2M table sn_vul_m2m_entry_cve.",
+    "Display field: sys_dictionary marks THREE columns of sn_vul_entry as display = true: id (package Vulnerability Response), classification and classification_type (package Central Vulnerability Database). The merge picked classification, which is usually empty unless a classification rule ran. Which one the platform actually shows is not verified; the VI form docs describe the Vulnerability reference as showing the vulnerability ID, so id (for example CVE-2024-1234 or a scanner QID) is most likely what users see. Query and join on sys_id; show id, not the reference display value. The same three-flag pattern exists on sn_sec_cmn_src_ci (classification, classification_type, number).",
+    "Checked instance: table exists, 0 rows (no NVD or scanner data loaded)."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_vul_vulnerable_item",
+      "via": "sn_vul_vulnerable_item.vulnerability -> sn_vul_entry",
+      "why": "Where this vulnerability was found (one VI per CI)"
+    },
+    {
+      "table": "sn_vul_detection",
+      "via": "sn_vul_detection.vulnerability -> sn_vul_entry",
+      "why": "Raw scanner detections"
+    },
+    {
+      "table": "sn_vul_vulnerability",
+      "via": "sn_vul_vulnerability.sn_vul_entry -> sn_vul_entry",
+      "why": "Remediation tasks grouped per vulnerability"
+    },
+    {
+      "table": "sn_vul_solution",
+      "via": "sn_vul_entry.preferred_solution -> sn_vul_solution; sn_vul_m2m_vulnerability_solution.sn_vul_entry -> sn_vul_entry",
+      "why": "Preferred and all known solutions"
+    },
+    {
+      "table": "sn_vul_nvd_entry",
+      "via": "sn_vul_nvd_entry extends sn_vul_entry",
+      "why": "NVD CVE rows"
+    },
+    {
+      "table": "sn_vul_third_party_entry",
+      "via": "sn_vul_third_party_entry extends sn_vul_entry",
+      "why": "Scanner-specific vulnerability rows"
+    },
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "sn_vul_entry.business_application -> cmdb_ci_business_app",
+      "why": "Primary business application tagged on the vulnerability"
+    },
+    {
+      "table": "cmdb_ci_service",
+      "via": "sn_vul_entry.service -> cmdb_ci_service",
+      "why": "Primary service tagged on the vulnerability"
+    }
+  ],
+  "columns": [
+    {
+      "name": "access_complexity",
+      "label": "Access complexity (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 base metric: access complexity (how hard the attack is). Filled from NVD or the scanner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MEDIUM",
+          "label": "Medium"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "access_vector",
+      "label": "Access vector (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 base metric: access vector (network, adjacent network or local). Filled from NVD or the scanner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "ADJACENT_NETWORK",
+          "label": "Adjacent network"
+        },
+        {
+          "value": "NETWORK",
+          "label": "Network"
+        },
+        {
+          "value": "LOCAL",
+          "label": "Local"
+        }
+      ]
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the vulnerability record is active in the catalogue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "active_exploit",
+      "label": "Active exploit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the vulnerability is exploited in the wild: 1 Yes, 2 No, 3 Unknown (default).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "2",
+          "label": "No"
+        },
+        {
+          "value": "3",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "active_nd_vis",
+      "label": "Active findings",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Active findings with this vulnerability, not counting deferred ones (stored roll-up).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "authentication",
+      "label": "Authentication (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 base metric: authentication (how often an attacker must authenticate). Filled from NVD or the scanner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "SINGLE_INSTANCE",
+          "label": "Single instance"
+        },
+        {
+          "value": "MULTIPLE_INSTANCES",
+          "label": "Multiple instances"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "name": "automatable",
+      "label": "Automatable",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "SSVC decision value: can exploitation be automated at scale (yes / no).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "yes",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "availability_impact",
+      "label": "Availability impact (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 base metric: availability impact. Filled from NVD or the scanner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "PARTIAL",
+          "label": "Partial"
+        },
+        {
+          "value": "COMPLETE",
+          "label": "Complete"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "name": "business_application",
+      "label": "Business application",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "Primary business application associated with the vulnerability (set by classification or manually).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "business_applications",
+      "label": "Business applications",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "All business applications associated with the vulnerability (list).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "cisa_exists",
+      "label": "CISA KEV (BOD 22-01)",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the vulnerability is in the CISA Known Exploited Vulnerabilities catalogue (BOD 22-01).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "classification",
+      "label": "Classification",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Classification value set by a classification rule. Flagged as a display field in sys_dictionary (see notes).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "classification_rule",
+      "label": "Classification rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_wf_classification_rule",
+      "description": "Classification rule (sn_sec_wf_classification_rule) that set classification.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "classification_type",
+      "label": "Classification type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Classification type set by a classification rule. Also flagged as display field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "collateral_damage_potential",
+      "label": "Collateral damage potential",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 environmental metric: potential for collateral damage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "confidentiality_impact",
+      "label": "Confidentiality impact (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 base metric: confidentiality impact. Filled from NVD or the scanner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "PARTIAL",
+          "label": "Partial"
+        },
+        {
+          "value": "COMPLETE",
+          "label": "Complete"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "name": "count_active_vi",
+      "label": "Vulnerable items",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Active VIs with this vulnerability, deferred included (stored roll-up).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "cwe_id",
+      "label": "CWE entry",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_cwe",
+      "description": "CWE weakness (sn_vul_cwe) that classifies the root cause.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "date_published",
+      "label": "Date published",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the vulnerability was published by its source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "due_date",
+      "label": "CISA due date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Remediation due date set by CISA for KEV entries.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "easily_exploitable",
+      "label": "Easily exploitable",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when a public exploit makes the vulnerability easy to use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "epss_last_date_modified",
+      "label": "EPSS Last Modified",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "When the EPSS values were last updated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "epss_percentile",
+      "label": "EPSS Percentile",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "EPSS percentile: how the exploit probability ranks against all scored CVEs.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 38,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "epss_score",
+      "label": "EPSS Score",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "EPSS score: estimated probability of exploitation in the next 30 days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 38,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "exploit",
+      "label": "Exploit exists",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether at least one exploit is published on a public exploit source: 1 Yes, 2 No (default).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "2",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "exploit_attack_vector",
+      "label": "Exploit attack vector",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Most dangerous attack vector among known exploits: 1 Remote, 2 Local.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Remote"
+        },
+        {
+          "value": "2",
+          "label": "Local"
+        }
+      ]
+    },
+    {
+      "name": "exploit_skill_level",
+      "label": "Exploit skill level",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Lowest skill needed to use a known exploit: 1 Novice, 2 Intermediate, 3 Expert.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Novice"
+        },
+        {
+          "value": "2",
+          "label": "Intermediate"
+        },
+        {
+          "value": "3",
+          "label": "Expert"
+        }
+      ]
+    },
+    {
+      "name": "exploitability",
+      "label": "Exploitability (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 temporal metric: exploitability (unproven to high).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "UNPROVEN",
+          "label": "Unproven"
+        },
+        {
+          "value": "PROOF_OF_CONCEPT",
+          "label": "Proof-of-concept"
+        },
+        {
+          "value": "FUNCTIONAL",
+          "label": "Functional"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        },
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not defined"
+        }
+      ]
+    },
+    {
+      "name": "exploitation",
+      "label": "Exploitation",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "SSVC decision value: evidence of exploitation (none, public proof of concept, active).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "poc",
+          "label": "Public PoC"
+        },
+        {
+          "value": "active",
+          "label": "Active"
+        }
+      ]
+    },
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Vulnerability identifier from the source, for example a CVE ID, a Qualys QID or a Tenable plugin ID. Flagged as a display field; the value users normally see.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "integration_fw_run",
+      "label": "Integration run",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_int_fw_integration_run",
+      "description": "Integration framework run that last updated the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "integration_run",
+      "label": "Integration run",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_integration_run",
+      "description": "Classic integration run that last updated the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "integrity_impact",
+      "label": "Integrity impact (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 base metric: integrity impact. Filled from NVD or the scanner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "PARTIAL",
+          "label": "Partial"
+        },
+        {
+          "value": "COMPLETE",
+          "label": "Complete"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "name": "is_severity_recasted",
+      "label": "Recasted severity",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when someone adjusted the severity manually (recast).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "justification_notes",
+      "label": "Justification notes",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Journal of reasons given for manual changes such as a severity recast.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "last_modified",
+      "label": "Last modified",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the source last modified the vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "malware_kit",
+      "label": "Malware Kit exists",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a malware kit exists for the vulnerability: 1 Yes, 2 No (default).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "2",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "max_risk_score",
+      "label": "Highest VI risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Highest risk score among the active VIs with this vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name or title of the vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "normalized_severity",
+      "label": "Modified severity",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Severity VR works with (label 'Modified severity'): 1 Critical, 2 High, 3 Medium, 4 Low, 5 None. Equals the source severity unless recast.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Medium"
+        },
+        {
+          "value": "4",
+          "label": "4 - Low"
+        },
+        {
+          "value": "5",
+          "label": "5 - None"
+        }
+      ]
+    },
+    {
+      "name": "percent_nd_vi_complete",
+      "label": "% findings remediated",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Share of non-deferred findings with this vulnerability already remediated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "percent_vi_complete",
+      "label": "% findings remediated",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Share of all findings with this vulnerability already remediated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "preferred_solution",
+      "label": "Preferred solution",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_solution",
+      "description": "Best solution (sn_vul_solution), the one highest in the supersedence chain.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "public_exploit",
+      "label": "Public exploit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a public exploit exists: 1 Yes, 2 No, 3 Unknown (default).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "2",
+          "label": "No"
+        },
+        {
+          "value": "3",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "ransomware",
+      "label": "Known ransomware",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the vulnerability is known to be used in ransomware campaigns.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "recalculate_flag",
+      "label": "Run vulnerability calculator",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Set when the vulnerability changed enough that all its VIs need a new risk score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "remediation_level",
+      "label": "Remediation level (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 temporal metric: remediation level (official fix, temporary fix, workaround, unavailable).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "OFFICIAL_FIX",
+          "label": "Official fix"
+        },
+        {
+          "value": "TEMPORARY_FIX",
+          "label": "Temporary Fix"
+        },
+        {
+          "value": "WORKAROUND",
+          "label": "Workaround"
+        },
+        {
+          "value": "UNAVAILABLE",
+          "label": "Unavailable"
+        },
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not defined"
+        }
+      ]
+    },
+    {
+      "name": "remediation_type",
+      "label": "Remediation type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the vulnerability is fixed: 1 Patch, 2 Configuration change, 3 Patch and configuration change, 4 Countermeasure.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Patch"
+        },
+        {
+          "value": "2",
+          "label": "Configuration change"
+        },
+        {
+          "value": "3",
+          "label": "Patch and Configuration change"
+        },
+        {
+          "value": "4",
+          "label": "Countermeasure"
+        }
+      ]
+    },
+    {
+      "name": "report_confidence",
+      "label": "Report confidence (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 temporal metric: confidence in the report.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "UNCONFIRMED",
+          "label": "Unconfirmed"
+        },
+        {
+          "value": "UNCORROBORATED",
+          "label": "Uncorroborated"
+        },
+        {
+          "value": "CONFIRMED",
+          "label": "Confirmed"
+        },
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not defined"
+        }
+      ]
+    },
+    {
+      "name": "risk_rating",
+      "label": "Risk rating",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Risk bucket from risk_score: 1 Critical .. 5 None.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Medium"
+        },
+        {
+          "value": "4",
+          "label": "4 - Low"
+        },
+        {
+          "value": "5",
+          "label": "5 - None"
+        }
+      ]
+    },
+    {
+      "name": "risk_reduction",
+      "label": "Risk reduction",
+      "type": "boolean",
+      "choice": true,
+      "reference": null,
+      "description": "Whether risk reduction (compensating controls lowering VI risk) is enabled for this vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "true",
+          "label": "Enabled"
+        },
+        {
+          "value": "false",
+          "label": "Disabled"
+        }
+      ]
+    },
+    {
+      "name": "risk_score",
+      "label": "Risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Roll-up of the risk scores of the active VIs with this vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "score",
+      "label": "Vulnerability score (v2)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v2 base score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "score_generated",
+      "label": "Score generated (v2)",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the CVSS v2 score was generated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "security_requirements_ar",
+      "label": "Security requirements - availability requirement",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 environmental metric: availability requirement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "security_requirements_cr",
+      "label": "Security requirements - confidentiality requirement",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 environmental metric: confidentiality requirement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "security_requirements_ir",
+      "label": "Security requirements - integrity requirement",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 environmental metric: integrity requirement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "service",
+      "label": "Service",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "Primary service associated with the vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "services",
+      "label": "Services",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "All services associated with the vulnerability (list).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "software_raw",
+      "label": "Softwares",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Affected software as CPE strings from the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10000,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "solution",
+      "label": "Remediation notes",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Remediation notes for the vulnerability (HTML, label 'Remediation notes'); not the solution reference.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "solution_type",
+      "label": "Solution type",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of preferred solution: 1 Preferred, 2 Latest, 3 Manual.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Preferred"
+        },
+        {
+          "value": "2",
+          "label": "Latest"
+        },
+        {
+          "value": "3",
+          "label": "Manual"
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Vulnerability database or scanner the record came from (for example NVD).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "source_instance",
+      "label": "Source instance",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_int_impl",
+      "description": "Integration instance (sn_sec_int_impl) the record was imported through.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "source_normalized_severity",
+      "label": "Source severity",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Source severity mapped to the 1 Critical .. 5 None scale.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Medium"
+        },
+        {
+          "value": "4",
+          "label": "4 - Low"
+        },
+        {
+          "value": "5",
+          "label": "5 - None"
+        }
+      ]
+    },
+    {
+      "name": "source_pci",
+      "label": "PCI",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the source flags PCI implications.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "source_pci_severity",
+      "label": "PCI severity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "PCI severity from the source, when source_pci is true.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "source_risk_rating",
+      "label": "Source risk rating",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Risk bucket (1 Critical .. 5 None) from source_risk_score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Medium"
+        },
+        {
+          "value": "4",
+          "label": "4 - Low"
+        },
+        {
+          "value": "5",
+          "label": "5 - None"
+        }
+      ]
+    },
+    {
+      "name": "source_risk_score",
+      "label": "Source risk score",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Source-specific risk score, for example a Tenable VPR or a Rapid7 risk score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "source_severity",
+      "label": "Source Severity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Raw severity value from the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "status_updated_on",
+      "label": "Status updated on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the roll-up counts were last recalculated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "stig_severity",
+      "label": "STIG severity",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "DISA STIG category: I, II or III.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "I",
+          "label": "Category I"
+        },
+        {
+          "value": "II",
+          "label": "Category II"
+        },
+        {
+          "value": "III",
+          "label": "Category III"
+        }
+      ]
+    },
+    {
+      "name": "summary",
+      "label": "Summary",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short description of the vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "target_distribution",
+      "label": "Target distribution",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 environmental metric: target distribution.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "technical_impact",
+      "label": "Technical impact",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "SSVC decision value: control an attacker gains (partial or total).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "partial",
+          "label": "Partial"
+        },
+        {
+          "value": "total",
+          "label": "Total"
+        }
+      ]
+    },
+    {
+      "name": "temporal_score",
+      "label": "Temporal score (v2)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v2 temporal score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "threat",
+      "label": "Threat",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Description of the threat (HTML).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "total_nd_vis",
+      "label": "Total findings",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "All findings with this vulnerability without deferred ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "total_vis",
+      "label": "Total findings",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "All findings with this vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "v2_base_severity",
+      "label": "Vulnerability severity (v2)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v2 severity label (none, low, medium, high, critical).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MEDIUM",
+          "label": "Medium"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        },
+        {
+          "value": "CRITICAL",
+          "label": "Critical"
+        }
+      ]
+    },
+    {
+      "name": "v2_exploitability_subscore",
+      "label": "Exploitability subscore (v2)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v2 exploitability subscore.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v2_impact_subscore",
+      "label": "Impact subscore (v2)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v2 impact subscore.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v2_vector_string",
+      "label": "Vector string (v2)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v2 vector string.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v3_attack_complexity",
+      "label": "Attack complexity (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: attack complexity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MEDIUM",
+          "label": "Medium"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v3_attack_vector",
+      "label": "Attack vector (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: attack vector.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NETWORK",
+          "label": "Network"
+        },
+        {
+          "value": "ADJACENT_NETWORK",
+          "label": "Adjacent network"
+        },
+        {
+          "value": "LOCAL",
+          "label": "Local"
+        },
+        {
+          "value": "PHYSICAL",
+          "label": "Physical"
+        }
+      ]
+    },
+    {
+      "name": "v3_availability_impact",
+      "label": "Availability impact (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: availability impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v3_base_score",
+      "label": "Vulnerability score (v3)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v3 base score; the score most reports use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v3_base_severity",
+      "label": "Vulnerability severity (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 severity label (none, low, medium, high, critical).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MEDIUM",
+          "label": "Medium"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        },
+        {
+          "value": "CRITICAL",
+          "label": "Critical"
+        }
+      ]
+    },
+    {
+      "name": "v3_confidentiality_impact",
+      "label": "Confidentiality impact (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: confidentiality impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v3_exploit_code_maturity",
+      "label": "Exploit code maturity (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: exploit code maturity (temporal).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "UNPROVEN",
+          "label": "Unproven"
+        },
+        {
+          "value": "PROOF_OF_CONCEPT",
+          "label": "Proof-of-concept"
+        },
+        {
+          "value": "FUNCTIONAL",
+          "label": "Functional"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        },
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not defined"
+        }
+      ]
+    },
+    {
+      "name": "v3_exploitability_subscore",
+      "label": "Exploitability subscore (v3)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v3 exploitability subscore.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v3_impact_subscore",
+      "label": "Impact subscore (v3)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v3 impact subscore.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v3_integrity_impact",
+      "label": "Integrity impact (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: integrity impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v3_privileges_required",
+      "label": "Privileges required (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: privileges required.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v3_remediation_level",
+      "label": "Remediation level (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: remediation level (temporal).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "OFFICIAL_FIX",
+          "label": "Official fix"
+        },
+        {
+          "value": "TEMPORARY_FIX",
+          "label": "Temporary Fix"
+        },
+        {
+          "value": "WORKAROUND",
+          "label": "Workaround"
+        },
+        {
+          "value": "UNAVAILABLE",
+          "label": "Unavailable"
+        },
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not defined"
+        }
+      ]
+    },
+    {
+      "name": "v3_report_confidence",
+      "label": "Report confidence (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: report confidence (temporal).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "UNKNOWN",
+          "label": "Unknown"
+        },
+        {
+          "value": "REASONABLE",
+          "label": "Reasonable"
+        },
+        {
+          "value": "CONFIRMED",
+          "label": "Confirmed"
+        },
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not defined"
+        }
+      ]
+    },
+    {
+      "name": "v3_scope_change",
+      "label": "Scope change (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: scope (unchanged or changed).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "UNCHANGED",
+          "label": "Unchanged"
+        },
+        {
+          "value": "CHANGED",
+          "label": "Changed"
+        }
+      ]
+    },
+    {
+      "name": "v3_temporal_score",
+      "label": "Temporal score (v3)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v3 temporal score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v3_user_interaction",
+      "label": "User interaction (v3)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v3 metric: user interaction.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "REQUIRED",
+          "label": "Required"
+        }
+      ]
+    },
+    {
+      "name": "v3_vector_string",
+      "label": "Vector string (v3)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v3 vector string.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v4_attack_complexity",
+      "label": "Attack complexity (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: attack complexity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "HIGH",
+          "label": "High"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "name": "v4_attack_requirements",
+      "label": "Attack requirements (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: attack requirements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "PRESENT",
+          "label": "Present"
+        }
+      ]
+    },
+    {
+      "name": "v4_attack_vector",
+      "label": "Attack vector (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: attack vector.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NETWORK",
+          "label": "Network"
+        },
+        {
+          "value": "ADJACENT",
+          "label": "Adjacent"
+        },
+        {
+          "value": "LOCAL",
+          "label": "Local"
+        },
+        {
+          "value": "PHYSICAL",
+          "label": "Physical"
+        }
+      ]
+    },
+    {
+      "name": "v4_automatable",
+      "label": "Automatable (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 supplemental metric: automatable.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NO",
+          "label": "No"
+        },
+        {
+          "value": "YES",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "v4_base_score",
+      "label": "Vulnerability score (v4)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v4 base score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v4_base_severity",
+      "label": "Vulnerability severity (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 severity label.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MEDIUM",
+          "label": "Medium"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        },
+        {
+          "value": "CRITICAL",
+          "label": "Critical"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_attack_complexity",
+      "label": "Modified attack complexity (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: attack complexity; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_attack_requirements",
+      "label": "Modified attack requirements (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: attack requirements; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "PRESENT",
+          "label": "Present"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_attack_vector",
+      "label": "Modified attack vector (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: attack vector; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NETWORK",
+          "label": "Network"
+        },
+        {
+          "value": "ADJACENT",
+          "label": "Adjacent"
+        },
+        {
+          "value": "LOCAL",
+          "label": "Local"
+        },
+        {
+          "value": "PHYSICAL",
+          "label": "Physical"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_availability_requirement",
+      "label": "Availability requirements",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental metric: availability requirement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MEDIUM",
+          "label": "Medium"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_confidentiality_requirement",
+      "label": "Confidentiality requirements",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental metric: confidentiality requirement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MEDIUM",
+          "label": "Medium"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_integrity_requirement",
+      "label": "Integrity requirements",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental metric: integrity requirement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MEDIUM",
+          "label": "Medium"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_privileges_required",
+      "label": "Modified privileges required (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: privileges required; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_user_interaction",
+      "label": "Modified user interaction (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: user interaction; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "PASSIVE",
+          "label": "Passive"
+        },
+        {
+          "value": "ACTIVE",
+          "label": "Active"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_vul_sub_sys_availability_impact",
+      "label": "Modified subsequent system availability (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: subsequent system availability impact; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NEGLIGIBLE",
+          "label": "Negligible"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "SAFETY",
+          "label": "Safety"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_vul_sub_sys_confidentiality_impact",
+      "label": "Modified subsequent system confidentiality (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: subsequent system confidentiality impact; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NEGLIGIBLE",
+          "label": "Negligible"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_vul_sub_sys_integrity_impact",
+      "label": "Modified subsequent system integrity (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: subsequent system integrity impact; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NEGLIGIBLE",
+          "label": "Negligible"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "SAFETY",
+          "label": "Safety"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_vul_sys_availability_impact",
+      "label": "Modified vulnerable system availability (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: vulnerable system availability impact; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_vul_sys_confidentiality_impact",
+      "label": "Modified vulnerable system confidentiality (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: vulnerable system confidentiality impact; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_env_vul_sys_integrity_impact",
+      "label": "Modified vulnerable system integrity (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 environmental (modified) metric: vulnerable system integrity impact; overrides the base value for your environment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_exploit_maturity",
+      "label": "Exploit Maturity (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 threat metric: exploit maturity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "ATTACKED",
+          "label": "Attacked"
+        },
+        {
+          "value": "POC",
+          "label": "POC"
+        },
+        {
+          "value": "UNREPORTED",
+          "label": "Unreported"
+        }
+      ]
+    },
+    {
+      "name": "v4_privileges_required",
+      "label": "Privileges required (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: privileges required.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_provider_urgency",
+      "label": "Provider urgency (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 supplemental metric: provider urgency.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "CLEAR",
+          "label": "Clear"
+        },
+        {
+          "value": "GREEN",
+          "label": "Green"
+        },
+        {
+          "value": "AMBER",
+          "label": "Amber"
+        },
+        {
+          "value": "RED",
+          "label": "Red"
+        }
+      ]
+    },
+    {
+      "name": "v4_recovery",
+      "label": "Recovery (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 supplemental metric: recovery.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "AUTOMATIC",
+          "label": "Automatic"
+        },
+        {
+          "value": "USER",
+          "label": "User"
+        },
+        {
+          "value": "IRRECOVERABLE",
+          "label": "Irrecoverable"
+        }
+      ]
+    },
+    {
+      "name": "v4_safety",
+      "label": "Safety (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 supplemental metric: safety.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "NEGLIGIBLE",
+          "label": "Negligible"
+        },
+        {
+          "value": "PRESENT",
+          "label": "Present"
+        }
+      ]
+    },
+    {
+      "name": "v4_user_interaction",
+      "label": "User interaction (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: user interaction.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "PASSIVE",
+          "label": "Passive"
+        },
+        {
+          "value": "ACTIVE",
+          "label": "Active"
+        }
+      ]
+    },
+    {
+      "name": "v4_value_density",
+      "label": "Value density (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 supplemental metric: value density.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "DIFFUSE",
+          "label": "Diffuse"
+        },
+        {
+          "value": "CONCENTRATED",
+          "label": "Concentrated"
+        }
+      ]
+    },
+    {
+      "name": "v4_vector_string",
+      "label": "Vector string (v4)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "CVSS v4 vector string.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 200,
+      "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "v4_vul_response_effort",
+      "label": "Vulnerability response effort (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 supplemental metric: vulnerability response effort.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NOT_DEFINED",
+          "label": "Not Defined"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "MODERATE",
+          "label": "Moderate"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_vul_sub_sys_availability_impact",
+      "label": "Subsequent system availability (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: subsequent system availability impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_vul_sub_sys_confidentiality_impact",
+      "label": "Subsequent system confidentiality (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: subsequent system confidentiality impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_vul_sub_sys_integrity_impact",
+      "label": "Subsequent system integrity (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: subsequent system integrity impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_vul_sys_availability_impact",
+      "label": "Vulnerable system availability (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: vulnerable system availability impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_vul_sys_confidentiality_impact",
+      "label": "Vulnerable system confidentiality (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: vulnerable system confidentiality impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "v4_vul_sys_integrity_impact",
+      "label": "Vulnerable system integrity (v4)",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CVSS v4 base metric: vulnerable system integrity impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database",
+      "choices": [
+        {
+          "value": "NONE",
+          "label": "None"
+        },
+        {
+          "value": "LOW",
+          "label": "Low"
+        },
+        {
+          "value": "HIGH",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "vulnerability_status",
+      "label": "Vulnerability status",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Status of the vulnerability as given by the source (free text).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Central Vulnerability Database"
+    }
+  ],
+  "plugin": "Central Vulnerability Database"
+}

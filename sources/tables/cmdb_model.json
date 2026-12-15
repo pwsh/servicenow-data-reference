@@ -878,6 +878,42 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 15
+    },
+    {
+      "name": "classification_code",
+      "label": "Classification",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_ent_model_classification",
+      "description": "Classification record assigned to the model.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expanded Model and Asset Classes"
+    },
+    {
+      "name": "max_weight_capacity",
+      "label": "Max weight capacity",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Maximum weight the model can carry. Read it with max_weight_capacity_unit.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Expanded Model and Asset Classes"
+    },
+    {
+      "name": "max_weight_capacity_unit",
+      "label": "Max weight capacity unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Unit for max_weight_capacity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expanded Model and Asset Classes"
     }
   ]
 }

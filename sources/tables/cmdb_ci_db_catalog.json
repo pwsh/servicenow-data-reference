@@ -35,14 +35,50 @@
     },
     {
       "name": "database_instance",
-      "label": "Database instance",
+      "label": "Database Reference",
       "type": "reference",
       "choice": false,
-      "reference": "cmdb_ci_db_instance",
+      "reference": "cmdb_ci",
       "description": "",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
+    },
+    {
+      "name": "catalog_create_time",
+      "label": "Catalog Create Time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the database catalog was created in the database system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "catalog_owner",
+      "label": "Catalog Owner",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Owner of the catalog in the database system, as text; not a sys_user reference.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "disk_allocated_size_mb",
+      "label": "Disk Allocated Size (MB)",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Disk space allocated to the catalog, in MB.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 38,
+      "plugin": "CMDB CI Class Models"
     }
   ]
 }

@@ -363,6 +363,7 @@ def export(args) -> None:
         "build": build, "languages": langs, "tables": len(tables),
         "dictionary_entries": len(dictionary), "labels": len(docs), "choices": len(choices),
         "relationship_types": len(rel_types), "subclasses": bool(args.subclasses),
+        "prefixes": [p.strip() for p in args.prefix.split(",") if p.strip()],
         "note": "Instance URL and user intentionally not recorded.",
     })
     print(f"wrote sources/instance/: {len(tables)} tables, {len(dictionary)} dictionary entries, "

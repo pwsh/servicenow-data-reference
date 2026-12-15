@@ -19,11 +19,12 @@
    "name": "version",
    "label": "Version",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_avi_service_engine",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "CMDB CI Class Models",
    "name_basis": "docs",
    "description": "Service engine version.",
    "sources": [
@@ -56,6 +57,31 @@
    "choice": false,
    "defined_on": "cmdb_ci_vm_object",
    "confidence": "instance"
+  },
+  {
+   "name": "persistence_type",
+   "label": "Persistence Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "persistent",
+     "label": "Persistent"
+    },
+    {
+     "value": "non_persistent",
+     "label": "Non Persistent"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ],
+   "defined_on": "cmdb_ci_vm_object",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Whether the virtual object is persistent (inferred from the label)."
   },
   {
    "name": "name",
@@ -737,6 +763,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1371,6 +1407,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

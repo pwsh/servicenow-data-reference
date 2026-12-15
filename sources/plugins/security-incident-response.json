@@ -1,0 +1,228 @@
+{
+  "slug": "security-incident-response",
+  "title": "Security Incident Response",
+  "install": {
+    "name": "Security Incident Response",
+    "id": "sn_si",
+    "kind": "store_app",
+    "version": "14.4.4",
+    "export": "instance-sir-app",
+    "installed_with": [
+      "Security Incident Response Workspace (package)",
+      "Threat Intelligence Support Common (package, shared with Vulnerability Response and Threat Intelligence)"
+    ]
+  },
+  "labels": [
+    "Security Incident Response",
+    "Security Incident Response Workspace",
+    "Threat Intelligence Support Common"
+  ],
+  "summary": "Security Incident Response (SIR) is the Security Operations app in which a security team runs a security incident from intake and triage through analysis, containment, eradication, recovery and post-incident review. Its records are security incidents with response tasks, affected CIs and users, observables (indicators such as IPs, hashes and URLs) and links to ITSM incidents, problems and changes. Security analysts work them in the SIR Workspace; SIEM, EDR, email and threat-intelligence integrations create and enrich them.",
+  "what_it_adds": [
+    "Security incident (sn_si_incident, extends sm_order) with its own state model (Draft, Analysis, Contain, Eradicate, Recover, Review, Closed, Cancelled), SIR categories and sources, severity, risk, business impact and a calculated 0-100 risk score.",
+    "Response tasks (sn_si_task, extends sm_task), linked to the incident through the inherited parent column; playbooks and task templates create them.",
+    "Affected users (sn_si_m2m_task_affected_user, plus sn_si_unmatched_user for people not in sys_user); affected CIs and services use the platform tables task_ci and task_cmdb_ci_service.",
+    "Many-to-many links from a security incident to ITSM incidents, problems and changes (sn_si_m2m_related_incident, _problem, _change_request), next to the single incident, problem and change_request reference columns.",
+    "Threat intelligence data model shared with other Security Operations apps (Threat Intelligence Support Common): observables (sn_ti_observable) linked to tasks through sn_ti_m2m_task_observable, threat lookup results, sightings, indicators of compromise, security cases and the STIX 2 / MITRE ATT&CK and D3FEND libraries.",
+    "Intake channels: Security Incident catalog and templates, inbound security requests (sn_si_request) that can be converted to incidents, an import table (sn_si_incident_import) for SIEM and monitoring tools, and user-reported phishing (sn_si_phishing_email with headers and deny-rule audit), which can merge duplicate reports into one incident.",
+    "Restricted access per incident (enforce_restriction, allowed members and groups) and special read or privileged access for people outside Security Operations.",
+    "Calculators (severity, risk score, calculator groups), runbook documents (knowledge articles shown by condition), enrichment result tables (host details, running processes and services, network statistics, logged-on users, firewall logs, malware results), EDR profiles and host isolation entries.",
+    "Post-incident review: assessment respondents, assignment rules (sn_si_pir_condition), generated report (pir), report templates with branding and timeline settings, and knowledge article creation.",
+    "Security Incident Response Workspace configuration tables (sn_si_aw_*): quick filters, entry-point lists, relationship graph settings, conference call defaults and user preferences."
+  ],
+  "data": [
+    {
+      "table": "sn_si_incident",
+      "holds": "A security incident under investigation, with its scores, restrictions, MITRE summary and links to ITSM records.",
+      "written_by": "Security analysts (form, SIR Workspace), the Security Incident catalog, conversion of security requests, SIEM/EDR/monitoring integrations through sn_si_incident_import, user-reported phishing flows, calculators and playbooks."
+    },
+    {
+      "table": "sn_si_task",
+      "holds": "A response task for one action on a security incident.",
+      "written_by": "Analysts, playbooks and workflow templates (sn_si_task_template), assignees in other departments."
+    },
+    {
+      "table": "sn_ti_observable",
+      "holds": "One indicator value (IP, URL, domain, hash, email address) shared across incidents, tasks and cases.",
+      "written_by": "Analysts, observable extraction from incidents and emails, integrations, threat intelligence feeds; threat lookups update its finding."
+    },
+    {
+      "table": "sn_ti_m2m_task_observable",
+      "holds": "Link of an observable to a task, with its context.",
+      "written_by": "Analysts and automatic extraction when observables are added to an incident or task."
+    },
+    {
+      "table": "sn_ti_sighting",
+      "holds": "Where and how often an observable was seen in the environment, per sighting search.",
+      "written_by": "Sighting search integrations (SIEM, EDR, email search) run from the incident or a playbook."
+    },
+    {
+      "table": "sn_si_m2m_task_affected_user",
+      "holds": "A user affected by a security incident or response task, with phishing flags.",
+      "written_by": "Analysts, phishing playbooks and email search results."
+    },
+    {
+      "table": "sn_si_phishing_email",
+      "holds": "An email a user reported as phishing, with body, recipients, extracted observables and processing state.",
+      "written_by": "Inbound email processing and ingestion rules for user-reported phishing, the EML upload record producer, the Report Phish add-in."
+    },
+    {
+      "table": "sn_si_request",
+      "holds": "An inbound security request of lower urgency (for example a badge or a scan), which can be converted to a security incident.",
+      "written_by": "Requesters through the catalog, analysts."
+    },
+    {
+      "table": "sn_si_scan_request",
+      "holds": "A threat lookup or vulnerability scan request for files, URLs, IPs or hashes.",
+      "written_by": "Analysts from an incident or the Security Incident catalog."
+    },
+    {
+      "table": "sn_ti_case",
+      "holds": "A security case that groups security incidents, observables and tasks for deeper analysis (campaign, adversary or tag).",
+      "written_by": "Threat analysts; Add to Security Case on an incident."
+    },
+    {
+      "table": "sn_si_audit_log",
+      "holds": "Audit messages for enrichment runs and user actions on a task.",
+      "written_by": "Enrichment and orchestration scripts, user actions."
+    }
+  ],
+  "dependencies": [
+    "Security Incident Response Dependencies (com.snc.si_dep), installed earlier on the same PDI (see security-incident-response-dependencies.md); it brought Service Management Core (sm_order, sm_task), which the security incident and task tables extend.",
+    "Security Support Common (sn_sec_cmn) and Security Support Core (com.snc.security_support.core, sn_sec_core_*): shared Security Operations framework (integrations, capabilities, calculators, enrichment base tables, security tags, filter groups, email search). Shared with Vulnerability Response, which was installed first on this PDI; those packages are not in this file's labels and are covered by the Vulnerability Response plugin files (inferred from install order).",
+    "The Security Integration Framework package (4 tables) is present on the PDI. The vendor integrations and spokes (SIEM, EDR, email, threat lookup) are separate store apps that write to the import, enrichment and lookup tables; none was installed on the PDI (inferred from the table design and the docs' integration pages).",
+    "Optional: Vulnerability Response (sn_vul_entry and vulnerable items on the incident), Event Management (CI events and alerts lists), Customer Service Management (sn_customerservice_case link), Threat Intelligence (full sn_ti features), Major Security Incident Management (sn_msi roles)."
+  ],
+  "license": "Part of the Security Operations product family: a Security Incident Response subscription is needed in production. The app can be installed from the store on a personal developer instance (PDI) for development and testing.",
+  "pdi_notes": [
+    "Installed from the ServiceNow Store (application manager) as Security Incident Response 14.4.4 on the Brazil Patch 2 PDI, after Vulnerability Response (sn_vul 30.10.4). The step export instance-sir-app was compared with instance-vr-app.",
+    "That comparison only covers tables already in the reference's scope: it lists two new tables (sn_si_request and sn_ti_case), 5 new columns and 10 new choices. The full family comes from the --prefix export (inventory app_tables): Security Incident Response 55 tables, Security Incident Response Workspace 16, Threat Intelligence Support Common 146.",
+    "Row counts after the install: no security incidents, tasks, observables or phishing emails (no demo data was loaded). Configuration rows exist: 40 incident templates, 8 attack vectors, 11 alert sensors, 8 calculators in 3 groups, 4 severity calculators, 3 process definitions, 8 runbook documents, 40 observable types in 6 categories, 3 observable context types, 16 indicator types, 2 indicators, 84 attack mechanisms and 3,266 observable extracted extensions.",
+    "Some Threat Intelligence Support Common tables (for example sn_ti_observable) may already have been present from the Vulnerability Response install; the package export does not record which install created each table (inferred)."
+  ],
+  "table_notes": {
+    "sn_si_request": "Security Request, extends task. A lower-priority inbound security request (for example a new badge or a lookup); states 1 Draft, 16 Assigned, 3 Closed; can be converted to a security incident.",
+    "sn_si_scan_request": "Security Scan Request, extends sn_si_request. A threat lookup or vulnerability scan request listing IPs, URLs and hashes to check; the source record is a document_id (source_table, source_id).",
+    "sn_si_incident_import": "Import set table (extends sys_import_set_row) that integrations write to through REST; a transform map turns rows into security incidents and matches CIs by sys_id, name, FQDN or IP.",
+    "sn_si_incident_template": "Security incident template (extends cmdb_serviceorder_product_model), used by catalog items to create pre-filled incidents. 40 rows on the PDI.",
+    "sn_si_task_template": "Response task template (extends cmdb_servicetask_product_model), used to create sets of response tasks for a kind of incident.",
+    "sn_si_phishing_email": "One email reported as phishing: sender, recipients, subject, body, extracted observables, matched ingestion rule, reporter and the security incident it became. States 5 Draft, 10 New, 15 Processed.",
+    "sn_si_phishing_email_header": "One header key/value pair of a reported phishing email.",
+    "sn_si_phishing_email_deny_audit": "Audit row for a reported email rejected by a deny rule (rule_id, email_id).",
+    "sn_si_m2m_related_incident": "Many-to-many link between a security incident and an ITSM incident (security_incident, incident).",
+    "sn_si_m2m_related_problem": "Many-to-many link between a security incident and a problem (security_incident, problem).",
+    "sn_si_m2m_related_change_request": "Many-to-many link between a security incident and a change request (security_incident, change_request).",
+    "sn_si_m2m_incident_customerservice_case": "Links a security incident to a customer service case (needs Customer Service Management).",
+    "sn_si_m2m_incident_email_search": "Links a security incident to an email search (sn_sec_cmn_email_search) run for it, for example to find copies of a phishing email.",
+    "sn_si_m2m_incident_enrichment": "Links a security incident to enrichment data records (sn_sec_cmn_enrichment).",
+    "sn_si_unmatched_user": "An affected person that could not be matched to a sys_user row, kept as text against the security incident.",
+    "sn_si_user_associated_observables": "Which affected user (row of sn_si_m2m_task_affected_user) interacted with which observable and when, from email or sighting searches.",
+    "sn_si_attack_vector": "List of attack vectors (name, description, active) picked on the incident's attack_vector field. 8 rows on the PDI.",
+    "sn_si_alert_sensor": "List of alert sources (security products) referenced by sn_si_incident.alert_sensor. 11 rows on the PDI.",
+    "sn_si_audit_log": "Audit messages per task: type GENERAL, ENRICHMENT or USER_ACTION, action text, inputs, who and when.",
+    "sn_si_approval_entry": "An approval request raised before an automated response action (capability) runs against a CI for a security incident; states requested, approved, rejected, cancelled.",
+    "sn_si_isolate_host_entry": "Request to isolate (or release) a host through an EDR integration: CI, vendor, status (Pending, Isolating, Isolated, Failed, Rejected, Removed) and the security incident.",
+    "sn_si_edr_profile": "Configuration of an endpoint detection and response (EDR) integration profile and the flow it runs.",
+    "sn_si_enrichment_host_details": "Enrichment results (extends sn_sec_cmn_enrichment_data_base): host details returned by an EDR for a CI; the incident column references task. Sister tables sn_si_enrichment_running_processes, _running_service, _network_statistics, _logged_on_user, _firewall, _malware, _additional_actions and sn_si_get_file hold other result types.",
+    "sn_si_calculator": "Security incident calculator (extends sn_sec_cmn_calculator): sets incident fields when its condition matches. 8 rows on the PDI.",
+    "sn_si_calculator_group": "Group of calculators; groups are evaluated in order and at most one calculator per group applies. 3 rows on the PDI.",
+    "sn_si_severity_calculator": "Rule that sets severity, impact, priority and risk on a security incident when its condition matches; first match by order wins.",
+    "sn_si_process_definition": "Configuration of a security incident process flow (states and transitions shown to analysts). The selector table picks which definition applies.",
+    "sn_si_runbook_document": "Shows a knowledge article as runbook guidance on security incidents or response tasks that match a condition or filter group.",
+    "sn_si_pir_condition": "Post-incident review assignment rule: picks the users or group asked to answer the review survey when an incident closes.",
+    "sn_si_report_template": "Report template for security incident reports (sections, branding through sn_si_brand_template).",
+    "sn_si_report_instance": "A generated report for one security incident from a report template.",
+    "sn_si_ci_service_cache": "Pre-calculated CI-to-service mapping used to find affected services quickly (sn_si.critical_service.calculator.use_cache).",
+    "sn_si_critical_ci_cache": "Pre-calculated list of business-critical CIs used by the critical service calculator.",
+    "sn_si_wf_activity_outcome_evaluator": "Maps an integration capability to a script that sets a response task's outcome automatically.",
+    "sn_si_feed_configuration": "Defines what the security incident news feed shows.",
+    "sn_si_aw_quick_filters": "SIR Workspace quick filters for incident and task lists.",
+    "sn_si_aw_st_child_si": "Workspace helper table listing child security incidents for the related list (parent_security_incident, task, state).",
+    "sn_si_aw_st_similar_si": "Workspace helper table listing similar security incidents (sharing observables) for a parent task.",
+    "sn_si_aw_nodemap_config": "Relationship graph settings: which related tables appear as nodes in the workspace graph.",
+    "sn_ti_case": "Security Case, extends task. Groups incidents, observables and tasks for deeper threat analysis; case_type campaign (default), adversary or tag; rating 1 Critical to 4 Low.",
+    "sn_ti_case_ioc": "An IoC attached to a security case: document_id to the IoC record plus value, type and rating.",
+    "sn_ti_m2m_case_task": "Links a security case to tasks (security incidents and others).",
+    "sn_ti_indicator": "Indicator of Compromise: a STIX-style pattern (pattern, pattern_type) with title, first/last seen, counts and active/revoked flags. Linked to observables through sn_ti_m2m_observable_indicator and to tasks through sn_ti_m2m_task_indicator.",
+    "sn_ti_observable_type": "Observable types (name, value, category, validation script, precedence window). 40 rows on the PDI.",
+    "sn_ti_observable_type_category": "Categories of observable types. 6 rows on the PDI.",
+    "sn_ti_observable_context_type": "Roles an observable can play in a task (for example source or destination); referenced by sn_ti_m2m_task_observable.context. 3 rows on the PDI.",
+    "sn_ti_lookup_result": "One threat lookup result for an observable from one engine (finding, result, source engine, first found, MITRE techniques). Extends sn_sec_cmn_enrichment_data_base.",
+    "sn_ti_scan": "A threat lookup run (extends sn_sec_cmn_scan): value or attachment to check, type, result pending/passed/failed/timeout/unknown.",
+    "sn_ti_sighting": "A sighting: how often an observable was seen, from which source, with the search query and unmatched hosts; is_local separates own-environment sightings from shared ones.",
+    "sn_ti_sighting_search": "One sightings search run for a task over a date range, with internal/external sighting and matched-CI counts.",
+    "sn_ti_m2m_sighting_ci": "Links a sighting to the CMDB CIs on which the observable was seen (configuration_item).",
+    "sn_ti_m2m_task_sighting": "Links a task (security incident) to a sighting.",
+    "sn_ti_m2m_task_indicator": "Links a task to an indicator of compromise.",
+    "sn_ti_m2m_task_attack_mode": "Links a task to an attack mode or method (sn_ti_attack_mode).",
+    "sn_ti_m2m_task_threat_actor": "Links a task to a STIX threat actor.",
+    "sn_ti_m2m_task_intrusion_set": "Links a task to a STIX intrusion set.",
+    "sn_ti_m2m_task_defend_technique": "Links a security incident to a MITRE D3FEND defensive technique.",
+    "sn_ti_m2m_observables": "Parent/child link between observables (compositions and related observables).",
+    "sn_ti_m2m_observable_indicator": "Links an observable to an indicator of compromise.",
+    "sn_ti_stix2_object": "Base table of the STIX 2 object family (sn_ti_stix2_*): attack patterns, campaigns, malware, tools, threat actors, intrusion sets, identities, locations, reports, observed data and sightings all extend it; sn_ti_stix2_m2m_* tables link them to each other, to observables, to indicators and to incidents.",
+    "sn_ti_stix2_attack_pattern": "STIX attack pattern; holds the MITRE ATT&CK techniques (with data sources, platforms, data components).",
+    "sn_ti_stix2_kill_chain_phase": "Kill chain phases, including the MITRE ATT&CK tactics.",
+    "sn_ti_stix2_m2m_incident_attack": "Links a security incident to MITRE ATT&CK attack patterns (technique) and tactics (kill chain phase).",
+    "sn_ti_attachment": "Secured attachment holding a suspicious file for a file observable; access needs sn_ti.malicious_attachment_access.",
+    "sn_ti_source": "Threat intelligence source (extends sn_sec_cmn_rest_integration). TAXII collections (sn_ti_taxii_collection) extend it.",
+    "sn_ti_mitre_coverage_mapping": "Which MITRE ATT&CK techniques a detection source covers, for coverage heat maps."
+  },
+  "column_notes": {
+    "sn_si_request.spam": "True when the request was marked as spam.",
+    "sn_ti_case.case_type": "Kind of case: campaign (default), adversary or tag.",
+    "sn_ti_case.last_seen": "When activity linked to the case was last seen.",
+    "sn_ti_case.rating": "Case rating: 1 Critical, 2 High (default), 3 Medium, 4 Low.",
+    "sn_ti_case.security_tags": "Security tags (sn_sec_cmn_security_tag) applied to the case.",
+    "sn_si_phishing_email.security_incident": "The security incident created from or linked to this email.",
+    "sn_si_phishing_email.state": "Processing state: 5 Draft, 10 New (default), 15 Processed.",
+    "sn_si_phishing_email.observables": "Observables found in the email and its attachments, as text.",
+    "sn_si_phishing_email.reported_by": "The user who reported the email.",
+    "sn_si_phishing_email.header_origin": "Where the stored headers came from: 10 forwarded email, 20 email content, 30 attached email, 40 attached email content.",
+    "sn_si_phishing_email.matched_rule": "Ingestion rule (sn_sec_cmn_email_action) that classified the email as user-reported phishing.",
+    "sn_si_scan_request.scan_type": "malware (default) for a threat lookup or vulnerability for a scan.",
+    "sn_si_scan_request.result": "1 Pending, 2 Passed, 3 Failed, 4 Error.",
+    "sn_si_m2m_related_incident.incident": "The linked ITSM incident; display value of the row.",
+    "sn_si_m2m_related_incident.security_incident": "The security incident.",
+    "sn_si_m2m_related_problem.problem": "The linked problem; display value of the row.",
+    "sn_si_m2m_related_change_request.change_request": "The linked change request; display value of the row.",
+    "sn_si_audit_log.type": "GENERAL (default), ENRICHMENT or USER_ACTION.",
+    "sn_si_audit_log.task": "The task (usually a security incident) the message is about.",
+    "sn_ti_sighting.observable": "The observable that was sighted; display value of the row.",
+    "sn_ti_sighting.is_local": "True (default) when the sighting comes from this environment, false when it comes from a shared source.",
+    "sn_ti_indicator.pattern": "The detection pattern of the indicator (for example a STIX pattern).",
+    "sn_ti_indicator.title": "Indicator value or title; display value of the row.",
+    "sn_ti_m2m_sighting_ci.configuration_item": "CMDB CI on which the observable was seen (written when sn_si.associate_ci_with_sighting_search is true).",
+    "sn_si_isolate_host_entry.status": "requested (label Pending), isolating, isolated, failed, rejected or removed.",
+    "sn_si_unmatched_user.user": "Free-text information about the unmatched person (name, email); should be unique per incident."
+  },
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/what-is-sir.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/install-and-configure-sir.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/security-incident-details-form.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/c_ParentChildRelationships.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/restrict-access-security-incidents.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/t_CrtChgOrPrbFromSI.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/security-incident-response-other-records.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/show-affected-items-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/show-related-items-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/view-unmatched-affected-user-for-si.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/sec-inc-observables.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/urp-about.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/c_3rdPartyAlertMonToolInteg.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/t_CreateSecurityIncidentRequest.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/create_response_task.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/add-sec-inc-to-case.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/sir-records.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "sn_si_incident extends sm_order and sn_si_task extends sm_task (Service Management Core), not incident or task directly. A query on incident never returns security incidents; a query on task with sys_class_name=sn_si_incident does.",
+    "Response task to incident: sn_si_task.parent (inherited). Incident to ITSM records: the single columns incident, problem, change_request plus the m2m tables sn_si_m2m_related_incident, _problem, _change_request. Read both mechanisms.",
+    "Affected CIs: task_ci; affected services: task_cmdb_ci_service; affected users: sn_si_m2m_task_affected_user; observables: sn_ti_m2m_task_observable -> sn_ti_observable. All link tables reference task, so they also hold rows for response tasks, security cases and other task types.",
+    "Access to SIR data is controlled by sn_si roles and ACLs; admins without an sn_si role may be locked out (administrator lockdown), and per-incident restrictions (enforce_restriction) hide individual incidents. A REST or reporting account needs sn_si.read at least (inferred) and may still miss restricted incidents.",
+    "Example query: queries/20-security-incidents-with-cis-and-observables.md.",
+    "Many columns on sn_si_incident (source_ip, dest_ip, malware_hash, malware_url, mitre_*) are text copies for display; the structured data is in the observable and STIX link tables."
+  ]
+}

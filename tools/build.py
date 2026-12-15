@@ -28,7 +28,7 @@ SRC = ROOT / "sources" / "tables"
 PLUG_SRC = ROOT / "sources" / "plugins"
 PLUG_OUT = ROOT / "plugins"
 PLUG_NOT_PLUGINS = {"inventory.json", "recommendations.json"}
-PLUG_DOC_TYPES = {"plugin", "plugin-tables", "plugin-index"}  # front matter of pages this build owns
+PLUG_DOC_TYPES = {"plugin", "plugin-tables", "plugin-catalog", "plugin-index"}  # front matter of pages this build owns
 PLUG_MAX_INLINE_TABLES = 40   # more new tables than this: column detail goes to <slug>-tables.md
 PLUG_MAX_CHOICES = 30         # choice values listed per column before truncating
 PLUG_PAGE_LIMIT = 150_000     # bytes; split -tables pages above this
@@ -36,7 +36,7 @@ RELEASE = "brazil"
 
 GROUP_ORDER = ["platform", "people", "org", "asset", "cmdb-core", "cmdb-hardware", "cmdb-network",
                "cmdb-lb", "cmdb-virtual", "cmdb-app", "cmdb-service", "cmdb-rel",
-               "task", "task-link", "journal", "catalog"]
+               "task", "task-link", "security", "grc", "journal", "catalog"]
 CONFIDENCE = {"instance", "documented", "crosscheck", "inferred"}
 KNOWN_TYPES = {
     "string", "integer", "decimal", "float", "currency", "currency2", "price", "boolean", "glide_date",
@@ -44,7 +44,7 @@ KNOWN_TYPES = {
     "journal", "journal_input", "journal_list", "html", "url", "email", "ip_addr", "sys_class_name",
     "GUID", "document_id", "table_name", "field_name", "domain_id", "domain_path", "translated_text",
     "translated_field", "translated_html", "user_image", "image", "conditions", "script", "script_plain",
-    "phone_number_e164", "ph_number", "longint", "counter", "password2", "password", "multi_two_lines",
+    "phone_number_e164", "ph_number", "longint", "counter", "password2", "password", "glide_encrypted", "multi_two_lines",
     "variables", "name_values", "json", "geo_point", "percent_complete", "sys_class_path", "char",
     "workflow", "user_roles", "wiki_text", "short_table_name", "compressed", "unknown",
     # further internal types seen in a Brazil instance's sys_dictionary
@@ -241,6 +241,14 @@ def _plug_match(pkg, labels) -> bool:
     return pkg in labels
 
 
+def _covered(pkg, mine, plugins) -> bool:
+    """A named package is covered by any plugin file's labels (one install can bring a package another
+    install's file documents, e.g. an updated CMDB CI Class Models); Global/empty only by this step's files."""
+    if pkg in (None, "", "Global"):
+        return any(_plug_match(pkg, p["labels"]) for p in mine)
+    return any(pkg in p["labels"] for p in plugins)
+
+
 def load_plugins(tables: dict) -> dict:
     """Read sources/plugins/*.json + inventory.json (+ recommendations.json) and attribute inventory items."""
     errs: list[str] = []
@@ -298,7 +306,7 @@ def load_plugins(tables: dict) -> dict:
             errs.append(f"{name}: missing or invalid required key(s): {', '.join(bad)}")
             continue
         if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", p["slug"]) or p["slug"].lower() == "readme" \
-                or "-tables" in p["slug"]:
+                or "-tables" in p["slug"] or "-catalog" in p["slug"]:
             errs.append(f"{name}: slug {p['slug']!r} is not usable as a file name")
             continue
         if p["slug"] in slugs:
@@ -337,6 +345,15 @@ def load_plugins(tables: dict) -> dict:
 
     for p in plugins:
         p["_data"] = _plug_gather(p, step_by_export.get(p["install"]["export"]), tables)
+        # whole table families from --prefix exports (inventory "app_tables"), by owning package
+        app: dict[str, list[dict]] = {}
+        for a in inventory.get("app_tables") or []:
+            for pkg_name, rows in (a.get("packages") or {}).items():
+                if pkg_name in p["labels"]:
+                    app.setdefault(pkg_name, [])
+                    have = {r["name"] for r in app[pkg_name]}
+                    app[pkg_name] += [dict(r, export=a.get("export")) for r in rows if r["name"] not in have]
+        p["_app"] = app
 
     # coverage of inventory packages, and choices no plugin claimed
     by_export: dict[str, list[dict]] = defaultdict(list)
@@ -348,12 +365,12 @@ def load_plugins(tables: dict) -> dict:
         new_tabs = set().union(*[p["_data"]["new_table_names"] for p in mine]) if mine else set()
         miss: Counter = Counter()
         for x in s.get("new_tables", []):
-            if not any(_plug_match(x.get("package"), p["labels"]) for p in mine):
+            if not _covered(x.get("package"), mine, plugins):
                 miss[x.get("package") or "(none)"] += 1
         for x in s.get("new_columns", []):
             if x.get("table") in new_tabs:
                 continue
-            if not any(_plug_match(x.get("package"), p["labels"]) for p in mine):
+            if not _covered(x.get("package"), mine, plugins):
                 miss[x.get("package") or "(none)"] += 1
         for pkg, n in sorted(miss.items()):
             warns.append(f"plugins: {ex}: package {pkg!r} is not covered by any plugin file ({n} tables/columns)")
@@ -567,6 +584,21 @@ def render_plugin(p, data, tables, step) -> tuple[str, list[tuple[str, str]]]:
                          f"{'yes' if x['curated'] else 'no'} | {esc(tnote(x))} |")
             L.append("")
 
+    app = p.get("_app") or {}
+    catalog_pages = _plug_catalog_pages(p, app, tables, tnote) if app else []
+    if app:
+        L += ["## All tables of the application", "",
+              "A `--prefix` export listed every table of these packages, whenever it was installed. "
+              "Full list with each table's reference columns: "
+              + ", ".join(f"[{fn}]({fn})" for fn, _ in catalog_pages) + ".", "",
+              "| Package | Tables | Own columns | Curated here |", "|---|---|---|---|"]
+        for pkg_name in sorted(app):
+            rows = app[pkg_name]
+            cur = [r["name"] for r in rows if r["name"] in tables]
+            L.append(f"| {esc(pkg_name)} | {len(rows)} | {sum(r.get('own_columns') or 0 for r in rows)} | "
+                     f"{', '.join(_tlink(t, tables) for t in sorted(cur)) or ''} |")
+        L.append("")
+
     L += ["## Columns added to existing tables", ""]
     if data["existing"]:
         L += _col_table(data["existing"], tables, with_table=True) + [""]
@@ -613,7 +645,43 @@ def render_plugin(p, data, tables, step) -> tuple[str, list[tuple[str, str]]]:
                   "The column lists are on separate pages:", ""]
             L += [f"- [{fn}]({fn})" for fn, _ in extra_pages] + [""]
     L += _plug_tail(p)
-    return "\n".join(L), extra_pages
+    return "\n".join(L), extra_pages + catalog_pages
+
+
+def _plug_catalog_pages(p, app, tables, tnote) -> list[tuple[str, str]]:
+    """<slug>-catalog.md: every table of the plugin's packages from --prefix exports."""
+    secs = []
+    for pkg_name in sorted(app):
+        rows = sorted(app[pkg_name], key=lambda r: r["name"])
+        sec = [f"## {pkg_name}", "", f"{len(rows)} tables.", "",
+               "| Table | Label | Extends | Own columns | References | Note |", "|---|---|---|---|---|---|"]
+        for r in rows:
+            refs = ", ".join(f"`{x.split('->')[0]}`→{_tlink(x.split('->')[1], tables)}" for x in r.get("references") or [])
+            sec.append(f"| {_tlink(r['name'], tables)} | {esc(r.get('label'))} | "
+                       f"{_tlink(r['extends'], tables) if r.get('extends') else ''} | {r.get('own_columns') or 0} | "
+                       f"{refs} | {esc(tnote(r))} |")
+        secs.append(sec + [""])
+    pages: list[list[list[str]]] = [[]]
+    size, budget = 0, PLUG_PAGE_LIMIT - 3000
+    for sec in secs:
+        n = len("\n".join(sec).encode("utf-8")) + 1
+        if pages[-1] and size + n > budget:
+            pages.append([])
+            size = 0
+        pages[-1].append(sec)
+        size += n
+    out = []
+    for i, chunk in enumerate(pages, 1):
+        fn = f"{p['slug']}-catalog.md" if i == 1 else f"{p['slug']}-catalog-{i}.md"
+        L = _plug_fm(p, "plugin-catalog", [f"part: {i}", f"parts: {len(pages)}"])
+        L += [f"# {p['title']}: all tables" + (f" (part {i} of {len(pages)})" if len(pages) > 1 else ""), "",
+              f"Every table of this plugin's packages, from a `--prefix` export of a Brazil developer instance "
+              f"(`sources/plugins/inventory.json`, `app_tables`). Own columns exclude inherited ones. "
+              f"Overview: [{p['slug']}.md]({p['slug']}.md).", ""]
+        L += [ln for sec in chunk for ln in sec]
+        L += [PLUG_QUERY_LINE, ""]
+        out.append((fn, "\n".join(L)))
+    return out
 
 
 def _plug_tail(p) -> list[str]:

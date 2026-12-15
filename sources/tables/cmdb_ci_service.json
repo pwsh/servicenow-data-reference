@@ -535,6 +535,30 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 40
+    },
+    {
+      "name": "total_vulnerable_items",
+      "label": "Total vulnerable items",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of vulnerable items counted for the service (inferred: filled by Vulnerability Response).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "vulnerability_risk_score",
+      "label": "Vulnerability risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Vulnerability risk score rolled up to the service (inferred: filled by Vulnerability Response).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
     }
   ]
 }

@@ -147,6 +147,8 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `parent` | `alm_asset` |
 | `cmdb_ci` | `asset` | `alm_asset` |
+| `sm_order` | `asset` | `alm_asset` |
+| `sm_task` | `asset` | `alm_asset` |
 
 ## Related tables and join paths
 

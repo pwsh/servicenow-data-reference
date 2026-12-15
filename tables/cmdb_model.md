@@ -88,6 +88,9 @@ sources:
 | `weight_decimal` | Weight | decimal |  | instance |  |
 | `weight_unit` | Weight unit | string (choice) |  | instance |  |
 | `width` | Width | decimal |  | instance |  |
+| `classification_code` | Classification | reference | `sn_ent_model_classification` | instance, plugin: [Expanded Model and Asset Classes](../plugins/discovery.md) | Classification record assigned to the model. |
+| `max_weight_capacity` | Max weight capacity | decimal |  | instance, plugin: [Expanded Model and Asset Classes](../plugins/discovery.md) | Maximum weight the model can carry. Read it with max_weight_capacity_unit. |
+| `max_weight_capacity_unit` | Max weight capacity unit | string (choice) |  | instance, plugin: [Expanded Model and Asset Classes](../plugins/discovery.md) | Unit for max_weight_capacity. |
 
 ## Inherited columns available on `cmdb_model`
 
@@ -206,6 +209,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `main_component` | `cmdb_m2m_model_component` | `main_component.?` |
 | `product_catalog_item` | `sc_cat_item` | `product_catalog_item.name` |
+| `classification_code` | `sn_ent_model_classification` | `classification_code.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_model` or its parents)
@@ -215,6 +219,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `alm_asset` | `model` | `cmdb_model` |
 | `cmdb_ci` | `model_id` | `cmdb_model` |
 | `sc_cat_item` | `model` | `cmdb_model` |
+| `sm_order` | `template` | `cmdb_model` |
+| `sm_task` | `template` | `cmdb_model` |
 
 ## Related tables and join paths
 

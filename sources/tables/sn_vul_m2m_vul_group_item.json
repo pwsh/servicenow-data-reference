@@ -1,0 +1,89 @@
+{
+  "table": "sn_vul_m2m_vul_group_item",
+  "label": "Remediation Task Item",
+  "extends": null,
+  "group": "security",
+  "description": "Link table: one row puts one vulnerable item into one remediation task (sn_vul_vulnerability). It is the only path between the two.",
+  "display_field": null,
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [
+    "One vulnerable item can be in zero, one or several remediation tasks, so joining through this table can multiply rows. sn_vul_vulnerable_item.is_in_group says whether an active link exists.",
+    "Instance check: plugin: Not on a base instance; created by the Vulnerability Response plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_vul_vulnerable_item",
+      "via": "sn_vul_m2m_vul_group_item.sn_vul_vulnerable_item -> sn_vul_vulnerable_item",
+      "why": "The finding on one CI"
+    },
+    {
+      "table": "sn_vul_vulnerability",
+      "via": "sn_vul_m2m_vul_group_item.sn_vul_vulnerability -> sn_vul_vulnerability",
+      "why": "The remediation task it is grouped into"
+    }
+  ],
+  "columns": [
+    {
+      "name": "group_risk_accepted_on_add",
+      "label": "Remediation task risk accepted",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "By its label, records whether the remediation task's risk was already accepted when the item was added (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "override_remediation_fields",
+      "label": "Override remediation fields",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "By its label, marks a link that overrides the remediation fields (inferred; which side wins is not verified).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "sn_vul_is_manual",
+      "label": "Manual",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the vulnerable item was added to the task by hand rather than by a rule or filter.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "sn_vul_vulnerability",
+      "label": "Remediation task",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_vulnerability",
+      "description": "The remediation task side of the link.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "sn_vul_vulnerable_item",
+      "label": "Vulnerable item",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_vulnerable_item",
+      "description": "The vulnerable item side of the link.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    }
+  ],
+  "plugin": "Vulnerability Response"
+}

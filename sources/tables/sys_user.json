@@ -1386,6 +1386,32 @@
           "label": "Ahead of schedule"
         }
       ]
+    },
+    {
+      "name": "business_criticality",
+      "label": "Business impact",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "How critical the user is to the business, as a choice value; Security Operations apps use it (use in risk scoring inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Support Common",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Non-critical"
+        }
+      ]
     }
   ]
 }

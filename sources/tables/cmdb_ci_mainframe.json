@@ -14,6 +14,31 @@
     "Adds no columns per docs. Related: cmdb_ci_mainframe_hardware, cmdb_ci_mainframe_lpar (a logical partition = virtualized subset of the mainframe)."
   ],
   "related_tables": [],
-  "columns": [],
+  "columns": [
+    {
+      "name": "cpc_id",
+      "label": "CPC ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the central processor complex (CPC).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "cpc_nd",
+      "label": "CPC ND",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Node descriptor of the central processor complex (expansion of ND inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    }
+  ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."
 }

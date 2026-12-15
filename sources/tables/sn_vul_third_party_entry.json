@@ -1,0 +1,112 @@
+{
+  "table": "sn_vul_third_party_entry",
+  "label": "Third-Party Vulnerability Entry",
+  "extends": "sn_vul_entry",
+  "group": "security",
+  "description": "A vulnerability as defined by a scanner or other third-party source (for example a Qualys QID, Tenable plugin or Rapid7 vulnerability), with its own ID in id and links to the CVEs it covers. Extends sn_vul_entry. Scanner VIs usually reference rows of this class.",
+  "display_field": "classification",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/vulnerability-response/vr_host_detections.html",
+    "https://www.servicenow.com/docs/r/security-management/vulnerability-response/c_NVDAndCWEDataImport.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Vulnerability Response plugin.",
+    "One scanner vulnerability can cover several CVEs: cve_id holds one CVE, cves_list all of them, and sn_vul_m2m_entry_cve is the M2M form. To report by CVE, go VI -> vulnerability (third-party entry) -> CVE.",
+    "Written by scanner integrations when they import their knowledge base; users rarely create rows.",
+    "Display field inherited from sn_vul_entry; see the display-field note there.",
+    "Checked instance: table exists, 0 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_vul_entry",
+      "via": "sn_vul_third_party_entry extends sn_vul_entry",
+      "why": "Inherited severity, CVSS and exploit columns"
+    },
+    {
+      "table": "sn_vul_nvd_entry",
+      "via": "sn_vul_third_party_entry.cve_id -> sn_vul_nvd_entry",
+      "why": "CVE this scanner vulnerability maps to"
+    },
+    {
+      "table": "sn_vul_vulnerable_item",
+      "via": "sn_vul_vulnerable_item.vulnerability -> sn_vul_entry (row of class sn_vul_third_party_entry)",
+      "why": "Findings for this scanner vulnerability"
+    }
+  ],
+  "columns": [
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Scanner's own category for the vulnerability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "cve_id",
+      "label": "CVE entry",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_nvd_entry",
+      "description": "Main CVE (sn_vul_nvd_entry) this scanner vulnerability refers to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "cves_list",
+      "label": "CVEs",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_vul_nvd_entry",
+      "description": "All CVEs this scanner vulnerability covers (list of sn_vul_nvd_entry).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "product",
+      "label": "Product",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Affected software product.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "safe_check",
+      "label": "Safe check",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the scanner can test for the vulnerability safely (without disruption).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Vendor of the affected software.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Vulnerability Response"
+    }
+  ],
+  "plugin": "Vulnerability Response"
+}

@@ -74,6 +74,7 @@
 - [cmdb](tables/cmdb.md) — Base Configuration Item: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
 - [cmdb_ci](tables/cmdb_ci.md) — Configuration Item: Root of the CMDB class hierarchy; every CI row (server, switch, application, service...) lives here or in a descendant, 
 - [cmdb_ci_business_process](tables/cmdb_ci_business_process.md) — Business Process: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [cmdb_ci_rubrik_sla_domain](tables/cmdb_ci_rubrik_sla_domain.md) — Rubrik SLA Domain: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_serial_number](tables/cmdb_serial_number.md) — Serial Number: Typed serial numbers of a hardware CI (many rows per CI).
 
 ### cmdb-hardware
@@ -158,6 +159,7 @@
 - [cmdb_ci_db_ora_instance](tables/cmdb_ci_db_ora_instance.md) — Oracle Instance: An Oracle database instance discovered on UNIX or Windows.
 - [cmdb_ci_db_postgresql_instance](tables/cmdb_ci_db_postgresql_instance.md) — PostgreSQL Instance: A PostgreSQL database instance.
 - [cmdb_ci_infra_service](tables/cmdb_ci_infra_service.md) — Infrastructure Service: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
+- [cmdb_ci_rubrik_db_ora_rac](tables/cmdb_ci_rubrik_db_ora_rac.md) — Rubrik Oracle RAC: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_ci_spkg](tables/cmdb_ci_spkg.md) — Software: A generic software package definition (name, version, counts), not a running application.
 - [cmdb_ci_vcenter](tables/cmdb_ci_vcenter.md) — VMware vCenter Instance: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_ci_web_server](tables/cmdb_ci_web_server.md) — Web Server: A web server application (HTTP processing software) installed on a host, e.g. Apache or IIS. Represents the software, no
@@ -193,6 +195,8 @@
 - [sc_req_item](tables/sc_req_item.md) — Requested Item: One ordered catalog item inside a request (RITM number). It is the record that carries the item's variables, is approved
 - [sc_request](tables/sc_request.md) — Request: Header record of a catalog order (REQ number). One request groups the requested items (RITMs) ordered together in one ch
 - [sc_task](tables/sc_task.md) — Catalog Task: Work step (SCTASK number) generated to fulfil a requested item, for example a technician task. It is the lowest level of
+- [sm_order](tables/sm_order.md) — Service Order: A service order: requested work that is qualified, approved, assigned and done through one or more service order tasks. 
+- [sm_task](tables/sm_task.md) — Service Order Task: A service order task: one unit of work by one person, with dispatch, time-window and travel columns. Base class from Ser
 - [sysapproval_approver](tables/sysapproval_approver.md) — Approval: One approval record: a single approver (user) asked to approve or reject a specific record, often a task. A group approv
 - [sysapproval_group](tables/sysapproval_group.md) — Group approval: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [task](tables/task.md) — Task: Base table for all work-item records (incident, problem, change, requests, tasks); holds the shared fields such as numbe
@@ -204,6 +208,32 @@
 - [task_cmdb_ci_business_app](tables/task_cmdb_ci_business_app.md) — Impacted Business Applications: Link between a task and a business application; one of the related lists copyable from an originating incident or change
 - [task_cmdb_ci_service](tables/task_cmdb_ci_service.md) — Impacted Services: Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automat
 - [task_service_offering](tables/task_service_offering.md) — Service Offerings: Link between a task and a service offering; backs the Service Offerings related list on tasks.
+
+### security
+
+- [sn_si_incident](tables/sn_si_incident.md) — Security Incident: One security incident: a suspected or confirmed security event that the security team triages, analyses, contains, eradi
+- [sn_si_m2m_task_affected_user](tables/sn_si_m2m_task_affected_user.md) — Task Affected User: Link table listing the users affected by a security incident or response task, with phishing-specific flags (received th
+- [sn_si_task](tables/sn_si_task.md) — Security Incident Response Task: A security incident response task: one piece of work done for a security incident (for example isolate a host, reset a p
+- [sn_ti_m2m_task_observable](tables/sn_ti_m2m_task_observable.md) — Task Observable: Link table between a task (usually a security incident, also response tasks and security cases) and an observable, with 
+- [sn_ti_observable](tables/sn_ti_observable.md) — Observable: One observable (indicator value): an IP address, domain, URL, file hash, email address or other artifact seen in an atta
+- [sn_vul_detection](tables/sn_vul_detection.md) — Vulnerable Item Detection: A detection: one occurrence of a vulnerability on a host exactly as a scanner reported it (port, protocol, proof, first 
+- [sn_vul_entry](tables/sn_vul_entry.md) — Vulnerability Entry: The vulnerability catalogue: one row per known vulnerability (a CVE from NVD, a scanner-specific ID such as a Qualys QID
+- [sn_vul_m2m_vul_group_item](tables/sn_vul_m2m_vul_group_item.md) — Remediation Task Item: Link table: one row puts one vulnerable item into one remediation task (sn_vul_vulnerability). It is the only path betwe
+- [sn_vul_nvd_entry](tables/sn_vul_nvd_entry.md) — National Vulnerability Database Entry: A CVE as published in the NIST National Vulnerability Database, plus CISA KEV and threat enrichment. Extends sn_vul_entr
+- [sn_vul_solution](tables/sn_vul_solution.md) — Vulnerability Solution: A remediation solution: a patch, vendor fix, workaround or mitigation that fixes one or more vulnerabilities, imported f
+- [sn_vul_third_party_entry](tables/sn_vul_third_party_entry.md) — Third-Party Vulnerability Entry: A vulnerability as defined by a scanner or other third-party source (for example a Qualys QID, Tenable plugin or Rapid7 
+- [sn_vul_vulnerability](tables/sn_vul_vulnerability.md) — Vulnerability: A remediation task (table label 'Vulnerability'; the docs call these remediation tasks or vulnerability groups, number p
+- [sn_vul_vulnerable_item](tables/sn_vul_vulnerable_item.md) — Vulnerable Item: A vulnerable item (VI, number prefix shown as VIT in the docs): one vulnerability found on one configuration item. Scann
+
+### grc
+
+- [sn_bcm_recovery_tier](tables/sn_bcm_recovery_tier.md) — Recovery Tier: A recovery tier (criticality class such as Mission Critical, Business Critical, Essential, Non-essential) defined by the
+- [sn_bcm_timeframe](tables/sn_bcm_timeframe.md) — Recovery Timeframe: A named recovery timeframe (for example Immediately, 4 Hours, 1 Week) with the duration at which it starts. All RTO, RPO
+- [sn_bia_analysis](tables/sn_bia_analysis.md) — Impact analysis: One business impact analysis (BIA): an assessment of how badly a disruption of one business process, business applicatio
+- [sn_bia_dependency](tables/sn_bia_dependency.md) — Dependency: One dependency of a business impact analysis: an item (usually a CI, location or other element) that the analysed proces
+- [sn_bia_result](tables/sn_bia_result.md) — Result: One cell of a BIA's impact grid: for one impact category of one analysis and one disruption duration, the impact rating 
+- [sn_bia_template](tables/sn_bia_template.md) — BIA template: Configuration record that defines a kind of business impact analysis: which element type is analysed, which impact categ
+- [sn_doc_task](tables/sn_doc_task.md) — Document Task: A task asking one participant to fill in, review or sign a document generated from a Document Templates template (for ex
 
 ### journal
 
@@ -230,6 +260,13 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [plugins/vulnerability-response-dependencies.md](plugins/vulnerability-response-dependencies.md) — Vulnerability Response Dependencies
 - [plugins/grc-profile-dependencies.md](plugins/grc-profile-dependencies.md) — GRC: GRC Profile Dependencies
 - [plugins/security-incident-response-dependencies.md](plugins/security-incident-response-dependencies.md) — Security Incident Response Dependencies
+- [plugins/security-incident-response-dependencies-catalog.md](plugins/security-incident-response-dependencies-catalog.md) — Security Incident Response Dependencies: columns of the new tables
+- [plugins/business-impact-analysis.md](plugins/business-impact-analysis.md) — GRC: Business Impact Analysis
+- [plugins/business-impact-analysis-catalog.md](plugins/business-impact-analysis-catalog.md) — GRC: Business Impact Analysis: columns of the new tables
+- [plugins/vulnerability-response.md](plugins/vulnerability-response.md) — Vulnerability Response
+- [plugins/vulnerability-response-catalog.md](plugins/vulnerability-response-catalog.md) — Vulnerability Response: columns of the new tables
+- [plugins/security-incident-response.md](plugins/security-incident-response.md) — Security Incident Response
+- [plugins/security-incident-response-catalog.md](plugins/security-incident-response-catalog.md) — Security Incident Response: columns of the new tables
 
 ## Queries
 
@@ -251,4 +288,7 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [queries/16-problem-with-incidents-changes-cis.md](queries/16-problem-with-incidents-changes-cis.md)
 - [queries/17-ci-to-problems-and-known-errors.md](queries/17-ci-to-problems-and-known-errors.md)
 - [queries/18-incident-problem-change-chain.md](queries/18-incident-problem-change-chain.md)
+- [queries/19-vulnerable-items-with-ci-ownership.md](queries/19-vulnerable-items-with-ci-ownership.md)
+- [queries/20-security-incidents-with-cis-and-observables.md](queries/20-security-incidents-with-cis-and-observables.md)
+- [queries/21-business-impact-analysis-rto-rpo.md](queries/21-business-impact-analysis-rto-rpo.md)
 - [queries/README.md](queries/README.md)

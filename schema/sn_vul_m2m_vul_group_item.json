@@ -1,0 +1,148 @@
+{
+ "table": "sn_vul_m2m_vul_group_item",
+ "label": "Remediation Task Item",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "group_risk_accepted_on_add",
+   "label": "Remediation task risk accepted",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_m2m_vul_group_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "By its label, records whether the remediation task's risk was already accepted when the item was added (inferred)."
+  },
+  {
+   "name": "override_remediation_fields",
+   "label": "Override remediation fields",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_m2m_vul_group_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "By its label, marks a link that overrides the remediation fields (inferred; which side wins is not verified)."
+  },
+  {
+   "name": "sn_vul_is_manual",
+   "label": "Manual",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_m2m_vul_group_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True when the vulnerable item was added to the task by hand rather than by a rule or filter."
+  },
+  {
+   "name": "sn_vul_vulnerability",
+   "label": "Remediation task",
+   "type": "reference",
+   "reference": "sn_vul_vulnerability",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_m2m_vul_group_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "The remediation task side of the link."
+  },
+  {
+   "name": "sn_vul_vulnerable_item",
+   "label": "Vulnerable item",
+   "type": "reference",
+   "reference": "sn_vul_vulnerable_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_m2m_vul_group_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "The vulnerable item side of the link."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "Vulnerability Response"
+}

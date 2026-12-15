@@ -341,8 +341,8 @@ Extends [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md). Inherited columns
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `avi_cluster` | Avi Controller Cluster | reference | [`cmdb_ci_avi_controller_cluster`](../tables/cmdb_ci_avi_controller_cluster.md) | Avi Controller Cluster (inactive) |
-| `version` | AVI Controller version | string |  | AVI Controller version (inactive) |
+| `avi_cluster` | Avi Controller Cluster | reference | [`cmdb_ci_avi_controller_cluster`](../tables/cmdb_ci_avi_controller_cluster.md) | Avi controller cluster this controller is part of. (inactive) |
+| `version` | AVI Controller version | string |  | Software version of the Avi controller. (inactive) |
 
 ### [`cmdb_ci_avi_controller_cluster`](../tables/cmdb_ci_avi_controller_cluster.md) AVI Controller Cluster
 
@@ -365,7 +365,7 @@ Extends [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md). Inherited columns
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `avi_cluster` | Avi Controller Cluster | reference | [`cmdb_ci_avi_controller_cluster`](../tables/cmdb_ci_avi_controller_cluster.md) | Avi Controller Cluster (inactive) |
+| `avi_cluster` | Avi Controller Cluster | reference | [`cmdb_ci_avi_controller_cluster`](../tables/cmdb_ci_avi_controller_cluster.md) | Avi controller cluster that holds the tenant. (inactive) |
 | `object_id` | Object ID | string |  | Identifier of the tenant in the Avi controller, written by the Avi discovery pattern. Use it to match against the Avi API. |
 
 ### `cmdb_ci_backup_server` Backup Server
@@ -1830,7 +1830,7 @@ Extends [`cmdb_ci_vm_instance`](../tables/cmdb_ci_vm_instance.md). Inherited col
 | `cluster_id` | Cluster ID | string |  | Cluster ID (inactive) |
 | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Cluster Name (inactive) |
 | `effective_sla_domain` | Effective SLA domain | string |  | Effective SLA domain (inactive) |
-| `effective_sla_domain_name` | Effective SLA domain name | reference | `cmdb_ci_rubrik_sla_domain` | Effective SLA domain name (inactive) |
+| `effective_sla_domain_name` | Effective SLA domain name | reference | [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) | Effective SLA domain name (inactive) |
 | `os_type` | OS type | string |  | OS type (inactive) |
 | `vm_cluster_id` | VM Cluster ID | string |  | VM Cluster ID (inactive) |
 | `vm_cluster_name` | VM Cluster name | string |  | VM Cluster name (inactive) |
@@ -2042,18 +2042,18 @@ Extends [`cmdb_ci_vm_instance`](../tables/cmdb_ci_vm_instance.md). Inherited col
 | `time_zone` | Time Zone | string |  | Time Zone (inactive) |
 | `usb` | USB | boolean |  | USB (inactive) |
 
-### `cmdb_ci_rubrik_db_ora_rac` Rubrik Oracle RAC
+### [`cmdb_ci_rubrik_db_ora_rac`](../tables/cmdb_ci_rubrik_db_ora_rac.md) Rubrik Oracle RAC
 
 Extends [`cmdb_ci_db_instance`](../tables/cmdb_ci_db_instance.md). Inherited columns are not repeated here.
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `cluster_id` | Cluster ID | string |  | Cluster ID (inactive) |
-| `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Cluster Name (inactive) |
-| `db_count` | DB count | integer |  | DB count (inactive) |
-| `node_count` | Node count | integer |  | Node count (inactive) |
-| `object_id` | Object ID | string |  | Object ID (inactive) |
-| `state` | State | string |  | State (inactive) |
+| `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). (inactive) |
+| `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. (inactive) |
+| `db_count` | DB count | integer |  | Number of databases on the RAC. (inactive) |
+| `node_count` | Node count | integer |  | Number of nodes in the RAC. (inactive) |
+| `object_id` | Object ID | string |  | Identifier of the object in the source backup system (inferred). (inactive) |
+| `state` | State | string |  | State of the RAC as text (inferred: as reported by the source system). (inactive) |
 
 ### `cmdb_ci_rubrik_fileset_template` Rubrik Fileset Template
 
@@ -2069,16 +2069,16 @@ Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated he
 | `share_count` | Share count | integer |  | Share count (inactive) |
 | `share_type` | Share type | string |  | Share type (inactive) |
 
-### `cmdb_ci_rubrik_sla_domain` Rubrik SLA Domain
+### [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) Rubrik SLA Domain
 
 Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated here.
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `cluster_id` | Cluster ID | string |  | Cluster ID (inactive) |
-| `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Cluster Name (inactive) |
-| `max_local_retention_limit` | Max Local Retention limit | integer |  | Max Local Retention limit (inactive) |
-| `object_id` | Object ID | string |  | Object ID (inactive) |
+| `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). (inactive) |
+| `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. (inactive) |
+| `max_local_retention_limit` | Max Local Retention limit | integer |  | Upper limit for keeping backups locally; the unit is not stated. (inactive) |
+| `object_id` | Object ID | string |  | Identifier of the object in the source backup system (inferred). (inactive) |
 
 ### `cmdb_ci_rubrik_vm_instance` Rubrik Virtual Machine Instance
 
@@ -2091,7 +2091,7 @@ Extends [`cmdb_ci_vm_instance`](../tables/cmdb_ci_vm_instance.md). Inherited col
 | `cluster_id` | Cluster ID | string |  | Cluster ID (inactive) |
 | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Cluster Name (inactive) |
 | `effective_sla_domain` | Effective SLA domain | string |  | Effective SLA domain (inactive) |
-| `effective_sla_domain_name` | Effective SLA domain name | reference | `cmdb_ci_rubrik_sla_domain` | Effective SLA domain name (inactive) |
+| `effective_sla_domain_name` | Effective SLA domain name | reference | [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) | Effective SLA domain name (inactive) |
 | `instance_id` | Instance ID | string |  | Instance ID (inactive) |
 | `instance_name` | Instance name | string |  | Instance name (inactive) |
 | `instance_type` | Instance type | string |  | Instance type (inactive) |

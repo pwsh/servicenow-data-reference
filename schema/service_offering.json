@@ -532,6 +532,28 @@
    "confidence": "instance"
   },
   {
+   "name": "total_vulnerable_items",
+   "label": "Total vulnerable items",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_service",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Number of vulnerable items counted for the service (inferred: filled by Vulnerability Response)."
+  },
+  {
+   "name": "vulnerability_risk_score",
+   "label": "Vulnerability risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_service",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Vulnerability risk score rolled up to the service (inferred: filled by Vulnerability Response)."
+  },
+  {
    "name": "name",
    "label": "Name",
    "type": "string",
@@ -1211,6 +1233,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1845,6 +1877,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

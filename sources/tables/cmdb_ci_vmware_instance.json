@@ -110,6 +110,90 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 40
+    },
+    {
+      "name": "cluster_id",
+      "label": "Cluster ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "cluster_name",
+      "label": "Cluster Name",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_rubrik_cluster",
+      "description": "Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "effective_sla_domain",
+      "label": "Effective SLA domain",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the backup SLA domain (protection policy) in effect, as text (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "effective_sla_domain_name",
+      "label": "Effective SLA domain name",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_rubrik_sla_domain",
+      "description": "Rubrik SLA domain (backup protection policy) in effect. A reference, despite the name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "host_id",
+      "label": "Host ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the host in the source system, as text (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "host_name",
+      "label": "Host name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the host that runs the virtual machine, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "vm_cluster_name",
+      "label": "VM Cluster name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the VMware cluster, as text. cluster_name is the Rubrik cluster.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
     }
   ],
   "identification": "IRE uses the vCenter managed-object (MoRef) id as key identifier; the column name is not given in the docs."

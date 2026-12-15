@@ -89,6 +89,29 @@
    ]
   },
   {
+   "name": "network_partition_identifier",
+   "label": "Network Partition Identifier",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmdb_ci_ip_address",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Tells apart identical IP addresses used in separate network partitions (inferred)."
+  },
+  {
+   "name": "owned_by_cmdb_ci",
+   "label": "Owned By Configuration Item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_ip_address",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "CI that owns the IP address. Not a person: owned_by holds the user."
+  },
+  {
    "name": "name",
    "label": "Name",
    "type": "string",
@@ -752,6 +775,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1386,6 +1419,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

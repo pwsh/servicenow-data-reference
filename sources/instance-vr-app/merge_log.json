@@ -1,0 +1,321 @@
+{
+ "tables_from_plugin": [
+  [
+   "cmdb_ci_avi_controller",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_controller_cluster",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_service_engine",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_avi_tenant",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_lb_a10_partition",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_lb_health_service",
+   "Discovery and Service Mapping Patterns"
+  ],
+  [
+   "cmdb_ci_nsx_lb",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_rubrik_db_ora_rac",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_rubrik_sla_domain",
+   "CMDB CI Class Models"
+  ],
+  [
+   "cmdb_ci_service_by_tags",
+   "Service Mapping"
+  ]
+ ],
+ "columns_absent": [
+  "alm_asset.ot_entity",
+  "alm_hardware.mac_address",
+  "cmdb_ci_avi_controller_cluster.cluster_id",
+  "cmdb_ci_avi_tenant.tenant_url",
+  "cmdb_ci_business_app.application_category",
+  "cmdb_ci_business_app.application_family",
+  "cmdb_ci_business_app.planned_disposition",
+  "cmdb_ci_db_catalog.instance",
+  "cmdb_ci_db_instance.type",
+  "cmdb_ci_ip_router.port",
+  "cmdb_ci_lb_interface.index",
+  "cmdb_ci_lb_pool.index",
+  "cmdb_ci_lb_service.service_port",
+  "cmdb_model_category.model_class",
+  "cmdb_model_category.parent",
+  "problem_task.completed_by",
+  "problem_task.completed_at",
+  "sys_group_has_role.include_members",
+  "sys_user.sso_source",
+  "task_ci.asset_action",
+  "task_ci.swapped_ci"
+ ],
+ "inactive": [
+  "change_request.cab_date",
+  "cmdb_ci_lb_health_service.monitor_type",
+  "cmdb_ci_lb_health_service.timeout_sec",
+  "cmdb_ci_lb_health_service.check_interval_sec",
+  "cmdb_ci_lb_health_service.request_path",
+  "cmdb_ci_lb_health_service.max_retries",
+  "cmdb_ci_lb_health_service.unhealthy_threshold",
+  "cmdb_ci_lb_health_service.healthy_threshold",
+  "cmdb_ci_lb_health_service.port",
+  "cmdb_ci_lb_service.service_type",
+  "task.wf_activity",
+  "task.rejection_goto"
+ ],
+ "column_changes": [
+  {
+   "column": "cmdb_ci_db_catalog.database_instance",
+   "reference": [
+    "cmdb_ci_db_instance",
+    "cmdb_ci"
+   ],
+   "label": [
+    "Database instance",
+    "Database Reference"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_a10_partition.index",
+   "type": [
+    "integer",
+    "string"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_a10_partition.max_aflex",
+   "type": [
+    "integer",
+    "string"
+   ],
+   "label": [
+    "Max aFleX",
+    "Max Aflex"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_a10_partition.admin_count",
+   "type": [
+    "integer",
+    "string"
+   ],
+   "label": [
+    "Admin count",
+    "Admin Count"
+   ]
+  },
+  {
+   "column": "cmdb_ci_lb_a10_partition.l3v",
+   "type": [
+    "boolean",
+    "string"
+   ]
+  }
+ ],
+ "renamed": [],
+ "plugin_columns_added": [
+  "cmdb_ci.cmdb_ot_entity",
+  "cmdb_ci_avi_controller.avi_cluster",
+  "cmdb_ci_avi_controller.version",
+  "cmdb_ci_avi_tenant.avi_cluster",
+  "cmdb_ci_db_catalog.catalog_create_time",
+  "cmdb_ci_db_catalog.catalog_owner",
+  "cmdb_ci_db_catalog.disk_allocated_size_mb",
+  "cmdb_ci_db_mssql_instance.cluster_id",
+  "cmdb_ci_db_mssql_instance.cluster_name",
+  "cmdb_ci_db_mssql_instance.host",
+  "cmdb_ci_db_mssql_instance.host_id",
+  "cmdb_ci_db_ora_instance.cluster_id",
+  "cmdb_ci_db_ora_instance.cluster_name",
+  "cmdb_ci_db_ora_instance.effective_sla_domain",
+  "cmdb_ci_db_ora_instance.effective_sla_domain_name",
+  "cmdb_ci_db_ora_instance.host",
+  "cmdb_ci_db_ora_instance.host_id",
+  "cmdb_ci_db_ora_instance.instance_count",
+  "cmdb_ci_db_ora_instance.last_snapshot",
+  "cmdb_ci_db_ora_instance.missed_snapshot_count",
+  "cmdb_ci_db_ora_instance.object_id",
+  "cmdb_ci_db_ora_instance.rac_id",
+  "cmdb_ci_db_ora_instance.rac_name",
+  "cmdb_ci_db_ora_instance.tablespaces_count",
+  "cmdb_ci_hardware.allotted_electric_power",
+  "cmdb_ci_hardware.allotted_electric_power_unit",
+  "cmdb_ci_hardware.frame_identification_code",
+  "cmdb_ci_hardware.os_install",
+  "cmdb_ci_hardware.service_tag",
+  "cmdb_ci_ip_address.network_partition_identifier",
+  "cmdb_ci_ip_address.owned_by_cmdb_ci",
+  "cmdb_ci_mainframe.cpc_id",
+  "cmdb_ci_mainframe.cpc_nd",
+  "cmdb_ci_netgear.virtual",
+  "cmdb_ci_server.cluster_id",
+  "cmdb_ci_server.cluster_name",
+  "cmdb_ci_service.total_vulnerable_items",
+  "cmdb_ci_service.vulnerability_risk_score",
+  "cmdb_ci_solaris_server.ldom_role",
+  "cmdb_ci_solaris_server.ldom_state",
+  "cmdb_ci_solaris_server.ldom_version",
+  "cmdb_ci_vm_object.persistence_type",
+  "cmdb_ci_vmware_instance.cluster_id",
+  "cmdb_ci_vmware_instance.cluster_name",
+  "cmdb_ci_vmware_instance.effective_sla_domain",
+  "cmdb_ci_vmware_instance.effective_sla_domain_name",
+  "cmdb_ci_vmware_instance.host_id",
+  "cmdb_ci_vmware_instance.host_name",
+  "cmdb_ci_vmware_instance.vm_cluster_name",
+  "cmdb_model.classification_code",
+  "cmdb_model.max_weight_capacity",
+  "cmdb_model.max_weight_capacity_unit",
+  "cmdb_model_category.description",
+  "sys_user.business_criticality"
+ ],
+ "columns_added": [
+  [
+   "cmdb_ci",
+   1
+  ],
+  [
+   "cmdb_ci_avi_controller",
+   2
+  ],
+  [
+   "cmdb_ci_avi_tenant",
+   1
+  ],
+  [
+   "cmdb_ci_db_catalog",
+   3
+  ],
+  [
+   "cmdb_ci_db_mssql_instance",
+   4
+  ],
+  [
+   "cmdb_ci_db_ora_instance",
+   13
+  ],
+  [
+   "cmdb_ci_hardware",
+   5
+  ],
+  [
+   "cmdb_ci_ip_address",
+   2
+  ],
+  [
+   "cmdb_ci_mainframe",
+   2
+  ],
+  [
+   "cmdb_ci_netgear",
+   1
+  ],
+  [
+   "cmdb_ci_server",
+   2
+  ],
+  [
+   "cmdb_ci_service",
+   2
+  ],
+  [
+   "cmdb_ci_solaris_server",
+   3
+  ],
+  [
+   "cmdb_ci_vm_object",
+   1
+  ],
+  [
+   "cmdb_ci_vmware_instance",
+   7
+  ],
+  [
+   "cmdb_model",
+   3
+  ],
+  [
+   "cmdb_model_category",
+   1
+  ],
+  [
+   "sys_user",
+   1
+  ]
+ ],
+ "types_seen": [
+  "boolean",
+  "catalog_preview",
+  "char",
+  "color",
+  "conditions",
+  "currency",
+  "decimal",
+  "document_id",
+  "documentation_field",
+  "due_date",
+  "dynamic_attribute_store",
+  "email",
+  "expression",
+  "field_name",
+  "float",
+  "glide_action_list",
+  "glide_date",
+  "glide_date_time",
+  "glide_duration",
+  "glide_list",
+  "hash",
+  "html",
+  "image",
+  "integer",
+  "ip_addr",
+  "journal",
+  "journal_input",
+  "journal_list",
+  "json",
+  "longint",
+  "markdown",
+  "multi_two_lines",
+  "password",
+  "percent_complete",
+  "ph_number",
+  "phone_number_e164",
+  "price",
+  "record_hierarchy_path",
+  "reference",
+  "script",
+  "script_plain",
+  "short_field_name",
+  "short_table_name",
+  "string",
+  "sys_class_code",
+  "table_name",
+  "timer",
+  "translated_field",
+  "translated_html",
+  "translated_text",
+  "unknown",
+  "url",
+  "user_image",
+  "user_input",
+  "user_roles",
+  "wide_text",
+  "wiki_text",
+  "workflow"
+ ]
+}

@@ -111,7 +111,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_policy_group` | Policy Group | no | Group of policies, for example for firewalls; populated by firewall patterns. |
 | `cmdb_ci_provider_dns_zone` | DNS Zone | no | DNS zone at a provider; populated by DNS or cloud discovery. |
 | `cmdb_ci_rubrik_fileset_template` | Rubrik Fileset Template | no | Rubrik fileset template; populated by the Rubrik integration. |
-| `cmdb_ci_rubrik_sla_domain` | Rubrik SLA Domain | no | Rubrik SLA domain (backup policy); populated by the Rubrik integration. |
+| [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) | Rubrik SLA Domain | yes | Rubrik SLA domain (backup policy); populated by the Rubrik integration. |
 | `cmdb_ci_sap_abap_software_component` | SAP ABAP Software Component | no | SAP ABAP software component; populated by SAP discovery. |
 | `cmdb_ci_sap_client` | SAP Client | no | SAP client (mandant); populated by SAP discovery. |
 | `cmdb_ci_sap_j2ee_software_component` | SAP J2EE Software Component | no | SAP J2EE software component; populated by SAP discovery. |
@@ -219,7 +219,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_db_ora_service` | Oracle DB Service | no | Oracle database service name; populated by the Oracle pattern. |
 | `cmdb_ci_dynamodb_global_table` | DynamoDB Global Table | no | AWS DynamoDB global table; populated by AWS discovery. |
 | `cmdb_ci_dynamodb_table` | DynamoDB Table | no | AWS DynamoDB table; populated by AWS discovery. |
-| `cmdb_ci_rubrik_db_ora_rac` | Rubrik Oracle RAC | no | Oracle RAC database protected by Rubrik; populated by the Rubrik integration. |
+| [`cmdb_ci_rubrik_db_ora_rac`](../tables/cmdb_ci_rubrik_db_ora_rac.md) | Rubrik Oracle RAC | yes | Oracle RAC database protected by Rubrik; populated by the Rubrik integration. |
 
 ### Extends [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md)
 
@@ -395,7 +395,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | Table | Column | Label | Type | References | Note |
 |---|---|---|---|---|---|
 | [`alm_asset`](../tables/alm_asset.md) | `mac_addr` | MAC address | string |  | MAC on the asset; used in OT asset/CI sync and the source of the MAC shown on hardware assets. (inactive) |
-| [`cmdb_ci`](../tables/cmdb_ci.md) | `cmdb_ot_entity` | OT device details | reference | `cmdb_ot_entity` | OT device details (inactive) |
+| [`cmdb_ci`](../tables/cmdb_ci.md) | `cmdb_ot_entity` | OT device details | reference | `cmdb_ot_entity` | Operational technology (OT) details record for the CI, when it is an industrial device. (inactive) |
 | [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md) | `classifier` | Classifier | reference | `discovery_classy_proc` | Discovery classification rule (process classifier) that matched the running process and so created this application CI. Set by Discovery. |
 | [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md) | `component` | Component | string |  | Component (inactive) |
 | [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md) | `product` | Product | string |  | Product (inactive) |
@@ -466,9 +466,9 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_cmp_resource` | `version` | Version | string |  | Version of the cloud resource. (inactive) |
 | `cmdb_ci_compute_template` | `zone` | Zone | string |  | Availability zone of the compute template; inactive. (inactive) |
 | `cmdb_ci_database` | `max_idle_time` | Max Idle Time | integer |  | Maximum idle time for database connections. (inactive) |
-| [`cmdb_ci_db_catalog`](../tables/cmdb_ci_db_catalog.md) | `catalog_create_time` | Catalog Create Time | glide_date_time |  | Catalog Create Time (inactive) |
-| [`cmdb_ci_db_catalog`](../tables/cmdb_ci_db_catalog.md) | `catalog_owner` | Catalog Owner | string |  | Catalog Owner (inactive) |
-| [`cmdb_ci_db_catalog`](../tables/cmdb_ci_db_catalog.md) | `disk_allocated_size_mb` | Disk Allocated Size (MB) | decimal |  | Disk Allocated Size (MB) (inactive) |
+| [`cmdb_ci_db_catalog`](../tables/cmdb_ci_db_catalog.md) | `catalog_create_time` | Catalog Create Time | glide_date_time |  | When the database catalog was created in the database system. (inactive) |
+| [`cmdb_ci_db_catalog`](../tables/cmdb_ci_db_catalog.md) | `catalog_owner` | Catalog Owner | string |  | Owner of the catalog in the database system, as text; not a sys_user reference. (inactive) |
+| [`cmdb_ci_db_catalog`](../tables/cmdb_ci_db_catalog.md) | `disk_allocated_size_mb` | Disk Allocated Size (MB) | decimal |  | Disk space allocated to the catalog, in MB. (inactive) |
 | `cmdb_ci_db_db2_catalog` | `buffer_pool_name` | Buffer Pool Name | string |  | Default buffer pool used by the DB2 database. (inactive) |
 | `cmdb_ci_db_db2_catalog` | `db2_database_creator` | DB2 Database Creator | string |  | User that created the DB2 database. (inactive) |
 | `cmdb_ci_db_db2_catalog` | `db2_database_date_created` | DB2 Database Date Created | glide_date_time |  | When the DB2 database was created. (inactive) |
@@ -483,7 +483,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_db_mssql_database` | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik cluster protecting the database. (inactive) |
 | `cmdb_ci_db_mssql_database` | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik cluster protecting the database. (inactive) |
 | `cmdb_ci_db_mssql_database` | `effective_sla_domain` | Effective SLA domain | string |  | Effective Rubrik SLA domain identifier. (inactive) |
-| `cmdb_ci_db_mssql_database` | `effective_sla_domain_name` | Effective SLA domain name | reference | `cmdb_ci_rubrik_sla_domain` | Effective Rubrik SLA domain record. (inactive) |
+| `cmdb_ci_db_mssql_database` | `effective_sla_domain_name` | Effective SLA domain name | reference | [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) | Effective Rubrik SLA domain record. (inactive) |
 | `cmdb_ci_db_mssql_database` | `host` | Host | reference | [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | Server that hosts the database. (inactive) |
 | `cmdb_ci_db_mssql_database` | `host_id` | Host ID | string |  | Rubrik identifier of the host. (inactive) |
 | `cmdb_ci_db_mssql_database` | `instance_id` | Instance ID | string |  | Rubrik identifier of the SQL Server instance. (inactive) |
@@ -492,23 +492,23 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_db_mssql_database` | `missed_snapshot_count` | Missed Snapshot count | integer |  | Number of snapshots missed. (inactive) |
 | `cmdb_ci_db_mssql_database` | `recovery_model` | Recovery model | string |  | SQL Server recovery model (full, simple, bulk-logged). (inactive) |
 | `cmdb_ci_db_mssql_database` | `state` | State | string |  | Database state as reported by the backup integration. (inactive) |
-| [`cmdb_ci_db_mssql_instance`](../tables/cmdb_ci_db_mssql_instance.md) | `cluster_id` | Cluster ID | string |  | Cluster ID (inactive) |
-| [`cmdb_ci_db_mssql_instance`](../tables/cmdb_ci_db_mssql_instance.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Cluster Name (inactive) |
-| [`cmdb_ci_db_mssql_instance`](../tables/cmdb_ci_db_mssql_instance.md) | `host` | Host | reference | [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | Host (inactive) |
-| [`cmdb_ci_db_mssql_instance`](../tables/cmdb_ci_db_mssql_instance.md) | `host_id` | Host ID | string |  | Host ID (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `cluster_id` | Cluster ID | string |  | Cluster ID (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Cluster Name (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `effective_sla_domain` | Effective SLA domain | string |  | Effective SLA domain (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `effective_sla_domain_name` | Effective SLA domain name | reference | `cmdb_ci_rubrik_sla_domain` | Effective SLA domain name (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `host` | Host | reference | [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | Host (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `host_id` | Host ID | string |  | Host ID (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `instance_count` | Instance count | integer |  | Instance count (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `last_snapshot` | Last Snapshot | glide_date_time |  | Last Snapshot (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `missed_snapshot_count` | Missed Snapshot count | integer |  | Missed Snapshot count (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `object_id` | Object ID | string |  | Object ID (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `rac_id` | RAC_ID | string |  | RAC_ID (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `rac_name` | RAC name | reference | `cmdb_ci_rubrik_db_ora_rac` | RAC name (inactive) |
-| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `tablespaces_count` | Tablespaces count | integer |  | Tablespaces count (inactive) |
+| [`cmdb_ci_db_mssql_instance`](../tables/cmdb_ci_db_mssql_instance.md) | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). (inactive) |
+| [`cmdb_ci_db_mssql_instance`](../tables/cmdb_ci_db_mssql_instance.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. (inactive) |
+| [`cmdb_ci_db_mssql_instance`](../tables/cmdb_ci_db_mssql_instance.md) | `host` | Host | reference | [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | Server that hosts the database instance. (inactive) |
+| [`cmdb_ci_db_mssql_instance`](../tables/cmdb_ci_db_mssql_instance.md) | `host_id` | Host ID | string |  | Identifier of the host in the source system, as text (inferred). (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `effective_sla_domain` | Effective SLA domain | string |  | Identifier of the backup SLA domain (protection policy) in effect, as text (inferred). (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `effective_sla_domain_name` | Effective SLA domain name | reference | [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) | Rubrik SLA domain (backup protection policy) in effect. A reference, despite the name. (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `host` | Host | reference | [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | Server that hosts the database instance. (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `host_id` | Host ID | string |  | Identifier of the host in the source system, as text (inferred). (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `instance_count` | Instance count | integer |  | Number of Oracle instances counted for this database (inferred). (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `last_snapshot` | Last Snapshot | glide_date_time |  | Time of the most recent backup snapshot. (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `missed_snapshot_count` | Missed Snapshot count | integer |  | Number of scheduled backup snapshots that were missed. (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `object_id` | Object ID | string |  | Identifier of the object in the source backup system (inferred). (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `rac_id` | RAC_ID | string |  | Identifier of the Oracle RAC the instance belongs to, as text. (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `rac_name` | RAC name | reference | [`cmdb_ci_rubrik_db_ora_rac`](../tables/cmdb_ci_rubrik_db_ora_rac.md) | Oracle RAC record (Rubrik class) the instance belongs to. A reference, despite the name. (inactive) |
+| [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `tablespaces_count` | Tablespaces count | integer |  | Number of tablespaces in the database. (inactive) |
 | `cmdb_ci_endpoint` | `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud account the endpoint belongs to; inactive. (inactive) |
 | `cmdb_ci_endpoint` | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical datacenter the endpoint belongs to; inactive. (inactive) |
 | `cmdb_ci_endpoint` | `network_partition_identifier` | Network Partition Identifier | string |  | Identifier of the network partition (VPC/VNet) the endpoint sits in. (inactive) |
@@ -517,15 +517,16 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_fc_port` | `state` | State | string |  | Operational state of the port. (inactive) |
 | `cmdb_ci_function_ai` | `card` | Card | json |  | JSON card describing an AI agent or function, as published by it. (inactive) |
 | `cmdb_ci_function_ai` | `well_known_uri` | Well-Known URI | string |  | Well-known URI where the AI function publishes its card. (inactive) |
-| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `allotted_electric_power` | Allotted Electric Power | decimal |  | Allotted Electric Power (inactive) |
-| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `allotted_electric_power_unit` | Allotted Electric Power unit | choice |  | Allotted Electric Power unit (inactive) |
+| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `allotted_electric_power` | Allotted Electric Power | decimal |  | Electric power allotted to the device. Read it with allotted_electric_power_unit. (inactive) |
+| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `allotted_electric_power_unit` | Allotted Electric Power unit | choice |  | Unit for allotted_electric_power. (inactive) |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `cmdb_ci_vm_object` | Virtual Machine Object | reference | [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | Virtual Machine Object (inactive) |
-| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `frame_identification_code` | Frame Identification Code | string |  | Frame Identification Code (inactive) |
-| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `service_tag` | Service Tag | string |  | Service Tag (inactive) |
+| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `frame_identification_code` | Frame Identification Code | string |  | Identification code of the frame, as text (exact use not verified). (inactive) |
+| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `os_install` | OS Install | reference | `cmdb_sam_sw_install` | Software installation record for the operating system on this device. |
+| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `service_tag` | Service Tag | string |  | Manufacturer's service tag of the device. Compare with serial_number, which is a separate column. (inactive) |
 | `cmdb_ci_hyper_v_instance` | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik cluster protecting the VM. (inactive) |
 | `cmdb_ci_hyper_v_instance` | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik cluster protecting the VM. (inactive) |
 | `cmdb_ci_hyper_v_instance` | `effective_sla_domain` | Effective SLA domain | string |  | Effective Rubrik SLA domain identifier. (inactive) |
-| `cmdb_ci_hyper_v_instance` | `effective_sla_domain_name` | Effective SLA domain name | reference | `cmdb_ci_rubrik_sla_domain` | Effective Rubrik SLA domain record. (inactive) |
+| `cmdb_ci_hyper_v_instance` | `effective_sla_domain_name` | Effective SLA domain name | reference | [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) | Effective Rubrik SLA domain record. (inactive) |
 | `cmdb_ci_hyper_v_instance` | `host_id` | Host ID | string |  | Rubrik identifier of the host. (inactive) |
 | `cmdb_ci_hyper_v_server` | `edition` | Edition | string |  | Edition of the Hyper-V host operating system. (inactive) |
 | `cmdb_ci_hyper_v_server` | `free_memory` | Free Memory | integer |  | Free memory on the host. (inactive) |
@@ -533,8 +534,8 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_hyper_v_server` | `software_version` | Software Version | string |  | Hyper-V software version. (inactive) |
 | `cmdb_ci_hyper_v_server` | `total_memory` | Total Memory | integer |  | Total memory on the host. (inactive) |
 | `cmdb_ci_hyper_v_server` | `version` | Version | string |  | Host version string. (inactive) |
-| [`cmdb_ci_ip_address`](../tables/cmdb_ci_ip_address.md) | `network_partition_identifier` | Network Partition Identifier | string |  | Network Partition Identifier (inactive) |
-| [`cmdb_ci_ip_address`](../tables/cmdb_ci_ip_address.md) | `owned_by_cmdb_ci` | Owned By Configuration Item | reference | [`cmdb_ci`](../tables/cmdb_ci.md) | Owned By Configuration Item (inactive) |
+| [`cmdb_ci_ip_address`](../tables/cmdb_ci_ip_address.md) | `network_partition_identifier` | Network Partition Identifier | string |  | Tells apart identical IP addresses used in separate network partitions (inferred). (inactive) |
+| [`cmdb_ci_ip_address`](../tables/cmdb_ci_ip_address.md) | `owned_by_cmdb_ci` | Owned By Configuration Item | reference | [`cmdb_ci`](../tables/cmdb_ci.md) | CI that owns the IP address. Not a person: owned_by holds the user. (inactive) |
 | `cmdb_ci_ip_network` | `hi_ip` | Hi IP | decimal |  | Highest address of the network as a decimal number. |
 | `cmdb_ci_ip_network` | `hi_ip_expanded` | Hi IP expanded | ip_addr |  | Highest address of the network in dotted/expanded form. |
 | `cmdb_ci_ip_network` | `lo_ip` | Lo IP | decimal |  | Lowest address of the network as a decimal number. |
@@ -543,8 +544,8 @@ Discovery is a separately licensed subscription in production; it is available o
 | [`cmdb_ci_lb_service`](../tables/cmdb_ci_lb_service.md) | `avi_domain_names` | AVI Domains | string |  | AVI Domains (inactive) |
 | [`cmdb_ci_lb_service`](../tables/cmdb_ci_lb_service.md) | `avi_tenant` | AVI Tenant | reference | [`cmdb_ci_avi_tenant`](../tables/cmdb_ci_avi_tenant.md) | AVI Tenant (inactive) |
 | [`cmdb_ci_lb_service`](../tables/cmdb_ci_lb_service.md) | `service_type` | Service Type | string |  | Frontend or Backend (GCP). (inactive) |
-| [`cmdb_ci_mainframe`](../tables/cmdb_ci_mainframe.md) | `cpc_id` | CPC ID | string |  | CPC ID (inactive) |
-| [`cmdb_ci_mainframe`](../tables/cmdb_ci_mainframe.md) | `cpc_nd` | CPC ND | string |  | CPC ND (inactive) |
+| [`cmdb_ci_mainframe`](../tables/cmdb_ci_mainframe.md) | `cpc_id` | CPC ID | string |  | Identifier of the central processor complex (CPC). (inactive) |
+| [`cmdb_ci_mainframe`](../tables/cmdb_ci_mainframe.md) | `cpc_nd` | CPC ND | string |  | Node descriptor of the central processor complex (expansion of ND inferred). (inactive) |
 | `cmdb_ci_mainframe_lpar` | `architecture_mode` | Architecture Mode | string |  | Architecture mode of the LPAR. (inactive) |
 | `cmdb_ci_mainframe_lpar` | `channel_subsystem_identifier` | Channel Subsystem Identifier | string |  | Channel subsystem identifier. (inactive) |
 | `cmdb_ci_mainframe_lpar` | `ieasym_list` | IEASYM List | string |  | IEASYM member list used at IPL. (inactive) |
@@ -561,7 +562,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_nas_storage` | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik cluster protecting the NAS. (inactive) |
 | `cmdb_ci_nas_storage` | `host_name` | Host name | string |  | Host name of the NAS system. (inactive) |
 | `cmdb_ci_nat_gateway` | `state` | State | choice |  | State of the NAT gateway (choice). (inactive) |
-| [`cmdb_ci_netgear`](../tables/cmdb_ci_netgear.md) | `virtual` | Is Virtual | boolean |  | Is Virtual (inactive) |
+| [`cmdb_ci_netgear`](../tables/cmdb_ci_netgear.md) | `virtual` | Is Virtual | boolean |  | True when the network device is virtual rather than physical. (inactive) |
 | `cmdb_ci_network_acl_rule` | `allowed_denied_traffic` | Allowed\Denied Traffic | string |  | Whether the rule allows or denies the traffic. (inactive) |
 | `cmdb_ci_network_acl_rule` | `destination_ranges` | Destination Ranges | string |  | Destination address ranges matched by the rule. (inactive) |
 | `cmdb_ci_network_acl_rule` | `source_ranges` | Source Ranges | string |  | Source address ranges matched by the rule. (inactive) |
@@ -575,10 +576,10 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_oslv_image` | `os_family` | OS Family | string |  | OS family of the image. (inactive) |
 | `cmdb_ci_oslv_image` | `os_version` | OS Version | string |  | OS version of the image. (inactive) |
 | `cmdb_ci_resource_group` | `quota_id` | Quota ID | string |  | Quota identifier of the resource group; inactive. (inactive) |
-| [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | `cluster_id` | Cluster ID | string |  | Cluster ID (inactive) |
-| [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Cluster Name (inactive) |
-| [`cmdb_ci_service`](../tables/cmdb_ci_service.md) | `total_vulnerable_items` | Total vulnerable items | integer |  | Total vulnerable items (inactive) |
-| [`cmdb_ci_service`](../tables/cmdb_ci_service.md) | `vulnerability_risk_score` | Vulnerability risk score | integer |  | Vulnerability risk score (inactive) |
+| [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). (inactive) |
+| [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. (inactive) |
+| [`cmdb_ci_service`](../tables/cmdb_ci_service.md) | `total_vulnerable_items` | Total vulnerable items | integer |  | Number of vulnerable items counted for the service (inferred: filled by Vulnerability Response). (inactive) |
+| [`cmdb_ci_service`](../tables/cmdb_ci_service.md) | `vulnerability_risk_score` | Vulnerability risk score | integer |  | Vulnerability risk score rolled up to the service (inferred: filled by Vulnerability Response). (inactive) |
 | `cmdb_ci_snat_ip_pool` | `cmdb_ci` | Configuration Item | reference | [`cmdb_ci`](../tables/cmdb_ci.md) | CI (device) that owns the pool. (inactive) |
 | `cmdb_ci_snat_ip_pool` | `ha_group` | HA Group | string |  | High availability group the pool belongs to. (inactive) |
 | `cmdb_ci_snat_ip_pool` | `nat_pool_end_address` | NAT Pool End Address | ip_addr |  | Last address of the NAT pool. (inactive) |
@@ -588,9 +589,9 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_snat_ip_pool` | `nat_pool_total_free` | NAT Pool Total Free | integer |  | Free translations left in the pool. (inactive) |
 | `cmdb_ci_snat_ip_pool` | `nat_pool_total_used` | NAT Pool Total Used | integer |  | Translations in use in the pool. (inactive) |
 | `cmdb_ci_snat_ip_pool` | `net_mask` | NET Mask | string |  | Network mask of the pool. (inactive) |
-| [`cmdb_ci_solaris_server`](../tables/cmdb_ci_solaris_server.md) | `ldom_role` | LDOM Role | string |  | LDOM Role (inactive) |
-| [`cmdb_ci_solaris_server`](../tables/cmdb_ci_solaris_server.md) | `ldom_state` | LDOM State | string |  | LDOM State (inactive) |
-| [`cmdb_ci_solaris_server`](../tables/cmdb_ci_solaris_server.md) | `ldom_version` | LDOM Version | string |  | LDOM Version (inactive) |
+| [`cmdb_ci_solaris_server`](../tables/cmdb_ci_solaris_server.md) | `ldom_role` | LDOM Role | string |  | Role of the Solaris logical domain (LDOM). (inactive) |
+| [`cmdb_ci_solaris_server`](../tables/cmdb_ci_solaris_server.md) | `ldom_state` | LDOM State | string |  | State of the Solaris logical domain (LDOM). (inactive) |
+| [`cmdb_ci_solaris_server`](../tables/cmdb_ci_solaris_server.md) | `ldom_version` | LDOM Version | string |  | Version of the LDOM software. (inactive) |
 | `cmdb_ci_storage_fileshare` | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik cluster protecting the share. (inactive) |
 | `cmdb_ci_storage_fileshare` | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik cluster protecting the share. (inactive) |
 | `cmdb_ci_storage_fileshare` | `host` | Host | reference | [`cmdb_ci_server`](../tables/cmdb_ci_server.md) | Server that hosts the share. (inactive) |
@@ -629,7 +630,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_storage_volume` | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik cluster protecting the volume. (inactive) |
 | `cmdb_ci_storage_volume` | `dataset_type` | Dataset Type | string |  | Type of dataset on the volume. (inactive) |
 | `cmdb_ci_storage_volume` | `effective_sla_domain` | Effective SLA domain | string |  | Effective Rubrik SLA domain identifier. (inactive) |
-| `cmdb_ci_storage_volume` | `effective_sla_domain_name` | Effective SLA domain name | reference | `cmdb_ci_rubrik_sla_domain` | Effective Rubrik SLA domain record. (inactive) |
+| `cmdb_ci_storage_volume` | `effective_sla_domain_name` | Effective SLA domain name | reference | [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) | Effective Rubrik SLA domain record. (inactive) |
 | `cmdb_ci_storage_volume` | `parent_id` | Parent ID | string |  | Identifier of the parent volume. (inactive) |
 | `cmdb_ci_storage_volume` | `pool_id` | Pool ID | string |  | Identifier of the storage pool. (inactive) |
 | `cmdb_ci_storage_volume` | `provisioning_type` | Provisioning Type | string |  | Provisioning type (thick or thin). (inactive) |
@@ -640,23 +641,23 @@ Discovery is a separately licensed subscription in production; it is available o
 | [`cmdb_ci_vm_instance`](../tables/cmdb_ci_vm_instance.md) | `placement_group_id` | Placement Group ID | string |  | Placement Group ID (inactive) |
 | [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud Service Account (inactive) |
 | [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical Datacenter (inactive) |
-| [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `persistence_type` | Persistence Type | choice |  | Persistence Type (inactive) |
-| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `cluster_id` | Cluster ID | string |  | Cluster ID (inactive) |
-| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Cluster Name (inactive) |
-| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `effective_sla_domain` | Effective SLA domain | string |  | Effective SLA domain (inactive) |
-| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `effective_sla_domain_name` | Effective SLA domain name | reference | `cmdb_ci_rubrik_sla_domain` | Effective SLA domain name (inactive) |
-| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `host_id` | Host ID | string |  | Host ID (inactive) |
-| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `host_name` | Host name | string |  | Host name (inactive) |
-| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `vm_cluster_name` | VM Cluster name | string |  | VM Cluster name (inactive) |
+| [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `persistence_type` | Persistence Type | choice |  | Whether the virtual object is persistent (inferred from the label). (inactive) |
+| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). (inactive) |
+| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. (inactive) |
+| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `effective_sla_domain` | Effective SLA domain | string |  | Identifier of the backup SLA domain (protection policy) in effect, as text (inferred). (inactive) |
+| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `effective_sla_domain_name` | Effective SLA domain name | reference | [`cmdb_ci_rubrik_sla_domain`](../tables/cmdb_ci_rubrik_sla_domain.md) | Rubrik SLA domain (backup protection policy) in effect. A reference, despite the name. (inactive) |
+| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `host_id` | Host ID | string |  | Identifier of the host in the source system, as text (inferred). (inactive) |
+| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `host_name` | Host name | string |  | Name of the host that runs the virtual machine, as text. (inactive) |
+| [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `vm_cluster_name` | VM Cluster name | string |  | Name of the VMware cluster, as text. cluster_name is the Rubrik cluster. (inactive) |
 | `cmdb_ci_workload_config_provider` | `is_default` | Default | boolean |  | True when this is the default provider for the workload config. |
 | `cmdb_ci_workload_config_provider` | `object_id` | Object ID | string |  | Identifier of the provider-side object. |
 | `cmdb_ci_workload_config_provider` | `provider` | Provider | reference | `sn_cmp_workload_provider_type` | Workload provider type. |
 | `cmdb_ci_workload_config_provider` | `service_category` | Service Category | reference | `sn_capi_service_category` | Cloud API service category the config provides. |
 | `cmdb_ci_workload_config_provider` | `url` | URL | string |  | Endpoint URL of the provider. |
-| [`cmdb_model`](../tables/cmdb_model.md) | `classification_code` | Classification | reference | `sn_ent_model_classification` | Classification (inactive) |
-| [`cmdb_model`](../tables/cmdb_model.md) | `max_weight_capacity` | Max weight capacity | decimal |  | Max weight capacity (inactive) |
-| [`cmdb_model`](../tables/cmdb_model.md) | `max_weight_capacity_unit` | Max weight capacity unit | choice |  | Max weight capacity unit (inactive) |
-| [`cmdb_model_category`](../tables/cmdb_model_category.md) | `description` | Description | string |  | Description (inactive) |
+| [`cmdb_model`](../tables/cmdb_model.md) | `classification_code` | Classification | reference | `sn_ent_model_classification` | Classification record assigned to the model. (inactive) |
+| [`cmdb_model`](../tables/cmdb_model.md) | `max_weight_capacity` | Max weight capacity | decimal |  | Maximum weight the model can carry. Read it with max_weight_capacity_unit. (inactive) |
+| [`cmdb_model`](../tables/cmdb_model.md) | `max_weight_capacity_unit` | Max weight capacity unit | choice |  | Unit for max_weight_capacity. (inactive) |
+| [`cmdb_model_category`](../tables/cmdb_model_category.md) | `description` | Description | string |  | Free-text description of the model category. (inactive) |
 | `cmdb_service_product_model` | `service_type` | Service type | choice |  | Kind of service the product model describes (choice). (inactive) |
 | [`core_company`](../tables/core_company.md) | `canonical` | Normalized | boolean |  | True when the company name was normalized against the Normalization Data Services library. Written by the normalization service; normalized companies can be shared as one canonical publisher/manufacturer. |
 | [`core_company`](../tables/core_company.md) | `hash` | Hash | string |  | Hash of the company's normalized name, used by normalization to detect duplicates and changes. Set by the system; do not edit. |

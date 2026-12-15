@@ -27,13 +27,46 @@
   },
   {
    "name": "database_instance",
-   "label": "Database instance",
+   "label": "Database Reference",
    "type": "reference",
-   "reference": "cmdb_ci_db_instance",
+   "reference": "cmdb_ci",
    "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci_db_catalog",
    "confidence": "instance"
+  },
+  {
+   "name": "catalog_create_time",
+   "label": "Catalog Create Time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_catalog",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "When the database catalog was created in the database system."
+  },
+  {
+   "name": "catalog_owner",
+   "label": "Catalog Owner",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_catalog",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Owner of the catalog in the database system, as text; not a sys_user reference."
+  },
+  {
+   "name": "disk_allocated_size_mb",
+   "label": "Disk Allocated Size (MB)",
+   "type": "decimal",
+   "max_length": 38,
+   "choice": false,
+   "defined_on": "cmdb_ci_db_catalog",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Disk space allocated to the catalog, in MB."
   },
   {
    "name": "name",
@@ -715,6 +748,16 @@
     {
      "value": "Tivoli",
      "label": "Tivoli"
+    },
+    {
+     "value": "VR-Manual",
+     "label": "VR-Manual",
+     "plugin": "Vulnerability Response"
+    },
+    {
+     "value": "VR-Unknown",
+     "label": "VR-Unknown",
+     "plugin": "Vulnerability Response"
     }
    ],
    "defined_on": "cmdb_ci",
@@ -1349,6 +1392,18 @@
    "choice": false,
    "defined_on": "cmdb_ci",
    "confidence": "instance"
+  },
+  {
+   "name": "cmdb_ot_entity",
+   "label": "OT device details",
+   "type": "reference",
+   "reference": "cmdb_ot_entity",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Operational technology (OT) details record for the CI, when it is an industrial device."
   },
   {
    "name": "sys_id",

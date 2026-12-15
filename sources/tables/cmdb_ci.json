@@ -704,6 +704,16 @@
         {
           "value": "Tivoli",
           "label": "Tivoli"
+        },
+        {
+          "value": "VR-Manual",
+          "label": "VR-Manual",
+          "plugin": "Vulnerability Response"
+        },
+        {
+          "value": "VR-Unknown",
+          "label": "VR-Unknown",
+          "plugin": "Vulnerability Response"
         }
       ]
     },
@@ -1346,6 +1356,18 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 255
+    },
+    {
+      "name": "cmdb_ot_entity",
+      "label": "OT device details",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ot_entity",
+      "description": "Operational technology (OT) details record for the CI, when it is an industrial device.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
     }
   ]
 }

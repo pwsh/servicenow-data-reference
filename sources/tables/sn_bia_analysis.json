@@ -1,0 +1,474 @@
+{
+  "table": "sn_bia_analysis",
+  "label": "Impact analysis",
+  "extends": "task",
+  "group": "grc",
+  "description": "One business impact analysis (BIA): an assessment of how badly a disruption of one business process, business application, location or other element would hurt the organisation, and how fast it must be recovered (RTO, RPO, MTPD, recovery tier). Extends task, so it has a number, state, owner and work notes.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/bia-uib.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/create-new-impact-analysis-reference-form-bcm-uib-ws.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/states-ui-actions-bia.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/rto-rpo-recovery-tiers.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/rto-rpo-calculation.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/installed-with-bcm.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/add-dependencies-automatically.html"
+  ],
+  "notes": [
+    "What is analysed: applies_to is a document_id (table + sys_id pair) with applies_to_table naming the table. It is not a cmdb_ci reference, so REST cannot dot-walk it. applies_to_table is filled from the template's primary element (sn_bia_template.primary_element_assessed -> sn_bcm_element_definition.source_table). Per the docs, typical primary elements are business processes (cmdb_ci_business_process), business applications (cmdb_ci_business_app) and locations (cmn_location), but any table can be configured. To join to the CMDB: applies_to = cmdb_ci.sys_id when applies_to_table is a CI class.",
+    "Owner fields: the BIA owner is the inherited task.assigned_to (label overridden to 'BIA Owner' on this table) and contributors are task.additional_assignee_list (label 'Contributors'). owner_group is the BIA owner group, bcm_lead the reviewing BCM lead. Per the docs at least one of owner and owner group must be filled.",
+    "State uses its own choice list on this table (sys_choice name = sn_bia_analysis, element = state): 10 Draft, 20 In review, 30 Returned, 40 Pending approval, 50 Approved, 60 Archived. Do not map with the task list. Approved analyses are read-only; per the docs a weekly scheduled job archives expired ones (expires date passed). Approved and not expired is what other apps (Operational Resilience, BCP) treat as the current BIA.",
+    "Four flavours of the recovery objectives: recovery_time_objective / recovery_point_objective are calculated by the application from the assessment answers (read-only on the form); adjusted_rto / adjusted_rpo are manual overrides with reason_for_adjusted_rto / _rpo; finalized_rto / finalized_rpo hold the adjusted value when set, otherwise the calculated one. Report on finalized_rto / finalized_rpo. maximum_tolerable_period_of_disruption (MTPD) is a separate timeframe answer.",
+    "Every RTO/RPO-like column here references sn_bcm_timeframe. A timeframe's name is free text ('4 Hours', '1 Week'), so never sort or compare by name: compare sn_bcm_timeframe.starts_at (glide_duration; smaller = shorter = stricter). The reference pickers on the instance are ordered by starts_at too.",
+    "recovery_tier references sn_bcm_recovery_tier. A tier owns a list of timeframes (sn_bcm_recovery_tier.recovery_time_objectives, glide_list); per the docs the application picks the tier that contains the BIA's RTO. To check consistency, test whether ',' || tier.recovery_time_objectives || ',' contains finalized_rto.",
+    "Results: per impact category one sn_bia_category_result row (impact_analysis -> this), and per category and disruption duration one sn_bia_result row with the chosen impact rating. Smart-assessment answers land in sn_bia_impact_analysis_response. RTO calculation per the docs: for each RTO category the 'tolerable downtime' is the first duration whose rating is not tolerable (or the category maximum), and the BIA's RTO is the lowest of these; RPO comes from the highest category score mapped through sn_bia_score_timeframe_mapping.",
+    "Dependencies: sn_bia_dependency.impact_analysis -> this lists what the analysed element depends on (CIs, locations, other BIAs), grouped by sn_bia_dependency_group (one group per element definition from the template's dependency_assessments). Upstream: other analyses point here through sn_bia_dependency.related_item_bia.",
+    "confidentiality / integrity / availability (CIA) are only shown when the template has include_cia = yes; values low, medium, critical.",
+    "Approvals: approval levels are configured with GRC: Approver Configurator (sn_grc_appr_*); per-level approval rows for a BIA are sn_bia_approval (extends sn_grc_appr_approval, impact_analysis -> this), and the platform approvals are sysapproval_approver rows with sysapproval = this BIA and sn_grc_appr_approval -> the level row (the last link is inferred from the column; not tested with data).",
+    "No number prefix is registered for this table in sys_db_object on the checked instance (number_ref empty); whether number is filled is not verified.",
+    "Instance check: plugin: Not on a base instance; created by the GRC: Business Impact Analysis plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_bia_template",
+      "via": "sn_bia_analysis.template -> sn_bia_template",
+      "why": "Template that set the primary element, impact categories and dependency assessments"
+    },
+    {
+      "table": "sn_bcm_timeframe",
+      "via": "sn_bia_analysis.finalized_rto / finalized_rpo / recovery_time_objective / recovery_point_objective / adjusted_rto / adjusted_rpo / maximum_tolerable_period_of_disruption -> sn_bcm_timeframe",
+      "why": "Names and durations (starts_at) of RTO, RPO and MTPD"
+    },
+    {
+      "table": "sn_bcm_recovery_tier",
+      "via": "sn_bia_analysis.recovery_tier -> sn_bcm_recovery_tier",
+      "why": "Criticality tier derived from the RTO"
+    },
+    {
+      "table": "sn_bia_dependency",
+      "via": "sn_bia_dependency.impact_analysis -> sn_bia_analysis",
+      "why": "What the analysed element depends on (downstream)"
+    },
+    {
+      "table": "sn_bia_dependency",
+      "via": "sn_bia_dependency.related_item_bia -> sn_bia_analysis",
+      "why": "Other analyses that depend on the element this BIA covers (upstream)"
+    },
+    {
+      "table": "sn_bia_result",
+      "via": "sn_bia_result.impact_analysis -> sn_bia_analysis",
+      "why": "Impact rating per category and disruption duration"
+    },
+    {
+      "table": "sn_bia_category_result",
+      "via": "sn_bia_category_result.impact_analysis -> sn_bia_analysis",
+      "why": "One row per impact category with its score and tolerable downtime"
+    },
+    {
+      "table": "sn_bia_dependency_group",
+      "via": "sn_bia_dependency_group.impact_analysis -> sn_bia_analysis",
+      "why": "Dependency assessment sections and their completion state"
+    },
+    {
+      "table": "sn_bia_impact_analysis_response",
+      "via": "sn_bia_impact_analysis_response.impact_analysis -> sn_bia_analysis",
+      "why": "Answers to impact analysis questions"
+    },
+    {
+      "table": "sn_bia_approval",
+      "via": "sn_bia_approval.impact_analysis -> sn_bia_analysis",
+      "why": "Approval levels of this BIA (GRC Approver Configurator)"
+    },
+    {
+      "table": "sysapproval_approver",
+      "via": "sysapproval_approver.sysapproval -> sn_bia_analysis",
+      "why": "Individual approver decisions"
+    },
+    {
+      "table": "cmdb_ci_business_process",
+      "via": "sn_bia_analysis.applies_to (document_id, applies_to_table = cmdb_ci_business_process) -> cmdb_ci_business_process",
+      "why": "Business process being analysed"
+    },
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "sn_bia_analysis.applies_to (document_id, applies_to_table = cmdb_ci_business_app) -> cmdb_ci_business_app",
+      "why": "Business application being analysed"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_bia_analysis.bcm_lead -> sys_user; sn_bia_analysis.assigned_to (BIA Owner) -> sys_user",
+      "why": "BCM lead and BIA owner"
+    },
+    {
+      "table": "sys_user_group",
+      "via": "sn_bia_analysis.owner_group -> sys_user_group",
+      "why": "Group that owns and may edit the BIA"
+    },
+    {
+      "table": "business_unit",
+      "via": "sn_bia_analysis.business_unit -> business_unit",
+      "why": "Organisational context"
+    },
+    {
+      "table": "cmn_department",
+      "via": "sn_bia_analysis.department -> cmn_department",
+      "why": "Department using the analysed process"
+    }
+  ],
+  "columns": [
+    {
+      "name": "actions_blocked",
+      "label": "Actions blocked",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "System flag, true while form actions on the BIA are locked (for example during a background update); read-only (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "actions_blocked_on",
+      "label": "Actions blocked on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the actions were locked; read-only (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "adjusted_rpo",
+      "label": "Adjusted RPO",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "Manual override of the calculated RPO (timeframe). When set, finalized_rpo takes this value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "adjusted_rto",
+      "label": "Adjusted RTO",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "Manual override of the calculated RTO (timeframe). When set, finalized_rto takes this value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "applies_to",
+      "label": "Applies to",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "The record being analysed (document_id): usually a business process or business application CI, or a location. Pair with applies_to_table. Mandatory.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "applies_to_table",
+      "label": "Applies to table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the analysed record, filled from the template's primary element definition; read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "assessment_type",
+      "label": "Assessment type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Legacy (built-in impact grid) or smart assessment (Smart Assessment Engine questionnaires), copied from the template; read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis",
+      "choices": [
+        {
+          "value": "legacy_assessment",
+          "label": "Legacy assessment"
+        },
+        {
+          "value": "smart_assessment",
+          "label": "Smart assessment"
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "label": "Availability",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CIA rating for availability of the data in the analysed element: low, medium or critical. Only used when the template includes CIA.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis",
+      "choices": [
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "critical",
+          "label": "Critical"
+        }
+      ]
+    },
+    {
+      "name": "bcm_lead",
+      "label": "BCM Lead",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Business continuity lead who reviews the analysis.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "business_unit",
+      "label": "Business unit",
+      "type": "reference",
+      "choice": false,
+      "reference": "business_unit",
+      "description": "Business unit the analysed element belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "confidentiality",
+      "label": "Confidentiality",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CIA rating for confidentiality: low, medium or critical. Only used when the template includes CIA.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis",
+      "choices": [
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "critical",
+          "label": "Critical"
+        }
+      ]
+    },
+    {
+      "name": "department",
+      "label": "Department",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_department",
+      "description": "Department that uses the analysed process, usually within the chosen business unit.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "expires",
+      "label": "Expires",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date after which the analysis is out of date; set from the template's expires_in_days. Expired BIAs are archived by a weekly job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "finalized_rpo",
+      "label": "Finalized RPO",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "RPO to report on: the adjusted RPO if set, otherwise the calculated one. Read-only, maintained by the application.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "finalized_rto",
+      "label": "Finalized RTO",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "RTO to report on: the adjusted RTO if set, otherwise the calculated one. Read-only, maintained by the application.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "integrity",
+      "label": "Integrity",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "CIA rating for integrity: low, medium or critical. Only used when the template includes CIA.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Business Impact Analysis",
+      "choices": [
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "critical",
+          "label": "Critical"
+        }
+      ]
+    },
+    {
+      "name": "maximum_tolerable_period_of_disruption",
+      "label": "Maximum tolerable period of disruption",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "MTPD: the longest the analysed function can be down before the harm becomes unacceptable (timeframe).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the analysis; display field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "owner_group",
+      "label": "BIA Owner group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "BIA owner group; its members may edit the BIA. Picker is limited to groups holding a BIA planner or manager role.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "reason_for_adjusted_rpo",
+      "label": "Reason for adjusted RPO",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why the RPO was overridden.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "reason_for_adjusted_rto",
+      "label": "Reason for adjusted RTO",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why the RTO was overridden.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "recovery_point_objective",
+      "label": "Recovery point objective",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "Calculated RPO (timeframe): acceptable data loss measured back in time from the failure.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "recovery_tier",
+      "label": "Recovery tier",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_recovery_tier",
+      "description": "Criticality tier (for example Mission Critical) that matches the RTO.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "recovery_time_objective",
+      "label": "Recovery time objective",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "Calculated RTO (timeframe): how long until normal operation must be back.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bia_template",
+      "description": "BIA template used; drives applies-to table, impact categories, dependency assessments and expiry. Mandatory.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    }
+  ],
+  "plugin": "GRC: Business Impact Analysis"
+}

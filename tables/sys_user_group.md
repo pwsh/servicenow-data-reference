@@ -84,6 +84,11 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmn_location` | `managed_by_group` | `sys_user_group` |
 | `kb_knowledge` | `ownership_group` | `sys_user_group` |
 | `sc_cat_item` | `group` | `sys_user_group` |
+| `sm_order` | `qualification_group` | `sys_user_group` |
+| `sm_task` | `dispatch_group` | `sys_user_group` |
+| `sn_bia_analysis` | `owner_group` | `sys_user_group` |
+| `sn_si_incident` | `allowed_groups` | `sys_user_group` |
+| `sn_vul_vulnerable_item` | `assignment_group` | `sys_user_group` |
 | `sys_group_has_role` | `granted_by` | `sys_user_group` |
 | `sys_group_has_role` | `group` | `sys_user_group` |
 | `sys_user_grmember` | `group` | `sys_user_group` |

@@ -1,0 +1,106 @@
+{
+  "table": "sn_bia_result",
+  "label": "Result",
+  "extends": null,
+  "group": "grc",
+  "description": "One cell of a BIA's impact grid: for one impact category of one analysis and one disruption duration, the impact rating chosen (for example 'after 24 hours the revenue impact is High').",
+  "display_field": "disruption_duration",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/rto-rpo-calculation.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/bia-impact-categories.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/installed-with-bcm.html"
+  ],
+  "notes": [
+    "Grain: impact analysis x impact category (via category_result -> sn_bia_category_result) x disruption duration (sn_bcm_timeframe). The category itself is on the category result (category_result.impact_category), not on this row.",
+    "Display field is disruption_duration (a timeframe name). Sort rows by disruption_duration.starts_at, not by name.",
+    "impact_rating -> sn_bcm_impact_rating carries a numeric value and a tolerable flag. Per the docs the first duration whose rating is not tolerable becomes the category's tolerable downtime (sn_bia_category_result.tolerable_downtime), and the lowest of those across RTO categories becomes the BIA's calculated RTO.",
+    "Used by legacy assessments; smart-assessment answers go to sn_bia_impact_analysis_response (inferred from the two table shapes).",
+    "Instance check: plugin: Not on a base instance; created by the GRC: Business Impact Analysis plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_bia_analysis",
+      "via": "sn_bia_result.impact_analysis -> sn_bia_analysis",
+      "why": "Owning BIA"
+    },
+    {
+      "table": "sn_bia_category_result",
+      "via": "sn_bia_result.category_result -> sn_bia_category_result",
+      "why": "Impact category and its score"
+    },
+    {
+      "table": "sn_bcm_timeframe",
+      "via": "sn_bia_result.disruption_duration -> sn_bcm_timeframe",
+      "why": "Length of the disruption"
+    },
+    {
+      "table": "sn_bcm_impact_rating",
+      "via": "sn_bia_result.impact_rating -> sn_bcm_impact_rating",
+      "why": "Rating with value and tolerable flag"
+    }
+  ],
+  "columns": [
+    {
+      "name": "additional_note",
+      "label": "Additional note",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Optional note explaining the chosen rating.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "category_result",
+      "label": "Category Result",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bia_category_result",
+      "description": "Category result this cell belongs to (one per impact category per BIA); read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "disruption_duration",
+      "label": "Disruption Duration",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_timeframe",
+      "description": "How long the disruption lasts in this cell (timeframe); display field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "impact_analysis",
+      "label": "Impact analysis",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bia_analysis",
+      "description": "BIA the result belongs to; read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    },
+    {
+      "name": "impact_rating",
+      "label": "Impact Rating",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_bcm_impact_rating",
+      "description": "Rating given for this category at this duration; carries value and tolerable flag.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Business Impact Analysis"
+    }
+  ],
+  "plugin": "GRC: Business Impact Analysis"
+}

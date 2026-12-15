@@ -306,8 +306,13 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `incident` | `caused_by` | `change_request` |
 | `incident` | `rfc` | `change_request` |
 | `problem` | `rfc` | `change_request` |
+| `sn_si_incident` | `change_request` | `change_request` |
 | `kb_knowledge` | `source` | `task` |
 | `problem` | `first_reported_by_task` | `task` |
+| `sm_order` | `initiated_from` | `task` |
+| `sm_task` | `initiated_from` | `task` |
+| `sn_si_m2m_task_affected_user` | `task` | `task` |
+| `sn_ti_m2m_task_observable` | `task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |

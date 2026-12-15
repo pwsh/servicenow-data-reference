@@ -88,6 +88,30 @@
       "name_basis": "docs",
       "max_length": 32,
       "doc_confidence": "documented"
+    },
+    {
+      "name": "network_partition_identifier",
+      "label": "Network Partition Identifier",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Tells apart identical IP addresses used in separate network partitions (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "owned_by_cmdb_ci",
+      "label": "Owned By Configuration Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "CI that owns the IP address. Not a person: owned_by holds the user.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
     }
   ]
 }

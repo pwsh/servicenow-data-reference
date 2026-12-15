@@ -127,6 +127,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `core_company` | `parent` | `core_company` |
 | `problem_task` | `vendor` | `core_company` |
 | `sc_cat_item` | `vendor` | `core_company` |
+| `sm_order` | `assigned_vendor` | `core_company` |
+| `sm_task` | `assigned_vendor` | `core_company` |
 | `sys_user` | `company` | `core_company` |
 | `sys_user_group` | `vendors` | `core_company` |
 | `task` | `company` | `core_company` |

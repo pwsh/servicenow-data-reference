@@ -33,6 +33,9 @@ INSTALLED = {
     "instance-vr": "Vulnerability Response Dependencies (com.snc.vul_dep)",
     "instance-grc": "GRC: GRC Profile Dependencies (com.snc.grc_profile_dep)",
     "instance-sir": "Security Incident Response Dependencies (com.snc.si_dep)",
+    "instance-bia": "GRC: Business Impact Analysis (store app sn_bia)",
+    "instance-vr-app": "Vulnerability Response (store app sn_vul 30.10.4)",
+    "instance-sir-app": "Security Incident Response (store app sn_si 14.4.4)",
 }
 NOTES = {
     "instance-discovery": "Compared with the base export, which predates sys_package in the export and covered fewer "
@@ -42,6 +45,10 @@ NOTES = {
     "instance-grc": "The Security Incident Response Dependencies install may already have been running while "
                     "this export was taken. The instance catalog shows com.snc.grc_profile_dep requires "
                     "com.snc.planned_task_v2, so planned_task belongs to this install.",
+    "instance-vr-app": "Between the previous export and this one, 901 dictionary entries that had been inactive became "
+                       "active, 890 of them from CMDB CI Class Models; most of the choice values listed on CI classes "
+                       "belong to those columns. The comparison lists only entries that did not exist before, so the "
+                       "activated columns are not under new_columns. The link to this install is inferred from timing.",
 }
 
 
@@ -91,6 +98,10 @@ def main() -> None:
     dirs = [d for d in SOURCES.glob("instance-*") if (d / "meta.json").exists() and (d / "sys_dictionary.json").exists()]
     dirs = sorted(dirs, key=lambda d: json.loads((d / "meta.json").read_text(encoding="utf-8"))["exported_at"])
     dirs = [base] + [d for d in dirs if d.resolve() != base.resolve()]
+    # A --prefix export pulls whole table families regardless of when they were installed, so it is
+    # not a snapshot step: its tables are listed per owning package instead.
+    prefix_dirs = [d for d in dirs[1:] if json.loads((d / "meta.json").read_text(encoding="utf-8")).get("prefixes")]
+    dirs = [d for d in dirs if d not in prefix_dirs]
     curated = {p.stem for p in CURATED.glob("*.json")}
     steps = []
     prev = Snap(dirs[0])
@@ -145,15 +156,34 @@ def main() -> None:
             "new_tables": new_tables, "new_columns": new_cols, "new_choices": new_choices,
         })
         prev = cur
+    app_tables = []
+    for d in prefix_dirs:
+        cur = Snap(d)
+        prefixes = tuple(cur.meta["prefixes"])
+        by_pkg: dict[str, list] = {}
+        for n, r in sorted(cur.objects.items()):
+            if not n.startswith(prefixes):
+                continue
+            cols = [(e, c) for (t, e), c in cur.dict.items() if t == n and e and e != "sys_id" and cur.owned(t, e)]
+            by_pkg.setdefault(pkg(r) or "unknown", []).append({
+                "name": n, "label": r.get("label"), "extends": r.get("super_class_name"),
+                "own_columns": len(cols),
+                "references": sorted({f"{e}->{c['reference']}" for e, c in cols if c.get("reference")}),
+            })
+        app_tables.append({"export": d.name, "exported_at": cur.meta.get("exported_at"), "prefixes": list(prefixes),
+                           "packages": {k: v for k, v in sorted(by_pkg.items())}})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "about": "What each plugin install added, from consecutive snapshots of one Brazil Patch 2 PDI. "
                  "Only tables in each export's scope (curated tables, ancestors, subclasses, reference targets "
                  "and --prefix families) are visible; a plugin's other tables need a --prefix or --catalog export.",
         "steps": steps,
+        "app_tables": app_tables,
     }, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     for s in steps:
         print(f"{s['export']:28} {s['counts']}")
+    for a in app_tables:
+        print(f"{a['export']:28} prefix export: " + ", ".join(f"{k} {len(v)}" for k, v in a["packages"].items()))
     print(f"-> {OUT.relative_to(ROOT)}")
 
 

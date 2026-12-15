@@ -33,6 +33,13 @@ sources:
 | `vcenter_ref` | vCenter Reference | reference | `cmdb_ci_vcenter` | instance |  |
 | `vcenter_uuid` | vCenter Instance UUID | string |  | instance |  |
 | `vm_instance_uuid` | VM Instance UUID | string |  | instance |  |
+| `cluster_id` | Cluster ID | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). |
+| `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. |
+| `effective_sla_domain` | Effective SLA domain | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identifier of the backup SLA domain (protection policy) in effect, as text (inferred). |
+| `effective_sla_domain_name` | Effective SLA domain name | reference | `cmdb_ci_rubrik_sla_domain` | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Rubrik SLA domain (backup protection policy) in effect. A reference, despite the name. |
+| `host_id` | Host ID | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identifier of the host in the source system, as text (inferred). |
+| `host_name` | Host name | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Name of the host that runs the virtual machine, as text. |
+| `vm_cluster_name` | VM Cluster name | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Name of the VMware cluster, as text. cluster_name is the Rubrik cluster. |
 
 ## Inherited columns available on `cmdb_ci_vmware_instance`
 
@@ -52,6 +59,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `terminated_on` | glide_date_time |  | `cmdb_ci_vm_instance` |
 | `termination_protection` | boolean |  | `cmdb_ci_vm_instance` |
 | `server` | reference | `cmdb_ci_server` | `cmdb_ci_vm_object` |
+| `persistence_type` | string |  | `cmdb_ci_vm_object` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -123,6 +131,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage_status` | reference | `life_cycle_stage_status` | `cmdb_ci` |
 | `managed_by_group` | reference | `sys_user_group` | `cmdb_ci` |
 | `product_instance_id` | string |  | `cmdb_ci` |
+| `cmdb_ot_entity` | reference | `cmdb_ot_entity` | `cmdb_ci` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -138,6 +147,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | Column | → Table | Display with |
 |---|---|---|
 | `vcenter_ref` | `cmdb_ci_vcenter` | `vcenter_ref.name` |
+| `cluster_name` | `cmdb_ci_rubrik_cluster` | `cluster_name.?` |
+| `effective_sla_domain_name` | `cmdb_ci_rubrik_sla_domain` | `effective_sla_domain_name.name` |
 | `server` | `cmdb_ci_server` | `server.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
@@ -162,6 +173,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
+| `cmdb_ot_entity` | `cmdb_ot_entity` | `cmdb_ot_entity.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_ci_vmware_instance` or its parents)
@@ -170,6 +182,8 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
+| `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
+| `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
 | `cmdb_ci_lb_interface` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_pool_member` | `load_balancer` | `cmdb_ci` |
@@ -182,6 +196,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

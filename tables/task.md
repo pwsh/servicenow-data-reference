@@ -26,7 +26,7 @@ sources:
 - Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `change_request`, `change_task`, `incident`, `incident_task`, `problem`, `problem_task`, `sc_req_item`, `sc_request`, `sc_task`, `sysapproval_group`
+- Subclasses (in this reference): `change_request`, `change_task`, `incident`, `incident_task`, `problem`, `problem_task`, `sc_req_item`, `sc_request`, `sc_task`, `sm_order`, `sn_si_incident`, `sm_task`, `sn_si_task`, `sn_bia_analysis`, `sn_doc_task`, `sn_vul_vulnerability`, `sysapproval_group`
 
 ## Columns defined on `task`
 
@@ -266,6 +266,10 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `kb_knowledge` | `source` | `task` |
 | `problem` | `first_reported_by_task` | `task` |
+| `sm_order` | `initiated_from` | `task` |
+| `sm_task` | `initiated_from` | `task` |
+| `sn_si_m2m_task_affected_user` | `task` | `task` |
+| `sn_ti_m2m_task_observable` | `task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |
 | `task` | `parent` | `task` |
 | `task` | `rejection_goto` | `task` |

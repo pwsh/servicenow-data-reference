@@ -45,6 +45,18 @@
       ],
       "name_basis": "docs",
       "instance_status": "absent"
+    },
+    {
+      "name": "avi_cluster",
+      "label": "Avi Controller Cluster",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_avi_controller_cluster",
+      "description": "Avi controller cluster that holds the tenant.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
     }
   ],
   "plugin": "CMDB CI Class Models"

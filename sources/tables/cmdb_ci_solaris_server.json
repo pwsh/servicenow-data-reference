@@ -15,6 +15,43 @@
     "Adds no columns of its own (docs: reference classes do not add attributes); use the Server/Computer columns."
   ],
   "related_tables": [],
-  "columns": [],
+  "columns": [
+    {
+      "name": "ldom_role",
+      "label": "LDOM Role",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Role of the Solaris logical domain (LDOM).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 128,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ldom_state",
+      "label": "LDOM State",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "State of the Solaris logical domain (LDOM).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 128,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ldom_version",
+      "label": "LDOM Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Version of the LDOM software.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 128,
+      "plugin": "CMDB CI Class Models"
+    }
+  ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."
 }

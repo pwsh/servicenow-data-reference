@@ -14,6 +14,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sm_order",
+  "column": "asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_license",
   "column": "merged_into",
   "to_table": "alm_license",
@@ -84,6 +98,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_bia_analysis",
+  "column": "business_unit",
+  "to_table": "business_unit",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "change_request",
   "column": "copied_from",
   "to_table": "change_request",
@@ -114,6 +135,13 @@
  {
   "from_table": "problem",
   "column": "rfc",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "change_request",
   "to_table": "change_request",
   "type": "reference",
   "confidence": "instance"
@@ -156,6 +184,20 @@
  {
   "from_table": "cmdb_ci",
   "column": "duplicate_of",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_db_catalog",
+  "column": "database_instance",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_ip_address",
+  "column": "owned_by_cmdb_ci",
   "to_table": "cmdb_ci",
   "type": "reference",
   "confidence": "instance"
@@ -245,6 +287,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_bia_dependency",
+  "column": "configuration_item",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "svc_ci_assoc",
   "column": "ci_id",
   "to_table": "cmdb_ci",
@@ -280,10 +343,38 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_avi_controller",
+  "column": "avi_cluster",
+  "to_table": "cmdb_ci_avi_controller_cluster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_avi_tenant",
+  "column": "avi_cluster",
+  "to_table": "cmdb_ci_avi_controller_cluster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_business_app",
   "column": "platform_host",
   "to_table": "cmdb_ci_business_app",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "business_application",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "business_applications",
+  "to_table": "cmdb_ci_business_app",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -311,13 +402,6 @@
   "from_table": "cmdb_ci_infra_service",
   "column": "provided_by",
   "to_table": "cmdb_ci_computer",
-  "type": "reference",
-  "confidence": "instance"
- },
- {
-  "from_table": "cmdb_ci_db_catalog",
-  "column": "database_instance",
-  "to_table": "cmdb_ci_db_instance",
   "type": "reference",
   "confidence": "instance"
  },
@@ -371,8 +455,85 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_db_mssql_instance",
+  "column": "cluster_name",
+  "to_table": "cmdb_ci_rubrik_cluster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_db_ora_instance",
+  "column": "cluster_name",
+  "to_table": "cmdb_ci_rubrik_cluster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_rubrik_db_ora_rac",
+  "column": "cluster_name",
+  "to_table": "cmdb_ci_rubrik_cluster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_rubrik_sla_domain",
+  "column": "cluster_name",
+  "to_table": "cmdb_ci_rubrik_cluster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_server",
+  "column": "cluster_name",
+  "to_table": "cmdb_ci_rubrik_cluster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_vmware_instance",
+  "column": "cluster_name",
+  "to_table": "cmdb_ci_rubrik_cluster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_db_ora_instance",
+  "column": "rac_name",
+  "to_table": "cmdb_ci_rubrik_db_ora_rac",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_db_ora_instance",
+  "column": "effective_sla_domain_name",
+  "to_table": "cmdb_ci_rubrik_sla_domain",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_vmware_instance",
+  "column": "effective_sla_domain_name",
+  "to_table": "cmdb_ci_rubrik_sla_domain",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_aix_server",
   "column": "mainframe",
+  "to_table": "cmdb_ci_server",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_db_mssql_instance",
+  "column": "host",
+  "to_table": "cmdb_ci_server",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_db_ora_instance",
+  "column": "host",
   "to_table": "cmdb_ci_server",
   "type": "reference",
   "confidence": "instance"
@@ -410,6 +571,20 @@
   "column": "parent",
   "to_table": "cmdb_ci_service",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "service",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "services",
+  "to_table": "cmdb_ci_service",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -504,6 +679,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sm_order",
+  "column": "template",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "template",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_asset",
   "column": "model_category",
   "to_table": "cmdb_model_category",
@@ -539,6 +728,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci",
+  "column": "cmdb_ot_entity",
+  "to_table": "cmdb_ot_entity",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_rel_ci",
   "column": "type",
   "to_table": "cmdb_rel_type",
@@ -555,6 +751,20 @@
  {
   "from_table": "cmdb_ci_appl",
   "column": "software_install",
+  "to_table": "cmdb_sam_sw_install",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_hardware",
+  "column": "os_install",
+  "to_table": "cmdb_sam_sw_install",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "installation",
   "to_table": "cmdb_sam_sw_install",
   "type": "reference",
   "confidence": "instance"
@@ -662,6 +872,20 @@
   "column": "parent",
   "to_table": "cmn_department",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -931,6 +1155,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sm_order",
+  "column": "assigned_vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "assigned_vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_user",
   "column": "company",
   "to_table": "core_company",
@@ -988,6 +1226,13 @@
  },
  {
   "from_table": "incident_task",
+  "column": "incident",
+  "to_table": "incident",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
   "column": "incident",
   "to_table": "incident",
   "type": "reference",
@@ -1149,6 +1394,13 @@
  },
  {
   "from_table": "problem_task",
+  "column": "problem",
+  "to_table": "problem",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
   "column": "problem",
   "to_table": "problem",
   "type": "reference",
@@ -1414,6 +1666,699 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sm_order",
+  "column": "request_category",
+  "to_table": "sm_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "cloned_from",
+  "to_table": "sm_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "appointment",
+  "to_table": "sn_apptmnt_booking_appointment_booking",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "element_definition",
+  "to_table": "sn_bcm_element_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_template",
+  "column": "dependency_assessments",
+  "to_table": "sn_bcm_element_definition",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_template",
+  "column": "primary_element_assessed",
+  "to_table": "sn_bcm_element_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_template",
+  "column": "impact_categories",
+  "to_table": "sn_bcm_impact_category",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_result",
+  "column": "impact_rating",
+  "to_table": "sn_bcm_impact_rating",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "recovery_tier",
+  "to_table": "sn_bcm_recovery_tier",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "recovery_tier",
+  "to_table": "sn_bcm_recovery_tier",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bcm_recovery_tier",
+  "column": "recovery_time_objectives",
+  "to_table": "sn_bcm_timeframe",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "adjusted_rpo",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "adjusted_rto",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "finalized_rpo",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "finalized_rto",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "maximum_tolerable_period_of_disruption",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "recovery_point_objective",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "recovery_time_objective",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "recovery_point_objective",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "recovery_time_objective",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "required_data_backup",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "required_recovery_timeframe",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_result",
+  "column": "disruption_duration",
+  "to_table": "sn_bcm_timeframe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "impact_analysis",
+  "to_table": "sn_bia_analysis",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "related_item_bia",
+  "to_table": "sn_bia_analysis",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_result",
+  "column": "impact_analysis",
+  "to_table": "sn_bia_analysis",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_result",
+  "column": "category_result",
+  "to_table": "sn_bia_category_result",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_dependency",
+  "column": "dependency_group",
+  "to_table": "sn_bia_dependency_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "template",
+  "to_table": "sn_bia_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_doc_task",
+  "column": "participant",
+  "to_table": "sn_doc_participant",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_doc_task",
+  "column": "last_filled_task",
+  "to_table": "sn_doc_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_doc_task",
+  "column": "previous_task",
+  "to_table": "sn_doc_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_doc_task",
+  "column": "task_retriggered_by",
+  "to_table": "sn_doc_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_doc_task",
+  "column": "document_task_execution",
+  "to_table": "sn_doc_task_execution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_doc_task",
+  "column": "checked_notes",
+  "to_table": "sn_doc_task_note",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_doc_task",
+  "column": "document_template",
+  "to_table": "sn_doc_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_model",
+  "column": "classification_code",
+  "to_table": "sn_ent_model_classification",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sysapproval_approver",
+  "column": "sn_grc_appr_approval",
+  "to_table": "sn_grc_appr_approval",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerability",
+  "column": "filter_group",
+  "to_table": "sn_sec_cmn_filter_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "security_tags",
+  "to_table": "sn_sec_cmn_security_tag",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_task",
+  "column": "security_tags",
+  "to_table": "sn_sec_cmn_security_tag",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_ti_observable",
+  "column": "security_tags",
+  "to_table": "sn_sec_cmn_security_tag",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "security_tags",
+  "to_table": "sn_sec_cmn_security_tag",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "src_ci",
+  "to_table": "sn_sec_cmn_src_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "src_ci",
+  "to_table": "sn_sec_cmn_src_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "integration_source",
+  "to_table": "sn_sec_core_integration_item",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerability",
+  "column": "change_approval",
+  "to_table": "sn_sec_exception_change_approval",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "change_approval",
+  "to_table": "sn_sec_exception_change_approval",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "auto_exception_rule",
+  "to_table": "sn_sec_exception_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "integration_instance",
+  "to_table": "sn_sec_int_impl",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "source_instance",
+  "to_table": "sn_sec_int_impl",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_solution",
+  "column": "integration_instance",
+  "to_table": "sn_sec_int_impl",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "integration_instance",
+  "to_table": "sn_sec_int_impl",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_nvd_entry",
+  "column": "sources",
+  "to_table": "sn_sec_int_integration",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "integration",
+  "to_table": "sn_sec_int_integration",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "assignment_rule",
+  "to_table": "sn_sec_wf_assign_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "classification_rule",
+  "to_table": "sn_sec_wf_classification_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "ttr_applied_rule",
+  "to_table": "sn_sec_wf_ttr_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "alert_sensor",
+  "to_table": "sn_si_alert_sensor",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "attack_vector",
+  "to_table": "sn_si_attack_vector",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "parent_security_incident",
+  "to_table": "sn_si_incident",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "security_incident_self",
+  "to_table": "sn_si_incident",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "phish_email",
+  "to_table": "sn_si_phishing_email",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_template",
+  "column": "impact_assessment_template",
+  "to_table": "sn_smart_asmt_template",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_ti_observable",
+  "column": "malicious_attachment",
+  "to_table": "sn_ti_attachment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_ti_m2m_task_observable",
+  "column": "observable",
+  "to_table": "sn_ti_observable",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_ti_m2m_task_observable",
+  "column": "context",
+  "to_table": "sn_ti_observable_context_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_ti_observable",
+  "column": "type",
+  "to_table": "sn_ti_observable_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_ti_observable",
+  "column": "type_category",
+  "to_table": "sn_ti_observable_type_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "sn_vul_cmn_auto_exclusion_rule",
+  "to_table": "sn_vul_cmn_auto_exclusion_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "cwe_id",
+  "to_table": "sn_vul_cwe",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "import_q_entry",
+  "to_table": "sn_vul_ds_import_q_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "vulnerability",
+  "to_table": "sn_vul_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "vulnerability",
+  "to_table": "sn_vul_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerability",
+  "column": "sn_vul_entry",
+  "to_table": "sn_vul_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "vulnerability",
+  "to_table": "sn_vul_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerability",
+  "column": "vulnerability_group_rule",
+  "to_table": "sn_vul_grouping_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "import_q_entry_v2",
+  "to_table": "sn_vul_int_fw_ds_import_q_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "integration_fw_run",
+  "to_table": "sn_vul_int_fw_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "integration_fw_run",
+  "to_table": "sn_vul_int_fw_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "integration_fw_run",
+  "to_table": "sn_vul_int_fw_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "integration_run",
+  "to_table": "sn_vul_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "integration_run",
+  "to_table": "sn_vul_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "integration_run",
+  "to_table": "sn_vul_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_nvd_entry",
+  "column": "manual_ingestion_cvd_attributes",
+  "to_table": "sn_vul_manual_ingestion_cvd_attributes",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_nvd_entry",
+  "column": "cvd_list",
+  "to_table": "sn_vul_nvd_entry",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_third_party_entry",
+  "column": "cve_id",
+  "to_table": "sn_vul_nvd_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_third_party_entry",
+  "column": "cves_list",
+  "to_table": "sn_vul_nvd_entry",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_solution",
+  "column": "product_category",
+  "to_table": "sn_vul_product_category",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerability",
+  "column": "effort",
+  "to_table": "sn_vul_remediation_effort",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "effort",
+  "to_table": "sn_vul_remediation_effort",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_solution",
+  "column": "affected_products",
+  "to_table": "sn_vul_software",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "sw_vulnerability",
+  "to_table": "sn_vul_software",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "solution",
+  "to_table": "sn_vul_solution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_entry",
+  "column": "preferred_solution",
+  "to_table": "sn_vul_solution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "preferred_solution",
+  "to_table": "sn_vul_solution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_m2m_vul_group_item",
+  "column": "sn_vul_vulnerability",
+  "to_table": "sn_vul_vulnerability",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_detection",
+  "column": "vulnerable_item",
+  "to_table": "sn_vul_vulnerable_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_m2m_vul_group_item",
+  "column": "sn_vul_vulnerable_item",
+  "to_table": "sn_vul_vulnerable_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_service",
   "column": "spm_service_portfolio",
   "to_table": "spm_service_portfolio",
@@ -1452,6 +2397,13 @@
   "from_table": "cmdb_ci_service_auto",
   "column": "layer",
   "to_table": "svc_layer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_doc_task",
+  "column": "pdf_document",
+  "to_table": "sys_attachment",
   "type": "reference",
   "confidence": "instance"
  },
@@ -1500,6 +2452,13 @@
  {
   "from_table": "sc_req_item",
   "column": "flow_context",
+  "to_table": "sys_flow_context",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_task",
+  "column": "flow_context_id",
   "to_table": "sys_flow_context",
   "type": "reference",
   "confidence": "instance"
@@ -1918,6 +2877,153 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sm_order",
+  "column": "caller",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_order",
+  "column": "opened_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_order",
+  "column": "previous_agent",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "opened_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "previous_agent",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "bcm_lead",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "affected_user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "allowed_members",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "new_pir_respondents",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "pir_respondents",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "special_access_read",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "special_access_write",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_m2m_task_affected_user",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_task",
+  "column": "affected_user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerability",
+  "column": "ignored_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerability",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "closed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "ignored_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "opened_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_user",
   "column": "manager",
   "to_table": "sys_user",
@@ -2072,6 +3178,41 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sm_order",
+  "column": "qualification_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "dispatch_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_bia_analysis",
+  "column": "owner_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_incident",
+  "column": "allowed_groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "assignment_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_group_has_role",
   "column": "granted_by",
   "to_table": "sys_user_group",
@@ -2186,6 +3327,34 @@
  {
   "from_table": "problem",
   "column": "first_reported_by_task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_order",
+  "column": "initiated_from",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sm_task",
+  "column": "initiated_from",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_si_m2m_task_affected_user",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_ti_m2m_task_observable",
+  "column": "task",
   "to_table": "task",
   "type": "reference",
   "confidence": "instance"

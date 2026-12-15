@@ -166,6 +166,84 @@
       ],
       "max_length": 32,
       "plugin": "Software Asset Management Professional Core"
+    },
+    {
+      "name": "allotted_electric_power",
+      "label": "Allotted Electric Power",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Electric power allotted to the device. Read it with allotted_electric_power_unit.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "allotted_electric_power_unit",
+      "label": "Allotted Electric Power unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Unit for allotted_electric_power.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models",
+      "choices": [
+        {
+          "value": "W",
+          "label": "Watts (W)"
+        },
+        {
+          "value": "KW",
+          "label": "Kilowatts (KW)"
+        },
+        {
+          "value": "MW",
+          "label": "Megawatts (MW)"
+        },
+        {
+          "value": "HP",
+          "label": "Horsepower (HP)"
+        }
+      ]
+    },
+    {
+      "name": "frame_identification_code",
+      "label": "Frame Identification Code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identification code of the frame, as text (exact use not verified).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "os_install",
+      "label": "OS Install",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_sam_sw_install",
+      "description": "Software installation record for the operating system on this device.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "service_tag",
+      "label": "Service Tag",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Manufacturer's service tag of the device. Compare with serial_number, which is a separate column.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
     }
   ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."

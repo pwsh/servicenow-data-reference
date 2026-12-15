@@ -1,0 +1,245 @@
+{
+  "table": "sn_doc_task",
+  "label": "Document Task",
+  "extends": "task",
+  "group": "grc",
+  "description": "A task asking one participant to fill in, review or sign a document generated from a Document Templates template (for example a BIA or plan report). Extends task.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/generate-pdf-for-bia.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/installed-with-bcm.html"
+  ],
+  "notes": [
+    "Comes from the Document Templates plugin (scope sn_doc), installed with BCM so BIAs, plans and events can be turned into PDF or Word documents and sent for fill, review or signature.",
+    "One sn_doc_task per participant per run: document_task_execution -> sn_doc_task_execution groups the tasks of one run, and sn_doc_task_execution.task points at the business record (for example the sn_bia_analysis). The participant definition is sn_doc_participant (action fill, review or sign; signing order).",
+    "State uses its own choice list (name = sn_doc_task): 10 Draft, 1 Ready, 18 Work in progress, 3 Closed, 4 Closed Approved, 7 Closed Rejected, 19 Expired, 21 Canceled.",
+    "Review comments are sn_doc_task_note rows; the generated or signed file is a sys_attachment (pdf_document).",
+    "The checked PDI had 0 rows.",
+    "Instance check: plugin: Not on a base instance; created by the Document Templates plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_doc_task_execution",
+      "via": "sn_doc_task.document_task_execution -> sn_doc_task_execution",
+      "why": "Run that created the task and its business record"
+    },
+    {
+      "table": "sn_doc_participant",
+      "via": "sn_doc_task.participant -> sn_doc_participant",
+      "why": "Participant definition (fill, review, sign)"
+    },
+    {
+      "table": "sn_doc_template",
+      "via": "sn_doc_task.document_template -> sn_doc_template",
+      "why": "Template the document comes from"
+    },
+    {
+      "table": "sn_doc_task_note",
+      "via": "sn_doc_task_note.source_document_task -> sn_doc_task",
+      "why": "Review notes"
+    },
+    {
+      "table": "sys_attachment",
+      "via": "sn_doc_task.pdf_document -> sys_attachment",
+      "why": "Generated PDF"
+    }
+  ],
+  "columns": [
+    {
+      "name": "body",
+      "label": "Body",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Message text shown to the participant (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "checked_notes",
+      "label": "Checked notes",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_doc_task_note",
+      "description": "Review notes (sn_doc_task_note) the participant has checked off.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "decline_reason",
+      "label": "Rejected reason",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why the participant rejected the document (label 'Rejected reason').",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "document_task_execution",
+      "label": "Document task execution",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_task_execution",
+      "description": "Run of the document flow this task belongs to; read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "document_task_type",
+      "label": "Document task type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the participant works on the document: default (in the platform), url or dynamic_url (external link) (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Document Templates",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "url",
+          "label": "URL"
+        },
+        {
+          "value": "dynamic_url",
+          "label": "Dynamic URL"
+        }
+      ]
+    },
+    {
+      "name": "document_template",
+      "label": "Document template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_template",
+      "description": "Document template the task is based on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "filled_fields",
+      "label": "Filled fields",
+      "type": "json",
+      "choice": false,
+      "reference": null,
+      "description": "JSON of the field values the participant entered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "last_filled_task",
+      "label": "Last filled task",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_task",
+      "description": "Most recent earlier task whose filled values this one builds on (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "participant",
+      "label": "Participant",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_participant",
+      "description": "Participant definition this task was created for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "participant_email",
+      "label": "Participant email",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Email address of the participant.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "participant_name",
+      "label": "Participant name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the participant.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "pdf_document",
+      "label": "PDF document",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_attachment",
+      "description": "Attachment holding the generated or signed PDF.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "previous_task",
+      "label": "Previous task",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_task",
+      "description": "Preceding task in the signing or review order (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "signing_url",
+      "label": "Signing URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link the participant uses to sign or open the document.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Document Templates"
+    },
+    {
+      "name": "task_retriggered_by",
+      "label": "Task retriggered by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_task",
+      "description": "Task that caused this one to be created again, for example after a rejection (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Document Templates"
+    }
+  ],
+  "plugin": "Document Templates"
+}

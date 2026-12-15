@@ -64,6 +64,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci` | `business_unit` | `business_unit` |
 | `cmdb_ci_business_app` | `business_unit` | `business_unit` |
 | `cmn_department` | `business_unit` | `business_unit` |
+| `sn_bia_analysis` | `business_unit` | `business_unit` |
 
 ## Related tables and join paths
 

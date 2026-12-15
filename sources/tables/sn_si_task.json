@@ -1,0 +1,179 @@
+{
+  "table": "sn_si_task",
+  "label": "Security Incident Response Task",
+  "extends": "sm_task",
+  "group": "security",
+  "description": "A security incident response task: one piece of work done for a security incident (for example isolate a host, reset a password, collect evidence), assignable to security staff or to other departments.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/create_response_task.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/c_ParentChildRelationships.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/t_CreateResponseTask.html"
+  ],
+  "notes": [
+    "Extends sm_task (Service Order Task), not task directly, so dispatch and time-window columns (dispatch_group, window_start, window_end, estimated_work_duration) exist here but are rarely used for security work.",
+    "The security incident is the inherited parent column (task.parent -> the sn_si_incident). There is no other column pointing at the incident. Query response tasks of one incident with parent=<sn_si_incident sys_id>.",
+    "State values on sn_si_task: 1 Draft, 10 Ready, 16 Assigned, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled. si_state carries the incident-style state list (10 Draft ... 100 Review, 3 Closed, 7 Cancelled).",
+    "Closing or cancelling a parent security incident cancels the active response tasks of its child incidents. With sn_si.rollup_task_state true (default), moving a task to Work In Progress moves the incident to Contain.",
+    "Tasks are often created by playbooks and workflow templates (sn_si_task_template, process definitions); outcome and outcome_type record a yes/no answer that the playbook branches on.",
+    "Affected users and observables can also be linked to a task: sn_si_m2m_task_affected_user.task and sn_ti_m2m_task_observable.task reference task, not only the incident.",
+    "Number prefix SIT (the docs call the new record a Response Task (SIT)).",
+    "Instance check: plugin: Not on a base instance; created by the Security Incident Response plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_si_incident",
+      "via": "sn_si_task.parent -> sn_si_incident",
+      "why": "The security incident the task belongs to"
+    },
+    {
+      "table": "task_ci",
+      "via": "task_ci.task -> sn_si_task",
+      "why": "Affected CIs of the task"
+    },
+    {
+      "table": "sn_si_m2m_task_affected_user",
+      "via": "sn_si_m2m_task_affected_user.task -> sn_si_task",
+      "why": "Affected users of the task"
+    },
+    {
+      "table": "sn_ti_m2m_task_observable",
+      "via": "sn_ti_m2m_task_observable.task -> sn_si_task",
+      "why": "Observables of the task"
+    },
+    {
+      "table": "sys_flow_context",
+      "via": "sn_si_task.flow_context_id -> sys_flow_context",
+      "why": "Flow run that drives the task"
+    }
+  ],
+  "columns": [
+    {
+      "name": "access_to_security_incident",
+      "label": "Access to security incident",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "When true, an assignee outside the security team may also read the parent security incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "affected_user",
+      "label": "Affected user",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The user this task concerns, for example whose account must be reset.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "flow_context_id",
+      "label": "Flow context id",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_flow_context",
+      "description": "Read-only: the flow run (sys_flow_context) that created or drives this task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "outcome",
+      "label": "Outcome",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Answer recorded on the task: yes or no. Playbooks and workflow templates branch on it (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "outcome_type",
+      "label": "Outcome type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of answer the task expects; only yes_no (Yes/No) is defined.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "yes_no",
+          "label": "Yes/No"
+        }
+      ]
+    },
+    {
+      "name": "security_tags",
+      "label": "Security tags",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_sec_cmn_security_tag",
+      "description": "Read-only list of security tags (sn_sec_cmn_security_tag) applied to the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Security Incident Response"
+    },
+    {
+      "name": "si_state",
+      "label": "Security Incident State",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "State of the security incident as seen from the task, using the incident's state values (10 Draft to 3 Closed); inferred to be a copy kept for filtering.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Security Incident Response",
+      "choices": [
+        {
+          "value": "10",
+          "label": "Draft"
+        },
+        {
+          "value": "16",
+          "label": "Analysis"
+        },
+        {
+          "value": "18",
+          "label": "Contain"
+        },
+        {
+          "value": "19",
+          "label": "Eradicate"
+        },
+        {
+          "value": "20",
+          "label": "Recover"
+        },
+        {
+          "value": "100",
+          "label": "Review"
+        },
+        {
+          "value": "3",
+          "label": "Closed"
+        },
+        {
+          "value": "7",
+          "label": "Cancelled"
+        }
+      ]
+    }
+  ],
+  "plugin": "Security Incident Response"
+}

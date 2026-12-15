@@ -3,7 +3,7 @@ plugin: security-incident-response-dependencies
 title: "Security Incident Response Dependencies"
 plugin_id: "com.snc.si_dep"
 kind: plugin
-labels: ["Service Management Core", "Geolocation", "Appointment Booking", "Column Level Encryption", "Managed documents", "Security Incident Response Dependencies"]
+labels: ["Service Management Core", "Geolocation", "Appointment Booking", "Column Level Encryption", "Managed documents", "Security Incident Response Dependencies", "Security Support Core"]
 export: instance-sir
 release: brazil
 doc_type: plugin
@@ -11,7 +11,7 @@ doc_type: plugin
 
 # Security Incident Response Dependencies
 
-A helper plugin that installs every plugin the Security Incident Response (SIR) application needs. It must be installed before the other Security Operations apps. Its visible effect on the PDI was the Service Management order and task tables, agent and position columns on users, vendors on groups, encryption contexts on attachments and roles, and two extra approval states. The security incident tables (sn_si_*) themselves are not installed.
+A helper plugin that installs every plugin the Security Incident Response (SIR) application needs. It must be installed before the other Security Operations apps. Its visible effect on the PDI was the Service Management order and task tables, agent and position columns on users, vendors on groups, encryption contexts on attachments and roles, and two extra approval states. The security incident tables (sn_si_*) are not part of it: they came later, with the Security Incident Response store app (see security-incident-response).
 
 ## What it adds
 
@@ -28,7 +28,7 @@ A helper plugin that installs every plugin the Security Incident Response (SIR) 
 - Kind: plugin
 - Checked in export `instance-sir`. The installer recorded: Security Incident Response Dependencies (com.snc.si_dep).
 - Installed with it: com.snc.security_support.core; com.snc.security_support.sir; com.snc.runbook_automation.runtime; com.snc.task_outage; com.snc.treemap; com.snc.whtp; com.glide.scope.access.restricted_caller; com.sn_dependentclient; com.glide.sg; com.glide.sg.agent_native_client
-- Packages (`sys_package` names used in `plugin` tags): Service Management Core, Geolocation, Appointment Booking, Column Level Encryption, Managed documents, Security Incident Response Dependencies
+- Packages (`sys_package` names used in `plugin` tags): Service Management Core, Geolocation, Appointment Booking, Column Level Encryption, Managed documents, Security Incident Response Dependencies, Security Support Core
 - Requires:
   - From the instance catalog (v_plugin, taken after the SIR install): com.snc.si_dep declares these required plugins: com.snc.security_support.core, com.snc.security_support.sir, com.snc.runbook_automation.runtime, com.snc.task_outage (Task-Outage Relationship), com.snc.treemap (Tree map), com.snc.whtp (WebKit HTML to PDF), com.glide.scope.access.restricted_caller, com.sn_dependentclient, com.glide.sg, com.glide.sg.agent_native_client. Their transitive closure has 49 plugins.
   - Docs list this install order for SIR integrations: Security Incident Response Dependency (com.snc.si_dep), Security Integration Framework, Security Support Common, Security Support Orchestration, Threat Intelligence Support Common, Trusted Security Circles, Security Operations Setup Assistant, Security Incident Response.
@@ -41,18 +41,18 @@ Security Incident Response is a licensed Security Operations product. A PDI can 
 ## On the developer instance (PDI)
 
 - Installed on the Brazil Patch 2 PDI after the GRC dependencies. The instance-sir export found 4 new tables, 83 new columns and 49 new choices.
-- The Security Incident Response application (sn_si) was not installed on the checked instance.
+- This plugin alone does not bring the sn_si_* tables. The application (sn_si 14.4.4) was installed afterwards and exported to instance-sir-app and instance-apps.
 - Why Service Management Core arrives with the SIR dependencies is not stated in the pages read. The docs say Service Management Core is activated automatically with any service management application, so the SIR dependency bundle presumably activates it as a prerequisite (inferred). The SIR roles include a territory_admin role described for territories used for geolocation and dispatch, which fits this.
-- From the instance table catalog (8,747 tables, after the SIR install): no sn_si_* table exists, so the SIR application is not installed. Security Support Core added three tables (sn_sec_core_integration_item, sn_sec_core_integration_item_category, sn_sec_core_integration_item_config). The scoped app Map Integrations for Field Service is also present (sn_fsm_map_integr_usage, sn_fsm_straight_line_config, sn_fsm_travel_band_modifier); it fits with Service Management Core and Geolocation arriving in the same window, but which install brought it is not recorded (the store-app part of the catalog was not captured).
+- From the instance table catalog (8,747 tables, after this plugin, before the SIR application): no sn_si_* table existed yet. Security Support Core added three tables (sn_sec_core_integration_item, sn_sec_core_integration_item_category, sn_sec_core_integration_item_config). The scoped app Map Integrations for Field Service is also present (sn_fsm_map_integr_usage, sn_fsm_straight_line_config, sn_fsm_travel_band_modifier); it fits with Service Management Core and Geolocation arriving in the same window, but which install brought it is not recorded (the store-app part of the catalog was not captured).
 - From the instance's scoped-app list (sys_scope; sys_store_app and the dependency table are blocked over REST): three store apps explain the extra structure: Service Management Geolocation Host (sn_sm_geo 1.0.7), Map Integrations for Field Service (sn_fsm_map_integr 29.0.8) and Appointment Booking (sn_apptmnt_booking 30.0.3). Together with the plugins Service Management Core (com.snc.service_management.core, which requires Managed documents) and Geolocation (com.snc.geolocation), they supply sm_order/sm_task, the sys_user position and agent-status columns and the appointment columns. No active plugin declares Service Management Core or Geolocation as a requirement, and the store-app dependency field is not readable, so the link from com.snc.si_dep to these apps is inferred from timing (they appeared in the SIR export).
-- From the instance's scoped-app list (sys_scope; sys_store_app and the dependency table are blocked over REST): no Security Operations store app is installed (no sn_si, sn_sec_cmn, sn_vul_cmn). Only the plugin-level Security Support Core (com.snc.security_support.core) arrived. Security Center (sn_vsc 3.5.3) is present but is the platform's instance-security dashboard, not part of SIR.
+- From the instance's scoped-app list (sys_scope; sys_store_app and the dependency table are blocked over REST): at that point no Security Operations store app was installed (no sn_si, sn_sec_cmn, sn_vul_cmn). Only the plugin-level Security Support Core (com.snc.security_support.core) arrived. Security Center (sn_vsc 3.5.3) is present but is the platform's instance-security dashboard, not part of SIR.
 
 ## Data it stores
 
 | Table | What a row is | Written by |
 |---|---|---|
-| `sm_order` | A service order: a request for work that is qualified, approved, assigned and completed, which spawns one or more tasks. | Users and service catalog requests, inbound email, and the Service Management applications (field service, facilities). |
-| `sm_task` | A service order task: the unit of work done by one person in one session at one location. | Created from the order or its template; dispatchers assign it, and agents update status on the desktop or mobile app. |
+| [`sm_order`](../tables/sm_order.md) | A service order: a request for work that is qualified, approved, assigned and completed, which spawns one or more tasks. | Users and service catalog requests, inbound email, and the Service Management applications (field service, facilities). |
+| [`sm_task`](../tables/sm_task.md) | A service order task: the unit of work done by one person in one session at one location. | Created from the order or its template; dispatchers assign it, and agents update status on the desktop or mobile app. |
 | `cmdb_serviceorder_product_model` | A service order template (model) that sets defaults for new orders. | Administrators. |
 | `cmdb_servicetask_product_model` | A service task template that sets defaults for new tasks. | Administrators. |
 | [`sys_user`](../tables/sys_user.md) | Agent status and tracked position of field or service agents. | Agents (status), the mobile app and task forms (position). |
@@ -63,8 +63,16 @@ Security Incident Response is a licensed Security Operations product. A PDI can 
 |---|---|---|---|---|
 | `cmdb_serviceorder_product_model` | Service Order Model | [`cmdb_model`](../tables/cmdb_model.md) | no | Service Order Model, extends cmdb_model. A template for service orders: default priority, groups, skills, workflow and checklist for orders created from it. |
 | `cmdb_servicetask_product_model` | Service Task Model | [`cmdb_model`](../tables/cmdb_model.md) | no | Service Task Model, extends cmdb_model. A template for service tasks: default groups, skills, estimated duration and checklist. |
-| `sm_order` | Service Order | [`task`](../tables/task.md) | no | Service Order, extends task. Defines and manages work that has to be done. Moves through states 1 Draft, 10 Ready, 11 Awaiting Approval, 13 Approved, 15 Awaiting Qualification, 16 Assigned, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled. The State field is read-only on the form; the process flow drives it. |
-| `sm_task` | Service Order Task | [`task`](../tables/task.md) | no | Service Order Task, extends task. The unit of work done by one person in one session. States 1 Draft, 10 Pending Assignment, 16 Assigned, 17 Accepted, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled. Carries the time window, travel and dispatch columns. |
+| [`sm_order`](../tables/sm_order.md) | Service Order | [`task`](../tables/task.md) | yes | Service Order, extends task. Defines and manages work that has to be done. Moves through states 1 Draft, 10 Ready, 11 Awaiting Approval, 13 Approved, 15 Awaiting Qualification, 16 Assigned, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled. The State field is read-only on the form; the process flow drives it. |
+| [`sm_task`](../tables/sm_task.md) | Service Order Task | [`task`](../tables/task.md) | yes | Service Order Task, extends task. The unit of work done by one person in one session. States 1 Draft, 10 Pending Assignment, 16 Assigned, 17 Accepted, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled. Carries the time window, travel and dispatch columns. |
+
+## All tables of the application
+
+A `--prefix` export listed every table of these packages, whenever it was installed. Full list with each table's reference columns: [security-incident-response-dependencies-catalog.md](security-incident-response-dependencies-catalog.md).
+
+| Package | Tables | Own columns | Curated here |
+|---|---|---|---|
+| Security Support Core | 3 | 36 |  |
 
 ## Columns added to existing tables
 
@@ -216,7 +224,7 @@ Extends [`cmdb_model`](../tables/cmdb_model.md). Inherited columns are not repea
 | `task_estimated_duration` | Estimated duration | glide_duration |  | Default estimated duration copied onto new tasks. |
 | `task_skills` | Skills | glide_list | `cmn_skill` | Skills (cmn_skill) the task needs; copied to the task and used for skill-based assignment. |
 
-### `sm_order` Service Order
+### [`sm_order`](../tables/sm_order.md) Service Order
 
 Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 
@@ -251,7 +259,7 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | `template_workflow_invoked` | Template Workflow Invoked | boolean |  | True once the workflow of the service model has been started for this order (inferred). |
 | `vendor_reference` | Vendor reference | string |  | The vendor's own reference number for the work. |
 
-### `sm_task` Service Order Task
+### [`sm_task`](../tables/sm_task.md) Service Order Task
 
 Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 
@@ -263,7 +271,7 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | `appointment` | Appointment | reference | `sn_apptmnt_booking_appointment_booking` | The Appointment Booking record (sn_apptmnt_booking_appointment_booking) for this task. Added by Appointment Booking. |
 | `asset` | Asset | reference | [`alm_asset`](../tables/alm_asset.md) | Asset (alm_asset) the work is about, for example the machine to be repaired. |
 | `assigned_vendor` | Assigned vendor | reference | [`core_company`](../tables/core_company.md) | Outside vendor (core_company) that has been given the work. |
-| `cloned_from` | Cloned from | reference | `sm_task` | The task this one was cloned from. |
+| `cloned_from` | Cloned from | reference | [`sm_task`](../tables/sm_task.md) | The task this one was cloned from. |
 | `dispatch_group` | Dispatch group | reference | [`sys_user_group`](../tables/sys_user_group.md) | Dispatch group that schedules this task and picks the agent. |
 | `dispatched_on` | Dispatched on | glide_date_time |  | Time the task was dispatched to an agent. |
 | `estimated_end` | Estimated end | glide_date_time |  | Estimated end time, calculated from the start and the estimated duration. |
@@ -287,7 +295,7 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 
 ## Notes for models
 
-- Main Security Incident Response application tables (not installed on the checked instance): sn_si_incident (Security Incident, the main case table, extends task), sn_si_task (Security Incident Response Task), sn_si_request (Security Request), sn_si_scan_request, sn_si_task_template, sn_si_incident_template, sn_si_attack_vector, sn_si_audit_log, sn_si_process_definition, sn_si_runbook_document, sn_si_calculator and the sn_si_enrichment_* result tables.
+- The application's own tables are documented in security-incident-response. sn_si_incident extends sm_order and sn_si_task extends sm_task, which explains why this bundle needs Service Management Core.
 - The docs state that a security incident can only be created after activating the Security Incident Response Dependencies plugin.
 - The task state labels differ per application. The sm_order choices seen here (Awaiting Approval, Approved, Awaiting Qualification) are a superset: the docs say each Service Management application shows only the states it uses.
 - sm_order.short_description has three sample choices (Climate control vent adjusting, Lighting change, Workstation setup) seeded as choice values. They are sample text, not a closed set.

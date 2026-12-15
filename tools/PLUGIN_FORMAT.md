@@ -46,6 +46,7 @@ Rules:
   - "Columns added to existing tables": inventory columns whose table is not new, plus curated `plugin`-tagged columns with a label in `labels`. Each row shows type, reference, and a description taken from the curated column or `column_notes`.
   - "Choices added".
   - Columns of new tables, when there are only a few new tables. When there are more than 40, it lists the tables only. If a new-table column section is long, it goes to `plugins/<slug>-tables.md`.
+  - "All tables of the application": counts per package for tables found by a `--prefix` export (`app_tables` in the inventory), with a link to `plugins/<slug>-catalog.md`, which lists every such table with its reference columns and table note.
   - doc sources and notes.
 - **`plugins/README.md`** is generated. It holds the index of all plugin files in install order, with counts. It also renders `sources/plugins/recommendations.json` (format below).
 

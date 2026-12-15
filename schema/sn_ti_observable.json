@@ -1,0 +1,370 @@
+{
+ "table": "sn_ti_observable",
+ "label": "Observable",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "value",
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "finding",
+   "label": "Finding",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Unknown",
+     "label": "Unknown"
+    },
+    {
+     "value": "Malicious",
+     "label": "Malicious"
+    },
+    {
+     "value": "Suspicious",
+     "label": "Suspicious"
+    },
+    {
+     "value": "Clean",
+     "label": "Clean"
+    }
+   ],
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Overall verdict from threat lookups: Clean, Malicious, Suspicious or Unknown (default)."
+  },
+  {
+   "name": "finding_expiry_time",
+   "label": "Finding expiry time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "When the current finding goes stale and should be looked up again."
+  },
+  {
+   "name": "has_manual_finding_override",
+   "label": "Has manual finding override",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only: true while the finding was set by hand in precedence mode. The next system lookup that uses the override clears it."
+  },
+  {
+   "name": "is_composition",
+   "label": "Is composition",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "True when the observable is a combination of other observables (children in sn_ti_m2m_observables)."
+  },
+  {
+   "name": "location",
+   "label": "Location",
+   "type": "string",
+   "max_length": 128,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only country where the IP is located or the URL is registered, filled by enrichment."
+  },
+  {
+   "name": "malicious_attachment",
+   "label": "Secured attachment",
+   "type": "reference",
+   "reference": "sn_ti_attachment",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Secured copy of the file for a file observable (sn_ti_attachment)."
+  },
+  {
+   "name": "mitre_data_source",
+   "label": "MITRE ATT&CK Data Source",
+   "type": "string",
+   "max_length": 20000,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only text summary of MITRE ATT&CK data sources linked to the observable (inferred)."
+  },
+  {
+   "name": "mitre_group",
+   "label": "MITRE ATT&CK Adversary Group",
+   "type": "string",
+   "max_length": 20000,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only text summary of MITRE ATT&CK adversary groups linked to the observable (inferred)."
+  },
+  {
+   "name": "mitre_information",
+   "label": "MITRE ATT&CK Information",
+   "type": "string",
+   "max_length": 500,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only MITRE ATT&CK information text for the observable (inferred)."
+  },
+  {
+   "name": "mitre_malware",
+   "label": "MITRE ATT&CK Procedure (Malware)",
+   "type": "string",
+   "max_length": 20000,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only text summary of MITRE ATT&CK malware linked to the observable (inferred)."
+  },
+  {
+   "name": "mitre_platform",
+   "label": "Platforms(MITRE)",
+   "type": "string",
+   "max_length": 5000,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only text summary of MITRE ATT&CK platforms (inferred)."
+  },
+  {
+   "name": "mitre_tactic",
+   "label": "MITRE ATT&CK Tactic",
+   "type": "string",
+   "max_length": 20000,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only text summary of MITRE ATT&CK tactics linked to the observable (inferred)."
+  },
+  {
+   "name": "mitre_technique",
+   "label": "MITRE ATT&CK Technique",
+   "type": "string",
+   "max_length": 20000,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only text summary of MITRE ATT&CK techniques; structured links are in sn_ti_stix2_m2m_observable_attack (inferred)."
+  },
+  {
+   "name": "mitre_tool",
+   "label": "MITRE ATT&CK Procedure (Tool)",
+   "type": "string",
+   "max_length": 20000,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only text summary of MITRE ATT&CK tools linked to the observable (inferred)."
+  },
+  {
+   "name": "negation",
+   "label": "Must not be present",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Must not be present (label): in a composition, this part matches only when the value is absent."
+  },
+  {
+   "name": "notes",
+   "label": "Notes",
+   "type": "string",
+   "max_length": 400,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Free-text analyst notes."
+  },
+  {
+   "name": "operator",
+   "label": "Operator",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "AND",
+     "label": "AND"
+    },
+    {
+     "value": "OR",
+     "label": "OR"
+    }
+   ],
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "How the parts of a composition combine: AND or OR."
+  },
+  {
+   "name": "security_tags",
+   "label": "Security tags",
+   "type": "glide_list",
+   "reference": "sn_sec_cmn_security_tag",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Read-only list of security tags (sn_sec_cmn_security_tag) applied to the observable."
+  },
+  {
+   "name": "sighting_count",
+   "label": "Incident count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "How often the observable was sighted (label Incident count). Maintained by the system."
+  },
+  {
+   "name": "type",
+   "label": "Observable type",
+   "type": "reference",
+   "reference": "sn_ti_observable_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Observable type (sn_ti_observable_type), for example IPv4 address, URL or file hash."
+  },
+  {
+   "name": "type_category",
+   "label": "Observable type category",
+   "type": "reference",
+   "reference": "sn_ti_observable_type_category",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "Category of the type (sn_ti_observable_type_category), for example network or file."
+  },
+  {
+   "name": "value",
+   "label": "Value",
+   "type": "string",
+   "max_length": 256,
+   "choice": false,
+   "defined_on": "sn_ti_observable",
+   "confidence": "instance",
+   "plugin": "Threat Intelligence Support Common",
+   "description": "The observable itself: the IP, URL, hash, domain or address. Display value of the record."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/security-management/security-incident-response/sec-inc-observables.html",
+  "https://www.servicenow.com/docs/r/security-management/security-incident-response/show-related-items-for-si.html",
+  "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html",
+  "https://www.servicenow.com/docs/r/security-management/security-incident-response/sir-records.html"
+ ],
+ "plugin": "Threat Intelligence Support Common"
+}

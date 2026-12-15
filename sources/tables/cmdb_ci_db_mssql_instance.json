@@ -96,6 +96,16 @@
         {
           "value": "2000",
           "label": "2000"
+        },
+        {
+          "value": "2008 R2",
+          "label": "2008 R2",
+          "plugin": "Vulnerability Response"
+        },
+        {
+          "value": "2014",
+          "label": "2014",
+          "plugin": "Vulnerability Response"
         }
       ]
     },
@@ -186,7 +196,34 @@
       "description": "",
       "confidence": "instance",
       "sources": [],
-      "max_length": 40
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "Enterprise",
+          "label": "Enterprise",
+          "plugin": "Vulnerability Response"
+        },
+        {
+          "value": "Standard",
+          "label": "Standard",
+          "plugin": "Vulnerability Response"
+        },
+        {
+          "value": "Developer",
+          "label": "Developer",
+          "plugin": "Vulnerability Response"
+        },
+        {
+          "value": "Express",
+          "label": "Express",
+          "plugin": "Vulnerability Response"
+        },
+        {
+          "value": "Web",
+          "label": "Web",
+          "plugin": "Vulnerability Response"
+        }
+      ]
     },
     {
       "name": "port_dynamic",
@@ -198,6 +235,54 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 40
+    },
+    {
+      "name": "cluster_id",
+      "label": "Cluster ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "cluster_name",
+      "label": "Cluster Name",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_rubrik_cluster",
+      "description": "Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "host",
+      "label": "Host",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_server",
+      "description": "Server that hosts the database instance.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "host_id",
+      "label": "Host ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the host in the source system, as text (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
     }
   ]
 }
