@@ -15,7 +15,7 @@ sources:
 
 # AVI Service Engine [`cmdb_ci_avi_service_engine`]
 
-> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
+> **Plugin table:** created by the **[CMDB CI Class Models](../plugins/discovery.md)** plugin; not on a base instance.
 
 **TL;DR:** Data-plane node of Avi executing controller instructions.
 
@@ -29,7 +29,7 @@ sources:
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
 | `version` | Version | string |  | instance, inactive | Service engine version. |
-| `object_id` | Object ID | string |  | instance, plugin: CMDB CI Class Models | Unique id. |
+| `object_id` | Object ID | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identifier the Avi controller assigns to this service engine (its unique id in the Avi API). Written by the Avi load balancer discovery. |
 
 ## Inherited columns available on `cmdb_ci_avi_service_engine`
 

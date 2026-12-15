@@ -27,7 +27,11 @@
    "choice": false,
    "defined_on": "cmdb_ci_service_by_tags",
    "confidence": "instance",
-   "plugin": "Service Mapping"
+   "plugin": "Service Mapping",
+   "description": "The service family (tag-based mapping definition) that produced this tag-based service. Mapping criteria on the family decide which CIs the service contains.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/service-mapping/examples-tag-based-criteria-service-families.html"
+   ]
   },
   {
    "name": "calculation_mode",

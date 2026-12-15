@@ -79,6 +79,12 @@ sources:
 | `hashed_user_id` | Hashed User ID | string |  | instance |  |
 | `identity_type` | Identity type | string (choice) |  | instance |  |
 | `manager_hp1` | Manager HP1 | record_hierarchy_path |  | instance |  |
+| `agent_status` | Work agent status | string (choice) |  | instance, plugin: [Service Management Core](../plugins/security-incident-response-dependencies.md) | Live work status of a field or service agent: on shift, off shift, on break, on route, on site, work paused or off work. The agent or the work-order actions (start travel, start work, pause) move it, and dispatchers read it to see who can take the next task. Empty for ordinary desk users. Added by Service Management Core. |
+| `geolocation_tracked` | Geolocation tracked | boolean |  | instance, plugin: [Geolocation](../plugins/security-incident-response-dependencies.md) | Switch that says this user's position is recorded. When it is true, the client script on task forms (and the mobile app) writes the user's GPS coordinates to latitude and longitude. Set by an administrator or through the mobile location-tracking setup; leave it false for users who must not be tracked. Added by the Geolocation plugin (com.snc.geolocation). |
+| `last_position_update` | Last position update | glide_date_time |  | instance, plugin: [Geolocation](../plugins/security-incident-response-dependencies.md) | Timestamp of the most recent position write for this user. Compare it with the current time to judge whether latitude and longitude are still fresh before using them for routing or dispatch. Role and exact writer inferred: it is filled by the same tracking code that sets latitude and longitude. Added by the Geolocation plugin. |
+| `latitude` | Latitude | float |  | instance, plugin: [Geolocation](../plugins/security-incident-response-dependencies.md) | Last recorded latitude of the user in decimal degrees. Written by the Geolocation features when geolocation_tracked is true (task forms, mobile app); each change also adds a row to the geolocation history table. Empty when tracking is off. Added by the Geolocation plugin. |
+| `longitude` | Longitude | float |  | instance, plugin: [Geolocation](../plugins/security-incident-response-dependencies.md) | Last recorded longitude of the user in decimal degrees. Written together with latitude by the Geolocation features while tracking is on, and mirrored into the geolocation history table. Empty when tracking is off. Added by the Geolocation plugin. |
+| `on_schedule` | On schedule | string (choice) |  | instance, plugin: [Service Management Core](../plugins/security-incident-response-dependencies.md) | How the agent says their day is going against the plan: on time, ahead, or behind by under 30 minutes, 30 to 60 minutes, or over an hour. The agent sets it from the Profile page or the mobile Schedule Status screen, and the dispatcher sees it in Dispatcher Workspace. Use it as a hint for re-planning, not as a measured value. Added by Service Management Core. |
 
 ## Inherited columns available on `sys_user`
 
@@ -254,6 +260,32 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `machine` | Machine |
 | `ai_agent` | AI |
 | `unclassified` | - |
+
+### Choice values for `sys_user.agent_status`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `on_route` | On route |
+| `on_site` | On site |
+| `on_break` | On break |
+| `off_work` | Off work |
+| `work_paused` | Work paused |
+| `on_shift` | On shift |
+| `off_shift` | Off shift |
+
+### Choice values for `sys_user.on_schedule`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `on_time` | On time |
+| `behind_less30` | Behind schedule, less than 30 minutes |
+| `behind_30to60` | Behind schedule, between 30 to 60 minutes |
+| `behind_more60` | Behind schedule, more than an hour |
+| `ahead` | Ahead of schedule |
 
 ## Outgoing references from `sys_user` (resolve these to display values)
 

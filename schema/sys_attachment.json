@@ -157,6 +157,21 @@
    "confidence": "instance"
   },
   {
+   "name": "encryption_context",
+   "label": "Encryption context",
+   "type": "reference",
+   "reference": "sys_encryption_context",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_attachment",
+   "confidence": "instance",
+   "plugin": "Column Level Encryption",
+   "description": "Encryption context (sys_encryption_context) that protects this attachment. Empty for ordinary, unencrypted files. When Column Level Encryption is on for the table, the file is stored encrypted under this context and only users whose roles are tied to the context can read it. Added by Column Level Encryption.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-security/exploring-column-level-encryption.html"
+   ]
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

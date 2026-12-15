@@ -234,9 +234,9 @@
    "doc_confidence": "crosscheck",
    "plugin": "SOW ITSM Advanced Applications",
    "name_basis": "crosscheck",
-   "description": "Problem this incident is linked to.",
+   "description": "The problem record this incident is linked to (Problem on the form), the main incident-to-problem link. Filled when an agent picks a problem on the incident, or when incidents are added through the problem's Incidents related list (verified on the instance: all added incidents got problem_id, none got parent). Use it, not parent, to find the incidents of a problem.",
    "sources": [
-    "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+    "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-incidents-to-problem.html",
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]
   },
@@ -252,9 +252,9 @@
    "doc_confidence": "crosscheck",
    "plugin": "SOW ITSM Advanced Applications",
    "name_basis": "crosscheck",
-   "description": "Change request raised to resolve the incident. Create Normal Change on the incident fills it (verified on the instance: INC0008111 -> CHG0030002).",
+   "description": "Change request raised to fix this incident (Change Request on the form). Create Normal Change on the incident fills it (verified: INC0008111 to CHG0030002). One change per incident; for the reverse direction read the change's own links.",
    "sources": [
-    "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]
   },
@@ -270,9 +270,9 @@
    "doc_confidence": "crosscheck",
    "plugin": "SOW ITSM Advanced Applications",
    "name_basis": "crosscheck",
-   "description": "Change request that caused the incident (form label Caused by Change). Verified on the instance: set to CHG0040018 on INC0000014.",
+   "description": "Change request that caused this incident (Caused by Change on the form). Entered by hand by the agent after root-cause work; no automation fills it (verified: set to CHG0040018 on INC0000014). Different from rfc, which is the change that fixes it.",
    "sources": [
-    "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
     "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
    ]
   },
@@ -1718,9 +1718,9 @@
    "doc_confidence": "crosscheck",
    "plugin": "Skills Management",
    "name_basis": "crosscheck",
-   "description": "Skills needed for skill-based routing.",
+   "description": "Skills (cmn_skill) needed to work this task. Skill-based routing and assignment rules compare them with the skills of candidate agents, so fill it with the minimum skill set, not nice-to-haves. Edited on the task form or set by routing rules and templates. Added by Skills Management; absent on instances without it.",
    "sources": [
-    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+    "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/skills-management.html"
    ]
   },
   {

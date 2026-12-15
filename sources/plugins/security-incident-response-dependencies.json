@@ -1,0 +1,183 @@
+{
+  "slug": "security-incident-response-dependencies",
+  "title": "Security Incident Response Dependencies",
+  "install": {
+    "name": "Security Incident Response Dependencies",
+    "id": "com.snc.si_dep",
+    "kind": "plugin",
+    "export": "instance-sir",
+    "installed_with": [
+      "com.snc.security_support.core",
+      "com.snc.security_support.sir",
+      "com.snc.runbook_automation.runtime",
+      "com.snc.task_outage",
+      "com.snc.treemap",
+      "com.snc.whtp",
+      "com.glide.scope.access.restricted_caller",
+      "com.sn_dependentclient",
+      "com.glide.sg",
+      "com.glide.sg.agent_native_client"
+    ]
+  },
+  "labels": [
+    "Service Management Core",
+    "Geolocation",
+    "Appointment Booking",
+    "Column Level Encryption",
+    "Managed documents",
+    "Security Incident Response Dependencies"
+  ],
+  "summary": "A helper plugin that installs every plugin the Security Incident Response (SIR) application needs. It must be installed before the other Security Operations apps. Its visible effect on the PDI was the Service Management order and task tables, agent and position columns on users, vendors on groups, encryption contexts on attachments and roles, and two extra approval states. The security incident tables (sn_si_*) themselves are not installed.",
+  "what_it_adds": [
+    "Service Management Core: sm_order (Service Order) and sm_task (Service Order Task), both extending task, plus the template tables cmdb_serviceorder_product_model and cmdb_servicetask_product_model. The same core underlies Field Service Management and Facilities.",
+    "sys_user gains agent_status and on_schedule (Service Management Core) and geolocation_tracked, latitude, longitude, last_position_update (Geolocation). sys_user_group gains vendors.",
+    "Appointment Booking adds has_appointment on sm_order and sm_task and an appointment reference on sm_task.",
+    "Column Level Encryption adds encryption_context (reference to sys_encryption_context) on sys_attachment and sys_user_role.",
+    "Managed documents adds code on cmn_department.",
+    "Approval state choices more_info_required (More Information Required) and duplicate (Duplicate) on sysapproval_approver.state."
+  ],
+  "data": [
+    {
+      "table": "sm_order",
+      "holds": "A service order: a request for work that is qualified, approved, assigned and completed, which spawns one or more tasks.",
+      "written_by": "Users and service catalog requests, inbound email, and the Service Management applications (field service, facilities)."
+    },
+    {
+      "table": "sm_task",
+      "holds": "A service order task: the unit of work done by one person in one session at one location.",
+      "written_by": "Created from the order or its template; dispatchers assign it, and agents update status on the desktop or mobile app."
+    },
+    {
+      "table": "cmdb_serviceorder_product_model",
+      "holds": "A service order template (model) that sets defaults for new orders.",
+      "written_by": "Administrators."
+    },
+    {
+      "table": "cmdb_servicetask_product_model",
+      "holds": "A service task template that sets defaults for new tasks.",
+      "written_by": "Administrators."
+    },
+    {
+      "table": "sys_user",
+      "holds": "Agent status and tracked position of field or service agents.",
+      "written_by": "Agents (status), the mobile app and task forms (position)."
+    }
+  ],
+  "dependencies": [
+    "From the instance catalog (v_plugin, taken after the SIR install): com.snc.si_dep declares these required plugins: com.snc.security_support.core, com.snc.security_support.sir, com.snc.runbook_automation.runtime, com.snc.task_outage (Task-Outage Relationship), com.snc.treemap (Tree map), com.snc.whtp (WebKit HTML to PDF), com.glide.scope.access.restricted_caller, com.sn_dependentclient, com.glide.sg, com.glide.sg.agent_native_client. Their transitive closure has 49 plugins.",
+    "Docs list this install order for SIR integrations: Security Incident Response Dependency (com.snc.si_dep), Security Integration Framework, Security Support Common, Security Support Orchestration, Threat Intelligence Support Common, Trusted Security Circles, Security Operations Setup Assistant, Security Incident Response.",
+    "Plugins observed as providing the structure on the PDI: Service Management Core, Geolocation (com.snc.geolocation), Appointment Booking (com.snc.appointment_booking), Column Level Encryption, Managed documents."
+  ],
+  "license": "Security Incident Response is a licensed Security Operations product. A PDI can install the dependencies for development. Column Level Encryption Enterprise needs a separate subscription; the base feature does not.",
+  "pdi_notes": [
+    "Installed on the Brazil Patch 2 PDI after the GRC dependencies. The instance-sir export found 4 new tables, 83 new columns and 49 new choices.",
+    "The Security Incident Response application (sn_si) was not installed on the checked instance.",
+    "Why Service Management Core arrives with the SIR dependencies is not stated in the pages read. The docs say Service Management Core is activated automatically with any service management application, so the SIR dependency bundle presumably activates it as a prerequisite (inferred). The SIR roles include a territory_admin role described for territories used for geolocation and dispatch, which fits this.",
+    "From the instance catalog (v_plugin, taken after the SIR install): Service Management Core (com.snc.service_management.core), Geolocation (com.snc.geolocation) and Managed documents (com.snc.document_management, required by Service Management Core) are active, but no active plugin declares Service Management Core or Geolocation as a requirement, and they are not in com.snc.si_dep's declared closure. They most likely came through a store-app dependency of the security support apps, or were activated separately during the same window (inferred; the store-app part of the catalog would settle it)."
+  ],
+  "table_notes": {
+    "cmdb_serviceorder_product_model": "Service Order Model, extends cmdb_model. A template for service orders: default priority, groups, skills, workflow and checklist for orders created from it.",
+    "cmdb_servicetask_product_model": "Service Task Model, extends cmdb_model. A template for service tasks: default groups, skills, estimated duration and checklist.",
+    "sm_order": "Service Order, extends task. Defines and manages work that has to be done. Moves through states 1 Draft, 10 Ready, 11 Awaiting Approval, 13 Approved, 15 Awaiting Qualification, 16 Assigned, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled. The State field is read-only on the form; the process flow drives it.",
+    "sm_task": "Service Order Task, extends task. The unit of work done by one person in one session. States 1 Draft, 10 Pending Assignment, 16 Assigned, 17 Accepted, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled. Carries the time window, travel and dispatch columns."
+  },
+  "column_notes": {
+    "cmdb_serviceorder_product_model.assignment_group": "Group that receives service orders created from this template.",
+    "cmdb_serviceorder_product_model.availability": "Where the template can be requested: desktop only, mobile only, or both (on_desktop, on_mobile, on_both).",
+    "cmdb_serviceorder_product_model.billable": "Whether orders from this template are billed to the requester or customer.",
+    "cmdb_serviceorder_product_model.category": "Service catalog category (sc_category) the template is listed under.",
+    "cmdb_serviceorder_product_model.checklist_template": "Checklist (checklist_template) copied onto each new service order.",
+    "cmdb_serviceorder_product_model.is_migrated": "Set on templates carried over from an older version of the data model (inferred).",
+    "cmdb_serviceorder_product_model.order_description": "Default description text copied onto the service order.",
+    "cmdb_serviceorder_product_model.order_skills": "Skills (cmn_skill) the order needs; copied to the order and used for skill-based assignment.",
+    "cmdb_serviceorder_product_model.priority": "Default priority of the order, 1 Critical to 5 Planning.",
+    "cmdb_serviceorder_product_model.qualification_group": "Group that qualifies new orders from this template before they are dispatched.",
+    "cmdb_serviceorder_product_model.workflow": "Workflow (wf_workflow) started for orders created from this template.",
+    "cmdb_servicetask_product_model.assignment_group": "Group that receives tasks created from this template.",
+    "cmdb_servicetask_product_model.checklist_template": "Checklist (checklist_template) copied onto each new service task.",
+    "cmdb_servicetask_product_model.dispatch_group": "Dispatch group that schedules tasks created from this template.",
+    "cmdb_servicetask_product_model.is_migrated": "Set on templates carried over from an older version of the data model (inferred).",
+    "cmdb_servicetask_product_model.task_description": "Default description text copied onto the service task.",
+    "cmdb_servicetask_product_model.task_estimated_duration": "Default estimated duration copied onto new tasks.",
+    "cmdb_servicetask_product_model.task_skills": "Skills (cmn_skill) the task needs; copied to the task and used for skill-based assignment.",
+    "sm_order.asset": "Asset (alm_asset) the work is about, for example the machine to be repaired.",
+    "sm_task.asset": "Asset (alm_asset) the work is about, for example the machine to be repaired.",
+    "sm_order.assigned_vendor": "Outside vendor (core_company) that has been given the work.",
+    "sm_task.assigned_vendor": "Outside vendor (core_company) that has been given the work.",
+    "sm_order.initiated_from": "The task record (for example an incident or request) that led to this record being created.",
+    "sm_task.initiated_from": "The task record (for example an incident or request) that led to this record being created.",
+    "sm_order.opened_for": "The person the work is being done for. A sys_user reference.",
+    "sm_task.opened_for": "The person the work is being done for. A sys_user reference.",
+    "sm_order.previous_agent": "The agent who held the work before it was reassigned. Kept by the system on reassignment (inferred).",
+    "sm_task.previous_agent": "The agent who held the work before it was reassigned. Kept by the system on reassignment (inferred).",
+    "sm_order.secure_notes": "Encrypted notes, readable only by users with access to the encryption context. Use for sensitive details such as access codes.",
+    "sm_task.secure_notes": "Encrypted notes, readable only by users with access to the encryption context. Use for sensitive details such as access codes.",
+    "sm_order.substate": "Finer-grained status shown beside State, as an integer. Meaning is configured per application (inferred).",
+    "sm_task.substate": "Finer-grained status shown beside State, as an integer. Meaning is configured per application (inferred).",
+    "sm_order.template": "The service model (cmdb_model) this record was created from.",
+    "sm_task.template": "The service model (cmdb_model) this record was created from.",
+    "sm_order.vendor_reference": "The vendor's own reference number for the work.",
+    "sm_task.vendor_reference": "The vendor's own reference number for the work.",
+    "sm_order.estimated_end": "Estimated end time, calculated from the start and the estimated duration.",
+    "sm_task.estimated_end": "Estimated end time, calculated from the start and the estimated duration.",
+    "sm_order.has_appointment": "True when an appointment has been booked for this record. Added by Appointment Booking.",
+    "sm_task.has_appointment": "True when an appointment has been booked for this record. Added by Appointment Booking.",
+    "sm_order.billable": "Whether the work is billable.",
+    "sm_order.caller": "The person who asked for the work. A sys_user reference.",
+    "sm_order.category": "Free-text category (up to 100 characters); request_category is the structured value.",
+    "sm_order.expected_end": "Time by which the order is expected to be finished, as entered or promised.",
+    "sm_order.is_catalog": "True when the order came from a service catalog request (inferred).",
+    "sm_order.qualification_group": "Group that qualifies the order, adding the technical detail before dispatch.",
+    "sm_order.request_category": "Structured category (sm_category) of the order.",
+    "sm_order.request_type": "Corrective (fix something broken) or preventative (planned upkeep).",
+    "sm_order.requested_due_by": "Date the requester wants the work finished by.",
+    "sm_order.sla_suspended": "True while the order's SLA clock is paused.",
+    "sm_order.sla_suspended_for": "Name of the party the SLA was paused for (inferred from the label).",
+    "sm_order.sla_suspended_on": "Time the SLA clock was paused.",
+    "sm_order.sla_suspended_reason": "Why the SLA clock is paused: company, group, user or other.",
+    "sm_order.spam": "Marks an order created by mistake or abuse, such as a bad inbound email (inferred).",
+    "sm_order.subcategory": "Free-text subcategory (up to 100 characters).",
+    "sm_order.task_created": "True once the order's tasks have been generated, so they are not created twice (inferred).",
+    "sm_order.template_workflow_invoked": "True once the workflow of the service model has been started for this order (inferred).",
+    "sm_task.acknowledged_on": "Time the assigned agent accepted the task.",
+    "sm_task.actual_travel_duration": "How long the agent actually travelled to the job.",
+    "sm_task.actual_travel_start": "Time the agent started travelling.",
+    "sm_task.appointment": "The Appointment Booking record (sn_apptmnt_booking_appointment_booking) for this task. Added by Appointment Booking.",
+    "sm_task.cloned_from": "The task this one was cloned from.",
+    "sm_task.dispatch_group": "Dispatch group that schedules this task and picks the agent.",
+    "sm_task.dispatched_on": "Time the task was dispatched to an agent.",
+    "sm_task.estimated_travel_duration": "Estimated travel time to the job.",
+    "sm_task.estimated_work_duration": "Estimated time to do the work on site.",
+    "sm_task.expected_travel_start": "Scheduled time the agent should leave for the job.",
+    "sm_task.has_follow_on": "True when more work is needed after this task, so a follow-on task is expected (inferred).",
+    "sm_task.is_fixed_window": "True when the time window cannot be moved. Auto-dispatch and routing then either keep it or leave the task unscheduled.",
+    "sm_task.routing_in_progress": "True while the route optimiser is working on this task (inferred). Do not edit.",
+    "sm_task.under_warranty": "True when the asset or work is covered by warranty.",
+    "sm_task.window_end": "End of the time window in which the task is to be done.",
+    "sm_task.window_start": "Start of the time window in which the task is to be done."
+  },
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/install-and-configure-shodan.html",
+    "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html",
+    "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/c_ServiceManagement.html",
+    "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_InstallWServMgmtCore.html",
+    "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestStates.html",
+    "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_SMRequestTaskStates.html",
+    "https://www.servicenow.com/docs/r/service-management-for-the-enterprise/r_TaskWindows.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/r_InstalledWithGeolocation.html",
+    "https://www.servicenow.com/docs/r/platform-security/exploring-column-level-encryption.html",
+    "https://www.servicenow.com/docs/r/field-service-management/appointment-booking-components.html",
+    "https://www.servicenow.com/docs/r/field-service-management/field-service-scheduling/set-agent-status-desktop-ui.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/logging-incident.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Main Security Incident Response application tables (not installed on the checked instance): sn_si_incident (Security Incident, the main case table, extends task), sn_si_task (Security Incident Response Task), sn_si_request (Security Request), sn_si_scan_request, sn_si_task_template, sn_si_incident_template, sn_si_attack_vector, sn_si_audit_log, sn_si_process_definition, sn_si_runbook_document, sn_si_calculator and the sn_si_enrichment_* result tables.",
+    "The docs state that a security incident can only be created after activating the Security Incident Response Dependencies plugin.",
+    "The task state labels differ per application. The sm_order choices seen here (Awaiting Approval, Approved, Awaiting Qualification) are a superset: the docs say each Service Management application shows only the states it uses.",
+    "sm_order.short_description has three sample choices (Climate control vent adjusting, Lighting change, Workstation setup) seeded as choice values. They are sample text, not a closed set.",
+    "Position columns on sys_user are only written for users with geolocation_tracked set. Do not treat empty coordinates as an agent being offline.",
+    "The vendors column on sys_user_group and the code column on cmn_department are described from their names; the docs pages read do not name them.",
+    "Task-Outage Relationship (com.snc.task_outage) is a declared requirement of com.snc.si_dep. It links tasks to outage records (task_outage); that table is outside the export's scope."
+  ]
+}

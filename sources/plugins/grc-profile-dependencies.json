@@ -1,0 +1,111 @@
+{
+  "slug": "grc-profile-dependencies",
+  "title": "GRC: GRC Profile Dependencies",
+  "install": {
+    "name": "GRC: GRC Profile Dependencies",
+    "id": "com.snc.grc_profile_dep",
+    "kind": "plugin",
+    "export": "instance-grc",
+    "installed_with": [
+      "com.snc.grc.common",
+      "com.snc.planned_task_v2",
+      "com.glide.sg",
+      "com.glide.sg.agent_native_client"
+    ]
+  },
+  "labels": [
+    "Planned Task",
+    "Planned Task_v2",
+    "GRC Profile Dependencies"
+  ],
+  "summary": "A helper plugin that installs the platform plugins the GRC Profiles application (the shared entity and issue base for Risk, Compliance and Audit) needs. On the PDI the only structure that showed up in the export is planned_task, a task table with scheduling fields. The GRC application tables themselves are not on the checked instance.",
+  "what_it_adds": [
+    "planned_task (Planned Task) extends task and adds duration, effort, cost, WBS, milestone, dependency and rollup fields for multi-stage planned work. Planned Task_v2 adds most of the scheduling columns and a composite Task display field.",
+    "Per the docs the Planned Task plugin cannot be activated on its own: it normally comes with the Project Management plugin. That GRC dependencies pulled it in is observed on the PDI; why it does is inferred.",
+    "The GRC Profile Dependencies package added no column to a curated table."
+  ],
+  "data": [
+    {
+      "table": "planned_task",
+      "holds": "A task with a planned start, end, duration, effort and cost, arranged in a parent-child tree.",
+      "written_by": "Users in project or GRC task forms, plus the scheduling business rules that roll up dates and percent complete."
+    }
+  ],
+  "dependencies": [
+    "From the instance catalog (v_plugin, taken after the SIR install): com.snc.grc_profile_dep declares com.snc.grc.common, com.snc.planned_task_v2, com.glide.sg and com.glide.sg.agent_native_client as required plugins. So planned_task (Planned Task / Planned Task_v2) comes from this install."
+  ],
+  "license": "The GRC applications (Risk, Policy and Compliance, Audit) need their own subscriptions in production. Dependencies load on a PDI.",
+  "pdi_notes": [
+    "Installed on the Brazil Patch 2 PDI.",
+    "The checked instance has no GRC application tables: sn_grc_*, sn_compliance_* and sn_risk_* were not installed.",
+    "From the instance catalog (v_plugin, taken after the SIR install): planned_task is attributed to this install with confidence, because com.snc.grc_profile_dep requires com.snc.planned_task_v2. The overlap with the SIR install does not affect it.",
+    "From the instance catalog (v_plugin, taken after the SIR install): GRC: Risk Management Dependencies (com.snc.grc_risk_dep, which requires grc_profile_dep and com.snc.risk_asmt) is also active on the instance. It is not known whether it was installed on purpose or alongside; it added nothing in the export's scope."
+  ],
+  "table_notes": {
+    "planned_task": "Planned Task, extends task. Adds time, effort, cost, WBS, milestone, critical-path and dependency fields for planned work arranged in a tree. Dates and percent complete of a parent are rolled up from its children by business rules."
+  },
+  "column_notes": {
+    "planned_task.allow_dates_outside_schedule": "When true the task's dates may fall outside the working schedule (inferred).",
+    "planned_task.budget_cost": "Budgeted cost of the task (inferred).",
+    "planned_task.calculation_type": "Whether dates and effort are calculated by the system (automatic) or entered by hand (manual).",
+    "planned_task.capex_cost": "Planned capital expenditure for the task (inferred from the label).",
+    "planned_task.constraint_date": "Date used together with the time constraint, for example the no-earlier-than date.",
+    "planned_task.cost": "Total planned cost; belongs to the original Planned Task plugin.",
+    "planned_task.critical_path": "True when the task sits on the critical path of the schedule (inferred).",
+    "planned_task.dependency": "Decoration field that shows the task's predecessor and successor links; the links themselves live in planned_task_rel_planned_task (inferred).",
+    "planned_task.duration": "Planned duration: how long the task is expected to take, entered by hand.",
+    "planned_task.effort": "Planned effort: hours of work expected, entered by hand.",
+    "planned_task.end": "Date-only copy of the planned end, kept for date-based reports (inferred).",
+    "planned_task.end_date": "Planned end date and time. For a child task it is derived from the planned start and the planned duration; for a parent it is rolled up from its children.",
+    "planned_task.end_date_derived_from": "The task whose end date this task's end date was taken from (inferred).",
+    "planned_task.has_conflict": "True when the schedule has an issue, such as a date that breaks a constraint or a dependency (inferred).",
+    "planned_task.html_description": "Rich-text description of the task.",
+    "planned_task.key_milestone": "Marks the task as a key milestone (inferred).",
+    "planned_task.level": "Depth of the task in the task tree (inferred).",
+    "planned_task.milestone": "Marks the task as a milestone, a point in time rather than work (inferred).",
+    "planned_task.model_id": "Hardware model (cmdb_model) the planned task relates to; belongs to the original Planned Task plugin (inferred).",
+    "planned_task.mpp_task_id": "Identifier of the task in an imported Microsoft Project file (inferred).",
+    "planned_task.opex_cost": "Planned operating expenditure for the task (inferred from the label).",
+    "planned_task.orig_sys_id": "The planned task this one was copied from, for example when creating a baseline or a copy (inferred).",
+    "planned_task.orig_top_task_id": "The top-level task of the tree this task was copied from (inferred).",
+    "planned_task.override_status": "When true the status colour is set by hand instead of being calculated (inferred).",
+    "planned_task.percent_complete": "Progress of the task in percent. A parent's value is rolled up from its children, weighted by planned duration; a child's value is entered by hand.",
+    "planned_task.relation_applied": "Dependency record (planned_task_rel_planned_task) that most recently shaped this task's dates (inferred).",
+    "planned_task.remaining_duration": "Planned duration minus actual duration: the time left.",
+    "planned_task.remaining_effort": "Planned effort minus actual effort: the work left.",
+    "planned_task.rollup": "True for a parent task whose values are rolled up from its children (inferred).",
+    "planned_task.run_calc_brs": "Internal flag that triggers the calculation business rules on the next save (inferred). Do not set by hand.",
+    "planned_task.schedule_end_date": "Original (baseline) end date, kept when the plan is rescheduled (inferred from the label).",
+    "planned_task.schedule_start_date": "Original (baseline) start date, kept when the plan is rescheduled (inferred from the label).",
+    "planned_task.shadow": "Marks a shadow copy of a task, used by the scheduling code rather than by people (inferred).",
+    "planned_task.software_model": "Software product model (cmdb_software_product_model) the planned task relates to; belongs to the original Planned Task plugin (inferred).",
+    "planned_task.start": "Date-only copy of the planned start, kept for date-based reports (inferred).",
+    "planned_task.start_date": "Planned start date and time. When the task has an actual start, the planned end is calculated from that instead.",
+    "planned_task.start_date_derived_from": "The task whose start date this task's start date was taken from (inferred).",
+    "planned_task.status": "Health colour of the task: green, yellow, red or no status.",
+    "planned_task.sub_tree_root": "Root of the sub-tree this task belongs to (inferred).",
+    "planned_task.task": "Composite display field that joins the short description and number of the task (added by Planned Task v2).",
+    "planned_task.time_constraint": "Scheduling constraint: start as soon as possible, start no earlier than, start no later than, or start on a specific date. Works with the constraint date.",
+    "planned_task.time_zone": "Time zone used when the task's dates are calculated (inferred).",
+    "planned_task.top_task": "Top-level task of the tree this task belongs to; empty or itself on the root.",
+    "planned_task.version": "Version counter of the task, bumped on baseline or copy operations (inferred).",
+    "planned_task.wbs": "Work breakdown structure code such as 1.2.3, showing the task's place in the tree.",
+    "planned_task.wbs_order": "Sort position of the task among its siblings in the WBS (inferred).",
+    "planned_task.work_cost": "Actual cost booked against the task so far.",
+    "planned_task.work_duration": "Actual duration so far, calculated from the time since the task became active.",
+    "planned_task.work_effort": "Actual effort spent so far, entered by hand."
+  },
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_PlannedTask.html",
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_MeasureTimeAndEffort.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/install-risk-store-app.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/r_TableInsWRisk.html"
+  ],
+  "confidence": "inferred",
+  "notes": [
+    "Main GRC application tables (not installed on the checked instance). Profiles and common base: sn_grc_profile (entity), sn_grc_item, sn_grc_content, sn_grc_document, sn_grc_issue, sn_grc_task. Risk Management: sn_risk_risk (extends sn_grc_item), sn_risk_definition (risk statement), sn_risk_framework, sn_risk_mitigation_task, sn_risk_acceptance_task, sn_risk_avoidance_task, sn_risk_transfer_task, sn_risk_m2m_risk_control. Policy and Compliance: sn_compliance_policy, sn_compliance_policy_statement (control objective), sn_compliance_control, sn_compliance_authority_document, sn_compliance_citation, sn_compliance_policy_exception.",
+    "sn_grc_profile itself is named from the user's brief and general knowledge; the pages read show the sn_grc_* base tables but not that name. Mark it unverified.",
+    "What com.snc.grc_profile_dep installs is not stated on any page found. The Risk Management install page says its own dependencies plugin installs the plugins the Risk application needs and that GRC: Profiles is a separate store app. Treat the contents of this bundle as inferred.",
+    "planned_task type facts: percent_complete rolls up child values weighted by planned duration; remaining duration is planned minus actual."
+  ]
+}

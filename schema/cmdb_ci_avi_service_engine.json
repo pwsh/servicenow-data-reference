@@ -42,7 +42,7 @@
    "doc_confidence": "documented",
    "plugin": "CMDB CI Class Models",
    "name_basis": "docs",
-   "description": "Unique id.",
+   "description": "Identifier the Avi controller assigns to this service engine (its unique id in the Avi API). Written by the Avi load balancer discovery.",
    "sources": [
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
    ]

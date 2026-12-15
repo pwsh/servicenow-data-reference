@@ -257,6 +257,18 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 255
+    },
+    {
+      "name": "vendors",
+      "label": "Vendors",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "core_company",
+      "description": "List of vendor companies (core_company) that this group works with or can hand work to. Used by Service Management applications so a dispatch or assignment group can route service orders and tasks to an outside vendor (compare the Assigned vendor column on sm_order and sm_task). Meaning inferred from those columns; the docs page was not found. Added by Service Management Core.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Service Management Core"
     }
   ]
 }

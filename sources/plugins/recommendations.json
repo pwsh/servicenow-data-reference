@@ -1,0 +1,576 @@
+{
+  "about": "Plugins and store apps worth installing on the developer instance next, ordered by popularity in real deployments and by how much their data links to the tables already in the reference (CMDB CIs, people, groups, assets, task-based records). Security and GRC apps come first because only their dependency plugins are installed, not the applications. Names marked (unverified) were not confirmed in the docs read.",
+  "items": [
+    {
+      "name": "Vulnerability Response",
+      "id": "sn_vul (store app)",
+      "kind": "store_app",
+      "area": "Security Operations",
+      "why": "The most widely deployed security app. Every vulnerable item points at a CI, so it ties directly to the CMDB tree already curated, and remediation tasks extend task. The installed dependency plugin com.snc.vul_dep is only a prerequisite: it does not install sn_vul, so the sn_vul_* tables are still absent. Note the docs describe a migration path to Unified Security Exposure Management; versions below v30 stay on classic VR.",
+      "key_tables": [
+        "sn_vul_vulnerable_item",
+        "sn_vul_vulnerability",
+        "sn_vul_remediation_task",
+        "sn_vul_entry",
+        "sn_vul_third_party_entry",
+        "sn_vul_nvd_entry",
+        "sn_vul_detection",
+        "sn_vul_scanner",
+        "sn_vul_solution",
+        "sn_vul_software",
+        "sn_vul_assignment_rule"
+      ],
+      "links_to": [
+        "cmdb_ci (sn_vul_vulnerable_item.cmdb_ci)",
+        "task (remediation task, unverified parent)",
+        "sys_user",
+        "sys_user_group",
+        "change_request (sn_vul_action_create_cr flow, unverified link)",
+        "cmdb_software_instance (unverified)"
+      ],
+      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Needs the Vulnerability Response Dependencies plugin (already present as com.snc.vul_dep) and benefits from demo data. Third-party scanner integrations (Qualys, Rapid7, Tenable) are separate store apps and are not needed to get the tables.",
+      "export_hint": "--prefix sn_vul_",
+      "priority": "high",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/security-management/vulnerability-response/install-and-configure-vr.html",
+        "https://www.servicenow.com/docs/r/security-management/vulnerability-response/installed-with-vr.html",
+        "https://www.servicenow.com/docs/r/security-management/vulnerability-response/cj-vr-setup.html"
+      ]
+    },
+    {
+      "name": "Security Incident Response",
+      "id": "sn_si (store app); dependency plugin com.snc.si_dep",
+      "kind": "store_app",
+      "area": "Security Operations",
+      "why": "Second most common security app, and a direct sibling of incident. sn_si_incident extends task, so the task model, task_ci links, journals, approvals and SLAs already curated carry over. The installed com.snc.si_dep is only the dependency plugin. Installing sn_si pulls in the Security Incident Response Workspace and the shared sn_sec_cmn and sn_ti (threat intelligence) tables.",
+      "key_tables": [
+        "sn_si_incident",
+        "sn_si_task",
+        "sn_si_request",
+        "sn_si_scan_request",
+        "sn_si_incident_template",
+        "sn_si_task_template",
+        "sn_si_calculator",
+        "sn_si_m2m_task_affected_user (seen in a property value)",
+        "sn_ti_m2m_task_observables (seen in a property value)"
+      ],
+      "links_to": [
+        "task",
+        "incident (related records, unverified)",
+        "sys_user",
+        "sys_user_group",
+        "cmdb_ci (affected CIs, table name unverified)",
+        "sys_journal_field",
+        "task_sla",
+        "sysapproval_approver"
+      ],
+      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Install from the store, then run Security Incident > Analyst Workspace Setup > Setup Assistant (needs sn_secops_setup.admin). Version 13.4.5 and later auto-installs the workspace.",
+      "export_hint": "--prefix sn_si_  (also --prefix sn_ti_ and sn_sec_cmn_)",
+      "priority": "high",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/security-management/security-incident-response/install-and-configure-sir.html",
+        "https://www.servicenow.com/docs/r/security-management/security-incident-response/installed-with-sir.html"
+      ]
+    },
+    {
+      "name": "Configuration Compliance",
+      "id": "sn_vulc (store app, scope from table prefix; plugin id unverified)",
+      "kind": "store_app",
+      "area": "Security Operations",
+      "why": "Pairs with Vulnerability Response: it records test results for policies and benchmarks against CIs and groups results into remediation tasks. Useful once sn_vul exists, so the CI-to-findings pattern can be shown for both vulnerabilities and misconfigurations.",
+      "key_tables": [
+        "sn_vulc_result",
+        "sn_vulc_test",
+        "sn_vulc_policy",
+        "sn_vulc_policy_test",
+        "sn_vulc_result_group",
+        "sn_vulc_assignment_rule",
+        "sn_vulc_citation",
+        "sn_vulc_technology"
+      ],
+      "links_to": [
+        "cmdb_ci (result CI, unverified)",
+        "sys_user_group",
+        "change_request (sn_vulc_action_create_cr, unverified)",
+        "sn_vul_* tables (shared remediation framework)"
+      ],
+      "pdi": "Sold as a separate subscription and depends on Vulnerability Response. Store install on a PDI is probably possible after VR; unknown.",
+      "export_hint": "--prefix sn_vulc_",
+      "priority": "medium",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/security-management/configuration-compliance/install-and-configure-cc.html",
+        "https://www.servicenow.com/docs/r/security-management/configuration-compliance/installed-with-config-compliance.html"
+      ]
+    },
+    {
+      "name": "GRC: Policy and Compliance Management",
+      "id": "com.sn_compliance (store app)",
+      "kind": "store_app",
+      "area": "Governance, Risk and Compliance",
+      "why": "The base of the GRC suite and the usual first GRC app. Controls and policies attach to entities (GRC profiles, backed by the installed grc_profile_dep plugin), and entities map to CMDB classes, so it links to cmdb_ci, users and groups. The dependency plugin does not install the app: com.snc.grc_profile_dep gives only the profile and dependency foundation.",
+      "key_tables": [
+        "sn_compliance_policy (unverified)",
+        "sn_compliance_control",
+        "sn_compliance_policy_statement (unverified)",
+        "sn_compliance_control_objective (unverified)",
+        "sn_grc_profile (unverified)",
+        "sn_grc_item",
+        "sn_grc_content",
+        "sn_grc_document"
+      ],
+      "links_to": [
+        "cmdb_ci (via profile entities, unverified)",
+        "sys_user",
+        "sys_user_group",
+        "core_company",
+        "cmn_department",
+        "sys_attachment"
+      ],
+      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Docs: the Dependencies plugin activates automatically when the core app is activated. Content packs (UCF, DORA, AI regulation) are separate store apps.",
+      "export_hint": "--prefix sn_compliance_  (also --prefix sn_grc_)",
+      "priority": "high",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/t_ActivateGRCPandC.html",
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/download-grc-first-time.html",
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/activate-entitled-grc-app.html"
+      ]
+    },
+    {
+      "name": "GRC: Risk Management",
+      "id": "sn_risk (store app)",
+      "kind": "store_app",
+      "area": "Governance, Risk and Compliance",
+      "why": "Risk register on top of the same entity model. sn_risk_risk links to entities, controls, and issues, and to the org tables already curated. Install after Policy and Compliance so controls exist.",
+      "key_tables": [
+        "sn_risk_risk",
+        "sn_risk_definition",
+        "sn_risk_framework",
+        "sn_risk_response_task",
+        "sn_risk_mitigation_task",
+        "sn_risk_acceptance_task",
+        "sn_risk_avoidance_task",
+        "sn_risk_transfer_task",
+        "sn_risk_color_setting"
+      ],
+      "links_to": [
+        "sys_user",
+        "sys_user_group",
+        "cmn_department",
+        "cmdb_ci (via entities, unverified)",
+        "sn_compliance_control",
+        "task (response tasks, unverified parent)"
+      ],
+      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Advanced Risk (risk assessment) is a separate store app on top.",
+      "export_hint": "--prefix sn_risk_",
+      "priority": "high",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/t_ActivateGRCRisk.html",
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/r_TableInsWRisk.html"
+      ]
+    },
+    {
+      "name": "GRC: Third-party Risk Management (formerly Vendor Risk Management)",
+      "id": "Store app, scope unverified (tables use sn_vdr_risk_asmt_* and sn_tprm_*); needs the Vendor Risk Management Dependencies plugin first",
+      "kind": "store_app",
+      "area": "Governance, Risk and Compliance",
+      "why": "Assesses vendors. Engagements and assessments hang off core_company, which is already curated, so it adds a vendor-risk view of companies and their contracts. Unlike the other GRC apps, the dependency plugin must be activated manually before the app.",
+      "key_tables": [
+        "sn_vdr_risk_asmt_vendor_engagement",
+        "sn_vdr_risk_asmt_assessment",
+        "sn_vdr_risk_asmt_issue",
+        "sn_vdr_risk_asmt_vendor_risk_scoring",
+        "sn_tprm_dd_request",
+        "sn_vdr_risk_asmt_task",
+        "sn_smart_asmt_instance"
+      ],
+      "links_to": [
+        "core_company",
+        "sn_compliance_control",
+        "sn_risk_risk",
+        "sys_user",
+        "contract_sla (unverified link)"
+      ],
+      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Also installs the Explicit Roles plugin, which changes role behaviour on the instance. Do this knowingly.",
+      "export_hint": "--prefix sn_vdr_  (also --prefix sn_tprm_)",
+      "priority": "medium",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-data-model.html",
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/vrm-and-explicit-roles-plugin.html",
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/download-grc-first-time.html"
+      ]
+    },
+    {
+      "name": "GRC: Audit Management",
+      "id": "com.sn_audit (store app)",
+      "kind": "store_app",
+      "area": "Governance, Risk and Compliance",
+      "why": "Engagement-based internal audit tied to controls and risks. Smaller footprint than P&C and Risk; the third core GRC app that auto-activates its dependency plugin.",
+      "key_tables": [
+        "sn_audit_engagement (unverified)",
+        "sn_audit_task (unverified)"
+      ],
+      "links_to": [
+        "sn_compliance_control",
+        "sn_risk_risk",
+        "sys_user",
+        "sys_user_group"
+      ],
+      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Table names were not checked in the docs pages read.",
+      "export_hint": "--prefix sn_audit_",
+      "priority": "low",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/governance-risk-compliance/audit-management/t_ActivateGRCAudit.html"
+      ]
+    },
+    {
+      "name": "Hardware Asset Management Professional",
+      "id": "sn_hamp (store app)",
+      "kind": "store_app",
+      "area": "IT Asset Management",
+      "why": "Extends alm_asset and alm_hardware, which are already curated, with lifecycle, RMA, disposal and refresh workflows and a hardware model library. Very commonly deployed with the CMDB. Shares the sn_itam_common_* order and shipment tables.",
+      "key_tables": [
+        "sn_hamp_hw_product_model",
+        "sn_hamp_hw_manufacturer",
+        "sn_hamp_hw_product",
+        "sn_hamp_rma_request",
+        "sn_hamp_hardware_disposal",
+        "sn_hamp_asset_audit",
+        "sn_hamp_lifecycle_definition",
+        "sn_itam_common_asset_order",
+        "sn_itam_common_shipment"
+      ],
+      "links_to": [
+        "alm_asset",
+        "alm_hardware",
+        "cmdb_model",
+        "cmdb_ci_hardware",
+        "sys_user",
+        "cmn_location",
+        "cmn_cost_center",
+        "core_company"
+      ],
+      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). May also be offered through Product Hub; the docs list Otto for Setup (sn_ia) or Setup Hub (sn_ia_base) as optional entry points. Demo data is included.",
+      "export_hint": "--prefix sn_hamp_  (also --prefix sn_itam_common_)",
+      "priority": "high",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installing-ham-app.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/install-ham.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installed-with-ham.html"
+      ]
+    },
+    {
+      "name": "Enterprise Asset Management",
+      "id": "Store app, scope unverified",
+      "kind": "store_app",
+      "area": "IT Asset Management",
+      "why": "Applies the asset model to non-IT assets (facilities, healthcare, OT). Lower priority until HAM is in.",
+      "key_tables": [
+        "unverified, see the install pages"
+      ],
+      "links_to": [
+        "alm_asset",
+        "cmdb_model",
+        "cmn_location"
+      ],
+      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Scope not confirmed.",
+      "export_hint": "--catalog (find tables after install)",
+      "priority": "low",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/installing-eam.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/installed-with-eam.html"
+      ]
+    },
+    {
+      "name": "Cloud Discovery (Cloud Discovery Workspace)",
+      "id": "Part of Discovery (com.snc.discovery, already installed); workspace is an add-on, id unverified",
+      "kind": "plugin",
+      "area": "IT Operations Management",
+      "why": "Cloud accounts, datacenters, VMs and storage land in the cmdb_ci tree (cmdb_ci_vm_instance and the cloud_* classes), which is core to this reference. Much of it may already be in place through Discovery; the workspace adds an operator view.",
+      "key_tables": [
+        "cmdb_ci_cloud_service_account",
+        "cmdb_ci_cloud_org",
+        "cmdb_ci_cloud_database",
+        "cmdb_ci_cloud_load_balancer",
+        "cmdb_ci_vm_instance"
+      ],
+      "links_to": [
+        "cmdb_ci",
+        "cmdb_ci_vm_instance",
+        "cmdb_ci_lb"
+      ],
+      "pdi": "Likely installable. Needs real cloud credentials to produce data, so on a PDI it adds class definitions but no records.",
+      "export_hint": "--catalog (compare with the Discovery snapshot)",
+      "priority": "medium",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/install-cloud-ops-wrksp.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/cloud-discovery-reference.html"
+      ]
+    },
+    {
+      "name": "Cloud Provisioning and Governance",
+      "id": "Plugin id unverified",
+      "kind": "plugin",
+      "area": "IT Operations Management",
+      "why": "Provisions cloud resources from the catalog and governs them. It uses sc_cat_item and sc_req_item (already curated) and creates cloud CIs, so it links the catalog side to the CMDB. Used less than Discovery in many shops.",
+      "key_tables": [
+        "unverified (cmdb_ci_cloud_* classes and cloud catalog item tables)"
+      ],
+      "links_to": [
+        "sc_cat_item",
+        "sc_req_item",
+        "cmdb_ci",
+        "sys_user"
+      ],
+      "pdi": "Unknown. Needs cloud credentials to do anything useful.",
+      "export_hint": "--catalog",
+      "priority": "low",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/cloud-configuration-governance/cloud-management-v2-landing-page.html"
+      ]
+    },
+    {
+      "name": "Service Graph Connectors (Microsoft SCCM, Intune, AWS, Azure)",
+      "id": "Store apps per source, for example sn_aws_integ for AWS (others unverified); Intune tables use the sn_intune_integrat_ prefix",
+      "kind": "store_app",
+      "area": "CMDB / Integrations",
+      "why": "These write into the CMDB through the Identification and Reconciliation Engine, so they are the practical way to fill the cmdb_ci tree without Discovery probes. SCCM and Intune target cmdb_ci_computer, cmdb_ci_spkg, cmdb_ci_network_adapter and cmdb_ci_ip_address. AWS and Azure target the cloud classes. They mostly add import staging tables, not new CI classes, so the schema gain is small but the data is valuable.",
+      "key_tables": [
+        "sn_intune_integrat_computer",
+        "sn_intune_integrat_devices",
+        "sn_intune_integrat_software",
+        "cmdb_ci_computer",
+        "cmdb_ci_spkg",
+        "cmdb_ci_aws_datacenter"
+      ],
+      "links_to": [
+        "cmdb_ci_computer",
+        "cmdb_ci_spkg",
+        "cmdb_ci_network_adapter",
+        "cmdb_ci_ip_address",
+        "cmdb_ci_vm_instance",
+        "cmdb_software_instance"
+      ],
+      "pdi": "Probably installable from the store, but they need live endpoints (SCCM server, Intune tenant, cloud accounts) to load data. Unknown which are free.",
+      "export_hint": "--prefix sn_intune_integrat_  (SCCM, AWS and Azure staging prefixes unverified)",
+      "priority": "medium",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-graph-connectors/cmdb-sgc-available.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-graph-connectors/cmdb-integration-intune.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-graph-connectors/cmdb-sccm-classes.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/service-graph-connectors/cmdb-integration-aws-sg.html"
+      ]
+    },
+    {
+      "name": "CMDB Health, CMDB Data Manager and Data Certification (CMDB Workspace)",
+      "id": "Part of the CMDB / platform; CMDB Workspace scope sn_cmdb_ws",
+      "kind": "plugin",
+      "area": "CMDB / Data quality",
+      "why": "Quality rules for the CIs already curated: staleness, orphans, duplicates, completeness, retirement and attestation. Stores results per CI and class, so reference value is in explaining what the health columns mean.",
+      "key_tables": [
+        "sn_cmdb_ws_attestation_task_to_ci",
+        "cmdb_ci_end_of_life_ledger",
+        "cmdb_ci_state_management_task_to_ci",
+        "cmdb_health_* (unverified)"
+      ],
+      "links_to": [
+        "cmdb_ci",
+        "cmdb_rel_ci",
+        "sys_user",
+        "sys_user_group"
+      ],
+      "pdi": "Largely part of the base CMDB. CMDB Workspace may already be there; unknown.",
+      "export_hint": "--prefix sn_cmdb_ws_  (also --prefix cmdb_health_)",
+      "priority": "medium",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/overview-cmdb-health.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/components-cmdb-data-manager.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_DataCertification.html"
+      ]
+    },
+    {
+      "name": "Common Service Data Model (CSDM) plugin",
+      "id": "com.snc.cmdb.csdm.activation",
+      "kind": "plugin",
+      "area": "CMDB / Data model",
+      "why": "Aligns lifecycle fields and service classes with CSDM, which is the model behind cmdb_ci_service*, service_offering and cmdb_ci_business_app already curated. Cheap to add and directly relevant. The docs say to map existing lifecycle data before activating.",
+      "key_tables": [
+        "life cycle columns on cmdb_ci and alm_asset (unverified)"
+      ],
+      "links_to": [
+        "cmdb_ci_service",
+        "service_offering",
+        "cmdb_ci_business_app",
+        "alm_asset"
+      ],
+      "pdi": "Plugin; should be installable. Back up or map lifecycle data first on any real instance.",
+      "export_hint": "--catalog (diff columns on curated tables)",
+      "priority": "high",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-enable.html",
+        "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html"
+      ]
+    },
+    {
+      "name": "Customer Service Management",
+      "id": "com.sn_customerservice; bundled install com.sn_cs_sm (CSM with Service Management)",
+      "kind": "plugin",
+      "area": "Customer Workflow",
+      "why": "Case-based service for external customers. sn_customerservice_case extends task, and it adds customer_account and customer_contact next to sys_user and core_company, so it complements the internal ITSM tables. Very popular outside IT.",
+      "key_tables": [
+        "sn_customerservice_case",
+        "sn_customerservice_task",
+        "customer_account",
+        "customer_contact",
+        "csm_consumer",
+        "sn_customerservice_escalation",
+        "sn_customerservice_case_entitlement"
+      ],
+      "links_to": [
+        "task",
+        "sys_user",
+        "core_company",
+        "cmdb_ci (case CI, unverified)",
+        "incident",
+        "sys_attachment",
+        "task_sla"
+      ],
+      "pdi": "Subscription product, but the docs say the app includes demo data and pulls dependencies; PDI install is probably possible. Unknown for the full set.",
+      "export_hint": "--prefix sn_customerservice_  (also customer_account, customer_contact as extra tables)",
+      "priority": "medium",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/customer-service-management/install-csm-with-service-management.html",
+        "https://www.servicenow.com/docs/r/customer-service-management/r_TIWCustomerService.html",
+        "https://www.servicenow.com/docs/r/customer-service-management/customer-data-model.html"
+      ]
+    },
+    {
+      "name": "Field Service Management",
+      "id": "com.snc.work_management",
+      "kind": "plugin",
+      "area": "Customer Workflow",
+      "why": "Activates work orders and dependencies. The core tables (sm_order, sm_task) are already in the reference from an earlier pass; the plugin adds scheduling, questionnaires, time recording and mobile. Work orders link to CIs, locations and assets.",
+      "key_tables": [
+        "wm_order (unverified)",
+        "wm_task (unverified)",
+        "sm_order",
+        "sm_task"
+      ],
+      "links_to": [
+        "task",
+        "cmdb_ci",
+        "cmn_location",
+        "alm_asset",
+        "sys_user",
+        "sys_user_group"
+      ],
+      "pdi": "Separate subscription but a plugin, so a PDI install is likely. Related plugins (com.snc.dynamic_scheduling, com.snc.automatic_assignment, com.sn_fsm_mobile) come with it.",
+      "export_hint": "--prefix wm_  (and --prefix sm_)",
+      "priority": "low",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/field-service-management/t_ActivateFieldServiceManagement.html"
+      ]
+    },
+    {
+      "name": "Strategic Portfolio Management / PPM Standard",
+      "id": "com.snc.financial_planning_pmo (PPM Standard)",
+      "kind": "plugin",
+      "area": "Strategic Portfolio Management",
+      "why": "Project, demand, portfolio and cost plan tables. pm_project extends planned_task, which the reference already has, and demand links to cmdb_ci_business_app and cost centers. Larger than the others.",
+      "key_tables": [
+        "pm_project (unverified)",
+        "pm_project_task (unverified)",
+        "dmn_demand (unverified)",
+        "pm_portfolio (unverified)",
+        "fm_cost_plan (unverified)"
+      ],
+      "links_to": [
+        "planned_task",
+        "task",
+        "cmdb_ci_business_app",
+        "cmn_cost_center",
+        "cmn_department",
+        "sys_user"
+      ],
+      "pdi": "Plugin, should be installable on a PDI. Strategic Planning and Portfolio Planning are further store add-ons.",
+      "export_hint": "--prefix pm_  (and --prefix dmn_)",
+      "priority": "medium",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/it-business-management/ppm-collaboration/t_ActivateProjectPortfolioSuiteWithFinancials.html"
+      ]
+    },
+    {
+      "name": "HR Service Delivery",
+      "id": "sn_hr_core and sn_hr_service_delivery (ids unverified); AI-native install bundle sn_hr_ia",
+      "kind": "plugin",
+      "area": "Employee Workflow",
+      "why": "HR cases and profiles on top of sys_user and cmn_department. Very commonly deployed, but its data is sensitive and has little CMDB overlap, so value is mostly the people and org side.",
+      "key_tables": [
+        "sn_hr_core_case (unverified)",
+        "sn_hr_core_profile (unverified)",
+        "sn_hr_core_task (unverified)",
+        "sn_hr_core_service (unverified)"
+      ],
+      "links_to": [
+        "task",
+        "sys_user",
+        "cmn_department",
+        "cmn_location",
+        "sys_user_group"
+      ],
+      "pdi": "Likely installable on a PDI; the docs describe installing the whole foundation as one bundle. Table names here are unverified.",
+      "export_hint": "--prefix sn_hr_core_",
+      "priority": "low",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/install-native-ai-hrsd.html"
+      ]
+    },
+    {
+      "name": "ITOM AIOps and Health Log Analytics",
+      "id": "com.snc.pa.premium is a prerequisite for the HLA content; AIOps apps are installed through Setup Hub (ids unverified)",
+      "kind": "store_app",
+      "area": "IT Operations Management",
+      "why": "Builds on Event Management (installed): alerts, anomalies and log findings link to CIs and create incidents. Event Management is already there, so AIOps adds alert grouping and insight tables. Needs Performance Analytics.",
+      "key_tables": [
+        "em_alert (unverified)",
+        "em_event (unverified)",
+        "em_alert_group (unverified)"
+      ],
+      "links_to": [
+        "cmdb_ci",
+        "incident",
+        "cmdb_ci_service"
+      ],
+      "pdi": "Unknown. Needs the full Performance Analytics subscription for HLA, and data to show anything.",
+      "export_hint": "--catalog",
+      "priority": "low",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/install-aiops-plugins.html",
+        "https://www.servicenow.com/docs/r/it-operations-management/health-log-analytics/hla-install.html"
+      ]
+    },
+    {
+      "name": "Performance Analytics",
+      "id": "com.snc.pa.premium (premium; base com.snc.pa unverified)",
+      "kind": "plugin",
+      "area": "Platform",
+      "why": "Stores indicators and scores about incident, change and problem. It adds many pa_* tables but they hold metadata and time series, not entity data, so a data-oriented reference gains little. Needed as a prerequisite for some other apps.",
+      "key_tables": [
+        "pa_indicators",
+        "pa_scores",
+        "pa_dashboards (names unverified)"
+      ],
+      "links_to": [
+        "incident",
+        "problem",
+        "change_request",
+        "sys_user_group"
+      ],
+      "pdi": "A non-production instance may activate it without a subscription (stated by the HLA docs).",
+      "export_hint": "--prefix pa_",
+      "priority": "low",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/health-log-analytics/hla-install.html"
+      ]
+    }
+  ]
+}

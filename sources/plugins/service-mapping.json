@@ -1,0 +1,70 @@
+{
+  "slug": "service-mapping",
+  "title": "Service Mapping",
+  "install": {
+    "name": "Service Mapping",
+    "id": "com.snc.service-mapping",
+    "kind": "plugin",
+    "export": "instance-servicemapping",
+    "installed_with": [
+      "Event Management and Service Mapping Core"
+    ]
+  },
+  "labels": [
+    "Service Mapping",
+    "Event Management and Service Mapping Core"
+  ],
+  "summary": "Service Mapping discovers the CIs that make up an application service by starting from an entry point and following connections top-down, then stores the result as a service map. It builds on Discovery's patterns and CMDB classes. Service owners and operations teams use the maps for impact analysis and event correlation.",
+  "what_it_adds": [
+    "Tag-based services: cmdb_ci_service_by_tags and a service family reference for mapping by cloud tags.",
+    "sa_network_paths for network paths between hosts found during mapping.",
+    "service_process_task for data requests and review requests on application services.",
+    "A set of sa_* tables for candidates, entry points, discovery messages, counters and error handling (many sit outside this export's scope).",
+    "Roles such as service_mapping_admin, service_mapping_user and sm_app_owner, and scheduled jobs that keep service status current."
+  ],
+  "data": [
+    {
+      "table": "cmdb_ci_service_by_tags",
+      "holds": "An application service whose members are chosen by cloud tags.",
+      "written_by": "Tag-based mapping from a service family; users define families."
+    },
+    {
+      "table": "cmdb_ci_service_discovered",
+      "holds": "An application service discovered top-down.",
+      "written_by": "Service Mapping discovery."
+    },
+    {
+      "table": "sa_network_paths",
+      "holds": "A discovered network path between hosts.",
+      "written_by": "Service Mapping top-down discovery."
+    },
+    {
+      "table": "service_process_task",
+      "holds": "A data or review request on an application service.",
+      "written_by": "Users and the mapping workflow."
+    }
+  ],
+  "dependencies": [
+    "Discovery (com.snc.discovery) and the Discovery and Service Mapping Patterns app; Service Mapping triggers horizontal discovery on hosts behind the scenes."
+  ],
+  "license": "Separate ITOM subscription in production; available on a PDI at no charge.",
+  "pdi_notes": [
+    "Installed on a Brazil Patch 2 PDI after Discovery as com.snc.service-mapping; this install added only 3 tables and 9 columns in the exported scope, because most sa_* tables are outside the export's scope."
+  ],
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/service-mapping/components-installed-with-service-mapping.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/service-mapping/examples-tag-based-criteria-service-families.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_GetStartedWithDiscovery.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "The full set of tables installed with Service Mapping is listed in the product documentation; only these three show up here. Use a --prefix sa_ export to see the rest.",
+    "Application patterns serve both Discovery and Service Mapping; infrastructure patterns are Discovery only.",
+    "cmdb_ci_service_by_tags is curated in sources/tables, so it has no table note here."
+  ],
+  "table_notes": {
+    "sa_network_paths": "Network paths between hosts found by Service Mapping; filled during top-down discovery.",
+    "service_process_task": "Task for a data request or review request on an application service; created by users working service candidates."
+  },
+  "column_notes": {}
+}

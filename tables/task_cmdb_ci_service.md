@@ -29,9 +29,9 @@ sources:
 | `task` | Task | reference | `task` | instance | The task the service is impacted by. |
 | `cmdb_ci_service` | Configuration Item | reference | `cmdb_ci` | instance | The impacted service or CI. |
 | `manually_added` | Manually added | boolean |  | instance | True if a user added the row rather than impact calculation. |
-| `discovery` | TD Discovery | reference | `discovery_status` | instance, plugin: Discovery |  |
-| `discovery_last_updated` | TD Discovery Last Updated | glide_date_time |  | instance, plugin: Discovery |  |
-| `discovery_state` | TD Discovery State | string |  | instance, plugin: Discovery |  |
+| `discovery` | TD Discovery | reference | `discovery_status` | instance, plugin: [Discovery](../plugins/discovery.md) | Discovery run (status record) launched for this task's service CI. Set by the platform. |
+| `discovery_last_updated` | TD Discovery Last Updated | glide_date_time |  | instance, plugin: [Discovery](../plugins/discovery.md) | When the linked discovery last reported progress for the service CI. |
+| `discovery_state` | TD Discovery State | string |  | instance, plugin: [Discovery](../plugins/discovery.md) | State of the discovery for the service CI on the task. Updated by Discovery. |
 
 ## Inherited columns available on `task_cmdb_ci_service`
 

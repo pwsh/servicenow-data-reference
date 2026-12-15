@@ -22,9 +22,11 @@
       "type": "reference",
       "choice": false,
       "reference": "svc_by_tags_service_families",
-      "description": "",
+      "description": "The service family (tag-based mapping definition) that produced this tag-based service. Mapping criteria on the family decide which CIs the service contains.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/service-mapping/examples-tag-based-criteria-service-families.html"
+      ],
       "max_length": 32,
       "plugin": "Service Mapping"
     }

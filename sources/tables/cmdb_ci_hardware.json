@@ -159,9 +159,11 @@
       "type": "reference",
       "choice": false,
       "reference": "samp_processor_definition",
-      "description": "",
+      "description": "Normalized processor definition for the hardware, used by SAM for per-processor and per-core license metrics. Set by SAM normalization of discovered CPU data.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Professional Core"
     }

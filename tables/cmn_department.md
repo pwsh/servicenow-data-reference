@@ -37,6 +37,7 @@ sources:
 | `head_count` | Head count | integer |  | instance | Number of people (listed as text by the cross-check; integer assumed). |
 | `business_unit` | Business unit | reference | `business_unit` | instance |  |
 | `parent_hp1` | Parent HP1 | record_hierarchy_path |  | instance |  |
+| `code` | Code | string |  | instance, plugin: [Managed documents](../plugins/security-incident-response-dependencies.md) | Short organisation code for the department, for example a cost-centre or document-routing code, as free text. Added with the Managed documents plugin so documents can be filed or routed by department. Purpose inferred from the plugin name; no docs page names this column. Do not assume it is unique. |
 
 ## Inherited columns available on `cmn_department`
 

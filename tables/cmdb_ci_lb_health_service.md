@@ -15,7 +15,7 @@ sources:
 
 # Cloud Load Balancer Health Service [`cmdb_ci_lb_health_service`]
 
-> **Plugin table:** created by the **Discovery and Service Mapping Patterns** plugin; not on a base instance.
+> **Plugin table:** created by the **[Discovery and Service Mapping Patterns](../plugins/discovery.md)** plugin; not on a base instance.
 
 **TL;DR:** Health monitor/check used by pools of NSX and cloud load balancers.
 
@@ -36,7 +36,7 @@ sources:
 | `unhealthy_threshold` | Unhealthy threshold | integer |  | instance, inactive | Consecutive failures to mark unhealthy (GCP). |
 | `healthy_threshold` | Healthy threshold | integer |  | instance, inactive | Consecutive successes to mark healthy (GCP). |
 | `port` | Port | integer |  | instance, inactive | Health-check port (GCP). |
-| `object_id` | Object ID | string |  | instance, plugin: Discovery and Service Mapping Patterns | Platform-assigned unique id (cloud/NSX/Avi patterns). |
+| `object_id` | Object ID | string |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Platform-assigned unique id of the health monitor, written by the cloud, NSX or Avi load-balancer discovery patterns. Use it to match records back to the source system. |
 
 ## Inherited columns available on `cmdb_ci_lb_health_service`
 

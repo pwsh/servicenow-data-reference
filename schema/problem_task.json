@@ -1410,9 +1410,9 @@
    "doc_confidence": "crosscheck",
    "plugin": "Skills Management",
    "name_basis": "crosscheck",
-   "description": "Skills needed for skill-based routing.",
+   "description": "Skills (cmn_skill) needed to work this task. Skill-based routing and assignment rules compare them with the skills of candidate agents, so fill it with the minimum skill set, not nice-to-haves. Edited on the task form or set by routing rules and templates. Added by Skills Management; absent on instances without it.",
    "sources": [
-    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+    "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/skills-management.html"
    ]
   },
   {

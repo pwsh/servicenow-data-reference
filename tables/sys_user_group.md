@@ -41,6 +41,7 @@ sources:
 | `roles` | Roles | user_roles |  | instance | Denormalised list of role names; use sys_group_has_role for queries. |
 | `source` | Source | string |  | instance | Origin marker such as a directory sync. |
 | `parent_hp1` | Parent HP1 | record_hierarchy_path |  | instance |  |
+| `vendors` | Vendors | glide_list | `core_company` | instance, plugin: [Service Management Core](../plugins/security-incident-response-dependencies.md) | List of vendor companies (core_company) that this group works with or can hand work to. Used by Service Management applications so a dispatch or assignment group can route service orders and tasks to an outside vendor (compare the Assigned vendor column on sm_order and sm_task). Meaning inferred from those columns; the docs page was not found. Added by Service Management Core. |
 
 ## Inherited columns available on `sys_user_group`
 
@@ -67,6 +68,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `type` | `sys_user_group_type` | comma-separated sys_ids; split then join |
 | `cost_center` | `cmn_cost_center` | `cost_center.name` |
 | `default_assignee` | `sys_user` | `default_assignee.name` |
+| `vendors` | `core_company` | comma-separated sys_ids; split then join |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sys_user_group` or its parents)

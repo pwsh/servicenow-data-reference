@@ -938,6 +938,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sys_user_group",
+  "column": "vendors",
+  "to_table": "core_company",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "task",
   "column": "company",
   "to_table": "core_company",
@@ -1459,6 +1466,20 @@
   "from_table": "sys_dictionary",
   "column": "reference",
   "to_table": "sys_db_object",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_attachment",
+  "column": "encryption_context",
+  "to_table": "sys_encryption_context",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_user_role",
+  "column": "encryption_context",
+  "to_table": "sys_encryption_context",
   "type": "reference",
   "confidence": "instance"
  },

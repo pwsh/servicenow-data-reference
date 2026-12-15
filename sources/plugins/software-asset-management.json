@@ -1,0 +1,122 @@
+{
+  "slug": "software-asset-management",
+  "title": "Software Asset Management",
+  "install": {
+    "name": "Software Asset Management Professional",
+    "id": "com.sn_samp_master",
+    "kind": "plugin",
+    "export": "instance-discovery",
+    "installed_with": [
+      "Software Asset Management Foundation (com.snc.sams)",
+      "Software Asset Management (store app com.sn_itam_samp)",
+      "Asset Management Common"
+    ]
+  },
+  "labels": [
+    "Software Asset Management Foundation",
+    "Software Asset Management Professional Core",
+    "Software Asset Management Professional",
+    "Software Asset Management Core",
+    "Software Asset Management",
+    "Asset Management Common"
+  ],
+  "summary": "Software Asset Management compares the software discovery finds installed with the licenses you own and reports compliance, optimization and removal candidates. It adds software models, entitlements, license metrics, reconciliation results, lifecycles and reclamation. It is used by software asset managers and by the finance and procurement teams that act on license position.",
+  "what_it_adds": [
+    "Software models (cmdb_software_product_model) tie discovered installs to purchasable products, with condition columns, rank and suite/downgrade handling.",
+    "Entitlements on alm_license: metric, rights, term, cost, maintenance and upgrade/downgrade links.",
+    "Normalization of discovered publisher/product/version against a content library, and generation of software component models.",
+    "Reconciliation (weekly or on demand) producing license metric results and compliance positions.",
+    "Reclamation and end-of-life: reclamation rules, removal candidates, end-of-life requests and tasks.",
+    "Asset Management Common adds attestation and loaner-order structures and some inactive task columns on asset tasks.",
+    "Normalization of core_company is covered in the discovery plugin file."
+  ],
+  "data": [
+    {
+      "table": "alm_license",
+      "holds": "A software entitlement: rights purchased for a software model.",
+      "written_by": "Users (workspace or form), entitlement import, SAM jobs for upgrade/downgrade copies."
+    },
+    {
+      "table": "cmdb_software_product_model",
+      "holds": "A software model: the licensable product definition that installs are matched to.",
+      "written_by": "Users, guided setup, entitlement import, and automatic creation from discovery models (property controlled)."
+    },
+    {
+      "table": "cmdb_sam_sw_install",
+      "holds": "A discovered software installation on a device (referenced by cmdb_ci_appl.software_install).",
+      "written_by": "Discovery or SCCM integration, then normalized by SAM jobs."
+    },
+    {
+      "table": "samp_sw_reclamation_candidate",
+      "holds": "An install flagged as a removal candidate.",
+      "written_by": "Reclamation rules and reconciliation."
+    },
+    {
+      "table": "samp_asset_reclaim_task",
+      "holds": "Task to reclaim software from a user or device.",
+      "written_by": "Reclamation rules; users close the task."
+    },
+    {
+      "table": "samp_sw_eol_request",
+      "holds": "Request raised for software reaching end of life.",
+      "written_by": "SAM lifecycle processes and users."
+    },
+    {
+      "table": "samp_sw_eol_task",
+      "holds": "Task that works an end-of-life request.",
+      "written_by": "SAM lifecycle processes."
+    },
+    {
+      "table": "sn_itam_common_loaner_asset_order",
+      "holds": "Order for a loaner asset.",
+      "written_by": "Users in the asset workspace."
+    }
+  ],
+  "dependencies": [
+    "Software Asset Management Professional (com.sn_samp_master) and Software Asset Management Foundation (com.snc.sams) both activate the Software Asset Management store application (com.sn_itam_samp).",
+    "Needs software installation data from Discovery or an SCCM integration to be useful."
+  ],
+  "license": "Foundation and Professional are separate subscriptions in production; publisher packs and SaaS license management are paid add-ons. Free on a PDI.",
+  "pdi_notes": [
+    "The user reports Software Asset Management Professional is installed. Its items first appear in the instance-discovery export, so the install was taken to have happened around the time Discovery was installed; the exact order is not known.",
+    "Because the baseline predates sys_package, some SAM structure may have existed before; confirm with a --catalog export."
+  ],
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMOverview.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMDiscovery.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/sw-reclamation-rules.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/downgrade-rights.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-suites.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/consumption-rule-evaluation.html"
+  ],
+  "confidence": "inferred",
+  "notes": [
+    "Entitlement is alm_license (licensing rights); the software model is cmdb_software_product_model. Reconciliation compares installs matched to a model with entitlements linked to the same model.",
+    "Descriptions of curated SAM columns on alm_license and cmdb_software_product_model are in those table files. A few model columns (rank, inference number, unit of consumption) are described from their labels and general behaviour, not from a docs page naming them.",
+    "Only SAM tables in the exported scope are visible; the full application has many more samp_* and sam_* tables that need a --prefix export.",
+    "Several asset_task columns from Asset Management Common are inactive."
+  ],
+  "table_notes": {
+    "samp_asset_reclaim_task": "Task to reclaim software from a user or device; created from reclamation rules.",
+    "samp_sw_eol_request": "Request raised for software reaching end of life; created by SAM lifecycle processes.",
+    "samp_sw_eol_task": "Task that works an end-of-life request; created by SAM lifecycle processes.",
+    "samp_sw_reclamation_candidate": "Removal candidate: an install flagged for removal or reclamation; created by SAM reclamation or reconciliation.",
+    "sn_itam_common_loaner_asset_order": "Order for a loaner asset; created by users in the asset workspace.",
+    "success_activity": "Success activity task used by guided asset/success processes; created by the platform."
+  },
+  "column_notes": {
+    "alm_transfer_order_line_task.substate": "Numeric sub-state of the task; added by Asset Management Common but the column is inactive.",
+    "asset_task.asset_order": "Order record the task belongs to (document id; table is in asset_order_table); inactive.",
+    "asset_task.asset_order_table": "Table that asset_order points into; inactive.",
+    "asset_task.asset_orderline": "Order line record the task belongs to (document id); inactive.",
+    "asset_task.asset_orderline_table": "Table that asset_orderline points into; inactive.",
+    "asset_task.failure_code": "Reference to a failure service code describing why work failed; inactive.",
+    "asset_task.multi_asset": "True when one task covers several assets; inactive.",
+    "asset_task.resolution_code": "Reference to a service code describing how the task was resolved; inactive.",
+    "asset_task.substate": "Numeric sub-state of the task; inactive.",
+    "asset_task.task_source": "Choice for where the task originated; inactive."
+  }
+}

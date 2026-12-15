@@ -42,9 +42,9 @@ sources:
 | `rp_command_hash` | Running process command hash | string |  | instance |  |
 | `rp_key_parameters_hash` | Running process key parameters hash | string |  | instance |  |
 | `used_for` | Used for | string (choice) |  | instance |  |
-| `classifier` | Classifier | reference | `discovery_classy_proc` | instance, plugin: Discovery - IP Based |  |
-| `running_process` | Running process | reference | `cmdb_running_process` | instance, plugin: Discovery - IP Based |  |
-| `software_install` | Software Install | reference | `cmdb_sam_sw_install` | instance, plugin: Software Asset Management Core |  |
+| `classifier` | Classifier | reference | `discovery_classy_proc` | instance, plugin: [Discovery - IP Based](../plugins/discovery.md) | Discovery classification rule (process classifier) that matched the running process and so created this application CI. Set by Discovery. |
+| `running_process` | Running process | reference | `cmdb_running_process` | instance, plugin: [Discovery - IP Based](../plugins/discovery.md) | The running-process record Discovery saw on the host that led to this application CI. Set by Discovery; follow it to see the command line and process id. |
+| `software_install` | Software Install | reference | `cmdb_sam_sw_install` | instance, plugin: [Software Asset Management Core](../plugins/software-asset-management.md) | The software installation record (cmdb_sam_sw_install) this application CI corresponds to. Set by SAM, linking an application CI to its installed software. |
 
 ## Inherited columns available on `cmdb_ci_appl`
 

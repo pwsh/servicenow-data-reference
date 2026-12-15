@@ -214,9 +214,11 @@
       "type": "reference",
       "choice": false,
       "reference": "discovery_classy_proc",
-      "description": "",
+      "description": "Discovery classification rule (process classifier) that matched the running process and so created this application CI. Set by Discovery.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_GetStartedWithDiscovery.html"
+      ],
       "max_length": 32,
       "plugin": "Discovery - IP Based"
     },
@@ -226,9 +228,11 @@
       "type": "reference",
       "choice": false,
       "reference": "cmdb_running_process",
-      "description": "",
+      "description": "The running-process record Discovery saw on the host that led to this application CI. Set by Discovery; follow it to see the command line and process id.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_GetStartedWithDiscovery.html"
+      ],
       "max_length": 32,
       "plugin": "Discovery - IP Based"
     },
@@ -238,9 +242,11 @@
       "type": "reference",
       "choice": false,
       "reference": "cmdb_sam_sw_install",
-      "description": "",
+      "description": "The software installation record (cmdb_sam_sw_install) this application CI corresponds to. Set by SAM, linking an application CI to its installed software.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Core"
     }

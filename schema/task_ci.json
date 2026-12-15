@@ -144,7 +144,11 @@
    "choice": false,
    "defined_on": "task_ci",
    "confidence": "instance",
-   "plugin": "Discovery"
+   "plugin": "Discovery",
+   "description": "Discovery run (status record) that was launched for this task's CI, for example a verify-CI discovery started from a change or incident. Set by the platform.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+   ]
   },
   {
    "name": "discovery_last_updated",
@@ -154,7 +158,11 @@
    "choice": false,
    "defined_on": "task_ci",
    "confidence": "instance",
-   "plugin": "Discovery"
+   "plugin": "Discovery",
+   "description": "When the linked discovery last reported progress. Updated by Discovery.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+   ]
   },
   {
    "name": "discovery_manually_triggered",
@@ -164,7 +172,11 @@
    "choice": false,
    "defined_on": "task_ci",
    "confidence": "instance",
-   "plugin": "Discovery"
+   "plugin": "Discovery",
+   "description": "True when a person started the discovery from the task rather than an automated rule.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+   ]
   },
   {
    "name": "discovery_state",
@@ -174,7 +186,11 @@
    "choice": false,
    "defined_on": "task_ci",
    "confidence": "instance",
-   "plugin": "Discovery"
+   "plugin": "Discovery",
+   "description": "State of the discovery for this CI on the task (for example running or complete). Updated by Discovery.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+   ]
   },
   {
    "name": "sys_id",

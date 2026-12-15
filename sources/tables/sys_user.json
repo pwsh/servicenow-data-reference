@@ -1251,6 +1251,141 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 255
+    },
+    {
+      "name": "agent_status",
+      "label": "Work agent status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Live work status of a field or service agent: on shift, off shift, on break, on route, on site, work paused or off work. The agent or the work-order actions (start travel, start work, pause) move it, and dispatchers read it to see who can take the next task. Empty for ordinary desk users. Added by Service Management Core.",
+      "confidence": "instance",
+      "sources": [
+        "https://www.servicenow.com/docs/r/field-service-management/field-service-scheduling/set-agent-status-mobile-ui.html"
+      ],
+      "max_length": 40,
+      "plugin": "Service Management Core",
+      "choices": [
+        {
+          "value": "on_route",
+          "label": "On route"
+        },
+        {
+          "value": "on_site",
+          "label": "On site"
+        },
+        {
+          "value": "on_break",
+          "label": "On break"
+        },
+        {
+          "value": "off_work",
+          "label": "Off work"
+        },
+        {
+          "value": "work_paused",
+          "label": "Work paused"
+        },
+        {
+          "value": "on_shift",
+          "label": "On shift"
+        },
+        {
+          "value": "off_shift",
+          "label": "Off shift"
+        }
+      ]
+    },
+    {
+      "name": "geolocation_tracked",
+      "label": "Geolocation tracked",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Switch that says this user's position is recorded. When it is true, the client script on task forms (and the mobile app) writes the user's GPS coordinates to latitude and longitude. Set by an administrator or through the mobile location-tracking setup; leave it false for users who must not be tracked. Added by the Geolocation plugin (com.snc.geolocation).",
+      "confidence": "instance",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/r_InstalledWithGeolocation.html"
+      ],
+      "max_length": 40,
+      "plugin": "Geolocation"
+    },
+    {
+      "name": "last_position_update",
+      "label": "Last position update",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Timestamp of the most recent position write for this user. Compare it with the current time to judge whether latitude and longitude are still fresh before using them for routing or dispatch. Role and exact writer inferred: it is filled by the same tracking code that sets latitude and longitude. Added by the Geolocation plugin.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Geolocation"
+    },
+    {
+      "name": "latitude",
+      "label": "Latitude",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Last recorded latitude of the user in decimal degrees. Written by the Geolocation features when geolocation_tracked is true (task forms, mobile app); each change also adds a row to the geolocation history table. Empty when tracking is off. Added by the Geolocation plugin.",
+      "confidence": "instance",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/r_InstalledWithGeolocation.html"
+      ],
+      "max_length": 40,
+      "plugin": "Geolocation"
+    },
+    {
+      "name": "longitude",
+      "label": "Longitude",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Last recorded longitude of the user in decimal degrees. Written together with latitude by the Geolocation features while tracking is on, and mirrored into the geolocation history table. Empty when tracking is off. Added by the Geolocation plugin.",
+      "confidence": "instance",
+      "sources": [
+        "https://www.servicenow.com/docs/r/servicenow-platform/r_InstalledWithGeolocation.html"
+      ],
+      "max_length": 40,
+      "plugin": "Geolocation"
+    },
+    {
+      "name": "on_schedule",
+      "label": "On schedule",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the agent says their day is going against the plan: on time, ahead, or behind by under 30 minutes, 30 to 60 minutes, or over an hour. The agent sets it from the Profile page or the mobile Schedule Status screen, and the dispatcher sees it in Dispatcher Workspace. Use it as a hint for re-planning, not as a measured value. Added by Service Management Core.",
+      "confidence": "instance",
+      "sources": [
+        "https://www.servicenow.com/docs/r/field-service-management/field-service-scheduling/set-agent-status-desktop-ui.html",
+        "https://www.servicenow.com/docs/r/field-service-management/field-service-scheduling/set-agent-status-mobile-ui.html"
+      ],
+      "max_length": 40,
+      "plugin": "Service Management Core",
+      "choices": [
+        {
+          "value": "on_time",
+          "label": "On time"
+        },
+        {
+          "value": "behind_less30",
+          "label": "Behind schedule, less than 30 minutes"
+        },
+        {
+          "value": "behind_30to60",
+          "label": "Behind schedule, between 30 to 60 minutes"
+        },
+        {
+          "value": "behind_more60",
+          "label": "Behind schedule, more than an hour"
+        },
+        {
+          "value": "ahead",
+          "label": "Ahead of schedule"
+        }
+      ]
     }
   ]
 }

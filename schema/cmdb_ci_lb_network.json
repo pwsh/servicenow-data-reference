@@ -889,7 +889,11 @@
    "choice": false,
    "defined_on": "cmdb_ci_hardware",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Normalized processor definition for the hardware, used by SAM for per-processor and per-core license metrics. Set by SAM normalization of discovered CPU data.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+   ]
   },
   {
    "name": "name",

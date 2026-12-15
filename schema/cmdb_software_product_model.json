@@ -256,7 +256,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "When true, the SAM content service may update this software model's data (such as downgrade rights and lifecycle) automatically. Clear it to protect manual changes.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "apply_to_subscriptions",
@@ -266,7 +270,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "True when the model's rules also apply to subscription entitlements, not only perpetual licenses.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "auto_generate_client_access_for_allocations",
@@ -276,7 +284,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "When true, client-access records are created automatically alongside allocations (for example for client access licenses).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/allocation-management-sam.html"
+   ]
   },
   {
    "name": "blacklisted",
@@ -286,7 +298,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Marks software as restricted or prohibited. Installs of a restricted model are flagged for removal in compliance reporting.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "condition_name",
@@ -296,7 +312,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Text name of the install condition on this model (shown with the condition filter). Informational.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "consumption_summary",
@@ -307,7 +327,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Summary record of SaaS consumption for this model. Written by SaaS license management; not set by hand.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "created_source",
@@ -339,7 +363,11 @@
    ],
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "How the software model came to exist: system property, guided setup, entitlement import, suite generation, or downgrade rights. Useful for auditing automatic models.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "database_option",
@@ -350,7 +378,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Set of database options (for example Oracle options) that this model covers; used in Oracle licensing.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+   ]
   },
   {
    "name": "database_option_condition",
@@ -360,7 +392,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Condition on database options that must be true for an install to match this model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+   ]
   },
   {
    "name": "discovery_map",
@@ -371,7 +407,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "The entitlement definition (discovery map) that ties this model to normalized discovery data from the content library. Drives which discovered installs belong to the model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMDiscovery.html"
+   ]
   },
   {
    "name": "downgrade_rank",
@@ -381,7 +421,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Position of this version in the downgrade chain, so rights from a higher rank can cover lower ranks.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/downgrade-rights.html"
+   ]
   },
   {
    "name": "edition_operator",
@@ -409,7 +453,11 @@
    ],
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "How the edition is compared when matching installs: starts with, is, is anything, or is empty.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "inference_number",
@@ -419,7 +467,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Threshold number used when inferring license consumption (see inference option).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "inference_option",
@@ -439,7 +491,11 @@
    ],
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Whether the inference threshold is a plain number or a percentage.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "install_condition",
@@ -449,7 +505,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Filter on software installs: only installs matching the condition belong to this model. Lets one product be split into several models.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "install_count",
@@ -459,7 +519,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Number of software installs matched to this model. Maintained by SAM matching jobs.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "language",
@@ -470,7 +534,11 @@
    "choice": true,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Language the model is limited to, when the product is licensed by language.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "language_operator",
@@ -490,7 +558,11 @@
    ],
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "How language is compared when matching installs: is or is anything.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "license_all_installs_accessed_by_clients",
@@ -500,7 +572,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "When true, every install reachable by clients needs a license, as in client-access licensing.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/allocation-management-sam.html"
+   ]
   },
   {
    "name": "license_under_management",
@@ -510,7 +586,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "True when the model is under SAM license management, so reconciliation runs for it.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+   ]
   },
   {
    "name": "lifecycles_generated",
@@ -520,7 +600,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "True once product lifecycle records have been generated for the model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/calculated-lifecycles.html"
+   ]
   },
   {
    "name": "missing_downgrade_rights",
@@ -530,7 +614,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Flag raised when the model has no downgrade rights although the content library has some; used in health checks.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/downgrade-rights.html"
+   ]
   },
   {
    "name": "missing_entitlements",
@@ -540,7 +628,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Flag raised when installs exist but no entitlement covers the model. Written by reconciliation.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+   ]
   },
   {
    "name": "named_user_type",
@@ -551,7 +643,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Named-user class (for example full or limited user) the model represents, for products priced by user type.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+   ]
   },
   {
    "name": "platform",
@@ -579,7 +675,11 @@
    ],
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Platform the model applies to: anything, Windows, Mac or Unix.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "platform_operator",
@@ -599,7 +699,11 @@
    ],
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "How platform is compared when matching installs: is or is anything.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "product",
@@ -610,7 +714,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Software product definition in the content library that the model is based on.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "rank",
@@ -620,7 +728,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Order used when several models match one install; lower rank is tried first.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "subscription_condition",
@@ -630,7 +742,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Filter on subscription records that decides which subscriptions the model applies to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "sw_product_type",
@@ -666,7 +782,11 @@
    ],
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Classification of the product: licensable, not licensable, child, driver, patch or unknown. Only licensable products take part in reconciliation.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "unit_of_consumption",
@@ -676,7 +796,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Unit in which usage of the product is measured (for example users or devices) for SaaS consumption reporting.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "usage_summary",
@@ -687,7 +811,11 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Summary record of subscription usage for this model. Written by SaaS license management; not set by hand.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "version_operator",
@@ -715,7 +843,11 @@
    ],
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "How version is compared when matching installs: starts with, is, is anything or is empty.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+   ]
   },
   {
    "name": "work_notes",
@@ -725,7 +857,8 @@
    "choice": false,
    "defined_on": "cmdb_software_product_model",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Journal for internal notes about the model; not shown to end users."
   },
   {
    "name": "name",

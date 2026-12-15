@@ -32,7 +32,7 @@ sources:
 | `default_gateway` | Default Gateway | string |  | instance | Default gateway the computer routes through. |
 | `internet_facing` | Internet Facing | boolean |  | instance |  |
 | `most_frequent_user` | Most frequent logged in user | reference | `sys_user` | instance |  |
-| `processor_name` | Processor name | reference | `samp_processor_definition` | instance, plugin: Software Asset Management Professional Core |  |
+| `processor_name` | Processor name | reference | `samp_processor_definition` | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Normalized processor definition for the hardware, used by SAM for per-processor and per-core license metrics. Set by SAM normalization of discovered CPU data. |
 
 ## Inherited columns available on `cmdb_ci_hardware`
 

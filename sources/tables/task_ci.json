@@ -175,9 +175,11 @@
       "type": "reference",
       "choice": false,
       "reference": "discovery_status",
-      "description": "",
+      "description": "Discovery run (status record) that was launched for this task's CI, for example a verify-CI discovery started from a change or incident. Set by the platform.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+      ],
       "max_length": 32,
       "plugin": "Discovery"
     },
@@ -187,9 +189,11 @@
       "type": "glide_date_time",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "When the linked discovery last reported progress. Updated by Discovery.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+      ],
       "max_length": 40,
       "plugin": "Discovery"
     },
@@ -199,9 +203,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True when a person started the discovery from the task rather than an automated rule.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+      ],
       "max_length": 40,
       "plugin": "Discovery"
     },
@@ -211,9 +217,11 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "State of the discovery for this CI on the task (for example running or complete). Updated by Discovery.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+      ],
       "max_length": 400,
       "plugin": "Discovery"
     }

@@ -14,7 +14,7 @@ sources:
 
 # Tag-Based Application Service [`cmdb_ci_service_by_tags`]
 
-> **Plugin table:** created by the **Service Mapping** plugin; not on a base instance.
+> **Plugin table:** created by the **[Service Mapping](../plugins/service-mapping.md)** plugin; not on a base instance.
 
 **TL;DR:** Application service built from tags on cloud and container assets; membership has no connection mapping.
 
@@ -27,7 +27,7 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `service_family` | Service family | reference | `svc_by_tags_service_families` | instance, plugin: Service Mapping |  |
+| `service_family` | Service family | reference | `svc_by_tags_service_families` | instance, plugin: [Service Mapping](../plugins/service-mapping.md) | The service family (tag-based mapping definition) that produced this tag-based service. Mapping criteria on the family decide which CIs the service contains. |
 
 ## Inherited columns available on `cmdb_ci_service_by_tags`
 

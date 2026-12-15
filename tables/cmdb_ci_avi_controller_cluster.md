@@ -15,7 +15,7 @@ sources:
 
 # AVI Controller Cluster [`cmdb_ci_avi_controller_cluster`]
 
-> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
+> **Plugin table:** created by the **[CMDB CI Class Models](../plugins/discovery.md)** plugin; not on a base instance.
 
 **TL;DR:** Cluster of Avi controllers.
 

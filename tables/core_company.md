@@ -61,8 +61,8 @@ sources:
 | `theme` | Theme | reference | `sys_ui_theme` | instance |  |
 | `vendor_manager` | Vendor manager | glide_list | `sys_user` | instance |  |
 | `vendor_type` | Vendor type | glide_list | `vendor_type` | instance |  |
-| `canonical` | Normalized | boolean |  | instance, plugin: Normalization Data Services Client |  |
-| `hash` | Hash | string |  | instance, plugin: Normalization Data Services Client |  |
+| `canonical` | Normalized | boolean |  | instance, plugin: [Normalization Data Services Client](../plugins/discovery.md) | True when the company name was normalized against the Normalization Data Services library. Written by the normalization service; normalized companies can be shared as one canonical publisher/manufacturer. |
+| `hash` | Hash | string |  | instance, plugin: [Normalization Data Services Client](../plugins/discovery.md) | Hash of the company's normalized name, used by normalization to detect duplicates and changes. Set by the system; do not edit. |
 
 ## Inherited columns available on `core_company`
 
@@ -128,6 +128,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `problem_task` | `vendor` | `core_company` |
 | `sc_cat_item` | `vendor` | `core_company` |
 | `sys_user` | `company` | `core_company` |
+| `sys_user_group` | `vendors` | `core_company` |
 | `task` | `company` | `core_company` |
 
 ## Related tables and join paths

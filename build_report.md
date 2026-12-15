@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 137  Edges: 329
+Tables: 137  Edges: 332  Plugin files: 8
 
 ## Errors
 
@@ -68,6 +68,9 @@ Tables: 137  Edges: 329
 - kb_knowledge.summary: reference target kb_knowledge_summary not curated
 - kb_knowledge.taxonomy_topic: reference target topic not curated
 - kb_knowledge.version: reference target kb_version not curated
+- plugins: instance-discovery: 2 choice values are on columns no plugin file claims (the inventory has no package for choices)
+- plugins: instance-discovery: package '01681f828305d31021889730ceaad310' is not covered by any plugin file (1 tables/columns)
+- plugins: instance-discovery: package 'Event Management and Service Mapping Core' is not covered by any plugin file (3 tables/columns)
 - problem.prb_model: reference target prb_model not curated
 - problem_task.prb_task_model: reference target prb_task_model not curated
 - sc_cat_item.category: reference target sc_category not curated
@@ -88,6 +91,7 @@ Tables: 137  Edges: 329
 - sc_request.parent_interaction: reference target interaction not curated
 - sc_task.sc_catalog: reference target sc_catalog not curated
 - service_offering.contract: reference target ast_contract not curated
+- sys_attachment.encryption_context: reference target sys_encryption_context not curated
 - sys_db_object.number_ref: reference target sys_number not curated
 - sys_dictionary.dynamic_default_value: reference target sys_filter_option_dynamic not curated
 - sys_dictionary.dynamic_ref_qual: reference target sys_filter_option_dynamic not curated
@@ -100,6 +104,7 @@ Tables: 137  Edges: 329
 - sys_user.ldap_server: reference target ldap_server_config not curated
 - sys_user.schedule: reference target cmn_schedule not curated
 - sys_user_has_role.included_in_role_instance: reference target sys_user_role_contains not curated
+- sys_user_role.encryption_context: reference target sys_encryption_context not curated
 - sysapproval_approver.process_step: reference target process_step not curated
 - sysapproval_approver.state_binding: reference target state_binding not curated
 - task.contract: reference target ast_contract not curated
@@ -116,4 +121,4 @@ Tables: 137  Edges: 329
 - crosscheck: 1
 - documented: 12
 - inferred: 8
-- instance: 1444
+- instance: 1454

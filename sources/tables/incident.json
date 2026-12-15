@@ -278,10 +278,10 @@
       "type": "reference",
       "choice": false,
       "reference": "problem",
-      "description": "Problem this incident is linked to.",
+      "description": "The problem record this incident is linked to (Problem on the form), the main incident-to-problem link. Filled when an agent picks a problem on the incident, or when incidents are added through the problem's Incidents related list (verified on the instance: all added incidents got problem_id, none got parent). Use it, not parent, to find the incidents of a problem.",
       "confidence": "instance",
       "sources": [
-        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multiple-incidents-to-problem.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",
@@ -295,10 +295,10 @@
       "type": "reference",
       "choice": false,
       "reference": "change_request",
-      "description": "Change request raised to resolve the incident. Create Normal Change on the incident fills it (verified on the instance: INC0008111 -> CHG0030002).",
+      "description": "Change request raised to fix this incident (Change Request on the form). Create Normal Change on the incident fills it (verified: INC0008111 to CHG0030002). One change per incident; for the reverse direction read the change's own links.",
       "confidence": "instance",
       "sources": [
-        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",
@@ -312,10 +312,10 @@
       "type": "reference",
       "choice": false,
       "reference": "change_request",
-      "description": "Change request that caused the incident (form label Caused by Change). Verified on the instance: set to CHG0040018 on INC0000014.",
+      "description": "Change request that caused this incident (Caused by Change on the form). Entered by hand by the agent after root-cause work; no automation fills it (verified: set to CHG0040018 on INC0000014). Different from rfc, which is the change that fixes it.",
       "confidence": "instance",
       "sources": [
-        "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+        "https://www.servicenow.com/docs/r/it-service-management/incident-management/resolve-and-close-an-incident.html",
         "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
       ],
       "name_basis": "crosscheck",

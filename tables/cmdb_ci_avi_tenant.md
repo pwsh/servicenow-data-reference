@@ -14,7 +14,7 @@ sources:
 
 # AVI Tenant [`cmdb_ci_avi_tenant`]
 
-> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
+> **Plugin table:** created by the **[CMDB CI Class Models](../plugins/discovery.md)** plugin; not on a base instance.
 
 **TL;DR:** Tenant in an Avi controller cluster.
 
@@ -27,7 +27,7 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `object_id` | Object ID | string |  | instance, plugin: CMDB CI Class Models | Tenant id. |
+| `object_id` | Object ID | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identifier of the tenant in the Avi controller, written by the Avi discovery pattern. Use it to match against the Avi API. |
 | `tenant_url` | Tenant URL | url |  | documented, NOT on base instance | URL of the tenant. |
 
 ## Inherited columns available on `cmdb_ci_avi_tenant`

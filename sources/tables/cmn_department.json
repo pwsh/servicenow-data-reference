@@ -201,6 +201,18 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 255
+    },
+    {
+      "name": "code",
+      "label": "Code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short organisation code for the department, for example a cost-centre or document-routing code, as free text. Added with the Managed documents plugin so documents can be filed or routed by department. Purpose inferred from the plugin name; no docs page names this column. Do not assume it is unique.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Managed documents"
     }
   ]
 }

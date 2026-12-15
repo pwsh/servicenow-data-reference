@@ -47,40 +47,40 @@ sources:
 | `title` | Title | string |  | instance |  |
 | `track` | Track | boolean |  | instance |  |
 | `version` | Version | string |  | instance |  |
-| `allow_content_updates` | Allow automated content update | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `apply_to_subscriptions` | Apply to subscriptions | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `auto_generate_client_access_for_allocations` | Auto-generate client access for allocations | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `blacklisted` | Restricted software | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `condition_name` | Condition name | string |  | instance, plugin: Software Asset Management Foundation |  |
-| `consumption_summary` | Consumption summary | reference | `sam_saas_consumption_summary` | instance, plugin: Software Asset Management Professional Core |  |
-| `created_source` | Created source | string (choice) |  | instance, plugin: Software Asset Management Professional Core |  |
-| `database_option` | Database option | reference | `samp_oracle_option_set` | instance, plugin: Software Asset Management Foundation |  |
-| `database_option_condition` | Database option condition | conditions |  | instance, plugin: Software Asset Management Foundation |  |
-| `discovery_map` | Discovery map | reference | `samp_sw_entitlement_definition` | instance, plugin: Software Asset Management Professional Core |  |
-| `downgrade_rank` | Downgrade rank | integer |  | instance, plugin: Software Asset Management Foundation |  |
-| `edition_operator` | Edition condition | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `inference_number` | Inference number | integer |  | instance, plugin: Software Asset Management Foundation |  |
-| `inference_option` | Inference option | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `install_condition` | Software install condition | conditions |  | instance, plugin: Software Asset Management Foundation |  |
-| `install_count` | Install count | integer |  | instance, plugin: Software Asset Management Professional Core |  |
-| `language` | Language | reference (choice) | `samp_language` | instance, plugin: Software Asset Management Foundation |  |
-| `language_operator` | Language condition | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `license_all_installs_accessed_by_clients` | License all installs | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `license_under_management` | License under management | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `lifecycles_generated` | Lifecycles generated | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `missing_downgrade_rights` | Missing downgrade rights | boolean |  | instance, plugin: Software Asset Management Foundation |  |
-| `missing_entitlements` | Missing entitlements | boolean |  | instance, plugin: Software Asset Management Foundation |  |
-| `named_user_type` | Named user type | reference | `samp_named_user_type` | instance, plugin: Software Asset Management Foundation |  |
-| `platform` | Platform | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `platform_operator` | Platform condition | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `product` | Product | reference | `samp_sw_product` | instance, plugin: Software Asset Management Foundation |  |
-| `rank` | Rank | integer |  | instance, plugin: Software Asset Management Foundation |  |
-| `subscription_condition` | Subscription condition | conditions |  | instance, plugin: Software Asset Management Foundation |  |
-| `sw_product_type` | Product type | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `unit_of_consumption` | Unit of consumption | string |  | instance, plugin: Software Asset Management Foundation |  |
-| `usage_summary` | Usage summary | reference | `samp_subscription_usage_summary` | instance, plugin: Software Asset Management Professional Core |  |
-| `version_operator` | Version condition | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `work_notes` | Work notes | journal_input |  | instance, plugin: Software Asset Management Foundation |  |
+| `allow_content_updates` | Allow automated content update | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | When true, the SAM content service may update this software model's data (such as downgrade rights and lifecycle) automatically. Clear it to protect manual changes. |
+| `apply_to_subscriptions` | Apply to subscriptions | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | True when the model's rules also apply to subscription entitlements, not only perpetual licenses. |
+| `auto_generate_client_access_for_allocations` | Auto-generate client access for allocations | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | When true, client-access records are created automatically alongside allocations (for example for client access licenses). |
+| `blacklisted` | Restricted software | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Marks software as restricted or prohibited. Installs of a restricted model are flagged for removal in compliance reporting. |
+| `condition_name` | Condition name | string |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Text name of the install condition on this model (shown with the condition filter). Informational. |
+| `consumption_summary` | Consumption summary | reference | `sam_saas_consumption_summary` | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Summary record of SaaS consumption for this model. Written by SaaS license management; not set by hand. |
+| `created_source` | Created source | string (choice) |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | How the software model came to exist: system property, guided setup, entitlement import, suite generation, or downgrade rights. Useful for auditing automatic models. |
+| `database_option` | Database option | reference | `samp_oracle_option_set` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Set of database options (for example Oracle options) that this model covers; used in Oracle licensing. |
+| `database_option_condition` | Database option condition | conditions |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Condition on database options that must be true for an install to match this model. |
+| `discovery_map` | Discovery map | reference | `samp_sw_entitlement_definition` | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | The entitlement definition (discovery map) that ties this model to normalized discovery data from the content library. Drives which discovered installs belong to the model. |
+| `downgrade_rank` | Downgrade rank | integer |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Position of this version in the downgrade chain, so rights from a higher rank can cover lower ranks. |
+| `edition_operator` | Edition condition | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | How the edition is compared when matching installs: starts with, is, is anything, or is empty. |
+| `inference_number` | Inference number | integer |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Threshold number used when inferring license consumption (see inference option). |
+| `inference_option` | Inference option | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Whether the inference threshold is a plain number or a percentage. |
+| `install_condition` | Software install condition | conditions |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Filter on software installs: only installs matching the condition belong to this model. Lets one product be split into several models. |
+| `install_count` | Install count | integer |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Number of software installs matched to this model. Maintained by SAM matching jobs. |
+| `language` | Language | reference (choice) | `samp_language` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Language the model is limited to, when the product is licensed by language. |
+| `language_operator` | Language condition | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | How language is compared when matching installs: is or is anything. |
+| `license_all_installs_accessed_by_clients` | License all installs | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | When true, every install reachable by clients needs a license, as in client-access licensing. |
+| `license_under_management` | License under management | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | True when the model is under SAM license management, so reconciliation runs for it. |
+| `lifecycles_generated` | Lifecycles generated | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | True once product lifecycle records have been generated for the model. |
+| `missing_downgrade_rights` | Missing downgrade rights | boolean |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Flag raised when the model has no downgrade rights although the content library has some; used in health checks. |
+| `missing_entitlements` | Missing entitlements | boolean |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Flag raised when installs exist but no entitlement covers the model. Written by reconciliation. |
+| `named_user_type` | Named user type | reference | `samp_named_user_type` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Named-user class (for example full or limited user) the model represents, for products priced by user type. |
+| `platform` | Platform | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Platform the model applies to: anything, Windows, Mac or Unix. |
+| `platform_operator` | Platform condition | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | How platform is compared when matching installs: is or is anything. |
+| `product` | Product | reference | `samp_sw_product` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Software product definition in the content library that the model is based on. |
+| `rank` | Rank | integer |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Order used when several models match one install; lower rank is tried first. |
+| `subscription_condition` | Subscription condition | conditions |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Filter on subscription records that decides which subscriptions the model applies to. |
+| `sw_product_type` | Product type | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Classification of the product: licensable, not licensable, child, driver, patch or unknown. Only licensable products take part in reconciliation. |
+| `unit_of_consumption` | Unit of consumption | string |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Unit in which usage of the product is measured (for example users or devices) for SaaS consumption reporting. |
+| `usage_summary` | Usage summary | reference | `samp_subscription_usage_summary` | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Summary record of subscription usage for this model. Written by SaaS license management; not set by hand. |
+| `version_operator` | Version condition | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | How version is compared when matching installs: starts with, is, is anything or is empty. |
+| `work_notes` | Work notes | journal_input |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Journal for internal notes about the model; not shown to end users. |
 
 ## Inherited columns available on `cmdb_software_product_model`
 

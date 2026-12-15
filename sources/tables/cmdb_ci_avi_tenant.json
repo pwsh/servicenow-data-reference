@@ -22,7 +22,7 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "Tenant id.",
+      "description": "Identifier of the tenant in the Avi controller, written by the Avi discovery pattern. Use it to match against the Avi API.",
       "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"

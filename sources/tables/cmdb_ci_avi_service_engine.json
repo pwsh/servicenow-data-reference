@@ -39,7 +39,7 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "Unique id.",
+      "description": "Identifier the Avi controller assigns to this service engine (its unique id in the Avi API). Written by the Avi load balancer discovery.",
       "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"

@@ -92,7 +92,7 @@ sources:
 | `contract` | Contract | reference | `ast_contract` | instance | Contract linked to the incident. |
 | `task_effective_number` | Effective number | string |  | instance | Effective number used in universal request handling. |
 | `universal_request` | Universal Request | reference | `task` | instance | Universal request the incident belongs to. |
-| `skills` | Skills | glide_list | `cmn_skill` | instance, plugin: Skills Management | Skills needed for skill-based routing. |
+| `skills` | Skills | glide_list | `cmn_skill` | instance, plugin: [Skills Management](../plugins/itsm-applications.md) | Skills (cmn_skill) needed to work this task. Skill-based routing and assignment rules compare them with the skills of candidate agents, so fill it with the minimum skill set, not nice-to-haves. Edited on the task form or set by routing rules and templates. Added by Skills Management; absent on instances without it. |
 
 ## Inherited columns available on `task`
 

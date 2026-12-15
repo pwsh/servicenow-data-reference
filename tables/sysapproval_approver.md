@@ -65,14 +65,16 @@ These come from parent classes (or are platform system fields) and can be querie
 
 Filter on the value; the label is translated (see concepts/localization-notes.md).
 
-| Value | Label |
-|---|---|
-| `not requested` | Not Yet Requested |
-| `requested` | Requested |
-| `approved` | Approved |
-| `rejected` | Rejected |
-| `cancelled` | Cancelled |
-| `not_required` | No Longer Required |
+| Value | Label | Added by |
+|---|---|---|
+| `not requested` | Not Yet Requested | base |
+| `requested` | Requested | base |
+| `approved` | Approved | base |
+| `rejected` | Rejected | base |
+| `cancelled` | Cancelled | base |
+| `not_required` | No Longer Required | base |
+| `more_info_required` | More Information Required | [Security Incident Response Dependencies](../plugins/security-incident-response-dependencies.md) |
+| `duplicate` | Duplicate | [Security Incident Response Dependencies](../plugins/security-incident-response-dependencies.md) |
 
 ### Choice values for `sysapproval_approver.approval_source`
 

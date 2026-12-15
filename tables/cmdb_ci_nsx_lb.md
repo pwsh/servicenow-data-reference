@@ -15,7 +15,7 @@ sources:
 
 # NSX Load Balancer [`cmdb_ci_nsx_lb`]
 
-> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
+> **Plugin table:** created by the **[CMDB CI Class Models](../plugins/discovery.md)** plugin; not on a base instance.
 
 **TL;DR:** VMware NSX load balancer (edge); added by the CMDB CI Class Models app.
 

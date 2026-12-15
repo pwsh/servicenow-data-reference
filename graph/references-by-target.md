@@ -361,6 +361,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `problem_task` | `vendor` | reference | 0 |
 | `sc_cat_item` | `vendor` | reference | 1 |
 | `sys_user` | `company` | reference | 0 |
+| `sys_user_group` | `vendors` | glide_list | 0 |
 | `task` | `company` | reference | 10 |
 
 ## → `discovery_classy_proc` (display field `?`)
@@ -701,6 +702,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sys_db_object` | `super_class` | reference | 0 |
 | `sys_dictionary` | `reference` | reference | 0 |
+
+## → `sys_encryption_context` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sys_attachment` | `encryption_context` | reference | 0 |
+| `sys_user_role` | `encryption_context` | reference | 0 |
 
 ## → `sys_filter_option_dynamic` (display field `?`)
 

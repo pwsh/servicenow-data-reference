@@ -171,14 +171,14 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | Value | Label | Added by |
 |---|---|---|
-| `1` | Open | SOW ITSM Advanced Applications |
+| `1` | Open | [SOW ITSM Advanced Applications](../plugins/itsm-applications.md) |
 | `101` | New | base |
 | `102` | Assess | base |
-| `3` | Pending Change | SOW ITSM Advanced Applications |
+| `3` | Pending Change | [SOW ITSM Advanced Applications](../plugins/itsm-applications.md) |
 | `103` | Root Cause Analysis | base |
-| `2` | Known Error | SOW ITSM Advanced Applications |
+| `2` | Known Error | [SOW ITSM Advanced Applications](../plugins/itsm-applications.md) |
 | `104` | Fix in Progress | base |
-| `4` | Closed/Resolved | SOW ITSM Advanced Applications |
+| `4` | Closed/Resolved | [SOW ITSM Advanced Applications](../plugins/itsm-applications.md) |
 | `106` | Resolved | base |
 | `107` | Closed | base |
 

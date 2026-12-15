@@ -216,6 +216,21 @@
 - [sc_cat_item](tables/sc_cat_item.md) — Catalog Item: Definition of something orderable in the Service Catalog. Ordering one creates a requested item (sc_req_item) under a re
 - [sc_cat_item_guide](tables/sc_cat_item_guide.md) — Order guide: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 
+## Plugins
+
+Tables and columns that exist only where a plugin is installed. Start with plugins/README.md.
+
+- [plugins/README.md](plugins/README.md) — Plugin index, inventory caveats, recommended plugins
+- [plugins/discovery.md](plugins/discovery.md) — Discovery
+- [plugins/discovery-tables.md](plugins/discovery-tables.md) — Discovery: columns of the new tables
+- [plugins/software-asset-management.md](plugins/software-asset-management.md) — Software Asset Management
+- [plugins/service-mapping.md](plugins/service-mapping.md) — Service Mapping
+- [plugins/event-management.md](plugins/event-management.md) — Event Management
+- [plugins/itsm-applications.md](plugins/itsm-applications.md) — SOW ITSM Advanced Applications
+- [plugins/vulnerability-response-dependencies.md](plugins/vulnerability-response-dependencies.md) — Vulnerability Response Dependencies
+- [plugins/grc-profile-dependencies.md](plugins/grc-profile-dependencies.md) — GRC: GRC Profile Dependencies
+- [plugins/security-incident-response-dependencies.md](plugins/security-incident-response-dependencies.md) — Security Incident Response Dependencies
+
 ## Queries
 
 - [queries/01-ci-ownership-and-cost-center.md](queries/01-ci-ownership-and-cost-center.md)

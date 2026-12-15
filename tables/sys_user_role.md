@@ -36,6 +36,7 @@ sources:
 | `federated_id` | Federated Role ID | string |  | instance |  |
 | `scoped_admin` | Application Administrator | boolean |  | instance |  |
 | `suffix` | Suffix | string |  | instance |  |
+| `encryption_context` | Encryption context | reference | `sys_encryption_context` | instance, plugin: [Column Level Encryption](../plugins/security-incident-response-dependencies.md) | Encryption context (sys_encryption_context) this role is tied to. A role listed on a context grants its holders access to data encrypted under that context; empty on roles that do not unlock any encrypted data. Set by an administrator when configuring Column Level Encryption. |
 
 ## Inherited columns available on `sys_user_role`
 
@@ -63,6 +64,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | Column | → Table | Display with |
 |---|---|---|
 | `assignable_by` | `sys_user_role` | `assignable_by.name` |
+| `encryption_context` | `sys_encryption_context` | `encryption_context.?` |
 | `sys_package` | `sys_package` | `sys_package.?` |
 | `sys_scope` | `sys_scope` | `sys_scope.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |

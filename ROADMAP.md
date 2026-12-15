@@ -78,3 +78,10 @@
 - Catalog variables: `sc_item_option`, `sc_item_option_mtom`, `item_option_new`. These let search cover the answers on request forms.
 - Descriptions for the ~600 columns added from the instance (they have names, types and labels only).
 - Next release: a new branch from `brazil`. Set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-fetch, and diff.
+
+### Plugin pages and security/GRC dependency pass
+- Installed Vulnerability Response Dependencies (`com.snc.vul_dep`), GRC: GRC Profile Dependencies (`com.snc.grc_profile_dep`) and Security Incident Response Dependencies (`com.snc.si_dep`); exported to `sources/instance-vr`, `-grc`, `-sir` and merged the GRC and SIR exports.
+- The dependency plugins install prerequisites, not the VR, GRC or SIR applications. VR added nothing in scope. GRC added `planned_task` (the catalog shows `grc_profile_dep` requires `com.snc.planned_task_v2`). SIR added `sm_order`, `sm_task`, two product-model tables and plugin columns on `sys_user`, `sys_user_group`, `cmn_department`, `sys_attachment` and `sys_user_role`.
+- `export_instance.py` gained `--catalog` (instance-wide tables, packages, plugins, store apps; raw files git-ignored) and `--prefix` (whole table families). `tools/plugin_inventory.py` records what each install added (`sources/plugins/inventory.json`).
+- New `plugins/` pages, one per install, generated from `sources/plugins/<slug>.json` ([format](tools/PLUGIN_FORMAT.md)): purpose, dependencies, tables and columns added, what the data means and who writes it. Plugin-tagged curated columns now have descriptions. `plugins/README.md` lists recommended plugins to add next.
+- Follow-ups: install the real applications (VR `sn_vul`, SIR `sn_si`, GRC `sn_grc`/`sn_compliance`/`sn_risk`) and export them with `--prefix`; finish the catalog's store-app part to explain how Service Management Core and Geolocation arrived with the SIR install; many Discovery class and column notes are inferred from labels.

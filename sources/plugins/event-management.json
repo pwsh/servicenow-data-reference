@@ -1,0 +1,102 @@
+{
+  "slug": "event-management",
+  "title": "Event Management",
+  "install": {
+    "name": "Event Management",
+    "id": "com.glideapp.itom.snac",
+    "kind": "plugin",
+    "export": "instance-itsm",
+    "installed_with": [
+      "Alert Management Content (com.em-alert-mgmt-content)",
+      "ITOM Licensing (com.snc.itom.license)",
+      "Mid Web Server (com.snc.sa.mid.webserver)",
+      "Service Analytics (com.snc.sa.analytics)",
+      "Event Management and Service Mapping Core (com.snc.service-watch)",
+      "Tag Based Alert Clustering Engine (sn_em_tbac)",
+      "Alert Rules Management (sn_em_arm)"
+    ]
+  },
+  "labels": [
+    "Event Management"
+  ],
+  "summary": "ITOM AIOps application that turns monitoring events into alerts, groups them and maps their impact onto CIs and application services. Only five of its tables fall inside this reference's export scope: three that extend task or CI service classes, plus alert-based and manual service types. Use it to link alerts to the CMDB and to measure service health as SLAs.",
+  "what_it_adds": [
+    "SLAs on service or CI health: em_ci_severity_task (Event Management SLA) extends task, so a normal SLA definition can start and stop on a severity value.",
+    "em_sla_configuration chooses which CIs become available for those SLAs through a table and a filter.",
+    "em_remediation_task links an alert (em_alert) to a workflow to run as a remediation.",
+    "Two service classes under cmdb_ci_service_auto: Alert Query (cmdb_ci_alert_group) and Manual Service (cmdb_ci_service_manual).",
+    "The rest of the Event Management data model (em_event, em_alert and so on) was outside the export scope; export with a prefix such as em_ to see it."
+  ],
+  "data": [
+    {
+      "table": "em_ci_severity_task",
+      "holds": "One row per CI or application service whose max alert severity is tracked for an SLA.",
+      "written_by": "The system: created when an application service is created or its max severity changes; for CIs, after an SLA configuration makes them available. Scheduled jobs keep it current."
+    },
+    {
+      "table": "em_sla_configuration",
+      "holds": "A rule that makes the CIs of one table matching a filter available for SLAs.",
+      "written_by": "Event Management administrators in the application."
+    },
+    {
+      "table": "em_remediation_task",
+      "holds": "A request to run a remediation workflow for one alert.",
+      "written_by": "Operators through the alert's Quick Response action, or automation."
+    },
+    {
+      "table": "cmdb_ci_alert_group",
+      "holds": "An alert query service: a service defined by a table and a filter condition (inferred).",
+      "written_by": "Administrators or the alert grouping feature (inferred)."
+    },
+    {
+      "table": "cmdb_ci_service_manual",
+      "holds": "A manually built service (inferred).",
+      "written_by": "Administrators."
+    }
+  ],
+  "dependencies": [
+    "Plugins and apps the docs list as installed with Event Management (com.glideapp.itom.snac): Alert Management Content, ITOM Licensing, Mid Web Server, Service Analytics, Event Management and Service Mapping Core, Tag Based Alert Clustering Engine, Alert Rules Management."
+  ],
+  "license": "Event Management is an ITOM AIOps product and needs a subscription in production. Available on a PDI for development.",
+  "pdi_notes": [
+    "The user installed Event Management on the PDI before the ITSM applications install. Its five tables appear as new only in the instance-itsm export because the earlier exports did not include them. They are not from SOW ITSM Advanced Applications."
+  ],
+  "table_notes": {
+    "cmdb_ci_alert_group": "Alert Query, extends cmdb_ci_service_auto. A service whose members are CIs picked by a table and a filter condition (inferred from its columns; the docs page for it was not found).",
+    "cmdb_ci_service_manual": "Manual Service, extends cmdb_ci_service_auto. A service whose CIs are chosen by hand rather than discovered or queried (inferred from the label).",
+    "em_ci_severity_task": "Event Management SLA, extends task. Tracks the max alert severity of a CI or application service so a normal SLA definition can start and stop on it. Filled by the system.",
+    "em_remediation_task": "Remediation task, extends task. Records a remediation workflow to run for one alert.",
+    "em_sla_configuration": "SLA Configuration, extends cmdb_ci_service. Says which CIs of a table, by filter, become available for Event Management SLAs."
+  },
+  "column_notes": {
+    "cmdb_ci_alert_group.filter": "Condition (encoded query) that selects the CIs this alert query service covers, evaluated against the table named in the Table column.",
+    "cmdb_ci_alert_group.hash": "Fingerprint of the filter, kept so the system can tell whether the saved condition changed since the last evaluation. Written by the application, not edited by hand (inferred).",
+    "cmdb_ci_alert_group.table": "Name of the table the filter runs against, for example a CI class such as cmdb_ci_server.",
+    "cmdb_ci_service_manual.view_map": "List of map actions offered on the form to open the service map of a manually built service. Display-only (inferred from the type glide_action_list).",
+    "em_ci_severity_task.ci": "The CI or business service whose severity this SLA task follows. Filled by the system when the row is created, never by a user.",
+    "em_ci_severity_task.new_severity": "The newest severity the CI or service has just moved to (0 Clear, 1 Critical, 2 Major, 3 Minor, 4 Warning, 5 OK). SLA start and stop conditions can read it (inferred: the docs only say the table tracks severity).",
+    "em_ci_severity_task.severity": "The severity currently recorded for the CI or service (0 Clear, 1 Critical, 2 Major, 3 Minor, 4 Warning, 5 OK). Alert impact calculation updates it, and SLA definitions use it to start and stop the clock.",
+    "em_ci_severity_task.type": "Kind of record being tracked: ci for a configuration item, business_service for an application or business service.",
+    "em_remediation_task.alert": "The Event Management alert (em_alert) this remediation task was raised for.",
+    "em_remediation_task.remediation_workflow": "The workflow (wf_workflow) to run against the alert. Chosen from the remediations an administrator has set up.",
+    "em_remediation_task.run_remediation": "When true the chosen remediation workflow is started for the alert. Set from the alert's Quick Response action (inferred from how the Run Remediation action works).",
+    "em_sla_configuration.filter": "Condition that picks which CIs of the chosen Table become available for SLAs. Matching CIs get Event Management SLA rows.",
+    "em_sla_configuration.hash": "Fingerprint of the filter, used to notice changes (inferred). Written by the application.",
+    "em_sla_configuration.table": "CI table the filter is evaluated on.",
+    "em_sla_configuration.update_in_process": "True while a job is still refreshing the matching CIs for this configuration (inferred). Do not edit.",
+    "em_sla_configuration.view_result": "Action list on the form that opens the CIs the filter currently matches (inferred from the type glide_action_list)."
+  },
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/event-management/c_EM.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/event-management/c_EMSLAsForBSAndCIs.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/plugin-app-itom-health.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/event-management/operator-run-remdiation.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Severity values on em_ci_severity_task: 0 Clear, 1 Critical, 2 Major, 3 Minor, 4 Warning, 5 OK. The type column holds ci or business_service.",
+    "Not installed here or outside scope: em_event, em_alert, em_alert_correlation_rule and the other core tables; check them with an export using --prefix em_.",
+    "Duplicate CIs are not added twice to em_ci_severity_task, even when more than one SLA configuration filter matches them.",
+    "The cmdb_ci_alert_group and cmdb_ci_service_manual descriptions are inferred from class names and columns."
+  ]
+}

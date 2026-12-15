@@ -76,6 +76,16 @@
         {
           "value": "not_required",
           "label": "No Longer Required"
+        },
+        {
+          "value": "more_info_required",
+          "label": "More Information Required",
+          "plugin": "Security Incident Response Dependencies"
+        },
+        {
+          "value": "duplicate",
+          "label": "Duplicate",
+          "plugin": "Security Incident Response Dependencies"
         }
       ],
       "reference": null,

@@ -25,6 +25,12 @@ Usage:
   python -I tools/export_instance.py                    # export to sources/instance/
   python -I tools/export_instance.py --languages en,de --subclasses --counts
   python -I tools/export_instance.py --extra-tables sys_history_set,sys_history_line,sc_item_option
+  python -I tools/export_instance.py --prefix sn_si_,sn_vul_ --out sources/instance-sir   # whole plugin table families
+  python -I tools/export_instance.py --catalog --out sources/instance-sir   # instance-wide inventory only
+
+--catalog writes an inventory of the WHOLE instance, not just curated tables: every table
+(catalog_tables.json), package (catalog_packages.json), plugin (catalog_plugins.json, from v_plugin)
+and store app (catalog_store_apps.json). Diff two catalogs to see everything a plugin install added.
 
 Output goes to sources/instance/ (the instance URL and user are NOT written to disk).
 Then run tools/compare_instance.py to see how the curated reference differs.
@@ -59,6 +65,12 @@ DOC_FIELDS = ["name", "element", "language", "label", "plural", "hint", "sys_id"
 CHOICE_FIELDS = ["name", "element", "language", "value", "label", "sequence", "inactive", "dependent_value", "sys_id"]
 OBJ_FIELDS = ["name", "label", "super_class", "is_extendable", "number_ref", "sys_package", "sys_scope", "sys_id"]
 REL_FIELDS = ["name", "parent_descriptor", "child_descriptor", "sys_id"]
+# --catalog: fields that do not exist on a release are simply left out by the Table API
+PKG_FIELDS = ["name", "source", "version", "active", "license_category", "license_model", "sys_class_name", "sys_id"]
+PLUGIN_FIELDS = ["id", "name", "description", "active", "version", "provider", "requires", "dependencies",
+                 "scope", "state", "sys_id"]
+APP_FIELDS = ["name", "scope", "version", "short_description", "active", "dependencies", "vendor", "sys_id"]
+MAX_ROWS = 200000    # safety stop for remote/scripted tables that ignore sysparm_offset
 # Always useful even if not curated: the metadata tables themselves and common link/history tables.
 DEFAULT_EXTRA = ["sys_db_object", "sys_dictionary", "sys_documentation", "sys_choice", "cmdb_rel_type",
                  "sys_history_set", "sys_history_line", "sc_item_option", "sc_item_option_mtom", "item_option_new",
@@ -123,7 +135,12 @@ class Client:
             total = data.get("_total", total)
             if not batch or self.dry:
                 break
+            if rows and len(rows) >= len(batch) and batch == rows[-len(batch):]:
+                break        # remote/scripted table ignored the offset and repeated the page
             rows.extend(batch)
+            if len(rows) >= MAX_ROWS:
+                print(f"  WARNING {table}: stopped at {MAX_ROWS} rows", file=sys.stderr)
+                break
             offset += PAGE
             time.sleep(DELAY_S)
         seen, unique = set(), []
@@ -221,11 +238,46 @@ def find_references(args) -> None:
                   f"{r.get('sys_package__display') or ''}")
 
 
+def catalog(args) -> None:
+    """Instance-wide inventory: all tables, packages, plugins and store apps (metadata only)."""
+    c = make_client(args.dry_run)
+    parts = {
+        "catalog_tables.json": ("sys_db_object", "", OBJ_FIELDS),
+        "catalog_packages.json": ("sys_package", "", PKG_FIELDS),
+        "catalog_plugins.json": ("v_plugin", "", PLUGIN_FIELDS),
+        "catalog_store_apps.json": ("sys_store_app", "", APP_FIELDS),
+    }
+    out = Path(args.out)
+    for fname, (table, query, fields) in parts.items():
+        try:
+            rows = [flat(r) for r in c.table(table, query, fields)]
+        except (PermissionError, RuntimeError) as e:
+            print(f"  skipped {table}: {e}", file=sys.stderr)
+            continue
+        if args.dry_run:
+            continue
+        if table == "sys_db_object":     # add the parent's table name (super_class display is the label)
+            by_id = {r["sys_id"]: r["name"] for r in rows}
+            for r in rows:
+                r["super_class_name"] = by_id.get(r.get("super_class") or "")
+        out.mkdir(parents=True, exist_ok=True)
+        key = lambda r: (str(r.get("name") or r.get("id") or ""), str(r.get("sys_id") or ""))
+        (out / fname).write_text(json.dumps(sorted(rows, key=key), indent=1, ensure_ascii=False, sort_keys=True),
+                                 encoding="utf-8")
+        print(f"  {table}: {len(rows)} rows -> {out / fname}")
+    if args.dry_run:
+        print(f"dry run: {c.requests} requests shown, nothing written")
+
+
 def export(args) -> None:
     c = make_client(args.dry_run)
     wanted = set(curated_tables()) | set(DEFAULT_EXTRA)
     if args.extra_tables:
         wanted |= {t.strip() for t in args.extra_tables.split(",") if t.strip()}
+    for pre in [p.strip() for p in args.prefix.split(",") if p.strip()]:
+        found = [flat(r)["name"] for r in c.table("sys_db_object", f"nameSTARTSWITH{pre}", ["name", "sys_id"])]
+        print(f"  prefix {pre}: {len(found)} tables")
+        wanted |= set(found)
     langs = [l.strip() for l in args.languages.split(",") if l.strip()]
     print(f"{len(wanted)} starting tables; languages {langs}")
 
@@ -316,7 +368,12 @@ def export(args) -> None:
 
 def run(args) -> None:
     try:
-        find_references(args) if args.references_to else export(args)
+        if args.references_to:
+            find_references(args)
+        elif args.catalog:
+            catalog(args)
+        else:
+            export(args)
     except PermissionError as e:
         sys.exit(str(e))
 
@@ -330,6 +387,10 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="print the requests, call nothing, write nothing")
     ap.add_argument("--references-to", default="", help="only list every column on the instance that "
                     "references these comma-separated tables (e.g. problem,change_request); skips the export")
+    ap.add_argument("--prefix", default="", help="comma-separated table-name prefixes; every table starting "
+                    "with one is added to the export (e.g. sn_si_,sn_vul_,sn_grc_)")
+    ap.add_argument("--catalog", action="store_true", help="only write the instance-wide inventory of tables, "
+                    "packages, plugins and store apps; skips the export")
     ap.add_argument("--out", default=str(OUT), help="output folder (default sources/instance); use a separate "
                     "folder per plugin set, e.g. sources/instance-discovery")
     run(ap.parse_args())

@@ -297,9 +297,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "When true, the SAM content service may update this software model's data (such as downgrade rights and lifecycle) automatically. Clear it to protect manual changes.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -309,9 +311,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True when the model's rules also apply to subscription entitlements, not only perpetual licenses.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -321,9 +325,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "When true, client-access records are created automatically alongside allocations (for example for client access licenses).",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/allocation-management-sam.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -333,9 +339,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Marks software as restricted or prohibited. Installs of a restricted model are flagged for removal in compliance reporting.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -345,9 +353,11 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Text name of the install condition on this model (shown with the condition filter). Informational.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation"
     },
@@ -357,9 +367,11 @@
       "type": "reference",
       "choice": false,
       "reference": "sam_saas_consumption_summary",
-      "description": "",
+      "description": "Summary record of SaaS consumption for this model. Written by SaaS license management; not set by hand.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -369,9 +381,11 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How the software model came to exist: system property, guided setup, entitlement import, suite generation, or downgrade rights. Useful for auditing automatic models.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core",
       "choices": [
@@ -403,9 +417,11 @@
       "type": "reference",
       "choice": false,
       "reference": "samp_oracle_option_set",
-      "description": "",
+      "description": "Set of database options (for example Oracle options) that this model covers; used in Oracle licensing.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Foundation"
     },
@@ -415,9 +431,11 @@
       "type": "conditions",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Condition on database options that must be true for an install to match this model.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+      ],
       "max_length": 1000,
       "plugin": "Software Asset Management Foundation"
     },
@@ -427,9 +445,11 @@
       "type": "reference",
       "choice": false,
       "reference": "samp_sw_entitlement_definition",
-      "description": "",
+      "description": "The entitlement definition (discovery map) that ties this model to normalized discovery data from the content library. Drives which discovered installs belong to the model.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMDiscovery.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -439,9 +459,11 @@
       "type": "integer",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Position of this version in the downgrade chain, so rights from a higher rank can cover lower ranks.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/downgrade-rights.html"
+      ],
       "max_length": 4,
       "plugin": "Software Asset Management Foundation"
     },
@@ -451,9 +473,11 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How the edition is compared when matching installs: starts with, is, is anything, or is empty.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation",
       "choices": [
@@ -481,9 +505,11 @@
       "type": "integer",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Threshold number used when inferring license consumption (see inference option).",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation"
     },
@@ -493,9 +519,11 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Whether the inference threshold is a plain number or a percentage.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation",
       "choices": [
@@ -515,9 +543,11 @@
       "type": "conditions",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Filter on software installs: only installs matching the condition belong to this model. Lets one product be split into several models.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 1000,
       "plugin": "Software Asset Management Foundation"
     },
@@ -527,9 +557,11 @@
       "type": "integer",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Number of software installs matched to this model. Maintained by SAM matching jobs.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -539,9 +571,11 @@
       "type": "reference",
       "choice": true,
       "reference": "samp_language",
-      "description": "",
+      "description": "Language the model is limited to, when the product is licensed by language.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Foundation"
     },
@@ -551,9 +585,11 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How language is compared when matching installs: is or is anything.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation",
       "choices": [
@@ -573,9 +609,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "When true, every install reachable by clients needs a license, as in client-access licensing.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/allocation-management-sam.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -585,9 +623,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True when the model is under SAM license management, so reconciliation runs for it.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -597,9 +637,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True once product lifecycle records have been generated for the model.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/calculated-lifecycles.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -609,9 +651,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Flag raised when the model has no downgrade rights although the content library has some; used in health checks.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/downgrade-rights.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation"
     },
@@ -621,9 +665,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Flag raised when installs exist but no entitlement covers the model. Written by reconciliation.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation"
     },
@@ -633,9 +679,11 @@
       "type": "reference",
       "choice": false,
       "reference": "samp_named_user_type",
-      "description": "",
+      "description": "Named-user class (for example full or limited user) the model represents, for products priced by user type.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Foundation"
     },
@@ -645,9 +693,11 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Platform the model applies to: anything, Windows, Mac or Unix.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation",
       "choices": [
@@ -675,9 +725,11 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How platform is compared when matching installs: is or is anything.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation",
       "choices": [
@@ -697,9 +749,11 @@
       "type": "reference",
       "choice": false,
       "reference": "samp_sw_product",
-      "description": "",
+      "description": "Software product definition in the content library that the model is based on.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Foundation"
     },
@@ -709,9 +763,11 @@
       "type": "integer",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Order used when several models match one install; lower rank is tried first.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 4,
       "plugin": "Software Asset Management Foundation"
     },
@@ -721,9 +777,11 @@
       "type": "conditions",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Filter on subscription records that decides which subscriptions the model applies to.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 1000,
       "plugin": "Software Asset Management Foundation"
     },
@@ -733,9 +791,11 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Classification of the product: licensable, not licensable, child, driver, patch or unknown. Only licensable products take part in reconciliation.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation",
       "choices": [
@@ -771,9 +831,11 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Unit in which usage of the product is measured (for example users or devices) for SaaS consumption reporting.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation"
     },
@@ -783,9 +845,11 @@
       "type": "reference",
       "choice": false,
       "reference": "samp_subscription_usage_summary",
-      "description": "",
+      "description": "Summary record of subscription usage for this model. Written by SaaS license management; not set by hand.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+      ],
       "max_length": 32,
       "plugin": "Software Asset Management Professional Core"
     },
@@ -795,9 +859,11 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How version is compared when matching installs: starts with, is, is anything or is empty.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/swmodel-swinstall-rel.html"
+      ],
       "max_length": 40,
       "plugin": "Software Asset Management Foundation",
       "choices": [
@@ -825,7 +891,7 @@
       "type": "journal_input",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Journal for internal notes about the model; not shown to end users.",
       "confidence": "instance",
       "sources": [],
       "max_length": 4000,

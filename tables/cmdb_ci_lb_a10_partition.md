@@ -14,7 +14,7 @@ sources:
 
 # A10 Load Balancer Partition [`cmdb_ci_lb_a10_partition`]
 
-> **Plugin table:** created by the **CMDB CI Class Models** plugin; not on a base instance.
+> **Plugin table:** created by the **[CMDB CI Class Models](../plugins/discovery.md)** plugin; not on a base instance.
 
 **TL;DR:** Partition of an A10 device.
 

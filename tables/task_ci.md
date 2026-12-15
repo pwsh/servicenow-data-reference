@@ -37,10 +37,10 @@ sources:
 | `applied_date` | Applied date | glide_date_time |  | instance |  |
 | `manual_proposed_change` | Manual proposed change | boolean |  | instance |  |
 | `xml` | XML | string |  | instance |  |
-| `discovery` | Discovery | reference | `discovery_status` | instance, plugin: Discovery |  |
-| `discovery_last_updated` | Discovery Last Updated | glide_date_time |  | instance, plugin: Discovery |  |
-| `discovery_manually_triggered` | Discovery Manually Triggered | boolean |  | instance, plugin: Discovery |  |
-| `discovery_state` | Discovery State | string |  | instance, plugin: Discovery |  |
+| `discovery` | Discovery | reference | `discovery_status` | instance, plugin: [Discovery](../plugins/discovery.md) | Discovery run (status record) that was launched for this task's CI, for example a verify-CI discovery started from a change or incident. Set by the platform. |
+| `discovery_last_updated` | Discovery Last Updated | glide_date_time |  | instance, plugin: [Discovery](../plugins/discovery.md) | When the linked discovery last reported progress. Updated by Discovery. |
+| `discovery_manually_triggered` | Discovery Manually Triggered | boolean |  | instance, plugin: [Discovery](../plugins/discovery.md) | True when a person started the discovery from the task rather than an automated rule. |
+| `discovery_state` | Discovery State | string |  | instance, plugin: [Discovery](../plugins/discovery.md) | State of the discovery for this CI on the task (for example running or complete). Updated by Discovery. |
 
 ## Inherited columns available on `task_ci`
 

@@ -18,7 +18,8 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 2. **Find the columns.** `tables/<table>.md` lists the table's own columns, then inherited ones. [schema/](schema/) has the same information as JSON, with `defined_on` for each column.
 3. **Resolve references.** A reference column holds a `sys_id`. Its target table's **display field** gives the label (for example `owned_by` → `sys_user.name`). Each table page lists its outgoing references and what to display them with. To find every column that points at a given table (for example everything that references `cmn_cost_center`), use [graph/references-by-target.md](graph/references-by-target.md).
 4. **Write the query.** Start from the examples in [queries/](queries/). Each is given three ways: REST Table API (`sysparm_display_value`), database view (`sys_db_view`), and warehouse SQL (ANSI, sys_id joins).
-5. **Check concepts** when unsure about field types, display values, inheritance, relationships or query syntax: [concepts/](concepts/).
+5. **Check plugins** when a table or column is tagged `plugin: X`: [plugins/](plugins/README.md) has one page per plugin install. Each page says what the plugin is for, which tables and columns it added, what the data means and who writes it. Plugin structure exists only where that plugin is installed.
+6. **Check concepts** when unsure about field types, display values, inheritance, relationships or query syntax: [concepts/](concepts/).
 
 ## Question → where to look
 
@@ -109,6 +110,15 @@ The ITSM applications pass used the same pattern:
 ```bash
 python -I tools/merge_instance.py --instance-dir sources/instance-itsm --base-dir sources/instance-base --plugin-label "SOW ITSM Advanced Applications"
 ```
+
+The export only reads curated tables, their ancestors and subclasses. A plugin's own tables (for example `sn_si_*`) need `--prefix`. `--catalog` writes an instance-wide inventory of tables, packages, plugins and store apps (metadata only), so two catalogs can be diffed to see everything an install added:
+
+```bash
+python -I tools/export_instance.py --catalog --out sources/instance-sir
+python -I tools/export_instance.py --languages en,de --subclasses --counts --prefix sn_si_ --out sources/instance-sir-app
+```
+
+`tools/plugin_inventory.py` compares the per-install exports in order and writes `sources/plugins/inventory.json` (what each install added). Plugin descriptions live in `sources/plugins/<slug>.json` ([format](tools/PLUGIN_FORMAT.md)); `tools/build.py` renders them to `plugins/`.
 
 For a new release, branch off, set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-run the fetch, and diff `sources/raw/`.
 

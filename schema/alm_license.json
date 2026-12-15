@@ -76,7 +76,11 @@
    "choice": true,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Contract program the license was bought under (for example a volume licensing programme). Pick it when entering the entitlement; it distinguishes how rights are counted for some publishers.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "allocations_available",
@@ -86,7 +90,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Count of rights not yet assigned to a device or user. Recalculated by SAM; read it to see headroom, do not edit it by hand.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/allocation-management-sam.html"
+   ]
   },
   {
    "name": "data_source",
@@ -106,7 +114,11 @@
    ],
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "How the entitlement record was created: manually by a person or by a custom import/integration. Use it to filter out imported data.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "end_date",
@@ -116,7 +128,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Last day the license term is valid. Used with the start date for term and subscription licenses; reconciliation ignores expired terms.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "license_duration",
@@ -140,7 +156,11 @@
    ],
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Length of the license term, as a number of years (choice). Combine with the start date to derive the end date for fixed-term licenses.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "license_metric",
@@ -151,7 +171,11 @@
    "choice": true,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "The counting rule for this entitlement (per device, per user, per core, per processor and so on). Reconciliation uses it to decide how many rights each install consumes.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+   ]
   },
   {
    "name": "license_metric_result",
@@ -162,7 +186,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Link to the latest reconciliation result for this entitlement's metric: how many licenses were required versus owned. Written by reconciliation.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+   ]
   },
   {
    "name": "license_yearly_cost",
@@ -172,7 +200,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Annual cost of the license. Used in compliance and true-up cost reporting; maintained by the user or import.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+   ]
   },
   {
    "name": "maintenance",
@@ -182,7 +214,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "True when a support or maintenance contract is currently active for this license. Filter on it to find licenses whose maintenance has lapsed.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "maintenance_expiration_date",
@@ -192,7 +228,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Date the maintenance or support coverage ends. Drives renewal reminders and maintenance reports.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "metric_group",
@@ -203,7 +243,11 @@
    "choice": true,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Group of metrics (usually per publisher) that the chosen license metric belongs to. The available license metrics depend on this group.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMLicenseMetrics.html"
+   ]
   },
   {
    "name": "number_of_packs",
@@ -213,7 +257,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "How many license packs were bought. Purchased rights are normally packs multiplied by rights per pack.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "product_type",
@@ -269,7 +317,11 @@
    ],
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Kind of license purchased: full, subscription, upgrade, maintenance, software assurance and similar. Determines how SAM treats the rights (for example, upgrades and step-ups rely on a base license).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "publisher_part_number",
@@ -280,7 +332,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Publisher part number (SKU) of the purchased product. On entitlement import it is matched against the content library to find or create the software model.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "purchased_rights",
@@ -290,7 +346,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Total rights granted by the purchase (installs, users, cores or similar, according to the metric). Reconciliation compares installs against this number.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+   ]
   },
   {
    "name": "reservation_number",
@@ -300,7 +360,8 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Publisher reference for a reserved or pre-purchased entitlement; free text kept for audits."
   },
   {
    "name": "reserve_entitlement",
@@ -310,7 +371,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "When true, the entitlement is held back for specific needs and not used for automatic allocation.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/allocation-management-sam.html"
+   ]
   },
   {
    "name": "rights_per_license_pack",
@@ -320,7 +385,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "Number of rights one pack delivers. Multiplied by the number of packs to get purchased rights.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "software_model",
@@ -331,7 +400,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "The software model this entitlement licenses. This is the main link between what you own and what discovery found installed.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "source_entitlement",
@@ -342,7 +415,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "The entitlement this one was derived from, for example the base license that an upgrade, downgrade or step-up builds on.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/downgrade-rights.html"
+   ]
   },
   {
    "name": "specific_version_updated",
@@ -352,7 +429,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Professional Core"
+   "plugin": "Software Asset Management Professional Core",
+   "description": "True when the entitlement was moved to a specific product version, typically by the downgrade/upgrade job.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/downgrade-rights.html"
+   ]
   },
   {
    "name": "start_date",
@@ -362,7 +443,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "First day the license term is valid; set with the end date for term and subscription licenses.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "subscription_period",
@@ -390,7 +475,11 @@
    ],
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Billing cadence of a subscription (monthly, quarterly, annually, or the whole term). Used to compute the cost of subscription consumption.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-models-and-entitlements.html"
+   ]
   },
   {
    "name": "unit_cost",
@@ -400,7 +489,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Price paid per license unit. Combined with rights to estimate spend and true-up cost.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+   ]
   },
   {
    "name": "unlimited_license",
@@ -410,7 +503,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "True for enterprise-wide or unlimited rights. Reconciliation then treats the product as always licensed.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMReconciliation.html"
+   ]
   },
   {
    "name": "unrestricted_consumption",
@@ -420,7 +517,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "True when any install may use the entitlement regardless of consumption rules (company, department, country and so on).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/consumption-rule-evaluation.html"
+   ]
   },
   {
    "name": "upgrade_entitlement",
@@ -431,7 +532,11 @@
    "choice": false,
    "defined_on": "alm_license",
    "confidence": "instance",
-   "plugin": "Software Asset Management Foundation"
+   "plugin": "Software Asset Management Foundation",
+   "description": "Link to the record describing the upgraded entitlement chain that this license participates in. Maintained by SAM jobs.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/downgrade-rights.html"
+   ]
   },
   {
    "name": "asset_tag",

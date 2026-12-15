@@ -150,11 +150,12 @@
    "doc_confidence": "documented",
    "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
-   "description": "Platform-assigned unique id (cloud/NSX/Avi patterns).",
+   "description": "Platform-assigned unique id of the health monitor, written by the cloud, NSX or Avi load-balancer discovery patterns. Use it to match records back to the source system.",
    "sources": [
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-service-pattern.html",
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html",
-    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html"
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/c_MappingPatternsCustomization.html"
    ]
   },
   {

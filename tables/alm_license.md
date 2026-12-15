@@ -29,33 +29,33 @@ sources:
 | `license_key` | License Key | string |  | instance |  |
 | `merged_into` | Merged into | reference | `alm_license` | instance |  |
 | `rights` | Active rights | integer |  | instance |  |
-| `agreement_type` | Agreement type | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `allocations_available` | Allocations available | integer |  | instance, plugin: Software Asset Management Foundation |  |
-| `data_source` | Data source | string (choice) |  | instance, plugin: Software Asset Management Professional Core |  |
-| `end_date` | End date | glide_date |  | instance, plugin: Software Asset Management Foundation |  |
-| `license_duration` | License duration | string (choice) |  | instance, plugin: Software Asset Management Professional Core |  |
-| `license_metric` | License metric | reference (choice) | `samp_sw_license_metric` | instance, plugin: Software Asset Management Foundation |  |
-| `license_metric_result` | License metric result | reference | `samp_license_metric_result` | instance, plugin: Software Asset Management Foundation |  |
-| `license_yearly_cost` | Yearly cost | currency |  | instance, plugin: Software Asset Management Foundation |  |
-| `maintenance` | Active maintenance | boolean |  | instance, plugin: Software Asset Management Foundation |  |
-| `maintenance_expiration_date` | Maintenance expiration date | glide_date |  | instance, plugin: Software Asset Management Professional Core |  |
-| `metric_group` | Metric group | reference (choice) | `samp_sw_metric_group` | instance, plugin: Software Asset Management Foundation |  |
-| `number_of_packs` | Number of packs | integer |  | instance, plugin: Software Asset Management Professional Core |  |
-| `product_type` | License type | string (choice) |  | instance, plugin: Software Asset Management Professional Core |  |
-| `publisher_part_number` | Publisher part number | reference | `samp_sw_product_definition` | instance, plugin: Software Asset Management Foundation |  |
-| `purchased_rights` | Purchased rights | integer |  | instance, plugin: Software Asset Management Foundation |  |
-| `reservation_number` | Reservation number | string |  | instance, plugin: Software Asset Management Professional Core |  |
-| `reserve_entitlement` | Reserve entitlement | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `rights_per_license_pack` | Rights per license pack | integer |  | instance, plugin: Software Asset Management Professional Core |  |
-| `software_model` | Software model | reference | `cmdb_software_product_model` | instance, plugin: Software Asset Management Foundation |  |
-| `source_entitlement` | Source entitlement | reference | `alm_license` | instance, plugin: Software Asset Management Professional Core |  |
-| `specific_version_updated` | Updated to specific version | boolean |  | instance, plugin: Software Asset Management Professional Core |  |
-| `start_date` | Start date | glide_date |  | instance, plugin: Software Asset Management Foundation |  |
-| `subscription_period` | Subscription period | string (choice) |  | instance, plugin: Software Asset Management Foundation |  |
-| `unit_cost` | Unit cost | currency |  | instance, plugin: Software Asset Management Foundation |  |
-| `unlimited_license` | Unlimited license | boolean |  | instance, plugin: Software Asset Management Foundation |  |
-| `unrestricted_consumption` | Unrestricted consumption | boolean |  | instance, plugin: Software Asset Management Foundation |  |
-| `upgrade_entitlement` | Upgraded Entitlements | reference | `samp_upgraded_entitlement` | instance, plugin: Software Asset Management Foundation |  |
+| `agreement_type` | Agreement type | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Contract program the license was bought under (for example a volume licensing programme). Pick it when entering the entitlement; it distinguishes how rights are counted for some publishers. |
+| `allocations_available` | Allocations available | integer |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Count of rights not yet assigned to a device or user. Recalculated by SAM; read it to see headroom, do not edit it by hand. |
+| `data_source` | Data source | string (choice) |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | How the entitlement record was created: manually by a person or by a custom import/integration. Use it to filter out imported data. |
+| `end_date` | End date | glide_date |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Last day the license term is valid. Used with the start date for term and subscription licenses; reconciliation ignores expired terms. |
+| `license_duration` | License duration | string (choice) |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Length of the license term, as a number of years (choice). Combine with the start date to derive the end date for fixed-term licenses. |
+| `license_metric` | License metric | reference (choice) | `samp_sw_license_metric` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | The counting rule for this entitlement (per device, per user, per core, per processor and so on). Reconciliation uses it to decide how many rights each install consumes. |
+| `license_metric_result` | License metric result | reference | `samp_license_metric_result` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Link to the latest reconciliation result for this entitlement's metric: how many licenses were required versus owned. Written by reconciliation. |
+| `license_yearly_cost` | Yearly cost | currency |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Annual cost of the license. Used in compliance and true-up cost reporting; maintained by the user or import. |
+| `maintenance` | Active maintenance | boolean |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | True when a support or maintenance contract is currently active for this license. Filter on it to find licenses whose maintenance has lapsed. |
+| `maintenance_expiration_date` | Maintenance expiration date | glide_date |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Date the maintenance or support coverage ends. Drives renewal reminders and maintenance reports. |
+| `metric_group` | Metric group | reference (choice) | `samp_sw_metric_group` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Group of metrics (usually per publisher) that the chosen license metric belongs to. The available license metrics depend on this group. |
+| `number_of_packs` | Number of packs | integer |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | How many license packs were bought. Purchased rights are normally packs multiplied by rights per pack. |
+| `product_type` | License type | string (choice) |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Kind of license purchased: full, subscription, upgrade, maintenance, software assurance and similar. Determines how SAM treats the rights (for example, upgrades and step-ups rely on a base license). |
+| `publisher_part_number` | Publisher part number | reference | `samp_sw_product_definition` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Publisher part number (SKU) of the purchased product. On entitlement import it is matched against the content library to find or create the software model. |
+| `purchased_rights` | Purchased rights | integer |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Total rights granted by the purchase (installs, users, cores or similar, according to the metric). Reconciliation compares installs against this number. |
+| `reservation_number` | Reservation number | string |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Publisher reference for a reserved or pre-purchased entitlement; free text kept for audits. |
+| `reserve_entitlement` | Reserve entitlement | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | When true, the entitlement is held back for specific needs and not used for automatic allocation. |
+| `rights_per_license_pack` | Rights per license pack | integer |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | Number of rights one pack delivers. Multiplied by the number of packs to get purchased rights. |
+| `software_model` | Software model | reference | `cmdb_software_product_model` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | The software model this entitlement licenses. This is the main link between what you own and what discovery found installed. |
+| `source_entitlement` | Source entitlement | reference | `alm_license` | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | The entitlement this one was derived from, for example the base license that an upgrade, downgrade or step-up builds on. |
+| `specific_version_updated` | Updated to specific version | boolean |  | instance, plugin: [Software Asset Management Professional Core](../plugins/software-asset-management.md) | True when the entitlement was moved to a specific product version, typically by the downgrade/upgrade job. |
+| `start_date` | Start date | glide_date |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | First day the license term is valid; set with the end date for term and subscription licenses. |
+| `subscription_period` | Subscription period | string (choice) |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Billing cadence of a subscription (monthly, quarterly, annually, or the whole term). Used to compute the cost of subscription consumption. |
+| `unit_cost` | Unit cost | currency |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Price paid per license unit. Combined with rights to estimate spend and true-up cost. |
+| `unlimited_license` | Unlimited license | boolean |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | True for enterprise-wide or unlimited rights. Reconciliation then treats the product as always licensed. |
+| `unrestricted_consumption` | Unrestricted consumption | boolean |  | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | True when any install may use the entitlement regardless of consumption rules (company, department, country and so on). |
+| `upgrade_entitlement` | Upgraded Entitlements | reference | `samp_upgraded_entitlement` | instance, plugin: [Software Asset Management Foundation](../plugins/software-asset-management.md) | Link to the record describing the upgraded entitlement chain that this license participates in. Maintained by SAM jobs. |
 
 ## Inherited columns available on `alm_license`
 

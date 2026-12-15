@@ -565,9 +565,11 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True when the company name was normalized against the Normalization Data Services library. Written by the normalization service; normalized companies can be shared as one canonical publisher/manufacturer.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMDiscovery.html"
+      ],
       "max_length": 40,
       "plugin": "Normalization Data Services Client"
     },
@@ -577,9 +579,11 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Hash of the company's normalized name, used by normalization to detect duplicates and changes. Set by the system; do not edit.",
       "confidence": "instance",
-      "sources": [],
+      "sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMDiscovery.html"
+      ],
       "max_length": 40,
       "plugin": "Normalization Data Services Client"
     }

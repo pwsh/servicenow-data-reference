@@ -37,6 +37,7 @@ sources:
 | `image_width` | Image width | integer |  | instance |  |
 | `size_compressed` | Size compressed | longint |  | instance |  |
 | `state` | State | string (choice) |  | instance |  |
+| `encryption_context` | Encryption context | reference | `sys_encryption_context` | instance, plugin: [Column Level Encryption](../plugins/security-incident-response-dependencies.md) | Encryption context (sys_encryption_context) that protects this attachment. Empty for ordinary, unencrypted files. When Column Level Encryption is on for the table, the file is stored encrypted under this context and only users whose roles are tied to the context can read it. Added by Column Level Encryption. |
 
 ## Inherited columns available on `sys_attachment`
 
@@ -69,6 +70,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | Column | → Table | Display with |
 |---|---|---|
+| `encryption_context` | `sys_encryption_context` | `encryption_context.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths

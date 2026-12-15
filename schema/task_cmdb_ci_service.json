@@ -58,7 +58,11 @@
    "choice": false,
    "defined_on": "task_cmdb_ci_service",
    "confidence": "instance",
-   "plugin": "Discovery"
+   "plugin": "Discovery",
+   "description": "Discovery run (status record) launched for this task's service CI. Set by the platform.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+   ]
   },
   {
    "name": "discovery_last_updated",
@@ -68,7 +72,11 @@
    "choice": false,
    "defined_on": "task_cmdb_ci_service",
    "confidence": "instance",
-   "plugin": "Discovery"
+   "plugin": "Discovery",
+   "description": "When the linked discovery last reported progress for the service CI.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+   ]
   },
   {
    "name": "discovery_state",
@@ -78,7 +86,11 @@
    "choice": false,
    "defined_on": "task_cmdb_ci_service",
    "confidence": "instance",
-   "plugin": "Discovery"
+   "plugin": "Discovery",
+   "description": "State of the discovery for the service CI on the task. Updated by Discovery.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/c_DiscoveryStatus.html"
+   ]
   },
   {
    "name": "sys_id",
