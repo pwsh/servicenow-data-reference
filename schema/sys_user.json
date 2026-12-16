@@ -1380,6 +1380,40 @@
    "description": "Time sheet policy of the user; the default applies when empty."
   },
   {
+   "name": "correlation_id",
+   "label": "Correlation ID",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sys_user",
+   "confidence": "instance",
+   "plugin": "Human Resources: Integrations",
+   "description": "Key of the person in the outside HR system they were imported from."
+  },
+  {
+   "name": "hr_integration_source",
+   "label": "HR Integration source",
+   "type": "reference",
+   "reference": "sn_hr_integrations_source",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_user",
+   "confidence": "instance",
+   "plugin": "Human Resources: Integrations",
+   "description": "HR integration that supplied the user."
+  },
+  {
+   "name": "transaction_log",
+   "label": "Transaction log",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sys_user",
+   "confidence": "instance",
+   "plugin": "Human Resources: Integrations",
+   "description": "Technical log text of the HR integration. Not useful for reporting."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

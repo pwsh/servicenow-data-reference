@@ -3,7 +3,7 @@ plugin: customer-service-management
 title: "Customer Service Management"
 plugin_id: "sn_customerservice"
 kind: store_app
-labels: ["Case Management Core", "CRM Base Entities", "Customer Central", "Customer Service integration with Social Media Store", "Openframe", "Lookup Verify", "Special Handling Notes", "Enterprise Service Management Integrations Framework", "Query rules", "Conversational Messaging", "Targeted Communications", "Interactions Management"]
+labels: ["Case Management Core", "CRM Base Entities", "Customer Central", "Customer Service integration with Social Media Store", "Openframe", "Lookup Verify", "Special Handling Notes", "Query rules", "Conversational Messaging", "Targeted Communications", "Interactions Management"]
 export: instance-modules
 release: brazil
 doc_type: plugin
@@ -24,7 +24,7 @@ Handles questions and problems from customers outside the organisation: accounts
 - Name: Customer Service Management (`sn_customerservice`)
 - Kind: store_app, version 30.0.10
 - Checked in export `instance-modules`. The installer recorded: Several store apps in one step: GRC (compliance, risk, audit, third-party risk), Configuration Compliance, Customer Service, Field Service, project and financial management, AI Control Tower and Service Graph Connectors.
-- Packages (`sys_package` names used in `plugin` tags): Case Management Core, CRM Base Entities, Customer Central, Customer Service integration with Social Media Store, Openframe, Lookup Verify, Special Handling Notes, Enterprise Service Management Integrations Framework, Query rules, Conversational Messaging, Targeted Communications, Interactions Management
+- Packages (`sys_package` names used in `plugin` tags): Case Management Core, CRM Base Entities, Customer Central, Customer Service integration with Social Media Store, Openframe, Lookup Verify, Special Handling Notes, Query rules, Conversational Messaging, Targeted Communications, Interactions Management
 
 ## License
 
@@ -65,7 +65,6 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | Conversational Messaging | 3 | 28 |  |
 | Customer Central | 7 | 21 |  |
 | Customer Service integration with Social Media Store | 3 | 25 |  |
-| Enterprise Service Management Integrations Framework | 9 | 107 |  |
 | Interactions Management | 2 | 10 |  |
 | Lookup Verify | 2 | 17 |  |
 | Openframe | 3 | 55 |  |
@@ -82,10 +81,8 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | [`alm_asset`](../tables/alm_asset.md) | `primary_contact` | Primary Contact | reference | [`customer_contact`](../tables/customer_contact.md) | Main customer contact for the asset. |
 | [`cmdb_model`](../tables/cmdb_model.md) | `company` | Company | reference | [`core_company`](../tables/core_company.md) | Company the model record belongs to. |
 | [`cmdb_model`](../tables/cmdb_model.md) | `customer_visible` | Customer Visible | boolean |  | If true, the model is visible to customers. |
-| [`cmn_department`](../tables/cmn_department.md) | `sn_hr_integr_fw_source` | Integration framework source | reference | `sn_hr_integr_fw_source` | Integration source of the record. |
 | [`cmn_location`](../tables/cmn_location.md) | `consumer` | Consumer | reference | `csm_consumer` | Private customer the location belongs to. |
 | [`cmn_location`](../tables/cmn_location.md) | `primary` | Primary | boolean |  | True for a main location. |
-| [`cmn_location`](../tables/cmn_location.md) | `sn_hr_integr_fw_source` | Integration framework source | reference | `sn_hr_integr_fw_source` | Integration source of the record. |
 | [`cmn_location`](../tables/cmn_location.md) | `type` | Type | glide_list | `cmn_location_type` | Types assigned to the location. |
 | [`sysapproval_approver`](../tables/sysapproval_approver.md) | `register_account` | Register account | string |  | Account given in a customer registration. |
 | [`sysapproval_approver`](../tables/sysapproval_approver.md) | `register_email` | Register email | string |  | Email address given in a customer registration. |

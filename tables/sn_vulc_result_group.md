@@ -136,6 +136,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `task_effective_number` | string |  | `task` |
 | `universal_request` | reference | `task` | `task` |
 | `skills` | glide_list | `cmn_skill` | `task` |
+| `sn_esign_document` | reference | `sys_attachment` | `task` |
+| `sn_esign_esignature_configuration` | reference | `sn_esign_configuration` | `task` |
+| `sn_hr_le_activity` | reference | `sn_hr_le_activity_base` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -249,6 +252,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `contract` | `ast_contract` | `contract.?` |
 | `universal_request` | `task` | `universal_request.number` |
 | `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
+| `sn_esign_document` | `sys_attachment` | `sn_esign_document.file_name` |
+| `sn_esign_esignature_configuration` | `sn_esign_configuration` | `sn_esign_esignature_configuration.?` |
+| `sn_hr_le_activity` | `sn_hr_le_activity_base` | `sn_hr_le_activity.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sn_vulc_result_group` or its parents)
@@ -261,6 +267,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sm_order` | `initiated_from` | `task` |
 | `sm_task` | `initiated_from` | `task` |
 | `sn_grc_profile` | `task` | `task` |
+| `sn_hr_core_case` | `initiated_from` | `task` |
+| `sn_hr_core_case` | `transferred_to` | `task` |
+| `sn_hr_core_task` | `depends_on` | `task` |
 | `sn_si_m2m_task_affected_user` | `task` | `task` |
 | `sn_ti_m2m_task_observable` | `task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |

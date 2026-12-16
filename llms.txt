@@ -219,6 +219,22 @@
 - [task_cmdb_ci_service](tables/task_cmdb_ci_service.md) — Impacted Services: Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automat
 - [task_service_offering](tables/task_service_offering.md) — Service Offerings: Link between a task and a service offering; backs the Service Offerings related list on tasks.
 
+### hr
+
+- [sn_hr_core_case](tables/sn_hr_core_case.md) — HR Case: A request or question from an employee to HR, such as a payroll question, a benefits change or a letter. It is the paren
+- [sn_hr_core_job](tables/sn_hr_core_job.md) — Job: A job a person holds or held. It lets one person have several jobs, each with its own manager, department and dates.
+- [sn_hr_core_position](tables/sn_hr_core_position.md) — Position: A position in the organisation, such as Payroll Specialist.
+- [sn_hr_core_profile](tables/sn_hr_core_profile.md) — HR Profile: Confidential employment record of a person: contract, position, personal contact data and end of employment. There is no
+- [sn_hr_core_service](tables/sn_hr_core_service.md) — HR Service: A service HR offers, such as direct deposit setup or an employment letter. It sets the case table, template and process 
+- [sn_hr_core_task](tables/sn_hr_core_task.md) — HR Task: A piece of work inside an HR case, done by HR or by the employee, for example signing a document or uploading a file.
+- [sn_hr_core_topic_category](tables/sn_hr_core_topic_category.md) — Topic Category: First level of the HR categorisation below a center of excellence (COE).
+- [sn_hr_core_topic_detail](tables/sn_hr_core_topic_detail.md) — Topic Detail: Second level of the HR categorisation. Each topic detail belongs to a topic category and groups HR services.
+- [sn_hr_er_allegation](tables/sn_hr_er_allegation.md) — Allegation: One allegation in an employee relations case.
+- [sn_hr_er_case](tables/sn_hr_er_case.md) — Employee Relations Case: An employee relations case: a complaint, misconduct or performance issue that HR investigates.
+- [sn_hr_er_corrective_action](tables/sn_hr_er_corrective_action.md) — Corrective Action: A measure taken after an allegation, from a verbal warning to termination.
+- [sn_hr_er_involved_party](tables/sn_hr_er_involved_party.md) — Involved Party: A person in an employee relations case: complainant, subject of the allegation, witness or other.
+- [sn_hr_le_case](tables/sn_hr_le_case.md) — HR Lifecycle Events Case: A lifecycle event case: a larger process around an employee, such as onboarding, a move or leaving the company. It has s
+
 ### security
 
 - [sn_si_incident](tables/sn_si_incident.md) — Security Incident: One security incident: a suspected or confirmed security event that the security team triages, analyses, contains, eradi
@@ -269,6 +285,20 @@
 - [sn_risk_risk](tables/sn_risk_risk.md) — Risk: A risk: one risk statement applied to one entity, with its owner, scores and chosen response.
 - [sn_vdr_risk_asmt_assessment](tables/sn_vdr_risk_asmt_assessment.md) — External assessment: An external assessment of a third party (supplier): questionnaires and document requests are sent, answered and reviewed
 
+### analytics
+
+- [pa_aggregates](tables/pa_aggregates.md) — Time series: A time series: a calculation over several periods, such as a 7-day average or a year-to-date sum. Its label is Time seri
+- [pa_breakdowns](tables/pa_breakdowns.md) — Breakdown: A way to split a score, such as by priority, assignment group or category.
+- [pa_cubes](tables/pa_cubes.md) — Indicator Source: An indicator source: one table with a filter, used by one or more indicators. The table is called pa_cubes, but its labe
+- [pa_dimensions](tables/pa_dimensions.md) — Breakdown Source: A breakdown source: the list of elements a breakdown can have, read from a table such as sys_user_group or sys_choice. I
+- [pa_indicator_breakdowns](tables/pa_indicator_breakdowns.md) — Indicator Breakdown: Connects indicators with the breakdowns that can be used for them.
+- [pa_indicators](tables/pa_indicators.md) — Indicator: A Performance Analytics indicator (KPI), such as Number of open incidents. Collection jobs calculate its score at regula
+- [pa_indicators_definition](tables/pa_indicators_definition.md) — Pa Indicators Definition: Parent of pa_indicators. It holds the general settings of a Performance Analytics indicator (KPI): name, calculation, fr
+- [pa_scores_l1](tables/pa_scores_l1.md) — Score Level 1: Collected scores of indicators: one row per indicator, period and breakdown element, plus the total.
+- [pa_scores_l2](tables/pa_scores_l2.md) — Score Level 2: Scores split by two breakdowns at once. Each row divides one pa_scores_l1 row by a second breakdown.
+- [pa_target_values](tables/pa_target_values.md) — Target value: The score to reach from a certain date. A value applies until the next one starts.
+- [pa_targets](tables/pa_targets.md) — Target: A goal for an indicator, for all records or for one breakdown element. The numbers are in pa_target_values.
+
 ### journal
 
 - [sys_attachment](tables/sys_attachment.md) — Attachment: Metadata of a file attached to a record. File bytes are stored in chunks elsewhere (sys_attachment_doc).
@@ -279,6 +309,7 @@
 
 - [sc_cat_item](tables/sc_cat_item.md) — Catalog Item: Definition of something orderable in the Service Catalog. Ordering one creates a requested item (sc_req_item) under a re
 - [sc_cat_item_guide](tables/sc_cat_item_guide.md) — Order guide: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [sc_cat_item_producer](tables/sc_cat_item_producer.md) — Record Producer: A record producer: a catalog form that creates a record in another table, such as an incident or an HR case, instead of 
 
 ## Plugins
 
@@ -291,6 +322,7 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [plugins/software-asset-management.md](plugins/software-asset-management.md) — Software Asset Management
 - [plugins/service-mapping.md](plugins/service-mapping.md) — Service Mapping
 - [plugins/event-management.md](plugins/event-management.md) — Event Management
+- [plugins/event-management-catalog.md](plugins/event-management-catalog.md) — Event Management: columns of the new tables
 - [plugins/itsm-applications.md](plugins/itsm-applications.md) — SOW ITSM Advanced Applications
 - [plugins/vulnerability-response-dependencies.md](plugins/vulnerability-response-dependencies.md) — Vulnerability Response Dependencies
 - [plugins/grc-profile-dependencies.md](plugins/grc-profile-dependencies.md) — GRC: GRC Profile Dependencies
@@ -327,6 +359,17 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [plugins/third-party-risk-management-catalog.md](plugins/third-party-risk-management-catalog.md) — Third-party Risk Management: columns of the new tables
 - [plugins/vulnerability-patch-orchestration.md](plugins/vulnerability-patch-orchestration.md) — Vulnerability Response Patch Orchestration
 - [plugins/vulnerability-patch-orchestration-catalog.md](plugins/vulnerability-patch-orchestration-catalog.md) — Vulnerability Response Patch Orchestration: columns of the new tables
+- [plugins/aiops-experience.md](plugins/aiops-experience.md) — AIOps Experience
+- [plugins/aiops-experience-catalog.md](plugins/aiops-experience-catalog.md) — AIOps Experience: columns of the new tables
+- [plugins/cloud-discovery-workspace.md](plugins/cloud-discovery-workspace.md) — Cloud Discovery Workspace
+- [plugins/cloud-discovery-workspace-catalog.md](plugins/cloud-discovery-workspace-catalog.md) — Cloud Discovery Workspace: columns of the new tables
+- [plugins/csdm-activation.md](plugins/csdm-activation.md) — CSDM Activation
+- [plugins/employee-center.md](plugins/employee-center.md) — Employee Center Pro and Content Publishing
+- [plugins/employee-center-catalog.md](plugins/employee-center-catalog.md) — Employee Center Pro and Content Publishing: columns of the new tables
+- [plugins/hr-service-delivery.md](plugins/hr-service-delivery.md) — HR Service Delivery
+- [plugins/hr-service-delivery-catalog.md](plugins/hr-service-delivery-catalog.md) — HR Service Delivery: columns of the new tables
+- [plugins/performance-analytics.md](plugins/performance-analytics.md) — Performance Analytics
+- [plugins/performance-analytics-catalog.md](plugins/performance-analytics-catalog.md) — Performance Analytics: columns of the new tables
 
 ## Queries
 

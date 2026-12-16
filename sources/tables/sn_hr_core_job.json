@@ -1,0 +1,384 @@
+{
+  "table": "sn_hr_core_job",
+  "label": "Job",
+  "extends": null,
+  "group": "hr",
+  "description": "A job a person holds or held. It lets one person have several jobs, each with its own manager, department and dates.",
+  "display_field": "position",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Core plugin.",
+    "The checked instance has no rows. Some organisations may only fill sn_hr_core_profile, so check for data first.",
+    "For the current job use job_active = true, and primary = true if a person has several."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_profile",
+      "via": "sn_hr_core_job.hr_profile -> sn_hr_core_profile",
+      "why": "The person's profile"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_hr_core_job.user -> sys_user",
+      "why": "The person"
+    }
+  ],
+  "columns": [
+    {
+      "name": "business_title",
+      "label": "Business title",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Job title used in the company.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "correlation_id",
+      "label": "Correlation ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Key of the job in the outside HR system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "department",
+      "label": "Department",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_department",
+      "description": "Department of the job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "employment_type",
+      "label": "Employment type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Full time, part time, contractor, contingent or temporary.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "full_time_employee",
+          "label": "Full Time Employee"
+        },
+        {
+          "value": "part_time_employee",
+          "label": "Part Time Employee"
+        },
+        {
+          "value": "temporary_employee",
+          "label": "Temporary Employee"
+        },
+        {
+          "value": "contingent",
+          "label": "Contingent"
+        },
+        {
+          "value": "contractor",
+          "label": "Contractor"
+        }
+      ]
+    },
+    {
+      "name": "hr_profile",
+      "label": "HR profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_profile",
+      "description": "HR profile of the person.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "job_active",
+      "label": "Job active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the person holds the job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "job_code",
+      "label": "Job code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Code of the job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "job_end_date",
+      "label": "Job end date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last day in the job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "job_start_date",
+      "label": "Job start date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "First day in the job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Work location.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "location_type",
+      "label": "Location type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Office based, remote or hot desk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "hot_desk",
+          "label": "Hot desk"
+        },
+        {
+          "value": "office_based",
+          "label": "Office based"
+        },
+        {
+          "value": "remote",
+          "label": "Remote"
+        }
+      ]
+    },
+    {
+      "name": "manager",
+      "label": "Manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Manager for this job. Can differ from sys_user.manager when a person has several jobs.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "notice_period",
+      "label": "Notice period",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Notice period for leaving.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "offboard_type",
+      "label": "Offboard type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Why the job ended.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "voluntary_termination",
+          "label": "Voluntary termination"
+        },
+        {
+          "value": "involuntary_termination",
+          "label": "Involuntary termination"
+        },
+        {
+          "value": "immediate_involuntary_termination",
+          "label": "Immediate involuntary termination"
+        },
+        {
+          "value": "retirement",
+          "label": "Retirement"
+        }
+      ]
+    },
+    {
+      "name": "position",
+      "label": "Position",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_position",
+      "description": "Position that goes with the job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "position_code",
+      "label": "Position code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Code of the position.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "primary",
+      "label": "Primary",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for the person's main job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "probation_end_date",
+      "label": "Probation end date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "End of the probation period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "probation_period",
+      "label": "Probation period",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Length of the probation period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sn_hr_integr_fw_source",
+      "label": "Integration framework source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_integr_fw_source",
+      "description": "Outside system, when the job came through the integration framework.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Service Management Integrations Framework"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_integrations_source",
+      "description": "HR integration that supplied the job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The person's user record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "work_email",
+      "label": "Work email",
+      "type": "email",
+      "choice": false,
+      "reference": null,
+      "description": "Work email address for this job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "work_mobile",
+      "label": "Work mobile phone",
+      "type": "phone_number_e164",
+      "choice": false,
+      "reference": null,
+      "description": "Work mobile number for this job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "work_phone",
+      "label": "Work phone",
+      "type": "phone_number_e164",
+      "choice": false,
+      "reference": null,
+      "description": "Work phone number for this job.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    }
+  ],
+  "plugin": "Human Resources: Core"
+}

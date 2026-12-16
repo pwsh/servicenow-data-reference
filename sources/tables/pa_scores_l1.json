@@ -1,0 +1,113 @@
+{
+  "table": "pa_scores_l1",
+  "label": "Score Level 1",
+  "extends": null,
+  "group": "analytics",
+  "description": "Collected scores of indicators: one row per indicator, period and breakdown element, plus the total.",
+  "display_field": "id",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-data-flow.html"
+  ],
+  "notes": [
+    "Part of the Performance Analytics plugin (com.snc.pa), which was active on the checked instance before Premium was added.",
+    "Total score: breakdown is empty. Always filter on breakdown, otherwise totals and parts are added together (inferred from the structure; check it on your data).",
+    "start_at is a number such as 20261216. Convert it before joining to a calendar.",
+    "Do not add up the scores of an indicator that counts open records per day. Use the last score of the period.",
+    "Scores are kept for a limited number of periods, so copy them to a warehouse if you need a long history.",
+    "The older table pa_scores has no rows on the checked instance."
+  ],
+  "related_tables": [
+    {
+      "table": "pa_indicators",
+      "via": "pa_scores_l1.indicator -> pa_indicators",
+      "why": "Indicator"
+    },
+    {
+      "table": "pa_breakdowns",
+      "via": "pa_scores_l1.breakdown -> pa_breakdowns",
+      "why": "Breakdown"
+    },
+    {
+      "table": "pa_scores_l2",
+      "via": "pa_scores_l2.ref_id -> pa_scores_l1",
+      "why": "Second level"
+    }
+  ],
+  "columns": [
+    {
+      "name": "breakdown",
+      "label": "Breakdown",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_breakdowns",
+      "description": "Breakdown of the score. Empty for the total score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "element",
+      "label": "Element",
+      "type": "breakdown_element",
+      "choice": false,
+      "reference": null,
+      "description": "Breakdown element, as its stored value or sys_id. Empty for the total score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "auto_increment",
+      "choice": false,
+      "reference": null,
+      "description": "Automatic number, also the display value. pa_scores_l2.ref_id points to the row.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "indicator",
+      "label": "Indicator",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_indicators",
+      "description": "Indicator the score belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "start_at",
+      "label": "Start at",
+      "type": "integer_date",
+      "choice": false,
+      "reference": null,
+      "description": "First day of the period as a number in the form yyyymmdd. Not a date type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "The score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 18,
+      "plugin": "Performance Analytics"
+    }
+  ],
+  "plugin": "Performance Analytics",
+  "preinstalled": true
+}

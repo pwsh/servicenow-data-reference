@@ -33,12 +33,19 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `alm_asset` | `stockroom` | reference | 2 |
 
+## → `asmt_assessment_instance` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_task` | `survey_instance` | reference | 0 |
+
 ## → `asmt_metric_type` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sn_grc_content` | `attestation` | reference | 3 |
 | `sn_grc_item` | `attestation` | reference | 2 |
+| `sn_hr_core_task` | `survey` | reference | 0 |
 
 ## → `ast_contract` (display field `?`)
 
@@ -47,7 +54,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `service_offering` | `contract` | reference | 0 |
 | `sn_grc_profile` | `ast_contract` | reference | 0 |
 | `sn_risk_risk` | `insurance_contract` | reference | 0 |
-| `task` | `contract` | reference | 26 |
+| `task` | `contract` | reference | 30 |
+
+## → `awa_queue` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_task` | `awa_queue` | reference | 0 |
 
 ## → `business_unit` (display field `name`)
 
@@ -125,7 +138,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_vul_vulnerable_item` | `cmdb_ci` | reference | 0 |
 | `sn_vulc_result` | `cmdb_ci` | reference | 0 |
 | `svc_ci_assoc` | `ci_id` | reference | 0 |
-| `task` | `cmdb_ci` | reference | 26 |
+| `task` | `cmdb_ci` | reference | 30 |
 | `task_ci` | `ci_item` | reference | 0 |
 | `task_ci` | `swapped_ci` | reference | 0 |
 | `task_cmdb_ci_service` | `cmdb_ci_service` | reference | 0 |
@@ -267,7 +280,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_vulc_test` | `service` | reference | 0 |
 | `sn_vulc_test` | `services` | glide_list | 0 |
 | `svc_ci_assoc` | `service_id` | reference | 0 |
-| `task` | `business_service` | reference | 26 |
+| `task` | `business_service` | reference | 30 |
 
 ## → `cmdb_ci_spkg` (display field `package_name`)
 
@@ -315,7 +328,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `alm_asset` | `model` | reference | 2 |
 | `cmdb_ci` | `model_id` | reference | 84 |
 | `planned_task` | `model_id` | reference | 3 |
-| `sc_cat_item` | `model` | reference | 1 |
+| `sc_cat_item` | `model` | reference | 2 |
 | `sm_order` | `template` | reference | 2 |
 | `sm_task` | `template` | reference | 2 |
 | `sn_customerservice_case` | `product` | reference | 0 |
@@ -404,6 +417,9 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmn_department` | `parent` | reference | 0 |
 | `sn_bia_analysis` | `department` | reference | 0 |
 | `sn_grc_profile` | `cmn_department` | reference | 0 |
+| `sn_hr_core_case` | `department` | reference | 2 |
+| `sn_hr_core_job` | `department` | reference | 0 |
+| `sn_hr_core_position` | `department` | reference | 0 |
 | `sn_si_incident` | `department` | glide_list | 0 |
 | `sys_user` | `department` | reference | 1 |
 
@@ -416,10 +432,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmn_cost_center` | `location` | reference | 0 |
 | `cmn_location` | `parent` | reference | 0 |
 | `cmn_location` | `primary_location` | reference | 0 |
-| `sc_cat_item` | `location` | reference | 1 |
+| `sc_cat_item` | `location` | reference | 2 |
 | `sn_grc_profile` | `cmn_location` | reference | 0 |
+| `sn_hr_core_job` | `location` | reference | 0 |
+| `sn_hr_core_profile` | `location` | reference | 0 |
 | `sys_user` | `location` | reference | 1 |
-| `task` | `location` | reference | 26 |
+| `task` | `location` | reference | 30 |
 
 ## → `cmn_location_type` (display field `?`)
 
@@ -447,7 +465,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `skills` | glide_list | 26 |
+| `task` | `skills` | glide_list | 30 |
 
 ## → `contract_sla` (display field `name`)
 
@@ -480,7 +498,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `contract_sla` | `vendor` | reference | 0 |
 | `core_company` | `parent` | reference | 1 |
 | `problem_task` | `vendor` | reference | 0 |
-| `sc_cat_item` | `vendor` | reference | 1 |
+| `sc_cat_item` | `vendor` | reference | 2 |
 | `sm_order` | `assigned_vendor` | reference | 2 |
 | `sm_task` | `assigned_vendor` | reference | 2 |
 | `sn_grc_profile` | `core_company` | reference | 0 |
@@ -488,7 +506,14 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_vdr_risk_asmt_assessment` | `vendor` | reference | 0 |
 | `sys_user` | `company` | reference | 1 |
 | `sys_user_group` | `vendors` | glide_list | 0 |
-| `task` | `company` | reference | 26 |
+| `task` | `company` | reference | 30 |
+
+## → `core_country` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_profile` | `country` | reference | 0 |
+| `sn_hr_core_profile` | `country_of_birth` | reference | 0 |
 
 ## → `csm_consumer` (display field `?`)
 
@@ -536,6 +561,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `task_ci` | `discovery` | reference | 0 |
 | `task_cmdb_ci_service` | `discovery` | reference | 0 |
+
+## → `dms_document` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_task` | `hr_task_document` | reference | 0 |
 
 ## → `dynamic_category` (display field `?`)
 
@@ -635,6 +666,106 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmdb_ci` | `life_cycle_stage_status` | reference | 84 |
 | `cmdb_model` | `life_cycle_stage_status` | reference | 2 |
 | `cmn_location` | `life_cycle_stage_status` | reference | 0 |
+
+## → `live_group_profile` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_indicators` | `live_group_profile` | reference | 0 |
+
+## → `pa_aggregates` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_aggregates` | `sys_overrides` | reference | 0 |
+| `pa_indicators` | `default_aggregate` | reference | 0 |
+| `pa_targets` | `aggregate` | reference | 0 |
+
+## → `pa_breakdowns` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_breakdowns` | `sys_overrides` | reference | 0 |
+| `pa_indicator_breakdowns` | `breakdown` | reference | 0 |
+| `pa_indicators` | `managed_breakdown` | reference | 0 |
+| `pa_scores_l1` | `breakdown` | reference | 0 |
+| `pa_scores_l2` | `breakdown_level2` | reference | 0 |
+| `pa_targets` | `breakdown` | reference | 0 |
+| `pa_targets` | `breakdown_level2` | reference | 0 |
+
+## → `pa_cubes` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_cubes` | `sys_overrides` | reference | 0 |
+| `pa_indicators` | `cube` | reference | 0 |
+
+## → `pa_dimensions` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_breakdowns` | `dimension` | reference | 0 |
+| `pa_dimensions` | `sys_overrides` | reference | 0 |
+
+## → `pa_filters` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_breakdowns` | `default_filter` | reference | 0 |
+
+## → `pa_indicator_breakdowns` (display field `indicator`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_indicator_breakdowns` | `sys_overrides` | reference | 0 |
+
+## → `pa_indicators` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_indicator_breakdowns` | `indicator` | reference | 0 |
+| `pa_indicators` | `linked_indicator` | reference | 0 |
+| `pa_indicators` | `managing_indicator` | reference | 0 |
+| `pa_scores_l1` | `indicator` | reference | 0 |
+| `pa_targets` | `indicator` | reference | 0 |
+
+## → `pa_indicators_definition` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_indicators_definition` | `sys_overrides` | reference | 1 |
+
+## → `pa_scores_l1` (display field `id`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_scores_l2` | `ref_id` | reference | 0 |
+
+## → `pa_scripts` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_breakdowns` | `script` | reference | 0 |
+| `pa_indicators` | `script` | reference | 0 |
+
+## → `pa_target_color_schemes` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_targets` | `color_scheme` | reference | 0 |
+
+## → `pa_targets` (display field `indicator`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_target_values` | `target` | reference | 0 |
+| `pa_targets` | `sys_overrides` | reference | 0 |
+
+## → `pa_units` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_indicators_definition` | `unit` | reference | 1 |
 
 ## → `planned_task` (display field `number`)
 
@@ -782,28 +913,30 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `cmdb_model` | `product_catalog_item` | reference | 2 |
-| `sc_cat_item` | `published_ref` | reference | 1 |
+| `sc_cat_item` | `published_ref` | reference | 2 |
 | `sc_req_item` | `cat_item` | reference | 0 |
 | `sc_task` | `cat_item` | reference | 0 |
+| `sn_hr_core_task` | `sc_cat_item` | reference | 0 |
 
 ## → `sc_cat_item_delivery_plan` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sc_cat_item` | `delivery_plan` | reference | 1 |
-| `task` | `delivery_plan` | reference | 26 |
+| `sc_cat_item` | `delivery_plan` | reference | 2 |
+| `task` | `delivery_plan` | reference | 30 |
 
 ## → `sc_cat_item_delivery_task` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `delivery_task` | reference | 26 |
+| `task` | `delivery_task` | reference | 30 |
 
 ## → `sc_cat_item_guide` (display field `name`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sc_req_item` | `order_guide` | reference | 0 |
+| `sn_hr_core_task` | `order_guide` | reference | 0 |
 
 ## → `sc_cat_item_option` (display field `?`)
 
@@ -811,11 +944,17 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sc_item_option` | `sc_cat_item_option` | reference | 0 |
 
+## → `sc_cat_item_producer` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `producer` | reference | 0 |
+
 ## → `sc_catalog` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sc_cat_item` | `sc_catalogs` | glide_list | 1 |
+| `sc_cat_item` | `sc_catalogs` | glide_list | 2 |
 | `sc_req_item` | `sc_catalog` | reference | 0 |
 | `sc_task` | `sc_catalog` | reference | 0 |
 
@@ -823,13 +962,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sc_cat_item` | `category` | reference | 1 |
+| `sc_cat_item` | `category` | reference | 2 |
 
 ## → `sc_ic_item_staging` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sc_cat_item` | `sc_ic_item_staging` | reference | 1 |
+| `sc_cat_item` | `sc_ic_item_staging` | reference | 2 |
 
 ## → `sc_item_option` (display field `value`)
 
@@ -841,7 +980,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sc_cat_item` | `ordered_item_link` | reference | 1 |
+| `sc_cat_item` | `ordered_item_link` | reference | 2 |
 
 ## → `sc_req_item` (display field `number`)
 
@@ -862,7 +1001,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sc_cat_item` | `sc_template` | reference | 1 |
+| `sc_cat_item` | `sc_template` | reference | 2 |
 
 ## → `service_entitlement` (display field `?`)
 
@@ -874,7 +1013,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `service_offering` | reference | 26 |
+| `task` | `service_offering` | reference | 30 |
 | `task_service_offering` | `service_offering` | reference | 0 |
 
 ## → `sla` (display field `?`)
@@ -1116,12 +1255,25 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sn_doc_task` | `document_template` | reference | 0 |
+| `sn_hr_core_case` | `document_template` | reference | 2 |
+
+## → `sn_doc_template_category` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `document_template_category` | reference | 2 |
 
 ## → `sn_ent_model_classification` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `cmdb_model` | `classification_code` | reference | 2 |
+
+## → `sn_esign_configuration` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `task` | `sn_esign_esignature_configuration` | reference | 30 |
 
 ## → `sn_grc_appr_approval` (display field `?`)
 
@@ -1269,12 +1421,199 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_grc_issue` | `user_hierarchy_1` | reference | 0 |
 | `sn_grc_issue` | `user_hierarchy_2` | reference | 0 |
 
+## → `sn_hr_core_badge` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `badge` | reference | 0 |
+
+## → `sn_hr_core_bulk_case_request` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `bulk_case_request` | reference | 2 |
+
+## → `sn_hr_core_case` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `transferred_from` | reference | 2 |
+
+## → `sn_hr_core_config_case` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `header_config_opened_for` | reference | 0 |
+| `sn_hr_core_service` | `header_config_subject_person` | reference | 0 |
+
+## → `sn_hr_core_config_case_creation_service` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `case_creation_service_config` | reference | 0 |
+
+## → `sn_hr_core_criteria` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `hr_criteria` | glide_list | 0 |
+
+## → `sn_hr_core_email_content` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_task` | `email_template` | reference | 0 |
+
+## → `sn_hr_core_employee_form` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_task` | `employee_form` | reference | 0 |
+
+## → `sn_hr_core_job` (display field `position`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `subject_person_job` | reference | 2 |
+| `sn_hr_core_profile` | `primary_job` | reference | 0 |
+
+## → `sn_hr_core_position` (display field `position`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_job` | `position` | reference | 0 |
+| `sn_hr_core_profile` | `position` | reference | 0 |
+
+## → `sn_hr_core_profile` (display field `user`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `hr_profile` | reference | 2 |
+| `sn_hr_core_case` | `subject_person_hr_profile` | reference | 2 |
+| `sn_hr_core_job` | `hr_profile` | reference | 0 |
+
+## → `sn_hr_core_service` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `hr_service` | reference | 2 |
+| `sn_hr_core_case` | `predicted_hr_service` | reference | 2 |
+| `sn_hr_core_task` | `hr_service` | reference | 0 |
+
+## → `sn_hr_core_service_approval_option` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `approval_options` | glide_list | 0 |
+| `sn_hr_core_task` | `parent_case_users` | glide_list | 0 |
+
+## → `sn_hr_core_service_option` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `case_options` | glide_list | 0 |
+
+## → `sn_hr_core_task` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_task` | `cloned_from` | reference | 0 |
+
+## → `sn_hr_core_template` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `template` | reference | 2 |
+| `sn_hr_core_service` | `template` | reference | 0 |
+| `sn_hr_core_task` | `template` | reference | 0 |
+
+## → `sn_hr_core_topic_category` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `topic_category` | reference | 2 |
+| `sn_hr_core_topic_detail` | `topic_category` | reference | 0 |
+
+## → `sn_hr_core_topic_detail` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `topic_detail` | reference | 2 |
+| `sn_hr_core_service` | `topic_detail` | reference | 0 |
+
+## → `sn_hr_er_allegation` (display field `allegation_subtype`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_er_corrective_action` | `allegation` | reference | 0 |
+
+## → `sn_hr_er_allegation_subtype` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_er_allegation` | `allegation_subtype` | reference | 0 |
+
+## → `sn_hr_er_allegation_type` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_er_allegation` | `allegation_type` | reference | 0 |
+
+## → `sn_hr_er_case` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_er_allegation` | `hr_case` | reference | 0 |
+| `sn_hr_er_corrective_action` | `hr_case` | reference | 0 |
+| `sn_hr_er_involved_party` | `hr_case` | reference | 0 |
+
+## → `sn_hr_er_involved_party` (display field `display_name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_er_corrective_action` | `involved_party` | reference | 0 |
+
 ## → `sn_hr_integr_fw_source` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `cmn_department` | `sn_hr_integr_fw_source` | reference | 0 |
 | `cmn_location` | `sn_hr_integr_fw_source` | reference | 0 |
+| `sn_hr_core_case` | `sn_hr_integr_fw_source` | reference | 2 |
+| `sn_hr_core_job` | `sn_hr_integr_fw_source` | reference | 0 |
+| `sn_hr_core_profile` | `sn_hr_integr_fw_source` | reference | 0 |
+
+## → `sn_hr_integrations_source` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmn_department` | `source` | reference | 0 |
+| `cmn_location` | `source` | reference | 0 |
+| `sn_hr_core_case` | `source` | reference | 2 |
+| `sn_hr_core_job` | `source` | reference | 0 |
+| `sn_hr_core_profile` | `source` | reference | 0 |
+| `sys_user` | `hr_integration_source` | reference | 1 |
+
+## → `sn_hr_le_activity_base` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `task` | `sn_hr_le_activity` | reference | 30 |
+
+## → `sn_hr_le_activity_set` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `running_activity_set` | reference | 2 |
+| `sn_hr_core_case` | `running_set` | glide_list | 2 |
+| `sn_hr_core_case` | `stage` | reference | 2 |
+| `sn_hr_core_task` | `stage` | reference | 0 |
+
+## → `sn_hr_le_type` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `le_type` | reference | 0 |
 
 ## → `sn_patch_dm_update` (display field `?`)
 
@@ -1323,6 +1662,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sn_risk_m2m_risk_control` | `sn_risk_risk` | reference | 0 |
 | `sn_risk_risk` | `source_risk` | reference | 0 |
+
+## → `sn_rtbi_report_template` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_case` | `rtbi_report_template` | reference | 2 |
 
 ## → `sn_sec_cmn_filter_group` (display field `?`)
 
@@ -1725,6 +2070,16 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sn_doc_task` | `pdf_document` | reference | 0 |
+| `sn_hr_core_case` | `generated_document` | reference | 2 |
+| `sn_hr_er_case` | `summary_report_id` | reference | 0 |
+| `task` | `sn_esign_document` | reference | 30 |
+
+## → `sys_data_source` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_breakdowns` | `data_source` | reference | 0 |
+| `pa_indicators` | `data_source` | reference | 0 |
 
 ## → `sys_db_object` (display field `label`)
 
@@ -1765,7 +2120,8 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `contract_sla` | `flow` | reference | 0 |
-| `sc_cat_item` | `flow_designer_flow` | reference | 1 |
+| `sc_cat_item` | `flow_designer_flow` | reference | 2 |
+| `sn_hr_core_service` | `flow` | reference | 0 |
 
 ## → `sys_number` (display field `?`)
 
@@ -1777,7 +2133,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sys_metadata` | `sys_package` | reference | 12 |
+| `sys_metadata` | `sys_package` | reference | 25 |
 
 ## → `sys_perspective` (display field `?`)
 
@@ -1791,11 +2147,23 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `cmn_location` | `phone_territory` | reference | 0 |
 
+## → `sys_relationship` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_hr_core_service` | `subject_person_related_lists` | glide_list | 0 |
+
+## → `sys_report_source` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `pa_cubes` | `report_source` | reference | 0 |
+
 ## → `sys_scope` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sys_metadata` | `sys_scope` | reference | 12 |
+| `sys_metadata` | `sys_scope` | reference | 25 |
 
 ## → `sys_script_include` (display field `?`)
 
@@ -1807,13 +2175,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sc_cat_item` | `template` | reference | 1 |
+| `sc_cat_item` | `template` | reference | 2 |
 
 ## → `sys_ui_macro` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sc_cat_item` | `custom_cart` | reference | 1 |
+| `sc_cat_item` | `custom_cart` | reference | 2 |
 
 ## → `sys_ui_theme` (display field `?`)
 
@@ -1860,6 +2228,11 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `incident` | `resolved_by` | reference | 0 |
 | `kb_knowledge` | `author` | reference | 1 |
 | `kb_knowledge` | `revised_by` | reference | 1 |
+| `pa_breakdowns` | `users` | glide_list | 0 |
+| `pa_indicators` | `contributor` | reference | 0 |
+| `pa_indicators_definition` | `users` | glide_list | 1 |
+| `pa_targets` | `owner` | reference | 0 |
+| `pa_targets` | `responsible_users` | glide_list | 0 |
 | `problem` | `confirmed_by` | reference | 0 |
 | `problem` | `fix_by` | reference | 0 |
 | `problem` | `fix_communicated_by` | reference | 0 |
@@ -1869,7 +2242,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `problem_task` | `completed_by` | reference | 0 |
 | `problem_task` | `reopened_by` | reference | 0 |
 | `problem_task` | `started_by` | reference | 0 |
-| `sc_cat_item` | `owner` | reference | 1 |
+| `sc_cat_item` | `owner` | reference | 2 |
 | `sc_req_item` | `requested_for` | reference | 0 |
 | `sc_request` | `requested_for` | reference | 0 |
 | `service_offering` | `technical_contact` | reference | 0 |
@@ -1904,6 +2277,17 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_grc_item` | `owner` | reference | 2 |
 | `sn_grc_item` | `respondents` | glide_list | 2 |
 | `sn_grc_profile` | `owned_by` | reference | 0 |
+| `sn_hr_core_case` | `case_support_team` | glide_list | 2 |
+| `sn_hr_core_case` | `collaborators` | glide_list | 2 |
+| `sn_hr_core_case` | `opened_for` | reference | 2 |
+| `sn_hr_core_case` | `subject_person` | reference | 2 |
+| `sn_hr_core_job` | `manager` | reference | 0 |
+| `sn_hr_core_job` | `user` | reference | 0 |
+| `sn_hr_core_profile` | `user` | reference | 0 |
+| `sn_hr_core_task` | `attendees` | glide_list | 0 |
+| `sn_hr_er_corrective_action` | `also_present` | glide_list | 0 |
+| `sn_hr_er_corrective_action` | `discussion_held_by` | reference | 0 |
+| `sn_hr_er_involved_party` | `user` | reference | 0 |
 | `sn_si_incident` | `affected_user` | reference | 0 |
 | `sn_si_incident` | `allowed_members` | glide_list | 0 |
 | `sn_si_incident` | `new_pir_respondents` | glide_list | 0 |
@@ -1940,12 +2324,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sys_user_has_role` | `user` | reference | 0 |
 | `sysapproval_approver` | `approver` | reference | 0 |
 | `sysapproval_group` | `approval_user` | reference | 0 |
-| `task` | `additional_assignee_list` | glide_list | 26 |
-| `task` | `assigned_to` | reference | 26 |
-| `task` | `closed_by` | reference | 26 |
-| `task` | `opened_by` | reference | 26 |
-| `task` | `watch_list` | glide_list | 26 |
-| `task` | `work_notes_list` | glide_list | 26 |
+| `task` | `additional_assignee_list` | glide_list | 30 |
+| `task` | `assigned_to` | reference | 30 |
+| `task` | `closed_by` | reference | 30 |
+| `task` | `opened_by` | reference | 30 |
+| `task` | `watch_list` | glide_list | 30 |
+| `task` | `work_notes_list` | glide_list | 30 |
 
 ## → `sys_user_group` (display field `name`)
 
@@ -1959,7 +2343,9 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmdb_ci_service` | `user_group` | reference | 8 |
 | `cmn_location` | `managed_by_group` | reference | 0 |
 | `kb_knowledge` | `ownership_group` | reference | 1 |
-| `sc_cat_item` | `group` | reference | 1 |
+| `pa_breakdowns` | `groups` | glide_list | 0 |
+| `pa_indicators_definition` | `groups` | glide_list | 1 |
+| `sc_cat_item` | `group` | reference | 2 |
 | `sm_order` | `qualification_group` | reference | 2 |
 | `sm_task` | `dispatch_group` | reference | 2 |
 | `sn_audit_engagement` | `confidential_user_groups` | glide_list | 0 |
@@ -1970,6 +2356,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_grc_issue` | `confidential_user_groups` | glide_list | 0 |
 | `sn_grc_issue` | `issue_manager_group` | reference | 0 |
 | `sn_grc_item` | `owning_group` | reference | 2 |
+| `sn_hr_core_task` | `groups` | glide_list | 0 |
 | `sn_si_incident` | `allowed_groups` | glide_list | 0 |
 | `sn_vul_app_vulnerable_item` | `assignment_group` | reference | 0 |
 | `sn_vul_remediation_task` | `assignment_group` | reference | 0 |
@@ -1980,8 +2367,8 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sys_user_grmember` | `group` | reference | 0 |
 | `sys_user_group` | `parent` | reference | 0 |
 | `sys_user_has_role` | `granted_by` | reference | 0 |
-| `task` | `assignment_group` | reference | 26 |
-| `task` | `group_list` | glide_list | 26 |
+| `task` | `assignment_group` | reference | 30 |
+| `task` | `group_list` | glide_list | 30 |
 
 ## → `sys_user_group_type` (display field `name`)
 
@@ -2025,12 +2412,15 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sm_order` | `initiated_from` | reference | 2 |
 | `sm_task` | `initiated_from` | reference | 2 |
 | `sn_grc_profile` | `task` | reference | 0 |
+| `sn_hr_core_case` | `initiated_from` | reference | 2 |
+| `sn_hr_core_case` | `transferred_to` | reference | 2 |
+| `sn_hr_core_task` | `depends_on` | reference | 0 |
 | `sn_si_m2m_task_affected_user` | `task` | reference | 0 |
 | `sn_ti_m2m_task_observable` | `task` | reference | 0 |
 | `sysapproval_approver` | `sysapproval` | reference | 0 |
-| `task` | `parent` | reference | 26 |
-| `task` | `rejection_goto` | reference | 26 |
-| `task` | `universal_request` | reference | 26 |
+| `task` | `parent` | reference | 30 |
+| `task` | `rejection_goto` | reference | 30 |
+| `task` | `universal_request` | reference | 30 |
 | `task_ci` | `task` | reference | 0 |
 | `task_cmdb_ci_business_app` | `task` | reference | 0 |
 | `task_cmdb_ci_service` | `task` | reference | 0 |
@@ -2048,7 +2438,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `kb_knowledge` | `taxonomy_topic` | reference | 1 |
-| `sc_cat_item` | `taxonomy_topic` | reference | 1 |
+| `sc_cat_item` | `taxonomy_topic` | reference | 2 |
 
 ## → `user_criteria` (display field `?`)
 
@@ -2056,7 +2446,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `kb_knowledge` | `can_read_user_criteria` | glide_list | 1 |
 | `kb_knowledge` | `cannot_read_user_criteria` | glide_list | 1 |
-| `sc_cat_item` | `secondary_owners` | glide_list | 1 |
+| `sc_cat_item` | `secondary_owners` | glide_list | 2 |
 
 ## → `vendor_type` (display field `?`)
 
@@ -2068,7 +2458,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `wf_activity` | reference | 26 |
+| `task` | `wf_activity` | reference | 30 |
 
 ## → `wf_context` (display field `?`)
 
@@ -2081,7 +2471,8 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `contract_sla` | `workflow` | reference | 0 |
-| `sc_cat_item` | `workflow` | reference | 1 |
+| `sc_cat_item` | `workflow` | reference | 2 |
+| `sn_hr_core_case` | `workflow` | reference | 2 |
 
 ## → `wm_order` (display field `number`)
 

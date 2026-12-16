@@ -1,0 +1,46 @@
+{
+  "slug": "employee-center",
+  "title": "Employee Center Pro and Content Publishing",
+  "install": {
+    "name": "Employee Center Pro and Content Publishing",
+    "id": "com.sn_ex_employee_center_pro",
+    "kind": "plugin",
+    "export": "instance-hr"
+  },
+  "labels": [
+    "Employee Center Pro",
+    "Employee Center",
+    "Employee Center Core",
+    "Content Publishing",
+    "Content Experiences",
+    "Content Engagement for Employee Center Pro"
+  ],
+  "summary": "The employee portal and the tools for publishing news, campaigns and events in it. It came with HR Lifecycle Events. Listed here by table only.",
+  "what_it_adds": [
+    "Portal content, audiences and schedules.",
+    "Campaigns, views, reactions and comments.",
+    "Content and feedback tasks (children of task)."
+  ],
+  "data": [],
+  "dependencies": [],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "28 content records are present. There are no campaigns, views or comments."
+  ],
+  "table_notes": {
+    "sn_cd_content_base": "Parent of all portal content.",
+    "sn_cd_content_visibility": "When and to whom content is shown.",
+    "sn_cd_audience": "A group of people content is meant for.",
+    "sn_cd_task": "Work on a piece of content.",
+    "sn_ca_campaign": "A campaign that delivers content to employees.",
+    "sn_ce_view": "Views of a content item.",
+    "sn_ce_comment": "Comments on a content item.",
+    "sn_ex_sp_pro_feedback_task": "Follow-up on employee feedback."
+  },
+  "column_notes": {},
+  "doc_sources": [],
+  "confidence": "inferred",
+  "notes": [
+    "These tables describe portal content. Requests that employees submit are in sc_req_item, incident or sn_hr_core_case."
+  ]
+}

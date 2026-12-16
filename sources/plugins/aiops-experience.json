@@ -1,0 +1,67 @@
+{
+  "slug": "aiops-experience",
+  "title": "AIOps Experience",
+  "install": {
+    "name": "AIOps Experience",
+    "id": "sn_sow_aiops",
+    "kind": "store_app",
+    "export": "instance-hr",
+    "version": "27.2.68"
+  },
+  "labels": [
+    "AIOps Dashboards",
+    "Event Management Core",
+    "ITOM AIOPS Config Center",
+    "Service Operations Workspace Alert Automation",
+    "Service Operations Workspace Alert Automation API",
+    "Service Operations Workspace Alert Mngmt",
+    "Service Operations Workspace Express List App",
+    "Service Operations Workspace Integrations launchpad",
+    "Service Operations Workspace Service Reliability Management (SRM) Common"
+  ],
+  "summary": "Gives operators a workspace for monitoring alerts: alert lists, grouping, automation, service dashboards and a launchpad for connecting monitoring tools. Listed here by table only.",
+  "what_it_adds": [
+    "Alert automation rules and workspace settings.",
+    "Lists of the CIs and services an alert affects.",
+    "Definitions of monitoring integrations."
+  ],
+  "data": [
+    {
+      "table": "sn_em_ai_alert_cis",
+      "holds": "CIs an alert affects.",
+      "written_by": "Event Management, when it processes alerts (inferred)."
+    },
+    {
+      "table": "sn_em_ai_alert_services",
+      "holds": "Services an alert affects.",
+      "written_by": "Event Management, when it processes alerts (inferred)."
+    }
+  ],
+  "dependencies": [
+    "Event Management (com.glideapp.itom.snac)",
+    "Performance Analytics Premium (com.snc.pa.premium)",
+    "Performance Analytics content pack for Event Management (com.snc.pa.em)"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Installed with demo data. 30 alert-CI rows and 64 alert-service rows are present.",
+    "This was the first store app installed with tools/install_apps.py."
+  ],
+  "table_notes": {
+    "sn_em_ai_alert_cis": "CIs an alert affects.",
+    "sn_em_ai_alert_services": "Services an alert affects.",
+    "sn_em_ai_alert_tags": "Tags of an alert.",
+    "sn_em_ai_alert_resolution": "How an alert was resolved.",
+    "sn_aiops_dashboard_impacted_cmdb_ci": "Summary of affected CIs for a dashboard.",
+    "sn_aiops_dashboard_last_outage": "Last outage per service for a dashboard."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/components-installed-with-sow-itom.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "The alerts themselves are in em_alert. See the Event Management page.",
+    "Most tables here are settings or caches for the workspace and not useful for reporting."
+  ]
+}

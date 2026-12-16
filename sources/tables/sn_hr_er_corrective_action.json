@@ -1,0 +1,198 @@
+{
+  "table": "sn_hr_er_corrective_action",
+  "label": "Corrective Action",
+  "extends": null,
+  "group": "hr",
+  "description": "A measure taken after an allegation, from a verbal warning to termination.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Employee Relations plugin.",
+    "It is not a task: it has its own status column and no assignment group.",
+    "HR data is confidential. According to the docs, even a system administrator without an HR role sees only part of it, so an export can lack rows or values. Check who may see a report before you build it."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_er_case",
+      "via": "sn_hr_er_corrective_action.hr_case -> sn_hr_er_case",
+      "why": "The case"
+    },
+    {
+      "table": "sn_hr_er_involved_party",
+      "via": "sn_hr_er_corrective_action.involved_party -> sn_hr_er_involved_party",
+      "why": "Person concerned"
+    }
+  ],
+  "columns": [
+    {
+      "name": "allegation",
+      "label": "Allegation",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_er_allegation",
+      "description": "Allegation the action answers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "also_present",
+      "label": "Also present",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Other people at the discussion.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "corrective_action_type",
+      "label": "Corrective action type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Verbal warning, written warning, suspension or termination.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations",
+      "choices": [
+        {
+          "value": "verbal",
+          "label": "Verbal warning"
+        },
+        {
+          "value": "written",
+          "label": "Written warning"
+        },
+        {
+          "value": "suspension",
+          "label": "Suspension"
+        },
+        {
+          "value": "termination",
+          "label": "Termination"
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Details of the action. Confidential.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "discussion_date",
+      "label": "Discussion date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date of the discussion with the employee.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "discussion_held_by",
+      "label": "Discussion held by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who held the discussion.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "due_date",
+      "label": "Due date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the action has to be done.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "hr_case",
+      "label": "HR case",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_er_case",
+      "description": "Employee relations case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "involved_party",
+      "label": "Involved party",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_er_involved_party",
+      "description": "Person the action applies to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the action.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Draft, ready, in progress or completed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations",
+      "choices": [
+        {
+          "value": "draft",
+          "label": "Draft"
+        },
+        {
+          "value": "ready",
+          "label": "Ready"
+        },
+        {
+          "value": "in_progress",
+          "label": "In progress"
+        },
+        {
+          "value": "completed",
+          "label": "Completed"
+        }
+      ]
+    }
+  ],
+  "plugin": "Human Resources: Employee Relations"
+}

@@ -8,7 +8,9 @@
   "display_field": "name",
   "display_field_confidence": "instance",
   "doc_sources": [],
-  "notes": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Policy and Compliance Management plugin."
+  ],
   "related_tables": [
     {
       "table": "sn_compliance_citation",

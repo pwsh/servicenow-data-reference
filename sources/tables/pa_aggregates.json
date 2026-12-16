@@ -1,0 +1,175 @@
+{
+  "table": "pa_aggregates",
+  "label": "Time series",
+  "extends": "sys_metadata",
+  "group": "analytics",
+  "description": "A time series: a calculation over several periods, such as a 7-day average or a year-to-date sum. Its label is Time series.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Part of the Performance Analytics plugin (com.snc.pa), which was active on the checked instance before Premium was added.",
+    "Results are probably calculated when shown: the score tables have no column for the time series (inferred)."
+  ],
+  "related_tables": [
+    {
+      "table": "pa_targets",
+      "via": "pa_targets.aggregate -> pa_aggregates",
+      "why": "Targets on a time series"
+    }
+  ],
+  "columns": [
+    {
+      "name": "func",
+      "label": "Function",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Function applied over the periods, stored as a number. The codes were not checked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "interval",
+      "label": "Interval",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Period the function covers, such as week, month or year to date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Day"
+        },
+        {
+          "value": "2",
+          "label": "Week"
+        },
+        {
+          "value": "3",
+          "label": "Month"
+        },
+        {
+          "value": "4",
+          "label": "Quarter"
+        },
+        {
+          "value": "5",
+          "label": "Fiscal quarter"
+        },
+        {
+          "value": "6",
+          "label": "Year"
+        },
+        {
+          "value": "7",
+          "label": "Fiscal year"
+        },
+        {
+          "value": "14",
+          "label": "Week +"
+        },
+        {
+          "value": "15",
+          "label": "Month +"
+        },
+        {
+          "value": "16",
+          "label": "Quarter +"
+        },
+        {
+          "value": "17",
+          "label": "Fiscal quarter +"
+        },
+        {
+          "value": "18",
+          "label": "Year +"
+        },
+        {
+          "value": "19",
+          "label": "Fiscal year +"
+        },
+        {
+          "value": "8",
+          "label": "Week to date"
+        },
+        {
+          "value": "9",
+          "label": "Month to date"
+        },
+        {
+          "value": "10",
+          "label": "Quarter to date"
+        },
+        {
+          "value": "11",
+          "label": "Fiscal quarter to date"
+        },
+        {
+          "value": "12",
+          "label": "Year to date"
+        },
+        {
+          "value": "13",
+          "label": "Fiscal year to date"
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "translated_field",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the time series.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Position in the list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "range",
+      "label": "Range",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of periods in a running calculation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "sys_overrides",
+      "label": "Overrides",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_aggregates",
+      "description": "Time series in a parent domain that this one replaces.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    }
+  ],
+  "plugin": "Performance Analytics",
+  "preinstalled": true
+}

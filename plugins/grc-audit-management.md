@@ -50,6 +50,7 @@ A paid subscription is normally needed in production. On this developer instance
 | Table | Label | Extends | Curated | Note |
 |---|---|---|---|---|
 | [`sn_audit_engagement`](../tables/sn_audit_engagement.md) | Engagement | [`planned_task`](../tables/planned_task.md) | yes | An audit engagement: one audit with its scope, auditors, dates, findings and result. |
+| `sn_grc_m2m_issue_engagement` | Issue to Engagement | [`sn_grc_m2m_issue_base`](../tables/sn_grc_m2m_issue_base.md) | no |  |
 
 ## All tables of the application
 
@@ -124,6 +125,14 @@ Extends [`planned_task`](../tables/planned_task.md). Inherited columns are not r
 | `template_type` | Template type | string |  | Kind of report template. |
 | `timecard_approver` | Time card approvers | glide_list | [`sys_user`](../tables/sys_user.md) | People who approve time cards booked on the engagement. |
 | `top_plan` | Parent plan | reference | `sn_audit_advanced_plan` | Audit plan the engagement belongs to. |
+
+### `sn_grc_m2m_issue_engagement` Issue to Engagement
+
+Extends [`sn_grc_m2m_issue_base`](../tables/sn_grc_m2m_issue_base.md). Inherited columns are not repeated here.
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `sn_audit_engagement` | Name | reference | [`sn_audit_engagement`](../tables/sn_audit_engagement.md) | Name |
 
 ## Notes for models
 

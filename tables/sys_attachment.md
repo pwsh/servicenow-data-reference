@@ -78,6 +78,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `sn_doc_task` | `pdf_document` | `sys_attachment` |
+| `sn_hr_core_case` | `generated_document` | `sys_attachment` |
+| `sn_hr_er_case` | `summary_report_id` | `sys_attachment` |
+| `task` | `sn_esign_document` | `sys_attachment` |
 
 ## Related tables and join paths
 

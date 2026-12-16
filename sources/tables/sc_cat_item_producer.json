@@ -1,0 +1,144 @@
+{
+  "table": "sc_cat_item_producer",
+  "label": "Record Producer",
+  "extends": "sc_cat_item",
+  "group": "catalog",
+  "source": "instance",
+  "description": "A record producer: a catalog form that creates a record in another table, such as an incident or an HR case, instead of a requested item.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "It is also a row in sc_cat_item with the same sys_id. Name, category and active are there.",
+    "Submitting one creates the target record, not a sc_req_item, so count its use in the target table."
+  ],
+  "related_tables": [
+    {
+      "table": "sc_cat_item",
+      "via": "extends sc_cat_item",
+      "why": "Name, category, active"
+    },
+    {
+      "table": "sn_hr_core_service",
+      "via": "sn_hr_core_service.producer -> sc_cat_item_producer",
+      "why": "HR service requested through the form"
+    }
+  ],
+  "columns": [
+    {
+      "name": "allow_edit",
+      "label": "Allow edit",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the generated record can be changed afterwards.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "can_cancel",
+      "label": "Can cancel",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the form shows a cancel button.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "post_insert_script",
+      "label": "Post insert script",
+      "type": "script_plain",
+      "choice": false,
+      "reference": null,
+      "description": "Script that runs after the record is created.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    },
+    {
+      "name": "redirect_url",
+      "label": "Redirect to",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Where the user lands after submitting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "generated_record",
+          "label": "Generated task record"
+        },
+        {
+          "value": "catalog_home",
+          "label": "Catalog homepage"
+        }
+      ]
+    },
+    {
+      "name": "save_options",
+      "label": "Save options",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Settings for saving an unfinished form.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "destination",
+          "label": "Save in destination"
+        }
+      ]
+    },
+    {
+      "name": "save_script",
+      "label": "Save script",
+      "type": "script_plain",
+      "choice": false,
+      "reference": null,
+      "description": "Script that runs when an unfinished form is saved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    },
+    {
+      "name": "script",
+      "label": "Script",
+      "type": "script_plain",
+      "choice": false,
+      "reference": null,
+      "description": "Script that fills the new record from the answers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    },
+    {
+      "name": "table_name",
+      "label": "Table name",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table in which the record is created, for example incident or sn_hr_core_case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "view",
+      "label": "View",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Form view used for the created record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ]
+}

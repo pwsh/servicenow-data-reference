@@ -1,0 +1,290 @@
+{
+  "table": "pa_breakdowns",
+  "label": "Breakdown",
+  "extends": "sys_metadata",
+  "group": "analytics",
+  "description": "A way to split a score, such as by priority, assignment group or category.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/create-breakdown-mapping.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-architecture.html"
+  ],
+  "notes": [
+    "Part of the Performance Analytics plugin (com.snc.pa), which was active on the checked instance before Premium was added.",
+    "The column used can differ per table. The mappings are in pa_breakdown_mappings (not curated)."
+  ],
+  "related_tables": [
+    {
+      "table": "pa_dimensions",
+      "via": "pa_breakdowns.dimension -> pa_dimensions",
+      "why": "Possible elements"
+    },
+    {
+      "table": "pa_indicator_breakdowns",
+      "via": "pa_indicator_breakdowns.breakdown -> pa_breakdowns",
+      "why": "Indicators that use it"
+    },
+    {
+      "table": "pa_scores_l1",
+      "via": "pa_scores_l1.breakdown -> pa_breakdowns",
+      "why": "Scores"
+    }
+  ],
+  "columns": [
+    {
+      "name": "data_source",
+      "label": "Data source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_data_source",
+      "description": "Outside data source, for external breakdowns.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "default_filter",
+      "label": "Default elements filter",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_filters",
+      "description": "Filter applied first to the elements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "What the breakdown groups by.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "dimension",
+      "label": "Breakdown source",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_dimensions",
+      "description": "Breakdown source: the list of possible elements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "display",
+      "label": "Display",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if it is shown in lists of breakdowns.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "facts_table",
+      "label": "Facts table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the field mapping on the breakdown itself. Mappings per table are in pa_breakdown_mappings.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "field",
+      "label": "Field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "Column of the facts table that holds the element.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "groups",
+      "label": "Groups",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups that can see it, when visible_to is 3.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Internal number. Join on sys_id.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "translated_field",
+      "choice": false,
+      "reference": null,
+      "description": "Name, for example Priority or Assignment Group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "role_override",
+      "label": "Visible by all roles",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if every role can see it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "roles",
+      "label": "Roles",
+      "type": "user_roles",
+      "choice": false,
+      "reference": null,
+      "description": "Roles that can see it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "script",
+      "label": "Script",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_scripts",
+      "description": "Script that returns the element, when scripted is true.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "scripted",
+      "label": "Scripted",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if a script maps records to elements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "sql_statement",
+      "label": "SQL statement",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Query for an external source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "sys_overrides",
+      "label": "Overrides",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_breakdowns",
+      "description": "Breakdown in a parent domain that this one replaces.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "1 automated, 2 manual, 3 external.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Automated"
+        },
+        {
+          "value": "2",
+          "label": "Manual"
+        },
+        {
+          "value": "3",
+          "label": "External"
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "label": "Users",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Users who can see it, when visible_to is 3.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "visible_to",
+      "label": "Visible to",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "2 everyone, 3 only the listed groups and users.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics",
+      "choices": [
+        {
+          "value": "2",
+          "label": "Everyone"
+        },
+        {
+          "value": "3",
+          "label": "Groups and Users"
+        }
+      ]
+    }
+  ],
+  "plugin": "Performance Analytics",
+  "preinstalled": true
+}

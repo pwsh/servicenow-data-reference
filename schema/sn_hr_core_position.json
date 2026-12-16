@@ -1,0 +1,136 @@
+{
+ "table": "sn_hr_core_position",
+ "label": "Position",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "position",
+ "group": "hr",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_position",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "True if the position is in use."
+  },
+  {
+   "name": "department",
+   "label": "Department",
+   "type": "reference",
+   "reference": "cmn_department",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_position",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Department the position belongs to."
+  },
+  {
+   "name": "position",
+   "label": "Position",
+   "type": "translated_text",
+   "max_length": 60,
+   "choice": false,
+   "defined_on": "sn_hr_core_position",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Name of the position."
+  },
+  {
+   "name": "sn_hr_integr_fw_correlation_id",
+   "label": "Correlation ID",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_core_position",
+   "confidence": "instance",
+   "plugin": "Enterprise Service Management Integrations Framework",
+   "description": "Key of the position in the outside HR system."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "Human Resources: Core"
+}

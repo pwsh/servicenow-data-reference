@@ -1,0 +1,34 @@
+{
+ "build": {
+  "glide.war": "glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip"
+ },
+ "choices": 5860,
+ "dictionary_entries": 78645,
+ "exported_at": "2026-12-16T18:44:49+00:00",
+ "labels": 78926,
+ "languages": [
+  "en",
+  "de"
+ ],
+ "note": "Instance URL and user intentionally not recorded.",
+ "prefixes": [
+  "sn_sow_",
+  "sn_em_",
+  "em_",
+  "sn_aiops_",
+  "sn_itom_",
+  "itom_config_",
+  "sn_alert_map_",
+  "sn_cloud_",
+  "sn_cow_",
+  "sn_disco_cd_",
+  "sn_cd_",
+  "sn_ca_",
+  "sn_ce_",
+  "sn_ex_sp_pro_",
+  "sn_esign_"
+ ],
+ "relationship_types": 52,
+ "subclasses": true,
+ "tables": 1344
+}

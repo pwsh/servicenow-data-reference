@@ -1,0 +1,62 @@
+{
+  "table": "sn_hr_core_topic_category",
+  "label": "Topic Category",
+  "extends": "sys_metadata",
+  "group": "hr",
+  "description": "First level of the HR categorisation below a center of excellence (COE).",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-centers-of-excellence-coes.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Core plugin.",
+    "coe holds a table name, not a reference. The list of COEs is in sn_hr_core_coe (not curated)."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_topic_detail",
+      "via": "sn_hr_core_topic_detail.topic_category -> sn_hr_core_topic_category",
+      "why": "Level below"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if it can be used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "coe",
+      "label": "COE",
+      "type": "table_name",
+      "choice": true,
+      "reference": null,
+      "description": "Case table of the center of excellence the category belongs to, for example sn_hr_core_case_payroll.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the topic category.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core"
+    }
+  ],
+  "plugin": "Human Resources: Core"
+}

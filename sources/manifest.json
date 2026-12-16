@@ -125,6 +125,139 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-16T05:36:20+00:00"
  },
+ "emplsm/c_hrprofilerecords": {
+  "title": "HR Profile",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_HRProfileRecords.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:40+00:00"
+ },
+ "emplsm/c_hrprofilesecurity": {
+  "title": "HR profile and HR case security",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_HRProfileSecurity.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:41+00:00"
+ },
+ "emplsm/c_manageroles": {
+  "title": "Manage HR roles",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_ManageRoles.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:48+00:00"
+ },
+ "emplsm/components-installed-with-case-and-knowledge-management": {
+  "title": "Components installed",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/components-installed-with-case-and-knowledge-management.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:52+00:00"
+ },
+ "emplsm/components-installed-with-enterprise-onboarding-and-transitions": {
+  "title": "Components installed with Lifecycle Events",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/lifecycle-events/components-installed-with-enterprise-onboarding-and-transitions.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:54+00:00"
+ },
+ "emplsm/hr-centers-of-excellence-coes": {
+  "title": "HR Centers of Excellence data model",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-centers-of-excellence-coes.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:38+00:00"
+ },
+ "emplsm/hr-er-allegation-types": {
+  "title": "Employee relations allegation types and subtypes",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-er-allegation-types.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:50+00:00"
+ },
+ "emplsm/hr-er-case-restriction": {
+  "title": "Employee Relations case restrictions",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-er-case-restriction.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:49+00:00"
+ },
+ "emplsm/hr-profile-encrypted-fields": {
+  "title": "HR profile encrypted tax identification fields",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-profile-encrypted-fields.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:42+00:00"
+ },
+ "emplsm/hr-service-configuration": {
+  "title": "HR service configuration",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-service-configuration.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:39+00:00"
+ },
+ "emplsm/hrsd-csdm": {
+  "title": "HR Service Delivery and CSDM tables",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hrsd-csdm.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:51+00:00"
+ },
+ "emplsm/reclassify-hr-case": {
+  "title": "Transfer an HR case",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/reclassify-hr-case.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:46+00:00"
+ },
+ "emplsm/t_createanhrcase": {
+  "title": "Work an HR case",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_CreateAnHRCase.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:43+00:00"
+ },
+ "emplsm/t_genhrprofile": {
+  "title": "Generate HR Profiles",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_GenHRProfile.html",
+  "release": "Brazil",
+  "updated": "March 12, 2026",
+  "fetched_at": "2026-12-16T18:56:53+00:00"
+ },
+ "emplsm/t_suspendandresumeanhrcase": {
+  "title": "Suspend and resume an HR case",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_SuspendAndResumeAnHRCase.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:47+00:00"
+ },
+ "emplsm/t_viewanhrtask": {
+  "title": "Adding an HR task to an HR case",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_ViewAnHRTask.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:45+00:00"
+ },
+ "emplsm/t_viewhrcaseinformation": {
+  "title": "View HR case information",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_ViewHRCaseInformation.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:44+00:00"
+ },
+ "emplsm/train-model-ettr": {
+  "title": "Estimated time to resolve HR cases",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/train-model-ettr.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:52+00:00"
+ },
+ "emplsm/viewhrtaskinformation": {
+  "title": "View HR task information",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/ViewHRTaskInformation.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:45+00:00"
+ },
  "fsm/work-order-states": {
   "title": "Work order states",
   "url": "https://www.servicenow.com/docs/r/field-service-management/work-order-management/work-order-states.html",
@@ -524,6 +657,27 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:54+00:00"
  },
+ "itom/cloud-ops-wrksp-dashboard": {
+  "title": "Cloud Discovery Workspace dashboard",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/cloud-ops-wrksp-dashboard.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:11+00:00"
+ },
+ "itom/components-installed-with-sow-itom": {
+  "title": "Components installed with AIOps Experience",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/components-installed-with-sow-itom.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:08+00:00"
+ },
+ "itom/cow-landing-page": {
+  "title": "Cloud Discovery Workspace",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/cow-landing-page.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:09+00:00"
+ },
  "itom/data-collected-by-itom-visibility": {
   "title": "Data collected by ITOM Visibility",
   "url": "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/data-collected-by-itom-visibility.html",
@@ -551,6 +705,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:45+00:00"
+ },
+ "itom/install-cloud-ops-wrksp": {
+  "title": "Install Cloud Discovery Workspace",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/install-cloud-ops-wrksp.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:10+00:00"
  },
  "itom/mssql-data-collected-pattern": {
   "title": "Microsoft SQL Server and Cluster",
@@ -1412,6 +1573,90 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:06+00:00"
+ },
+ "par/automated-indicators": {
+  "title": "Automated indicators",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/automated-indicators.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:00+00:00"
+ },
+ "par/c_indicators": {
+  "title": "Indicators",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_Indicators.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:58+00:00"
+ },
+ "par/c_indicatorsources": {
+  "title": "Indicator sources",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_IndicatorSources.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:59+00:00"
+ },
+ "par/configure-breakdown-matrix": {
+  "title": "Collect and manage a matrix of breakdowns",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/configure-breakdown-matrix.html",
+  "release": "Brazil",
+  "updated": "February 2, 2023",
+  "fetched_at": "2026-12-16T18:57:03+00:00"
+ },
+ "par/create-breakdown-mapping": {
+  "title": "Assign and map breakdowns",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/create-breakdown-mapping.html",
+  "release": "Brazil",
+  "updated": "August 3, 2023",
+  "fetched_at": "2026-12-16T18:57:02+00:00"
+ },
+ "par/installed-tables-jobs-and-properties": {
+  "title": "Installed jobs, tables, and properties",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/installed-tables-jobs-and-properties.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:05+00:00"
+ },
+ "par/kpi-details-targets": {
+  "title": "Targets and thresholds",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/kpi-details-targets.html",
+  "release": "Brazil",
+  "updated": "August 3, 2023",
+  "fetched_at": "2026-12-16T18:57:06+00:00"
+ },
+ "par/pa-architecture": {
+  "title": "Performance Analytics architecture",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-architecture.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:57+00:00"
+ },
+ "par/pa-data-flow": {
+  "title": "Performance Analytics data flow",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-data-flow.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:56:56+00:00"
+ },
+ "par/pa-overview": {
+  "title": "Performance Analytics (Indicator data sources)",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-overview.html",
+  "release": "Brazil",
+  "updated": "February 2, 2023",
+  "fetched_at": "2026-12-16T18:56:55+00:00"
+ },
+ "par/pa-vs-reporting-pa": {
+  "title": "Performance Analytics indicators compared to table data",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-vs-reporting-pa.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:04+00:00"
+ },
+ "par/t_createanautomatedindicator": {
+  "title": "Create an automated indicator",
+  "url": "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/t_CreateAnAutomatedIndicator.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:01+00:00"
  },
  "platadm/audit-currency-fields": {
   "title": "Default currency fields in audit records",
@@ -2715,12 +2960,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:03+00:00"
  },
+ "platcap/csdm-life-cycle-mapping-form": {
+  "title": "Life cycle mapping form",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cycle-mapping-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:06+00:00"
+ },
  "platcap/csdm-life-cycle-standard-values": {
   "title": "Synchronize life cycle",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cycle-standard-values.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:18+00:00"
+ },
+ "platcap/csdm-life-cyle-terms": {
+  "title": "Life-cycle terms",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cyle-terms.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T18:57:07+00:00"
  },
  "platcap/csdm-lifecy-tables-intang-logical": {
   "title": "Intangible/logical tables",

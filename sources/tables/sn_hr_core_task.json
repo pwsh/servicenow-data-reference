@@ -1,0 +1,669 @@
+{
+  "table": "sn_hr_core_task",
+  "label": "HR Task",
+  "extends": "task",
+  "group": "hr",
+  "description": "A piece of work inside an HR case, done by HR or by the employee, for example signing a document or uploading a file.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_ViewAnHRTask.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/ViewHRTaskInformation.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Core plugin.",
+    "State values (task.state on this table): 1 Draft, 10 Ready, 18 Work in Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled, 9 Skipped. 16 and 17 exist but are inactive.",
+    "The case is task.parent. There is no separate case column.",
+    "The checked instance has no HR tasks, even with demo data.",
+    "HR data is confidential. According to the docs, even a system administrator without an HR role sees only part of it, so an export can lack rows or values. Check who may see a report before you build it."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_case",
+      "via": "sn_hr_core_task.parent -> sn_hr_core_case",
+      "why": "The case"
+    },
+    {
+      "table": "task",
+      "via": "extends task",
+      "why": "State, assignment, due date"
+    }
+  ],
+  "columns": [
+    {
+      "name": "acknowledgment_text",
+      "label": "Acknowledgment text",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Text the employee has to confirm.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "attendees",
+      "label": "Attendees",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People invited to the meeting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "awa_queue",
+      "label": "AWA Queue",
+      "type": "reference",
+      "choice": false,
+      "reference": "awa_queue",
+      "description": "Work queue that offers the task to agents.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "cloned_from",
+      "label": "Cloned from",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_task",
+      "description": "Task this one was copied from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "date_offset_quantity",
+      "label": "Date offset quantity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of units used to calculate the due date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "date_offset_type",
+      "label": "Date offset type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the due date is before, on or after the reference date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "before",
+          "label": "Before"
+        },
+        {
+          "value": "on",
+          "label": "On"
+        },
+        {
+          "value": "after",
+          "label": "After"
+        }
+      ]
+    },
+    {
+      "name": "date_offset_units",
+      "label": "Date offset units",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Unit of the offset: hours, days, weeks or months.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "hours",
+          "label": "Hours"
+        },
+        {
+          "value": "days",
+          "label": "Days"
+        },
+        {
+          "value": "weeks",
+          "label": "Weeks"
+        },
+        {
+          "value": "months",
+          "label": "Months"
+        }
+      ]
+    },
+    {
+      "name": "days_due_before_start",
+      "label": "Days due before start",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days before the start date on which the task is due.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "depends_on",
+      "label": "Depends on",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task that has to be finished first.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "display_order",
+      "label": "Display order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Position in the list of tasks.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "email_template",
+      "label": "Reminder template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_email_content",
+      "description": "Text of the reminder email.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "employee_form",
+      "label": "Employee form",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_employee_form",
+      "description": "Form the employee fills in.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "end_date",
+      "label": "End date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "End of the scheduled meeting or activity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "external_attendees",
+      "label": "External attendees",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if people outside the company are invited.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "external_attendees_list",
+      "label": "External invite email",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Email addresses of outside attendees.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "generated_id",
+      "label": "Generated id",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Record the task created. Read it with generated_table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "generated_table",
+      "label": "Generated table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record the task created.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "groups",
+      "label": "Groups",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups that support the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "hr_service",
+      "label": "HR Service",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_service",
+      "description": "HR service that fulfils the task. The service of the case is on the parent case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "hr_task_document",
+      "label": "Acknowledgement document",
+      "type": "reference",
+      "choice": false,
+      "reference": "dms_document",
+      "description": "Managed document the employee has to confirm.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "hr_task_type",
+      "label": "HR task type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the task is completed, for example checklist, e-signature, upload or catalog request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "hr_service",
+          "label": "HR Service"
+        },
+        {
+          "value": "collect_Information",
+          "label": "Collect Employee Input"
+        },
+        {
+          "value": "checklist",
+          "label": "Checklist"
+        },
+        {
+          "value": "e_sign",
+          "label": "E-signature"
+        },
+        {
+          "value": "meeting",
+          "label": "Schedule a meeting"
+        },
+        {
+          "value": "mark_when_complete",
+          "label": "Mark When Complete"
+        },
+        {
+          "value": "take_survey",
+          "label": "Take Survey"
+        },
+        {
+          "value": "upload_documents",
+          "label": "Upload Documents"
+        },
+        {
+          "value": "url",
+          "label": "URL"
+        },
+        {
+          "value": "view_video",
+          "label": "View Video"
+        },
+        {
+          "value": "action_url",
+          "label": "Auto-close integration task"
+        }
+      ]
+    },
+    {
+      "name": "integrating_system",
+      "label": "Integrating system",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Outside system used for the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "cicplus",
+          "label": "CICPlus"
+        }
+      ]
+    },
+    {
+      "name": "interval",
+      "label": "Interval (days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days between two reminders.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "meeting_details",
+      "label": "Meeting details",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Text of the meeting invitation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "meeting_subject",
+      "label": "Meeting subject",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Subject of the meeting invitation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "optional",
+      "label": "Optional",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the task does not have to be done.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "order_guide",
+      "label": "Order Guide",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item_guide",
+      "description": "Order guide that fulfils the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "parent_case_users",
+      "label": "Parent case users",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_hr_core_service_approval_option",
+      "description": "User fields of the parent case from which people are taken.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "request_suspension_reason",
+      "label": "Request suspension reason",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Who the task is waiting for: user, company, group or other.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "rich_description",
+      "label": "Description",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Formatted description.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sc_cat_item",
+      "label": "Catalog Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item",
+      "description": "Catalog item that fulfils the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "schedule_method",
+      "label": "Scheduling method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the meeting is scheduled.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "manual",
+          "label": "Manual entry"
+        }
+      ]
+    },
+    {
+      "name": "set_reminder",
+      "label": "Set reminder",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if reminders are sent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "stage",
+      "label": "Stage",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_le_activity_set",
+      "description": "Activity set of the lifecycle event the task belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "start_date",
+      "label": "Start date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Start of the scheduled meeting or activity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "survey",
+      "label": "Survey",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_metric_type",
+      "description": "Survey the employee takes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "survey_instance",
+      "label": "Survey instance",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_assessment_instance",
+      "description": "The employee's copy of the survey, with the answers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "suspend_request",
+      "label": "Suspend request",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the case should wait for this task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "task_support_team",
+      "label": "Task support team",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the support team is taken from the workspace or from users and groups.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "users_and_groups",
+          "label": "Users and groups"
+        },
+        {
+          "value": "agent_workspace",
+          "label": "Agent Workspace"
+        }
+      ]
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_template",
+      "description": "Task template that filled the form.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "template_invoked",
+      "label": "Template invoked",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once the template was applied.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "url",
+      "label": "External URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Outside page the employee has to open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "use_assignment_date",
+      "label": "Use assignment date",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if dates are calculated from the assignment date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "when_to_send",
+      "label": "When to send (days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days before the due date on which the first reminder goes out.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    }
+  ],
+  "plugin": "Human Resources: Core"
+}

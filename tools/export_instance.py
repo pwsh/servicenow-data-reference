@@ -366,7 +366,7 @@ def export(args) -> None:
         "prefixes": [p.strip() for p in args.prefix.split(",") if p.strip()],
         "note": "Instance URL and user intentionally not recorded.",
     })
-    print(f"wrote sources/instance/: {len(tables)} tables, {len(dictionary)} dictionary entries, "
+    print(f"wrote {out}: {len(tables)} tables, {len(dictionary)} dictionary entries, "
           f"{len(docs)} labels, {len(choices)} choices, {len(rel_types)} relationship types "
           f"({c.requests} requests)")
 

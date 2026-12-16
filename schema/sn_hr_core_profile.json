@@ -1,0 +1,927 @@
+{
+ "table": "sn_hr_core_profile",
+ "label": "HR Profile",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "user",
+ "group": "hr",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "address",
+   "label": "Home address",
+   "type": "multi_two_lines",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Home address. Personal data."
+  },
+  {
+   "name": "city",
+   "label": "Home city",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Home city. Personal data."
+  },
+  {
+   "name": "contingent",
+   "label": "Contingent",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "True for a contingent worker."
+  },
+  {
+   "name": "correlation_id",
+   "label": "Correlation ID",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Key of the person in the outside HR system."
+  },
+  {
+   "name": "country",
+   "label": "Home country",
+   "type": "reference",
+   "reference": "core_country",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Home country, not the work location."
+  },
+  {
+   "name": "country_of_birth",
+   "label": "Country of birth",
+   "type": "reference",
+   "reference": "core_country",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Country of birth. Sensitive."
+  },
+  {
+   "name": "date_of_birth",
+   "label": "Date of birth",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Date of birth. Sensitive."
+  },
+  {
+   "name": "eligible_for_rehire",
+   "label": "Eligible for rehire",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Whether the person may be hired again."
+  },
+  {
+   "name": "employee_number",
+   "label": "Employee number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Employee number from HR. sys_user.employee_number exists as well."
+  },
+  {
+   "name": "employment_end_date",
+   "label": "Employment end date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Last day of employment. Empty for current employees."
+  },
+  {
+   "name": "employment_start_date",
+   "label": "Employment start date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "First day of employment."
+  },
+  {
+   "name": "employment_type",
+   "label": "Employment type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "full_time_employee",
+     "label": "Full Time Employee"
+    },
+    {
+     "value": "part_time_employee",
+     "label": "Part Time Employee"
+    },
+    {
+     "value": "temporary_employee",
+     "label": "Temporary Employee"
+    },
+    {
+     "value": "contingent",
+     "label": "Contingent"
+    },
+    {
+     "value": "contractor",
+     "label": "Contractor"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Full time, part time, contractor, contingent or temporary."
+  },
+  {
+   "name": "ethnicity",
+   "label": "Ethnicity",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Ethnicity. Sensitive."
+  },
+  {
+   "name": "external",
+   "label": "External",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "False for a user of this instance, true for a user of another connected instance."
+  },
+  {
+   "name": "home_phone",
+   "label": "Home phone",
+   "type": "phone_number_e164",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Private phone number."
+  },
+  {
+   "name": "im_name",
+   "label": "IM name",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Name in the chat service."
+  },
+  {
+   "name": "im_service",
+   "label": "IM service",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Chat service the name belongs to."
+  },
+  {
+   "name": "integration_user_id",
+   "label": "Integration user ID",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "User ID in the integrated HR system."
+  },
+  {
+   "name": "leave_status",
+   "label": "Leave status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "not_on_leave",
+     "label": "Not on Leave"
+    },
+    {
+     "value": "requested",
+     "label": "Requested"
+    },
+    {
+     "value": "approved",
+     "label": "Approved"
+    },
+    {
+     "value": "on_leave",
+     "label": "On Leave"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Whether the person is on leave. Can be sensitive."
+  },
+  {
+   "name": "legal_first_name",
+   "label": "Legal first name",
+   "type": "string",
+   "max_length": 50,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "First name in official documents, which can differ from the name used at work."
+  },
+  {
+   "name": "legal_hold",
+   "label": "Legal hold",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "True if records of this person must be kept for legal reasons."
+  },
+  {
+   "name": "location",
+   "label": "Office location",
+   "type": "reference",
+   "reference": "cmn_location",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Office the person belongs to."
+  },
+  {
+   "name": "location_type",
+   "label": "Location type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "hot_desk",
+     "label": "Hot desk"
+    },
+    {
+     "value": "office_based",
+     "label": "Office based"
+    },
+    {
+     "value": "remote",
+     "label": "Remote"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Office based, remote or hot desk."
+  },
+  {
+   "name": "marital_status",
+   "label": "Marital status",
+   "type": "string",
+   "max_length": 100,
+   "choice": true,
+   "choices": [
+    {
+     "value": "single",
+     "label": "Single"
+    },
+    {
+     "value": "married",
+     "label": "Married"
+    },
+    {
+     "value": "divorced",
+     "label": "Divorced"
+    },
+    {
+     "value": "separated",
+     "label": "Separated"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Marital status. Sensitive."
+  },
+  {
+   "name": "mobile_phone",
+   "label": "Personal mobile phone",
+   "type": "phone_number_e164",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Private mobile number."
+  },
+  {
+   "name": "national_tax_id_country",
+   "label": "National tax ID country",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Belgium",
+     "label": "Belgium"
+    },
+    {
+     "value": "Canada",
+     "label": "Canada"
+    },
+    {
+     "value": "France",
+     "label": "France"
+    },
+    {
+     "value": "Germany",
+     "label": "Germany"
+    },
+    {
+     "value": "Italy",
+     "label": "Italy"
+    },
+    {
+     "value": "Japan",
+     "label": "Japan"
+    },
+    {
+     "value": "Mexico",
+     "label": "Mexico"
+    },
+    {
+     "value": "USA",
+     "label": "USA"
+    },
+    {
+     "value": "United Kingdom",
+     "label": "United Kingdom"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Country that issued the tax ID."
+  },
+  {
+   "name": "national_tax_id_encrypted",
+   "label": "National tax ID (encrypted)",
+   "type": "password2",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Encrypted tax ID. Never export it."
+  },
+  {
+   "name": "national_tax_id_type",
+   "label": "National tax ID type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "itin",
+     "label": "ITIN"
+    },
+    {
+     "value": "ssn",
+     "label": "SSN"
+    },
+    {
+     "value": "tin",
+     "label": "TIN"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Kind of tax ID: ITIN, SSN or TIN."
+  },
+  {
+   "name": "nationality",
+   "label": "Nationality",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Nationality. Sensitive."
+  },
+  {
+   "name": "notice_period",
+   "label": "Notice period",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Notice period for leaving."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Number of the profile."
+  },
+  {
+   "name": "offboard_type",
+   "label": "Offboard type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "voluntary_termination",
+     "label": "Voluntary termination"
+    },
+    {
+     "value": "involuntary_termination",
+     "label": "Involuntary termination"
+    },
+    {
+     "value": "immediate_involuntary_termination",
+     "label": "Immediate involuntary termination"
+    },
+    {
+     "value": "retirement",
+     "label": "Retirement"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Why employment ended, such as retirement or voluntary termination."
+  },
+  {
+   "name": "office_number",
+   "label": "Office number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Office or room number."
+  },
+  {
+   "name": "pay_through_date",
+   "label": "Pay through date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Last day the person is paid for."
+  },
+  {
+   "name": "personal_email",
+   "label": "Personal email",
+   "type": "email",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Private email address."
+  },
+  {
+   "name": "place_of_birth",
+   "label": "Place of birth",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Place of birth. Sensitive."
+  },
+  {
+   "name": "position",
+   "label": "Position",
+   "type": "reference",
+   "reference": "sn_hr_core_position",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Position the person holds."
+  },
+  {
+   "name": "position_code",
+   "label": "Position code",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Code of the position."
+  },
+  {
+   "name": "position_type",
+   "label": "Position type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "casual",
+     "label": "Casual"
+    },
+    {
+     "value": "consultant",
+     "label": "Consultant"
+    },
+    {
+     "value": "contractor",
+     "label": "Contractor"
+    },
+    {
+     "value": "expatriate",
+     "label": "Expatriate"
+    },
+    {
+     "value": "fixed_term_contract_(fixed_term)",
+     "label": "Fixed Term Contract (Fixed Term)"
+    },
+    {
+     "value": "regular",
+     "label": "Regular"
+    },
+    {
+     "value": "seasonal",
+     "label": "Seasonal"
+    },
+    {
+     "value": "temporary",
+     "label": "Temporary"
+    },
+    {
+     "value": "trainee_(trainee)",
+     "label": "Trainee (Trainee)"
+    },
+    {
+     "value": "vendor",
+     "label": "Vendor"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Regular, temporary, contractor, trainee and so on."
+  },
+  {
+   "name": "primary_job",
+   "label": "Primary job",
+   "type": "reference",
+   "reference": "sn_hr_core_job",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Main job, when a person has several."
+  },
+  {
+   "name": "probation_end_date",
+   "label": "Probation end date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "End of the probation period."
+  },
+  {
+   "name": "probation_period",
+   "label": "Probation period",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Length of the probation period."
+  },
+  {
+   "name": "regrettable",
+   "label": "Regrettable",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Whether losing this person is seen as a loss."
+  },
+  {
+   "name": "resignation_date",
+   "label": "Resignation date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Date the person resigned."
+  },
+  {
+   "name": "sn_hr_integr_fw_source",
+   "label": "Integration framework source",
+   "type": "reference",
+   "reference": "sn_hr_integr_fw_source",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Enterprise Service Management Integrations Framework",
+   "description": "Outside system, when the profile came through the integration framework."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "reference",
+   "reference": "sn_hr_integrations_source",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "HR integration that supplied the profile."
+  },
+  {
+   "name": "state",
+   "label": "Home state / province",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Home state or province. Not a record status."
+  },
+  {
+   "name": "termination_primary_reason",
+   "label": "Termination primary reason",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Main reason employment ended."
+  },
+  {
+   "name": "termination_secondary_reason",
+   "label": "Termination secondary reason",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Second reason employment ended."
+  },
+  {
+   "name": "time_type",
+   "label": "Time type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "full_time",
+     "label": "Full time"
+    },
+    {
+     "value": "part_time",
+     "label": "Part time"
+    },
+    {
+     "value": "not_specified",
+     "label": "Not specified"
+    }
+   ],
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Full time or part time."
+  },
+  {
+   "name": "transaction_log",
+   "label": "Transaction log",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Technical log text of the HR integration."
+  },
+  {
+   "name": "user",
+   "label": "User",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "The person's user record. Join on this column."
+  },
+  {
+   "name": "work_mobile",
+   "label": "Work mobile phone",
+   "type": "phone_number_e164",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Work mobile number."
+  },
+  {
+   "name": "work_phone",
+   "label": "Work phone",
+   "type": "phone_number_e164",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Work phone number."
+  },
+  {
+   "name": "zip",
+   "label": "Home zip / postal code",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_profile",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Home postal code."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_HRProfileRecords.html",
+  "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_HRProfileSecurity.html",
+  "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-profile-encrypted-fields.html",
+  "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_GenHRProfile.html"
+ ],
+ "plugin": "Human Resources: Core"
+}

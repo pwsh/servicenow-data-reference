@@ -52,6 +52,7 @@ A paid subscription is normally needed in production. On this developer instance
 | Table | Label | Extends | Curated | Note |
 |---|---|---|---|---|
 | [`sn_risk_definition`](../tables/sn_risk_definition.md) | Risk Statement | [`sn_grc_content`](../tables/sn_grc_content.md) | yes | A risk statement: a general risk in the library, such as loss of customer data. |
+| `sn_risk_framework` | Risk Framework | [`sn_grc_document`](../tables/sn_grc_document.md) | no | Risk framework; no columns of its own beyond sn_grc_document. |
 | [`sn_risk_m2m_risk_control`](../tables/sn_risk_m2m_risk_control.md) | Risk to Control |  | yes | Link between a risk and a control that helps to reduce it. |
 | `sn_risk_response_sub_task` | Action Item | [`task`](../tables/task.md) | no | Part of a risk response task. |
 | `sn_risk_response_task` | Risk Response Task | [`task`](../tables/task.md) | no | Task for treating a risk. |
@@ -75,6 +76,16 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 ## Choices added
 
+### `sn_risk_framework.state`
+
+| Value | Label |
+|---|---|
+| `approval` | Approval |
+| `draft` | Draft |
+| `published` | Published |
+| `retired` | Retired |
+| `review` | Review |
+
 ### `sn_risk_response_sub_task.state`
 
 | Value | Label |
@@ -94,6 +105,58 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | `2` | Work In Progress |
 | `3` | Closed Complete |
 | `7` | Cancelled |
+
+### `sn_risk_risk.acceptance_state`
+
+| Value | Label |
+|---|---|
+| `3` | Approved |
+| `4` | Rejected |
+
+### `sn_risk_risk.original_response`
+
+| Value | Label |
+|---|---|
+| `Accept` | Accept |
+| `Avoid` | Avoid |
+| `Mitigate` | Mitigate |
+| `Transfer` | Transfer |
+
+### `sn_risk_risk.response`
+
+| Value | Label |
+|---|---|
+| `Accept` | Accept |
+| `Avoid` | Avoid |
+| `Mitigate` | Mitigate |
+| `Transfer` | Transfer |
+
+### `sn_risk_risk.source_type`
+
+| Value | Label |
+|---|---|
+| `1` | Project Risk |
+| `2` | Risk Event |
+
+### `sn_risk_risk.state`
+
+| Value | Label |
+|---|---|
+| `assess` | Assess |
+| `draft` | Draft |
+| `monitor` | Monitor |
+| `respond` | Respond |
+| `retired` | Retired |
+| `review` | Review |
+
+### `sn_risk_risk.status`
+
+| Value | Label |
+|---|---|
+| `acceptable` | Acceptable |
+| `exceeds_tolerance` | Exceeds Tolerance |
+| `not_accessed` | Not Assessed |
+| `warning` | Warning |
 
 ## Columns of the new tables
 
@@ -116,12 +179,25 @@ Extends [`sn_grc_content`](../tables/sn_grc_content.md). Inherited columns are n
 | `residual_likelihood` | Residual likelihood | reference | `sn_risk_criteria` | Default likelihood after the response. |
 | `source_risk_statement` | Audit entry source | reference | [`sn_risk_definition`](../tables/sn_risk_definition.md) | Risk statement an internal audit copy was made from. |
 
+### `sn_risk_framework` Risk Framework
+
+Extends [`sn_grc_document`](../tables/sn_grc_document.md). Inherited columns are not repeated here.
+
+_No own columns were in the export's scope._
+
 ### [`sn_risk_m2m_risk_control`](../tables/sn_risk_m2m_risk_control.md) Risk to Control
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
 | `sn_compliance_control` | Control | reference | [`sn_compliance_control`](../tables/sn_compliance_control.md) | The control linked to the risk. |
 | `sn_risk_risk` | Risk | reference | [`sn_risk_risk`](../tables/sn_risk_risk.md) | The risk. |
+| `sys_created_by` | Created by | string |  | Created by |
+| `sys_created_on` | Created | glide_date_time |  | Created |
+| `sys_domain` | Domain | domain_id |  | Domain |
+| `sys_domain_path` | Domain Path | domain_path |  | Domain Path |
+| `sys_mod_count` | Updates | integer |  | Updates |
+| `sys_updated_by` | Updated by | string |  | Updated by |
+| `sys_updated_on` | Updated | glide_date_time |  | Updated |
 
 ### `sn_risk_response_sub_task` Action Item
 

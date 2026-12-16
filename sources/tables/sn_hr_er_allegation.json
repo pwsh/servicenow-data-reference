@@ -1,0 +1,93 @@
+{
+  "table": "sn_hr_er_allegation",
+  "label": "Allegation",
+  "extends": null,
+  "group": "hr",
+  "description": "One allegation in an employee relations case.",
+  "display_field": "allegation_subtype",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-er-allegation-types.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Employee Relations plugin.",
+    "Types and subtypes are in sn_hr_er_allegation_type and sn_hr_er_allegation_subtype (not curated).",
+    "Which person an allegation is about is in sn_hr_er_m2m_allegation_party (not curated).",
+    "HR data is confidential. According to the docs, even a system administrator without an HR role sees only part of it, so an export can lack rows or values. Check who may see a report before you build it."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_er_case",
+      "via": "sn_hr_er_allegation.hr_case -> sn_hr_er_case",
+      "why": "The case"
+    },
+    {
+      "table": "sn_hr_er_corrective_action",
+      "via": "sn_hr_er_corrective_action.allegation -> sn_hr_er_allegation",
+      "why": "Actions"
+    }
+  ],
+  "columns": [
+    {
+      "name": "allegation_subtype",
+      "label": "Allegation subtype",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_hr_er_allegation_subtype",
+      "description": "More exact kind of allegation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "allegation_type",
+      "label": "Allegation type",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_hr_er_allegation_type",
+      "description": "General kind of allegation, such as fraud or theft.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "What is alleged. Confidential.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "hr_case",
+      "label": "HR case",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_er_case",
+      "description": "Employee relations case it belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "subjects_of_allegation",
+      "label": "Subjects of allegation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "The people accused, as text. Use sn_hr_er_involved_party for a join.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Employee Relations"
+    }
+  ],
+  "plugin": "Human Resources: Employee Relations"
+}

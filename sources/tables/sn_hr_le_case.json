@@ -1,0 +1,81 @@
+{
+  "table": "sn_hr_le_case",
+  "label": "HR Lifecycle Events Case",
+  "extends": "sn_hr_core_case",
+  "group": "hr",
+  "description": "A lifecycle event case: a larger process around an employee, such as onboarding, a move or leaving the company. It has stages (activity sets) with tasks for several departments.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/lifecycle-events/components-installed-with-enterprise-onboarding-and-transitions.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Lifecycle Events plugin.",
+    "Most columns come from sn_hr_core_case and task. State values are the same as on sn_hr_core_case.",
+    "Stages are in sn_hr_le_activity_set. The progress of each stage in a case is in sn_hr_le_activity_set_context, and of each activity in sn_hr_le_activity_status (none curated).",
+    "The checked instance has no lifecycle event cases, even with demo data."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_case",
+      "via": "extends sn_hr_core_case",
+      "why": "Shared HR case columns"
+    },
+    {
+      "table": "sn_hr_core_task",
+      "via": "sn_hr_core_task.parent -> sn_hr_le_case",
+      "why": "HR tasks"
+    }
+  ],
+  "columns": [
+    {
+      "name": "needs_corporate_credit_card",
+      "label": "Needs corporate credit card",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the employee needs a company credit card.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "needs_relocation_assistance",
+      "label": "Needs relocation assistance",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the employee needs help with moving.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "needs_transfer_work_visa",
+      "label": "Needs to transfer work visa",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if an existing work visa has to be transferred.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "needs_work_visa",
+      "label": "Needs work visa",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the employee needs a work visa.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Lifecycle Events"
+    }
+  ],
+  "plugin": "Human Resources: Lifecycle Events"
+}

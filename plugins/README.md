@@ -23,17 +23,23 @@ Some tables and columns exist only after a plugin or Store app is installed. Eac
 | [Vulnerability Response](vulnerability-response.md) | sn_vul | `instance-vr-app` | 14 | 674 | 527 |
 | [Security Incident Response](security-incident-response.md) | sn_si | `instance-sir-app` | 7 | 98 | 10 |
 | [AI Control Tower](ai-control-tower.md) | sn_ai_governance | `instance-modules` | 4 | 14 | 26 |
-| [Configuration Compliance](configuration-compliance.md) | sn_vulc | `instance-modules` | 4 | 157 | 50 |
-| [Customer Service Management](customer-service-management.md) | sn_customerservice | `instance-modules` | 5 | 111 | 61 |
+| [Configuration Compliance](configuration-compliance.md) | sn_vulc | `instance-modules` | 4 | 177 | 88 |
+| [Customer Service Management](customer-service-management.md) | sn_customerservice | `instance-modules` | 5 | 109 | 61 |
 | [Field Service Management](field-service-management.md) | sn_wm_core | `instance-modules` | 4 | 37 | 17 |
-| [GRC: Audit Management](grc-audit-management.md) | sn_audit | `instance-modules` | 1 | 47 | 0 |
-| [GRC: Policy and Compliance Management](grc-policy-and-compliance.md) | sn_compliance | `instance-modules` | 21 | 359 | 98 |
-| [GRC: Risk Management](grc-risk-management.md) | sn_risk | `instance-modules` | 5 | 68 | 10 |
+| [GRC: Audit Management](grc-audit-management.md) | sn_audit | `instance-modules` | 2 | 48 | 0 |
+| [GRC: Policy and Compliance Management](grc-policy-and-compliance.md) | sn_compliance | `instance-modules` | 26 | 413 | 170 |
+| [GRC: Risk Management](grc-risk-management.md) | sn_risk | `instance-modules` | 6 | 75 | 37 |
 | [Project, Portfolio and Financial Management](project-and-financial-management.md) | com.snc.financial_planning_pmo | `instance-modules` | 2 | 29 | 21 |
 | [Service Graph Connectors](service-graph-connectors.md) | sn_cmdb_int_util (Integration Commons for CMDB; each connector has its own scope) | `instance-modules` | 0 | 2 | 16 |
 | [Smart Assessment Engine](smart-assessments.md) | sn_smart_asmt | `instance-modules` | 0 | 0 | 0 |
 | [Third-party Risk Management](third-party-risk-management.md) | sn_vdr_risk_asmt | `instance-modules` | 1 | 49 | 8 |
 | [Vulnerability Response Patch Orchestration](vulnerability-patch-orchestration.md) | sn_vul_patch_orch | `instance-modules` | 0 | 6 | 0 |
+| [AIOps Experience](aiops-experience.md) | sn_sow_aiops | `instance-hr` | 0 | 0 | 0 |
+| [Cloud Discovery Workspace](cloud-discovery-workspace.md) | sn_cloud_ops_ws | `instance-hr` | 0 | 0 | 0 |
+| [CSDM Activation](csdm-activation.md) | com.snc.cmdb.csdm.activation | `instance-hr` | 0 | 0 | 0 |
+| [Employee Center Pro and Content Publishing](employee-center.md) | com.sn_ex_employee_center_pro | `instance-hr` | 2 | 8 | 3 |
+| [HR Service Delivery](hr-service-delivery.md) | com.sn_hr_core | `instance-hr` | 13 | 275 | 74 |
+| [Performance Analytics](performance-analytics.md) | com.snc.pa.premium | `instance-hr` | 11 | 155 | 0 |
 
 ## How the inventory was made
 
@@ -57,7 +63,8 @@ The plugins were installed one after another on the same developer instance, wit
 | `instance-bia` | GRC: Business Impact Analysis (store app sn_bia) | `instance-sir` | 2 | 41 | 28 |  |
 | `instance-vr-app` | Vulnerability Response (store app sn_vul 30.10.4) | `instance-bia` | 5 | 181 | 527 | Between the previous export and this one, 901 dictionary entries that had been inactive became active, 890 of them from CMDB CI Class Models; most of the choice values listed on CI classes belong to those columns. The comparison lists only entries that did not exist before, so the activated columns are not under new_columns. The link to this install is inferred from timing. |
 | `instance-sir-app` | Security Incident Response (store app sn_si 14.4.4) | `instance-vr-app` | 2 | 5 | 10 |  |
-| `instance-modules` | Several store apps in one step: GRC (compliance, risk, audit, third-party risk), Configuration Compliance, Customer Service, Field Service, project and financial management, AI Control Tower and Service Graph Connectors | `instance-sir-app` | 22 | 342 | 307 | Many apps were installed before this export, so it shows which package owns each table and column but not which install brought it. |
+| `instance-modules` | Several store apps in one step: GRC (compliance, risk, audit, third-party risk), Configuration Compliance, Customer Service, Field Service, project and financial management, AI Control Tower and Service Graph Connectors | `instance-sir-app` | 47 | 787 | 444 | Many apps were installed before this export, so it shows which package owns each table and column but not which install brought it. |
+| `instance-hr` | HR Service Delivery (core, Employee Relations, Lifecycle Events), Performance Analytics Premium, CSDM Activation, AIOps Experience and Cloud Discovery Workspace | `instance-modules` | 4 | 125 | 85 | Several plugins and store apps were installed before this export, so it shows which package owns each table and column but not which install brought it. |
 
 ## Recommended plugins to add
 
@@ -65,33 +72,11 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 
 | Priority | Plugin | ID | Kind | Area | Key tables |
 |---|---|---|---|---|---|
-| high | Common Service Data Model (CSDM) plugin | com.snc.cmdb.csdm.activation | plugin | CMDB / Data model | `life cycle columns on cmdb_ci and alm_asset (unverified)` |
-| medium | Cloud Discovery (Cloud Discovery Workspace) | Part of Discovery (com.snc.discovery, already installed); workspace is an add-on, id unverified | plugin | IT Operations Management | `cmdb_ci_cloud_service_account`, `cmdb_ci_cloud_org`, `cmdb_ci_cloud_database`, `cmdb_ci_cloud_load_balancer`, `cmdb_ci_vm_instance` |
 | medium | CMDB Health, CMDB Data Manager and Data Certification (CMDB Workspace) | Part of the CMDB / platform; CMDB Workspace scope sn_cmdb_ws | plugin | CMDB / Data quality | `sn_cmdb_ws_attestation_task_to_ci`, `cmdb_ci_end_of_life_ledger`, `cmdb_ci_state_management_task_to_ci`, `cmdb_health_* (unverified)` |
 | low | Cloud Provisioning and Governance | Plugin id unverified | plugin | IT Operations Management | `unverified (cmdb_ci_cloud_* classes and cloud catalog item tables)` |
 | low | Enterprise Asset Management | sn_eam (store app) | store_app | IT Asset Management | `unverified, see the install pages` |
 | low | Hardware Asset Management Professional | sn_hamp (store app) | store_app | IT Asset Management | `sn_hamp_hw_product_model`, `sn_hamp_hw_manufacturer`, `sn_hamp_hw_product`, `sn_hamp_rma_request`, `sn_hamp_hardware_disposal`, `sn_hamp_asset_audit`, `sn_hamp_lifecycle_definition`, `sn_itam_common_asset_order`, `sn_itam_common_shipment` |
-| low | HR Service Delivery | sn_hr_core and sn_hr_service_delivery (ids unverified); AI-native install bundle sn_hr_ia | plugin | Employee Workflow | `sn_hr_core_case (unverified)`, `sn_hr_core_profile (unverified)`, `sn_hr_core_task (unverified)`, `sn_hr_core_service (unverified)` |
-| low | ITOM AIOps and Health Log Analytics | sn_occ (Health Log Analytics) and sn_sow_aiops (AIOps Experience), store apps | store_app | IT Operations Management | `em_alert (unverified)`, `em_event (unverified)`, `em_alert_group (unverified)` |
-| low | Performance Analytics | com.snc.pa.premium (premium; base com.snc.pa unverified) | plugin | Platform | `pa_indicators`, `pa_scores`, `pa_dashboards (names unverified)` |
-
-### Common Service Data Model (CSDM) plugin
-
-- Why: Aligns lifecycle fields and service classes with CSDM, which is the model behind cmdb_ci_service*, service_offering and cmdb_ci_business_app already curated. Cheap to add and directly relevant. The docs say to map existing lifecycle data before activating.
-- Links to: `cmdb_ci_service`, `service_offering`, `cmdb_ci_business_app`, `alm_asset`
-- On a PDI: Plugin; should be installable. Back up or map lifecycle data first on any real instance.
-- Export with: `--catalog (diff columns on curated tables)`
-- Source: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-enable.html
-- Source: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html
-
-### Cloud Discovery (Cloud Discovery Workspace)
-
-- Why: Cloud accounts, datacenters, VMs and storage land in the cmdb_ci tree (cmdb_ci_vm_instance and the cloud_* classes), which is core to this reference. Much of it may already be in place through Discovery; the workspace adds an operator view.
-- Links to: `cmdb_ci`, `cmdb_ci_vm_instance`, `cmdb_ci_lb`
-- On a PDI: Likely installable. Needs real cloud credentials to produce data, so on a PDI it adds class definitions but no records.
-- Export with: `--catalog (compare with the Discovery snapshot)`
-- Source: https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/install-cloud-ops-wrksp.html
-- Source: https://www.servicenow.com/docs/r/it-operations-management/discovery/cloud-discovery-reference.html
+| low | Health Log Analytics | sn_occ (store app) | store_app | IT Operations Management | `em_alert (unverified)`, `em_event (unverified)`, `em_alert_group (unverified)` |
 
 ### CMDB Health, CMDB Data Manager and Data Certification (CMDB Workspace)
 
@@ -130,29 +115,13 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 - Source: https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/install-ham.html
 - Source: https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installed-with-ham.html
 
-### HR Service Delivery
-
-- Why: HR cases and profiles on top of sys_user and cmn_department. Very commonly deployed, but its data is sensitive and has little CMDB overlap, so value is mostly the people and org side.
-- Links to: `task`, `sys_user`, `cmn_department`, `cmn_location`, `sys_user_group`
-- On a PDI: Likely installable on a PDI; the docs describe installing the whole foundation as one bundle. Table names here are unverified.
-- Export with: `--prefix sn_hr_core_`
-- Source: https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/install-native-ai-hrsd.html
-
-### ITOM AIOps and Health Log Analytics
+### Health Log Analytics
 
 - Why: Builds on Event Management (installed): alerts, anomalies and log findings link to CIs and create incidents. Event Management is already there, so AIOps adds alert grouping and insight tables. Needs Performance Analytics.
 - Links to: `cmdb_ci`, `incident`, `cmdb_ci_service`
-- On a PDI: sn_occ 40.5.2 did not install on this instance (2026-12-16): its dependency sn_hla_admin_exper is blocked. sn_sow_aiops 27.2.68 passed the checks, not installed yet.
+- On a PDI: sn_occ 40.5.2 did not install on this instance (2026-12-16): its dependency sn_hla_admin_exper is blocked. The AIOps Experience part is installed and has its own page.
 - Export with: `--catalog`
 - Source: https://www.servicenow.com/docs/r/it-operations-management/install-aiops-plugins.html
-- Source: https://www.servicenow.com/docs/r/it-operations-management/health-log-analytics/hla-install.html
-
-### Performance Analytics
-
-- Why: Stores indicators and scores about incident, change and problem. It adds many pa_* tables but they hold metadata and time series, not entity data, so a data-oriented reference gains little. Needed as a prerequisite for some other apps.
-- Links to: `incident`, `problem`, `change_request`, `sys_user_group`
-- On a PDI: A non-production instance may activate it without a subscription (stated by the HLA docs).
-- Export with: `--prefix pa_`
 - Source: https://www.servicenow.com/docs/r/it-operations-management/health-log-analytics/hla-install.html
 
 Plugin columns exist only where the plugin is installed. `sys_dictionary` on the target instance is the final word.

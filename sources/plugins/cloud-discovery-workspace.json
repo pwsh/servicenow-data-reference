@@ -1,0 +1,46 @@
+{
+  "slug": "cloud-discovery-workspace",
+  "title": "Cloud Discovery Workspace",
+  "install": {
+    "name": "Cloud Discovery Workspace",
+    "id": "sn_cloud_ops_ws",
+    "kind": "store_app",
+    "export": "instance-hr",
+    "version": "1.7.1"
+  },
+  "labels": [
+    "Cloud Discovery Workspace",
+    "Performance Analytics Content Pack for Cloud Resources"
+  ],
+  "summary": "Shows cloud discovery schedules, errors and resource counts for AWS, Azure, Google Cloud and Kubernetes. ServiceNow has deprecated it: the docs name Discovery Admin Workspace as the replacement.",
+  "what_it_adds": [
+    "Counts of cloud and Kubernetes resources for dashboards, with one child table per provider and resource type.",
+    "Status of the jobs that calculate the counts."
+  ],
+  "data": [],
+  "dependencies": [
+    "Discovery (com.snc.discovery)"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "The count tables are empty, because no cloud account is connected."
+  ],
+  "table_notes": {
+    "sn_cow_k8s_analytics": "Parent of the Kubernetes count tables.",
+    "sn_disco_cd_analytics": "Parent of the cloud resource count tables.",
+    "sn_cow_k8s_dashboard_job_status": "Status of the Kubernetes count jobs.",
+    "sn_cloud_operation_next_cloud_discovery_run": "Next planned run of each cloud discovery."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/cow-landing-page.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/install-cloud-ops-wrksp.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/cloud-ops-wrksp-dashboard.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Do not build new reports on this application. According to the docs, support has ended and new customers cannot activate it. It could still be installed on the checked instance.",
+    "The tables only hold dashboard counts. The cloud resources themselves are CIs, for example cmdb_ci_vm_instance and cmdb_ci_cloud_service_account.",
+    "The tables start with sn_cow_ and sn_disco_cd_, not with the scope of the app."
+  ]
+}

@@ -1,0 +1,188 @@
+{
+ "table": "sn_hr_er_involved_party",
+ "label": "Involved Party",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "display_name",
+ "group": "hr",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "correlation_id",
+   "label": "Correlation ID",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_er_involved_party",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Key of the party in an outside system."
+  },
+  {
+   "name": "display_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_er_involved_party",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Name shown for the party."
+  },
+  {
+   "name": "hr_case",
+   "label": "HR case",
+   "type": "reference",
+   "reference": "sn_hr_er_case",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_er_involved_party",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Employee relations case."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_er_involved_party",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Name, typed in for people without a user record."
+  },
+  {
+   "name": "not_in_system",
+   "label": "Not in system",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_er_involved_party",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "True if the person has no user record."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "complainant",
+     "label": "Complainant"
+    },
+    {
+     "value": "respondent",
+     "label": "Subject of allegation"
+    },
+    {
+     "value": "witness",
+     "label": "Witness"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ],
+   "defined_on": "sn_hr_er_involved_party",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Role in the case: complainant, subject of the allegation (stored as respondent), witness or other."
+  },
+  {
+   "name": "user",
+   "label": "User",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_er_involved_party",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "User record of the party. Empty if not_in_system is true."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "Human Resources: Employee Relations"
+}

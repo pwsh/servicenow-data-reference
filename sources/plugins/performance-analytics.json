@@ -1,0 +1,85 @@
+{
+  "slug": "performance-analytics",
+  "title": "Performance Analytics",
+  "install": {
+    "name": "Performance Analytics",
+    "id": "com.snc.pa.premium",
+    "kind": "plugin",
+    "export": "instance-hr",
+    "version": "1.0.0"
+  },
+  "labels": [
+    "Performance Analytics",
+    "Data Snapshots",
+    "Data Snapshots Analytics",
+    "Data Snapshots Model",
+    "PA Calculations",
+    "Performance Analytics - Diagnostics",
+    "Performance Analytics - KPI Signals",
+    "Performance Analytics - Scores Migration"
+  ],
+  "summary": "Collects scores of indicators (KPIs) at regular times and shows them as trends, with breakdowns and targets. Premium unlocks creating your own indicators and keeping scores longer than 180 days.",
+  "what_it_adds": [
+    "Indicators, their source tables with filters, breakdowns and targets.",
+    "Collected scores, with up to two breakdowns per score.",
+    "Optional Data Snapshots for any number of breakdowns, KPI signals and diagnostics."
+  ],
+  "data": [
+    {
+      "table": "pa_indicators",
+      "holds": "One KPI.",
+      "written_by": "Delivered with applications, or created by analysts."
+    },
+    {
+      "table": "pa_scores_l1",
+      "holds": "One score per indicator, period and breakdown element.",
+      "written_by": "Scheduled data collection jobs."
+    },
+    {
+      "table": "pa_scores_l2",
+      "holds": "Scores split by a second breakdown.",
+      "written_by": "Scheduled data collection jobs."
+    },
+    {
+      "table": "pa_targets",
+      "holds": "A goal for an indicator.",
+      "written_by": "Users and analysts."
+    }
+  ],
+  "dependencies": [
+    "Performance Analytics (com.snc.pa)"
+  ],
+  "license": "Premium needs a paid subscription in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "902 indicators, 335 indicator sources and 219 breakdowns came with the installed applications. 4,149 first-level and 6,921 second-level scores are present.",
+    "Four pa_ tables refuse a row count: pa_cdc_hierarchy, pa_datasnapshots_raptor_features, pa_filters and pa_single_expression."
+  ],
+  "table_notes": {
+    "pa_scores": "Older score table. No rows on the checked instance.",
+    "pa_snapshots": "Marks for which the record IDs behind a score were kept.",
+    "pa_breakdown_mappings": "Which column of a table holds the breakdown element.",
+    "pa_buckets": "Ranges, such as age 0 to 5 days.",
+    "pa_bucket_groups": "Groups of ranges used as a breakdown.",
+    "pa_job_indicators": "Which collection job fills which indicator.",
+    "pa_job_logs": "Runs of the collection jobs.",
+    "pa_job_log_rows": "Messages of the collection jobs. Very large, not for reporting.",
+    "pa_thresholds": "Limits that trigger a notification.",
+    "pa_units": "Units of scores.",
+    "pa_widgets": "Dashboard widgets.",
+    "pa_tags": "Groups of indicators."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-overview.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-architecture.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-data-flow.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_IndicatorSources.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-vs-reporting-pa.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Premium added no tables or columns to the ones this reference covers. It unlocks features of the Performance Analytics plugin (com.snc.pa), which was already active.",
+    "Scores answer how something changed over time. For the current situation, query the source table.",
+    "Table names differ from the labels: pa_cubes are indicator sources, pa_dimensions are breakdown sources and pa_aggregates are time series."
+  ]
+}

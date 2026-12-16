@@ -36,7 +36,7 @@ RELEASE = "brazil"
 
 GROUP_ORDER = ["platform", "people", "org", "asset", "cmdb-core", "cmdb-hardware", "cmdb-network",
                "cmdb-lb", "cmdb-virtual", "cmdb-app", "cmdb-service", "cmdb-rel",
-               "task", "task-link", "security", "grc", "journal", "catalog"]
+               "task", "task-link", "hr", "security", "grc", "analytics", "journal", "catalog"]
 CONFIDENCE = {"instance", "documented", "crosscheck", "inferred"}
 KNOWN_TYPES = {
     "string", "integer", "decimal", "float", "currency", "currency2", "price", "boolean", "glide_date",
@@ -51,7 +51,8 @@ KNOWN_TYPES = {
     "wide_text", "short_field_name", "documentation_field", "user_input", "record_hierarchy_path",
     "glide_action_list", "catalog_preview", "color", "composite_field", "decoration", "dynamic_attribute_store", "expression", "hash",
     "markdown", "sys_class_code", "table_type", "template_value", "glide_var", "simple_name_values",
-    "collection", "ip_address",
+    "collection", "ip_address", "slushbucket", "integer_date", "formula", "breakdown_element", "auto_increment",
+    "html_script", "le_progress", "Choice", "field_list",
 }
 
 # Platform system fields present on every table (general platform knowledge; see concepts/).
@@ -838,7 +839,9 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc, label_slug=None)
         L += ["> **Not on a base Brazil instance.** This class exists only after the plugin or Store app that "
               "provides it is installed. Check `sys_db_object` before querying it.", ""]
     elif d.get("plugin"):
-        L += [f"> **Plugin table:** created by the **{plink(d['plugin'])}** plugin; not on a base instance.", ""]
+        L += [f"> **Plugin table:** created by the **{plink(d['plugin'])}** plugin; "
+              + ("already active before any plugin was added on the checked instance." if d.get("preinstalled")
+                 else "not on a base instance."), ""]
     L += [f"**TL;DR:** {d.get('description', '').strip()}", ""]
     L += [f"- Table name: `{t}`  |  Label: {d.get('label')}  |  Release: Brazil",
           f"- Class chain: {' → '.join(f'`{x}`' for x in ch)}" + ("" if ch[-1] in tables else " (root not curated)"),

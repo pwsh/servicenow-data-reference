@@ -205,6 +205,29 @@
    "description": "Integration source of the record."
   },
   {
+   "name": "correlation_id",
+   "label": "Correlation ID",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "instance",
+   "plugin": "Human Resources: Integrations",
+   "description": "Key of the department in the outside HR system it was imported from."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "reference",
+   "reference": "sn_hr_integrations_source",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "instance",
+   "plugin": "Human Resources: Integrations",
+   "description": "HR integration that supplied the department."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

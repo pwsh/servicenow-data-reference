@@ -97,6 +97,10 @@ These come from parent classes (or are platform system fields) and can be querie
 
 - `sn_compliance_citation` — via sn_compliance_citation.document -> sn_compliance_authority_document. Requirements in the document
 
+## Notes for models
+
+- Instance check: plugin: Not on a base instance; created by the GRC: Policy and Compliance Management plugin.
+
 ## Confidence legend
 
 instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.

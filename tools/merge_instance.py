@@ -349,7 +349,8 @@ def main():
         if plug:
             plug = d["plugin"] if (plug == PLUGIN_LABEL and d.get("plugin")) else plug
             d["plugin"] = plug
-            set_note(d, "plugin", f"Not on a base instance; created by the {plug} plugin.")
+            if not d.get("preinstalled"):   # set by hand: the base export did not cover the table, but it was there
+                set_note(d, "plugin", f"Not on a base instance; created by the {plug} plugin.")
             log["tables_from_plugin"].append([t, plug])
         elif BASE is not None:
             d.pop("plugin", None)

@@ -42,7 +42,8 @@
       "description": "The form question (catalog variable) that was answered.",
       "confidence": "instance",
       "sources": [],
-      "name_basis": "instance"
+      "name_basis": "instance",
+      "max_length": 32
     },
     {
       "name": "order",
@@ -52,7 +53,8 @@
       "description": "Position of the question on the form.",
       "confidence": "instance",
       "sources": [],
-      "name_basis": "instance"
+      "name_basis": "instance",
+      "max_length": 40
     },
     {
       "name": "cart_item",
@@ -62,7 +64,8 @@
       "description": "Cart line the answer was first entered on, before the request was submitted.",
       "confidence": "instance",
       "sources": [],
-      "name_basis": "instance"
+      "name_basis": "instance",
+      "max_length": 32
     },
     {
       "name": "sc_cat_item_option",
@@ -72,7 +75,8 @@
       "description": "Older kind of catalog option that the answer belongs to.",
       "confidence": "instance",
       "sources": [],
-      "name_basis": "instance"
+      "name_basis": "instance",
+      "max_length": 32
     },
     {
       "name": "generated_ai",
@@ -82,7 +86,8 @@
       "description": "True if AI filled in the answer.",
       "confidence": "instance",
       "sources": [],
-      "name_basis": "instance"
+      "name_basis": "instance",
+      "max_length": 40
     }
   ]
 }

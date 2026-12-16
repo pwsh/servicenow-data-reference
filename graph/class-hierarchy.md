@@ -112,6 +112,8 @@ core_company  (Company)
   customer_account  (Account)
 kb_knowledge  (Knowledge)
   kb_template_known_error_article  (Known Error article)
+pa_scores_l1  (Score Level 1)
+pa_scores_l2  (Score Level 2)
 sc_item_option  (Options)
 sc_item_option_mtom  (Variable Ownership)
 sn_bia_dependency  (Dependency)
@@ -130,6 +132,12 @@ sn_grc_item  (Item)
 sn_grc_m2m_issue_base  (Issue to base object)
   sn_grc_m2m_issue_item  (Issue to Item)
 sn_grc_profile  (Entity)
+sn_hr_core_job  (Job)
+sn_hr_core_position  (Position)
+sn_hr_core_profile  (HR Profile)
+sn_hr_er_allegation  (Allegation)
+sn_hr_er_corrective_action  (Corrective Action)
+sn_hr_er_involved_party  (Involved Party)
 sn_risk_m2m_risk_control  (Risk to Control)
 sn_si_m2m_task_affected_user  (Task Affected User)
 sn_ti_m2m_task_observable  (Task Observable)
@@ -156,11 +164,24 @@ sys_metadata  (Application File)
   cmdb_model_category  (Model Category)
   cmdb_rel_type  (CI Relationship Type)
   contract_sla  (SLA Definition)
+  pa_aggregates  (Time series)
+  pa_breakdowns  (Breakdown)
+  pa_cubes  (Indicator Source)
+  pa_dimensions  (Breakdown Source)
+  pa_indicator_breakdowns  (Indicator Breakdown)
+  pa_indicators_definition  (Pa Indicators Definition)
+    pa_indicators  (Indicator)
+  pa_target_values  (Target value)
+  pa_targets  (Target)
   sc_cat_item  (Catalog Item)
     sc_cat_item_guide  (Order guide)
+    sc_cat_item_producer  (Record Producer)
   sn_bcm_recovery_tier  (Recovery Tier)
   sn_bcm_timeframe  (Recovery Timeframe)
   sn_bia_template  (BIA template)
+  sn_hr_core_service  (HR Service)
+  sn_hr_core_topic_category  (Topic Category)
+  sn_hr_core_topic_detail  (Topic Detail)
   sys_db_object  (Table)
   sys_dictionary  (Dictionary Entry)
   sys_documentation  (Field Label)
@@ -196,6 +217,10 @@ task  (Task)
   sn_customerservice_case  (Case)
   sn_customerservice_escalation  (Escalation)
   sn_doc_task  (Document Task)
+  sn_hr_core_case  (HR Case)
+    sn_hr_er_case  (Employee Relations Case)
+    sn_hr_le_case  (HR Lifecycle Events Case)
+  sn_hr_core_task  (HR Task)
   sn_vul_vulnerability  (Vulnerability)
   sn_vulc_result_group  (Remediation Task)
   sysapproval_group  (Group approval)
@@ -312,11 +337,24 @@ graph TD
   sys_metadata --> cmdb_model_category
   sys_metadata --> cmdb_rel_type
   sys_metadata --> contract_sla
+  sys_metadata --> pa_aggregates
+  sys_metadata --> pa_breakdowns
+  sys_metadata --> pa_cubes
+  sys_metadata --> pa_dimensions
+  sys_metadata --> pa_indicator_breakdowns
+  sys_metadata --> pa_indicators_definition
+  pa_indicators_definition --> pa_indicators
+  sys_metadata --> pa_target_values
+  sys_metadata --> pa_targets
   sys_metadata --> sc_cat_item
   sc_cat_item --> sc_cat_item_guide
+  sc_cat_item --> sc_cat_item_producer
   sys_metadata --> sn_bcm_recovery_tier
   sys_metadata --> sn_bcm_timeframe
   sys_metadata --> sn_bia_template
+  sys_metadata --> sn_hr_core_service
+  sys_metadata --> sn_hr_core_topic_category
+  sys_metadata --> sn_hr_core_topic_detail
   sys_metadata --> sys_db_object
   sys_metadata --> sys_dictionary
   sys_metadata --> sys_documentation
@@ -345,6 +383,10 @@ graph TD
   task --> sn_customerservice_case
   task --> sn_customerservice_escalation
   task --> sn_doc_task
+  task --> sn_hr_core_case
+  sn_hr_core_case --> sn_hr_er_case
+  sn_hr_core_case --> sn_hr_le_case
+  task --> sn_hr_core_task
   task --> sn_vul_vulnerability
   task --> sn_vulc_result_group
   task --> sysapproval_group

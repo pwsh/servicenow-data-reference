@@ -1,0 +1,691 @@
+{
+  "table": "pa_indicators",
+  "label": "Indicator",
+  "extends": "pa_indicators_definition",
+  "group": "analytics",
+  "description": "A Performance Analytics indicator (KPI), such as Number of open incidents. Collection jobs calculate its score at regular times, which builds a trend.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_Indicators.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/automated-indicators.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/t_CreateAnAutomatedIndicator.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-data-flow.html",
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-vs-reporting-pa.html"
+  ],
+  "notes": [
+    "Part of the Performance Analytics plugin (com.snc.pa), which was active on the checked instance before Premium was added.",
+    "Scores are in pa_scores_l1 (total and one breakdown) and pa_scores_l2 (two breakdowns), not here. Indicators that use Data Snapshots keep their data elsewhere, which this reference does not cover.",
+    "Use scores for trends over time. For the situation now, query the source table, for example incident.",
+    "A formula indicator (type 2) is calculated from other indicators. Read formula to find them. Whether its result is also stored as a score was not checked.",
+    "Creating indicators needs a Performance Analytics subscription."
+  ],
+  "related_tables": [
+    {
+      "table": "pa_cubes",
+      "via": "pa_indicators.cube -> pa_cubes",
+      "why": "Table and filter"
+    },
+    {
+      "table": "pa_scores_l1",
+      "via": "pa_scores_l1.indicator -> pa_indicators",
+      "why": "Scores"
+    },
+    {
+      "table": "pa_indicator_breakdowns",
+      "via": "pa_indicator_breakdowns.indicator -> pa_indicators",
+      "why": "Assigned breakdowns"
+    },
+    {
+      "table": "pa_targets",
+      "via": "pa_targets.indicator -> pa_indicators",
+      "why": "Targets"
+    }
+  ],
+  "columns": [
+    {
+      "name": "allow_multi_element_aggregation",
+      "label": "Allow aggregation of multiple breakdown element scores",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if scores of several breakdown elements may be added up.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "benchmarking",
+      "label": "Benchmarking indicator",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if it is a benchmarking indicator.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "collect_breakdown_matrix",
+      "label": "Collect breakdown matrix",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if scores are also collected for pairs of breakdowns. Those are in pa_scores_l2.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "collect_records",
+      "label": "Collect records",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the record IDs behind each score are kept in pa_snapshots.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "contributor",
+      "label": "Contributor",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person responsible for supplying the score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "cube",
+      "label": "Indicator source",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_cubes",
+      "description": "Indicator source: the table and filter the score is calculated from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "data_source",
+      "label": "Data source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_data_source",
+      "description": "Outside data source, for external indicators.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "default_aggregate",
+      "label": "Default time series",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_aggregates",
+      "description": "Time series shown first, such as a 7-day average.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "default_chart_type",
+      "label": "Default chart type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Chart type shown first.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics",
+      "choices": [
+        {
+          "value": "line",
+          "label": "Line Chart"
+        },
+        {
+          "value": "column",
+          "label": "Column Chart"
+        },
+        {
+          "value": "spline",
+          "label": "Spline Chart"
+        },
+        {
+          "value": "area",
+          "label": "Area Chart"
+        }
+      ]
+    },
+    {
+      "name": "excluded_statistics",
+      "label": "Excluded Statistics",
+      "type": "slushbucket",
+      "choice": false,
+      "reference": null,
+      "description": "Statistics that are not offered for this indicator.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "forecast_base_periods",
+      "label": "Periods",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of earlier periods the forecast uses.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "forecast_base_start",
+      "label": "Start date",
+      "type": "integer_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date from which scores are used for the forecast.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "forecast_base_type",
+      "label": "Forecast based on",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Which scores the forecast uses: all, earlier periods or from a fixed start.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics",
+      "choices": [
+        {
+          "value": "1",
+          "label": "All Scores"
+        },
+        {
+          "value": "2",
+          "label": "Previous Periods"
+        },
+        {
+          "value": "3",
+          "label": "Fixed Start"
+        }
+      ]
+    },
+    {
+      "name": "forecast_lower_limit",
+      "label": "Forecast lower limit",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Lowest value a forecast may reach.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "forecast_method",
+      "label": "Forecast method used",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Statistical method of the forecast.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics",
+      "choices": [
+        {
+          "value": "0",
+          "label": "None"
+        },
+        {
+          "value": "1",
+          "label": "Auto"
+        },
+        {
+          "value": "2",
+          "label": "Linear"
+        },
+        {
+          "value": "3",
+          "label": "Seasonal"
+        },
+        {
+          "value": "6",
+          "label": "Seasonal Trend"
+        },
+        {
+          "value": "4",
+          "label": "STL (Seasonal Trend Loess)"
+        },
+        {
+          "value": "7",
+          "label": "Random Forest"
+        },
+        {
+          "value": "10",
+          "label": "Auto Regressive"
+        }
+      ]
+    },
+    {
+      "name": "forecast_periods",
+      "label": "Periods to forecast",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of periods to forecast.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "forecast_preselect_observations",
+      "label": "Preselect observations",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Forecast setting that lets the method choose the scores it uses.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "forecast_robust_estimation",
+      "label": "Robust Estimation",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Forecast setting that reduces the effect of outliers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "forecast_upper_limit",
+      "label": "Forecast upper limit",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Highest value a forecast may reach.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "formula",
+      "label": "Formula",
+      "type": "formula",
+      "choice": false,
+      "reference": null,
+      "description": "Calculation over other indicators, for type 2.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "formula_aggregate_whole",
+      "label": "Apply time series to result",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if a time series is applied to the result of the formula and not to each part.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "has_managed_indicators",
+      "label": "Has managed indicators",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if other indicators are managed by this one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Internal number of the indicator. Join on sys_id, not on this.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "is_mlb_enabled",
+      "label": "Data snapshots enabled",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if Data Snapshots is used, which allows any number of breakdowns.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Data Snapshots"
+    },
+    {
+      "name": "is_mlb_supported",
+      "label": "Data snapshots supported",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if Data Snapshots can be used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Data Snapshots"
+    },
+    {
+      "name": "key",
+      "label": "Key",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for a key indicator.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "label",
+      "label": "Label",
+      "type": "translated_field",
+      "choice": false,
+      "reference": null,
+      "description": "Short name for display.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "linked_indicator",
+      "label": "Linked indicator",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_indicators",
+      "description": "Related indicator.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "live_group_profile",
+      "label": "Live group profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "live_group_profile",
+      "description": "Discussion group for the indicator.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "managed_breakdown",
+      "label": "Managed breakdown",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_breakdowns",
+      "description": "Breakdown through which the managing indicator controls this one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "managed_element",
+      "label": "Managed element",
+      "type": "breakdown_element",
+      "choice": false,
+      "reference": null,
+      "description": "Breakdown element this managed indicator stands for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "managing_indicator",
+      "label": "Managing indicator",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_indicators",
+      "description": "Indicator that manages this one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Position in lists.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "override_periods",
+      "label": "Override collection periods",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if this indicator has its own retention periods.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "precision",
+      "label": "Precision",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of decimals shown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "related_breakdowns",
+      "label": "Breakdown count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of assigned breakdowns.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "related_jobs",
+      "label": "Job count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of collection jobs. 0 means no scheduled job fills it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "render_continuous_lines",
+      "label": "Render continuous lines",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the chart draws a line across missing scores.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "score_periods",
+      "label": "Periods to keep scores",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many periods of scores are kept.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "scores_format",
+      "label": "Number format",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number format of the score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "scores_modified_at",
+      "label": "Scores modified at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When scores last changed. Use it to see whether data is fresh.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "script",
+      "label": "Script",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_scripts",
+      "description": "Script that returns the value of a record, when scripted is true.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "scripted",
+      "label": "Scripted",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if a script supplies the value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "show_delta",
+      "label": "Show delta",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the change from the previous score is shown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "show_realtime_score",
+      "label": "Show real-time score",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the current value is calculated live next to the collected one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "snapshot_periods",
+      "label": "Periods to keep snapshots",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many periods of record snapshots are kept.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "sql_statement",
+      "label": "SQL statement",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Query for an external source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "value_when_nil",
+      "label": "Value when nil",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Value used when there are no records.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Performance Analytics"
+    }
+  ],
+  "plugin": "Performance Analytics",
+  "preinstalled": true
+}

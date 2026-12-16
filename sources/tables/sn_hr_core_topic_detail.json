@@ -1,0 +1,66 @@
+{
+  "table": "sn_hr_core_topic_detail",
+  "label": "Topic Detail",
+  "extends": "sys_metadata",
+  "group": "hr",
+  "description": "Second level of the HR categorisation. Each topic detail belongs to a topic category and groups HR services.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-centers-of-excellence-coes.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Core plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_topic_category",
+      "via": "sn_hr_core_topic_detail.topic_category -> sn_hr_core_topic_category",
+      "why": "Level above"
+    },
+    {
+      "table": "sn_hr_core_service",
+      "via": "sn_hr_core_service.topic_detail -> sn_hr_core_topic_detail",
+      "why": "Services below"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if it can be used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the topic detail.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "topic_category",
+      "label": "Topic category",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_topic_category",
+      "description": "Topic category above it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    }
+  ],
+  "plugin": "Human Resources: Core"
+}

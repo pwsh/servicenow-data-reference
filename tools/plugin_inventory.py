@@ -23,6 +23,8 @@ OUT = SOURCES / "plugins" / "inventory.json"
 # The Discovery export also pulled every sys_metadata subclass (a since-fixed export bug), so tables
 # under sys_metadata are only compared when curated: they were never in the other snapshots' scope.
 OUT_OF_SCOPE_ROOTS = {"sys_metadata"}
+# Part of the platform before the first plugin was installed, but curated only later.
+PREINSTALLED = {p.stem for p in CURATED.glob("*.json") if json.loads(p.read_text(encoding="utf-8")).get("preinstalled")}
 
 # Export folder -> what the user installed before taking it (from the session record).
 INSTALLED = {
@@ -39,6 +41,8 @@ INSTALLED = {
     "instance-modules": "Several store apps in one step: GRC (compliance, risk, audit, third-party risk), Configuration "
                         "Compliance, Customer Service, Field Service, project and financial management, AI Control Tower "
                         "and Service Graph Connectors",
+    "instance-hr": "HR Service Delivery (core, Employee Relations, Lifecycle Events), Performance Analytics Premium, CSDM "
+                   "Activation, AIOps Experience and Cloud Discovery Workspace",
 }
 NOTES = {
     "instance-discovery": "Compared with the base export, which predates sys_package in the export and covered fewer "
@@ -54,6 +58,8 @@ NOTES = {
                        "activated columns are not under new_columns. The link to this install is inferred from timing.",
     "instance-modules": "Many apps were installed before this export, so it shows which package owns each table and column "
                         "but not which install brought it.",
+    "instance-hr": "Several plugins and store apps were installed before this export, so it shows which package owns each "
+                   "table and column but not which install brought it.",
 }
 
 
@@ -117,6 +123,8 @@ def main() -> None:
         cur = Snap(d)
 
         def in_scope(t: str) -> bool:
+            if t in PREINSTALLED and t not in prev.objects:
+                return False
             return t in curated or not (OUT_OF_SCOPE_ROOTS & set(cur.ancestors(t)))
 
         # A table missing from the previous snapshot is only NEW if the previous export already listed

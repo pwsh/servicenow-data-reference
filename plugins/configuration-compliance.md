@@ -69,6 +69,73 @@ _None found._
 
 ## Choices added
 
+### `sn_vulc_result.business_criticality`
+
+| Value | Label |
+|---|---|
+| `1` | 1 - Critical |
+| `2` | 2 - High |
+| `3` | 3 - Non-critical |
+
+### `sn_vulc_result.has_impacted_services`
+
+| Value | Label |
+|---|---|
+| `false` | Does not have services |
+| `pending` | Pending |
+| `true` | Has services |
+
+### `sn_vulc_result.in_effort`
+
+| Value | Label |
+|---|---|
+| `no` | No |
+| `yes` | Yes |
+
+### `sn_vulc_result.is_result_ignored`
+
+| Value | Label |
+|---|---|
+| `false` | False |
+| `true` | True |
+
+### `sn_vulc_result.result`
+
+| Value | Label |
+|---|---|
+| `error` | Error |
+| `failed` | Failed |
+| `passed` | Passed |
+| `unknown` | Unknown |
+
+### `sn_vulc_result.result_type`
+
+| Value | Label |
+|---|---|
+| `finding` | Configuration finding |
+| `host_misconfiguration` | Host misconfiguration |
+| `issue` | Issue |
+
+### `sn_vulc_result.risk_rating`
+
+| Value | Label |
+|---|---|
+| `1` | 1 - Critical |
+| `2` | 2 - High |
+| `3` | 3 - Medium |
+| `4` | 4 - Low |
+| `5` | 5 - None |
+
+### `sn_vulc_result.ttr_status`
+
+| Value | Label |
+|---|---|
+| `approaching` | Approaching Target |
+| `in_flight` | In-flight |
+| `no_target` | No Target |
+| `past_due` | Target Missed |
+| `target_met` | Target Met |
+
 ### `sn_vulc_result_group.assignment_type`
 
 | Value | Label |
@@ -159,6 +226,27 @@ _None found._
 | `past_due` | Target Missed |
 | `target_met` | Target Met |
 
+### `sn_vulc_test.criticality`
+
+| Value | Label |
+|---|---|
+| `1` | Minor |
+| `2` | Low |
+| `3` | Moderate |
+| `4` | High |
+| `5` | Critical |
+| `6` | None |
+
+### `sn_vulc_test.risk_rating`
+
+| Value | Label |
+|---|---|
+| `1` | 1 - Critical |
+| `2` | 2 - High |
+| `3` | 3 - Medium |
+| `4` | 4 - Low |
+| `5` | 5 - None |
+
 ## Columns of the new tables
 
 ### [`sn_vulc_m2m_result_result_group`](../tables/sn_vulc_m2m_result_result_group.md) Remediation Tasks
@@ -169,6 +257,12 @@ _None found._
 | `group` | Group | reference | [`sn_vulc_result_group`](../tables/sn_vulc_result_group.md) | The remediation task. |
 | `override_remediation_fields` | Override remediation fields | boolean |  | If true, remediation fields are overridden. |
 | `result` | Result | reference | [`sn_vulc_result`](../tables/sn_vulc_result.md) | The test result. |
+| `sys_created_by` | Created by | string |  | Created by |
+| `sys_created_on` | Created | glide_date_time |  | Created |
+| `sys_domain` | Domain | domain_id |  | Domain |
+| `sys_mod_count` | Updates | integer |  | Updates |
+| `sys_updated_by` | Updated by | string |  | Updated by |
+| `sys_updated_on` | Updated | glide_date_time |  | Updated |
 
 ### [`sn_vulc_result`](../tables/sn_vulc_result.md) Test Result
 
@@ -247,6 +341,13 @@ _None found._
 | `state` | State | integer |  | State, taken from the remediation tasks the result is in. The instance has no choice list for this column; the numbers are most likely those of sn_vulc_result_group (1 Open, 3 Closed, 12 Deferred and so on). |
 | `status` | Source status | string |  | Status of the finding as the source reports it (free text, for example Active or Fixed). |
 | `substate` | Reason | integer |  | Reason that goes with the state. |
+| `sys_class_name` | SecOps task type | sys_class_name |  | SecOps task type |
+| `sys_created_by` | Created by | string |  | Created by |
+| `sys_created_on` | Created | glide_date_time |  | Created |
+| `sys_domain` | Domain | domain_id |  | Domain |
+| `sys_mod_count` | Updates | integer |  | Updates |
+| `sys_updated_by` | Updated by | string |  | Updated by |
+| `sys_updated_on` | Updated | glide_date_time |  | Updated |
 | `technology` | Technology | reference | `sn_vulc_technology` | Technology tested, such as an operating system version. |
 | `times_found` | Times found | integer |  | How many times the scanner has found it. |
 | `ttr_applied_rule` | Remediation target rule | reference | `sn_sec_wf_ttr_rule` | Remediation target rule (sn_sec_wf_ttr_rule) that set ttr_target_date. |
@@ -335,6 +436,13 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | `source_sub_category` | Sub-category | string |  | Sub-category in the source. |
 | `source_updated` | Source updated | glide_date_time |  | When the test was last changed in the source. |
 | `status_updated_on` | Status updated on | glide_date_time |  | When the counts were last recalculated. |
+| `sys_class_name` | Class | sys_class_name |  | Class |
+| `sys_created_by` | Created by | string |  | Created by |
+| `sys_created_on` | Created | glide_date_time |  | Created |
+| `sys_domain` | Domain | domain_id |  | Domain |
+| `sys_mod_count` | Updates | integer |  | Updates |
+| `sys_updated_by` | Updated by | string |  | Updated by |
+| `sys_updated_on` | Updated | glide_date_time |  | Updated |
 | `technologies` | Technologies | glide_list | `sn_vulc_technology` | Technologies the test applies to. |
 | `test_group` | Test group | reference | `sn_vulc_policy` | A test group (called policy before version 14.9) the test belongs to. |
 | `total_nd_test_results` | Total test results | integer |  | All results, not counting deferred ones. |

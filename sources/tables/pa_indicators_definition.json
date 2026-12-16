@@ -1,0 +1,266 @@
+{
+  "table": "pa_indicators_definition",
+  "label": "Pa Indicators Definition",
+  "extends": "sys_metadata",
+  "group": "analytics",
+  "description": "Parent of pa_indicators. It holds the general settings of a Performance Analytics indicator (KPI): name, calculation, frequency and visibility.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_Indicators.html"
+  ],
+  "notes": [
+    "Part of the Performance Analytics plugin (com.snc.pa), which was active on the checked instance before Premium was added.",
+    "Query pa_indicators. It returns these columns too.",
+    "The meaning of the type, direction, aggregate and frequency numbers comes from the choice lists of pa_indicators."
+  ],
+  "related_tables": [
+    {
+      "table": "pa_indicators",
+      "via": "pa_indicators extends this table",
+      "why": "The indicators"
+    }
+  ],
+  "columns": [
+    {
+      "name": "aggregate",
+      "label": "Aggregate",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How records become a score: 1 count, 2 sum, 3 average, 4 minimum, 5 maximum, 6 count distinct.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "calendar",
+      "label": "Calendars",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Standard or business calendar the periods follow.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "calendar_freq",
+      "label": "Calendar Frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Collection frequency when a business calendar is used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "conditions",
+      "label": "Conditions",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Extra filter on top of the indicator source, as an encoded query.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "What the indicator measures.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "direction",
+      "label": "Direction",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Which way is good: 1 none, 2 minimize, 3 maximize.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "display",
+      "label": "Show in library",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the indicator is shown in the indicator library.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "field",
+      "label": "Field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "Column that is summed, averaged or counted distinct.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "formula_allow_null",
+      "label": "Allow formula component to be NULL",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if a formula may use a missing score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "frequency",
+      "label": "Frequency",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "How often scores are collected: 10 daily, 20 weekly, 30 every two weeks, 35 every four weeks, 40 monthly, 50 every two months, 60 quarterly, 65 fiscal quarterly, 70 every six months, 80 yearly, 85 fiscal yearly.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "groups",
+      "label": "Groups",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups that can see it, when visible_to is 3.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "translated_field",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the indicator.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "role_override",
+      "label": "Visible by all roles",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if every role can see it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "roles",
+      "label": "Roles",
+      "type": "user_roles",
+      "choice": false,
+      "reference": null,
+      "description": "Roles that can see it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "sys_overrides",
+      "label": "Overrides",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_indicators_definition",
+      "description": "Indicator in a parent domain that this one replaces.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Where scores come from: 1 automated, 2 formula, 3 manual, 4 external.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "unit",
+      "label": "Unit",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_units",
+      "description": "Unit of the score, such as % or days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "users",
+      "label": "Users",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Users who can see it, when visible_to is 3.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "visible_to",
+      "label": "Visible to",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "2 everyone, 3 only the listed groups and users.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics",
+      "choices": [
+        {
+          "value": "2",
+          "label": "Everyone"
+        },
+        {
+          "value": "3",
+          "label": "Groups and Users"
+        }
+      ]
+    }
+  ],
+  "plugin": "Performance Analytics",
+  "preinstalled": true
+}

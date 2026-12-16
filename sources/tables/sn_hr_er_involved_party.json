@@ -1,0 +1,132 @@
+{
+  "table": "sn_hr_er_involved_party",
+  "label": "Involved Party",
+  "extends": null,
+  "group": "hr",
+  "description": "A person in an employee relations case: complainant, subject of the allegation, witness or other.",
+  "display_field": "display_name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Employee Relations plugin.",
+    "The subject of an allegation is stored as type = respondent.",
+    "HR data is confidential. According to the docs, even a system administrator without an HR role sees only part of it, so an export can lack rows or values. Check who may see a report before you build it."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_er_case",
+      "via": "sn_hr_er_involved_party.hr_case -> sn_hr_er_case",
+      "why": "The case"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_hr_er_involved_party.user -> sys_user",
+      "why": "The person"
+    }
+  ],
+  "columns": [
+    {
+      "name": "correlation_id",
+      "label": "Correlation ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Key of the party in an outside system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "display_name",
+      "label": "Display name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name shown for the party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "hr_case",
+      "label": "HR case",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_er_case",
+      "description": "Employee relations case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name, typed in for people without a user record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "not_in_system",
+      "label": "Not in system",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the person has no user record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Role in the case: complainant, subject of the allegation (stored as respondent), witness or other.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations",
+      "choices": [
+        {
+          "value": "complainant",
+          "label": "Complainant"
+        },
+        {
+          "value": "respondent",
+          "label": "Subject of allegation"
+        },
+        {
+          "value": "witness",
+          "label": "Witness"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User record of the party. Empty if not_in_system is true.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    }
+  ],
+  "plugin": "Human Resources: Employee Relations"
+}

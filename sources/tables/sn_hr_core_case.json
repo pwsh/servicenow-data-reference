@@ -1,0 +1,857 @@
+{
+  "table": "sn_hr_core_case",
+  "label": "HR Case",
+  "extends": "task",
+  "group": "hr",
+  "description": "A request or question from an employee to HR, such as a payroll question, a benefits change or a letter. It is the parent of all HR case tables: each HR discipline (center of excellence, COE) has its own child table.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-centers-of-excellence-coes.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_CreateAnHRCase.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_HRProfileSecurity.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/t_SuspendAndResumeAnHRCase.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/reclassify-hr-case.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/train-model-ettr.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Core plugin.",
+    "State values (task.state on this table): 1 Draft, 10 Ready, 11 Awaiting Approval, 18 Work in Progress, 20 Awaiting Acceptance, 24 Suspended, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled.",
+    "Querying this table returns cases of every COE. sys_class_name shows which one: payroll, total rewards, operations (HRIT), workforce administration, talent management, benefits, compensation, corporate communications, global mobility, employee relations (sn_hr_er_case) or lifecycle events (sn_hr_le_case).",
+    "The categorisation runs COE, topic_category, topic_detail, hr_service. Group reports by hr_service.name.",
+    "opened_for is who the case is for, subject_person is who it is about, and opened_by (on task) is who entered it.",
+    "A transfer either keeps the number (reclassify) or closes the case and opens a new one. Use transferred_to and transferred_from to avoid counting a request twice.",
+    "HR data is confidential. According to the docs, even a system administrator without an HR role sees only part of it, so an export can lack rows or values. Check who may see a report before you build it."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_service",
+      "via": "sn_hr_core_case.hr_service -> sn_hr_core_service",
+      "why": "What was requested"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_hr_core_case.opened_for / subject_person -> sys_user",
+      "why": "Employee"
+    },
+    {
+      "table": "sn_hr_core_profile",
+      "via": "sn_hr_core_case.subject_person_hr_profile -> sn_hr_core_profile",
+      "why": "Employment data"
+    },
+    {
+      "table": "sn_hr_core_task",
+      "via": "sn_hr_core_task.parent -> sn_hr_core_case",
+      "why": "Tasks of the case"
+    },
+    {
+      "table": "task_sla",
+      "via": "task_sla.task -> sn_hr_core_case",
+      "why": "SLAs"
+    },
+    {
+      "table": "task",
+      "via": "extends task",
+      "why": "Number, state, assignment, dates"
+    }
+  ],
+  "columns": [
+    {
+      "name": "actual_resolution_time",
+      "label": "Actual resolution time",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Time from opening to closing the case, filled in for closed cases. Compare with ettr.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "approval_flow_params",
+      "label": "Approval flow params",
+      "type": "json",
+      "choice": false,
+      "reference": null,
+      "description": "Technical input for the approval flow.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "auto_initiate_doc_tasks",
+      "label": "Automatically initiate document tasks",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if document tasks start without an agent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "bulk_case_request",
+      "label": "Bulk case request",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_bulk_case_request",
+      "description": "Bulk request that created this case together with others.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "case_reassignment_count",
+      "label": "Case reassignment count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How often the case was reassigned.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "case_support_team",
+      "label": "Case support team",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Extra people who support the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "collaborators",
+      "label": "Collaborators",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People given access to the case besides the assignee. On most HR cases this overrides the COE security policy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "department",
+      "label": "Department",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_department",
+      "description": "Department stored on the case. Whether it follows the subject person or opened_for was not checked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "details",
+      "label": "Details",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "Case details shown to the employee.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65536,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "display_order",
+      "label": "Display order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Position in a list of cases and tasks.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "doc_tasks_initiated",
+      "label": "Document tasks initiated",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once the document tasks were started.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "document_template",
+      "label": "Document template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_template",
+      "description": "Document template used for the case, such as a letter.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "document_template_category",
+      "label": "Document template category",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_template_category",
+      "description": "Category of the document template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "employee_percent_complete",
+      "label": "Employee percent complete",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Share of the employee's own to-dos that are done.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "ettr",
+      "label": "ETTR in days",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Predicted time to resolve, in days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "fulfillment_instructions",
+      "label": "Fulfillment instructions",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "Instructions for the agent, usually taken from the HR service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "generated_document",
+      "label": "Generated Document",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_attachment",
+      "description": "Document that was generated for the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "hr_profile",
+      "label": "HR profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_profile",
+      "description": "HR profile linked to the case. See also subject_person_hr_profile.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "hr_service",
+      "label": "HR service",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_service",
+      "description": "What the employee asked for. It decides the case table, template and process.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "html_template_body_override",
+      "label": "HTML template body override",
+      "type": "html_script",
+      "choice": false,
+      "reference": null,
+      "description": "Edited document text that replaces the template text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "initiated_from",
+      "label": "Initiated from",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task that this case was started from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "le_progress",
+      "label": "Lifecycle event progress",
+      "type": "le_progress",
+      "choice": false,
+      "reference": null,
+      "description": "Progress of the lifecycle event, for display.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "max_ettr",
+      "label": "Max ETTR in days",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Upper end of the predicted time to resolve, in days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "min_ettr",
+      "label": "Min ETTR in days",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Lower end of the predicted time to resolve, in days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "opened_for",
+      "label": "Opened for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Employee the case is for. This is the person to report on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "opened_for_todo_count",
+      "label": "Opened for todo count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of to-dos of the opened_for person.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "overdue_todo_count",
+      "label": "Overdue todo count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of overdue to-dos.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "payload",
+      "label": "Payload",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Raw request data, for example from a form. Can hold personal data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "pending_approval_action",
+      "label": "Pending approval action",
+      "type": "workflow",
+      "choice": true,
+      "reference": null,
+      "description": "Set while approvals are being created or requested again.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "awaiting_reapproval",
+          "label": "Awaiting resubmission of approvals"
+        },
+        {
+          "value": "generating_approvals",
+          "label": "Generating approvals"
+        }
+      ]
+    },
+    {
+      "name": "predicted_hr_service",
+      "label": "Predicted HR service",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_service",
+      "description": "HR service suggested by machine learning.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "progress_details",
+      "label": "Progress details",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Progress data for the employee view.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "resolution_requires",
+      "label": "Resolution requires",
+      "type": "Choice",
+      "choice": true,
+      "reference": null,
+      "description": "Triage result: urgent agent action, non-urgent agent action, or self-service content only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "critical",
+          "label": "Urgent agent action"
+        },
+        {
+          "value": "noncritical",
+          "label": "Self-Service content only"
+        },
+        {
+          "value": "inconclusive",
+          "label": "Non-Urgent agent action"
+        }
+      ]
+    },
+    {
+      "name": "rich_description",
+      "label": "Description",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Formatted description. Search it together with task.description.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "rtbi_report_template",
+      "label": "RTBI report template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_rtbi_report_template",
+      "description": "Report template attached to the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "running_activity_set",
+      "label": "Activity set in progress",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_le_activity_set",
+      "description": "Activity set (stage) in progress.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "running_set",
+      "label": "Activity sets in progress",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_hr_le_activity_set",
+      "description": "All activity sets in progress.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "service_activities_triggered",
+      "label": "Service activities triggered",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once the activities of the HR service were started.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "skip_auto_assign",
+      "label": "Skip auto assign",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the case must not be assigned automatically.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "skip_automatic_user_acceptance_state",
+      "label": "Skip automatic user acceptance state",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the case must not move to Awaiting Acceptance by itself.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sla",
+      "label": "SLA",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Elapsed share of the SLA. Use task_sla for exact values.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sla_breached",
+      "label": "SLA breached",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if an SLA was missed. Use task_sla for exact values.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sla_suspended",
+      "label": "Suspended",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the SLA clock is stopped.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sla_suspended_for",
+      "label": "Suspended for",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the case is waiting for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sla_suspended_on",
+      "label": "Suspended on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the SLA clock was stopped.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sla_suspended_reason",
+      "label": "Suspended reason",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Who the case is waiting for: user, company, group or other.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "sn_hr_integr_fw_source",
+      "label": "Integration framework source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_integr_fw_source",
+      "description": "Outside system, when the case came through the integration framework.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Service Management Integrations Framework"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_integrations_source",
+      "description": "HR integration the case came from. The contact channel is task.contact_type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "stage",
+      "label": "Stage",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_le_activity_set",
+      "description": "Activity set the case belongs to inside a lifecycle event.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "subject_person",
+      "label": "Subject person",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Employee the case is about. Often the same as opened_for, but not for example when a manager opens a case about a team member.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "subject_person_hr_profile",
+      "label": "Subject person HR profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_profile",
+      "description": "HR profile of the subject person.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "subject_person_job",
+      "label": "Subject person job",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_job",
+      "description": "Job of the subject person that the case is about.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "submitter_can_cancel",
+      "label": "Submitter can cancel",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the person who submitted it may cancel it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "task_percent_complete",
+      "label": "Task percent complete",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Share of the case's tasks that are done.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_template",
+      "description": "Case template that filled the form.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "template_invoked",
+      "label": "Template invoked",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once the template was applied.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "test_run",
+      "label": "Test run",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for a test case. Leave these out of reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "topic_category",
+      "label": "Topic category",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_topic_category",
+      "description": "First level of the categorisation below the COE.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "topic_detail",
+      "label": "Topic detail",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_topic_detail",
+      "description": "Second level of the categorisation. HR services sit below it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "transferred_from",
+      "label": "Transferred from",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_case",
+      "description": "Case this one was transferred from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "transferred_to",
+      "label": "Transferred to",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Case or other task this one was transferred to. Leave such cases out to avoid counting twice.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "workflow",
+      "label": "Workflow",
+      "type": "reference",
+      "choice": false,
+      "reference": "wf_workflow",
+      "description": "Workflow that handles the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "workflow_invoked",
+      "label": "Workflow invoked",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True once the workflow was started.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "workflow_type",
+      "label": "Workflow type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether workflow or flow handles the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 50,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "flow",
+          "label": "Flow"
+        },
+        {
+          "value": "workflow",
+          "label": "Workflow"
+        }
+      ]
+    }
+  ],
+  "plugin": "Human Resources: Core"
+}

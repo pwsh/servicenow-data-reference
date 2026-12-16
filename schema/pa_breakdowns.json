@@ -1,0 +1,393 @@
+{
+ "table": "pa_breakdowns",
+ "label": "Breakdown",
+ "release": "brazil",
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "analytics",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "data_source",
+   "label": "Data source",
+   "type": "reference",
+   "reference": "sys_data_source",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Outside data source, for external breakdowns."
+  },
+  {
+   "name": "default_filter",
+   "label": "Default elements filter",
+   "type": "reference",
+   "reference": "pa_filters",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Filter applied first to the elements."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "translated_text",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "What the breakdown groups by."
+  },
+  {
+   "name": "dimension",
+   "label": "Breakdown source",
+   "type": "reference",
+   "reference": "pa_dimensions",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Breakdown source: the list of possible elements."
+  },
+  {
+   "name": "display",
+   "label": "Display",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "True if it is shown in lists of breakdowns."
+  },
+  {
+   "name": "facts_table",
+   "label": "Facts table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Table of the field mapping on the breakdown itself. Mappings per table are in pa_breakdown_mappings."
+  },
+  {
+   "name": "field",
+   "label": "Field",
+   "type": "field_name",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Column of the facts table that holds the element."
+  },
+  {
+   "name": "groups",
+   "label": "Groups",
+   "type": "glide_list",
+   "reference": "sys_user_group",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Groups that can see it, when visible_to is 3."
+  },
+  {
+   "name": "id",
+   "label": "ID",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Internal number. Join on sys_id."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "translated_field",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Name, for example Priority or Assignment Group."
+  },
+  {
+   "name": "role_override",
+   "label": "Visible by all roles",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "True if every role can see it."
+  },
+  {
+   "name": "roles",
+   "label": "Roles",
+   "type": "user_roles",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Roles that can see it."
+  },
+  {
+   "name": "script",
+   "label": "Script",
+   "type": "reference",
+   "reference": "pa_scripts",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Script that returns the element, when scripted is true."
+  },
+  {
+   "name": "scripted",
+   "label": "Scripted",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "True if a script maps records to elements."
+  },
+  {
+   "name": "sql_statement",
+   "label": "SQL statement",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Query for an external source."
+  },
+  {
+   "name": "sys_overrides",
+   "label": "Overrides",
+   "type": "reference",
+   "reference": "pa_breakdowns",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Breakdown in a parent domain that this one replaces."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Automated"
+    },
+    {
+     "value": "2",
+     "label": "Manual"
+    },
+    {
+     "value": "3",
+     "label": "External"
+    }
+   ],
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "1 automated, 2 manual, 3 external."
+  },
+  {
+   "name": "users",
+   "label": "Users",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Users who can see it, when visible_to is 3."
+  },
+  {
+   "name": "visible_to",
+   "label": "Visible to",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "2",
+     "label": "Everyone"
+    },
+    {
+     "value": "3",
+     "label": "Groups and Users"
+    }
+   ],
+   "defined_on": "pa_breakdowns",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "2 everyone, 3 only the listed groups and users."
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/create-breakdown-mapping.html",
+  "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-architecture.html"
+ ],
+ "plugin": "Performance Analytics"
+}

@@ -551,6 +551,30 @@
       "sources": [],
       "max_length": 1024,
       "plugin": "Case Management Core"
+    },
+    {
+      "name": "correlation_id",
+      "label": "Correlation ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Key of the location in the outside HR system it was imported from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Human Resources: Integrations"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_integrations_source",
+      "description": "HR integration that supplied the location.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Integrations"
     }
   ]
 }

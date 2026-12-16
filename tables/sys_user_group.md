@@ -85,6 +85,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci_service` | `user_group` | `sys_user_group` |
 | `cmn_location` | `managed_by_group` | `sys_user_group` |
 | `kb_knowledge` | `ownership_group` | `sys_user_group` |
+| `pa_breakdowns` | `groups` | `sys_user_group` |
+| `pa_indicators_definition` | `groups` | `sys_user_group` |
 | `sc_cat_item` | `group` | `sys_user_group` |
 | `sm_order` | `qualification_group` | `sys_user_group` |
 | `sm_task` | `dispatch_group` | `sys_user_group` |
@@ -96,6 +98,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sn_grc_issue` | `confidential_user_groups` | `sys_user_group` |
 | `sn_grc_issue` | `issue_manager_group` | `sys_user_group` |
 | `sn_grc_item` | `owning_group` | `sys_user_group` |
+| `sn_hr_core_task` | `groups` | `sys_user_group` |
 | `sn_si_incident` | `allowed_groups` | `sys_user_group` |
 | `sn_vul_app_vulnerable_item` | `assignment_group` | `sys_user_group` |
 | `sn_vul_remediation_task` | `assignment_group` | `sys_user_group` |

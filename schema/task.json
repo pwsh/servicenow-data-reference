@@ -21,6 +21,8 @@
   "sn_customerservice_case",
   "sn_customerservice_escalation",
   "sn_doc_task",
+  "sn_hr_core_case",
+  "sn_hr_core_task",
   "sn_vul_vulnerability",
   "sn_vulc_result_group",
   "sysapproval_group"
@@ -49,6 +51,10 @@
   "sn_customerservice_case",
   "sn_customerservice_escalation",
   "sn_doc_task",
+  "sn_hr_core_case",
+  "sn_hr_er_case",
+  "sn_hr_le_case",
+  "sn_hr_core_task",
   "sn_vul_vulnerability",
   "sn_vulc_result_group",
   "sysapproval_group"
@@ -1211,6 +1217,42 @@
    "sources": [
     "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/skills-management.html"
    ]
+  },
+  {
+   "name": "sn_esign_document",
+   "label": "E-signature document",
+   "type": "reference",
+   "reference": "sys_attachment",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "E-Signature",
+   "description": "Attachment that has to be signed."
+  },
+  {
+   "name": "sn_esign_esignature_configuration",
+   "label": "E-signature template",
+   "type": "reference",
+   "reference": "sn_esign_configuration",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "E-Signature",
+   "description": "E-signature template used for the task."
+  },
+  {
+   "name": "sn_hr_le_activity",
+   "label": "Activity",
+   "type": "reference",
+   "reference": "sn_hr_le_activity_base",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "Human Resources: Lifecycle Events",
+   "description": "Lifecycle event activity that created the task."
   },
   {
    "name": "sys_id",

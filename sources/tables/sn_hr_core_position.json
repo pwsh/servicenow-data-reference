@@ -1,0 +1,76 @@
+{
+  "table": "sn_hr_core_position",
+  "label": "Position",
+  "extends": null,
+  "group": "hr",
+  "description": "A position in the organisation, such as Payroll Specialist.",
+  "display_field": "position",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Core plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_profile",
+      "via": "sn_hr_core_profile.position -> sn_hr_core_position",
+      "why": "People in the position"
+    },
+    {
+      "table": "cmn_department",
+      "via": "sn_hr_core_position.department -> cmn_department",
+      "why": "Department"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the position is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "department",
+      "label": "Department",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_department",
+      "description": "Department the position belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "position",
+      "label": "Position",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the position.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 60,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "sn_hr_integr_fw_correlation_id",
+      "label": "Correlation ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Key of the position in the outside HR system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Enterprise Service Management Integrations Framework"
+    }
+  ],
+  "plugin": "Human Resources: Core"
+}

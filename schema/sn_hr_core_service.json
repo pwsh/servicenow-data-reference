@@ -1,0 +1,488 @@
+{
+ "table": "sn_hr_core_service",
+ "label": "HR Service",
+ "release": "brazil",
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "hr",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "True if the service can be used for new cases."
+  },
+  {
+   "name": "approval_options",
+   "label": "Approvers",
+   "type": "glide_list",
+   "reference": "sn_hr_core_service_approval_option",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "User fields on the case whose people have to approve."
+  },
+  {
+   "name": "auto_close_case",
+   "label": "Automatically close case",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "True if the case closes by itself."
+  },
+  {
+   "name": "auto_close_offset",
+   "label": "Close offset",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Delay before the case closes by itself. The unit was not checked."
+  },
+  {
+   "name": "badge",
+   "label": "Badge",
+   "type": "reference",
+   "reference": "sn_hr_core_badge",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Label shown with the service."
+  },
+  {
+   "name": "case_creation_service_config",
+   "label": "Case creation service config",
+   "type": "reference",
+   "reference": "sn_hr_core_config_case_creation_service",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Settings of the form for creating a case."
+  },
+  {
+   "name": "case_options",
+   "label": "Case options",
+   "type": "glide_list",
+   "reference": "sn_hr_core_service_option",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Options switched on for cases of this service."
+  },
+  {
+   "name": "close_when",
+   "label": "Close when",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "all",
+     "label": "All to-dos are complete"
+    },
+    {
+     "value": "mandatory",
+     "label": "Mandatory to-dos are complete"
+    }
+   ],
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Whether all to-dos or only the mandatory ones must be done before the case closes."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "What the service is for."
+  },
+  {
+   "name": "flow",
+   "label": "Flow",
+   "type": "reference",
+   "reference": "sys_hub_flow",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Flow that handles the case, when fulfillment_type is flow."
+  },
+  {
+   "name": "fulfillment_instructions",
+   "label": "Fulfillment instructions",
+   "type": "translated_html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Instructions copied to the case for the agent."
+  },
+  {
+   "name": "fulfillment_type",
+   "label": "Fulfillment type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "simple",
+     "label": "Manual"
+    },
+    {
+     "value": "service_activity",
+     "label": "Service Activity"
+    },
+    {
+     "value": "workflow",
+     "label": "Workflow"
+    },
+    {
+     "value": "lifecycle_event",
+     "label": "Lifecycle Event"
+    },
+    {
+     "value": "custom",
+     "label": "Advanced"
+    },
+    {
+     "value": "flow",
+     "label": "Flow"
+    }
+   ],
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "How cases are handled: by hand, flow, workflow, service activities, lifecycle event or advanced."
+  },
+  {
+   "name": "header_config_opened_for",
+   "label": "Opened for / Approver view",
+   "type": "reference",
+   "reference": "sn_hr_core_config_case",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Case view for the opened_for person and approvers."
+  },
+  {
+   "name": "header_config_subject_person",
+   "label": "Subject person / Task assignee view",
+   "type": "reference",
+   "reference": "sn_hr_core_config_case",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Case view for the subject person and task assignees."
+  },
+  {
+   "name": "hr_criteria",
+   "label": "HR criteria",
+   "type": "glide_list",
+   "reference": "sn_hr_core_criteria",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Who can use the service."
+  },
+  {
+   "name": "le_type",
+   "label": "Lifecycle event type",
+   "type": "reference",
+   "reference": "sn_hr_le_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Lifecycle Events",
+   "description": "Lifecycle event started by this service."
+  },
+  {
+   "name": "name",
+   "label": "HR service name",
+   "type": "translated_text",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Name of the service. Use it as the label of a case type."
+  },
+  {
+   "name": "producer",
+   "label": "Record producer",
+   "type": "reference",
+   "reference": "sc_cat_item_producer",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Catalog form employees use to request the service."
+  },
+  {
+   "name": "service_table",
+   "label": "Service table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Case table (COE) in which the case is created."
+  },
+  {
+   "name": "service_table_fields",
+   "label": "Service table fields",
+   "type": "field_list",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Columns of the case table shown for this service."
+  },
+  {
+   "name": "subject_person_access",
+   "label": "Show case to subject person",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "True if the subject person can see the case."
+  },
+  {
+   "name": "subject_person_related_lists",
+   "label": "Subject person related lists",
+   "type": "glide_list",
+   "reference": "sys_relationship",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Lists the subject person can see."
+  },
+  {
+   "name": "template",
+   "label": "Template",
+   "type": "reference",
+   "reference": "sn_hr_core_template",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Case template applied to new cases."
+  },
+  {
+   "name": "topic_detail",
+   "label": "Topic detail",
+   "type": "reference",
+   "reference": "sn_hr_core_topic_detail",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Topic detail the service belongs to."
+  },
+  {
+   "name": "value",
+   "label": "Value",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Internal name of the service. It does not change with the language."
+  },
+  {
+   "name": "workflow_detail",
+   "label": "Workflow",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_hr_core_service",
+   "confidence": "instance",
+   "plugin": "Human Resources: Core",
+   "description": "Workflow that handles the case, when fulfillment_type is workflow."
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-service-configuration.html",
+  "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-centers-of-excellence-coes.html"
+ ],
+ "plugin": "Human Resources: Core"
+}

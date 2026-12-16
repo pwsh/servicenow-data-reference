@@ -1,0 +1,114 @@
+{
+  "slug": "hr-service-delivery",
+  "title": "HR Service Delivery",
+  "install": {
+    "name": "HR Service Delivery",
+    "id": "com.sn_hr_core",
+    "kind": "plugin",
+    "export": "instance-hr",
+    "version": "19.0.0",
+    "installed_with": [
+      "Employee Relations (com.sn_hr_employee_relations) 1.0.0",
+      "Lifecycle Events (com.sn_hr_lifecycle_events) 19.0.0"
+    ]
+  },
+  "labels": [
+    "Human Resources: Core",
+    "Human Resources: Integrations",
+    "Human Resources: Employee Relations",
+    "Human Resources: Lifecycle Events",
+    "HRSD Licensing",
+    "HR Service Delivery for mobile",
+    "Enterprise Service Management Integrations Framework",
+    "Evidence Management",
+    "E-Signature"
+  ],
+  "summary": "Handles questions and requests from employees to HR as cases, and keeps confidential employment data in HR profiles. Employee Relations adds complaints and investigations, and Lifecycle Events adds processes such as onboarding.",
+  "what_it_adds": [
+    "HR cases (a child of task) with one child table per HR discipline, HR tasks, and HR services with a two-level categorisation.",
+    "HR profiles with employment and personal data, jobs, positions, benefits, compensation and similar records.",
+    "Employee relations cases with allegations, people involved, interviews and corrective actions.",
+    "Lifecycle event cases with activity sets and activities.",
+    "Columns on sys_user, cmn_department and cmn_location that hold the key and source of records imported from an outside HR system."
+  ],
+  "data": [
+    {
+      "table": "sn_hr_core_case",
+      "holds": "One request or question to HR.",
+      "written_by": "Employees in the portal, by email or chat, or HR agents."
+    },
+    {
+      "table": "sn_hr_core_profile",
+      "holds": "Confidential employment data of one person.",
+      "written_by": "An integration with the HR system, or HR staff."
+    },
+    {
+      "table": "sn_hr_core_service",
+      "holds": "One service HR offers.",
+      "written_by": "HR administrators."
+    },
+    {
+      "table": "sn_hr_er_case",
+      "holds": "One complaint or investigation.",
+      "written_by": "Employee relations staff."
+    },
+    {
+      "table": "sn_hr_le_case",
+      "holds": "One onboarding, move or similar process.",
+      "written_by": "Started by a request, HR staff or an integration."
+    }
+  ],
+  "dependencies": [
+    "HR Security (com.snc.hr.scoped_security)",
+    "HR Integrations (com.sn_hr_integrations)",
+    "E-Signature (com.snc.esign)",
+    "Evidence Management (com.sn_evidence_management), for Employee Relations",
+    "Employee Center Pro (com.sn_ex_employee_center_pro), for Lifecycle Events"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Installed with demo data: 406 HR cases (200 of them employee relations cases) and 563 HR profiles. There are no HR tasks and no lifecycle event cases.",
+    "sn_hr_core_coe refused a row count, even to a user with the HR admin roles."
+  ],
+  "table_notes": {
+    "sn_hr_core_coe": "List of centers of excellence, each with its case table.",
+    "sn_hr_core_case_payroll": "Payroll cases.",
+    "sn_hr_core_case_total_rewards": "Cases about benefits, leave and similar.",
+    "sn_hr_core_case_operations": "HR IT cases, such as HR accounts and reports.",
+    "sn_hr_core_case_workforce_admin": "Cases such as employment letters and general inquiries.",
+    "sn_hr_core_case_talent_management": "Talent management cases.",
+    "sn_hr_core_contact": "A person's contacts, such as emergency contacts.",
+    "sn_hr_core_benefit": "Benefits of a person.",
+    "sn_hr_core_compensation": "Parent of salary, bonus and stock records.",
+    "sn_hr_core_template": "Templates that fill HR cases and tasks.",
+    "sn_hr_core_direct_deposit": "Bank details for salary payment. Sensitive.",
+    "sn_hr_er_allegation_type": "General kinds of allegation.",
+    "sn_hr_er_allegation_subtype": "More exact kinds of allegation.",
+    "sn_hr_er_m2m_allegation_party": "Connects allegations with the people they are about.",
+    "sn_hr_er_interview": "Interviews held in a case.",
+    "sn_hr_er_accommodation": "Workplace adjustments requested by an employee.",
+    "sn_hr_le_activity_set": "A stage of a lifecycle event.",
+    "sn_hr_le_activity": "One activity in a stage.",
+    "sn_hr_le_type": "A kind of lifecycle event.",
+    "sn_hr_le_activity_set_context": "Progress of a stage in one case.",
+    "sn_hr_le_activity_status": "Progress of an activity in one case.",
+    "sn_hr_integrations_source": "An outside HR system that supplies data.",
+    "sn_hr_lm_licensed_user": "Users counted for HR licensing."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-centers-of-excellence-coes.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_HRProfileRecords.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_HRProfileSecurity.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/c_ManageRoles.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/components-installed-with-case-and-knowledge-management.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hrsd-csdm.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/lifecycle-events/components-installed-with-enterprise-onboarding-and-transitions.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "People, managers, departments and cost centers still come from sys_user, cmn_department and cmn_cost_center. HR adds the confidential part.",
+    "HR rows can be hidden from an export by access rules. Compare row counts with HR before you trust a total.",
+    "The docs recommend removing the HR administrator role from system administrators after setup, so that they cannot read HR data."
+  ]
+}

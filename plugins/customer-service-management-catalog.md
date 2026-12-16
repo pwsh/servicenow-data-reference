@@ -3,7 +3,7 @@ plugin: customer-service-management
 title: "Customer Service Management"
 plugin_id: "sn_customerservice"
 kind: store_app
-labels: ["Case Management Core", "CRM Base Entities", "Customer Central", "Customer Service integration with Social Media Store", "Openframe", "Lookup Verify", "Special Handling Notes", "Enterprise Service Management Integrations Framework", "Query rules", "Conversational Messaging", "Targeted Communications", "Interactions Management"]
+labels: ["Case Management Core", "CRM Base Entities", "Customer Central", "Customer Service integration with Social Media Store", "Openframe", "Lookup Verify", "Special Handling Notes", "Query rules", "Conversational Messaging", "Targeted Communications", "Interactions Management"]
 export: instance-modules
 release: brazil
 doc_type: plugin-catalog
@@ -91,22 +91,6 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | `sn_app_cs_social_social_channel` | Social Channel | [`sys_metadata`](../tables/sys_metadata.md) | 1 |  |  |
 | `sn_app_cs_social_social_log` | Social Log |  | 11 | `agent`→[`sys_user`](../tables/sys_user.md), `document`→[`task`](../tables/task.md), `social_profile`→`sn_app_cs_social_social_profile` |  |
 | `sn_app_cs_social_social_profile` | Social Profile |  | 13 | `account`→[`customer_account`](../tables/customer_account.md), `channel`→`sn_app_cs_social_social_channel`, `consumer`→`csm_consumer`, `contact`→[`customer_contact`](../tables/customer_contact.md) |  |
-
-## Enterprise Service Management Integrations Framework
-
-9 tables.
-
-| Table | Label | Extends | Own columns | References | Note |
-|---|---|---|---|---|---|
-| `sn_hr_integr_fw_ext_interface` | External Interface |  | 14 | `service`→`sn_hr_integr_fw_service` |  |
-| `sn_hr_integr_fw_field_value_map` | Field Value Map |  | 13 |  |  |
-| `sn_hr_integr_fw_job_tracker` | Integration Job Tracker |  | 12 | `source`→`sn_hr_integr_fw_source` |  |
-| `sn_hr_integr_fw_service` | Integration Service | [`sys_metadata`](../tables/sys_metadata.md) | 9 | `flow`→`sys_hub_flow`, `hr_source`→`sn_hr_integr_fw_source`, `retry_policy`→`sys_retry_policy` |  |
-| `sn_hr_integr_fw_service_job_tracker` | Integration Service Job Tracker |  | 21 | `hr_integration_service`→`sn_hr_integr_fw_service`, `hr_integrations_job_tracker`→`sn_hr_integr_fw_job_tracker`, `sets`→`sys_import_set` |  |
-| `sn_hr_integr_fw_source` | Integration Source | [`sys_metadata`](../tables/sys_metadata.md) | 3 |  |  |
-| `sn_hr_integr_fw_staging` | Integration Staging | `sys_import_set_row` | 9 | `source`→`sn_hr_integr_fw_source` |  |
-| `sn_hr_integr_fw_todo_inbound` | Pulled Integration To-do |  | 19 | `assigned_to`→[`sys_user`](../tables/sys_user.md), `extn_system`→`sn_hr_integr_fw_source` |  |
-| `sn_hr_integr_fw_todo_inbound_staging` | Pulled To-do Integration Staging | `sn_hr_integr_fw_staging` | 7 |  |  |
 
 ## Interactions Management
 

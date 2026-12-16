@@ -70,6 +70,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_task",
+  "column": "survey_instance",
+  "to_table": "asmt_assessment_instance",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_grc_content",
   "column": "attestation",
   "to_table": "asmt_metric_type",
@@ -79,6 +86,13 @@
  {
   "from_table": "sn_grc_item",
   "column": "attestation",
+  "to_table": "asmt_metric_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "survey",
   "to_table": "asmt_metric_type",
   "type": "reference",
   "confidence": "instance"
@@ -108,6 +122,13 @@
   "from_table": "task",
   "column": "contract",
   "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "awa_queue",
+  "to_table": "awa_queue",
   "type": "reference",
   "confidence": "instance"
  },
@@ -1099,6 +1120,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_case",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_job",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_position",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_si_incident",
   "column": "department",
   "to_table": "cmn_department",
@@ -1157,6 +1199,20 @@
  {
   "from_table": "sn_grc_profile",
   "column": "cmn_location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_job",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_profile",
+  "column": "location",
   "to_table": "cmn_location",
   "type": "reference",
   "confidence": "instance"
@@ -1449,6 +1505,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_profile",
+  "column": "country",
+  "to_table": "core_country",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_profile",
+  "column": "country_of_birth",
+  "to_table": "core_country",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_asset",
   "column": "consumer",
   "to_table": "csm_consumer",
@@ -1564,6 +1634,13 @@
   "from_table": "task_cmdb_ci_service",
   "column": "discovery",
   "to_table": "discovery_status",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "hr_task_document",
+  "to_table": "dms_document",
   "type": "reference",
   "confidence": "instance"
  },
@@ -1767,6 +1844,216 @@
   "from_table": "cmn_location",
   "column": "life_cycle_stage_status",
   "to_table": "life_cycle_stage_status",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "live_group_profile",
+  "to_table": "live_group_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_aggregates",
+  "column": "sys_overrides",
+  "to_table": "pa_aggregates",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "default_aggregate",
+  "to_table": "pa_aggregates",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_targets",
+  "column": "aggregate",
+  "to_table": "pa_aggregates",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_breakdowns",
+  "column": "sys_overrides",
+  "to_table": "pa_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicator_breakdowns",
+  "column": "breakdown",
+  "to_table": "pa_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "managed_breakdown",
+  "to_table": "pa_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_scores_l1",
+  "column": "breakdown",
+  "to_table": "pa_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_scores_l2",
+  "column": "breakdown_level2",
+  "to_table": "pa_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_targets",
+  "column": "breakdown",
+  "to_table": "pa_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_targets",
+  "column": "breakdown_level2",
+  "to_table": "pa_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_cubes",
+  "column": "sys_overrides",
+  "to_table": "pa_cubes",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "cube",
+  "to_table": "pa_cubes",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_breakdowns",
+  "column": "dimension",
+  "to_table": "pa_dimensions",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_dimensions",
+  "column": "sys_overrides",
+  "to_table": "pa_dimensions",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_breakdowns",
+  "column": "default_filter",
+  "to_table": "pa_filters",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicator_breakdowns",
+  "column": "sys_overrides",
+  "to_table": "pa_indicator_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicator_breakdowns",
+  "column": "indicator",
+  "to_table": "pa_indicators",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "linked_indicator",
+  "to_table": "pa_indicators",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "managing_indicator",
+  "to_table": "pa_indicators",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_scores_l1",
+  "column": "indicator",
+  "to_table": "pa_indicators",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_targets",
+  "column": "indicator",
+  "to_table": "pa_indicators",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators_definition",
+  "column": "sys_overrides",
+  "to_table": "pa_indicators_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_scores_l2",
+  "column": "ref_id",
+  "to_table": "pa_scores_l1",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_breakdowns",
+  "column": "script",
+  "to_table": "pa_scripts",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "script",
+  "to_table": "pa_scripts",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_targets",
+  "column": "color_scheme",
+  "to_table": "pa_target_color_schemes",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_target_values",
+  "column": "target",
+  "to_table": "pa_targets",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_targets",
+  "column": "sys_overrides",
+  "to_table": "pa_targets",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators_definition",
+  "column": "unit",
+  "to_table": "pa_units",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2016,6 +2303,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_task",
+  "column": "sc_cat_item",
+  "to_table": "sc_cat_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_cat_item",
   "column": "delivery_plan",
   "to_table": "sc_cat_item_delivery_plan",
@@ -2044,9 +2338,23 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_task",
+  "column": "order_guide",
+  "to_table": "sc_cat_item_guide",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_item_option",
   "column": "sc_cat_item_option",
   "to_table": "sc_cat_item_option",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "producer",
+  "to_table": "sc_cat_item_producer",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2583,9 +2891,30 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_case",
+  "column": "document_template",
+  "to_table": "sn_doc_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "document_template_category",
+  "to_table": "sn_doc_template_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_model",
   "column": "classification_code",
   "to_table": "sn_ent_model_classification",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "task",
+  "column": "sn_esign_esignature_configuration",
+  "to_table": "sn_esign_configuration",
   "type": "reference",
   "confidence": "instance"
  },
@@ -3017,6 +3346,265 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_service",
+  "column": "badge",
+  "to_table": "sn_hr_core_badge",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "bulk_case_request",
+  "to_table": "sn_hr_core_bulk_case_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "transferred_from",
+  "to_table": "sn_hr_core_case",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "header_config_opened_for",
+  "to_table": "sn_hr_core_config_case",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "header_config_subject_person",
+  "to_table": "sn_hr_core_config_case",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "case_creation_service_config",
+  "to_table": "sn_hr_core_config_case_creation_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "hr_criteria",
+  "to_table": "sn_hr_core_criteria",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "email_template",
+  "to_table": "sn_hr_core_email_content",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "employee_form",
+  "to_table": "sn_hr_core_employee_form",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "subject_person_job",
+  "to_table": "sn_hr_core_job",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_profile",
+  "column": "primary_job",
+  "to_table": "sn_hr_core_job",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_job",
+  "column": "position",
+  "to_table": "sn_hr_core_position",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_profile",
+  "column": "position",
+  "to_table": "sn_hr_core_position",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "hr_profile",
+  "to_table": "sn_hr_core_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "subject_person_hr_profile",
+  "to_table": "sn_hr_core_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_job",
+  "column": "hr_profile",
+  "to_table": "sn_hr_core_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "hr_service",
+  "to_table": "sn_hr_core_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "predicted_hr_service",
+  "to_table": "sn_hr_core_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "hr_service",
+  "to_table": "sn_hr_core_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "approval_options",
+  "to_table": "sn_hr_core_service_approval_option",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "parent_case_users",
+  "to_table": "sn_hr_core_service_approval_option",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "case_options",
+  "to_table": "sn_hr_core_service_option",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "cloned_from",
+  "to_table": "sn_hr_core_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "template",
+  "to_table": "sn_hr_core_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "template",
+  "to_table": "sn_hr_core_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "template",
+  "to_table": "sn_hr_core_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "topic_category",
+  "to_table": "sn_hr_core_topic_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_topic_detail",
+  "column": "topic_category",
+  "to_table": "sn_hr_core_topic_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "topic_detail",
+  "to_table": "sn_hr_core_topic_detail",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "topic_detail",
+  "to_table": "sn_hr_core_topic_detail",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_corrective_action",
+  "column": "allegation",
+  "to_table": "sn_hr_er_allegation",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_allegation",
+  "column": "allegation_subtype",
+  "to_table": "sn_hr_er_allegation_subtype",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_allegation",
+  "column": "allegation_type",
+  "to_table": "sn_hr_er_allegation_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_allegation",
+  "column": "hr_case",
+  "to_table": "sn_hr_er_case",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_corrective_action",
+  "column": "hr_case",
+  "to_table": "sn_hr_er_case",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_involved_party",
+  "column": "hr_case",
+  "to_table": "sn_hr_er_case",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_corrective_action",
+  "column": "involved_party",
+  "to_table": "sn_hr_er_involved_party",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmn_department",
   "column": "sn_hr_integr_fw_source",
   "to_table": "sn_hr_integr_fw_source",
@@ -3027,6 +3615,111 @@
   "from_table": "cmn_location",
   "column": "sn_hr_integr_fw_source",
   "to_table": "sn_hr_integr_fw_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "sn_hr_integr_fw_source",
+  "to_table": "sn_hr_integr_fw_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_job",
+  "column": "sn_hr_integr_fw_source",
+  "to_table": "sn_hr_integr_fw_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_profile",
+  "column": "sn_hr_integr_fw_source",
+  "to_table": "sn_hr_integr_fw_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_department",
+  "column": "source",
+  "to_table": "sn_hr_integrations_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_location",
+  "column": "source",
+  "to_table": "sn_hr_integrations_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "source",
+  "to_table": "sn_hr_integrations_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_job",
+  "column": "source",
+  "to_table": "sn_hr_integrations_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_profile",
+  "column": "source",
+  "to_table": "sn_hr_integrations_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_user",
+  "column": "hr_integration_source",
+  "to_table": "sn_hr_integrations_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "task",
+  "column": "sn_hr_le_activity",
+  "to_table": "sn_hr_le_activity_base",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "running_activity_set",
+  "to_table": "sn_hr_le_activity_set",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "running_set",
+  "to_table": "sn_hr_le_activity_set",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "stage",
+  "to_table": "sn_hr_le_activity_set",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "stage",
+  "to_table": "sn_hr_le_activity_set",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "le_type",
+  "to_table": "sn_hr_le_type",
   "type": "reference",
   "confidence": "instance"
  },
@@ -3188,6 +3881,13 @@
   "from_table": "sn_risk_risk",
   "column": "source_risk",
   "to_table": "sn_risk_risk",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "rtbi_report_template",
+  "to_table": "sn_rtbi_report_template",
   "type": "reference",
   "confidence": "instance"
  },
@@ -3976,6 +4676,41 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_case",
+  "column": "generated_document",
+  "to_table": "sys_attachment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_case",
+  "column": "summary_report_id",
+  "to_table": "sys_attachment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "task",
+  "column": "sn_esign_document",
+  "to_table": "sys_attachment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_breakdowns",
+  "column": "data_source",
+  "to_table": "sys_data_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "data_source",
+  "to_table": "sys_data_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_db_object",
   "column": "super_class",
   "to_table": "sys_db_object",
@@ -4053,6 +4788,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_service",
+  "column": "flow",
+  "to_table": "sys_hub_flow",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_db_object",
   "column": "number_ref",
   "to_table": "sys_number",
@@ -4077,6 +4819,20 @@
   "from_table": "cmn_location",
   "column": "phone_territory",
   "to_table": "sys_phone_territory",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_service",
+  "column": "subject_person_related_lists",
+  "to_table": "sys_relationship",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_cubes",
+  "column": "report_source",
+  "to_table": "sys_report_source",
   "type": "reference",
   "confidence": "instance"
  },
@@ -4358,6 +5114,41 @@
   "column": "revised_by",
   "to_table": "sys_user",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_breakdowns",
+  "column": "users",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators",
+  "column": "contributor",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators_definition",
+  "column": "users",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_targets",
+  "column": "owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_targets",
+  "column": "responsible_users",
+  "to_table": "sys_user",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -4664,6 +5455,83 @@
  {
   "from_table": "sn_grc_profile",
   "column": "owned_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "case_support_team",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "collaborators",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "opened_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "subject_person",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_job",
+  "column": "manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_job",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_profile",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "attendees",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_corrective_action",
+  "column": "also_present",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_corrective_action",
+  "column": "discussion_held_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_er_involved_party",
+  "column": "user",
   "to_table": "sys_user",
   "type": "reference",
   "confidence": "instance"
@@ -5019,6 +5887,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "pa_breakdowns",
+  "column": "groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pa_indicators_definition",
+  "column": "groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_cat_item",
   "column": "group",
   "to_table": "sys_user_group",
@@ -5093,6 +5975,13 @@
   "column": "owning_group",
   "to_table": "sys_user_group",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -5271,6 +6160,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_hr_core_case",
+  "column": "initiated_from",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
+  "column": "transferred_to",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_task",
+  "column": "depends_on",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_si_m2m_task_affected_user",
   "column": "task",
   "to_table": "task",
@@ -5419,6 +6329,13 @@
  },
  {
   "from_table": "sc_cat_item",
+  "column": "workflow",
+  "to_table": "wf_workflow",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_hr_core_case",
   "column": "workflow",
   "to_table": "wf_workflow",
   "type": "reference",

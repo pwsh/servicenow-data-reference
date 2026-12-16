@@ -397,7 +397,7 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | Package | Tables | Own columns | Curated here |
 |---|---|---|---|
 | Configuration Management (CMDB) | 1 | 3 |  |
-| Discovery and Service Mapping Patterns | 38 | 271 |  |
+| Discovery and Service Mapping Patterns | 40 | 301 |  |
 | ITOM Content Service | 13 | 137 |  |
 
 ## Columns added to existing tables

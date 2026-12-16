@@ -24,32 +24,6 @@
       ]
     },
     {
-      "name": "Cloud Discovery (Cloud Discovery Workspace)",
-      "id": "Part of Discovery (com.snc.discovery, already installed); workspace is an add-on, id unverified",
-      "kind": "plugin",
-      "area": "IT Operations Management",
-      "why": "Cloud accounts, datacenters, VMs and storage land in the cmdb_ci tree (cmdb_ci_vm_instance and the cloud_* classes), which is core to this reference. Much of it may already be in place through Discovery; the workspace adds an operator view.",
-      "key_tables": [
-        "cmdb_ci_cloud_service_account",
-        "cmdb_ci_cloud_org",
-        "cmdb_ci_cloud_database",
-        "cmdb_ci_cloud_load_balancer",
-        "cmdb_ci_vm_instance"
-      ],
-      "links_to": [
-        "cmdb_ci",
-        "cmdb_ci_vm_instance",
-        "cmdb_ci_lb"
-      ],
-      "pdi": "Likely installable. Needs real cloud credentials to produce data, so on a PDI it adds class definitions but no records.",
-      "export_hint": "--catalog (compare with the Discovery snapshot)",
-      "priority": "medium",
-      "doc_sources": [
-        "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/install-cloud-ops-wrksp.html",
-        "https://www.servicenow.com/docs/r/it-operations-management/discovery/cloud-discovery-reference.html"
-      ]
-    },
-    {
       "name": "Cloud Provisioning and Governance",
       "id": "Plugin id unverified",
       "kind": "plugin",
@@ -99,57 +73,8 @@
       ]
     },
     {
-      "name": "Common Service Data Model (CSDM) plugin",
-      "id": "com.snc.cmdb.csdm.activation",
-      "kind": "plugin",
-      "area": "CMDB / Data model",
-      "why": "Aligns lifecycle fields and service classes with CSDM, which is the model behind cmdb_ci_service*, service_offering and cmdb_ci_business_app already curated. Cheap to add and directly relevant. The docs say to map existing lifecycle data before activating.",
-      "key_tables": [
-        "life cycle columns on cmdb_ci and alm_asset (unverified)"
-      ],
-      "links_to": [
-        "cmdb_ci_service",
-        "service_offering",
-        "cmdb_ci_business_app",
-        "alm_asset"
-      ],
-      "pdi": "Plugin; should be installable. Back up or map lifecycle data first on any real instance.",
-      "export_hint": "--catalog (diff columns on curated tables)",
-      "priority": "high",
-      "doc_sources": [
-        "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-enable.html",
-        "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html"
-      ]
-    },
-    {
-      "name": "HR Service Delivery",
-      "id": "sn_hr_core and sn_hr_service_delivery (ids unverified); AI-native install bundle sn_hr_ia",
-      "kind": "plugin",
-      "area": "Employee Workflow",
-      "why": "HR cases and profiles on top of sys_user and cmn_department. Very commonly deployed, but its data is sensitive and has little CMDB overlap, so value is mostly the people and org side.",
-      "key_tables": [
-        "sn_hr_core_case (unverified)",
-        "sn_hr_core_profile (unverified)",
-        "sn_hr_core_task (unverified)",
-        "sn_hr_core_service (unverified)"
-      ],
-      "links_to": [
-        "task",
-        "sys_user",
-        "cmn_department",
-        "cmn_location",
-        "sys_user_group"
-      ],
-      "pdi": "Likely installable on a PDI; the docs describe installing the whole foundation as one bundle. Table names here are unverified.",
-      "export_hint": "--prefix sn_hr_core_",
-      "priority": "low",
-      "doc_sources": [
-        "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/install-native-ai-hrsd.html"
-      ]
-    },
-    {
-      "name": "ITOM AIOps and Health Log Analytics",
-      "id": "sn_occ (Health Log Analytics) and sn_sow_aiops (AIOps Experience), store apps",
+      "name": "Health Log Analytics",
+      "id": "sn_occ (store app)",
       "kind": "store_app",
       "area": "IT Operations Management",
       "why": "Builds on Event Management (installed): alerts, anomalies and log findings link to CIs and create incidents. Event Management is already there, so AIOps adds alert grouping and insight tables. Needs Performance Analytics.",
@@ -163,35 +88,11 @@
         "incident",
         "cmdb_ci_service"
       ],
-      "pdi": "sn_occ 40.5.2 did not install on this instance (2026-12-16): its dependency sn_hla_admin_exper is blocked. sn_sow_aiops 27.2.68 passed the checks, not installed yet.",
+      "pdi": "sn_occ 40.5.2 did not install on this instance (2026-12-16): its dependency sn_hla_admin_exper is blocked. The AIOps Experience part is installed and has its own page.",
       "export_hint": "--catalog",
       "priority": "low",
       "doc_sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/install-aiops-plugins.html",
-        "https://www.servicenow.com/docs/r/it-operations-management/health-log-analytics/hla-install.html"
-      ]
-    },
-    {
-      "name": "Performance Analytics",
-      "id": "com.snc.pa.premium (premium; base com.snc.pa unverified)",
-      "kind": "plugin",
-      "area": "Platform",
-      "why": "Stores indicators and scores about incident, change and problem. It adds many pa_* tables but they hold metadata and time series, not entity data, so a data-oriented reference gains little. Needed as a prerequisite for some other apps.",
-      "key_tables": [
-        "pa_indicators",
-        "pa_scores",
-        "pa_dashboards (names unverified)"
-      ],
-      "links_to": [
-        "incident",
-        "problem",
-        "change_request",
-        "sys_user_group"
-      ],
-      "pdi": "A non-production instance may activate it without a subscription (stated by the HLA docs).",
-      "export_hint": "--prefix pa_",
-      "priority": "low",
-      "doc_sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/health-log-analytics/hla-install.html"
       ]
     },

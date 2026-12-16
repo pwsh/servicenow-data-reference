@@ -1,0 +1,253 @@
+{
+ "table": "sn_hr_er_corrective_action",
+ "label": "Corrective Action",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "hr",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "allegation",
+   "label": "Allegation",
+   "type": "reference",
+   "reference": "sn_hr_er_allegation",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Allegation the action answers."
+  },
+  {
+   "name": "also_present",
+   "label": "Also present",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Other people at the discussion."
+  },
+  {
+   "name": "corrective_action_type",
+   "label": "Corrective action type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "verbal",
+     "label": "Verbal warning"
+    },
+    {
+     "value": "written",
+     "label": "Written warning"
+    },
+    {
+     "value": "suspension",
+     "label": "Suspension"
+    },
+    {
+     "value": "termination",
+     "label": "Termination"
+    }
+   ],
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Verbal warning, written warning, suspension or termination."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Details of the action. Confidential."
+  },
+  {
+   "name": "discussion_date",
+   "label": "Discussion date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Date of the discussion with the employee."
+  },
+  {
+   "name": "discussion_held_by",
+   "label": "Discussion held by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Person who held the discussion."
+  },
+  {
+   "name": "due_date",
+   "label": "Due date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "When the action has to be done."
+  },
+  {
+   "name": "hr_case",
+   "label": "HR case",
+   "type": "reference",
+   "reference": "sn_hr_er_case",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Employee relations case."
+  },
+  {
+   "name": "involved_party",
+   "label": "Involved party",
+   "type": "reference",
+   "reference": "sn_hr_er_involved_party",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Person the action applies to."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Number of the action."
+  },
+  {
+   "name": "status",
+   "label": "Status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "draft",
+     "label": "Draft"
+    },
+    {
+     "value": "ready",
+     "label": "Ready"
+    },
+    {
+     "value": "in_progress",
+     "label": "In progress"
+    },
+    {
+     "value": "completed",
+     "label": "Completed"
+    }
+   ],
+   "defined_on": "sn_hr_er_corrective_action",
+   "confidence": "instance",
+   "plugin": "Human Resources: Employee Relations",
+   "description": "Draft, ready, in progress or completed."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "Human Resources: Employee Relations"
+}

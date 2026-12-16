@@ -25,10 +25,12 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 
 ## Discovery and Service Mapping Patterns
 
-38 tables.
+40 tables.
 
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
+| `sn_cloud_discovery_retry_configuration` | Retry Configuration | [`sys_metadata`](../tables/sys_metadata.md) | 16 | `mid_script_include`→`ecc_agent_script_include`, `sys_overrides`→`sn_cloud_discovery_retry_configuration` |  |
+| `sn_cloud_discovery_retry_metrics` | Cloud Discovery Retry Metrics |  | 14 | `discovery_status`→`discovery_status`, `ecc_queue`→`ecc_queue` |  |
 | `sn_itom_pattern_acp_order_status` | ACP Order Status |  | 11 | `cmp_order`→`sn_cmp_order`, `credential`→`discovery_credentials` |  |
 | `sn_itom_pattern_acp_resource_change` | ACP Resource Change |  | 13 | `order`→`sn_cmp_order`, `resource_status`→`sn_itom_pattern_acp_resource_status` |  |
 | `sn_itom_pattern_acp_resource_change0000` | ACP Resource Change |  | 13 | `order`→`sn_cmp_order`, `resource_status`→`sn_itom_pattern_acp_resource_status`, `sys_domain`→[`sys_user_group`](../tables/sys_user_group.md) |  |

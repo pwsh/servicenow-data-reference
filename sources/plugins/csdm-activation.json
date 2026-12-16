@@ -1,0 +1,43 @@
+{
+  "slug": "csdm-activation",
+  "title": "CSDM Activation",
+  "install": {
+    "name": "CSDM Activation",
+    "id": "com.snc.cmdb.csdm.activation",
+    "kind": "plugin",
+    "export": "instance-hr",
+    "version": "1.0.0"
+  },
+  "labels": [],
+  "summary": "Switches on the standard CSDM life-cycle columns. Older status values of assets, CIs, contracts and product models are then translated into a life cycle stage and a stage status.",
+  "what_it_adds": [
+    "No new tables or columns in this reference. The columns life_cycle_stage and life_cycle_stage_status, and the mapping tables, belong to the base CMDB.",
+    "Automatic filling of the two columns from older values such as install_status, operational_status and the asset state, with the rules in life_cycle_mapping."
+  ],
+  "data": [],
+  "dependencies": [
+    "Configuration Management (com.snc.cmdb)"
+  ],
+  "license": "No separate subscription was needed on this developer instance. Production licensing was not checked.",
+  "pdi_notes": [
+    "Comparing the exports before and after found no changed column, choice list or default value on any covered table. The data in the life-cycle columns was not compared.",
+    "It was installed together with other apps, not on its own."
+  ],
+  "table_notes": {},
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-lifecycle-status-auto-updated.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cycle-standard-values.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/cmdb-asset-CI-IBI-sync-options.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cycle-mapping-form.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-life-cyle-terms.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Two system properties control this: csdm.lifecycle.migration.activated switches the translation on, and csdm.lifecycle.sync.between.ci.and.asset.activated makes CI and asset synchronise through the new columns instead of the older ones.",
+    "The older status columns stay and keep their values. The reports in queries 04 and 25 to 28 use them, so they work with or without this plugin.",
+    "Before you report on life_cycle_stage, check how many records have a value. Records without a matching rule can be empty or show TBD.",
+    "Business applications can show stages meant for hardware, because they inherit them from parent classes.",
+    "Background: [cmdb-identification-and-lifecycle](../concepts/cmdb-identification-and-lifecycle.md)."
+  ]
+}

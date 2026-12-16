@@ -7,10 +7,12 @@
   "sys_metadata"
  ],
  "children": [
-  "sc_cat_item_guide"
+  "sc_cat_item_guide",
+  "sc_cat_item_producer"
  ],
  "descendants": [
-  "sc_cat_item_guide"
+  "sc_cat_item_guide",
+  "sc_cat_item_producer"
  ],
  "display_field": "name",
  "group": "catalog",

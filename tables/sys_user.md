@@ -90,6 +90,9 @@ sources:
 | `business_criticality` | Business impact | integer (choice) |  | instance, plugin: [Security Support Common](../plugins/vulnerability-response.md) | How critical the user is to the business, as a choice value; Security Operations apps use it (use in risk scoring inferred). |
 | `average_daily_fte` | Average Daily FTE Hours/Hours Per Person Day | decimal |  | instance, plugin: [Resource Management](../plugins/project-and-financial-management.md) | Working hours per day, used to convert full-time equivalents to hours in resource planning. |
 | `time_sheet_policy` | Time sheet policy | reference | `time_sheet_policy` | instance, plugin: [Time Card Management](../plugins/project-and-financial-management.md) | Time sheet policy of the user; the default applies when empty. |
+| `correlation_id` | Correlation ID | string |  | instance, plugin: [Human Resources: Integrations](../plugins/hr-service-delivery.md) | Key of the person in the outside HR system they were imported from. |
+| `hr_integration_source` | HR Integration source | reference | `sn_hr_integrations_source` | instance, plugin: [Human Resources: Integrations](../plugins/hr-service-delivery.md) | HR integration that supplied the user. |
+| `transaction_log` | Transaction log | string |  | instance, plugin: [Human Resources: Integrations](../plugins/hr-service-delivery.md) | Technical log text of the HR integration. Not useful for reporting. |
 
 ## Inherited columns available on `sys_user`
 
@@ -316,6 +319,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `default_perspective` | `sys_perspective` | `default_perspective.?` |
 | `time_sheet_policy` | `time_sheet_policy` | `time_sheet_policy.?` |
+| `hr_integration_source` | `sn_hr_integrations_source` | `hr_integration_source.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sys_user` or its parents)
@@ -357,6 +361,11 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `incident` | `resolved_by` | `sys_user` |
 | `kb_knowledge` | `author` | `sys_user` |
 | `kb_knowledge` | `revised_by` | `sys_user` |
+| `pa_breakdowns` | `users` | `sys_user` |
+| `pa_indicators` | `contributor` | `sys_user` |
+| `pa_indicators_definition` | `users` | `sys_user` |
+| `pa_targets` | `owner` | `sys_user` |
+| `pa_targets` | `responsible_users` | `sys_user` |
 | `problem` | `confirmed_by` | `sys_user` |
 | `problem` | `fix_by` | `sys_user` |
 | `problem` | `fix_communicated_by` | `sys_user` |
@@ -377,12 +386,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sm_task` | `previous_agent` | `sys_user` |
 | `sn_audit_engagement` | `approvers` | `sys_user` |
 | `sn_audit_engagement` | `auditors` | `sys_user` |
-| `sn_audit_engagement` | `confidential_users` | `sys_user` |
-| `sn_audit_engagement` | `timecard_approver` | `sys_user` |
-| `sn_bia_analysis` | `bcm_lead` | `sys_user` |
-| `sn_compliance_policy` | `contributors` | `sys_user` |
-| `sn_compliance_policy_statement` | `owners` | `sys_user` |
-| … | 61 more in graph/references.json | |
+| … | 77 more in graph/references.json | |
 
 ## Related tables and join paths
 

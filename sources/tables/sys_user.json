@@ -1436,6 +1436,42 @@
       "sources": [],
       "max_length": 32,
       "plugin": "Time Card Management"
+    },
+    {
+      "name": "correlation_id",
+      "label": "Correlation ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Key of the person in the outside HR system they were imported from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Human Resources: Integrations"
+    },
+    {
+      "name": "hr_integration_source",
+      "label": "HR Integration source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_integrations_source",
+      "description": "HR integration that supplied the user.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Integrations"
+    },
+    {
+      "name": "transaction_log",
+      "label": "Transaction log",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical log text of the HR integration. Not useful for reporting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Integrations"
     }
   ]
 }

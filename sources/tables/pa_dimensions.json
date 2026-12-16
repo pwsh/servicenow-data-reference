@@ -1,0 +1,157 @@
+{
+  "table": "pa_dimensions",
+  "label": "Breakdown Source",
+  "extends": "sys_metadata",
+  "group": "analytics",
+  "description": "A breakdown source: the list of elements a breakdown can have, read from a table such as sys_user_group or sys_choice. Its label is Breakdown Source.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/pa-architecture.html"
+  ],
+  "notes": [
+    "Part of the Performance Analytics plugin (com.snc.pa), which was active on the checked instance before Premium was added.",
+    "To turn pa_scores_l1.element into a name, look the value up in facts_table through field. If the source is a bucket group, look in pa_buckets (not curated). This is inferred from the structure."
+  ],
+  "related_tables": [
+    {
+      "table": "pa_breakdowns",
+      "via": "pa_breakdowns.dimension -> pa_dimensions",
+      "why": "Breakdowns that use it"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "DC active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if elements are collected for this source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "conditions",
+      "label": "Conditions",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Filter on the table, as an encoded query.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "What the list of elements is.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "empty_value",
+      "label": "Label for unmatched",
+      "type": "translated_field",
+      "choice": false,
+      "reference": null,
+      "description": "Label for records without a matching element.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "facts_table",
+      "label": "Facts table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table the elements come from, for example sys_user_group or sys_choice.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "field",
+      "label": "Field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "Column with the value that identifies an element, often sys_id.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "manual_breakdown",
+      "label": "Manual Breakdown",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Manual breakdown that supplies the elements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "translated_field",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the breakdown source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "security_type",
+      "label": "Security type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the security list blocks (1) or allows (2) the listed elements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Deny List"
+        },
+        {
+          "value": "2",
+          "label": "Allow List"
+        }
+      ]
+    },
+    {
+      "name": "sys_overrides",
+      "label": "Overrides",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_dimensions",
+      "description": "Breakdown source in a parent domain that this one replaces.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    }
+  ],
+  "plugin": "Performance Analytics",
+  "preinstalled": true
+}

@@ -33,7 +33,7 @@ Some store apps are not offered on developer instances (for example sn_eam, sn_h
 A package is a plugin id (com.snc.x), an app scope (sn_x), scope@version, or <app sys_id>@version.
 
 --list works on a Brazil developer instance: sys_remote_app is readable, sys_store_app answers HTTP 403.
-Installing plugins is verified (2026-12-16). Not verified yet: installing a store app, whether an upgrade loads demo data,
+Installing plugins and store apps is verified (2026-12-16). Not verified yet: whether an upgrade loads demo data
 and whether --reinstall loads demo data for an active plugin.
 Standard library only.
 """

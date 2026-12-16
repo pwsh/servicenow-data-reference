@@ -126,7 +126,6 @@
 - One status rule for all of them is in [concepts/cmdb-identification-and-lifecycle.md](concepts/cmdb-identification-and-lifecycle.md#one-status-rule-for-reports). `install_status` 3 means Retired only on `cmdb_ci_business_app`.
 - The SQL of 04 and 25-28 was run in SQLite on a small made-up dataset. It has not been run on SQL Server or a real replica, and the REST calls have not been run.
 - `tools/grant_roles.py` gives the export user the admin roles of installed apps. Used successfully on the developer instance.
-- Follow-up: agree the fallback order for "accountable" in query 28 with the people who use the report.
 
 ### Report rules decided (2026-12-16)
 - Accountable person in query 28: cost center manager, then owner, department head, business unit head.
@@ -139,8 +138,13 @@
 
 ### HR, Performance Analytics and CSDM installs (2026-12-16)
 - Installed with `tools/install_apps.py --demo-data`: `com.sn_hr_core` 19.0.0, `com.sn_hr_employee_relations` 1.0.0, `com.sn_hr_lifecycle_events` 19.0.0, `com.snc.pa.premium` 1.0.0, `com.snc.cmdb.csdm.activation` 1.0.0. This is the first verified install through the script.
-- CSDM Activation was installed before an export was made, so its changes cannot be separated by comparing exports. Use the package of each column instead.
-- Not exported or documented yet.
+- Added the same day: AIOps Experience (`sn_sow_aiops` 27.2.68) and Cloud Discovery Workspace (`sn_cloud_ops_ws` 1.7.1), the first verified store app installs through the script.
+- Exports: `sources/instance-hr` (curated tables plus catalog), `sources/instance-hr-apps` (`sn_hr_`, `pa_`) and `sources/instance-aiops-apps` (15 prefixes).
+- 25 new curated tables: 13 for HR, 11 for Performance Analytics, and `sc_cat_item_producer`. Six new plugin pages. The AIOps, cloud and Employee Center apps have table lists only.
+- CSDM Activation changed no column, choice list or default on any covered table. It works through system properties and the rules in `life_cycle_mapping`.
+- Cloud Discovery Workspace is deprecated according to the docs, so do not extend its page.
+- Tables with `"preinstalled": true` in `sources/tables/` (the `pa_*` tables) were there before the first plugin, although the base export did not cover them. The merge, inventory and build tools read this flag.
+- Follow-ups: check `pa_aggregates.func` codes, whether formula indicators store scores, and that an empty `breakdown` marks the total in `pa_scores_l1`. No example queries for HR or Performance Analytics exist yet.
 
 ### Planned: setup kit for a new developer instance
 To build when the research and the list of apps are complete. Goal: go from an empty developer instance to the state of the one used here.

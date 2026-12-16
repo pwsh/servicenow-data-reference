@@ -100,6 +100,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `business_criticality` | integer |  | `sys_user` |
 | `average_daily_fte` | decimal |  | `sys_user` |
 | `time_sheet_policy` | reference | `time_sheet_policy` | `sys_user` |
+| `correlation_id` | string |  | `sys_user` |
+| `hr_integration_source` | reference | `sn_hr_integrations_source` | `sys_user` |
+| `transaction_log` | string |  | `sys_user` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -125,6 +128,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `default_perspective` | `sys_perspective` | `default_perspective.?` |
 | `time_sheet_policy` | `time_sheet_policy` | `time_sheet_policy.?` |
+| `hr_integration_source` | `sn_hr_integrations_source` | `hr_integration_source.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `customer_contact` or its parents)
@@ -170,6 +174,11 @@ These come from parent classes (or are platform system fields) and can be querie
 | `incident` | `resolved_by` | `sys_user` |
 | `kb_knowledge` | `author` | `sys_user` |
 | `kb_knowledge` | `revised_by` | `sys_user` |
+| `pa_breakdowns` | `users` | `sys_user` |
+| `pa_indicators` | `contributor` | `sys_user` |
+| `pa_indicators_definition` | `users` | `sys_user` |
+| `pa_targets` | `owner` | `sys_user` |
+| `pa_targets` | `responsible_users` | `sys_user` |
 | `problem` | `confirmed_by` | `sys_user` |
 | `problem` | `fix_by` | `sys_user` |
 | `problem` | `fix_communicated_by` | `sys_user` |
@@ -186,12 +195,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sm_order` | `caller` | `sys_user` |
 | `sm_order` | `opened_for` | `sys_user` |
 | `sm_order` | `previous_agent` | `sys_user` |
-| `sm_task` | `opened_for` | `sys_user` |
-| `sm_task` | `previous_agent` | `sys_user` |
-| `sn_audit_engagement` | `approvers` | `sys_user` |
-| `sn_audit_engagement` | `auditors` | `sys_user` |
-| `sn_audit_engagement` | `confidential_users` | `sys_user` |
-| … | 65 more in graph/references.json | |
+| … | 81 more in graph/references.json | |
 
 ## Related tables and join paths
 

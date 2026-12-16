@@ -9,7 +9,8 @@
   "display_field_confidence": "instance",
   "doc_sources": [],
   "notes": [
-    "State values (task.state on this table): 100 Requested, 101 Escalated, 102 Declined, 104 De-escalation Requested, 103 Closed."
+    "State values (task.state on this table): 100 Requested, 101 Escalated, 102 Declined, 104 De-escalation Requested, 103 Closed.",
+    "Instance check: plugin: Not on a base instance; created by the Case Management Core plugin."
   ],
   "related_tables": [
     {

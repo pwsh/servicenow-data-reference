@@ -184,7 +184,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | `sn_grc_asmt_group_options` | Assessment Grouping Criteria |  | 11 |  |  |
 | `sn_grc_audience` | Audience |  | 9 |  |  |
 | `sn_grc_audience_filter` | Audience Filter |  | 10 |  |  |
-| `sn_grc_base_indicator` | Base Indicator |  | 38 | `content`→[`sn_grc_content`](../tables/sn_grc_content.md), `indicator`→`pa_indicators`, `issue_source`→`sn_grc_choice`, `pa_threshold`→`pa_thresholds` |  |
+| `sn_grc_base_indicator` | Base Indicator |  | 38 | `content`→[`sn_grc_content`](../tables/sn_grc_content.md), `indicator`→[`pa_indicators`](../tables/pa_indicators.md), `issue_source`→`sn_grc_choice`, `pa_threshold`→`pa_thresholds` |  |
 | `sn_grc_confidentiality_configuration` | Confidentiality configuration | [`sys_metadata`](../tables/sys_metadata.md) | 10 |  |  |
 | `sn_grc_confidentiality_inheritance_configuration` | Confidentiality inheritance configuration | [`sys_metadata`](../tables/sys_metadata.md) | 8 | `inheriting_table`→`sn_grc_confidentiality_configuration`, `main_table`→`sn_grc_confidentiality_configuration` |  |
 | `sn_grc_confidentiality_inheritance_status` | Confidentiality inheritance status |  | 12 |  |  |

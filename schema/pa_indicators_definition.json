@@ -1,0 +1,379 @@
+{
+ "table": "pa_indicators_definition",
+ "label": "Pa Indicators Definition",
+ "release": "brazil",
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
+ "children": [
+  "pa_indicators"
+ ],
+ "descendants": [
+  "pa_indicators"
+ ],
+ "display_field": "name",
+ "group": "analytics",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "aggregate",
+   "label": "Aggregate",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "How records become a score: 1 count, 2 sum, 3 average, 4 minimum, 5 maximum, 6 count distinct."
+  },
+  {
+   "name": "calendar",
+   "label": "Calendars",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Standard or business calendar the periods follow."
+  },
+  {
+   "name": "calendar_freq",
+   "label": "Calendar Frequency",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Collection frequency when a business calendar is used."
+  },
+  {
+   "name": "conditions",
+   "label": "Conditions",
+   "type": "conditions",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Extra filter on top of the indicator source, as an encoded query."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "translated_text",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "What the indicator measures."
+  },
+  {
+   "name": "direction",
+   "label": "Direction",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Which way is good: 1 none, 2 minimize, 3 maximize."
+  },
+  {
+   "name": "display",
+   "label": "Show in library",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "True if the indicator is shown in the indicator library."
+  },
+  {
+   "name": "field",
+   "label": "Field",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Column that is summed, averaged or counted distinct."
+  },
+  {
+   "name": "formula_allow_null",
+   "label": "Allow formula component to be NULL",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "True if a formula may use a missing score."
+  },
+  {
+   "name": "frequency",
+   "label": "Frequency",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "How often scores are collected: 10 daily, 20 weekly, 30 every two weeks, 35 every four weeks, 40 monthly, 50 every two months, 60 quarterly, 65 fiscal quarterly, 70 every six months, 80 yearly, 85 fiscal yearly."
+  },
+  {
+   "name": "groups",
+   "label": "Groups",
+   "type": "glide_list",
+   "reference": "sys_user_group",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Groups that can see it, when visible_to is 3."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "translated_field",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Name of the indicator."
+  },
+  {
+   "name": "role_override",
+   "label": "Visible by all roles",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "True if every role can see it."
+  },
+  {
+   "name": "roles",
+   "label": "Roles",
+   "type": "user_roles",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Roles that can see it."
+  },
+  {
+   "name": "sys_overrides",
+   "label": "Overrides",
+   "type": "reference",
+   "reference": "pa_indicators_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Indicator in a parent domain that this one replaces."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Where scores come from: 1 automated, 2 formula, 3 manual, 4 external."
+  },
+  {
+   "name": "unit",
+   "label": "Unit",
+   "type": "reference",
+   "reference": "pa_units",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Unit of the score, such as % or days."
+  },
+  {
+   "name": "users",
+   "label": "Users",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Users who can see it, when visible_to is 3."
+  },
+  {
+   "name": "visible_to",
+   "label": "Visible to",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "2",
+     "label": "Everyone"
+    },
+    {
+     "value": "3",
+     "label": "Groups and Users"
+    }
+   ],
+   "defined_on": "pa_indicators_definition",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "2 everyone, 3 only the listed groups and users."
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/c_Indicators.html"
+ ],
+ "plugin": "Performance Analytics"
+}

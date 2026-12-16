@@ -1,0 +1,200 @@
+{
+  "table": "pa_targets",
+  "label": "Target",
+  "extends": "sys_metadata",
+  "group": "analytics",
+  "description": "A goal for an indicator, for all records or for one breakdown element. The numbers are in pa_target_values.",
+  "display_field": "indicator",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/now-intelligence/kpi-details-targets.html"
+  ],
+  "notes": [
+    "Part of the Performance Analytics plugin (com.snc.pa), which was active on the checked instance before Premium was added.",
+    "A target is global (everyone sees it) or personal (only its creator does)."
+  ],
+  "related_tables": [
+    {
+      "table": "pa_indicators",
+      "via": "pa_targets.indicator -> pa_indicators",
+      "why": "Indicator"
+    },
+    {
+      "table": "pa_target_values",
+      "via": "pa_target_values.target -> pa_targets",
+      "why": "Values"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the target is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "aggregate",
+      "label": "Time series",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_aggregates",
+      "description": "Time series the target applies to. Empty for the plain score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "any_element",
+      "label": "Any element",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the target applies to every element of the breakdown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "breakdown",
+      "label": "Breakdown",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_breakdowns",
+      "description": "Breakdown, when the target is for one element.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "breakdown_level2",
+      "label": "2nd Breakdown",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_breakdowns",
+      "description": "Second breakdown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "color_scheme",
+      "label": "Color scheme",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_target_color_schemes",
+      "description": "Colours for on track and off track.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "display_name",
+      "label": "Item",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name shown for the target.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 415,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "element",
+      "label": "Element",
+      "type": "breakdown_element",
+      "choice": false,
+      "reference": null,
+      "description": "Element of the breakdown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "element_level2",
+      "label": "2nd Element",
+      "type": "breakdown_element",
+      "choice": false,
+      "reference": null,
+      "description": "Element of the second breakdown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "indicator",
+      "label": "Indicator",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_indicators",
+      "description": "Indicator the target is for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "owner",
+      "label": "Owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User a personal target belongs to. Empty for a global target (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "responsible_users",
+      "label": "Responsible users",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People responsible for reaching the target.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "sys_overrides",
+      "label": "Overrides",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_targets",
+      "description": "Target in a parent domain that this one replaces.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "values_modified_at",
+      "label": "Values modified at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When target values last changed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    }
+  ],
+  "plugin": "Performance Analytics",
+  "preinstalled": true
+}

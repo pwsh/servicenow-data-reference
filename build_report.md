@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 195  Edges: 777  Plugin files: 23
+Tables: 220  Edges: 908  Plugin files: 29
 
 ## Errors
 
@@ -64,11 +64,13 @@ Tables: 195  Edges: 777  Plugin files: 23
 - cmdb_software_product_model.product: reference target samp_sw_product not curated
 - cmdb_software_product_model.usage_summary: reference target samp_subscription_usage_summary not curated
 - cmn_department.sn_hr_integr_fw_source: reference target sn_hr_integr_fw_source not curated
+- cmn_department.source: reference target sn_hr_integrations_source not curated
 - cmn_location.consumer: reference target csm_consumer not curated
 - cmn_location.life_cycle_stage: reference target life_cycle_stage not curated
 - cmn_location.life_cycle_stage_status: reference target life_cycle_stage_status not curated
 - cmn_location.phone_territory: reference target sys_phone_territory not curated
 - cmn_location.sn_hr_integr_fw_source: reference target sn_hr_integr_fw_source not curated
+- cmn_location.source: reference target sn_hr_integrations_source not curated
 - cmn_location.type: reference target cmn_location_type not curated
 - contract_sla.condition_class: reference target sla_condition_class not curated
 - contract_sla.duration_type: reference target cmn_relative_duration not curated
@@ -98,11 +100,23 @@ Tables: 195  Edges: 777  Plugin files: 23
 - kb_knowledge.summary: reference target kb_knowledge_summary not curated
 - kb_knowledge.taxonomy_topic: reference target topic not curated
 - kb_knowledge.version: reference target kb_version not curated
+- pa_aggregates: no doc_sources
+- pa_breakdowns.data_source: reference target sys_data_source not curated
+- pa_breakdowns.default_filter: reference target pa_filters not curated
+- pa_breakdowns.script: reference target pa_scripts not curated
+- pa_cubes.report_source: reference target sys_report_source not curated
+- pa_cubes: no display_field
+- pa_indicators.data_source: reference target sys_data_source not curated
+- pa_indicators.live_group_profile: reference target live_group_profile not curated
+- pa_indicators.script: reference target pa_scripts not curated
+- pa_indicators_definition.unit: reference target pa_units not curated
+- pa_targets.color_scheme: reference target pa_target_color_schemes not curated
 - planned_task.relation_applied: reference target planned_task_rel_planned_task not curated
 - planned_task.top_portfolio: reference target pm_portfolio not curated
 - planned_task.top_program: reference target pm_program not curated
 - plugins: instance-discovery: 2 choice values are on columns no plugin file claims (the inventory has no package for choices)
 - plugins: instance-discovery: package '01681f828305d31021889730ceaad310' is not covered by any plugin file (1 tables/columns)
+- plugins: instance-hr: 8 choice values are on columns no plugin file claims (the inventory has no package for choices)
 - problem.prb_model: reference target prb_model not curated
 - problem_task.prb_task_model: reference target prb_task_model not curated
 - sc_cat_item.category: reference target sc_category not curated
@@ -207,6 +221,50 @@ Tables: 195  Edges: 777  Plugin files: 23
 - sn_grc_profile.sn_risk_calculated_score: reference target sn_risk_criteria not curated
 - sn_grc_profile.sn_risk_residual_score: reference target sn_risk_criteria not curated
 - sn_grc_profile.sn_risk_score: reference target sn_risk_criteria not curated
+- sn_hr_core_case.bulk_case_request: reference target sn_hr_core_bulk_case_request not curated
+- sn_hr_core_case.document_template: reference target sn_doc_template not curated
+- sn_hr_core_case.document_template_category: reference target sn_doc_template_category not curated
+- sn_hr_core_case.rtbi_report_template: reference target sn_rtbi_report_template not curated
+- sn_hr_core_case.running_activity_set: reference target sn_hr_le_activity_set not curated
+- sn_hr_core_case.running_set: reference target sn_hr_le_activity_set not curated
+- sn_hr_core_case.sn_hr_integr_fw_source: reference target sn_hr_integr_fw_source not curated
+- sn_hr_core_case.source: reference target sn_hr_integrations_source not curated
+- sn_hr_core_case.stage: reference target sn_hr_le_activity_set not curated
+- sn_hr_core_case.template: reference target sn_hr_core_template not curated
+- sn_hr_core_case.workflow: reference target wf_workflow not curated
+- sn_hr_core_job.sn_hr_integr_fw_source: reference target sn_hr_integr_fw_source not curated
+- sn_hr_core_job.source: reference target sn_hr_integrations_source not curated
+- sn_hr_core_job: no doc_sources
+- sn_hr_core_position: no doc_sources
+- sn_hr_core_profile.country: reference target core_country not curated
+- sn_hr_core_profile.country_of_birth: reference target core_country not curated
+- sn_hr_core_profile.sn_hr_integr_fw_source: reference target sn_hr_integr_fw_source not curated
+- sn_hr_core_profile.source: reference target sn_hr_integrations_source not curated
+- sn_hr_core_service.approval_options: reference target sn_hr_core_service_approval_option not curated
+- sn_hr_core_service.badge: reference target sn_hr_core_badge not curated
+- sn_hr_core_service.case_creation_service_config: reference target sn_hr_core_config_case_creation_service not curated
+- sn_hr_core_service.case_options: reference target sn_hr_core_service_option not curated
+- sn_hr_core_service.flow: reference target sys_hub_flow not curated
+- sn_hr_core_service.header_config_opened_for: reference target sn_hr_core_config_case not curated
+- sn_hr_core_service.header_config_subject_person: reference target sn_hr_core_config_case not curated
+- sn_hr_core_service.hr_criteria: reference target sn_hr_core_criteria not curated
+- sn_hr_core_service.le_type: reference target sn_hr_le_type not curated
+- sn_hr_core_service.subject_person_related_lists: reference target sys_relationship not curated
+- sn_hr_core_service.template: reference target sn_hr_core_template not curated
+- sn_hr_core_service: no display_field
+- sn_hr_core_task.awa_queue: reference target awa_queue not curated
+- sn_hr_core_task.email_template: reference target sn_hr_core_email_content not curated
+- sn_hr_core_task.employee_form: reference target sn_hr_core_employee_form not curated
+- sn_hr_core_task.hr_task_document: reference target dms_document not curated
+- sn_hr_core_task.parent_case_users: reference target sn_hr_core_service_approval_option not curated
+- sn_hr_core_task.stage: reference target sn_hr_le_activity_set not curated
+- sn_hr_core_task.survey: reference target asmt_metric_type not curated
+- sn_hr_core_task.survey_instance: reference target asmt_assessment_instance not curated
+- sn_hr_core_task.template: reference target sn_hr_core_template not curated
+- sn_hr_er_allegation.allegation_subtype: reference target sn_hr_er_allegation_subtype not curated
+- sn_hr_er_allegation.allegation_type: reference target sn_hr_er_allegation_type not curated
+- sn_hr_er_corrective_action: no doc_sources
+- sn_hr_er_involved_party: no doc_sources
 - sn_risk_definition.impact: reference target sn_risk_criteria not curated
 - sn_risk_definition.likelihood: reference target sn_risk_criteria not curated
 - sn_risk_definition.residual_impact: reference target sn_risk_criteria not curated
@@ -328,6 +386,7 @@ Tables: 195  Edges: 777  Plugin files: 23
 - sys_metadata: no display_field
 - sys_user.building: reference target cmn_building not curated
 - sys_user.default_perspective: reference target sys_perspective not curated
+- sys_user.hr_integration_source: reference target sn_hr_integrations_source not curated
 - sys_user.ldap_server: reference target ldap_server_config not curated
 - sys_user.schedule: reference target cmn_schedule not curated
 - sys_user.time_sheet_policy: reference target time_sheet_policy not curated
@@ -340,6 +399,8 @@ Tables: 195  Edges: 777  Plugin files: 23
 - task.delivery_plan: reference target sc_cat_item_delivery_plan not curated
 - task.delivery_task: reference target sc_cat_item_delivery_task not curated
 - task.skills: reference target cmn_skill not curated
+- task.sn_esign_esignature_configuration: reference target sn_esign_configuration not curated
+- task.sn_hr_le_activity: reference target sn_hr_le_activity_base not curated
 - task.wf_activity: reference target wf_activity not curated
 - task_ci.discovery: reference target discovery_status not curated
 - task_cmdb_ci_service.discovery: reference target discovery_status not curated
@@ -351,4 +412,4 @@ Tables: 195  Edges: 777  Plugin files: 23
 - crosscheck: 1
 - documented: 12
 - inferred: 8
-- instance: 3039
+- instance: 3476

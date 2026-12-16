@@ -1,0 +1,386 @@
+{
+  "table": "sn_hr_core_service",
+  "label": "HR Service",
+  "extends": "sys_metadata",
+  "group": "hr",
+  "description": "A service HR offers, such as direct deposit setup or an employment letter. It sets the case table, template and process for each request.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-service-configuration.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-centers-of-excellence-coes.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Core plugin.",
+    "This is configuration, not a CMDB service. It is unrelated to cmdb_ci_service.",
+    "The catalog category that employees see is separate from topic_category and topic_detail."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_case",
+      "via": "sn_hr_core_case.hr_service -> sn_hr_core_service",
+      "why": "Cases of the service"
+    },
+    {
+      "table": "sn_hr_core_topic_detail",
+      "via": "sn_hr_core_service.topic_detail -> sn_hr_core_topic_detail",
+      "why": "Categorisation"
+    },
+    {
+      "table": "sc_cat_item_producer",
+      "via": "sn_hr_core_service.producer -> sc_cat_item_producer",
+      "why": "Form for employees"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the service can be used for new cases.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "approval_options",
+      "label": "Approvers",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_hr_core_service_approval_option",
+      "description": "User fields on the case whose people have to approve.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "auto_close_case",
+      "label": "Automatically close case",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the case closes by itself.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "auto_close_offset",
+      "label": "Close offset",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Delay before the case closes by itself. The unit was not checked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "badge",
+      "label": "Badge",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_badge",
+      "description": "Label shown with the service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "case_creation_service_config",
+      "label": "Case creation service config",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_config_case_creation_service",
+      "description": "Settings of the form for creating a case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "case_options",
+      "label": "Case options",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_hr_core_service_option",
+      "description": "Options switched on for cases of this service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "close_when",
+      "label": "Close when",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether all to-dos or only the mandatory ones must be done before the case closes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "all",
+          "label": "All to-dos are complete"
+        },
+        {
+          "value": "mandatory",
+          "label": "Mandatory to-dos are complete"
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the service is for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "flow",
+      "label": "Flow",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_hub_flow",
+      "description": "Flow that handles the case, when fulfillment_type is flow.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "fulfillment_instructions",
+      "label": "Fulfillment instructions",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "Instructions copied to the case for the agent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "fulfillment_type",
+      "label": "Fulfillment type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How cases are handled: by hand, flow, workflow, service activities, lifecycle event or advanced.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core",
+      "choices": [
+        {
+          "value": "simple",
+          "label": "Manual"
+        },
+        {
+          "value": "service_activity",
+          "label": "Service Activity"
+        },
+        {
+          "value": "workflow",
+          "label": "Workflow"
+        },
+        {
+          "value": "lifecycle_event",
+          "label": "Lifecycle Event"
+        },
+        {
+          "value": "custom",
+          "label": "Advanced"
+        },
+        {
+          "value": "flow",
+          "label": "Flow"
+        }
+      ]
+    },
+    {
+      "name": "header_config_opened_for",
+      "label": "Opened for / Approver view",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_config_case",
+      "description": "Case view for the opened_for person and approvers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "header_config_subject_person",
+      "label": "Subject person / Task assignee view",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_config_case",
+      "description": "Case view for the subject person and task assignees.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "hr_criteria",
+      "label": "HR criteria",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_hr_core_criteria",
+      "description": "Who can use the service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "le_type",
+      "label": "Lifecycle event type",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_le_type",
+      "description": "Lifecycle event started by this service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "name",
+      "label": "HR service name",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the service. Use it as the label of a case type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "producer",
+      "label": "Record producer",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item_producer",
+      "description": "Catalog form employees use to request the service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "service_table",
+      "label": "Service table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Case table (COE) in which the case is created.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "service_table_fields",
+      "label": "Service table fields",
+      "type": "field_list",
+      "choice": false,
+      "reference": null,
+      "description": "Columns of the case table shown for this service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "subject_person_access",
+      "label": "Show case to subject person",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the subject person can see the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "subject_person_related_lists",
+      "label": "Subject person related lists",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_relationship",
+      "description": "Lists the subject person can see.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_template",
+      "description": "Case template applied to new cases.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "topic_detail",
+      "label": "Topic detail",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_core_topic_detail",
+      "description": "Topic detail the service belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Internal name of the service. It does not change with the language.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Human Resources: Core"
+    },
+    {
+      "name": "workflow_detail",
+      "label": "Workflow",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Workflow that handles the case, when fulfillment_type is workflow.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Human Resources: Core"
+    }
+  ],
+  "plugin": "Human Resources: Core"
+}

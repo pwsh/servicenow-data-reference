@@ -26,7 +26,7 @@ sources:
 - Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `change_request`, `change_task`, `incident`, `incident_task`, `planned_task`, `sn_audit_engagement`, `sn_grc_issue`, `sn_vdr_risk_asmt_assessment`, `problem`, `problem_task`, `sc_req_item`, `sc_request`, `sc_task`, `sm_order`, `sn_si_incident`, `wm_order`, `sm_task`, `sn_si_task`, `wm_task`, `sn_bia_analysis`, `sn_customerservice_case`, `sn_customerservice_escalation`, `sn_doc_task`, `sn_vul_vulnerability`, `sn_vulc_result_group`, `sysapproval_group`
+- Subclasses (in this reference): `change_request`, `change_task`, `incident`, `incident_task`, `planned_task`, `sn_audit_engagement`, `sn_grc_issue`, `sn_vdr_risk_asmt_assessment`, `problem`, `problem_task`, `sc_req_item`, `sc_request`, `sc_task`, `sm_order`, `sn_si_incident`, `wm_order`, `sm_task`, `sn_si_task`, `wm_task`, `sn_bia_analysis`, `sn_customerservice_case`, `sn_customerservice_escalation`, `sn_doc_task`, `sn_hr_core_case`, `sn_hr_er_case`, `sn_hr_le_case`, `sn_hr_core_task`, `sn_vul_vulnerability`, `sn_vulc_result_group`, `sysapproval_group`
 
 ## Columns defined on `task`
 
@@ -93,6 +93,9 @@ sources:
 | `task_effective_number` | Effective number | string |  | instance | Effective number used in universal request handling. |
 | `universal_request` | Universal Request | reference | `task` | instance | Universal request the incident belongs to. |
 | `skills` | Skills | glide_list | `cmn_skill` | instance, plugin: [Skills Management](../plugins/itsm-applications.md) | Skills (cmn_skill) needed to work this task. Skill-based routing and assignment rules compare them with the skills of candidate agents, so fill it with the minimum skill set, not nice-to-haves. Edited on the task form or set by routing rules and templates. Added by Skills Management; absent on instances without it. |
+| `sn_esign_document` | E-signature document | reference | `sys_attachment` | instance, plugin: [E-Signature](../plugins/hr-service-delivery.md) | Attachment that has to be signed. |
+| `sn_esign_esignature_configuration` | E-signature template | reference | `sn_esign_configuration` | instance, plugin: [E-Signature](../plugins/hr-service-delivery.md) | E-signature template used for the task. |
+| `sn_hr_le_activity` | Activity | reference | `sn_hr_le_activity_base` | instance, plugin: [Human Resources: Lifecycle Events](../plugins/hr-service-delivery.md) | Lifecycle event activity that created the task. |
 
 ## Inherited columns available on `task`
 
@@ -258,6 +261,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `contract` | `ast_contract` | `contract.?` |
 | `universal_request` | `task` | `universal_request.number` |
 | `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
+| `sn_esign_document` | `sys_attachment` | `sn_esign_document.file_name` |
+| `sn_esign_esignature_configuration` | `sn_esign_configuration` | `sn_esign_esignature_configuration.?` |
+| `sn_hr_le_activity` | `sn_hr_le_activity_base` | `sn_hr_le_activity.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `task` or its parents)
@@ -269,6 +275,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sm_order` | `initiated_from` | `task` |
 | `sm_task` | `initiated_from` | `task` |
 | `sn_grc_profile` | `task` | `task` |
+| `sn_hr_core_case` | `initiated_from` | `task` |
+| `sn_hr_core_case` | `transferred_to` | `task` |
+| `sn_hr_core_task` | `depends_on` | `task` |
 | `sn_si_m2m_task_affected_user` | `task` | `task` |
 | `sn_ti_m2m_task_observable` | `task` | `task` |
 | `sysapproval_approver` | `sysapproval` | `task` |

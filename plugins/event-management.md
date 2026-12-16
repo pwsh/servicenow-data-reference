@@ -3,7 +3,7 @@ plugin: event-management
 title: "Event Management"
 plugin_id: "com.glideapp.itom.snac"
 kind: plugin
-labels: ["Event Management"]
+labels: ["Event Management", "Tag Based Alert Clustering Engine", "Alert Rules Management", "Event Management Connectors", "Service Analytics"]
 export: instance-itsm
 release: brazil
 doc_type: plugin
@@ -27,7 +27,7 @@ ITOM AIOps application that turns monitoring events into alerts, groups them and
 - Kind: plugin
 - Checked in export `instance-itsm`. The installer recorded: SOW ITSM Advanced Applications (sn_sow_itsm_adv_ct 9.4.2) and its required apps.
 - Installed with it: Alert Management Content (com.em-alert-mgmt-content); ITOM Licensing (com.snc.itom.license); Mid Web Server (com.snc.sa.mid.webserver); Service Analytics (com.snc.sa.analytics); Event Management and Service Mapping Core (com.snc.service-watch); Tag Based Alert Clustering Engine (sn_em_tbac); Alert Rules Management (sn_em_arm)
-- Packages (`sys_package` names used in `plugin` tags): Event Management
+- Packages (`sys_package` names used in `plugin` tags): Event Management, Tag Based Alert Clustering Engine, Alert Rules Management, Event Management Connectors, Service Analytics
 - Requires:
   - Plugins and apps the docs list as installed with Event Management (com.glideapp.itom.snac): Alert Management Content, ITOM Licensing, Mid Web Server, Service Analytics, Event Management and Service Mapping Core, Tag Based Alert Clustering Engine, Alert Rules Management.
 
@@ -58,6 +58,18 @@ Event Management is an ITOM AIOps product and needs a subscription in production
 | `em_ci_severity_task` | Event Management SLA | [`task`](../tables/task.md) | no | Event Management SLA, extends task. Tracks the max alert severity of a CI or application service so a normal SLA definition can start and stop on it. Filled by the system. |
 | `em_remediation_task` | Remediation task | [`task`](../tables/task.md) | no | Remediation task, extends task. Records a remediation workflow to run for one alert. |
 | `em_sla_configuration` | SLA Configuration | [`cmdb_ci_service`](../tables/cmdb_ci_service.md) | no | SLA Configuration, extends cmdb_ci_service. Says which CIs of a table, by filter, become available for Event Management SLAs. |
+
+## All tables of the application
+
+A `--prefix` export listed every table of these packages, whenever it was installed. Full list with each table's reference columns: [event-management-catalog.md](event-management-catalog.md).
+
+| Package | Tables | Own columns | Curated here |
+|---|---|---|---|
+| Alert Rules Management | 2 | 19 |  |
+| Event Management | 116 | 1507 |  |
+| Event Management Connectors | 13 | 141 |  |
+| Service Analytics | 1 | 8 |  |
+| Tag Based Alert Clustering Engine | 9 | 176 |  |
 
 ## Columns added to existing tables
 

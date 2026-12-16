@@ -17,7 +17,11 @@
     ]
   },
   "labels": [
-    "Event Management"
+    "Event Management",
+    "Tag Based Alert Clustering Engine",
+    "Alert Rules Management",
+    "Event Management Connectors",
+    "Service Analytics"
   ],
   "summary": "ITOM AIOps application that turns monitoring events into alerts, groups them and maps their impact onto CIs and application services. Only five of its tables fall inside this reference's export scope: three that extend task or CI service classes, plus alert-based and manual service types. Use it to link alerts to the CMDB and to measure service health as SLAs.",
   "what_it_adds": [

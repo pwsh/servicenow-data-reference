@@ -23,7 +23,7 @@ sources:
 - Display field: `name` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `sc_cat_item_guide`
+- Subclasses (in this reference): `sc_cat_item_guide`, `sc_cat_item_producer`
 
 ## Columns defined on `sc_cat_item`
 
@@ -256,6 +256,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sc_cat_item` | `published_ref` | `sc_cat_item` |
 | `sc_req_item` | `cat_item` | `sc_cat_item` |
 | `sc_task` | `cat_item` | `sc_cat_item` |
+| `sn_hr_core_task` | `sc_cat_item` | `sc_cat_item` |
 
 ## Related tables and join paths
 

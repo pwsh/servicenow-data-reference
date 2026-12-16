@@ -1,0 +1,93 @@
+{
+  "table": "pa_scores_l2",
+  "label": "Score Level 2",
+  "extends": null,
+  "group": "analytics",
+  "description": "Scores split by two breakdowns at once. Each row divides one pa_scores_l1 row by a second breakdown.",
+  "display_field": "value",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/configure-breakdown-matrix.html"
+  ],
+  "notes": [
+    "Part of the Performance Analytics plugin (com.snc.pa), which was active on the checked instance before Premium was added.",
+    "Collected for indicators whose collect_breakdown_matrix is true.",
+    "The indicator and the period are on the pa_scores_l1 row."
+  ],
+  "related_tables": [
+    {
+      "table": "pa_scores_l1",
+      "via": "pa_scores_l2.ref_id -> pa_scores_l1",
+      "why": "First level"
+    },
+    {
+      "table": "pa_breakdowns",
+      "via": "pa_scores_l2.breakdown_level2 -> pa_breakdowns",
+      "why": "Second breakdown"
+    }
+  ],
+  "columns": [
+    {
+      "name": "breakdown_level2",
+      "label": "Breakdown level2",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_breakdowns",
+      "description": "Second breakdown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "element_level2",
+      "label": "Element level2",
+      "type": "breakdown_element",
+      "choice": false,
+      "reference": null,
+      "description": "Element of the second breakdown, as its stored value or sys_id.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "auto_increment",
+      "choice": false,
+      "reference": null,
+      "description": "Automatic number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "ref_id",
+      "label": "Ref ID",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_scores_l1",
+      "description": "First-level score this row splits further. It supplies indicator, period and first breakdown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Performance Analytics"
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "The score for the pair of elements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 18,
+      "plugin": "Performance Analytics"
+    }
+  ],
+  "plugin": "Performance Analytics",
+  "preinstalled": true
+}

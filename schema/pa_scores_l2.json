@@ -1,0 +1,150 @@
+{
+ "table": "pa_scores_l2",
+ "label": "Score Level 2",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "value",
+ "group": "analytics",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "breakdown_level2",
+   "label": "Breakdown level2",
+   "type": "reference",
+   "reference": "pa_breakdowns",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_scores_l2",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Second breakdown."
+  },
+  {
+   "name": "element_level2",
+   "label": "Element level2",
+   "type": "breakdown_element",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_scores_l2",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Element of the second breakdown, as its stored value or sys_id."
+  },
+  {
+   "name": "id",
+   "label": "ID",
+   "type": "auto_increment",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_scores_l2",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "Automatic number."
+  },
+  {
+   "name": "ref_id",
+   "label": "Ref ID",
+   "type": "reference",
+   "reference": "pa_scores_l1",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pa_scores_l2",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "First-level score this row splits further. It supplies indicator, period and first breakdown."
+  },
+  {
+   "name": "value",
+   "label": "Value",
+   "type": "decimal",
+   "max_length": 18,
+   "choice": false,
+   "defined_on": "pa_scores_l2",
+   "confidence": "instance",
+   "plugin": "Performance Analytics",
+   "description": "The score for the pair of elements."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/now-intelligence/performance-analytics/configure-breakdown-matrix.html"
+ ],
+ "plugin": "Performance Analytics"
+}

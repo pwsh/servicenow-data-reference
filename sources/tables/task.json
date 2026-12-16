@@ -1187,6 +1187,42 @@
       "max_length": 4000,
       "doc_confidence": "crosscheck",
       "plugin": "Skills Management"
+    },
+    {
+      "name": "sn_esign_document",
+      "label": "E-signature document",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_attachment",
+      "description": "Attachment that has to be signed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "E-Signature"
+    },
+    {
+      "name": "sn_esign_esignature_configuration",
+      "label": "E-signature template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_esign_configuration",
+      "description": "E-signature template used for the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "E-Signature"
+    },
+    {
+      "name": "sn_hr_le_activity",
+      "label": "Activity",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_le_activity_base",
+      "description": "Lifecycle event activity that created the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Lifecycle Events"
     }
   ]
 }

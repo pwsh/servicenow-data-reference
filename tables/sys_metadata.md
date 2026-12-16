@@ -19,7 +19,7 @@ sources:
 - Display field: `None` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `cmdb_model_category`, `cmdb_rel_type`, `contract_sla`, `sc_cat_item`, `sc_cat_item_guide`, `sn_bcm_recovery_tier`, `sn_bcm_timeframe`, `sn_bia_template`, `sys_db_object`, `sys_dictionary`, `sys_documentation`, `sys_user_role`
+- Subclasses (in this reference): `cmdb_model_category`, `cmdb_rel_type`, `contract_sla`, `pa_aggregates`, `pa_breakdowns`, `pa_cubes`, `pa_dimensions`, `pa_indicator_breakdowns`, `pa_indicators_definition`, `pa_indicators`, `pa_target_values`, `pa_targets`, `sc_cat_item`, `sc_cat_item_guide`, `sc_cat_item_producer`, `sn_bcm_recovery_tier`, `sn_bcm_timeframe`, `sn_bia_template`, `sn_hr_core_service`, `sn_hr_core_topic_category`, `sn_hr_core_topic_detail`, `sys_db_object`, `sys_dictionary`, `sys_documentation`, `sys_user_role`
 
 ## Columns defined on `sys_metadata`
 

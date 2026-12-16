@@ -159,10 +159,12 @@ These come from parent classes (or are platform system fields) and can be querie
 | From table | Column | Points at |
 |---|---|---|
 | `sc_req_item` | `order_guide` | `sc_cat_item_guide` |
+| `sn_hr_core_task` | `order_guide` | `sc_cat_item_guide` |
 | `cmdb_model` | `product_catalog_item` | `sc_cat_item` |
 | `sc_cat_item` | `published_ref` | `sc_cat_item` |
 | `sc_req_item` | `cat_item` | `sc_cat_item` |
 | `sc_task` | `cat_item` | `sc_cat_item` |
+| `sn_hr_core_task` | `sc_cat_item` | `sc_cat_item` |
 
 ## Confidence legend
 

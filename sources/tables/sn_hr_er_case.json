@@ -1,0 +1,243 @@
+{
+  "table": "sn_hr_er_case",
+  "label": "Employee Relations Case",
+  "extends": "sn_hr_core_case",
+  "group": "hr",
+  "description": "An employee relations case: a complaint, misconduct or performance issue that HR investigates.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-er-case-restriction.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/hr-service-delivery/hr-er-allegation-types.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Human Resources: Employee Relations plugin.",
+    "Most columns come from sn_hr_core_case and task. State values are the same as on sn_hr_core_case.",
+    "Access is stricter than on other HR cases: group members need the sn_hr_er.confidential role, and restrictions can override collaborators.",
+    "Allegations, parties and corrective actions are separate tables that point to the case with hr_case. Joining all of them multiplies rows, so aggregate each one first.",
+    "HR data is confidential. According to the docs, even a system administrator without an HR role sees only part of it, so an export can lack rows or values. Check who may see a report before you build it."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_hr_core_case",
+      "via": "extends sn_hr_core_case",
+      "why": "Shared HR case columns"
+    },
+    {
+      "table": "sn_hr_er_allegation",
+      "via": "sn_hr_er_allegation.hr_case -> sn_hr_er_case",
+      "why": "Allegations"
+    },
+    {
+      "table": "sn_hr_er_involved_party",
+      "via": "sn_hr_er_involved_party.hr_case -> sn_hr_er_case",
+      "why": "People involved"
+    },
+    {
+      "table": "sn_hr_er_corrective_action",
+      "via": "sn_hr_er_corrective_action.hr_case -> sn_hr_er_case",
+      "why": "Actions taken"
+    }
+  ],
+  "columns": [
+    {
+      "name": "external_opened_for",
+      "label": "External opened for",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the case is for someone outside the system (inferred from the label).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "incident_date",
+      "label": "Incident date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date on which the reported event happened.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "locked",
+      "label": "Restrict access",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if access is limited by a case restriction.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "pip_end_date",
+      "label": "PIP end date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "End of the performance improvement plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "pip_extended",
+      "label": "PIP extended",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the plan was extended.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations",
+      "choices": [
+        {
+          "value": "y",
+          "label": "Yes"
+        },
+        {
+          "value": "n",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "pip_extension_date",
+      "label": "PIP extension date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "New end date after an extension.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "pip_improvement_areas",
+      "label": "PIP improvement areas",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the employee should improve.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "pip_rationale",
+      "label": "PIP rationale",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why the plan was started.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "pip_start_date",
+      "label": "PIP start date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Start of the performance improvement plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "pip_successful",
+      "label": "PIP successful",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the plan was completed successfully.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations",
+      "choices": [
+        {
+          "value": "y",
+          "label": "Yes"
+        },
+        {
+          "value": "n",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "preferred_contact_method",
+      "label": "Preferred contact method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the person wants to be contacted.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations",
+      "choices": [
+        {
+          "value": "not_specified",
+          "label": "Not Specified"
+        },
+        {
+          "value": "personal_phone",
+          "label": "Personal Phone"
+        },
+        {
+          "value": "work_phone",
+          "label": "Work Phone"
+        },
+        {
+          "value": "personal_email",
+          "label": "Personal Email"
+        },
+        {
+          "value": "work_email",
+          "label": "Work Email"
+        }
+      ]
+    },
+    {
+      "name": "reported_date",
+      "label": "Reported date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the event was reported.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Human Resources: Employee Relations"
+    },
+    {
+      "name": "summary_report_id",
+      "label": "Summary report ID",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_attachment",
+      "description": "Summary report of the case, as an attachment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Human Resources: Employee Relations"
+    }
+  ],
+  "plugin": "Human Resources: Employee Relations"
+}
