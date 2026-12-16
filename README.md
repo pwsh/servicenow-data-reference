@@ -39,6 +39,7 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 | Business app → down to infrastructure | [queries/06](queries/06-business-app-to-infrastructure.md) | [concepts/csdm-overview.md](concepts/csdm-overview.md) |
 | What depends on this server / CI (upward impact) | [queries/09](queries/09-impact-upward-from-ci.md) | [concepts/cmdb-relationships.md](concepts/cmdb-relationships.md) |
 | Load balancers, VIPs, pools, members | [queries/07](queries/07-load-balancer-topology.md) | [tables/cmdb_ci_lb_service.md](tables/cmdb_ci_lb_service.md) |
+| Which business unit owns a load balancer endpoint, and its backend servers | [queries/30](queries/30-load-balancer-endpoint-business-units.md) | [tables/cmdb_ci_lb_service.md](tables/cmdb_ci_lb_service.md) |
 | Service offerings and business or technical services | [queries/08](queries/08-service-offerings.md) | [concepts/csdm-overview.md](concepts/csdm-overview.md) |
 | Choice labels, class labels, column labels, other languages | [concepts/localization-notes.md](concepts/localization-notes.md) | [tables/sys_choice.md](tables/sys_choice.md), [tables/sys_documentation.md](tables/sys_documentation.md), [tables/sys_db_object.md](tables/sys_db_object.md) |
 | Status fields (install, operational, lifecycle) | [concepts/cmdb-identification-and-lifecycle.md](concepts/cmdb-identification-and-lifecycle.md) | |

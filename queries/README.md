@@ -41,6 +41,7 @@ Each file answers one question three ways: **REST Table API** (with `sysparm_dis
 | [27-cost-center-cis-and-assets.md](27-cost-center-cis-and-assets.md) | CIs and assets of a cost center and its child cost centers | `cmn_cost_center` | `cost_center`, `cmn_cost_center.parent` (recursive) |
 | [28-accountability-and-ownership.md](28-accountability-and-ownership.md) | Responsible and accountable person, billed cost center and business unit of each item | `cmdb_ci`, `alm_asset` | `assigned_to`, `cost_center` → `manager`, `department` → `business_unit` |
 | [29-keyword-research-all-text.md](29-keyword-research-all-text.md) | Slow, thorough keyword search for research: every ticket field, notes, request answers, approvals, CIs, assets, articles, edit history | `task` | `sys_journal_field`, `sc_item_option`, `task_ci`, `sys_audit` |
+| [30-load-balancer-endpoint-business-units.md](30-load-balancer-endpoint-business-units.md) | Load balancer endpoints, their backend servers and the business unit that owns each endpoint | `cmdb_ci_lb_service` | `pool`, IP match, `svc_ci_assoc`, `business_unit`, `department` → `business_unit` |
 
 ## Conventions
 

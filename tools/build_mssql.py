@@ -60,6 +60,8 @@ PLAN = {
     "28": [("Every item with responsible and accountable person", 1), ("Counts per business unit, cost center and accountable person", ("ctes", 1, 2))],
     "29": [("Every hit, newest ticket first", 1), ("One row per ticket, best match first", ("ctes", 1, 2)),
            ("CIs, assets and knowledge articles that match", 3), ("Optional: text that was changed or removed later", 4)],
+    "30": [("Every endpoint with its backend servers and owning business unit", 1),
+           ("Every business unit connected to an endpoint, with the evidence", ("ctes", 1, 2))],
 }
 
 # Rewrites that need knowledge of the statement. Each must match exactly `count` times.
@@ -105,6 +107,7 @@ NOTES = {
     "29": ["With a case-insensitive collation you can remove `LOWER` on both sides.",
            "`hit` is evaluated several times. For repeated searches, write `ticket_text` to a table with a full-text index on `body` and use `CONTAINS`.",
            "`%`, `_` and `[` in a keyword are wildcards in T-SQL `LIKE`. Escape `[` as `[[]`."],
+    "30": ["For a large CMDB, write `ci_unit`, `ci_service` and `ci_app` to indexed temporary tables first."],
 }
 
 RESERVED = set("""add all alter and any as asc authorization backup begin between break browse bulk by cascade case check
