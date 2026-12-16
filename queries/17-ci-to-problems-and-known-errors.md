@@ -205,6 +205,8 @@ Add `link_path` and `link_source` client-side per view. For "all servers" use `c
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/17-ci-to-problems-and-known-errors.md](mssql/17-ci-to-problems-and-known-errors.md), which has complete T-SQL statements.
+
 ```sql
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label

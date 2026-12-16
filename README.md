@@ -17,7 +17,7 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 1. **Find the table.** Use [llms.txt](llms.txt) (index by group) or [graph/class-hierarchy.md](graph/class-hierarchy.md). Each `tables/<table>.md` is self-contained, with YAML front matter for filtering (`table`, `extends`, `group`, `release`).
 2. **Find the columns.** `tables/<table>.md` lists the table's own columns, then inherited ones. [schema/](schema/) has the same information as JSON, with `defined_on` for each column.
 3. **Resolve references.** A reference column holds a `sys_id`. Its target table's **display field** gives the label (for example `owned_by` → `sys_user.name`). Each table page lists its outgoing references and what to display them with. To find every column that points at a given table (for example everything that references `cmn_cost_center`), use [graph/references-by-target.md](graph/references-by-target.md).
-4. **Write the query.** Start from the examples in [queries/](queries/). Each is given three ways: REST Table API (`sysparm_display_value`), database view (`sys_db_view`), and warehouse SQL (ANSI, sys_id joins).
+4. **Write the query.** Start from the examples in [queries/](queries/). Each is given three ways: REST Table API (`sysparm_display_value`), database view (`sys_db_view`), and warehouse SQL (ANSI, sys_id joins). For Microsoft SQL Server, use the T-SQL versions in [queries/mssql/](queries/mssql/README.md).
 5. **Check plugins** when a table or column is tagged `plugin: X`: [plugins/](plugins/README.md) has one page per plugin install. Each page says what the plugin is for, which tables and columns it added, what the data means and who writes it. Plugin structure exists only where that plugin is installed.
 6. **Check concepts** when unsure about field types, display values, inheritance, relationships or query syntax: [concepts/](concepts/).
 
@@ -122,6 +122,8 @@ python -I tools/export_instance.py --languages en,de --subclasses --counts --pre
 ```
 
 `tools/plugin_inventory.py` compares the per-install exports in order and writes `sources/plugins/inventory.json` (what each install added). A `--prefix` export is not compared with the previous snapshot; its tables are listed by owning package under `app_tables` and rendered to `plugins/<slug>-catalog.md`. Plugin descriptions live in `sources/plugins/<slug>.json` ([format](tools/PLUGIN_FORMAT.md)); `tools/build.py` renders them to `plugins/`.
+
+After changing SQL in `queries/*.md`, run `python -I tools/build_mssql.py` to regenerate the T-SQL versions, then `tools/build.py`. `--check` only reports whether they are out of date.
 
 For a new release, branch off, set `RELEASE` in `tools/fetch_docs.py` and `tools/build.py`, re-run the fetch, and diff `sources/raw/`.
 

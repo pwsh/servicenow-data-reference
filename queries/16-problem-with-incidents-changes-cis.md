@@ -316,6 +316,8 @@ GET https://<instance>.service-now.com/api/now/table/u_problem_incident_v?syspar
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/16-problem-with-incidents-changes-cis.md](mssql/16-problem-with-incidents-changes-cis.md), which has complete T-SQL statements.
+
 ### Detail: one row per problem × related record
 
 `related_type` is `incident`, `change`, `problem_task`, `ci` or `kb_article`; `link_source` names the column or table. `ci_sys_id` is the CI of that row: the incident's / change's / task's primary CI, or the linked CI itself for `ci` rows.

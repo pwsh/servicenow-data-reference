@@ -92,3 +92,7 @@
 - Between the BIA and VR exports, 901 dictionary entries that had been inactive became active, 890 of them from CMDB CI Class Models (cause inferred from timing). 52 of them are columns in this reference; they are tagged with their package and described.
 - Queries 19-21 cover vulnerable items, security incidents and impact analyses. They are checked against the schema only: the PDI has no rows in these tables.
 - Follow-ups: run queries 19-21 against real or demo data; confirm which `sn_vul_entry` column is displayed; check which actions fill the single ITSM link columns on `sn_si_incident` and which fill the `sn_si_m2m_related_*` tables.
+
+### SQL Server versions of the queries (2026-12-15)
+- `tools/build_mssql.py` generates `queries/mssql/` (21 files, 46 complete T-SQL statements) from the ANSI blocks in `queries/*.md`. It checks syntax leftovers, aliases and columns. All statements also parse in Microsoft's ScriptDom parser (161.9142.1) for SQL Server 2016, 2017 and 2022. Nothing has been run on a SQL Server yet.
+- Hardware Asset Management (`sn_hamp`) is not available on developer instances, so it cannot be exported with the current method.

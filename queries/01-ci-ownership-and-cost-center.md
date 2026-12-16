@@ -220,6 +220,8 @@ GET https://<instance>.service-now.com/api/now/table/u_ci_ownership_v?sysparm_qu
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/01-ci-ownership-and-cost-center.md](mssql/01-ci-ownership-and-cost-center.md), which has complete T-SQL statements.
+
 ```sql
 -- One label per (table, column, value) in English. Dedupe, because sys_choice can hold
 -- several rows for the same value (dependent values, overrides).

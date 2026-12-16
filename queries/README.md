@@ -6,7 +6,7 @@ release: brazil
 
 # Example queries (Brazil)
 
-Each file answers one question three ways: **REST Table API** (with `sysparm_display_value`), **database view** (`sys_db_view`), and **warehouse SQL** (ANSI, joins on `sys_id`). Every output keeps the CI's `sys_id` as the key column `ci_sys_id` and turns every other reference into a human-readable label.
+Each file answers one question three ways: **REST Table API** (with `sysparm_display_value`), **database view** (`sys_db_view`), and **warehouse SQL** (ANSI, joins on `sys_id`). [mssql/](mssql/README.md) has the same SQL for **Microsoft SQL Server** (T-SQL). Every output keeps the CI's `sys_id` as the key column `ci_sys_id` and turns every other reference into a human-readable label.
 
 ## Index
 

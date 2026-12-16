@@ -198,6 +198,8 @@ GET https://<instance>.service-now.com/api/now/table/u_bia_rto_dep_v?sysparm_que
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/21-business-impact-analysis-rto-rpo.md](mssql/21-business-impact-analysis-rto-rpo.md), which has complete T-SQL statements.
+
 `starts_at` is a glide_duration. Replicas usually store it as a timestamp, or as a `yyyy-mm-dd hh:mm:ss` string, counted from `1970-01-01 00:00:00`. Both sort in duration order as they are, so compare `starts_at` values directly. Only convert to seconds for display (dialect-specific, for example `EXTRACT(EPOCH FROM starts_at)` in PostgreSQL).
 
 ```sql

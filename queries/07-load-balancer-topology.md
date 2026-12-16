@@ -193,6 +193,8 @@ GET https://<instance>.service-now.com/api/now/table/u_lb_topology_v?sysparm_que
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/07-load-balancer-topology.md](mssql/07-load-balancer-topology.md), which has complete T-SQL statements.
+
 ```sql
 WITH rel AS (
   SELECT r.parent, r.child, t.name AS type_name,

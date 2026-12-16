@@ -164,6 +164,8 @@ As in every view, the raw reference columns (`ci_cost_center`, `ast_cost_center`
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/02-cost-center-rollup.md](mssql/02-cost-center-rollup.md), which has complete T-SQL statements.
+
 ### Rollup per cost center
 
 ```sql

@@ -229,6 +229,8 @@ GET https://<instance>.service-now.com/api/now/table/u_inc_prb_chg_chain_v?syspa
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/18-incident-problem-change-chain.md](mssql/18-incident-problem-change-chain.md), which has complete T-SQL statements.
+
 ### Chain: one row per incident × problem × fix change
 
 ```sql

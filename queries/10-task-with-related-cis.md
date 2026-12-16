@@ -233,6 +233,8 @@ GET https://<instance>.service-now.com/api/now/table/u_task_affected_ci_v?syspar
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/10-task-with-related-cis.md](mssql/10-task-with-related-cis.md), which has complete T-SQL statements.
+
 ### Generic version: task + sys_class_name
 
 ```sql

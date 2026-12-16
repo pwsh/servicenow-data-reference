@@ -237,6 +237,8 @@ A view over scoped-app tables needs the reading user to pass each table's ACLs; 
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/20-security-incidents-with-cis-and-observables.md](mssql/20-security-incidents-with-cis-and-observables.md), which has complete T-SQL statements.
+
 ### Detail: one row per security incident × related record
 
 `related_type` is `ci`, `user`, `observable`, `itsm_incident`, `itsm_change` or `itsm_problem`. `ci_sys_id` is set on CI rows (the primary CI is repeated as `link_source = 'sn_si_incident.cmdb_ci'`).

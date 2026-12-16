@@ -161,6 +161,8 @@ GET https://<instance>.service-now.com/api/now/table/u_service_offering_v?syspar
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/08-service-offerings.md](mssql/08-service-offerings.md), which has complete T-SQL statements.
+
 ```sql
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label

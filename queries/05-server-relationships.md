@@ -175,6 +175,8 @@ GET https://<instance>.service-now.com/api/now/table/u_server_rel_as_child_v?sys
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/05-server-relationships.md](mssql/05-server-relationships.md), which has complete T-SQL statements.
+
 ```sql
 -- Normalise every relationship to "from the CI's point of view".
 WITH rel_sides AS (

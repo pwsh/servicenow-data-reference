@@ -55,7 +55,6 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 | high | Common Service Data Model (CSDM) plugin | com.snc.cmdb.csdm.activation | plugin | CMDB / Data model | `life cycle columns on cmdb_ci and alm_asset (unverified)` |
 | high | GRC: Policy and Compliance Management | com.sn_compliance (store app) | store_app | Governance, Risk and Compliance | `sn_compliance_policy (unverified)`, `sn_compliance_control`, `sn_compliance_policy_statement (unverified)`, `sn_compliance_control_objective (unverified)`, `sn_grc_profile (unverified)`, `sn_grc_item`, `sn_grc_content`, `sn_grc_document` |
 | high | GRC: Risk Management | sn_risk (store app) | store_app | Governance, Risk and Compliance | `sn_risk_risk`, `sn_risk_definition`, `sn_risk_framework`, `sn_risk_response_task`, `sn_risk_mitigation_task`, `sn_risk_acceptance_task`, `sn_risk_avoidance_task`, `sn_risk_transfer_task`, `sn_risk_color_setting` |
-| high | Hardware Asset Management Professional | sn_hamp (store app) | store_app | IT Asset Management | `sn_hamp_hw_product_model`, `sn_hamp_hw_manufacturer`, `sn_hamp_hw_product`, `sn_hamp_rma_request`, `sn_hamp_hardware_disposal`, `sn_hamp_asset_audit`, `sn_hamp_lifecycle_definition`, `sn_itam_common_asset_order`, `sn_itam_common_shipment` |
 | medium | Cloud Discovery (Cloud Discovery Workspace) | Part of Discovery (com.snc.discovery, already installed); workspace is an add-on, id unverified | plugin | IT Operations Management | `cmdb_ci_cloud_service_account`, `cmdb_ci_cloud_org`, `cmdb_ci_cloud_database`, `cmdb_ci_cloud_load_balancer`, `cmdb_ci_vm_instance` |
 | medium | CMDB Health, CMDB Data Manager and Data Certification (CMDB Workspace) | Part of the CMDB / platform; CMDB Workspace scope sn_cmdb_ws | plugin | CMDB / Data quality | `sn_cmdb_ws_attestation_task_to_ci`, `cmdb_ci_end_of_life_ledger`, `cmdb_ci_state_management_task_to_ci`, `cmdb_health_* (unverified)` |
 | medium | Configuration Compliance | sn_vulc (store app, scope from table prefix; plugin id unverified) | store_app | Security Operations | `sn_vulc_result`, `sn_vulc_test`, `sn_vulc_policy`, `sn_vulc_policy_test`, `sn_vulc_result_group`, `sn_vulc_assignment_rule`, `sn_vulc_citation`, `sn_vulc_technology` |
@@ -67,6 +66,7 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 | low | Enterprise Asset Management | Store app, scope unverified | store_app | IT Asset Management | `unverified, see the install pages` |
 | low | Field Service Management | com.snc.work_management | plugin | Customer Workflow | `wm_order (unverified)`, `wm_task (unverified)`, `sm_order`, `sm_task` |
 | low | GRC: Audit Management | com.sn_audit (store app) | store_app | Governance, Risk and Compliance | `sn_audit_engagement (unverified)`, `sn_audit_task (unverified)` |
+| low | Hardware Asset Management Professional | sn_hamp (store app) | store_app | IT Asset Management | `sn_hamp_hw_product_model`, `sn_hamp_hw_manufacturer`, `sn_hamp_hw_product`, `sn_hamp_rma_request`, `sn_hamp_hardware_disposal`, `sn_hamp_asset_audit`, `sn_hamp_lifecycle_definition`, `sn_itam_common_asset_order`, `sn_itam_common_shipment` |
 | low | HR Service Delivery | sn_hr_core and sn_hr_service_delivery (ids unverified); AI-native install bundle sn_hr_ia | plugin | Employee Workflow | `sn_hr_core_case (unverified)`, `sn_hr_core_profile (unverified)`, `sn_hr_core_task (unverified)`, `sn_hr_core_service (unverified)` |
 | low | ITOM AIOps and Health Log Analytics | com.snc.pa.premium is a prerequisite for the HLA content; AIOps apps are installed through Setup Hub (ids unverified) | store_app | IT Operations Management | `em_alert (unverified)`, `em_event (unverified)`, `em_alert_group (unverified)` |
 | low | Performance Analytics | com.snc.pa.premium (premium; base com.snc.pa unverified) | plugin | Platform | `pa_indicators`, `pa_scores`, `pa_dashboards (names unverified)` |
@@ -98,16 +98,6 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 - Export with: `--prefix sn_risk_`
 - Source: https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/t_ActivateGRCRisk.html
 - Source: https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/r_TableInsWRisk.html
-
-### Hardware Asset Management Professional
-
-- Why: Extends alm_asset and alm_hardware, which are already curated, with lifecycle, RMA, disposal and refresh workflows and a hardware model library. Very commonly deployed with the CMDB. Shares the sn_itam_common_* order and shipment tables.
-- Links to: `alm_asset`, `alm_hardware`, `cmdb_model`, `cmdb_ci_hardware`, `sys_user`, `cmn_location`, `cmn_cost_center`, `core_company`
-- On a PDI: Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). May also be offered through Product Hub; the docs list Otto for Setup (sn_ia) or Setup Hub (sn_ia_base) as optional entry points. Demo data is included.
-- Export with: `--prefix sn_hamp_  (also --prefix sn_itam_common_)`
-- Source: https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installing-ham-app.html
-- Source: https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/install-ham.html
-- Source: https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installed-with-ham.html
 
 ### Cloud Discovery (Cloud Discovery Workspace)
 
@@ -208,6 +198,16 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 - On a PDI: Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Table names were not checked in the docs pages read.
 - Export with: `--prefix sn_audit_`
 - Source: https://www.servicenow.com/docs/r/governance-risk-compliance/audit-management/t_ActivateGRCAudit.html
+
+### Hardware Asset Management Professional
+
+- Why: Extends alm_asset and alm_hardware, which are already curated, with lifecycle, RMA, disposal and refresh workflows and a hardware model library. Very commonly deployed with the CMDB. Shares the sn_itam_common_* order and shipment tables.
+- Links to: `alm_asset`, `alm_hardware`, `cmdb_model`, `cmdb_ci_hardware`, `sys_user`, `cmn_location`, `cmn_cost_center`, `core_company`
+- On a PDI: Not available on developer instances (confirmed on this one, 2026-12-15), although the docs say non-production instances need no entitlement. Documenting it needs an export from a licensed instance.
+- Export with: `--prefix sn_hamp_  (also --prefix sn_itam_common_)`
+- Source: https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installing-ham-app.html
+- Source: https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/install-ham.html
+- Source: https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installed-with-ham.html
 
 ### HR Service Delivery
 

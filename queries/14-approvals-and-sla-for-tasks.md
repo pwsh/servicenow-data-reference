@@ -174,6 +174,8 @@ Breached per CI from the view: `/api/now/stats/u_task_sla_ci_v?sysparm_query=ts_
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/14-approvals-and-sla-for-tasks.md](mssql/14-approvals-and-sla-for-tasks.md), which has complete T-SQL statements.
+
 Shared CTEs:
 
 ```sql

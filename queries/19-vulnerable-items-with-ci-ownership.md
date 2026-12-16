@@ -190,6 +190,8 @@ GET https://<instance>.service-now.com/api/now/table/u_vul_vi_owner_v?sysparm_qu
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/19-vulnerable-items-with-ci-ownership.md](mssql/19-vulnerable-items-with-ci-ownership.md), which has complete T-SQL statements.
+
 ### Detail: one row per open VI × remediation task
 
 ```sql

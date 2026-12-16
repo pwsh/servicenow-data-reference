@@ -146,6 +146,8 @@ For "all servers" build the view with `cmdb_ci_server` (prefix `ci`) instead of 
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/11-ci-to-tasks-reverse.md](mssql/11-ci-to-tasks-reverse.md), which has complete T-SQL statements.
+
 ```sql
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label

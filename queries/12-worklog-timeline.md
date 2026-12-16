@@ -142,6 +142,8 @@ GET https://<instance>.service-now.com/api/now/table/u_task_journal_v?sysparm_qu
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/12-worklog-timeline.md](mssql/12-worklog-timeline.md), which has complete T-SQL statements.
+
 ### One task by number
 
 ```sql

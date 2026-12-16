@@ -75,7 +75,9 @@ GET https://<instance>.service-now.com/api/now/table/cmdb_rel_ci
 
 ## Warehouse SQL (recursive CTE)
 
-ANSI `WITH RECURSIVE`. Snowflake, Postgres, Databricks SQL and SQL Server accept it (SQL Server spells it `WITH`, no `RECURSIVE`).
+**Microsoft SQL Server:** use [mssql/09-impact-upward-from-ci.md](mssql/09-impact-upward-from-ci.md), which has complete T-SQL statements.
+
+ANSI `WITH RECURSIVE`. Snowflake, Postgres and Databricks SQL accept it. SQL Server spells it `WITH` and also needs matching casts in both halves; see the T-SQL version.
 
 ```sql
 WITH RECURSIVE up (ci_sys_id, dependent_sys_id, depth, path) AS (

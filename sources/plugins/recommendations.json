@@ -152,42 +152,6 @@
       ]
     },
     {
-      "name": "Hardware Asset Management Professional",
-      "id": "sn_hamp (store app)",
-      "kind": "store_app",
-      "area": "IT Asset Management",
-      "why": "Extends alm_asset and alm_hardware, which are already curated, with lifecycle, RMA, disposal and refresh workflows and a hardware model library. Very commonly deployed with the CMDB. Shares the sn_itam_common_* order and shipment tables.",
-      "key_tables": [
-        "sn_hamp_hw_product_model",
-        "sn_hamp_hw_manufacturer",
-        "sn_hamp_hw_product",
-        "sn_hamp_rma_request",
-        "sn_hamp_hardware_disposal",
-        "sn_hamp_asset_audit",
-        "sn_hamp_lifecycle_definition",
-        "sn_itam_common_asset_order",
-        "sn_itam_common_shipment"
-      ],
-      "links_to": [
-        "alm_asset",
-        "alm_hardware",
-        "cmdb_model",
-        "cmdb_ci_hardware",
-        "sys_user",
-        "cmn_location",
-        "cmn_cost_center",
-        "core_company"
-      ],
-      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). May also be offered through Product Hub; the docs list Otto for Setup (sn_ia) or Setup Hub (sn_ia_base) as optional entry points. Demo data is included.",
-      "export_hint": "--prefix sn_hamp_  (also --prefix sn_itam_common_)",
-      "priority": "high",
-      "doc_sources": [
-        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installing-ham-app.html",
-        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/install-ham.html",
-        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installed-with-ham.html"
-      ]
-    },
-    {
       "name": "Enterprise Asset Management",
       "id": "Store app, scope unverified",
       "kind": "store_app",
@@ -499,6 +463,42 @@
       "priority": "low",
       "doc_sources": [
         "https://www.servicenow.com/docs/r/it-operations-management/health-log-analytics/hla-install.html"
+      ]
+    },
+    {
+      "name": "Hardware Asset Management Professional",
+      "id": "sn_hamp (store app)",
+      "kind": "store_app",
+      "area": "IT Asset Management",
+      "why": "Extends alm_asset and alm_hardware, which are already curated, with lifecycle, RMA, disposal and refresh workflows and a hardware model library. Very commonly deployed with the CMDB. Shares the sn_itam_common_* order and shipment tables.",
+      "key_tables": [
+        "sn_hamp_hw_product_model",
+        "sn_hamp_hw_manufacturer",
+        "sn_hamp_hw_product",
+        "sn_hamp_rma_request",
+        "sn_hamp_hardware_disposal",
+        "sn_hamp_asset_audit",
+        "sn_hamp_lifecycle_definition",
+        "sn_itam_common_asset_order",
+        "sn_itam_common_shipment"
+      ],
+      "links_to": [
+        "alm_asset",
+        "alm_hardware",
+        "cmdb_model",
+        "cmdb_ci_hardware",
+        "sys_user",
+        "cmn_location",
+        "cmn_cost_center",
+        "core_company"
+      ],
+      "pdi": "Not available on developer instances (confirmed on this one, 2026-12-15), although the docs say non-production instances need no entitlement. Documenting it needs an export from a licensed instance.",
+      "export_hint": "--prefix sn_hamp_  (also --prefix sn_itam_common_)",
+      "priority": "low",
+      "doc_sources": [
+        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installing-ham-app.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/install-ham.html",
+        "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/installed-with-ham.html"
       ]
     }
   ]

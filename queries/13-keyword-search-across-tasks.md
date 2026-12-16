@@ -195,6 +195,8 @@ Limits of (b): it returns matching **records**, not the field that matched, and 
 
 ## (c) Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/13-keyword-search-across-tasks.md](mssql/13-keyword-search-across-tasks.md), which has complete T-SQL statements.
+
 `term` searches text fields and worklogs. `ci_term` searches CI names. Set them separately when the question has two clues, such as 'certificate expired' in text plus 'cert' in the CI name. To also count impacted services, add a branch joining `task_cmdb_ci_service` the same way as `task_ci`.
 
 ```sql

@@ -173,6 +173,8 @@ GET https://<instance>.service-now.com/api/now/table/u_asset_ci_v?sysparm_query=
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/04-user-assets-and-cis.md](mssql/04-user-assets-and-cis.md), which has complete T-SQL statements.
+
 ### CIs of a person, one row per role
 
 ```sql

@@ -190,6 +190,8 @@ The view does **not** join `sys_user`, `sys_user_group` or `cmn_cost_center`. `*
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/06-business-app-to-infrastructure.md](mssql/06-business-app-to-infrastructure.md), which has complete T-SQL statements.
+
 ```sql
 WITH rel AS (
   SELECT r.parent, r.child, t.name AS type_name

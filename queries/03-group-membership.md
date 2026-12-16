@@ -165,6 +165,8 @@ GET https://<instance>.service-now.com/api/now/table/u_ci_support_group_v?syspar
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/03-group-membership.md](mssql/03-group-membership.md), which has complete T-SQL statements.
+
 ### Groups with manager, parent, cost center and type names
 
 ```sql

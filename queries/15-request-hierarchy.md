@@ -114,6 +114,8 @@ This gives one row per RITM × SCTASK. Query it with `sysparm_display_value=true
 
 ## Warehouse SQL (ANSI)
 
+**Microsoft SQL Server:** use [mssql/15-request-hierarchy.md](mssql/15-request-hierarchy.md), which has complete T-SQL statements.
+
 ```sql
 SELECT
   ritm.sys_id              AS task_sys_id,
