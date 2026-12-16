@@ -1,0 +1,220 @@
+{
+ "table": "cmn_skill",
+ "label": "Skill",
+ "release": "brazil",
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "people",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_skill",
+   "confidence": "instance",
+   "plugin": "Skills Management",
+   "description": "Whether the skill is in use."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "translated_text",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmn_skill",
+   "confidence": "instance",
+   "plugin": "Skills Management",
+   "description": "What the skill covers."
+  },
+  {
+   "name": "display_skill_name",
+   "label": "Display skill name",
+   "type": "translated_text",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmn_skill",
+   "confidence": "instance",
+   "plugin": "Skills Management",
+   "description": "Name shown to users, translated. Use name for matching."
+  },
+  {
+   "name": "keywords",
+   "label": "Keywords",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmn_skill",
+   "confidence": "instance",
+   "plugin": "Skills Management",
+   "description": "Search words for the skill."
+  },
+  {
+   "name": "level_type",
+   "label": "Level type",
+   "type": "reference",
+   "reference": "cmn_skill_level_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_skill",
+   "confidence": "instance",
+   "plugin": "Skills Management",
+   "description": "Scale of proficiency levels that fits this skill."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmn_skill",
+   "confidence": "instance",
+   "plugin": "Skills Management",
+   "description": "Name of the skill."
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/exploring-skills-management.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/define-skill-level-type.html"
+ ],
+ "plugin": "Skills Management"
+}

@@ -1,0 +1,839 @@
+{
+ "table": "asmt_assessment_instance",
+ "label": "Assessment Instance",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "survey",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "allow_ai_reasoning",
+   "label": "AI Enabled",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether AI reasoning may be shown."
+  },
+  {
+   "name": "assessment_group",
+   "label": "Assessment group",
+   "type": "reference",
+   "reference": "asmt_assessment",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Assessment group (batch) the instance belongs to."
+  },
+  {
+   "name": "channel",
+   "label": "Channel",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "platform",
+     "label": "Platform"
+    },
+    {
+     "value": "portal",
+     "label": "Portal"
+    },
+    {
+     "value": "mobile",
+     "label": "Mobile"
+    },
+    {
+     "value": "oam",
+     "label": "Outlook actionable message"
+    },
+    {
+     "value": "workspace",
+     "label": "Workspace"
+    },
+    {
+     "value": "va",
+     "label": "Virtual agent"
+    }
+   ],
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Where it was answered, for example portal, mobile or virtual agent."
+  },
+  {
+   "name": "continue_from_question",
+   "label": "Continue from question",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical bookmark for a half-finished survey."
+  },
+  {
+   "name": "due_date",
+   "label": "Due date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Deadline for answering."
+  },
+  {
+   "name": "expiration_date",
+   "label": "Expiration date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Date after which the person may be surveyed again."
+  },
+  {
+   "name": "metric_type",
+   "label": "Metric type",
+   "type": "reference",
+   "reference": "asmt_metric_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Survey or assessment definition."
+  },
+  {
+   "name": "notification_flow_context_id",
+   "label": "Notification flow context Id",
+   "type": "reference",
+   "reference": "sys_flow_context",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical link to the notification flow run."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Readable ID of the instance."
+  },
+  {
+   "name": "original_risk_rating",
+   "label": "Original risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Risk rating before a later change (inferred)."
+  },
+  {
+   "name": "partition",
+   "label": "Partition",
+   "type": "reference",
+   "reference": "sn_spm_ewd_partition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "SPM Enterprise-Wide Deployment",
+   "description": "Technical partition for access separation."
+  },
+  {
+   "name": "percent_answered",
+   "label": "Percent answered",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Share of questions answered."
+  },
+  {
+   "name": "portal_progress",
+   "label": "Portal progress",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Progress as shown in the portal."
+  },
+  {
+   "name": "preview",
+   "label": "Preview",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "True for test previews. Exclude them from reports."
+  },
+  {
+   "name": "related_id_1",
+   "label": "Related record 1",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Sys_id of an extra linked record; table in related_table_1."
+  },
+  {
+   "name": "related_id_2",
+   "label": "Related record 2",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Sys_id of an extra linked record; table in related_table_2."
+  },
+  {
+   "name": "related_id_3",
+   "label": "Related record 3",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Sys_id of an extra linked record; table in related_table_3."
+  },
+  {
+   "name": "related_id_4",
+   "label": "Related record 4",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Sys_id of an extra linked record; table in related_table_4."
+  },
+  {
+   "name": "related_table_1",
+   "label": "Related table 1",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table name for related_id_1."
+  },
+  {
+   "name": "related_table_2",
+   "label": "Related table 2",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table name for related_id_2."
+  },
+  {
+   "name": "related_table_3",
+   "label": "Related table 3",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table name for related_id_3."
+  },
+  {
+   "name": "related_table_4",
+   "label": "Related table 4",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table name for related_id_4."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Current risk rating, in GRC assessments."
+  },
+  {
+   "name": "signature",
+   "label": "Signature",
+   "type": "reference",
+   "reference": "asmt_signature",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Declaration to be signed."
+  },
+  {
+   "name": "signature_result",
+   "label": "Signature result",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "What was entered as signature."
+  },
+  {
+   "name": "sn_ex_sp_pro_feedback_record_id",
+   "label": "Feedback record",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Employee Center Pro",
+   "description": "Sys_id of the record that received portal feedback."
+  },
+  {
+   "name": "sn_ex_sp_pro_feedback_table",
+   "label": "Feedback table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Employee Center Pro",
+   "description": "Table name of the record that received portal feedback."
+  },
+  {
+   "name": "sn_ex_sp_pro_portal",
+   "label": "Portal",
+   "type": "reference",
+   "reference": "sp_portal",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Employee Center Pro",
+   "description": "Portal where the feedback was given."
+  },
+  {
+   "name": "sn_ex_sp_pro_portal_page",
+   "label": "Portal page",
+   "type": "reference",
+   "reference": "sp_page",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Employee Center Pro",
+   "description": "Portal page where the feedback was given."
+  },
+  {
+   "name": "sn_ex_sp_pro_portal_page_params",
+   "label": "Portal page params",
+   "type": "simple_name_values",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Employee Center Pro",
+   "description": "Technical page parameters of the feedback."
+  },
+  {
+   "name": "sn_grc_group_type",
+   "label": "Response type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "consolidated",
+     "label": "Same response"
+    },
+    {
+     "value": "grouped",
+     "label": "Different responses"
+    }
+   ],
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Whether grouped GRC assessments share one answer or have separate ones."
+  },
+  {
+   "name": "sn_grc_item",
+   "label": "Control/Risk/Requirement",
+   "type": "reference",
+   "reference": "sn_grc_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Control, risk or requirement being assessed."
+  },
+  {
+   "name": "sn_grc_parent",
+   "label": "Grouped assessment",
+   "type": "reference",
+   "reference": "asmt_assessment_instance",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Group instance that contains this one."
+  },
+  {
+   "name": "sn_grc_profile",
+   "label": "Entity",
+   "type": "reference",
+   "reference": "sn_grc_profile",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "GRC entity being assessed."
+  },
+  {
+   "name": "sn_grc_status",
+   "label": "Processing status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "no_action",
+     "label": "No action in progress"
+    },
+    {
+     "value": "group_completion",
+     "label": "Group completion in progress"
+    }
+   ],
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Technical processing status of the group."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_additional_assignees",
+   "label": "Additional Assignees",
+   "type": "glide_list",
+   "reference": "vm_vdr_contact",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Further third-party contacts who may answer."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_assessment",
+   "label": "Assessment number",
+   "type": "reference",
+   "reference": "sn_vdr_risk_asmt_assessment",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Third-party risk assessment this questionnaire belongs to."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_assessment_name",
+   "label": "Assessment name",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Name of that third-party risk assessment."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_comments",
+   "label": "Internal Comment",
+   "type": "simple_name_values",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Internal remarks, as name and value pairs."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_ext_comments",
+   "label": "External Comment",
+   "type": "simple_name_values",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Remarks shared with the third party, as name and value pairs."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_is_calculating",
+   "label": "Is calculating percentage",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Technical flag while the percentage is being computed."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_mandatory_unanswered",
+   "label": "Unanswered mandatory questions",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Number of required questions still open. The default is -1, not 0."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_quantitative_score",
+   "label": "Risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Risk score of the questionnaire."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_reviewer_signature",
+   "label": "Reviewer signature",
+   "type": "reference",
+   "reference": "sn_grc_esignature",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Signature given by the reviewer."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_reviewer_signature_required",
+   "label": "Reviewer signature required",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Whether the reviewer must sign."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_starred",
+   "label": "Follow Up",
+   "type": "simple_name_values",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Questions marked for follow-up, as name and value pairs."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_tiering_score",
+   "label": "Internal risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Internal risk score of the third party."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_toggle_risk_rating",
+   "label": "Toggle risk rating",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Technical switch for the risk rating."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_vendor_signature",
+   "label": "Third-party signature",
+   "type": "reference",
+   "reference": "sn_grc_esignature",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Signature given by the third party."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_vendor_signature_required",
+   "label": "Third-party signature required",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Whether the third party must sign."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "ready",
+     "label": "Ready to take"
+    },
+    {
+     "value": "wip",
+     "label": "In progress"
+    },
+    {
+     "value": "complete",
+     "label": "Complete"
+    },
+    {
+     "value": "canceled",
+     "label": "Cancelled"
+    }
+   ],
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Progress. Only complete instances have final answers."
+  },
+  {
+   "name": "take_attestation",
+   "label": "Take attestation",
+   "type": "glide_action_list",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Technical action button. No report value."
+  },
+  {
+   "name": "taken_on",
+   "label": "Taken on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "When it was answered. Use it for trends in survey results."
+  },
+  {
+   "name": "task_id",
+   "label": "Task",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Task the survey is about, for example the incident or the change."
+  },
+  {
+   "name": "trigger_condition",
+   "label": "Trigger condition",
+   "type": "reference",
+   "reference": "asmt_condition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Rule that sent the survey."
+  },
+  {
+   "name": "trigger_id",
+   "label": "Trigger ID",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Sys_id of the record that triggered the survey."
+  },
+  {
+   "name": "trigger_table",
+   "label": "Trigger table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table name for trigger_id, for example incident."
+  },
+  {
+   "name": "user",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Person asked to answer."
+  },
+  {
+   "name": "vdr_tiering_assessment",
+   "label": "Internal assessment",
+   "type": "reference",
+   "reference": "sn_vdr_risk_asmt_vdr_tiering_assessment",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Internal tiering assessment for a third party."
+  },
+  {
+   "name": "view_response",
+   "label": "View responses",
+   "type": "glide_action_list",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "asmt_assessment_instance",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Technical action button. No report value."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/servicenow-platform/survey-result-database-view.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/c_SurveyResults.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/c_AssessmentResultsCalculation.html"
+ ],
+ "plugin": "Assessment"
+}

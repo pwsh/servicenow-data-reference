@@ -1,0 +1,246 @@
+{
+  "table": "comm_plan",
+  "label": "Communication Plan",
+  "extends": null,
+  "group": "task",
+  "description": "General plan for keeping people informed about a task. For incidents the rows are in the child table incident_alert.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-plan-definition.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/incident-comm-plan-new-state-model.html"
+  ],
+  "notes": [
+    "Not a task: no priority or SLA columns, and state holds text (open, closed, cancelled).",
+    "All 13 plans on the checked instance are incident plans. Query incident_alert to get the incident fields.",
+    "source points to the task. Incident plans also have source_incident.",
+    "Instance check: plugin: Not on a base instance; created by the Task Communications Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "task",
+      "via": "comm_plan.source -> task",
+      "why": "Task the plan is about."
+    },
+    {
+      "table": "comm_task",
+      "via": "comm_task.comm_plan -> comm_plan",
+      "why": "Messages to send."
+    },
+    {
+      "table": "incident_alert",
+      "via": "incident_alert.source_incident -> incident",
+      "why": "Child table for incidents."
+    }
+  ],
+  "columns": [
+    {
+      "name": "assigned_to",
+      "label": "Assigned to",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person responsible for the communication.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "assignment_group",
+      "label": "Assignment group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group responsible for the communication.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "closed_at",
+      "label": "Closed",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the plan was closed. Empty while it is open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "closed_by",
+      "label": "Closed by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who closed the plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "comm_plan_definition",
+      "label": "Communication plan definition",
+      "type": "reference",
+      "choice": false,
+      "reference": "comm_plan_definition",
+      "description": "Template the plan was made from. Empty for a plan made by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "comm_plan_type",
+      "label": "Type",
+      "type": "reference",
+      "choice": false,
+      "reference": "comm_plan_type_lookup",
+      "description": "Kind of communication, from a lookup table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "comments",
+      "label": "Comments",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Entries visible to others. Journal text is kept in sys_journal_field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Longer text about the plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Readable ID of the plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "opened_at",
+      "label": "Opened",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the plan was created.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "opened_by",
+      "label": "Opened by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who created the plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Sort position among plans.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Title of the plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task the plan is about, for example the major incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Open, canceled or closed. Text values, not task numbers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management",
+      "choices": [
+        {
+          "value": "open",
+          "label": "Open"
+        },
+        {
+          "value": "cancelled",
+          "label": "Canceled"
+        },
+        {
+          "value": "closed",
+          "label": "Closed"
+        }
+      ]
+    },
+    {
+      "name": "work_notes",
+      "label": "Work notes",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Internal entries. Journal text is kept in sys_journal_field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Task Communications Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Task Communications Management",
+  "display_field_confidence": "instance"
+}

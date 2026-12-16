@@ -1223,6 +1223,18 @@
       "sources": [],
       "max_length": 32,
       "plugin": "Human Resources: Lifecycle Events"
+    },
+    {
+      "name": "cmdb_ci_business_app",
+      "label": "Business Application",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "Business application the task is about. Several per task are kept in task_cmdb_ci_business_app.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
     }
   ]
 }

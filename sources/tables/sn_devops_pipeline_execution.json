@@ -1,0 +1,276 @@
+{
+  "table": "sn_devops_pipeline_execution",
+  "label": "Pipeline Execution",
+  "extends": null,
+  "group": "devops",
+  "description": "One run of a whole pipeline. It is the center of DevOps reporting: step runs, artifact versions and packages lead back to it.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-insights-standard.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+  ],
+  "notes": [
+    "There is no state or result column. Take the outcome from the step runs (sn_devops_step_execution.state) or the job runs (sn_devops_task_execution.result).",
+    "Commits of a run: start at sn_devops_step_execution.pipeline_execution, follow task_execution, then use sn_devops_m2m_commit_execution. Count distinct commits, because one commit can be in several runs.",
+    "A build run and the run that deploys its artifact are often different rows. Connect them through the artifact version and the package (package_ref).",
+    "Archive rules move old rows out of this table (9 months by default), so long-term trends can miss rows. The archive table has the prefix ar_.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_pipeline",
+      "via": "sn_devops_pipeline_execution.pipeline -> sn_devops_pipeline",
+      "why": "Pipeline, app and tool"
+    },
+    {
+      "table": "sn_devops_step_execution",
+      "via": "sn_devops_step_execution.pipeline_execution -> sn_devops_pipeline_execution",
+      "why": "Step runs and change requests"
+    },
+    {
+      "table": "sn_devops_artifact_version",
+      "via": "sn_devops_artifact_version.pipeline_execution -> sn_devops_pipeline_execution",
+      "why": "Versions built by the run"
+    },
+    {
+      "table": "sn_devops_package",
+      "via": "sn_devops_pipeline_execution.package_ref -> sn_devops_package",
+      "why": "Package that was handled"
+    }
+  ],
+  "columns": [
+    {
+      "name": "branch",
+      "label": "Branch",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_branch",
+      "description": "Code branch the run was started on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "build_number",
+      "label": "Build number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Build number given by the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 55,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "build_test_passing_percent",
+      "label": "Build Test Passing %",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Share of build tests that passed in this run, in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "committer_score",
+      "label": "Committer score",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Score of the people whose commits are in the run. A risk signal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "critical_vulnerabilities",
+      "label": "Critical vulnerabilities",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of critical security findings reported for the run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "current_step",
+      "label": "Current step",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Position of the step the run has reached. Compare with total_steps.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "How long the run took.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "end_time",
+      "label": "End time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the run ended. Empty while it is still running.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "execution_url",
+      "label": "Pipeline Execution URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the run in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "important_vulnerabilities",
+      "label": "Important vulnerabilities",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of security findings rated important. Critical ones have their own column.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "lead_time",
+      "label": "Lead time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time from the earliest commit until the code reached production.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the run record. Use it as the label.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "package_ref",
+      "label": "Package",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_package",
+      "description": "Package handled by the run. Often the link from a release run to its artifacts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "pipeline",
+      "label": "Pipeline",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_pipeline",
+      "description": "Pipeline that was run. Go through it to reach the app and the tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "pull_request",
+      "label": "Pull request",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_pull_request",
+      "description": "Pull request linked to the run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "sequence_number",
+      "label": "Sequence number",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Order of this run among others.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "start_time",
+      "label": "Start time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the run began. Use it to place runs in a month.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "testing_passed",
+      "label": "Testing passed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if testing passed. False is also the starting value, so it can mean not tested.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "total_steps",
+      "label": "Total steps",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of steps in the run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "inferred"
+}

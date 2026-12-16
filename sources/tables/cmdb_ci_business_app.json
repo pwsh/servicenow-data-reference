@@ -370,28 +370,33 @@
     {
       "name": "application_category",
       "label": "Application category",
-      "type": "string",
-      "reference": null,
+      "type": "reference",
+      "reference": "apm_application_category",
       "description": "Purpose or function category for rationalization.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
       "name_basis": "inferred",
-      "instance_status": "absent"
+      "max_length": 32,
+      "doc_confidence": "inferred",
+      "plugin": "Enterprise Architecture"
     },
     {
-      "name": "application_family",
+      "name": "apm_application_family",
       "label": "Application family",
-      "type": "string",
-      "reference": null,
+      "type": "reference",
+      "reference": "apm_application_family",
       "description": "Set of related applications.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
       "name_basis": "inferred",
-      "instance_status": "absent"
+      "former_name": "application_family",
+      "max_length": 32,
+      "doc_confidence": "inferred",
+      "plugin": "Enterprise Architecture"
     },
     {
       "name": "planned_disposition",
@@ -399,12 +404,33 @@
       "type": "string",
       "reference": null,
       "description": "Invest, sustain, migrate, retire style decision.",
-      "confidence": "inferred",
+      "confidence": "instance",
       "sources": [
         "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
       ],
       "name_basis": "inferred",
-      "instance_status": "absent"
+      "choice": true,
+      "max_length": 40,
+      "doc_confidence": "inferred",
+      "plugin": "Enterprise Architecture",
+      "choices": [
+        {
+          "value": "invest",
+          "label": "Invest"
+        },
+        {
+          "value": "sustain",
+          "label": "Sustain"
+        },
+        {
+          "value": "migrate",
+          "label": "Migrate"
+        },
+        {
+          "value": "retire",
+          "label": "Retire"
+        }
+      ]
     },
     {
       "name": "support_vendor",
@@ -440,7 +466,7 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "False if the application record is no longer in use.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -451,7 +477,7 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Months since the installed date, stored as text. Convert it before calculating.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -462,7 +488,7 @@
       "type": "reference",
       "choice": false,
       "reference": "sys_user",
-      "description": "",
+      "description": "Person who manages the application portfolio, not the owner of this single application.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -473,7 +499,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Period length used for the score trend of the application.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -514,7 +540,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Who uses the application, such as other businesses, consumers or departments.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -547,7 +573,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How important the application is for the business. The main column for ranking applications.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -572,7 +598,7 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True if the application meets the rules of the organization.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -583,7 +609,7 @@
       "type": "reference",
       "choice": false,
       "reference": "cmdb_software_product_model",
-      "description": "",
+      "description": "Software model this application corresponds to.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -594,7 +620,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How far the installed version is behind the newest one. Not about money.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -627,7 +653,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How sensitive the data in the application is, from public to highly sensitive.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -656,7 +682,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How important the application is in an emergency. Separate from business criticality.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -681,7 +707,7 @@
       "type": "reference",
       "choice": false,
       "reference": "sys_user",
-      "description": "",
+      "description": "Responsible owner on the IT side. The business side is in the inherited owned_by column (inferred).",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -692,7 +718,7 @@
       "type": "glide_date",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Day the last upgrade, fix or patch was installed.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -703,7 +729,7 @@
       "type": "glide_date",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Day the application should be assessed again.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -714,7 +740,7 @@
       "type": "integer",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Number of organization units that use the application (inferred from the label).",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -725,7 +751,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Operating system or cloud the application runs on.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -786,7 +812,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Support status of the product, as text.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -797,7 +823,7 @@
       "type": "reference",
       "choice": false,
       "reference": "alm_license",
-      "description": "",
+      "description": "License asset linked to the application.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -808,7 +834,7 @@
       "type": "url",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Web address of the application.",
       "confidence": "instance",
       "sources": [],
       "max_length": 1024
@@ -819,10 +845,126 @@
       "type": "journal_input",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Internal notes. This is an entry field, the history is in the journal table.",
       "confidence": "instance",
       "sources": [],
       "max_length": 4000
+    },
+    {
+      "name": "accessibility_level",
+      "label": "Accessibility level",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Accessibility rating of the application, from A to AAA.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture",
+      "choices": [
+        {
+          "value": "a",
+          "label": "A (lowest)"
+        },
+        {
+          "value": "aa",
+          "label": "AA (mid-range)"
+        },
+        {
+          "value": "aaa",
+          "label": "AAA (highest)"
+        }
+      ]
+    },
+    {
+      "name": "apm_application_profile",
+      "label": "Application scoring profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "apm_application_profile",
+      "description": "Scoring profile that decides which indicators and weights apply. Empty means no profile is set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "migration_strategy",
+      "label": "Migration Strategy",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the application will be moved. Only meaningful when the planned disposition is Migrate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture",
+      "choices": [
+        {
+          "value": "rehost",
+          "label": "Rehost"
+        },
+        {
+          "value": "replatform",
+          "label": "Replatform"
+        },
+        {
+          "value": "repurchase",
+          "label": "Repurchase"
+        },
+        {
+          "value": "refactor",
+          "label": "Refactor"
+        }
+      ]
+    },
+    {
+      "name": "planned_disposition_date",
+      "label": "Planned disposition date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Day the planned disposition should take effect.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "portfolio",
+      "label": "Portfolio",
+      "type": "reference",
+      "choice": false,
+      "reference": "pm_portfolio",
+      "description": "Portfolio the application belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "reasoning",
+      "label": "Reasoning",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why this planned disposition was chosen.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "target_business_app",
+      "label": "Target Business Application",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "Application this one moves to in a migration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
     }
   ]
 }

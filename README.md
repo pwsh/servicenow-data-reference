@@ -64,6 +64,20 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 | Field service work orders and their tasks | [tables/wm_order.md](tables/wm_order.md) | [plugins/field-service-management.md](plugins/field-service-management.md) |
 | HR cases, HR services, HR profiles and employee relations | [tables/sn_hr_core_case.md](tables/sn_hr_core_case.md) | [plugins/hr-service-delivery.md](plugins/hr-service-delivery.md) |
 | KPI trends: indicators, scores, breakdowns, targets | [tables/pa_indicators.md](tables/pa_indicators.md), [tables/pa_scores_l1.md](tables/pa_scores_l1.md) | [plugins/performance-analytics.md](plugins/performance-analytics.md) |
+| Who is on call: shifts, rosters, members, escalation | [tables/cmn_rota.md](tables/cmn_rota.md) | [plugins/on-call-scheduling.md](plugins/on-call-scheduling.md) |
+| Major incidents and their communication plans | [tables/incident_alert.md](tables/incident_alert.md) | [plugins/major-incident-management.md](plugins/major-incident-management.md) |
+| Outages of a CI or service | [tables/cmdb_ci_outage.md](tables/cmdb_ci_outage.md) | [tables/task_outage.md](tables/task_outage.md) |
+| Application scores, capabilities and end-of-life technology | [tables/cmdb_ci_business_app.md](tables/cmdb_ci_business_app.md) | [plugins/enterprise-architecture.md](plugins/enterprise-architecture.md) |
+| Projects, demands, resource plans and time cards | [tables/pm_project.md](tables/pm_project.md) | [plugins/project-and-financial-management.md](plugins/project-and-financial-management.md) |
+| Purchase orders and deliveries, up to the asset | [tables/proc_po_item.md](tables/proc_po_item.md) | [plugins/procurement.md](plugins/procurement.md) |
+| Contracts: end date, value, covered CIs | [tables/ast_contract.md](tables/ast_contract.md) | [plugins/contracts-core.md](plugins/contracts-core.md) |
+| Booked costs per cost center | [tables/fm_expense_line.md](tables/fm_expense_line.md) | [tables/cmn_cost_center.md](tables/cmn_cost_center.md) |
+| Licenses owned against software installed | [tables/cmdb_sam_sw_install.md](tables/cmdb_sam_sw_install.md) | [tables/alm_entitlement.md](tables/alm_entitlement.md) |
+| Pipelines, commits, artifacts and their change requests | [tables/sn_devops_pipeline_execution.md](tables/sn_devops_pipeline_execution.md) | [plugins/devops-change-velocity.md](plugins/devops-change-velocity.md) |
+| Certificates that expire | [tables/cmdb_ci_certificate.md](tables/cmdb_ci_certificate.md) | [plugins/certificate-inventory-and-management.md](plugins/certificate-inventory-and-management.md) |
+| Firewalls, policies and rule requests | [tables/cmdb_ci_firewall_device.md](tables/cmdb_ci_firewall_device.md) | [plugins/firewall-audits-and-reporting.md](plugins/firewall-audits-and-reporting.md) |
+| Survey and assessment scores | [tables/asmt_metric_result.md](tables/asmt_metric_result.md) | [tables/asmt_metric_type.md](tables/asmt_metric_type.md) |
+| Which discovery source reported a CI; tags; health findings | [tables/sys_object_source.md](tables/sys_object_source.md) | [tables/cmdb_key_value.md](tables/cmdb_key_value.md), [tables/cmdb_health_result.md](tables/cmdb_health_result.md) |
 | What the CSDM life-cycle switch changes | [plugins/csdm-activation.md](plugins/csdm-activation.md) | [concepts/cmdb-identification-and-lifecycle.md](concepts/cmdb-identification-and-lifecycle.md) |
 | State, priority, number prefixes of task tables | [concepts/task-model.md](concepts/task-model.md) | `tables/incident.md`, `tables/change_request.md` |
 | Which columns exist and whether to trust them | `schema/<table>.json` (`confidence`) | [concepts/dictionary-and-metadata-tables.md](concepts/dictionary-and-metadata-tables.md) |

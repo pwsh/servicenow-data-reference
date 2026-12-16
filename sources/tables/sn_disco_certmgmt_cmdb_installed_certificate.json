@@ -1,0 +1,126 @@
+{
+  "table": "sn_disco_certmgmt_cmdb_installed_certificate",
+  "label": "Installed Certificate",
+  "extends": "cmdb",
+  "group": "cmdb-app",
+  "description": "One place where a certificate was found, such as a port on a server. Use it to find which servers or load balancers are hit when a certificate expires.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/run-cert-discovery.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "Expiry date and names are on the certificate. Join certificate to cmdb_ci_certificate and filter on valid_to there.",
+    "server points to cmdb_ci_server. Load balancers (cmdb_ci_lb) are a child of that class, so they fit in the same column. Use sys_class_name of the server to tell them apart.",
+    "The table extends cmdb, not cmdb_ci. It does not appear in queries on cmdb_ci.",
+    "For the responsible group take support_group of the server. The certificate has its own assignment_group.",
+    "server can be empty for URL scans or certificates read from an authority (inferred). Use source in that case.",
+    "Instance check: plugin: Not on a base instance; created by the Certificate Inventory and Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_certificate",
+      "via": "sn_disco_certmgmt_cmdb_installed_certificate.certificate -> cmdb_ci_certificate",
+      "why": "Expiry date and names"
+    },
+    {
+      "table": "cmdb_ci_server",
+      "via": "sn_disco_certmgmt_cmdb_installed_certificate.server -> cmdb_ci_server",
+      "why": "Server or load balancer"
+    }
+  ],
+  "columns": [
+    {
+      "name": "certificate",
+      "label": "Unique Certificate",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_certificate",
+      "description": "Unique certificate found at this place. Holds the expiry date and the names.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "discovery_method",
+      "label": "Discovery method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the certificate was found: on the host, from a remote scan, by URL or from the authority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "Local",
+          "label": "Local"
+        },
+        {
+          "value": "Remote",
+          "label": "Remote"
+        },
+        {
+          "value": "URL",
+          "label": "URL"
+        },
+        {
+          "value": "trust",
+          "label": "CA Trust"
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "label": "Path",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Where the certificate was found, such as a file path.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "port",
+      "label": "Port",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Network port on which the certificate was presented.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "server",
+      "label": "Server",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_server",
+      "description": "Server that holds the certificate. Load balancers are a server class and fit here too.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "IP address or URL that was scanned. Useful when server is empty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Certificate Inventory and Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Certificate Inventory and Management"
+}

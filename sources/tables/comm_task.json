@@ -1,0 +1,131 @@
+{
+  "table": "comm_task",
+  "label": "Communication Task",
+  "extends": "task",
+  "group": "task",
+  "description": "One piece of communication in a plan, such as the hourly update to managers. It is a task.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-task-definition.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/incident-comm-plan-new-state-model.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-channel-definition.html"
+  ],
+  "notes": [
+    "state values: -5 Pending, 1 Open, 2 In Progress, 3 Complete, 7 Skipped.",
+    "Being a task, rows also appear in queries on task. Exclude comm_task and incident_alert_task from workload counts.",
+    "The recipients are rows of the contact table, the email text is in comm_channel_email.",
+    "If the plan closes first, a task may end as Skipped when nothing was sent, or Complete when at least one message went out. Both depend on a property that is off by default.",
+    "Instance check: plugin: Not on a base instance; created by the Task Communications Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "comm_plan",
+      "via": "comm_task.comm_plan -> comm_plan",
+      "why": "Plan that owns the task."
+    },
+    {
+      "table": "incident_alert_task",
+      "via": "incident_alert_task.incident_alert -> incident_alert",
+      "why": "Child table for incidents."
+    }
+  ],
+  "columns": [
+    {
+      "name": "comm_count",
+      "label": "Communication count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many times a message was sent for this task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "comm_plan",
+      "label": "Communication plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "comm_plan",
+      "description": "Plan the task belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "comm_task_definition",
+      "label": "Communication task definition",
+      "type": "reference",
+      "choice": false,
+      "reference": "comm_task_definition",
+      "description": "Template the task was made from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "comm_task_type",
+      "label": "Type",
+      "type": "reference",
+      "choice": false,
+      "reference": "comm_task_type_lookup",
+      "description": "Kind of communication, from a lookup table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "communication_frequency",
+      "label": "Communication frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the message is sent once or repeatedly.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management",
+      "choices": [
+        {
+          "value": "one_time",
+          "label": "One time"
+        },
+        {
+          "value": "recurring",
+          "label": "Recurring"
+        }
+      ]
+    },
+    {
+      "name": "due_in",
+      "label": "Due in",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time allowed to act. Empty hides the next due information.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management"
+    },
+    {
+      "name": "last_communication",
+      "label": "Last communication sent",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the latest message was sent. Empty if none was sent yet.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Task Communications Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Task Communications Management",
+  "display_field_confidence": "instance"
+}

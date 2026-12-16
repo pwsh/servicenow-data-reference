@@ -1,0 +1,328 @@
+{
+  "table": "incident_alert",
+  "label": "Incident Communication Plan",
+  "extends": "comm_plan",
+  "group": "task",
+  "description": "Communication plan of an incident, with facts about the disruption and its resolution. The label is Incident Communication Plan; the old name was incident alert.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/explore-inci-comm-mngmt.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/incident-comm-plan-new-state-model.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/c_IncidentAlertContact.html"
+  ],
+  "notes": [
+    "Join to the incident with source_incident. The inherited source should point to the same task; compare both if one is empty (not checked).",
+    "One incident can have several plans, for example business and technical. Count distinct source_incident for incidents.",
+    "A closed incident can still have an open plan. Closing them together is a property that is off by default.",
+    "Contacts are in the contact table: document holds the plan's sys_id and table its table name, user or group the recipient (inferred from the columns).",
+    "bs_impact, severity, resolution_code and type have default values, so a filled column is no proof that somebody judged it.",
+    "Durations are stored as a date-time counted from 1970-01-01 00:00:00. Convert to seconds before you average or compare.",
+    "Instance check: plugin: Not on a base instance; created by the Incident Communications Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "incident",
+      "via": "incident_alert.source_incident -> incident",
+      "why": "The incident."
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "incident_alert.source_ci -> cmdb_ci",
+      "why": "CI where it started."
+    },
+    {
+      "table": "incident_alert_task",
+      "via": "incident_alert_task.incident_alert -> incident_alert",
+      "why": "Messages of the plan."
+    }
+  ],
+  "columns": [
+    {
+      "name": "actual_disruption_time",
+      "label": "Actual disruption time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "How long the disruption really took.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "affected_users",
+      "label": "Affected users",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Size band of the affected audience, not a number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management",
+      "choices": [
+        {
+          "value": "0_25",
+          "label": "0-25"
+        },
+        {
+          "value": "25_100",
+          "label": "25-100"
+        },
+        {
+          "value": "100_250",
+          "label": "100-250"
+        },
+        {
+          "value": "250",
+          "label": "250+"
+        }
+      ]
+    },
+    {
+      "name": "background",
+      "label": "Background",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Background text about the event.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "bs_impact",
+      "label": "Business/Service impact",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Yes or no: is the business or a service affected. Text, not a boolean.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "estd_disruption_time",
+      "label": "Estimated disruption time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "How long the disruption was expected to take.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "event_type",
+      "label": "Event type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Nature of the event: outage, degradation, capacity, delay or fail-over.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management",
+      "choices": [
+        {
+          "value": "outage",
+          "label": "Outage"
+        },
+        {
+          "value": "degradation",
+          "label": "Degradation"
+        },
+        {
+          "value": "capacity",
+          "label": "Capacity"
+        },
+        {
+          "value": "sla_delay",
+          "label": "SLA/Delay"
+        },
+        {
+          "value": "fail_over",
+          "label": "Fail-Over"
+        }
+      ]
+    },
+    {
+      "name": "lessons_learned",
+      "label": "Lessons learned",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What was learned from the event.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "resolution_code",
+      "label": "Resolution code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Outcome of the plan. Set to complete by default, so check the state too.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management",
+      "choices": [
+        {
+          "value": "complete",
+          "label": "Complete"
+        },
+        {
+          "value": "complete_with_actions",
+          "label": "Complete with actions"
+        },
+        {
+          "value": "not_complete",
+          "label": "Not Complete"
+        }
+      ]
+    },
+    {
+      "name": "resolution_notes",
+      "label": "Resolution notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text about how it was resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "resolved_at",
+      "label": "Resolved",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the plan was marked resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "resolved_by",
+      "label": "Resolved by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who marked it resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "severity",
+      "label": "Severity",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Severity in words. Separate from incident.severity and priority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management",
+      "choices": [
+        {
+          "value": "major",
+          "label": "Major"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "name": "source_ci",
+      "label": "Source CI",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "CI that the event started from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "source_incident",
+      "label": "Source incident",
+      "type": "reference",
+      "choice": false,
+      "reference": "incident",
+      "description": "Incident this plan communicates about. Main join to incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "summary",
+      "label": "Summary",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short account of the event.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Audience: business or technical.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management",
+      "choices": [
+        {
+          "value": "business",
+          "label": "Business Communication"
+        },
+        {
+          "value": "technical",
+          "label": "Technical Communication"
+        }
+      ]
+    }
+  ],
+  "source": "instance",
+  "plugin": "Incident Communications Management",
+  "display_field_confidence": "instance"
+}

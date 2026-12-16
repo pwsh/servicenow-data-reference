@@ -1,0 +1,22 @@
+{
+ "build": {
+  "glide.war": "glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip"
+ },
+ "choices": 3655,
+ "dictionary_entries": 13686,
+ "exported_at": "2026-12-16T22:08:42+00:00",
+ "labels": 13820,
+ "languages": [
+  "en",
+  "de"
+ ],
+ "note": "Instance URL and user intentionally not recorded.",
+ "prefixes": [
+  "sys_on_call_",
+  "trigger_rule",
+  "sn_lco_"
+ ],
+ "relationship_types": 53,
+ "subclasses": false,
+ "tables": 253
+}

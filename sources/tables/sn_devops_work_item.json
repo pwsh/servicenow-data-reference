@@ -1,0 +1,329 @@
+{
+  "table": "sn_devops_work_item",
+  "label": "Work Item",
+  "extends": "sn_devops_base_planning_item",
+  "group": "devops",
+  "description": "A story, bug, task or similar item from a planning tool. Use it to explain why code was changed.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/associating-multiple-work-items-to-a-commit-in-devops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-overview.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+  ],
+  "notes": [
+    "This is not a child of task, so reports on task do not include it.",
+    "state and type are translated to common values. native_state and native_type keep the words of the tool.",
+    "To find the code, use sn_devops_commit.work_item or sn_devops_m2m_commit_work_item. The link usually depends on the item key being in the commit message.",
+    "assignee and owner are sys_user. assignees are participants, which carry their own link to sys_user.",
+    "Archive rules move old rows out of this table (9 months by default), so long-term trends can miss rows. The archive table has the prefix ar_.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_plan",
+      "via": "sn_devops_work_item.plan -> sn_devops_plan",
+      "why": "Plan and app"
+    },
+    {
+      "table": "sn_devops_commit",
+      "via": "sn_devops_commit.work_item -> sn_devops_work_item",
+      "why": "Commits"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_devops_work_item.assignee / owner -> sys_user",
+      "why": "People"
+    },
+    {
+      "table": "sn_devops_base_planning_item",
+      "via": "extends sn_devops_base_planning_item",
+      "why": "Title, key, dates, tool"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the work item is open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "assignee",
+      "label": "Assignee",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person working on the item, as a platform user. Can be empty if no user matches.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "assignees",
+      "label": "Assignees",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_devops_participant",
+      "description": "All people on the item, as participant records from the tool. A list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Full text of the item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "native_state",
+      "label": "Native State",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "State exactly as named in the planning tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 128,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "native_type",
+      "label": "Native Type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Type exactly as named in the planning tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 128,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the work item record here, not the key used in the planning tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "owner",
+      "label": "Owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who owns the item, as a platform user.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_work_item",
+      "description": "Work item above this one, for example the epic of a story.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "plan",
+      "label": "Plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_plan",
+      "description": "Plan the item belongs to. Leads to the app.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "record_type",
+      "label": "Record type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical type marker of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "State translated to common values. Use it to compare items from different tools.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "created",
+          "label": "Created"
+        },
+        {
+          "value": "planned",
+          "label": "Planned"
+        },
+        {
+          "value": "wip",
+          "label": "Work in Progress"
+        },
+        {
+          "value": "complete",
+          "label": "Complete"
+        },
+        {
+          "value": "cancelled",
+          "label": "Cancelled"
+        },
+        {
+          "value": "deleted",
+          "label": "Deleted"
+        },
+        {
+          "value": "proposed",
+          "label": "Proposed"
+        },
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "design",
+          "label": "Design"
+        },
+        {
+          "value": "closed",
+          "label": "Closed"
+        },
+        {
+          "value": "resolved",
+          "label": "Resolved"
+        },
+        {
+          "value": "ready",
+          "label": "Ready"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        },
+        {
+          "value": "opened",
+          "label": "Opened"
+        },
+        {
+          "value": "transferred",
+          "label": "Transferred"
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of item translated to common values, such as story or bug.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "bug",
+          "label": "Bug"
+        },
+        {
+          "value": "change_request",
+          "label": "Change Request"
+        },
+        {
+          "value": "epic",
+          "label": "Epic"
+        },
+        {
+          "value": "feature",
+          "label": "Feature"
+        },
+        {
+          "value": "issue",
+          "label": "Issue"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        },
+        {
+          "value": "requirement",
+          "label": "Requirement"
+        },
+        {
+          "value": "review",
+          "label": "Review"
+        },
+        {
+          "value": "risk",
+          "label": "Risk"
+        },
+        {
+          "value": "story",
+          "label": "Story"
+        },
+        {
+          "value": "task",
+          "label": "Task"
+        },
+        {
+          "value": "test_case",
+          "label": "Test Case"
+        }
+      ]
+    },
+    {
+      "name": "unique_key",
+      "label": "Unique Key",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical key that prevents duplicate items (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 600,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "instance"
+}

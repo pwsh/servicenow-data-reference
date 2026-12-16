@@ -186,6 +186,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `pa_indicators` | `managing_indicator` | `pa_indicators` |
 | `pa_scores_l1` | `indicator` | `pa_indicators` |
 | `pa_targets` | `indicator` | `pa_indicators` |
+| `treemap_metric` | `source_pa_indicator` | `pa_indicators` |
 | `pa_indicators_definition` | `sys_overrides` | `pa_indicators_definition` |
 
 ## Related tables and join paths

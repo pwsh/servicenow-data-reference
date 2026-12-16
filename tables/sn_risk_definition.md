@@ -90,7 +90,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `residual_impact` | `sn_risk_criteria` | `residual_impact.?` |
 | `residual_likelihood` | `sn_risk_criteria` | `residual_likelihood.?` |
 | `source_risk_statement` | `sn_risk_definition` | `source_risk_statement.name` |
-| `attestation` | `asmt_metric_type` | `attestation.?` |
+| `attestation` | `asmt_metric_type` | `attestation.name` |
 | `category` | `sn_grc_choice` | `category.?` |
 | `classification` | `sn_grc_choice` | `classification.?` |
 | `content_provider` | `sn_grc_provider` | `content_provider.?` |

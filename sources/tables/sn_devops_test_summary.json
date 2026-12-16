@@ -1,0 +1,205 @@
+{
+  "table": "sn_devops_test_summary",
+  "label": "Test Summary",
+  "extends": null,
+  "group": "devops",
+  "description": "Totals of one test run: how many tests passed, failed or were skipped. Use it for quality reports.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/retrieve-change-request-data-using-devopschangerelationshiphelper-script.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+  ],
+  "notes": [
+    "There is no column for the pipeline run. The link is in sn_devops_test_summary_relations (reference_table and related_record), which has no rows on the checked instance.",
+    "sn_devops_build_test_summary is a separate table for build tests and does have a task_execution column. Each of the two has 117 rows on the checked instance, so check for overlap before you add them together.",
+    "For an overall pass rate divide the sum of passed_tests by the sum of total_tests.",
+    "Archive rules move old rows out of this table (9 months by default), so long-term trends can miss rows. The archive table has the prefix ar_.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_tool",
+      "via": "sn_devops_test_summary.tool -> sn_devops_tool",
+      "why": "Tool that reported it"
+    },
+    {
+      "table": "sn_devops_task_execution",
+      "via": "sn_devops_build_test_summary.task_execution -> sn_devops_task_execution",
+      "why": "Job run, only for build tests"
+    }
+  ],
+  "columns": [
+    {
+      "name": "blocked_tests",
+      "label": "Blocked tests",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of tests that could not be run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Length of the test run in seconds.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "failed_tests",
+      "label": "Failed tests",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of tests that failed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "finish_time",
+      "label": "Finish time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the test run ended.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the test run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 150,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "passed_tests",
+      "label": "Passed tests",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of tests that passed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "passing_percent",
+      "label": "Passing %",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Share of tests that passed, in percent. Weight it by total_tests before averaging.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "project",
+      "label": "Project",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_project",
+      "description": "Project in the tool that the tests belong to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "skipped_tests",
+      "label": "Skipped tests",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of tests left out.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "start_time",
+      "label": "Start time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the test run began.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "test_type",
+      "label": "Test type",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_test_type",
+      "description": "Kind of test, such as unit or functional.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "tool",
+      "label": "Tool",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_tool",
+      "description": "Tool that reported the tests.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "total_tests",
+      "label": "Total tests",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of tests in the run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "url",
+      "label": "Test URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the test results in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "inferred"
+}

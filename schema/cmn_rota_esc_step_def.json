@@ -1,0 +1,302 @@
+{
+ "table": "cmn_rota_esc_step_def",
+ "label": "Shift Escalation Step Definition",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "oncall",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "cmn_notif_devices",
+   "label": "Devices",
+   "type": "glide_list",
+   "reference": "cmn_notif_device",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Notification devices contacted in this step."
+  },
+  {
+   "name": "cmn_rota_roster_rtm",
+   "label": "Roster",
+   "type": "reference",
+   "reference": "cmn_rota_roster",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Single roster linked to the step. Compare with the list in cmn_rota_rosters."
+  },
+  {
+   "name": "cmn_rota_rosters",
+   "label": "Rosters",
+   "type": "glide_list",
+   "reference": "cmn_rota_roster",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Rosters contacted in this step, as a list."
+  },
+  {
+   "name": "escalation_level",
+   "label": "Escalation level",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Step number; level 1 is tried first."
+  },
+  {
+   "name": "escalation_set",
+   "label": "Escalation set",
+   "type": "reference",
+   "reference": "cmn_rota_escalation_set",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Escalation set the step belongs to."
+  },
+  {
+   "name": "forced_communication_channel",
+   "label": "Forced communication channel",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "email",
+     "label": "Email"
+    }
+   ],
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Channel that must be used in this step."
+  },
+  {
+   "name": "group_manager",
+   "label": "Group manager",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "True when the group's manager is contacted."
+  },
+  {
+   "name": "group_manager_field",
+   "label": "Group manager field",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Field from which the manager is read."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Name of the step."
+  },
+  {
+   "name": "reminders",
+   "label": "Number of reminders",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "How many reminders are sent in this step."
+  },
+  {
+   "name": "roster_escalation",
+   "label": "Roster escalation",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "current_member",
+     "label": "Current member"
+    },
+    {
+     "value": "all_members",
+     "label": "All members"
+    }
+   ],
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Whether only the member on duty or all roster members are contacted."
+  },
+  {
+   "name": "roster_position",
+   "label": "Roster position",
+   "type": "string",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Positions of the contacted rosters within the shift, as a comma list."
+  },
+  {
+   "name": "rotate_through_member",
+   "label": "Rotate through member",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "True when the step goes through the roster's members one after another."
+  },
+  {
+   "name": "sys_user_groups",
+   "label": "Groups",
+   "type": "glide_list",
+   "reference": "sys_user_group",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Extra groups contacted in this step."
+  },
+  {
+   "name": "sys_users",
+   "label": "Users",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Extra people contacted in this step."
+  },
+  {
+   "name": "time_between_reminders",
+   "label": "Time between reminders",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Pause between reminders in this step."
+  },
+  {
+   "name": "time_to_next_step",
+   "label": "Time to next step",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_esc_step_def",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Wait before the next step starts."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/c_OnCallScheduling.html"
+ ],
+ "plugin": "On-Call Scheduling"
+}

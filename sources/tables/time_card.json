@@ -1,0 +1,445 @@
+{
+  "table": "time_card",
+  "label": "Time Card",
+  "extends": null,
+  "group": "portfolio",
+  "description": "Hours one person booked on one task or category in one week. Use it for effort per person, team, ticket or project.",
+  "display_field": "week_starts_on",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-business-management/time-card-management/c_TimeCards.html",
+    "https://www.servicenow.com/docs/r/it-business-management/time-card-management/c_ManageCosts.html"
+  ],
+  "notes": [
+    "On the checked instance the table has no parent table, but it has its own user, task, state, week and hours. It has no number column, and nothing read shows that it should have one. No basic column is clearly missing, so the gap seen on pm_project and dmn_demand does not show here. The same app delivers all four tables on that instance, so still compare the columns with sys_db_object and sys_dictionary on your own instance.",
+    "One row covers a week. For a month or a day use time_card_daily, which the docs say is filled when a card is approved, or split the seven day columns.",
+    "Count states Approved and Processed for booked effort. A recalled card is being corrected.",
+    "total is already the sum of the days. Do not add it to them.",
+    "Join user to sys_user for department and cost center. The person may have moved since then.",
+    "Cost is not stored here. Approved project time creates expense lines when cost management is on.",
+    "The checked instance has no rows.",
+    "Instance check: plugin: Not on a base instance; created by the SPM Enterprise-Wide Deployment plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user",
+      "via": "time_card.user -> sys_user",
+      "why": "Person"
+    },
+    {
+      "table": "task",
+      "via": "time_card.task -> task",
+      "why": "Ticket or project task"
+    },
+    {
+      "table": "resource_plan",
+      "via": "time_card.resource_plan -> resource_plan",
+      "why": "Plan it counts against"
+    },
+    {
+      "table": "time_sheet",
+      "via": "time_card.time_sheet -> time_sheet",
+      "why": "Sheet that holds the card"
+    }
+  ],
+  "columns": [
+    {
+      "name": "approved_by",
+      "label": "Approved by",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who approved the card. List of sys_ids.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "approved_on",
+      "label": "Approved On",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time the card was approved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "approver_list",
+      "label": "Approver list",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who may approve the card. List of sys_ids.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of time, such as task work, meeting or time off. Filter out absence for workload reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Project Portfolio Suite",
+      "choices": [
+        {
+          "value": "project_work",
+          "label": "Project/Project Task"
+        },
+        {
+          "value": "task_work",
+          "label": "Task work"
+        },
+        {
+          "value": "admin",
+          "label": "Admin"
+        },
+        {
+          "value": "meeting",
+          "label": "Meeting"
+        },
+        {
+          "value": "ktlo",
+          "label": "KTLO"
+        },
+        {
+          "value": "ooo",
+          "label": "Out of office"
+        },
+        {
+          "value": "training",
+          "label": "Training"
+        },
+        {
+          "value": "external_labor",
+          "label": "External labor"
+        },
+        {
+          "value": "time_off",
+          "label": "Time off"
+        },
+        {
+          "value": "appointment",
+          "label": "Appointment"
+        },
+        {
+          "value": "call",
+          "label": "Phone call"
+        }
+      ]
+    },
+    {
+      "name": "comments",
+      "label": "Comments",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free text about the time booked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "friday",
+      "label": "Friday",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Hours booked for Friday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "labor_task",
+      "label": "Task",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text about the work done. The link to the ticket is in task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "monday",
+      "label": "Monday",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Hours booked for Monday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "journal",
+      "choice": false,
+      "reference": null,
+      "description": "Journal notes on the card.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "partition",
+      "label": "Partition",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_spm_ewd_partition",
+      "description": "Data partition that decides who may see the row. Set by the system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "SPM Enterprise-Wide Deployment"
+    },
+    {
+      "name": "project_time_category",
+      "label": "Project time category",
+      "type": "reference",
+      "choice": false,
+      "reference": "project_time_category",
+      "description": "Finer category for project time.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Project Portfolio Suite"
+    },
+    {
+      "name": "rate_type",
+      "label": "Rate type",
+      "type": "reference",
+      "choice": false,
+      "reference": "rate_type",
+      "description": "Kind of rate used to cost the hours.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "remaining_effort",
+      "label": "Remaining effort",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Work still left on the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "resource_assignment",
+      "label": "Resource assignment",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_plng_att_core_resource_assignment",
+      "description": "Resource assignment whose actual hours this card feeds. Used by the newer planning.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "resource_plan",
+      "label": "Resource plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "resource_plan",
+      "description": "Resource plan whose actual hours this card feeds.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Resource Management"
+    },
+    {
+      "name": "saturday",
+      "label": "Saturday",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Hours booked for Saturday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Approval status. Processed means approved and already turned into an expense line.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management",
+      "choices": [
+        {
+          "value": "Pending",
+          "label": "Pending"
+        },
+        {
+          "value": "Submitted",
+          "label": "Submitted"
+        },
+        {
+          "value": "Approved",
+          "label": "Approved"
+        },
+        {
+          "value": "Rejected",
+          "label": "Rejected"
+        },
+        {
+          "value": "Processed",
+          "label": "Processed"
+        },
+        {
+          "value": "Recalled",
+          "label": "Recalled"
+        }
+      ]
+    },
+    {
+      "name": "sunday",
+      "label": "Sunday",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Hours booked for Sunday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Ticket or project task the time was spent on. Empty for time such as meetings (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Project Portfolio Suite"
+    },
+    {
+      "name": "thursday",
+      "label": "Thursday",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Hours booked for Thursday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "time_sheet",
+      "label": "Time sheet",
+      "type": "reference",
+      "choice": false,
+      "reference": "time_sheet",
+      "description": "Time sheet that holds the card.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "top_task",
+      "label": "Top task",
+      "type": "reference",
+      "choice": false,
+      "reference": "planned_task",
+      "description": "Project at the top of the task tree.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Project Portfolio Suite"
+    },
+    {
+      "name": "total",
+      "label": "Total",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Hours of the week, the sum of the seven day columns.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "tuesday",
+      "label": "Tuesday",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Hours booked for Tuesday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person whose time it is. Join here for department and cost center.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "wednesday",
+      "label": "Wednesday",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Hours booked for Wednesday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "week_starts_on",
+      "label": "Week starts on",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "First day of the week the card is for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "SPM Enterprise-Wide Deployment",
+  "display_field_confidence": "instance"
+}

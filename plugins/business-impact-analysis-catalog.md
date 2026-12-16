@@ -125,7 +125,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | `sn_grc_workspace_file_access_permission` | File access permission | [`sys_metadata`](../tables/sys_metadata.md) | 8 | `cloud_file_config`→`sn_grc_workspace_cloud_file_configuration` |  |
 | `sn_grc_workspace_filter_template` | State Template | [`sys_metadata`](../tables/sys_metadata.md) | 5 | `filter_type`→`sn_grc_workspace_filter_type` |  |
 | `sn_grc_workspace_filter_type` | Filter Types | [`sys_metadata`](../tables/sys_metadata.md) | 4 |  |  |
-| `sn_grc_workspace_m2m_data_element_category_information_object` | Information object category to Information object |  | 7 | `information_object`→`cmdb_ci_information_object`, `information_object_category`→`sn_grc_workspace_data_element_category` |  |
+| `sn_grc_workspace_m2m_data_element_category_information_object` | Information object category to Information object |  | 7 | `information_object`→[`cmdb_ci_information_object`](../tables/cmdb_ci_information_object.md), `information_object_category`→`sn_grc_workspace_data_element_category` |  |
 | `sn_grc_workspace_m2m_tab_config_filter_type` | Tab configuration to filter type | [`sys_metadata`](../tables/sys_metadata.md) | 5 | `filter_type`→`sn_grc_workspace_filter_type`, `tab_configuration`→`sn_grc_workspace_tab_config` |  |
 | `sn_grc_workspace_mp_dms_doc_link` | Multi Provider DMS Document link |  | 15 | `ds_document`→`ds_document`, `mp_document`→`mp_document` |  |
 | `sn_grc_workspace_record_view_config` | Record view configuration | [`sys_metadata`](../tables/sys_metadata.md) | 4 |  |  |

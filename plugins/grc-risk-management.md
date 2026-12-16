@@ -239,7 +239,7 @@ Extends [`sn_grc_item`](../tables/sn_grc_item.md). Inherited columns are not rep
 | `inherent_ale` | Inherent ALE | currency |  | Yearly loss expected before any response (single loss times yearly rate). |
 | `inherent_aro` | Inherent ARO | decimal |  | Times per year the event is expected before any response. |
 | `inherent_sle` | Inherent SLE | currency |  | Loss per event before any response. |
-| `insurance_contract` | Insurance contract | reference | `ast_contract` | Insurance contract when the risk is transferred. |
+| `insurance_contract` | Insurance contract | reference | [`ast_contract`](../tables/ast_contract.md) | Insurance contract when the risk is transferred. |
 | `justification` | Justification | string |  | Reason for the chosen response. |
 | `likelihood` | Inherent likelihood | reference | `sn_risk_criteria` | Likelihood before any response. |
 | `original_calculated_ale` | Original Calculated ALE | currency |  | calculated_ale as first recorded. |

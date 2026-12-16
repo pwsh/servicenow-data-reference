@@ -1,0 +1,185 @@
+{
+  "table": "sn_devops_pipeline",
+  "label": "Pipeline",
+  "extends": null,
+  "group": "devops",
+  "description": "A build or deployment pipeline known from an outside tool. This is the definition. Each run is a row in sn_devops_pipeline_execution.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html"
+  ],
+  "notes": [
+    "Pipelines with track set to false can have missing runs (inferred from the label).",
+    "A pipeline has steps (sn_devops_step). Change control is set on the step, not here.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_app",
+      "via": "sn_devops_pipeline.app -> sn_devops_app",
+      "why": "Application"
+    },
+    {
+      "table": "sn_devops_tool",
+      "via": "sn_devops_pipeline.tool -> sn_devops_tool",
+      "why": "Tool that runs it"
+    },
+    {
+      "table": "sn_devops_step",
+      "via": "sn_devops_step.pipeline -> sn_devops_pipeline",
+      "why": "Steps"
+    },
+    {
+      "table": "sn_devops_pipeline_execution",
+      "via": "sn_devops_pipeline_execution.pipeline -> sn_devops_pipeline",
+      "why": "Runs"
+    }
+  ],
+  "columns": [
+    {
+      "name": "app",
+      "label": "App",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_app",
+      "description": "DevOps app the pipeline belongs to. Use it to group pipelines by application.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "auto_close_change",
+      "label": "Auto close change",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a finished run only updates its change request or also closes it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "update_only",
+          "label": "Update Change Only"
+        },
+        {
+          "value": "update_close",
+          "label": "Update and Close Change"
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free text about the pipeline.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the pipeline.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 400,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "native_id",
+      "label": "Native ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the pipeline in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "orch_pipeline",
+      "label": "Orchestration pipeline",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the pipeline in the outside tool, used to match incoming runs.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 400,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "pipeline_url",
+      "label": "Pipeline URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the pipeline in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "project",
+      "label": "Project",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_project",
+      "description": "Project in the tool that holds the pipeline.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "record_type",
+      "label": "Record type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical type marker of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "tool",
+      "label": "Tool",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_tool",
+      "description": "Tool that runs the pipeline.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "track",
+      "label": "Track",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if data of this pipeline is collected. False is the starting value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "inferred"
+}

@@ -267,13 +267,17 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `alm_asset` | `account` | `customer_account` |
+| `ast_contract` | `account` | `customer_account` |
 | `customer_account` | `account_parent` | `customer_account` |
 | `customer_contact` | `account` | `customer_account` |
+| `interaction` | `account` | `customer_account` |
 | `sn_customerservice_case` | `account` | `customer_account` |
 | `sn_customerservice_case` | `partner` | `customer_account` |
 | `alm_asset` | `beneficiary` | `core_company` |
 | `alm_asset` | `company` | `core_company` |
 | `alm_asset` | `vendor` | `core_company` |
+| `ast_contract` | `customer` | `core_company` |
+| `ast_contract` | `vendor` | `core_company` |
 | `business_unit` | `company` | `core_company` |
 | `cmdb_ci` | `company` | `core_company` |
 | `cmdb_ci` | `manufacturer` | `core_company` |
@@ -286,17 +290,22 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci_network_adapter` | `mac_manufacturer` | `core_company` |
 | `cmdb_model` | `company` | `core_company` |
 | `cmdb_model` | `manufacturer` | `core_company` |
+| `cmdb_sam_sw_install` | `norm_publisher` | `core_company` |
 | `cmn_department` | `company` | `core_company` |
 | `cmn_location` | `company` | `core_company` |
 | `contract_sla` | `vendor` | `core_company` |
 | `core_company` | `parent` | `core_company` |
+| `interaction` | `company` | `core_company` |
 | `problem_task` | `vendor` | `core_company` |
+| `proc_po` | `vendor` | `core_company` |
+| `proc_po_item` | `vendor` | `core_company` |
 | `sc_cat_item` | `vendor` | `core_company` |
 | `sm_order` | `assigned_vendor` | `core_company` |
 | `sm_task` | `assigned_vendor` | `core_company` |
 | `sn_grc_profile` | `core_company` | `core_company` |
 | `sn_risk_risk` | `vendor` | `core_company` |
 | `sn_vdr_risk_asmt_assessment` | `vendor` | `core_company` |
+| `sn_vdr_risk_asmt_vdr_tiering_assessment` | `vendor` | `core_company` |
 | `sys_user` | `company` | `core_company` |
 | `sys_user_group` | `vendors` | `core_company` |
 | `task` | `company` | `core_company` |

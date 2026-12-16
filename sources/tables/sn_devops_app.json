@@ -1,0 +1,179 @@
+{
+  "table": "sn_devops_app",
+  "label": "App",
+  "extends": null,
+  "group": "devops",
+  "description": "An application as the DevOps tools see it. It groups plans, repositories and pipelines, and links them to a business application.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html"
+  ],
+  "notes": [
+    "The path to the CMDB is business_app. It can be empty, so use a left join.",
+    "Pipelines and repositories point to the app directly. Plans are linked through sn_devops_m2m_app_plan, artifacts through sn_devops_m2m_app_artifact (no rows on the checked instance).",
+    "managed_by_group is a list. Joining on it multiplies rows.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "sn_devops_app.business_app -> cmdb_ci_business_app",
+      "why": "Business application"
+    },
+    {
+      "table": "cmdb_ci_sdlc_component",
+      "via": "sn_devops_app.sdlc_component -> cmdb_ci_sdlc_component",
+      "why": "Software component CI"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_devops_app.owner -> sys_user",
+      "why": "App owner"
+    },
+    {
+      "table": "sn_devops_pipeline",
+      "via": "sn_devops_pipeline.app -> sn_devops_app",
+      "why": "Pipelines of the app"
+    },
+    {
+      "table": "sn_devops_repository",
+      "via": "sn_devops_repository.app -> sn_devops_app",
+      "why": "Repositories of the app"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the app is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "business_app",
+      "label": "Business app",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "Business application in the CMDB that this DevOps app stands for. Use it to reach owners and departments.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "creation_source",
+      "label": "Creation source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "How the app record came to exist. The values are not documented here.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "log_level",
+      "label": "Log Level",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How much detail is logged for this app. Technical setting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "Error",
+          "label": "Error"
+        },
+        {
+          "value": "Warning",
+          "label": "Warning"
+        },
+        {
+          "value": "Information",
+          "label": "Information"
+        },
+        {
+          "value": "Debug",
+          "label": "Debug"
+        },
+        {
+          "value": "Trace",
+          "label": "Trace"
+        }
+      ]
+    },
+    {
+      "name": "managed_by_group",
+      "label": "Maintained by",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups that maintain the app. A list, so one row can hold several groups.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the app. Use it as the label in reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 150,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "owner",
+      "label": "Owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who owns the app.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "record_type",
+      "label": "Record type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical type marker of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "sdlc_component",
+      "label": "SDLC Component",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_sdlc_component",
+      "description": "Software component CI linked to this app.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "inferred"
+}

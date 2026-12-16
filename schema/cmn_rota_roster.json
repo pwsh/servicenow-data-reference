@@ -1,0 +1,542 @@
+{
+ "table": "cmn_rota_roster",
+ "label": "Roster",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "oncall",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Whether the roster takes part in on-call operations."
+  },
+  {
+   "name": "attempts",
+   "label": "Number of reminders",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "How many reminders a silent member gets before escalation moves on."
+  },
+  {
+   "name": "dow_for_rotate",
+   "label": "Day of week for rotation",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Monday"
+    },
+    {
+     "value": "2",
+     "label": "Tuesday"
+    },
+    {
+     "value": "3",
+     "label": "Wednesday"
+    },
+    {
+     "value": "4",
+     "label": "Thursday"
+    },
+    {
+     "value": "5",
+     "label": "Friday"
+    },
+    {
+     "value": "6",
+     "label": "Saturday"
+    },
+    {
+     "value": "7",
+     "label": "Sunday"
+    }
+   ],
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Weekday on which duty changes hands. Here 1 is Monday, unlike rotation_start_dow."
+  },
+  {
+   "name": "forced_communication_channel",
+   "label": "Forced communication channel",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "email",
+     "label": "Email"
+    }
+   ],
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Channel that must be used, whatever the member prefers."
+  },
+  {
+   "name": "last_reminder_time",
+   "label": "Last reminder time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "When the last duty reminder was sent for this roster."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Name of the roster, for example primary or secondary."
+  },
+  {
+   "name": "order",
+   "label": "Order",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Position of the roster in the shift; lower is contacted earlier."
+  },
+  {
+   "name": "reminder_lead_time",
+   "label": "Reminder lead time (days)",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Days of notice in duty reminders for this roster."
+  },
+  {
+   "name": "rota",
+   "label": "Shift",
+   "type": "reference",
+   "reference": "cmn_rota",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Shift this roster belongs to."
+  },
+  {
+   "name": "rotation_all_day",
+   "label": "All day rotation",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "True when duty changes at the day boundary instead of a set clock time."
+  },
+  {
+   "name": "rotation_interval_count",
+   "label": "Rotate every",
+   "type": "repeat_count",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Number of intervals between changes, for example 2 with weekly means every two weeks."
+  },
+  {
+   "name": "rotation_interval_type",
+   "label": "Rotation interval",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "daily",
+     "label": "Daily"
+    },
+    {
+     "value": "weekly",
+     "label": "Weekly"
+    },
+    {
+     "value": "monthly",
+     "label": "Monthly"
+    }
+   ],
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Unit of the rotation: day, week or month."
+  },
+  {
+   "name": "rotation_payload",
+   "label": "Rotation payload",
+   "type": "json",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Technical JSON data of the rotation setup."
+  },
+  {
+   "name": "rotation_start_date",
+   "label": "Rotation start date",
+   "type": "integer_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Date the rotation starts counting from."
+  },
+  {
+   "name": "rotation_start_dom",
+   "label": "Start rotation on",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1"
+    },
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    },
+    {
+     "value": "4",
+     "label": "4"
+    },
+    {
+     "value": "5",
+     "label": "5"
+    },
+    {
+     "value": "6",
+     "label": "6"
+    },
+    {
+     "value": "7",
+     "label": "7"
+    },
+    {
+     "value": "8",
+     "label": "8"
+    },
+    {
+     "value": "9",
+     "label": "9"
+    },
+    {
+     "value": "10",
+     "label": "10"
+    },
+    {
+     "value": "11",
+     "label": "11"
+    },
+    {
+     "value": "12",
+     "label": "12"
+    },
+    {
+     "value": "13",
+     "label": "13"
+    },
+    {
+     "value": "14",
+     "label": "14"
+    },
+    {
+     "value": "15",
+     "label": "15"
+    },
+    {
+     "value": "16",
+     "label": "16"
+    },
+    {
+     "value": "17",
+     "label": "17"
+    },
+    {
+     "value": "18",
+     "label": "18"
+    },
+    {
+     "value": "19",
+     "label": "19"
+    },
+    {
+     "value": "20",
+     "label": "20"
+    },
+    {
+     "value": "21",
+     "label": "21"
+    },
+    {
+     "value": "22",
+     "label": "22"
+    },
+    {
+     "value": "23",
+     "label": "23"
+    },
+    {
+     "value": "24",
+     "label": "24"
+    },
+    {
+     "value": "25",
+     "label": "25"
+    },
+    {
+     "value": "26",
+     "label": "26"
+    },
+    {
+     "value": "27",
+     "label": "27"
+    },
+    {
+     "value": "28",
+     "label": "28"
+    },
+    {
+     "value": "29",
+     "label": "29"
+    },
+    {
+     "value": "30",
+     "label": "30"
+    },
+    {
+     "value": "31",
+     "label": "31"
+    }
+   ],
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Day of the month for a monthly change, when monthly rotation uses a specific day."
+  },
+  {
+   "name": "rotation_start_dom_type",
+   "label": "Monthly rotation type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "specific_day",
+     "label": "Specific day"
+    },
+    {
+     "value": "last_working_day_of_month",
+     "label": "Last day of the month"
+    }
+   ],
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Whether a monthly change is on a fixed day or at the end of the month."
+  },
+  {
+   "name": "rotation_start_dow",
+   "label": "Start rotation on",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Sunday"
+    },
+    {
+     "value": "2",
+     "label": "Monday"
+    },
+    {
+     "value": "3",
+     "label": "Tuesday"
+    },
+    {
+     "value": "4",
+     "label": "Wednesday"
+    },
+    {
+     "value": "5",
+     "label": "Thursday"
+    },
+    {
+     "value": "6",
+     "label": "Friday"
+    },
+    {
+     "value": "7",
+     "label": "Saturday"
+    }
+   ],
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Weekday the rotation starts on. Here 1 is Sunday, unlike dow_for_rotate."
+  },
+  {
+   "name": "rotation_start_time",
+   "label": "Rotation start time",
+   "type": "integer_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Clock time of the change, in the time zone of the shift's schedule."
+  },
+  {
+   "name": "send_reminders",
+   "label": "Send on-call reminders",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Whether this roster's members are reminded of upcoming duty."
+  },
+  {
+   "name": "time_before_escalation",
+   "label": "Time before escalation",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Time from first contacting a silent member to contacting the next one."
+  },
+  {
+   "name": "time_between_reminders",
+   "label": "Time between reminders",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_roster",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Pause between two reminders to the same member."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/config-roster-oncall.html",
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html"
+ ],
+ "plugin": "On-Call Scheduling"
+}

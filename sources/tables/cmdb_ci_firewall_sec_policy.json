@@ -1,0 +1,302 @@
+{
+  "table": "cmdb_ci_firewall_sec_policy",
+  "label": "Firewall Security Policy",
+  "extends": "cmdb_ci",
+  "group": "cmdb-network",
+  "description": "One firewall rule as discovered from the firewall manager. Use it to find unused, disabled or unaudited rules.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-fw.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/disco-firewall-policies.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-requests.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/Firewall-audits.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "This is the rule that exists on the firewall. The request for a rule is sn_disco_firewall_rule_task. The two are linked through sn_disco_firewall_rule_sec_policy_m2m.",
+    "Audit links are in sn_disco_firewall_audit_req_sec_pol_m2m (request) and sn_disco_firewall_audit_task_sec_pol_m2m (response task, with the decision: 1 retain without changes, 2 retain with changes, 3 delete).",
+    "Joining to the device through firewall_manager gives every device of that manager for every rule. Do not count such a result.",
+    "Addresses, zones and services are text and can hold object names instead of IP addresses.",
+    "Unused rules: policy_enabled = true and last_hit old or empty. Check that hit counts are collected at all before you recommend a removal.",
+    "Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_firewall_manager",
+      "via": "cmdb_ci_firewall_sec_policy.firewall_manager -> cmdb_ci_firewall_manager",
+      "why": "Manager"
+    },
+    {
+      "table": "sn_disco_firewall_rule_task",
+      "via": "sn_disco_firewall_rule_sec_policy_m2m.firewall_sec_policy -> cmdb_ci_firewall_sec_policy",
+      "why": "Requests, through the link table"
+    },
+    {
+      "table": "sn_disco_firewall_audit_request",
+      "via": "sn_disco_firewall_audit_req_sec_pol_m2m.firewall_sec_policy -> cmdb_ci_firewall_sec_policy",
+      "why": "Audits, through the link table"
+    },
+    {
+      "table": "sys_user",
+      "via": "cmdb_ci_firewall_sec_policy.last_audited_by -> sys_user",
+      "why": "Last reviewer"
+    }
+  ],
+  "columns": [
+    {
+      "name": "action",
+      "label": "Action",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the rule does with matching traffic, such as allow or deny.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "destination_address",
+      "label": "Destination address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Addresses the traffic goes to. Text that can hold several values or object names.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "destination_interface",
+      "label": "Destination interface",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Network interface through which the traffic leaves.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "destination_zones",
+      "label": "Destination zones",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Security zones the traffic goes to, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "firewall_manager",
+      "label": "Firewall Manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_firewall_manager",
+      "description": "Manager the rule was read from. There is no direct link to a device.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "first_hit",
+      "label": "First hit",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When traffic first matched the rule. Empty can mean never used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "hits",
+      "label": "Hits",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How often traffic matched the rule. Zero marks a candidate for removal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "last_audited",
+      "label": "Last audited on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the rule was last reviewed. Empty means no audit is recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "last_audited_by",
+      "label": "Last audited by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who did the last review.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "last_hit",
+      "label": "Last hit",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When traffic last matched the rule. An old date points to an unused rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ordinal",
+      "label": "Ordinal",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Position of the rule. Firewalls normally apply the first match, so order matters.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "policy_enabled",
+      "label": "Policy Enabled",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the rule is active. Filter on it before you assess exposure.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "policy_schedule_name",
+      "label": "Policy Schedule",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the time schedule during which the rule applies.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "policy_tags",
+      "label": "Policy tags",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Labels set on the rule in the firewall tool, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "source_address",
+      "label": "Source address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Addresses the traffic comes from. Text that can hold several values or object names.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "source_applications",
+      "label": "Source applications",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Applications the rule applies to, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "source_interface",
+      "label": "Source interface",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Network interface through which the traffic enters.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "source_services",
+      "label": "Source services",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Services or ports the rule applies to, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "source_zones",
+      "label": "Source zones",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Security zones the traffic comes from, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "url_categories",
+      "label": "URL categories",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Categories of websites the rule applies to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "uuid",
+      "label": "UUID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Unique identifier of the rule in the firewall tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    }
+  ],
+  "source": "instance",
+  "plugin": "CMDB CI Class Models",
+  "display_field_confidence": "inferred"
+}

@@ -1,0 +1,159 @@
+{
+ "table": "sys_object_source",
+ "label": "Source",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "cmdb-core",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "id",
+   "label": "ID",
+   "type": "string",
+   "max_length": 2048,
+   "choice": false,
+   "defined_on": "sys_object_source",
+   "confidence": "instance",
+   "plugin": "CI Identification",
+   "description": "Key of the CI in the source system. Use it to match records with that system."
+  },
+  {
+   "name": "last_scan",
+   "label": "Last scan",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_object_source",
+   "confidence": "instance",
+   "plugin": "CI Identification",
+   "description": "Last time this source reported the CI. Old dates show a source that no longer sees it."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sys_object_source",
+   "confidence": "instance",
+   "plugin": "CI Identification",
+   "description": "Name of the discovery source, such as an inventory tool or a connector."
+  },
+  {
+   "name": "source_feed",
+   "label": "Source feed",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sys_object_source",
+   "confidence": "instance",
+   "plugin": "CI Identification",
+   "description": "Part or feed of the source that sent the CI."
+  },
+  {
+   "name": "target_sys_id",
+   "label": "Target sys ID",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_object_source",
+   "confidence": "instance",
+   "plugin": "CI Identification",
+   "description": "sys_id of the record the source reported. Equals cmdb_ci.sys_id for CIs."
+  },
+  {
+   "name": "target_table",
+   "label": "Target table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sys_object_source",
+   "confidence": "instance",
+   "plugin": "CI Identification",
+   "description": "Table of the reported record. Add it to the filter when joining."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/ire.html"
+ ],
+ "plugin": "CI Identification"
+}

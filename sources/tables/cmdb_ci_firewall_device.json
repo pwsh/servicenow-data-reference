@@ -1,0 +1,203 @@
+{
+  "table": "cmdb_ci_firewall_device",
+  "label": "Firewall Device",
+  "extends": "cmdb_ci_ip_firewall",
+  "group": "cmdb-network",
+  "description": "A firewall device, usually found through its central manager. Child tables exist per vendor, such as Palo Alto, Fortinet, Cisco and Juniper.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-fw.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/disco-firewall-policies.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "firewall_manager leads to the manager. Device groups (cmdb_ci_firewall_device_group) point to the same manager.",
+    "Policies have no column for the device. Both devices and policies point to the manager. For an exact match look in cmdb_rel_ci (not checked).",
+    "Contact people come from the inherited columns support_group, managed_by and owned_by.",
+    "hardware_os_version is the operating system. app_version is something else.",
+    "Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_firewall_manager",
+      "via": "cmdb_ci_firewall_device.firewall_manager -> cmdb_ci_firewall_manager",
+      "why": "Central manager"
+    },
+    {
+      "table": "cmdb_ci_firewall_sec_policy",
+      "via": "cmdb_ci_firewall_sec_policy.firewall_manager -> cmdb_ci_firewall_manager",
+      "why": "Policies of the same manager"
+    },
+    {
+      "table": "cmdb_rel_ci",
+      "via": "cmdb_rel_ci.parent / child -> cmdb_ci",
+      "why": "CI relationships"
+    },
+    {
+      "table": "cmdb_ci_ip_firewall",
+      "via": "extends cmdb_ci_ip_firewall",
+      "why": "Operating system"
+    }
+  ],
+  "columns": [
+    {
+      "name": "app_version",
+      "label": "Application version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Version of the application package on the device (inferred), not of the operating system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "family",
+      "label": "Family",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Product family of the device.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "firewall_manager",
+      "label": "Firewall Manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_firewall_manager",
+      "description": "Central manager that controls the device. Empty if none is known.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ha_role",
+      "label": "High Availability Role",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Role in a high availability pair: standalone, primary or secondary.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 50,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "hostname",
+      "label": "Hostname",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Host name of the device.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ipv6_address",
+      "label": "IPv6 address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "IPv6 address of the device. The inherited ip_address normally holds the IPv4 one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ipv6_default_gateway",
+      "label": "IPV6 default gateway",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Gateway the device uses for IPv6 traffic.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ipv6_link_local_address",
+      "label": "IPv6 link local address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "IPv6 address valid only on the local network segment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "is_connected",
+      "label": "Is connected",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the device was connected to its manager at the last discovery (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "is_deactivated",
+      "label": "Is deactivated",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the device has been deactivated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "netmask",
+      "label": "Netmask",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Network mask that belongs to the device address.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "platform_family",
+      "label": "Platform family",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Hardware or virtual platform the device belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "uptime",
+      "label": "Uptime",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Time since the last restart, stored as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    }
+  ],
+  "source": "instance",
+  "plugin": "CMDB CI Class Models",
+  "display_field_confidence": "inferred"
+}

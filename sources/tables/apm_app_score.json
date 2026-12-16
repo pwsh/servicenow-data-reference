@@ -1,0 +1,77 @@
+{
+  "table": "apm_app_score",
+  "label": "CI Score",
+  "extends": null,
+  "group": "portfolio",
+  "description": "One total score of a business application or business capability per fiscal period. Use it to rank applications or show a trend.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-attach-profile-indicators-with-application-scoring-profiles.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+  ],
+  "notes": [
+    "To explain a total, read apm_app_indicator_score for the same item and the same fiscal period.",
+    "There seems to be one row per item and period (not checked). Take one period before you join to applications. fiscal_period.fiscal_type tells months, quarters and years apart. Do not mix them.",
+    "The item column points to cmdb_ci. Join to cmdb_ci_business_app or cmdb_ci_business_capability on sys_id to keep one kind.",
+    "The scoring profile is not stored here. For applications it is in cmdb_ci_business_app.apm_application_profile, which shows the current profile, not the one used at that time.",
+    "The checked instance has 740 rows, installed with demo data.",
+    "Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "apm_app_score.cmdb_ci_business_app -> cmdb_ci_business_app",
+      "why": "Application that was scored (the column is typed as cmdb_ci)"
+    },
+    {
+      "table": "fiscal_period",
+      "via": "apm_app_score.fiscal_period -> fiscal_period",
+      "why": "Period of the score"
+    },
+    {
+      "table": "apm_app_indicator_score",
+      "via": "apm_app_indicator_score.cmdb_ci_business_app -> cmdb_ci",
+      "why": "Same item and period give the scores behind the total"
+    }
+  ],
+  "columns": [
+    {
+      "name": "application_score",
+      "label": "Score",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Overall score of the item in this fiscal period, built from its weighted indicator scores.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "cmdb_ci_business_app",
+      "label": "Configuration Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "Item that was scored. Despite the column name it points to cmdb_ci, so it may also be a business capability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "fiscal_period",
+      "label": "Fiscal period",
+      "type": "reference",
+      "choice": false,
+      "reference": "fiscal_period",
+      "description": "Period the score is valid for. Filter on one period and one period type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Enterprise Architecture"
+}

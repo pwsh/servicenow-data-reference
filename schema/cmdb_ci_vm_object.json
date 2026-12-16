@@ -15,6 +15,7 @@
   "cmdb_ci_cloud_service_account",
   "cmdb_ci_lb_backend_server",
   "cmdb_ci_lb_health_service",
+  "cmdb_ci_lb_listener",
   "cmdb_ci_vm_instance"
  ],
  "descendants": [
@@ -25,6 +26,7 @@
   "cmdb_ci_cloud_service_account",
   "cmdb_ci_lb_backend_server",
   "cmdb_ci_lb_health_service",
+  "cmdb_ci_lb_listener",
   "cmdb_ci_vm_instance",
   "cmdb_ci_vmware_instance"
  ],

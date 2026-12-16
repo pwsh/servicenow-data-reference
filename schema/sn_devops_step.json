@@ -1,0 +1,326 @@
+{
+ "table": "sn_devops_step",
+ "label": "Step",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "branches",
+   "label": "Change controlled branches",
+   "type": "string",
+   "max_length": 2000,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Branches that need a change request, separated by commas. Only for multibranch pipelines with change_control on."
+  },
+  {
+   "name": "business_service",
+   "label": "Service",
+   "type": "reference",
+   "reference": "cmdb_ci_service",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Service the step deploys to. Use it to connect deployments with services."
+  },
+  {
+   "name": "change_approval_group",
+   "label": "Change assignment group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Group that change requests from this step are assigned to."
+  },
+  {
+   "name": "change_control",
+   "label": "Change control",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if the step needs a change request before the pipeline goes on."
+  },
+  {
+   "name": "change_model",
+   "label": "Change model",
+   "type": "reference",
+   "reference": "chg_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Change model for the change requests this step creates."
+  },
+  {
+   "name": "change_receipt",
+   "label": "Change receipt",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if the change is only recorded and the pipeline does not wait for approval (inferred)."
+  },
+  {
+   "name": "change_type",
+   "label": "Change type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Change type used when no change model applies. The starting value is normal."
+  },
+  {
+   "name": "configuration_item",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "CI that the step affects."
+  },
+  {
+   "name": "impact_threshold",
+   "label": "Impact threshold",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Impact limit used in change decisions (inferred)."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Name of the step."
+  },
+  {
+   "name": "order",
+   "label": "Order",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Position of the step within the pipeline."
+  },
+  {
+   "name": "pipeline",
+   "label": "Pipeline",
+   "type": "reference",
+   "reference": "sn_devops_pipeline",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Pipeline that contains the step."
+  },
+  {
+   "name": "pipeline_stage",
+   "label": "Orchestration stage",
+   "type": "string",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Name of the stage or job in the outside tool, used for matching."
+  },
+  {
+   "name": "record_type",
+   "label": "Record type",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Technical type marker of the record."
+  },
+  {
+   "name": "risk_threshold",
+   "label": "Risk threshold",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Risk limit used in change decisions (inferred)."
+  },
+  {
+   "name": "standard_change_template",
+   "label": "Standard change template",
+   "type": "reference",
+   "reference": "std_change_record_producer",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Standard change template for the change requests of this step."
+  },
+  {
+   "name": "template",
+   "label": "Template",
+   "type": "reference",
+   "reference": "sys_template",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Template that fills in fields of the change request."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 100,
+   "choice": true,
+   "choices": [
+    {
+     "value": "build_test",
+     "label": "Build and Test"
+    },
+    {
+     "value": "test",
+     "label": "Test"
+    },
+    {
+     "value": "deploy",
+     "label": "Deploy"
+    },
+    {
+     "value": "deploy_test",
+     "label": "Deploy and Test"
+    },
+    {
+     "value": "manual",
+     "label": "Manual"
+    },
+    {
+     "value": "prod_deploy",
+     "label": "Prod Deploy"
+    }
+   ],
+   "defined_on": "sn_devops_step",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "What the step does. Filter on prod_deploy to count production deployments."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/devops-change-multimodel.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/associate-artifacts-jfrog.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

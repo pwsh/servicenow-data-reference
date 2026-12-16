@@ -7,7 +7,21 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asset_task",
+  "column": "asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci",
+  "column": "asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
   "column": "asset",
   "to_table": "alm_asset",
   "type": "reference",
@@ -42,6 +56,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "entitlement",
+  "to_table": "alm_entitlement",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "fixed_asset",
+  "to_table": "alm_fixed_assets",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_entitlement",
+  "column": "licensed_by",
+  "to_table": "alm_license",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_license",
   "column": "merged_into",
   "to_table": "alm_license",
@@ -70,9 +105,205 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asset_task",
+  "column": "stockroom",
+  "to_table": "alm_stockroom",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "ship_to",
+  "to_table": "alm_stockroom",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_rec_slip",
+  "column": "stockroom",
+  "to_table": "alm_stockroom",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "application_category",
+  "to_table": "apm_application_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "apm_application_family",
+  "to_table": "apm_application_family",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "apm_application_profile",
+  "to_table": "apm_application_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "apm_app_indicator_score",
+  "column": "apm_application_profile_indicator",
+  "to_table": "apm_application_profile_indicator",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "apm_idea_action",
+  "to_table": "apm_idea_action",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "apm_idea_action",
+  "to_table": "apm_idea_action",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "assessment_group",
+  "to_table": "asmt_assessment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_result",
+  "column": "assessment_group",
+  "to_table": "asmt_assessment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_grc_parent",
+  "to_table": "asmt_assessment_instance",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_result",
+  "column": "instance",
+  "to_table": "asmt_assessment_instance",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "change_risk_details",
+  "column": "asmt_assessment_instance",
+  "to_table": "asmt_assessment_instance",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_hr_core_task",
   "column": "survey_instance",
   "to_table": "asmt_assessment_instance",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_result",
+  "column": "instance_question",
+  "to_table": "asmt_assessment_instance_question",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "trigger_condition",
+  "to_table": "asmt_condition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "custom_metric",
+  "to_table": "asmt_custom_metric",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "depends_on",
+  "to_table": "asmt_metric",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_result",
+  "column": "metric",
+  "to_table": "asmt_metric",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "sample_metric",
+  "to_table": "asmt_metric",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "apm_metric",
+  "column": "asmt_metric_category",
+  "to_table": "asmt_metric_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "category",
+  "to_table": "asmt_metric_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "correct_answer_choice",
+  "to_table": "asmt_metric_definition",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "displayed_when",
+  "to_table": "asmt_metric_definition",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_result",
+  "column": "metric_definition",
+  "to_table": "asmt_metric_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "apm_metric",
+  "column": "asmt_metric_type",
+  "to_table": "asmt_metric_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "metric_type",
+  "to_table": "asmt_metric_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "metric_type",
+  "to_table": "asmt_metric_type",
   "type": "reference",
   "confidence": "instance"
  },
@@ -98,8 +329,99 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "signature",
+  "to_table": "asmt_signature",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "signature",
+  "to_table": "asmt_signature",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "template",
+  "to_table": "asmt_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "correct_answer_template",
+  "to_table": "asmt_template_definition",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "displayed_when_template",
+  "to_table": "asmt_template_definition",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_result",
+  "column": "template_definition",
+  "to_table": "asmt_template_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po_item",
+  "column": "asset_task",
+  "to_table": "asset_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "parent_contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "contract_rel_ci",
+  "column": "contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "service_offering",
   "column": "contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "parent_contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "previous_contract",
   "to_table": "ast_contract",
   "type": "reference",
   "confidence": "instance"
@@ -133,6 +455,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "business_calendar",
+  "column": "parent",
+  "to_table": "business_calendar",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "business_calendar_span",
+  "column": "calendar",
+  "to_table": "business_calendar",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "business_calendar_span",
+  "column": "span_name",
+  "to_table": "business_calendar_span_name",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "business_unit",
   "column": "parent",
   "to_table": "business_unit",
@@ -161,10 +504,52 @@
   "confidence": "instance"
  },
  {
+  "from_table": "dmn_demand",
+  "column": "business_unit",
+  "to_table": "business_unit",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "impacted_business_units",
+  "to_table": "business_unit",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_portfolio",
+  "column": "business_unit",
+  "to_table": "business_unit",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "business_unit",
+  "to_table": "business_unit",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "impacted_business_units",
+  "to_table": "business_unit",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_bia_analysis",
   "column": "business_unit",
   "to_table": "business_unit",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_certificate",
+  "column": "subject_alternative_name",
+  "to_table": "certificate_domain",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -175,8 +560,22 @@
   "confidence": "instance"
  },
  {
+  "from_table": "change_risk_details",
+  "column": "change_request",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "change_task",
   "column": "change_request",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "change",
   "to_table": "change_request",
   "type": "reference",
   "confidence": "instance"
@@ -217,6 +616,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_devops_change_reference",
+  "column": "change_request",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step_execution",
+  "column": "change_request",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_si_incident",
   "column": "change_request",
   "to_table": "change_request",
@@ -227,6 +640,27 @@
   "from_table": "sn_vulc_result_group",
   "column": "change_request",
   "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "std_change_proposal",
+  "column": "change_requests",
+  "to_table": "change_request",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "std_change_proposal",
+  "column": "created_from_change",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "change_risk_details",
+  "column": "change_risk_asmt",
+  "to_table": "change_risk_asmt",
   "type": "reference",
   "confidence": "instance"
  },
@@ -245,9 +679,30 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_devops_step",
+  "column": "change_model",
+  "to_table": "chg_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "change_request",
   "column": "chg_model_template",
   "to_table": "chg_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "expiration",
+  "to_table": "clm_condition_checker",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "application_model",
+  "to_table": "cmdb_application_product_model",
   "type": "reference",
   "confidence": "instance"
  },
@@ -261,6 +716,27 @@
  {
   "from_table": "alm_asset",
   "column": "ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_entitlement",
+  "column": "allocated_to",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "apm_app_indicator_score",
+  "column": "cmdb_ci_business_app",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "apm_app_score",
+  "column": "cmdb_ci_business_app",
   "to_table": "cmdb_ci",
   "type": "reference",
   "confidence": "instance"
@@ -329,6 +805,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_outage",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_health_result",
+  "column": "ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_key_value",
+  "column": "configuration_item",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_rel_ci",
   "column": "child",
   "to_table": "cmdb_ci",
@@ -343,6 +840,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "installed_on",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_serial_number",
   "column": "cmdb_ci",
   "to_table": "cmdb_ci",
@@ -352,6 +856,27 @@
  {
   "from_table": "cmdb_software_instance",
   "column": "installed_on",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "contract_rel_ci",
+  "column": "ci_item",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "incident_alert",
+  "column": "source_ci",
   "to_table": "cmdb_ci",
   "type": "reference",
   "confidence": "instance"
@@ -372,6 +897,13 @@
  },
  {
   "from_table": "sn_bia_dependency",
+  "column": "configuration_item",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step",
   "column": "configuration_item",
   "to_table": "cmdb_ci",
   "type": "reference",
@@ -455,6 +987,34 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "application_server",
+  "to_table": "cmdb_ci_app_server",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_certificate_task",
+  "column": "application",
+  "to_table": "cmdb_ci_appl",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "application",
+  "to_table": "cmdb_ci_appl",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_firewall_rule_task",
+  "column": "application",
+  "to_table": "cmdb_ci_appl",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_avi_controller",
   "column": "avi_cluster",
   "to_table": "cmdb_ci_avi_controller_cluster",
@@ -478,6 +1038,41 @@
  {
   "from_table": "cmdb_ci_business_app",
   "column": "platform_host",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "target_business_app",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "business_applications",
+  "to_table": "cmdb_ci_business_app",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "business_applications",
+  "to_table": "cmdb_ci_business_app",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_business_application_risk",
+  "column": "cmdb_ci_business_app",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_app",
+  "column": "business_app",
   "to_table": "cmdb_ci_business_app",
   "type": "reference",
   "confidence": "instance"
@@ -518,10 +1113,38 @@
   "confidence": "instance"
  },
  {
+  "from_table": "task",
+  "column": "cmdb_ci_business_app",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "task_cmdb_ci_business_app",
   "column": "business_application",
   "to_table": "cmdb_ci_business_app",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_business_capability",
+  "column": "parent",
+  "to_table": "cmdb_ci_business_capability",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "business_capabilities",
+  "to_table": "cmdb_ci_business_capability",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "business_capabilities",
+  "to_table": "cmdb_ci_business_capability",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -535,6 +1158,41 @@
   "from_table": "cmdb_ci_business_process",
   "column": "parent",
   "to_table": "cmdb_ci_business_process",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_certificate",
+  "column": "issuer",
+  "to_table": "cmdb_ci_certificate",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_certificate",
+  "column": "root_issuer",
+  "to_table": "cmdb_ci_certificate",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_certificate_task",
+  "column": "root_issuer",
+  "to_table": "cmdb_ci_certificate",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_cmdb_installed_certificate",
+  "column": "certificate",
+  "to_table": "cmdb_ci_certificate",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "certificate",
+  "to_table": "cmdb_ci_certificate",
   "type": "reference",
   "confidence": "instance"
  },
@@ -579,6 +1237,34 @@
   "to_table": "cmdb_ci_db_instance",
   "type": "reference",
   "confidence": "inferred"
+ },
+ {
+  "from_table": "cmdb_ci_firewall_device",
+  "column": "firewall_manager",
+  "to_table": "cmdb_ci_firewall_manager",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_firewall_sec_policy",
+  "column": "firewall_manager",
+  "to_table": "cmdb_ci_firewall_manager",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_certificate_task",
+  "column": "installer_group",
+  "to_table": "cmdb_ci_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_certificate_task",
+  "column": "maintenance_group",
+  "to_table": "cmdb_ci_group",
+  "type": "reference",
+  "confidence": "instance"
  },
  {
   "from_table": "cmdb_ci_lb_bigip",
@@ -626,6 +1312,13 @@
   "from_table": "cmdb_ci_ip_address",
   "column": "nic",
   "to_table": "cmdb_ci_network_adapter",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "task_outage",
+  "column": "outage",
+  "to_table": "cmdb_ci_outage",
   "type": "reference",
   "confidence": "instance"
  },
@@ -700,6 +1393,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_devops_app",
+  "column": "sdlc_component",
+  "to_table": "cmdb_ci_sdlc_component",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_aix_server",
   "column": "mainframe",
   "to_table": "cmdb_ci_server",
@@ -735,6 +1435,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_disco_certmgmt_cmdb_installed_certificate",
+  "column": "server",
+  "to_table": "cmdb_ci_server",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_service",
   "column": "parent",
   "to_table": "cmdb_ci_service",
@@ -753,6 +1460,27 @@
   "column": "parent",
   "to_table": "cmdb_ci_service",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_service_software_model",
+  "column": "business_service",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step",
+  "column": "business_service",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_firewall_rule_task",
+  "column": "service",
+  "to_table": "cmdb_ci_service",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -798,6 +1526,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "application_services",
+  "to_table": "cmdb_ci_service_auto",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_software_instance",
   "column": "software",
   "to_table": "cmdb_ci_spkg",
@@ -826,6 +1561,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_information_object",
+  "column": "classification",
+  "to_table": "cmdb_data_classification",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_asset",
   "column": "depreciation",
   "to_table": "cmdb_depreciation",
@@ -843,6 +1585,27 @@
   "from_table": "cmdb_ci_query_based_service",
   "column": "cmdb_group",
   "to_table": "cmdb_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_technology_lifecycle",
+  "column": "hardware_lifecycles",
+  "to_table": "cmdb_hardware_model_lifecycle",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_health_result",
+  "column": "metric",
+  "to_table": "cmdb_health_metric",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_health_result",
+  "column": "metric_status",
+  "to_table": "cmdb_health_metric_status",
   "type": "reference",
   "confidence": "instance"
  },
@@ -868,7 +1631,28 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asset_task",
+  "column": "model",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "contract_model",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci",
+  "column": "model_id",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
   "column": "model_id",
   "to_table": "cmdb_model",
   "type": "reference",
@@ -877,6 +1661,13 @@
  {
   "from_table": "planned_task",
   "column": "model_id",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po_item",
+  "column": "model",
   "to_table": "cmdb_model",
   "type": "reference",
   "confidence": "instance"
@@ -898,6 +1689,13 @@
  {
   "from_table": "sm_task",
   "column": "template",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_technology_lifecycle",
+  "column": "hardware_model",
   "to_table": "cmdb_model",
   "type": "reference",
   "confidence": "instance"
@@ -973,6 +1771,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "discovery_model",
+  "to_table": "cmdb_sam_sw_discovery_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_technology_lifecycle",
+  "column": "discovered_model",
+  "to_table": "cmdb_sam_sw_discovery_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_appl",
   "column": "software_install",
   "to_table": "cmdb_sam_sw_install",
@@ -982,6 +1794,13 @@
  {
   "from_table": "cmdb_ci_hardware",
   "column": "os_install",
+  "to_table": "cmdb_sam_sw_install",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "primary_install",
   "to_table": "cmdb_sam_sw_install",
   "type": "reference",
   "confidence": "instance"
@@ -1008,6 +1827,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "inferred_suite",
+  "to_table": "cmdb_software_product_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "software_model",
+  "to_table": "cmdb_software_product_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_software_product_model",
   "column": "next_version",
   "to_table": "cmdb_software_product_model",
@@ -1015,7 +1848,21 @@
   "confidence": "instance"
  },
  {
+  "from_table": "dmn_demand",
+  "column": "software_model",
+  "to_table": "cmdb_software_product_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "planned_task",
+  "column": "software_model",
+  "to_table": "cmdb_software_product_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_service_software_model",
   "column": "software_model",
   "to_table": "cmdb_software_product_model",
   "type": "reference",
@@ -1043,6 +1890,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "ast_contract",
+  "column": "cost_center",
+  "to_table": "cmn_cost_center",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci",
   "column": "cost_center",
   "to_table": "cmn_cost_center",
@@ -1058,6 +1912,13 @@
  },
  {
   "from_table": "cmn_department",
+  "column": "cost_center",
+  "to_table": "cmn_cost_center",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
   "column": "cost_center",
   "to_table": "cmn_cost_center",
   "type": "reference",
@@ -1101,6 +1962,34 @@
  {
   "from_table": "cmn_department",
   "column": "parent",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_portfolio",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "department",
   "to_table": "cmn_department",
   "type": "reference",
   "confidence": "instance"
@@ -1162,6 +2051,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "ast_contract",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci",
   "column": "location",
   "to_table": "cmn_location",
@@ -1185,6 +2081,27 @@
  {
   "from_table": "cmn_location",
   "column": "primary_location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "bill_to",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "location",
   "to_table": "cmn_location",
   "type": "reference",
   "confidence": "instance"
@@ -1239,9 +2156,72 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmn_rota_esc_step_def",
+  "column": "cmn_notif_devices",
+  "to_table": "cmn_notif_device",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "contract_sla",
   "column": "duration_type",
   "to_table": "cmn_relative_duration",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_escalation_set",
+  "column": "cmn_rota",
+  "to_table": "cmn_rota",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_roster",
+  "column": "rota",
+  "to_table": "cmn_rota",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_esc_step_def",
+  "column": "escalation_set",
+  "to_table": "cmn_rota_escalation_set",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota",
+  "column": "catch_all_roster",
+  "to_table": "cmn_rota_roster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_esc_step_def",
+  "column": "cmn_rota_roster_rtm",
+  "to_table": "cmn_rota_roster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_esc_step_def",
+  "column": "cmn_rota_rosters",
+  "to_table": "cmn_rota_roster",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_member",
+  "column": "roster",
+  "to_table": "cmn_rota_roster",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "roster_schedule_span",
+  "column": "roster",
+  "to_table": "cmn_rota_roster",
   "type": "reference",
   "confidence": "instance"
  },
@@ -1260,8 +2240,50 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmn_rota",
+  "column": "based_on",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota",
+  "column": "schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_member",
+  "column": "rotation_schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_schedule_span",
+  "column": "schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "contract_sla",
   "column": "schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "schedule",
+  "to_table": "cmn_schedule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "planned_schedule",
   "to_table": "cmn_schedule",
   "type": "reference",
   "confidence": "instance"
@@ -1281,10 +2303,87 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmn_schedule_span",
+  "column": "parent",
+  "to_table": "cmn_schedule_span",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "skills",
+  "to_table": "cmn_skill",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_user_has_skill",
+  "column": "skill",
+  "to_table": "cmn_skill",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "task",
   "column": "skills",
   "to_table": "cmn_skill",
   "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_user_has_skill",
+  "column": "included_in_skill_instance",
+  "to_table": "cmn_skill_contains",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_user_has_skill",
+  "column": "skill_level",
+  "to_table": "cmn_skill_level",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_skill",
+  "column": "level_type",
+  "to_table": "cmn_skill_level_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_task",
+  "column": "comm_plan",
+  "to_table": "comm_plan",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_plan",
+  "column": "comm_plan_definition",
+  "to_table": "comm_plan_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_plan",
+  "column": "comm_plan_type",
+  "to_table": "comm_plan_type_lookup",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_task",
+  "column": "comm_task_definition",
+  "to_table": "comm_task_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_task",
+  "column": "comm_task_type",
+  "to_table": "comm_task_type_lookup",
+  "type": "reference",
   "confidence": "instance"
  },
  {
@@ -1317,6 +2416,20 @@
  },
  {
   "from_table": "alm_asset",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "customer",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
   "column": "vendor",
   "to_table": "core_company",
   "type": "reference",
@@ -1407,6 +2520,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "norm_publisher",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmn_department",
   "column": "company",
   "to_table": "core_company",
@@ -1435,7 +2555,28 @@
   "confidence": "instance"
  },
  {
+  "from_table": "interaction",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "problem_task",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po_item",
   "column": "vendor",
   "to_table": "core_company",
   "type": "reference",
@@ -1484,6 +2625,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vdr_risk_asmt_vdr_tiering_assessment",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_user",
   "column": "company",
   "to_table": "core_company",
@@ -1519,6 +2667,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "fm_expense_line",
+  "column": "cost_plan",
+  "to_table": "cost_plan",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_asset",
   "column": "consumer",
   "to_table": "csm_consumer",
@@ -1526,7 +2681,21 @@
   "confidence": "instance"
  },
  {
+  "from_table": "ast_contract",
+  "column": "consumer",
+  "to_table": "csm_consumer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmn_location",
+  "column": "consumer",
+  "to_table": "csm_consumer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
   "column": "consumer",
   "to_table": "csm_consumer",
   "type": "reference",
@@ -1554,6 +2723,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "ast_contract",
+  "column": "account",
+  "to_table": "customer_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "customer_account",
   "column": "account_parent",
   "to_table": "customer_account",
@@ -1562,6 +2738,13 @@
  },
  {
   "from_table": "customer_contact",
+  "column": "account",
+  "to_table": "customer_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
   "column": "account",
   "to_table": "customer_account",
   "type": "reference",
@@ -1591,6 +2774,13 @@
  {
   "from_table": "customer_account",
   "column": "primary_contact",
+  "to_table": "customer_contact",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "contact",
   "to_table": "customer_contact",
   "type": "reference",
   "confidence": "instance"
@@ -1638,6 +2828,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "pm_project",
+  "column": "demand",
+  "to_table": "dmn_demand",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_hr_core_task",
   "column": "hr_task_document",
   "to_table": "dms_document",
@@ -1652,8 +2849,113 @@
   "confidence": "instance"
  },
  {
+  "from_table": "pm_project",
+  "column": "proj_dynamic_category",
+  "to_table": "dynamic_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "apm_app_indicator_score",
+  "column": "fiscal_period",
+  "to_table": "fiscal_period",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "apm_app_score",
+  "column": "fiscal_period",
+  "to_table": "fiscal_period",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fiscal_period",
+  "column": "fiscal_year",
+  "to_table": "fiscal_period",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fiscal_period",
+  "column": "parent_period",
+  "to_table": "fiscal_period",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_technology_risk",
+  "column": "fiscal_period",
+  "to_table": "fiscal_period",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "base_expense",
+  "to_table": "fm_expense_line",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "parent",
+  "to_table": "fm_expense_line",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "rate_card",
+  "to_table": "fm_rate_card",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "goal",
+  "to_table": "goal",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "goals",
+  "to_table": "goal",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "goal",
+  "to_table": "goal",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "goals",
+  "to_table": "goal",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "idea",
+  "to_table": "idea",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "incident",
   "column": "parent_incident",
+  "to_table": "incident",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "incident_alert",
+  "column": "source_incident",
   "to_table": "incident",
   "type": "reference",
   "confidence": "instance"
@@ -1676,6 +2978,20 @@
   "from_table": "sn_si_incident",
   "column": "incident",
   "to_table": "incident",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "incident_alert_task",
+  "column": "incident_alert",
+  "to_table": "incident_alert",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "parent",
+  "to_table": "interaction",
   "type": "reference",
   "confidence": "instance"
  },
@@ -1771,6 +3087,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "kb_knowledge_base",
+  "column": "checklist",
+  "to_table": "kb_quality_checklist",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "problem",
   "column": "primary_known_error_article",
   "to_table": "kb_template_known_error_article",
@@ -1799,6 +3122,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "ast_contract",
+  "column": "life_cycle_stage",
+  "to_table": "life_cycle_stage",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci",
   "column": "life_cycle_stage",
   "to_table": "life_cycle_stage",
@@ -1821,6 +3151,13 @@
  },
  {
   "from_table": "alm_asset",
+  "column": "life_cycle_stage_status",
+  "to_table": "life_cycle_stage_status",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
   "column": "life_cycle_stage_status",
   "to_table": "life_cycle_stage_status",
   "type": "reference",
@@ -1851,6 +3188,34 @@
   "from_table": "pa_indicators",
   "column": "live_group_profile",
   "to_table": "live_group_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "incident",
+  "column": "trigger_rule",
+  "to_table": "major_incident_trigger_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "on_call_escalation",
+  "column": "acknowledged_comm",
+  "to_table": "on_call_escalation_comm",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "on_call_escalation",
+  "column": "parent_escalation_level",
+  "to_table": "on_call_escalation_level",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_escalation_set",
+  "column": "group_escalation",
+  "to_table": "on_call_group_escalation",
   "type": "reference",
   "confidence": "instance"
  },
@@ -1920,6 +3285,13 @@
  {
   "from_table": "pa_targets",
   "column": "breakdown_level2",
+  "to_table": "pa_breakdowns",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "treemap_metric",
+  "column": "default_breakdown",
   "to_table": "pa_breakdowns",
   "type": "reference",
   "confidence": "instance"
@@ -2002,6 +3374,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "treemap_metric",
+  "column": "source_pa_indicator",
+  "to_table": "pa_indicators",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "pa_indicators_definition",
   "column": "sys_overrides",
   "to_table": "pa_indicators_definition",
@@ -2058,6 +3437,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "treemap_metric",
+  "column": "unit",
+  "to_table": "pa_units",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "planned_task",
   "column": "end_date_derived_from",
   "to_table": "planned_task",
@@ -2100,9 +3486,37 @@
   "confidence": "instance"
  },
  {
+  "from_table": "resource_plan",
+  "column": "top_task",
+  "to_table": "planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "time_card",
+  "column": "top_task",
+  "to_table": "planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "planned_task",
   "column": "relation_applied",
   "to_table": "planned_task_rel_planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_business_app",
+  "column": "portfolio",
+  "to_table": "pm_portfolio",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "portfolio",
+  "to_table": "pm_portfolio",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2114,9 +3528,51 @@
   "confidence": "instance"
  },
  {
+  "from_table": "pm_project",
+  "column": "primary_portfolio",
+  "to_table": "pm_portfolio",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "portfolio",
+  "to_table": "pm_portfolio",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "primary_program",
+  "to_table": "pm_program",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "planned_task",
   "column": "top_program",
   "to_table": "pm_program",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "primary_program",
+  "to_table": "pm_program",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "program",
+  "to_table": "pm_program",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "project",
+  "to_table": "pm_project",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2170,6 +3626,48 @@
   "confidence": "instance"
  },
  {
+  "from_table": "proc_po_item",
+  "column": "purchase_order",
+  "to_table": "proc_po",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_rec_slip",
+  "column": "purchase_order",
+  "to_table": "proc_po",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "purchase_line",
+  "to_table": "proc_po_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_rec_slip_item",
+  "column": "purchase_line",
+  "to_table": "proc_po_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_rec_slip_item",
+  "column": "receiving_slip",
+  "to_table": "proc_rec_slip",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "receiving_line",
+  "to_table": "proc_rec_slip_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sysapproval_approver",
   "column": "process_step",
   "to_table": "process_step",
@@ -2177,9 +3675,121 @@
   "confidence": "instance"
  },
  {
+  "from_table": "pm_project",
+  "column": "status_report",
+  "to_table": "project_status",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "time_card",
+  "column": "project_time_category",
+  "to_table": "project_time_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "proj_type",
+  "to_table": "project_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "rate_model",
+  "to_table": "rate_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "rate_model",
+  "to_table": "rate_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "rate_model",
+  "to_table": "rate_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "rate_type",
+  "to_table": "rate_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "time_card",
+  "column": "rate_type",
+  "to_table": "rate_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "time_card",
+  "column": "resource_plan",
+  "to_table": "resource_plan",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "role",
+  "to_table": "resource_role",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "resource_type",
+  "to_table": "resource_type_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "change_risk_details",
+  "column": "risk_condition",
+  "to_table": "risk_conditions",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "roster_schedule_span_proposal",
+  "column": "roster_schedule_span",
+  "to_table": "roster_schedule_span",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "roster_schedule_span",
+  "column": "roster_schedule_span_proposal",
+  "to_table": "roster_schedule_span_proposal",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_software_product_model",
   "column": "consumption_summary",
   "to_table": "sam_saas_consumption_summary",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_technology_lifecycle",
+  "column": "software_lifecycles",
+  "to_table": "sam_sw_product_lifecycle",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "lifecycle",
+  "to_table": "sam_sw_product_lifecycle_report",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2192,6 +3802,13 @@
  },
  {
   "from_table": "alm_license",
+  "column": "license_metric_result",
+  "to_table": "samp_license_metric_result",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_sam_sw_install",
   "column": "license_metric_result",
   "to_table": "samp_license_metric_result",
   "type": "reference",
@@ -2219,6 +3836,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "product_result",
+  "to_table": "samp_product_result",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "software_model_result",
+  "to_table": "samp_software_model_result",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_software_product_model",
   "column": "usage_summary",
   "to_table": "samp_subscription_usage_summary",
@@ -2233,7 +3864,21 @@
   "confidence": "instance"
  },
  {
+  "from_table": "alm_entitlement",
+  "column": "license_key",
+  "to_table": "samp_sw_license_key",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_license",
+  "column": "license_metric",
+  "to_table": "samp_sw_license_metric",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po_item",
   "column": "license_metric",
   "to_table": "samp_sw_license_metric",
   "type": "reference",
@@ -2247,8 +3892,36 @@
   "confidence": "instance"
  },
  {
+  "from_table": "proc_po_item",
+  "column": "metric_group",
+  "to_table": "samp_sw_metric_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "inferred_suite_product",
+  "to_table": "samp_sw_product",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "norm_product",
+  "to_table": "samp_sw_product",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_software_product_model",
   "column": "product",
+  "to_table": "samp_sw_product",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_technology_lifecycle",
+  "column": "software_product",
   "to_table": "samp_sw_product",
   "type": "reference",
   "confidence": "instance"
@@ -2277,6 +3950,13 @@
  {
   "from_table": "cmdb_model",
   "column": "product_catalog_item",
+  "to_table": "sc_cat_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po_item",
+  "column": "product_catalog",
   "to_table": "sc_cat_item",
   "type": "reference",
   "confidence": "instance"
@@ -2380,7 +4060,21 @@
   "confidence": "instance"
  },
  {
+  "from_table": "std_change_proposal",
+  "column": "catalog",
+  "to_table": "sc_catalog",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_cat_item",
+  "column": "category",
+  "to_table": "sc_category",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "std_change_proposal",
   "column": "category",
   "to_table": "sc_category",
   "type": "reference",
@@ -2415,6 +4109,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "proc_po_item",
+  "column": "request_line",
+  "to_table": "sc_req_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_item_option_mtom",
   "column": "request_item",
   "to_table": "sc_req_item",
@@ -2425,6 +4126,13 @@
   "from_table": "sc_task",
   "column": "request_item",
   "to_table": "sc_req_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "init_request",
+  "to_table": "sc_request",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2499,6 +4207,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_information_object",
+  "column": "sn_apm_data_domain",
+  "to_table": "sn_apm_data_domain",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_customerservice_case",
   "column": "sn_app_cs_social_social_profile",
   "to_table": "sn_app_cs_social_social_profile",
@@ -2516,6 +4231,13 @@
   "from_table": "sn_audit_engagement",
   "column": "project",
   "to_table": "sn_audit_advanced_engagement_project",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_advanced_engagement_project",
+  "column": "plan",
+  "to_table": "sn_audit_advanced_plan",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2723,6 +4445,41 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "contract_configuration",
+  "to_table": "sn_cm_core_contract_configuration",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "parent_contract_request",
+  "to_table": "sn_cm_core_contract_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "template_rule",
+  "to_table": "sn_cm_core_contract_template_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "contract_type",
+  "to_table": "sn_cm_core_contract_type",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "signer_rule",
+  "to_table": "sn_cm_core_signer_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_compliance_policy",
   "column": "article_template",
   "to_table": "sn_compliance_article_template",
@@ -2793,6 +4550,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "interaction",
+  "column": "consumer_profile",
+  "to_table": "sn_csm_consumer_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_customerservice_case",
   "column": "consumer_profile",
   "to_table": "sn_csm_consumer_profile",
@@ -2838,6 +4602,314 @@
   "from_table": "sn_customerservice_escalation",
   "column": "type",
   "to_table": "sn_customerservice_escalation_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_change_reference",
+  "column": "app",
+  "to_table": "sn_devops_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_pipeline",
+  "column": "app",
+  "to_table": "sn_devops_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_repository",
+  "column": "app",
+  "to_table": "sn_devops_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_artifact_version",
+  "column": "artifact",
+  "to_table": "sn_devops_artifact",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_base_planning_item",
+  "column": "previous_native_id",
+  "to_table": "sn_devops_base_planning_item",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_pipeline_execution",
+  "column": "branch",
+  "to_table": "sn_devops_branch",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_commit",
+  "column": "commit_reverted",
+  "to_table": "sn_devops_commit",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_commit",
+  "column": "user",
+  "to_table": "sn_devops_committer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_task_execution",
+  "column": "environment",
+  "to_table": "sn_devops_environment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step_execution",
+  "column": "orchestration_task",
+  "to_table": "sn_devops_orchestration_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_task_execution",
+  "column": "orchestration_task",
+  "to_table": "sn_devops_orchestration_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_change_reference",
+  "column": "package_ref",
+  "to_table": "sn_devops_package",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_pipeline_execution",
+  "column": "package_ref",
+  "to_table": "sn_devops_package",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_work_item",
+  "column": "assignees",
+  "to_table": "sn_devops_participant",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_pipeline_execution",
+  "column": "pipeline",
+  "to_table": "sn_devops_pipeline",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step",
+  "column": "pipeline",
+  "to_table": "sn_devops_pipeline",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_artifact_version",
+  "column": "pipeline_execution",
+  "to_table": "sn_devops_pipeline_execution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_change_reference",
+  "column": "pipeline_executions",
+  "to_table": "sn_devops_pipeline_execution",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step_execution",
+  "column": "pipeline_execution",
+  "to_table": "sn_devops_pipeline_execution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_work_item",
+  "column": "plan",
+  "to_table": "sn_devops_plan",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_base_planning_item",
+  "column": "project",
+  "to_table": "sn_devops_project",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_pipeline",
+  "column": "project",
+  "to_table": "sn_devops_project",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_repository",
+  "column": "project",
+  "to_table": "sn_devops_project",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_test_summary",
+  "column": "project",
+  "to_table": "sn_devops_project",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_pipeline_execution",
+  "column": "pull_request",
+  "to_table": "sn_devops_pull_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_commit",
+  "column": "repository",
+  "to_table": "sn_devops_repository",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step_execution",
+  "column": "step",
+  "to_table": "sn_devops_step",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_artifact_version",
+  "column": "task_execution",
+  "to_table": "sn_devops_task_execution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_package",
+  "column": "task_execution",
+  "to_table": "sn_devops_task_execution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step_execution",
+  "column": "task_execution",
+  "to_table": "sn_devops_task_execution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_task_execution",
+  "column": "downstream_executions",
+  "to_table": "sn_devops_task_execution",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_task_execution",
+  "column": "parent_execution",
+  "to_table": "sn_devops_task_execution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_task_execution",
+  "column": "previous_attempt_execution",
+  "to_table": "sn_devops_task_execution",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_task_execution",
+  "column": "upstream_executions",
+  "to_table": "sn_devops_task_execution",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_test_summary",
+  "column": "test_type",
+  "to_table": "sn_devops_test_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_base_planning_item",
+  "column": "tool",
+  "to_table": "sn_devops_tool",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_pipeline",
+  "column": "tool",
+  "to_table": "sn_devops_tool",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_repository",
+  "column": "tool",
+  "to_table": "sn_devops_tool",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_test_summary",
+  "column": "tool",
+  "to_table": "sn_devops_tool",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_tool",
+  "column": "tool_integration",
+  "to_table": "sn_devops_tool_integration",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_commit",
+  "column": "work_item",
+  "to_table": "sn_devops_work_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_work_item",
+  "column": "parent",
+  "to_table": "sn_devops_work_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "routing_policy",
+  "to_table": "sn_disco_certmgmt_routing_policy",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_firewall_rule_task",
+  "column": "previous_firewall_rule_task",
+  "to_table": "sn_disco_firewall_rule_task",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2905,6 +4977,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "template",
+  "to_table": "sn_doc_word_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_model",
   "column": "classification_code",
   "to_table": "sn_ent_model_classification",
@@ -2915,6 +4994,20 @@
   "from_table": "task",
   "column": "sn_esign_esignature_configuration",
   "to_table": "sn_esign_configuration",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "primary_goal",
+  "to_table": "sn_gf_goal",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "primary_goal",
+  "to_table": "sn_gf_goal",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2936,6 +5029,27 @@
   "from_table": "sn_compliance_policy",
   "column": "audience",
   "to_table": "sn_grc_audience",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "original_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "grc_classification",
+  "to_table": "sn_grc_choice",
   "type": "reference",
   "confidence": "instance"
  },
@@ -3136,6 +5250,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vdr_risk_asmt_vdr_tiering_assessment",
+  "column": "vendor_tier",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_grc_content",
   "column": "current_version",
   "to_table": "sn_grc_content",
@@ -3174,6 +5295,20 @@
   "from_table": "sn_grc_issue",
   "column": "document",
   "to_table": "sn_grc_document",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_vdr_risk_asmt_reviewer_signature",
+  "to_table": "sn_grc_esignature",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_vdr_risk_asmt_vendor_signature",
+  "to_table": "sn_grc_esignature",
   "type": "reference",
   "confidence": "instance"
  },
@@ -3262,6 +5397,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_grc_item",
+  "to_table": "sn_grc_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_grc_issue",
   "column": "item",
   "to_table": "sn_grc_item",
@@ -3280,6 +5422,13 @@
   "column": "source",
   "to_table": "sn_grc_m2m_issue_base",
   "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_grc_profile",
+  "to_table": "sn_grc_profile",
+  "type": "reference",
   "confidence": "instance"
  },
  {
@@ -3724,6 +5873,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "fm_expense_line",
+  "column": "investment",
+  "to_table": "sn_invst_pln_invst_investment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_vulnerable_item",
   "column": "preferred_patch_update",
   "to_table": "sn_patch_dm_update",
@@ -3731,7 +5887,21 @@
   "confidence": "instance"
  },
  {
+  "from_table": "time_card",
+  "column": "resource_assignment",
+  "to_table": "sn_plng_att_core_resource_assignment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "ara_risk_assessment",
+  "to_table": "sn_risk_advanced_risk_assessment_instance",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_vdr_tiering_assessment",
   "column": "ara_risk_assessment",
   "to_table": "sn_risk_advanced_risk_assessment_instance",
   "type": "reference",
@@ -4193,6 +6363,55 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "partition",
+  "to_table": "sn_spm_ewd_partition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "partition",
+  "to_table": "sn_spm_ewd_partition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "partition",
+  "to_table": "sn_spm_ewd_partition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_portfolio",
+  "column": "partition",
+  "to_table": "sn_spm_ewd_partition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "partition",
+  "to_table": "sn_spm_ewd_partition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "partition",
+  "to_table": "sn_spm_ewd_partition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "time_card",
+  "column": "partition",
+  "to_table": "sn_spm_ewd_partition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_ti_observable",
   "column": "malicious_attachment",
   "to_table": "sn_ti_attachment",
@@ -4228,9 +6447,23 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_vdr_risk_asmt_assessment",
+  "to_table": "sn_vdr_risk_asmt_assessment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vdr_risk_asmt_assessment",
   "column": "repeating_assessment",
   "to_table": "sn_vdr_risk_asmt_repeating_assessment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "risk_area_definition",
+  "to_table": "sn_vdr_risk_asmt_risk_area_definition",
   "type": "reference",
   "confidence": "instance"
  },
@@ -4242,7 +6475,21 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "vdr_tiering_assessment",
+  "to_table": "sn_vdr_risk_asmt_vdr_tiering_assessment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "engagement",
+  "to_table": "sn_vdr_risk_asmt_vendor_engagement",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_vdr_tiering_assessment",
   "column": "engagement",
   "to_table": "sn_vdr_risk_asmt_vendor_engagement",
   "type": "reference",
@@ -4627,6 +6874,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_ex_sp_pro_portal_page",
+  "to_table": "sp_page",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_ex_sp_pro_portal",
+  "to_table": "sp_portal",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_service",
   "column": "spm_service_portfolio",
   "to_table": "spm_service_portfolio",
@@ -4655,6 +6916,48 @@
   "confidence": "instance"
  },
  {
+  "from_table": "std_change_proposal",
+  "column": "std_change_producer_version",
+  "to_table": "std_change_producer_version",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "std_change_record_producer",
+  "column": "current_version",
+  "to_table": "std_change_producer_version",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step",
+  "column": "standard_change_template",
+  "to_table": "std_change_record_producer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "std_change_proposal",
+  "column": "std_change_producer",
+  "to_table": "std_change_record_producer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "strategic_objectives",
+  "to_table": "strategic_objective",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "strategic_objectives",
+  "to_table": "strategic_objective",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_service_by_tags",
   "column": "service_family",
   "to_table": "svc_by_tags_service_families",
@@ -4665,6 +6968,41 @@
   "from_table": "cmdb_ci_service_auto",
   "column": "layer",
   "to_table": "svc_layer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_tool",
+  "column": "connection_alias",
+  "to_table": "sys_alias",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_tool",
+  "column": "feed_connection_alias",
+  "to_table": "sys_alias",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_tool",
+  "column": "release_connection_alias",
+  "to_table": "sys_alias",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "credential_alias",
+  "to_table": "sys_alias",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_tool",
+  "column": "connection_credential_template",
+  "to_table": "sys_alias_templates",
   "type": "reference",
   "confidence": "instance"
  },
@@ -4693,6 +7031,41 @@
   "from_table": "task",
   "column": "sn_esign_document",
   "to_table": "sys_attachment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "channel_user_profile",
+  "to_table": "sys_cs_channel_user_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "field_validation",
+  "to_table": "sys_cs_field_script_validator",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "provider_application",
+  "to_table": "sys_cs_provider_application",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric",
+  "column": "context",
+  "to_table": "sys_cs_virtual_agent_context",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "kb_knowledge_base",
+  "column": "data_policy",
+  "to_table": "sys_data_policy2",
   "type": "reference",
   "confidence": "instance"
  },
@@ -4753,6 +7126,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "notification_flow_context_id",
+  "to_table": "sys_flow_context",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "on_call_escalation",
+  "column": "subflow_context",
+  "to_table": "sys_flow_context",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_req_item",
   "column": "flow_context",
   "to_table": "sys_flow_context",
@@ -4776,6 +7163,20 @@
  {
   "from_table": "contract_sla",
   "column": "flow",
+  "to_table": "sys_hub_flow",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "kb_knowledge_base",
+  "column": "kb_publish_flow",
+  "to_table": "sys_hub_flow",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "kb_knowledge_base",
+  "column": "kb_retire_flow",
   "to_table": "sys_hub_flow",
   "type": "reference",
   "confidence": "instance"
@@ -4837,9 +7238,51 @@
   "confidence": "instance"
  },
  {
+  "from_table": "interaction",
+  "column": "application",
+  "to_table": "sys_scope",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "kb_knowledge_base",
+  "column": "application",
+  "to_table": "sys_scope",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "scope_application",
+  "to_table": "sys_scope",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_metadata",
   "column": "sys_scope",
   "to_table": "sys_scope",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "business_rule",
+  "to_table": "sys_script",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "delete_business_rule",
+  "to_table": "sys_script",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "user_field_business_rule",
+  "to_table": "sys_script",
   "type": "reference",
   "confidence": "instance"
  },
@@ -4854,6 +7297,34 @@
   "from_table": "sc_cat_item",
   "column": "template",
   "to_table": "sys_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step",
+  "column": "template",
+  "to_table": "sys_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "job",
+  "to_table": "sys_trigger",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "disable_ui_action",
+  "to_table": "sys_ui_action",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "enable_ui_action",
+  "to_table": "sys_ui_action",
   "type": "reference",
   "confidence": "instance"
  },
@@ -4902,6 +7373,83 @@
  {
   "from_table": "alm_asset",
   "column": "supported_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_entitlement",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_assessment_instance",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_result",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "overdue_notify_user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_type",
+  "column": "survey_owners",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asset_task",
+  "column": "requested_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "approver",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "business_owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "contract_administrator",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "contract_notification_participants",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "ast_contract",
+  "column": "renewal_contact",
   "to_table": "sys_user",
   "type": "reference",
   "confidence": "instance"
@@ -4984,6 +7532,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_firewall_sec_policy",
+  "column": "last_audited_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_hardware",
   "column": "most_frequent_user",
   "to_table": "sys_user",
@@ -5033,6 +7588,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_sam_sw_install",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmn_cost_center",
   "column": "manager",
   "to_table": "sys_user",
@@ -5061,6 +7623,55 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmn_rota",
+  "column": "catch_all_member",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_esc_step_def",
+  "column": "sys_users",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_member",
+  "column": "member",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_schedule_span",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_plan",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_plan",
+  "column": "closed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_plan",
+  "column": "opened_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "core_company",
   "column": "business_owners",
   "to_table": "sys_user",
@@ -5082,8 +7693,57 @@
   "confidence": "instance"
  },
  {
+  "from_table": "dmn_demand",
+  "column": "collaborators",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "demand_manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "project_manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "submitter",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "incident",
   "column": "caller_id",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "incident",
+  "column": "promoted_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "incident",
+  "column": "proposed_by",
   "to_table": "sys_user",
   "type": "reference",
   "confidence": "instance"
@@ -5103,6 +7763,41 @@
   "confidence": "instance"
  },
  {
+  "from_table": "incident_alert",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "closed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "opened_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "opened_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "kb_knowledge",
   "column": "author",
   "to_table": "sys_user",
@@ -5112,6 +7807,20 @@
  {
   "from_table": "kb_knowledge",
   "column": "revised_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "kb_knowledge_base",
+  "column": "kb_managers",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "kb_knowledge_base",
+  "column": "owner",
   "to_table": "sys_user",
   "type": "reference",
   "confidence": "instance"
@@ -5149,6 +7858,34 @@
   "column": "responsible_users",
   "to_table": "sys_user",
   "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_portfolio",
+  "column": "portfolio_manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "project_manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "resource_assignee",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "status_updated_by",
+  "to_table": "sys_user",
+  "type": "reference",
   "confidence": "instance"
  },
  {
@@ -5210,6 +7947,76 @@
  {
   "from_table": "problem_task",
   "column": "started_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "requested_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po",
+  "column": "requested_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_po_item",
+  "column": "requested_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_rec_slip_item",
+  "column": "received_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "proc_rec_slip_item",
+  "column": "requested_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "allocated_members_list",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "members_list",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "user_resource",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "roster_schedule_span_proposal",
+  "column": "proposed_cover",
   "to_table": "sys_user",
   "type": "reference",
   "confidence": "instance"
@@ -5313,6 +8120,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_cm_core_contract_request",
+  "column": "requested_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_compliance_policy",
   "column": "contributors",
   "to_table": "sys_user",
@@ -5392,6 +8206,69 @@
  {
   "from_table": "sn_customerservice_escalation",
   "column": "requested_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_app",
+  "column": "owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_work_item",
+  "column": "assignee",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_work_item",
+  "column": "owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_certificate_task",
+  "column": "approver",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_certificate_task",
+  "column": "requested_for",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "certificate_owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_firewall_audit_request",
+  "column": "approver",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_firewall_rule_task",
+  "column": "approver",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_firewall_rule_task",
+  "column": "requested_for",
   "to_table": "sys_user",
   "type": "reference",
   "confidence": "instance"
@@ -5593,6 +8470,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vdr_risk_asmt_vdr_tiering_assessment",
+  "column": "tiering_assessment_assessors",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_app_vulnerable_item",
   "column": "assigned_to",
   "to_table": "sys_user",
@@ -5747,6 +8631,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sys_user_delegate",
+  "column": "delegate",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_user_delegate",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_user_grmember",
   "column": "user",
   "to_table": "sys_user",
@@ -5769,6 +8667,13 @@
  },
  {
   "from_table": "sys_user_has_role",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_user_has_skill",
   "column": "user",
   "to_table": "sys_user",
   "type": "reference",
@@ -5831,6 +8736,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "time_card",
+  "column": "approved_by",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "time_card",
+  "column": "approver_list",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "time_card",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_asset",
   "column": "support_group",
   "to_table": "sys_user_group",
@@ -5880,8 +8806,57 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmn_rota",
+  "column": "group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_esc_step_def",
+  "column": "sys_user_groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_rota_escalation_set",
+  "column": "group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_schedule_span",
+  "column": "group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_plan",
+  "column": "assignment_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "interaction",
+  "column": "assignment_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "kb_knowledge",
   "column": "ownership_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "on_call_escalation",
+  "column": "group",
   "to_table": "sys_user_group",
   "type": "reference",
   "confidence": "instance"
@@ -5898,6 +8873,20 @@
   "column": "groups",
   "to_table": "sys_user_group",
   "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "pm_project",
+  "column": "group_resource_assignee",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "group_resource",
+  "to_table": "sys_user_group",
+  "type": "reference",
   "confidence": "instance"
  },
  {
@@ -5947,6 +8936,55 @@
   "column": "contributor_groups",
   "to_table": "sys_user_group",
   "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_app",
+  "column": "managed_by_group",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_plan",
+  "column": "team",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_step",
+  "column": "change_approval_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_tool",
+  "column": "managed_by_group",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "approval_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_certmgmt_task",
+  "column": "certificate_owner_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_disco_firewall_rule_task",
+  "column": "approval_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
   "confidence": "instance"
  },
  {
@@ -6055,6 +9093,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sys_user_has_skill",
+  "column": "inherited_from",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "task",
   "column": "assignment_group",
   "to_table": "sys_user_group",
@@ -6079,6 +9124,13 @@
   "from_table": "sys_user_has_role",
   "column": "included_in_role",
   "to_table": "sys_user_has_role",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sys_user_has_skill",
+  "column": "included_in_skill",
+  "to_table": "sys_user_has_skill",
   "type": "reference",
   "confidence": "instance"
  },
@@ -6125,6 +9177,55 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "task_id",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_outage",
+  "column": "task_number",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_health_result",
+  "column": "additional_tasks",
+  "to_table": "task",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_health_result",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "comm_plan",
+  "column": "source",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "dmn_demand",
+  "column": "related_records",
+  "to_table": "task",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "kb_knowledge",
   "column": "source",
   "to_table": "task",
@@ -6134,6 +9235,13 @@
  {
   "from_table": "problem",
   "column": "first_reported_by_task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "resource_plan",
+  "column": "task",
   "to_table": "task",
   "type": "reference",
   "confidence": "instance"
@@ -6244,6 +9352,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "task_outage",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "task_service_offering",
   "column": "task",
   "to_table": "task",
@@ -6258,9 +9373,44 @@
   "confidence": "instance"
  },
  {
+  "from_table": "time_card",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "fm_expense_line",
+  "column": "time_card",
+  "to_table": "time_card",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "time_card",
+  "column": "time_sheet",
+  "to_table": "time_sheet",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_user",
   "column": "time_sheet_policy",
   "to_table": "time_sheet_policy",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_devops_tool",
+  "column": "secure_token",
+  "to_table": "token_verification",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "asmt_metric_result",
+  "column": "sn_ex_sp_pro_topic",
+  "to_table": "topic",
   "type": "reference",
   "confidence": "instance"
  },
@@ -6275,6 +9425,13 @@
   "from_table": "sc_cat_item",
   "column": "taxonomy_topic",
   "to_table": "topic",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "treemap_metric",
+  "column": "dimension",
+  "to_table": "treemap_dimension",
   "type": "reference",
   "confidence": "instance"
  },
@@ -6300,6 +9457,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "interaction",
+  "column": "context",
+  "to_table": "v_interaction_context",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "core_company",
   "column": "vendor_type",
   "to_table": "vendor_type",
@@ -6307,9 +9471,23 @@
   "confidence": "instance"
  },
  {
+  "from_table": "asmt_assessment_instance",
+  "column": "sn_vdr_risk_asmt_additional_assignees",
+  "to_table": "vm_vdr_contact",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "task",
   "column": "wf_activity",
   "to_table": "wf_activity",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "on_call_escalation",
+  "column": "workflow_context",
+  "to_table": "wf_context",
   "type": "reference",
   "confidence": "instance"
  },

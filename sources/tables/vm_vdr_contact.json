@@ -1,0 +1,203 @@
+{
+  "table": "vm_vdr_contact",
+  "label": "Vendor Contact",
+  "extends": "sys_user",
+  "group": "grc",
+  "source": "instance",
+  "description": "A person at a vendor or other third party, stored as a kind of user. Use it to find whom to contact at a company.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-data-model.html"
+  ],
+  "notes": [
+    "Rows are also rows of sys_user. Leave out sys_class_name = vm_vdr_contact when you count your own employees.",
+    "The vendor is in company, inherited from sys_user. Name, email and phone come from there too.",
+    "country_str and department_str are text and do not join to our own organization tables.",
+    "The docs data model page once spells the table vm_dr_contact. The real name is vm_vdr_contact.",
+    "The checked instance has 25 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user",
+      "via": "vm_vdr_contact.sys_id -> sys_user",
+      "why": "Parent table"
+    },
+    {
+      "table": "core_company",
+      "via": "vm_vdr_contact.company -> core_company",
+      "why": "Vendor the person works for"
+    }
+  ],
+  "columns": [
+    {
+      "name": "assistant_name",
+      "label": "Assistant name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the contact's assistant.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "assistant_phone",
+      "label": "Assistant phone",
+      "type": "ph_number",
+      "choice": false,
+      "reference": null,
+      "description": "Phone number of the contact's assistant.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "country_str",
+      "label": "Country",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Country of the contact as free text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "department_str",
+      "label": "Department",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Department at the vendor as text. Not linked to our own departments.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "division",
+      "label": "Division",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Division at the vendor, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free notes about the contact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "other_phone",
+      "label": "Other phone",
+      "type": "ph_number",
+      "choice": false,
+      "reference": null,
+      "description": "Another phone number for the contact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "primary_contact",
+      "label": "Primary contact",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for the main contact of the vendor. Nothing proves there is only one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "registration_status",
+      "label": "Registration status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the registration invitation was sent and completed (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vendor Core",
+      "choices": [
+        {
+          "value": "not_sent",
+          "label": "Not sent"
+        },
+        {
+          "value": "sent",
+          "label": "Sent"
+        },
+        {
+          "value": "complete",
+          "label": "Complete"
+        }
+      ]
+    },
+    {
+      "name": "role",
+      "label": "Role",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "What the person handles at the vendor. Not a ServiceNow access role.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vendor Core",
+      "choices": [
+        {
+          "value": "business_continuity",
+          "label": "Business Continuity"
+        },
+        {
+          "value": "compliance",
+          "label": "Compliance"
+        },
+        {
+          "value": "finance",
+          "label": "Finance"
+        },
+        {
+          "value": "information_security",
+          "label": "Information Security"
+        },
+        {
+          "value": "legal",
+          "label": "Legal"
+        },
+        {
+          "value": "quality",
+          "label": "Quality"
+        },
+        {
+          "value": "sales",
+          "label": "Sales"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    }
+  ],
+  "plugin": "Vendor Core"
+}

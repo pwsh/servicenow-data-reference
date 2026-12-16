@@ -1,0 +1,993 @@
+{
+ "table": "dmn_demand",
+ "label": "Dmn Demand",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "apm_idea_action",
+   "label": "Action",
+   "type": "reference",
+   "reference": "apm_idea_action",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Enterprise Architecture action linked to the demand (inferred from the reference)."
+  },
+  {
+   "name": "approved_end_date",
+   "label": "Approved end date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Approved end, agreed after the demand was ranked. Copied to the project."
+  },
+  {
+   "name": "approved_start_date",
+   "label": "Approved start date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Approved start, agreed after the demand was ranked. Copied to the project."
+  },
+  {
+   "name": "assessment_required",
+   "label": "Assessment Required",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "True if stakeholders must assess the demand."
+  },
+  {
+   "name": "assumptions",
+   "label": "Assumptions",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Assumptions behind the scope and estimates."
+  },
+  {
+   "name": "barriers",
+   "label": "Barriers",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "What could stop the demand."
+  },
+  {
+   "name": "business_applications",
+   "label": "Impacted Business Applications",
+   "type": "glide_list",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Business applications the demand affects. List of sys_ids."
+  },
+  {
+   "name": "business_capabilities",
+   "label": "Business Capabilities",
+   "type": "glide_list",
+   "reference": "cmdb_ci_business_capability",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Business capabilities the demand supports. List of sys_ids."
+  },
+  {
+   "name": "business_case",
+   "label": "Business case",
+   "type": "html",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Reasons for the demand."
+  },
+  {
+   "name": "business_unit",
+   "label": "Business Unit",
+   "type": "reference",
+   "reference": "business_unit",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Business unit of the person who submitted the demand."
+  },
+  {
+   "name": "calculation_type",
+   "label": "Project calculation",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "NULL_OVERRIDE",
+     "label": "-- None --"
+    }
+   ],
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Whether task dates of the later project are calculated automatically or by hand."
+  },
+  {
+   "name": "capital_budget",
+   "label": "Capital budget",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Approved capital budget, summed over all fiscal years."
+  },
+  {
+   "name": "capital_outlay",
+   "label": "Capital expense",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Planned capital expense. Compare with capital_budget."
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "strategic",
+     "label": "Strategic"
+    },
+    {
+     "value": "operational",
+     "label": "Operational"
+    }
+   ],
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Strategic demands become projects or stories. Operational ones become changes or defects."
+  },
+  {
+   "name": "change",
+   "label": "Change",
+   "type": "reference",
+   "reference": "change_request",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Change request created from the demand."
+  },
+  {
+   "name": "close_demand",
+   "label": "Close Demand",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "When the demand closes by itself: on creation or on closure of the project."
+  },
+  {
+   "name": "collaborators",
+   "label": "Collaborators",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "People who may also edit the demand. List of sys_ids."
+  },
+  {
+   "name": "demand",
+   "label": "Demand",
+   "type": "composite_field",
+   "max_length": 300,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Technical combined display field. Not a link to another demand."
+  },
+  {
+   "name": "demand_actual_cost",
+   "label": "Demand Actual Cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Cost so far, calculated from approved time cards."
+  },
+  {
+   "name": "demand_actual_effort",
+   "label": "Demand Actual Effort",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Time spent so far, taken from approved time cards."
+  },
+  {
+   "name": "demand_manager",
+   "label": "Demand manager",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Person who manages the demand."
+  },
+  {
+   "name": "department",
+   "label": "Department",
+   "type": "reference",
+   "reference": "cmn_department",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Department of the demand, by default that of the submitter."
+  },
+  {
+   "name": "discount_rate",
+   "label": "Discount Rate %",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Interest rate in percent used for the net present value."
+  },
+  {
+   "name": "enablers",
+   "label": "Enablers",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "What helps the demand succeed."
+  },
+  {
+   "name": "expected_risk",
+   "label": "Risk Level",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "critical",
+     "label": "Critical"
+    },
+    {
+     "value": "high",
+     "label": "High"
+    },
+    {
+     "value": "moderate",
+     "label": "Moderate"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    },
+    {
+     "value": "planning",
+     "label": "Planning"
+    }
+   ],
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Expected risk level, chosen from a list. See score_risk for the scored value."
+  },
+  {
+   "name": "expected_roi",
+   "label": "ROI %",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Expected return in percent, based on total cost and financial return."
+  },
+  {
+   "name": "expense_type",
+   "label": "Expense type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "capex",
+     "label": "Capex"
+    },
+    {
+     "value": "opex",
+     "label": "Opex"
+    }
+   ],
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "Main kind of expense, capital or operating."
+  },
+  {
+   "name": "financial_benefit",
+   "label": "Financial benefit",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Expected gain in money before cost is deducted."
+  },
+  {
+   "name": "financial_return",
+   "label": "Financial return",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Expected gain after cost, worked out from benefit and total cost."
+  },
+  {
+   "name": "goal",
+   "label": "Goal",
+   "type": "reference",
+   "reference": "goal",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Single goal, in another table than primary_goal. See also goals."
+  },
+  {
+   "name": "goals",
+   "label": "Goals",
+   "type": "glide_list",
+   "reference": "goal",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Goals the demand supports. List of sys_ids."
+  },
+  {
+   "name": "idea",
+   "label": "Idea",
+   "type": "reference",
+   "reference": "idea",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Project Portfolio Suite",
+   "description": "Idea the demand was created from."
+  },
+  {
+   "name": "impacted_business_units",
+   "label": "Impacted Business Units",
+   "type": "glide_list",
+   "reference": "business_unit",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Business units that feel the effect of the demand. List of sys_ids."
+  },
+  {
+   "name": "in_scope",
+   "label": "In scope",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "What the demand covers."
+  },
+  {
+   "name": "investment_class",
+   "label": "Investment Class",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Whether the money keeps the business running or changes it."
+  },
+  {
+   "name": "investment_type",
+   "label": "Investment Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Main purpose of the investment."
+  },
+  {
+   "name": "irr_value",
+   "label": "Internal rate of return %",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Interest rate in percent at which the net present value is zero."
+  },
+  {
+   "name": "labor_costs",
+   "label": "Labor costs",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Expected cost of labor."
+  },
+  {
+   "name": "model_id",
+   "label": "Model ID",
+   "type": "reference",
+   "reference": "cmdb_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Product model the demand is about."
+  },
+  {
+   "name": "npv_value",
+   "label": "Net present value",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Value today of the expected future cash flows."
+  },
+  {
+   "name": "operational_budget",
+   "label": "Operating budget",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Approved operating budget, summed over all fiscal years."
+  },
+  {
+   "name": "operational_outlay",
+   "label": "Operating expense",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Planned operating expense. Compare with operational_budget."
+  },
+  {
+   "name": "other_costs",
+   "label": "Other costs",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Expected cost apart from labor."
+  },
+  {
+   "name": "out_of_scope",
+   "label": "Out of scope",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "What the demand does not cover."
+  },
+  {
+   "name": "partition",
+   "label": "Partition",
+   "type": "reference",
+   "reference": "sn_spm_ewd_partition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "SPM Enterprise-Wide Deployment",
+   "description": "Data partition that decides who may see the row. Set by the system."
+  },
+  {
+   "name": "portfolio",
+   "label": "Portfolio",
+   "type": "reference",
+   "reference": "pm_portfolio",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Portfolio the demand belongs to."
+  },
+  {
+   "name": "primary_goal",
+   "label": "Primary goal",
+   "type": "reference",
+   "reference": "sn_gf_goal",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Goal Framework",
+   "description": "Most important goal, in the table sn_gf_goal."
+  },
+  {
+   "name": "primary_program",
+   "label": "Program",
+   "type": "reference",
+   "reference": "pm_program",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Program Management",
+   "description": "Program the demand belongs to."
+  },
+  {
+   "name": "project",
+   "label": "Project",
+   "type": "reference",
+   "reference": "pm_project",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Project Portfolio Suite",
+   "description": "Project created from the demand. Empty if none exists yet."
+  },
+  {
+   "name": "project_manager",
+   "label": "Project Manager",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Manager of the project that comes from the demand."
+  },
+  {
+   "name": "rate_model",
+   "label": "Rate Model",
+   "type": "reference",
+   "reference": "rate_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Rates used to turn hours into cost."
+  },
+  {
+   "name": "related_records",
+   "label": "Related Records",
+   "type": "glide_list",
+   "reference": "task",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Other tickets linked to the demand, such as changes, problems or projects. List of sys_ids."
+  },
+  {
+   "name": "requested_by",
+   "label": "Planned end date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Planned end date. Despite the name it holds a date, not a person."
+  },
+  {
+   "name": "resource_allocated_cost",
+   "label": "Resource allocated cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Project Portfolio Suite",
+   "description": "Cost of the people confirmed for the demand."
+  },
+  {
+   "name": "resource_planned_cost",
+   "label": "Resource planned cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Project Portfolio Suite",
+   "description": "Cost of the people planned for the demand."
+  },
+  {
+   "name": "risk_of_not_performing",
+   "label": "Risk of not performing",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "What could go wrong if the demand is refused."
+  },
+  {
+   "name": "risk_of_performing",
+   "label": "Risk of performing",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "What could go wrong if the demand is done."
+  },
+  {
+   "name": "score",
+   "label": "Score",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Total demand score. High risk or size lowers it."
+  },
+  {
+   "name": "score_cost",
+   "label": "Cost",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Part of the score for cost."
+  },
+  {
+   "name": "score_risk",
+   "label": "Risk",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Part of the score for risk, from the assessment."
+  },
+  {
+   "name": "score_size",
+   "label": "Size",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Part of the score for size, from the assessment."
+  },
+  {
+   "name": "score_strategic_allignment",
+   "label": "Strategic Alignment",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Part of the score for strategic fit. The column name is misspelled in the system."
+  },
+  {
+   "name": "score_value",
+   "label": "Value",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Part of the score for business value."
+  },
+  {
+   "name": "size",
+   "label": "T-Shirt size",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "small",
+     "label": "S - Small"
+    },
+    {
+     "value": "medium",
+     "label": "M - Medium"
+    },
+    {
+     "value": "large",
+     "label": "L - Large"
+    },
+    {
+     "value": "xlarge",
+     "label": "XL - Extra Large"
+    },
+    {
+     "value": "xxlarge",
+     "label": "XXL - Extra Extra Large"
+    }
+   ],
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Rough size of the demand, from small to extra extra large."
+  },
+  {
+   "name": "software_model",
+   "label": "Software Model",
+   "type": "reference",
+   "reference": "cmdb_software_product_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Software model the demand is about."
+  },
+  {
+   "name": "stage",
+   "label": "Stage",
+   "type": "decoration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Technical display field for the stage."
+  },
+  {
+   "name": "start_date",
+   "label": "Planned start date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Planned start date. The planned end is in requested_by."
+  },
+  {
+   "name": "strategic_objectives",
+   "label": "Strategies",
+   "type": "glide_list",
+   "reference": "strategic_objective",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Strategies the demand supports. List of sys_ids."
+  },
+  {
+   "name": "submitted_date",
+   "label": "Submitted on",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Day the demand was submitted."
+  },
+  {
+   "name": "submitter",
+   "label": "Submitted by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Person who submitted the demand."
+  },
+  {
+   "name": "total_costs",
+   "label": "Total planned cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "Planned capital and operating expense together."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Management",
+   "description": "What the demand will become, such as a project or change. Choices depend on the category."
+  },
+  {
+   "name": "visited_state",
+   "label": "Visited States",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "dmn_demand",
+   "confidence": "instance",
+   "plugin": "Demand Core",
+   "description": "Technical list of states the demand has already passed."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-business-management/strategic-planning/demand-form-dw.html",
+  "https://www.servicenow.com/docs/r/it-business-management/demand-management/r_DemandManagementProcessFlow.html",
+  "https://www.servicenow.com/docs/r/it-business-management/demand-management/reset-demand-to-draft-state.html",
+  "https://www.servicenow.com/docs/r/it-business-management/components-installed-with-ewd.html"
+ ],
+ "plugin": "SPM Enterprise-Wide Deployment"
+}

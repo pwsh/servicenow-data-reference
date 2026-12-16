@@ -1,0 +1,219 @@
+{
+ "table": "apm_app_indicator_score",
+ "label": "Indicator Score",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "apm_application_profile_indicator",
+   "label": "Indicator",
+   "type": "reference",
+   "reference": "apm_application_profile_indicator",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Profile indicator that was scored. Leads to both the indicator and the scoring profile."
+  },
+  {
+   "name": "application_weight",
+   "label": "Application weight",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Raw measured value of the item for this indicator, before normalizing (inferred from the docs on technology risk)."
+  },
+  {
+   "name": "cmdb_ci_business_app",
+   "label": "Configuration Item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Item that was scored. Points to cmdb_ci, so it may also be a business capability."
+  },
+  {
+   "name": "fiscal_period",
+   "label": "Fiscal period",
+   "type": "reference",
+   "reference": "fiscal_period",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Period the indicator score belongs to."
+  },
+  {
+   "name": "indicator_score",
+   "label": "Indicator score",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Score of the item on this indicator in the period."
+  },
+  {
+   "name": "max_weight",
+   "label": "Target maximum",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Upper target value used for the scale when the score was made."
+  },
+  {
+   "name": "min_weight",
+   "label": "Target minimum",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Lower target value used for the scale when the score was made."
+  },
+  {
+   "name": "normalized_value",
+   "label": "Normalized value",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Raw value converted to a common scale, so that different indicators can be compared."
+  },
+  {
+   "name": "total_weight",
+   "label": "Total weight",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Total weight used in the calculation. How it is formed is not documented in the pages read."
+  },
+  {
+   "name": "valid_from",
+   "label": "Valid from",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "First day the score is valid."
+  },
+  {
+   "name": "valid_to",
+   "label": "Valid to",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "apm_app_indicator_score",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Last day the score is valid."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-attach-profile-indicators-with-application-scoring-profiles.html",
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-with-eaw.html",
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-schedule-job-generate-tpm-risk.html"
+ ],
+ "plugin": "Enterprise Architecture"
+}

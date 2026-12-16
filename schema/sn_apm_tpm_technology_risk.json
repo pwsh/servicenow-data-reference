@@ -1,0 +1,161 @@
+{
+ "table": "sn_apm_tpm_technology_risk",
+ "label": "TLM Technology Risk",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "fiscal_period",
+   "label": "Fiscal period",
+   "type": "reference",
+   "reference": "fiscal_period",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_technology_risk",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Month the risk score is for. Filter on one month."
+  },
+  {
+   "name": "product_edition",
+   "label": "Product edition",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_technology_risk",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Edition, for rows about a software product (inferred)."
+  },
+  {
+   "name": "product_version",
+   "label": "Product version",
+   "type": "string",
+   "max_length": 75,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_technology_risk",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Version, for rows about a software product (inferred)."
+  },
+  {
+   "name": "risk_score",
+   "label": "Risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_technology_risk",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Lifecycle risk score. A product or model has at most 100. Services and applications are sums and can be higher."
+  },
+  {
+   "name": "table_name",
+   "label": "Table Name",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_technology_risk",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Table of the scored record. Use it to separate applications, services, products and models."
+  },
+  {
+   "name": "technology",
+   "label": "Technology",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_technology_risk",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "The scored record itself. Holds a sys_id from the table in table_name."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-schedule-job-generate-tpm-risk.html",
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-with-eaw.html"
+ ],
+ "plugin": "Technology Portfolio Management"
+}

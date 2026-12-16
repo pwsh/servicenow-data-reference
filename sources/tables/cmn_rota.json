@@ -1,0 +1,317 @@
+{
+  "table": "cmn_rota",
+  "label": "Shift",
+  "extends": null,
+  "group": "oncall",
+  "description": "One on-call shift of a support group: which hours are covered and what happens when nobody responds. Start here for questions about who is on call for a group.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/manage-schedules-and-shifts.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/oncall-schedule-engine.html"
+  ],
+  "notes": [
+    "Chain: cmn_rota (group) -> cmn_rota_roster (rota) -> cmn_rota_member (roster) -> cmn_schedule (rotation_schedule) -> cmn_schedule_span (schedule).",
+    "Who is on call now, step by step: take active shifts of the group whose state is not draft, their active rosters, and members with from <= today and to empty or >= today. Then find the member whose rotation schedule has an entry that covers this moment, and check that the moment also lies inside cmn_rota.schedule.",
+    "Plain SQL cannot answer this reliably. A repeating entry is stored once with its repeat rule, so the current turn has to be computed, in the schedule's time zone. Then exclusions, time off and cover entries still have to be applied. Use the on-call calendar or the platform's on-call script functions for the live answer (script functions not checked).",
+    "SQL works well for coverage reports: groups without an active shift, rosters without members, shifts still in draft.",
+    "state is empty for a published shift, so test for empty or not equal to draft.",
+    "One group can have several shifts, and one shift several rosters. Expect more than one person on call.",
+    "Instance check: plugin: Not on a base instance; created by the On-Call Scheduling plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user_group",
+      "via": "cmn_rota.group -> sys_user_group",
+      "why": "Group that the shift covers."
+    },
+    {
+      "table": "cmn_rota_roster",
+      "via": "cmn_rota_roster.rota -> cmn_rota",
+      "why": "Rosters of the shift."
+    },
+    {
+      "table": "cmn_schedule",
+      "via": "cmn_rota.schedule -> cmn_schedule",
+      "why": "Hours that need coverage."
+    },
+    {
+      "table": "cmn_rota_escalation_set",
+      "via": "cmn_rota_escalation_set.cmn_rota -> cmn_rota",
+      "why": "Custom escalation rules."
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the shift is in use. Filter on true for current coverage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "background_color",
+      "label": "Background Color",
+      "type": "color",
+      "choice": false,
+      "reference": null,
+      "description": "Color of the shift in the calendar. Display only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "based_on",
+      "label": "Based on",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_schedule",
+      "description": "Schedule this shift was derived from, if any.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "catch_all",
+      "label": "Catch-all",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Who is contacted last when nobody in the escalation answered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "group_manager",
+          "label": "Notify Group Manager"
+        },
+        {
+          "value": "individual",
+          "label": "Notify Individual"
+        },
+        {
+          "value": "all",
+          "label": "Notify All"
+        }
+      ]
+    },
+    {
+      "name": "catch_all_member",
+      "label": "Catch-all member",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The one person contacted when the last-resort option is an individual.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "catch_all_roster",
+      "label": "Catch-all roster",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_rota_roster",
+      "description": "Roster contacted as last resort when the whole escalation went unanswered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "catch_all_wait_time",
+      "label": "Catch-all wait time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Waiting time that belongs to the last-resort contact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "coverage_interval",
+      "label": "Get coverage for",
+      "type": "repeat_count",
+      "choice": false,
+      "reference": null,
+      "description": "How many days or weeks of coverage to fetch; the unit is in coverage_lead_type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "coverage_lead_type",
+      "label": "Coverage interval",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Unit for coverage_interval, daily or weekly.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "daily",
+          "label": "Daily"
+        },
+        {
+          "value": "weekly",
+          "label": "Weekly"
+        }
+      ]
+    },
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Support group that the shift covers. Start here to find on-call people for a group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "last_reminder_time",
+      "label": "Last reminder time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the most recent reminder about upcoming on-call duty went out for this shift.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the shift.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "override_user_contact_preference",
+      "label": "Override user preference",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the shift's contact settings win over each person's own.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "reminder_lead_time",
+      "label": "Reminder lead time (days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days before duty starts that the reminder is sent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "schedule",
+      "label": "Schedule",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_schedule",
+      "description": "Hours during which the shift needs coverage. Not who is on duty; that is per member.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "schedule_engine",
+      "label": "Schedule engine",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Which generation of the scheduling logic computes the rotations.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "old_schedule_engine",
+          "label": "Old schedule engine"
+        },
+        {
+          "value": "2024_schedule_engine",
+          "label": "2024 schedule engine"
+        }
+      ]
+    },
+    {
+      "name": "send_reminders",
+      "label": "Send on-call reminders",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether members get reminders of upcoming duty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Draft while unfinished; empty means the shift is published.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "draft",
+          "label": "Draft"
+        }
+      ]
+    },
+    {
+      "name": "use_custom_escalation",
+      "label": "Use custom escalation",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when escalation follows the shift's escalation sets, not the plain roster order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    }
+  ],
+  "source": "instance",
+  "plugin": "On-Call Scheduling",
+  "display_field_confidence": "inferred"
+}

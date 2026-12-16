@@ -507,8 +507,8 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | `set_reminder` | Set reminder | boolean |  | True if reminders are sent. |
 | `stage` | Stage | reference | `sn_hr_le_activity_set` | Activity set of the lifecycle event the task belongs to. |
 | `start_date` | Start date | glide_date_time |  | Start of the scheduled meeting or activity. |
-| `survey` | Survey | reference | `asmt_metric_type` | Survey the employee takes. |
-| `survey_instance` | Survey instance | reference | `asmt_assessment_instance` | The employee's copy of the survey, with the answers. |
+| `survey` | Survey | reference | [`asmt_metric_type`](../tables/asmt_metric_type.md) | Survey the employee takes. |
+| `survey_instance` | Survey instance | reference | [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | The employee's copy of the survey, with the answers. |
 | `suspend_request` | Suspend request | boolean |  | True if the case should wait for this task. |
 | `task_support_team` | Task support team | string |  | Whether the support team is taken from the workspace or from users and groups. |
 | `template` | Template | reference | `sn_hr_core_template` | Task template that filled the form. |

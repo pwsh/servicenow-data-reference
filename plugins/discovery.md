@@ -59,13 +59,13 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_discovered_subnet` | A subnet seen during discovery. | Discovery network sensors. |
 | `cmdb_ci_appl_kafka_topic` | A Kafka topic; representative of the middleware classes added by patterns. | The Kafka application pattern. |
 | `cmdb_ci_cloud_function` | A serverless function in a cloud account. | Cloud discovery patterns. |
-| `cmdb_ci_certificate` | A unique TLS/SSL certificate shared by the endpoints that use it. | Certificate discovery patterns. |
+| [`cmdb_ci_certificate`](../tables/cmdb_ci_certificate.md) | A unique TLS/SSL certificate shared by the endpoints that use it. | Certificate discovery patterns. |
 | [`task_ci`](../tables/task_ci.md) | Link between a task and a CI; gains discovery columns here. | Users on the task form and Discovery for the discovery columns. |
 | [`core_company`](../tables/core_company.md) | Companies and manufacturers; gains normalization flags here. | The normalization service and users. |
 
 ## Tables added
 
-238 tables, grouped by the class they extend.
+239 tables, grouped by the class they extend.
 
 ### Extends [`cmdb_ci`](../tables/cmdb_ci.md)
 
@@ -78,7 +78,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_api_product_bundle` | API Product Bundle | no | Bundle of APIs offered together as a product; populated from API gateway discovery. |
 | `cmdb_ci_appl_ibm_mq_channel` | IBM MQ Channel | no | IBM MQ channel between queue managers; populated by IBM MQ discovery. |
 | `cmdb_ci_business_process_activity` | Business Process Activity | no | A step or activity in a business process model; populated by process mapping or manually. |
-| `cmdb_ci_certificate` | Unique Certificate | no | A unique TLS/SSL certificate, shared across the endpoints that use it; populated by certificate discovery. |
+| [`cmdb_ci_certificate`](../tables/cmdb_ci_certificate.md) | Unique Certificate | yes | A unique TLS/SSL certificate, shared across the endpoints that use it; populated by certificate discovery. |
 | `cmdb_ci_cloud_org` | Cloud Organizations | no | Cloud organization or tenant grouping several accounts; populated by cloud discovery. |
 | `cmdb_ci_cloud_space` | IBM Cloud Space | no | IBM Cloud / Cloud Foundry space; populated by cloud discovery. |
 | `cmdb_ci_cluster_resource_group` | Cluster Resource Group | no | Resource group of a failover cluster; populated by cluster discovery. |
@@ -91,8 +91,8 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_dns_resource_record` | DNS Resource Record | no | A DNS resource record (A, CNAME and so on); populated by DNS or IPAM integrations. |
 | `cmdb_ci_dns_zone` | Azure DNS Zone | no | Azure DNS zone; populated by Azure discovery. |
 | `cmdb_ci_firewall_device_group` | Firewall Device Group | no | Group of firewall devices managed together; populated by firewall-manager patterns. |
-| `cmdb_ci_firewall_manager` | Firewall Manager | no | Central firewall management server; populated by firewall patterns. |
-| `cmdb_ci_firewall_sec_policy` | Firewall Security Policy | no | Firewall security policy; populated by firewall patterns. |
+| [`cmdb_ci_firewall_manager`](../tables/cmdb_ci_firewall_manager.md) | Firewall Manager | yes | Central firewall management server; populated by firewall patterns. |
+| [`cmdb_ci_firewall_sec_policy`](../tables/cmdb_ci_firewall_sec_policy.md) | Firewall Security Policy | yes | Firewall security policy; populated by firewall patterns. |
 | `cmdb_ci_gcp_folder` | Google Organization Folder | no | Google Cloud organization folder; populated by GCP discovery. |
 | `cmdb_ci_good` | Good | no | BlackBerry/Good mobile management server; populated by its pattern. |
 | `cmdb_ci_incomplete_ip` | Incomplete IP Identified Device | no | Device identified only by IP address because Discovery could not classify it fully; created by Discovery. |
@@ -118,7 +118,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_sap_namespace` | SAP Namespace | no | SAP namespace; populated by SAP discovery. |
 | `cmdb_ci_sap_note` | SAP Note | no | SAP note; populated by SAP discovery or imports. |
 | `cmdb_ci_sap_note_implementation` | SAP Note Implementation | no | Implementation status of an SAP note on a system; populated by SAP discovery. |
-| `cmdb_ci_sdlc_component` | SDLC Component | no | Software development lifecycle component (repo, pipeline); populated by DevOps integrations. |
+| [`cmdb_ci_sdlc_component`](../tables/cmdb_ci_sdlc_component.md) | SDLC Component | yes | Software development lifecycle component (repo, pipeline); populated by DevOps integrations. |
 | `cmdb_ci_sim_card` | SIM Card | no | Mobile SIM card; created manually or imported. |
 | `cmdb_ci_site` | Site | no | Physical site or location-like CI; created manually or imported. |
 | `cmdb_ci_storage_cg` | Storage Consistency Group | no | Storage consistency group; populated by storage patterns. |
@@ -271,6 +271,12 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_sun_dir_proxy_server` | Sun Directory Proxy Server | no | Sun directory proxy server; populated by directory patterns. |
 | `cmdb_ci_sun_ldap_dir_server` | Sun LDAP Server | no | Sun LDAP directory server; populated by directory patterns. |
 
+### Extends [`cmdb_ci_ip_firewall`](../tables/cmdb_ci_ip_firewall.md)
+
+| Table | Label | Curated | Note |
+|---|---|---|---|
+| [`cmdb_ci_firewall_device`](../tables/cmdb_ci_firewall_device.md) | Firewall Device | yes | A firewall device, usually found through its central manager. |
+
 ### Extends [`cmdb_ci_lb`](../tables/cmdb_ci_lb.md)
 
 | Table | Label | Curated | Note |
@@ -396,8 +402,10 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 | Package | Tables | Own columns | Curated here |
 |---|---|---|---|
-| Configuration Management (CMDB) | 1 | 3 |  |
+| CMDB CI Class Models | 17 | 154 | [`cmdb_ci_certificate`](../tables/cmdb_ci_certificate.md), [`cmdb_ci_firewall_device`](../tables/cmdb_ci_firewall_device.md), [`cmdb_ci_firewall_manager`](../tables/cmdb_ci_firewall_manager.md), [`cmdb_ci_firewall_sec_policy`](../tables/cmdb_ci_firewall_sec_policy.md) |
+| Configuration Management (CMDB) | 20 | 165 | [`cmdb_health_result`](../tables/cmdb_health_result.md) |
 | Discovery and Service Mapping Patterns | 40 | 301 |  |
+| Global | 8 | 248 |  |
 | ITOM Content Service | 13 | 137 |  |
 
 ## Columns added to existing tables
@@ -432,6 +440,7 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | `cmdb_ci_azure_ai_foundry` | `azure_service_kind` | Azure Service Kind | string |  | Azure resource kind reported for the AI Foundry resource. (inactive) |
 | `cmdb_ci_azure_ai_foundry` | `azure_service_type` | Azure Service Type | string |  | Azure resource type string for the AI Foundry resource. (inactive) |
 | `cmdb_ci_azure_ai_project` | `azure_project_kind` | Azure Project Kind | string |  | Azure resource kind reported for the AI project. (inactive) |
+| [`cmdb_ci_business_app`](../tables/cmdb_ci_business_app.md) | `planned_disposition_date` | Planned disposition date | glide_date |  | Day the planned disposition should take effect. |
 | `cmdb_ci_cloud_database` | `automated_backup` | Automated Backups | string |  | Automated backup setting or retention reported by the provider. (inactive) |
 | `cmdb_ci_cloud_database` | `cpu_count` | CPU Count | string |  | Number of vCPUs of the database instance. (inactive) |
 | `cmdb_ci_cloud_database` | `deletion_protection_enabled` | Deletion Protection Enabled | boolean |  | True when the provider blocks deletion of the database. (inactive) |
@@ -531,7 +540,7 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `allotted_electric_power_unit` | Allotted Electric Power unit | choice |  | Unit for allotted_electric_power. (inactive) |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `cmdb_ci_vm_object` | Virtual Machine Object | reference | [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | Virtual machine object that corresponds to this hardware record. (inactive) |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `frame_identification_code` | Frame Identification Code | string |  | Identification code of the frame, as text (exact use not verified). (inactive) |
-| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `os_install` | OS Install | reference | `cmdb_sam_sw_install` | Software installation record for the operating system on this device. |
+| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `os_install` | OS Install | reference | [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | Software installation record for the operating system on this device. |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `service_tag` | Service Tag | string |  | Manufacturer's service tag of the device. Compare with serial_number, which is a separate column. (inactive) |
 | `cmdb_ci_hyper_v_instance` | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik cluster protecting the VM. (inactive) |
 | `cmdb_ci_hyper_v_instance` | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik cluster protecting the VM. (inactive) |

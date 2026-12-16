@@ -11,11 +11,11 @@ Some tables and columns exist only after a plugin or Store app is installed. Eac
 
 | Plugin | Plugin ID | Export | Tables | Columns | Choices |
 |---|---|---|---|---|---|
-| [Discovery](discovery.md) | com.snc.discovery | `instance-discovery` | 238 | 1113 | 31 |
-| [Software Asset Management](software-asset-management.md) | com.sn_samp_master | `instance-discovery` | 6 | 152 | 108 |
+| [Discovery](discovery.md) | com.snc.discovery | `instance-discovery` | 239 | 1127 | 31 |
+| [Software Asset Management](software-asset-management.md) | com.sn_samp_master | `instance-discovery` | 7 | 204 | 108 |
 | [Service Mapping](service-mapping.md) | com.snc.service-mapping | `instance-servicemapping` | 3 | 9 | 5 |
 | [Event Management](event-management.md) | com.glideapp.itom.snac | `instance-itsm` | 5 | 16 | 14 |
-| [SOW ITSM Advanced Applications](itsm-applications.md) | sn_sow_itsm_adv_ct | `instance-itsm` | 1 | 12 | 12 |
+| [SOW ITSM Advanced Applications](itsm-applications.md) | sn_sow_itsm_adv_ct | `instance-itsm` | 3 | 29 | 12 |
 | [Vulnerability Response Dependencies](vulnerability-response-dependencies.md) | com.snc.vul_dep | `instance-vr` | 0 | 0 | 0 |
 | [GRC: GRC Profile Dependencies](grc-profile-dependencies.md) | com.snc.grc_profile_dep | `instance-grc` | 1 | 49 | 10 |
 | [Security Incident Response Dependencies](security-incident-response-dependencies.md) | com.snc.si_dep | `instance-sir` | 4 | 83 | 49 |
@@ -24,22 +24,32 @@ Some tables and columns exist only after a plugin or Store app is installed. Eac
 | [Security Incident Response](security-incident-response.md) | sn_si | `instance-sir-app` | 7 | 98 | 10 |
 | [AI Control Tower](ai-control-tower.md) | sn_ai_governance | `instance-modules` | 4 | 14 | 26 |
 | [Configuration Compliance](configuration-compliance.md) | sn_vulc | `instance-modules` | 4 | 177 | 88 |
-| [Customer Service Management](customer-service-management.md) | sn_customerservice | `instance-modules` | 5 | 109 | 61 |
-| [Field Service Management](field-service-management.md) | sn_wm_core | `instance-modules` | 4 | 37 | 17 |
-| [GRC: Audit Management](grc-audit-management.md) | sn_audit | `instance-modules` | 2 | 48 | 0 |
-| [GRC: Policy and Compliance Management](grc-policy-and-compliance.md) | sn_compliance | `instance-modules` | 26 | 413 | 170 |
+| [Customer Service Management](customer-service-management.md) | sn_customerservice | `instance-modules` | 6 | 180 | 61 |
+| [Field Service Management](field-service-management.md) | sn_wm_core | `instance-modules` | 6 | 60 | 17 |
+| [GRC: Audit Management](grc-audit-management.md) | sn_audit | `instance-modules` | 3 | 50 | 0 |
+| [GRC: Policy and Compliance Management](grc-policy-and-compliance.md) | sn_compliance | `instance-modules` | 26 | 422 | 170 |
 | [GRC: Risk Management](grc-risk-management.md) | sn_risk | `instance-modules` | 6 | 75 | 37 |
-| [Project, Portfolio and Financial Management](project-and-financial-management.md) | com.snc.financial_planning_pmo | `instance-modules` | 2 | 29 | 21 |
-| [Service Graph Connectors](service-graph-connectors.md) | sn_cmdb_int_util (Integration Commons for CMDB; each connector has its own scope) | `instance-modules` | 0 | 2 | 16 |
+| [Project, Portfolio and Financial Management](project-and-financial-management.md) | com.snc.financial_planning_pmo | `instance-modules` | 9 | 297 | 21 |
+| [Service Graph Connectors](service-graph-connectors.md) | sn_cmdb_int_util (Integration Commons for CMDB; each connector has its own scope) | `instance-modules` | 0 | 4 | 16 |
 | [Smart Assessment Engine](smart-assessments.md) | sn_smart_asmt | `instance-modules` | 0 | 0 | 0 |
-| [Third-party Risk Management](third-party-risk-management.md) | sn_vdr_risk_asmt | `instance-modules` | 1 | 49 | 8 |
+| [Third-party Risk Management](third-party-risk-management.md) | sn_vdr_risk_asmt | `instance-modules` | 3 | 91 | 8 |
 | [Vulnerability Response Patch Orchestration](vulnerability-patch-orchestration.md) | sn_vul_patch_orch | `instance-modules` | 0 | 6 | 0 |
 | [AIOps Experience](aiops-experience.md) | sn_sow_aiops | `instance-hr` | 0 | 0 | 0 |
 | [Cloud Discovery Workspace](cloud-discovery-workspace.md) | sn_cloud_ops_ws | `instance-hr` | 0 | 0 | 0 |
 | [CSDM Activation](csdm-activation.md) | com.snc.cmdb.csdm.activation | `instance-hr` | 0 | 0 | 0 |
-| [Employee Center Pro and Content Publishing](employee-center.md) | com.sn_ex_employee_center_pro | `instance-hr` | 2 | 8 | 3 |
+| [Employee Center Pro and Content Publishing](employee-center.md) | com.sn_ex_employee_center_pro | `instance-hr` | 2 | 16 | 3 |
 | [HR Service Delivery](hr-service-delivery.md) | com.sn_hr_core | `instance-hr` | 13 | 275 | 74 |
 | [Performance Analytics](performance-analytics.md) | com.snc.pa.premium | `instance-hr` | 11 | 155 | 0 |
+| [Certificate Inventory and Management](certificate-inventory-and-management.md) | sn_disco_certmgmt | `instance-planning` | 3 | 59 | 0 |
+| [Change Risk Assessment](change-risk-assessment.md) | com.snc.change_management.risk_assessment | `instance-planning` | 1 | 6 | 0 |
+| [Contracts Core](contracts-core.md) | sn_cm_core | `instance-planning` | 1 | 37 | 0 |
+| [DevOps Change Velocity](devops-change-velocity.md) | sn_devops_chgvlcty | `instance-planning` | 16 | 228 | 1 |
+| [Enterprise Architecture](enterprise-architecture.md) | com.snc.apm | `instance-planning` | 8 | 77 | 0 |
+| [Features that were already active](features-active-by-default.md) | several | `instance-planning` | 12 | 361 | 0 |
+| [Firewall Audits and Reporting](firewall-audits-and-reporting.md) | sn_disco_firewall | `instance-planning` | 2 | 30 | 0 |
+| [Major Incident Management](major-incident-management.md) | com.snc.incident.mim | `instance-planning` | 4 | 50 | 0 |
+| [On-Call Scheduling](on-call-scheduling.md) | com.snc.on_call_rotation | `instance-planning` | 8 | 100 | 0 |
+| [Procurement](procurement.md) | com.snc.procurement | `instance-planning` | 4 | 74 | 0 |
 
 ## How the inventory was made
 

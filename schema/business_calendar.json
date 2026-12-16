@@ -1,0 +1,259 @@
+{
+ "table": "business_calendar",
+ "label": "Business Calendar",
+ "release": "brazil",
+ "extends": "sys_metadata",
+ "ancestors": [
+  "sys_metadata"
+ ],
+ "children": [
+  "cmn_schedule"
+ ],
+ "descendants": [
+  "cmn_schedule"
+ ],
+ "display_field": "label",
+ "group": "platform",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "cal_type",
+   "label": "Calendar Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "business_calendar",
+     "label": "Business Calendar"
+    },
+    {
+     "value": "fiscal_calendar",
+     "label": "Fiscal Calendar"
+    }
+   ],
+   "defined_on": "business_calendar",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Whether it is a business or a fiscal calendar."
+  },
+  {
+   "name": "calendar_name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "business_calendar",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Name of the calendar. For schedules, read cmn_schedule.name."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "business_calendar",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Free text about the calendar."
+  },
+  {
+   "name": "is_legacy_schedule",
+   "label": "Is legacy schedule",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "True when the row is a classic schedule (inferred from the name)."
+  },
+  {
+   "name": "label",
+   "label": "Label",
+   "type": "translated_field",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "business_calendar",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Translated singular label shown to users."
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "business_calendar",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "business_calendar",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Calendar whose hours limit this one. Empty if it stands alone."
+  },
+  {
+   "name": "plural_label",
+   "label": "Plural label",
+   "type": "translated_field",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "business_calendar",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Translated plural label."
+  },
+  {
+   "name": "time_zone",
+   "label": "Time zone",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "NULL_OVERRIDE",
+     "label": "-- Floating --"
+    }
+   ],
+   "defined_on": "business_calendar",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Time zone of the calendar. Empty means floating, so no fixed zone."
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "Business Calendars"
+}

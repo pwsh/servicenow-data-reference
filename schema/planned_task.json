@@ -9,12 +9,14 @@
  "children": [
   "sn_audit_engagement",
   "sn_grc_issue",
-  "sn_vdr_risk_asmt_assessment"
+  "sn_vdr_risk_asmt_assessment",
+  "sn_vdr_risk_asmt_vdr_tiering_assessment"
  ],
  "descendants": [
   "sn_audit_engagement",
   "sn_grc_issue",
-  "sn_vdr_risk_asmt_assessment"
+  "sn_vdr_risk_asmt_assessment",
+  "sn_vdr_risk_asmt_vdr_tiering_assessment"
  ],
  "display_field": "number",
  "group": "task",
@@ -1908,6 +1910,18 @@
    "confidence": "instance",
    "plugin": "Human Resources: Lifecycle Events",
    "description": "Lifecycle event activity that created the task."
+  },
+  {
+   "name": "cmdb_ci_business_app",
+   "label": "Business Application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Business application the task is about. Several per task are kept in task_cmdb_ci_business_app."
   },
   {
    "name": "sys_id",

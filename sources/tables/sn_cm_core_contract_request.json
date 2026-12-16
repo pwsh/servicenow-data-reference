@@ -1,0 +1,659 @@
+{
+  "table": "sn_cm_core_contract_request",
+  "label": "Contract Request",
+  "extends": "task",
+  "group": "asset",
+  "description": "A request to create, amend or renew a contract, followed from draft to signature. Use it for contract workload; the contract itself is a separate record in ast_contract.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cncore-cr-state-status.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-linking-parent-child.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-cml-feature-compare.html"
+  ],
+  "notes": [
+    "state values: 0 Draft, 1 New, 20 Work in progress, 25 Awaiting review, 30 Awaiting approval, 40 Awaiting signature, 50 Contract signed, 60 Closed complete, 70 Cancelled. Do not use the usual task state numbers.",
+    "contract_status describes the document and is finer than state. A request with a rejected approval or declined signature is in state Work in progress.",
+    "The docs list more contract_status values than this instance has, because they describe Contract Management Pro.",
+    "The request is linked to its contract in sn_cm_core_contract_request_m2m_contract_repository (contract_request, contract_repository). parent_contract and previous_contract point to existing contracts, not to the result.",
+    "In the docs, users see only related requests they are involved in, so totals can differ between users.",
+    "The checked instance has no rows.",
+    "Instance check: plugin: Not on a base instance; created by the Contracts Core plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "task",
+      "via": "sn_cm_core_contract_request.sys_id -> task",
+      "why": "Parent table with number, state and assignment"
+    },
+    {
+      "table": "ast_contract",
+      "via": "sn_cm_core_contract_request.previous_contract -> ast_contract",
+      "why": "Contract that came before"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_cm_core_contract_request.requested_for -> sys_user",
+      "why": "Person who needs the contract"
+    },
+    {
+      "table": "sn_cm_core_contract_request_m2m_contract_repository",
+      "via": "sn_cm_core_contract_request_m2m_contract_repository.contract_request -> sn_cm_core_contract_request",
+      "why": "Leads to the resulting contract"
+    }
+  ],
+  "columns": [
+    {
+      "name": "amendment_effective_date",
+      "label": "Amendment effective date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Day from which the amendment applies.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "amendment_number",
+      "label": "Amendment number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the amendment, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "changes_requested",
+      "label": "Changes requested",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the requester asked for changes to the document, and whether they are done.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core",
+      "choices": [
+        {
+          "value": "not_requested",
+          "label": "Not requested"
+        },
+        {
+          "value": "requested",
+          "label": "Requested"
+        },
+        {
+          "value": "completed",
+          "label": "Completed"
+        }
+      ]
+    },
+    {
+      "name": "contract_configuration",
+      "label": "Contract configuration",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_cm_core_contract_configuration",
+      "description": "Setup record that decides how this request is processed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "contract_status",
+      "label": "Contract status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Progress of the contract document. Read it with state, which shows progress of the request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core",
+      "choices": [
+        {
+          "value": "draft",
+          "label": "Draft"
+        },
+        {
+          "value": "new",
+          "label": "New"
+        },
+        {
+          "value": "work_in_progress",
+          "label": "Work in progress"
+        },
+        {
+          "value": "awaiting_approval",
+          "label": "Awaiting approval "
+        },
+        {
+          "value": "document_approved",
+          "label": "Document approved"
+        },
+        {
+          "value": "document_approval_rejected",
+          "label": "Document approval rejected"
+        },
+        {
+          "value": "document_approval_cancelled",
+          "label": "Document approval cancelled"
+        },
+        {
+          "value": "awaiting_signature",
+          "label": "Awaiting signature"
+        },
+        {
+          "value": "preparing_for_signature",
+          "label": "Preparing for signature"
+        },
+        {
+          "value": "contract_signed",
+          "label": "Contract signed"
+        },
+        {
+          "value": "signing_declined",
+          "label": "Signing declined"
+        },
+        {
+          "value": "esign_invalid",
+          "label": "E-signature invalid"
+        },
+        {
+          "value": "signature_cancelled",
+          "label": "Signature cancelled"
+        },
+        {
+          "value": "contract_generation_failed",
+          "label": "Contract generation failed"
+        },
+        {
+          "value": "contract_generated",
+          "label": "Contract generated"
+        },
+        {
+          "value": "contract_cancelled",
+          "label": "Contract cancelled"
+        },
+        {
+          "value": "error",
+          "label": "Error"
+        },
+        {
+          "value": "changes_requested",
+          "label": "Changes requested"
+        },
+        {
+          "value": "document_ready",
+          "label": "Document ready"
+        },
+        {
+          "value": "awaiting_review",
+          "label": "Awaiting review"
+        },
+        {
+          "value": "awaiting_information",
+          "label": "Awaiting information"
+        },
+        {
+          "value": "review_completed",
+          "label": "Review completed"
+        },
+        {
+          "value": "review_cancelled",
+          "label": "Review cancelled"
+        },
+        {
+          "value": "signature_paused",
+          "label": "Signature paused"
+        },
+        {
+          "value": "signature_delivery_failed",
+          "label": "Signature delivery failed"
+        }
+      ]
+    },
+    {
+      "name": "contract_type",
+      "label": "Contract type",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_cm_core_contract_type",
+      "description": "Types of contract requested. A list, so use a contains filter.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "document_type",
+      "label": "Type of paper",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether our own template or the other party's paper is used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core",
+      "choices": [
+        {
+          "value": "template_based_contract",
+          "label": "Own paper"
+        },
+        {
+          "value": "third_party_contract",
+          "label": "Third party paper"
+        }
+      ]
+    },
+    {
+      "name": "end_date",
+      "label": "End date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Planned last day of the contract. Once signed, use ends on ast_contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "folder_id",
+      "label": "Folder id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical ID of the storage folder for the documents.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "is_agreement_prepared",
+      "label": "Is agreement prepared",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the agreement has been prepared.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "is_signed_document_uploaded",
+      "label": "Is signed document uploaded",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the signed document has been uploaded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "is_standalone",
+      "label": "Is standalone",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the request does not come from another record (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "lock_token",
+      "label": "Lock token",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical token, by its name for preventing parallel changes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "parent_contract",
+      "label": "Parent contract record",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Existing contract above the requested one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "parent_contract_request",
+      "label": "Parent contract request",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_cm_core_contract_request",
+      "description": "Request above this one. Amendments sit under the original request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "perpetual",
+      "label": "Perpetual",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the contract has no end. Expect end_date to be empty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "previous_contract",
+      "label": "Previous contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Contract that came before this one, for example the one being renewed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "renewal_end_date",
+      "label": "Renewal end date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last day of the renewed term.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "renewal_start_date",
+      "label": "Renewal start date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "First day of the renewed term.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "request_source",
+      "label": "Request source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the request came from a parent record or was raised directly.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core",
+      "choices": [
+        {
+          "value": "parent_bu",
+          "label": "Parent"
+        },
+        {
+          "value": "contract_request",
+          "label": "Contract Request"
+        }
+      ]
+    },
+    {
+      "name": "request_type",
+      "label": "Request type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a new contract, an amendment or a renewal is wanted.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core",
+      "choices": [
+        {
+          "value": "cmr",
+          "label": "New Contract"
+        },
+        {
+          "value": "amendment",
+          "label": "Amendment"
+        },
+        {
+          "value": "renewal",
+          "label": "Renewal"
+        }
+      ]
+    },
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who needs the contract. Join here for department and cost center.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "scope_application",
+      "label": "Scope application",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_scope",
+      "description": "Technical link to the application the request belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "self_served",
+      "label": "Self served",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the requester completes the contract without the contracts team (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "signature_form_url",
+      "label": "Signature form url",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Technical link to the signature form.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "signature_paused",
+      "label": "Signature paused",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while signing is stopped, for example to change the signers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "signature_type",
+      "label": "Signature type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the contract is signed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core",
+      "choices": [
+        {
+          "value": "esign",
+          "label": "Electronic signature"
+        },
+        {
+          "value": "wet_signature",
+          "label": "Wet signature"
+        },
+        {
+          "value": "mixed_signature",
+          "label": "Mixed signature"
+        },
+        {
+          "value": "offline_signature",
+          "label": "Offline signature"
+        }
+      ]
+    },
+    {
+      "name": "signer_rule",
+      "label": "Signer rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_cm_core_signer_rule",
+      "description": "Rule that picks who signs for our company.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "start_date",
+      "label": "Start date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Planned first day of the contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "status_message",
+      "label": "Status message",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "System message about the current status.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "table_name",
+      "label": "Table name",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record in target_record (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "target_record",
+      "label": "Initial request",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Record from which the request was raised, from any table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_doc_word_template",
+      "description": "Word template used to build the document.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "template_rule",
+      "label": "Template rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_cm_core_contract_template_rule",
+      "description": "Rule that picked the template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contracts Core"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the request covers one contract or several.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contracts Core",
+      "choices": [
+        {
+          "value": "single_contract",
+          "label": "Single contract"
+        },
+        {
+          "value": "multiple_contracts",
+          "label": "Multiple contracts"
+        }
+      ]
+    },
+    {
+      "name": "widget_flow_context",
+      "label": "Widget flow context",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical link to a running flow.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Contracts Core"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Contracts Core",
+  "display_field_confidence": "instance"
+}

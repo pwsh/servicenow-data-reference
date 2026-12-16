@@ -6,10 +6,12 @@
  "ancestors": [],
  "children": [
   "cmdb_application_product_model",
+  "cmdb_hardware_product_model",
   "cmdb_software_product_model"
  ],
  "descendants": [
   "cmdb_application_product_model",
+  "cmdb_hardware_product_model",
   "cmdb_software_product_model"
  ],
  "display_field": "display_name",

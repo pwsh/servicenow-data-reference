@@ -1,0 +1,536 @@
+{
+ "table": "fm_expense_line",
+ "label": "Expense Line",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "asset",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "amount",
+   "label": "Amount",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Amount of the cost. Credits are negative, so a plain sum gives the net cost."
+  },
+  {
+   "name": "asset",
+   "label": "Asset",
+   "type": "reference",
+   "reference": "alm_asset",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Asset that caused the cost. Set from the source record when possible."
+  },
+  {
+   "name": "base_expense",
+   "label": "Base expense",
+   "type": "reference",
+   "reference": "fm_expense_line",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "First expense in a chain of derived expenses. Empty on original expenses."
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "hardware",
+     "label": "hardware"
+    },
+    {
+     "value": "labor",
+     "label": "Labor"
+    },
+    {
+     "value": "software",
+     "label": "software"
+    }
+   ],
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Hardware, software or labor."
+  },
+  {
+   "name": "ci",
+   "label": "Configuration Item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "CI that caused the cost. One expense can have both an asset and its CI."
+  },
+  {
+   "name": "contract",
+   "label": "Contract",
+   "type": "reference",
+   "reference": "ast_contract",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Contract that caused the cost. Use it to compare booked cost with contract value."
+  },
+  {
+   "name": "cost_center",
+   "label": "Cost center",
+   "type": "reference",
+   "reference": "cmn_cost_center",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Cost center charged. Use this instead of the asset's present cost center for past periods."
+  },
+  {
+   "name": "cost_id",
+   "label": "Cost ID",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Cost record, such as a rate card cost, that created this expense. Its table is in cost_table."
+  },
+  {
+   "name": "cost_plan",
+   "label": "Cost plan",
+   "type": "reference",
+   "reference": "cost_plan",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Planned cost that this expense counts against."
+  },
+  {
+   "name": "cost_table",
+   "label": "Cost table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Table of the record in cost_id."
+  },
+  {
+   "name": "date",
+   "label": "Date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Day of the expense. Use it for periods; process_date only shows when processing ran."
+  },
+  {
+   "name": "expense_type",
+   "label": "Expense type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "capex",
+     "label": "Capex"
+    },
+    {
+     "value": "opex",
+     "label": "Opex"
+    }
+   ],
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Capital or operating cost. New lines are opex by default, so check the source."
+  },
+  {
+   "name": "fixed_asset",
+   "label": "Fixed asset",
+   "type": "reference",
+   "reference": "alm_fixed_assets",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Accounting asset that groups the asset named on this line."
+  },
+  {
+   "name": "inherited",
+   "label": "Inherited",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "True when the cost is inherited from another line. Exclude these rows to avoid double counting."
+  },
+  {
+   "name": "investment",
+   "label": "Investment",
+   "type": "reference",
+   "reference": "sn_invst_pln_invst_investment",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Financials Core",
+   "description": "Investment in planning that the cost belongs to."
+  },
+  {
+   "name": "month",
+   "label": "Month",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Year and month of the date as text, such as 2026-03. Handy for grouping."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Number of the expense line."
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "fm_expense_line",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Expense line this one is linked to when inherited is true."
+  },
+  {
+   "name": "partition",
+   "label": "Partition",
+   "type": "reference",
+   "reference": "sn_spm_ewd_partition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "SPM Enterprise-Wide Deployment",
+   "description": "Technical partition for access rules. Set by the system."
+  },
+  {
+   "name": "process_date",
+   "label": "Process date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "When the line was processed. Not the date of the cost."
+  },
+  {
+   "name": "rate_card",
+   "label": "Rate Card",
+   "type": "reference",
+   "reference": "fm_rate_card",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Cost Management",
+   "description": "Rate card that created the cost. Empty for costs that come straight from an asset."
+  },
+  {
+   "name": "rate_type",
+   "label": "Rate type",
+   "type": "reference",
+   "reference": "rate_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Cost Management",
+   "description": "Kind of rate on the rate card."
+  },
+  {
+   "name": "recalled",
+   "label": "Recalled",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Time Card Management",
+   "description": "True when the expense was taken back (inferred). Check these rows before adding them up."
+  },
+  {
+   "name": "resource_type",
+   "label": "Cost type",
+   "type": "reference",
+   "reference": "resource_type_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Kind of cost, linked to a resource type definition. The label is Cost type."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "One-line text about the expense."
+  },
+  {
+   "name": "source_id",
+   "label": "Source ID",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Record that caused the cost, from any table. Its table is in source_table."
+  },
+  {
+   "name": "source_table",
+   "label": "Source table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Table of the record in source_id. Filter on it before you join."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "pending",
+     "label": "Pending"
+    },
+    {
+     "value": "processed",
+     "label": "Processed"
+    }
+   ],
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Whether allocation has run. Pending lines are still costs."
+  },
+  {
+   "name": "summary_type",
+   "label": "Summary type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "grow_business",
+     "label": "Grow Business"
+    },
+    {
+     "value": "run_business",
+     "label": "Run Business"
+    },
+    {
+     "value": "transform_business",
+     "label": "Transform Business"
+    }
+   ],
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Purpose of the cost: run, grow or transform the business."
+  },
+  {
+   "name": "task",
+   "label": "Task",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Task that caused the cost, such as a change or project task."
+  },
+  {
+   "name": "time_card",
+   "label": "Time card",
+   "type": "reference",
+   "reference": "time_card",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Time Card Management",
+   "description": "Time card behind a labor cost."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "one-time",
+     "label": "One-time"
+    },
+    {
+     "value": "recurring",
+     "label": "Recurring"
+    }
+   ],
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "One-time or recurring cost. Every posting of a recurring cost has its own row."
+  },
+  {
+   "name": "user",
+   "label": "User",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "fm_expense_line",
+   "confidence": "instance",
+   "plugin": "Expense Line",
+   "description": "Person the cost was charged to."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_ExpenseLine.html",
+  "https://www.servicenow.com/docs/r/it-service-management/expense-line/r_InstalledWithExpenseLine.html",
+  "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_CreateExpenseLinesAutomatically.html",
+  "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_ExpenseLinesAndAllocations.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/expense-line-fields-eam.html",
+  "https://www.servicenow.com/docs/r/it-business-management/time-card-management/c_ManageCosts.html",
+  "https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html"
+ ],
+ "plugin": "Expense Line"
+}

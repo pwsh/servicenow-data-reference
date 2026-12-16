@@ -1,0 +1,293 @@
+{
+  "table": "sn_devops_step",
+  "label": "Step",
+  "extends": null,
+  "group": "devops",
+  "description": "A stage of a pipeline as it is modelled on the platform, with its type and its change control settings. This is the definition, not a run.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/devops-change-multimodel.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/associate-artifacts-jfrog.html"
+  ],
+  "notes": [
+    "Three levels are easy to mix up. A step is the modelled stage. An orchestration task (sn_devops_orchestration_task) is the job in the outside tool and points to its step. An execution is one run of either.",
+    "type = prod_deploy marks production deployments. The delivery metrics in the docs depend on it.",
+    "change_control tells whether the step needs a change request at all.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_pipeline",
+      "via": "sn_devops_step.pipeline -> sn_devops_pipeline",
+      "why": "Pipeline"
+    },
+    {
+      "table": "sn_devops_step_execution",
+      "via": "sn_devops_step_execution.step -> sn_devops_step",
+      "why": "Runs of the step"
+    },
+    {
+      "table": "cmdb_ci_service",
+      "via": "sn_devops_step.business_service -> cmdb_ci_service",
+      "why": "Service that is deployed"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "sn_devops_step.configuration_item -> cmdb_ci",
+      "why": "Affected CI"
+    },
+    {
+      "table": "sys_user_group",
+      "via": "sn_devops_step.change_approval_group -> sys_user_group",
+      "why": "Group for the change"
+    }
+  ],
+  "columns": [
+    {
+      "name": "branches",
+      "label": "Change controlled branches",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Branches that need a change request, separated by commas. Only for multibranch pipelines with change_control on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 2000,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "business_service",
+      "label": "Service",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "Service the step deploys to. Use it to connect deployments with services.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "change_approval_group",
+      "label": "Change assignment group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that change requests from this step are assigned to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "change_control",
+      "label": "Change control",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the step needs a change request before the pipeline goes on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "change_model",
+      "label": "Change model",
+      "type": "reference",
+      "choice": false,
+      "reference": "chg_model",
+      "description": "Change model for the change requests this step creates.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "change_receipt",
+      "label": "Change receipt",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the change is only recorded and the pipeline does not wait for approval (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "change_type",
+      "label": "Change type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Change type used when no change model applies. The starting value is normal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "configuration_item",
+      "label": "Configuration item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "CI that the step affects.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "impact_threshold",
+      "label": "Impact threshold",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Impact limit used in change decisions (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the step.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Position of the step within the pipeline.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "pipeline",
+      "label": "Pipeline",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_pipeline",
+      "description": "Pipeline that contains the step.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "pipeline_stage",
+      "label": "Orchestration stage",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the stage or job in the outside tool, used for matching.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "record_type",
+      "label": "Record type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical type marker of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "risk_threshold",
+      "label": "Risk threshold",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Risk limit used in change decisions (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "standard_change_template",
+      "label": "Standard change template",
+      "type": "reference",
+      "choice": false,
+      "reference": "std_change_record_producer",
+      "description": "Standard change template for the change requests of this step.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_template",
+      "description": "Template that fills in fields of the change request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "What the step does. Filter on prod_deploy to count production deployments.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "build_test",
+          "label": "Build and Test"
+        },
+        {
+          "value": "test",
+          "label": "Test"
+        },
+        {
+          "value": "deploy",
+          "label": "Deploy"
+        },
+        {
+          "value": "deploy_test",
+          "label": "Deploy and Test"
+        },
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "prod_deploy",
+          "label": "Prod Deploy"
+        }
+      ]
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "instance"
+}

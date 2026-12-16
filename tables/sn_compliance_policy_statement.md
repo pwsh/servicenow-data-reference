@@ -101,7 +101,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `owners` | `sys_user` | comma-separated sys_ids; split then join |
 | `owning_groups` | `sys_user_group` | comma-separated sys_ids; split then join |
 | `source_control_objective` | `sn_compliance_policy_statement` | `source_control_objective.name` |
-| `attestation` | `asmt_metric_type` | `attestation.?` |
+| `attestation` | `asmt_metric_type` | `attestation.name` |
 | `category` | `sn_grc_choice` | `category.?` |
 | `classification` | `sn_grc_choice` | `classification.?` |
 | `content_provider` | `sn_grc_provider` | `content_provider.?` |

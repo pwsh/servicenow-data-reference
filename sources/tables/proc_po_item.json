@@ -1,0 +1,415 @@
+{
+  "table": "proc_po_item",
+  "label": "Purchase order line items",
+  "extends": null,
+  "group": "asset",
+  "description": "One product with its quantity and price on a purchase order. The best table for spend by model, and the link between a requested item and the assets that were bought.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAPurchaseOrderLineItem.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAPurchaseOrder.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_TablesProcurement.html",
+    "https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html"
+  ],
+  "notes": [
+    "For spend, sum total_cost and leave out status canceled. Shipping is only on the order (proc_po.ship_rate).",
+    "One line can lead to many assets, so a join to alm_asset repeats the line. Do not sum the line cost after that join.",
+    "Received quantity can be higher than ordered quantity when the vendor sends too many.",
+    "To count software rights bought in packs, multiply rights_per_license_pack by number_of_packs, or read the rights on alm_license.",
+    "Money columns are standard currency fields. Each stores the amount as entered, its currency code and a converted value in the system's reference currency. Reports and exports normally show the session currency of the user, so run them as one user and state the currency. The conversion is made when the value is saved, so old values keep their old rate (inferred).",
+    "The checked instance has 31 lines, installed with demo data.",
+    "Instance check: plugin: Not on a base instance; created by the Procurement plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "proc_po",
+      "via": "proc_po_item.purchase_order -> proc_po",
+      "why": "Order, vendor, department"
+    },
+    {
+      "table": "sc_req_item",
+      "via": "proc_po_item.request_line -> sc_req_item",
+      "why": "Requested item behind the line"
+    },
+    {
+      "table": "proc_rec_slip_item",
+      "via": "proc_rec_slip_item.purchase_line -> proc_po_item",
+      "why": "Deliveries of this line"
+    },
+    {
+      "table": "alm_asset",
+      "via": "alm_asset.purchase_line -> proc_po_item",
+      "why": "Assets bought on this line"
+    },
+    {
+      "table": "cmdb_model",
+      "via": "proc_po_item.model -> cmdb_model",
+      "why": "Product"
+    },
+    {
+      "table": "sys_user",
+      "via": "proc_po_item.requested_for -> sys_user",
+      "why": "Person who gets the product"
+    },
+    {
+      "table": "asset_task",
+      "via": "proc_po_item.asset_task -> asset_task",
+      "why": "Related asset work"
+    }
+  ],
+  "columns": [
+    {
+      "name": "asset_operation",
+      "label": "Asset operation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical marker for an asset action that is currently running on this line.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "asset_task",
+      "label": "Asset task",
+      "type": "reference",
+      "choice": false,
+      "reference": "asset_task",
+      "description": "Asset task connected with this line.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "cost",
+      "label": "Cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Price of one unit after discount.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "discount",
+      "label": "Discount",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Discount on the list price. The export does not show whether it is a percentage or an amount.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "expected_delivery",
+      "label": "Expected delivery",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When this line should arrive. Filled from the order at first and can then differ.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "license_metric",
+      "label": "License metric",
+      "type": "reference",
+      "choice": true,
+      "reference": "samp_sw_license_metric",
+      "description": "Rule for counting the licenses bought, for software lines only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "list_price",
+      "label": "List price",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Price of one unit before discount.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "metric_group",
+      "label": "Metric group",
+      "type": "reference",
+      "choice": true,
+      "reference": "samp_sw_metric_group",
+      "description": "Publisher family of license metrics. New lines get a default, so do not use it to find software.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "model",
+      "label": "Product Model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "Product model being bought. The main join to assets and software models.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the order line.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "number_of_packs",
+      "label": "Number of packs",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "License packs bought, for software sold in packs.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "ordered",
+      "label": "Ordered",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When this line was ordered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "ordered_quantity",
+      "label": "Ordered quantity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Units ordered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "part_number",
+      "label": "Part number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Part number of the product.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "product_catalog",
+      "label": "Product Catalog",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_cat_item",
+      "description": "Catalog item that offers this product.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "purchase_order",
+      "label": "Purchase order",
+      "type": "reference",
+      "choice": false,
+      "reference": "proc_po",
+      "description": "The order this line belongs to. Join here for vendor, department and contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "received",
+      "label": "Received",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When this line reached status Received. Empty while the line is still open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "received_quantity",
+      "label": "Received quantity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Units received so far, over all shipments. It can be higher than the quantity ordered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "remaining_quantity",
+      "label": "Remaining quantity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Units still to come. Use it to find open deliveries.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "request_line",
+      "label": "Request line",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_req_item",
+      "description": "Requested item that this line fulfils. The link back to the catalog request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who should get the product. Use it to find the receiving user's cost center.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "rights_per_license_pack",
+      "label": "Rights per license pack",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "License rights in one pack. Multiply by number_of_packs to get the rights bought.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "One-line summary of what is bought.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Progress of this line, which can be ahead of or behind the order status.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement",
+      "choices": [
+        {
+          "value": "canceled",
+          "label": "Canceled"
+        },
+        {
+          "value": "ordered",
+          "label": "Ordered"
+        },
+        {
+          "value": "pending",
+          "label": "Pending Delivery"
+        },
+        {
+          "value": "received",
+          "label": "Received"
+        },
+        {
+          "value": "requested",
+          "label": "Requested"
+        },
+        {
+          "value": "suspended",
+          "label": "Suspended"
+        }
+      ]
+    },
+    {
+      "name": "total_cost",
+      "label": "Total cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Unit cost times quantity. Best column for spend per model or requester.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "total_list_price",
+      "label": "Total list price",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Value of the line at list price. Subtract total_cost to see the saving.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Supplier of this line, normally the same as on the order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Procurement",
+  "display_field_confidence": "instance"
+}

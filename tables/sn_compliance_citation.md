@@ -83,7 +83,7 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `series` | `sn_grc_choice` | `series.?` |
 | `standard` | `sn_grc_choice` | `standard.?` |
-| `attestation` | `asmt_metric_type` | `attestation.?` |
+| `attestation` | `asmt_metric_type` | `attestation.name` |
 | `category` | `sn_grc_choice` | `category.?` |
 | `classification` | `sn_grc_choice` | `classification.?` |
 | `content_provider` | `sn_grc_provider` | `content_provider.?` |

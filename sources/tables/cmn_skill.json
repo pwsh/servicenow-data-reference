@@ -1,0 +1,107 @@
+{
+  "table": "cmn_skill",
+  "label": "Skill",
+  "extends": "sys_metadata",
+  "group": "people",
+  "description": "A skill that people or groups can have, such as a technology or a language.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/exploring-skills-management.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/define-skill-level-type.html"
+  ],
+  "notes": [
+    "People are in sys_user_has_skill and groups in sys_group_has_skill.",
+    "A skill can contain others (cmn_skill_contains). Who has the broad skill also has the contained ones.",
+    "task.skills lists the skills a ticket needs."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user_has_skill",
+      "via": "sys_user_has_skill.skill -> cmn_skill",
+      "why": "People with the skill."
+    },
+    {
+      "table": "task",
+      "via": "task.skills -> cmn_skill",
+      "why": "Tickets that need the skill (list)."
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the skill is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "What the skill covers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "display_skill_name",
+      "label": "Display skill name",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Name shown to users, translated. Use name for matching.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "keywords",
+      "label": "Keywords",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Search words for the skill.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "level_type",
+      "label": "Level type",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_skill_level_type",
+      "description": "Scale of proficiency levels that fits this skill.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the skill.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Skills Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Skills Management",
+  "preinstalled": "first-list",
+  "display_field_confidence": "inferred"
+}

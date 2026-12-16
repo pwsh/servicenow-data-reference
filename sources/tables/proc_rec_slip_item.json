@@ -1,0 +1,146 @@
+{
+  "table": "proc_rec_slip_item",
+  "label": "Receiving Slip Line",
+  "extends": null,
+  "group": "asset",
+  "description": "A quantity of one purchase order line that arrived in one delivery. It links the order to the assets that were created or updated on receipt.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAReceivingSlipLine.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/c_ReceiveAssets.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_TablesProcurement.html",
+    "https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html"
+  ],
+  "notes": [
+    "To get from a delivery to its assets, use alm_asset.receiving_line. One line can have many assets.",
+    "Several deliveries can belong to one order line, so sum quantity per purchase_line and compare it with ordered_quantity.",
+    "Consumables are merged into an existing asset record when there is one, so that asset can show only one of its deliveries (inferred).",
+    "Value received is cost times quantity. There is no total column.",
+    "Money columns are standard currency fields. Each stores the amount as entered, its currency code and a converted value in the system's reference currency. Reports and exports normally show the session currency of the user, so run them as one user and state the currency. The conversion is made when the value is saved, so old values keep their old rate (inferred).",
+    "The checked instance has 15 lines, installed with demo data.",
+    "Instance check: plugin: Not on a base instance; created by the Procurement plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "proc_rec_slip",
+      "via": "proc_rec_slip_item.receiving_slip -> proc_rec_slip",
+      "why": "Delivery and stockroom"
+    },
+    {
+      "table": "proc_po_item",
+      "via": "proc_rec_slip_item.purchase_line -> proc_po_item",
+      "why": "Order line"
+    },
+    {
+      "table": "alm_asset",
+      "via": "alm_asset.receiving_line -> proc_rec_slip_item",
+      "why": "Assets received"
+    },
+    {
+      "table": "sys_user",
+      "via": "proc_rec_slip_item.received_by -> sys_user",
+      "why": "Who booked it in"
+    }
+  ],
+  "columns": [
+    {
+      "name": "cost",
+      "label": "Unit cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Cost of one unit as recorded at receipt. It can be edited and differ from the order line.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the receiving slip line.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "purchase_line",
+      "label": "Purchase Order Line",
+      "type": "reference",
+      "choice": false,
+      "reference": "proc_po_item",
+      "description": "Order line that was delivered. The join back to the model, price and request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Units taken in with this delivery, not the total ordered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "received",
+      "label": "Received",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When these units were booked in.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "received_by",
+      "label": "Received by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who booked the goods in, not the final user.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "receiving_slip",
+      "label": "Receiving Slip",
+      "type": "reference",
+      "choice": false,
+      "reference": "proc_rec_slip",
+      "description": "The slip this line belongs to. Join here for the stockroom.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who should get the goods.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Procurement",
+  "display_field_confidence": "instance"
+}

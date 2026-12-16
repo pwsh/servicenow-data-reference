@@ -347,10 +347,13 @@
   {
    "name": "application_category",
    "label": "Application category",
-   "type": "string",
+   "type": "reference",
+   "reference": "apm_application_category",
+   "max_length": 32,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "inferred",
-   "instance_status": "absent",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
+   "plugin": "Enterprise Architecture",
    "name_basis": "inferred",
    "description": "Purpose or function category for rationalization.",
    "sources": [
@@ -358,12 +361,16 @@
    ]
   },
   {
-   "name": "application_family",
+   "name": "apm_application_family",
    "label": "Application family",
-   "type": "string",
+   "type": "reference",
+   "reference": "apm_application_family",
+   "max_length": 32,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "inferred",
-   "instance_status": "absent",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
+   "plugin": "Enterprise Architecture",
+   "former_name": "application_family",
    "name_basis": "inferred",
    "description": "Set of related applications.",
    "sources": [
@@ -374,9 +381,30 @@
    "name": "planned_disposition",
    "label": "Planned disposition",
    "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "invest",
+     "label": "Invest"
+    },
+    {
+     "value": "sustain",
+     "label": "Sustain"
+    },
+    {
+     "value": "migrate",
+     "label": "Migrate"
+    },
+    {
+     "value": "retire",
+     "label": "Retire"
+    }
+   ],
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "inferred",
-   "instance_status": "absent",
+   "confidence": "instance",
+   "doc_confidence": "inferred",
+   "plugin": "Enterprise Architecture",
    "name_basis": "inferred",
    "description": "Invest, sustain, migrate, retire style decision.",
    "sources": [
@@ -419,7 +447,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "False if the application record is no longer in use."
   },
   {
    "name": "age_in_month",
@@ -428,7 +457,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Months since the installed date, stored as text. Convert it before calculating."
   },
   {
    "name": "application_manager",
@@ -438,7 +468,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Person who manages the application portfolio, not the owner of this single application."
   },
   {
    "name": "appraisal_fiscal_type",
@@ -477,7 +508,8 @@
     }
    ],
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Period length used for the score trend of the application."
   },
   {
    "name": "audience_type",
@@ -508,7 +540,8 @@
     }
    ],
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Who uses the application, such as other businesses, consumers or departments."
   },
   {
    "name": "business_criticality",
@@ -531,7 +564,8 @@
     }
    ],
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "How important the application is for the business. The main column for ranking applications."
   },
   {
    "name": "certified",
@@ -540,7 +574,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "True if the application meets the rules of the organization."
   },
   {
    "name": "cmdb_software_product_model",
@@ -550,7 +585,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Software model this application corresponds to."
   },
   {
    "name": "currency",
@@ -581,7 +617,8 @@
     }
    ],
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "How far the installed version is behind the newest one. Not about money."
   },
   {
    "name": "data_classification",
@@ -608,7 +645,8 @@
     }
    ],
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "How sensitive the data in the application is, from public to highly sensitive."
   },
   {
    "name": "emergency_tier",
@@ -631,7 +669,8 @@
     }
    ],
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "How important the application is in an emergency. Separate from business criticality."
   },
   {
    "name": "it_application_owner",
@@ -641,7 +680,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Responsible owner on the IT side. The business side is in the inherited owned_by column (inferred)."
   },
   {
    "name": "last_change_date",
@@ -650,7 +690,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Day the last upgrade, fix or patch was installed."
   },
   {
    "name": "next_assessment_date",
@@ -659,7 +700,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Day the application should be assessed again."
   },
   {
    "name": "organization_unit_count",
@@ -668,7 +710,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Number of organization units that use the application (inferred from the label)."
   },
   {
    "name": "platform",
@@ -727,7 +770,8 @@
     }
    ],
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Operating system or cloud the application runs on."
   },
   {
    "name": "product_support_status",
@@ -736,7 +780,8 @@
    "max_length": 40,
    "choice": true,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Support status of the product, as text."
   },
   {
    "name": "software_license",
@@ -746,7 +791,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "License asset linked to the application."
   },
   {
    "name": "url",
@@ -755,7 +801,8 @@
    "max_length": 1024,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Web address of the application."
   },
   {
    "name": "work_notes",
@@ -764,7 +811,120 @@
    "max_length": 4000,
    "choice": false,
    "defined_on": "cmdb_ci_business_app",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Internal notes. This is an entry field, the history is in the journal table."
+  },
+  {
+   "name": "accessibility_level",
+   "label": "Accessibility level",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "a",
+     "label": "A (lowest)"
+    },
+    {
+     "value": "aa",
+     "label": "AA (mid-range)"
+    },
+    {
+     "value": "aaa",
+     "label": "AAA (highest)"
+    }
+   ],
+   "defined_on": "cmdb_ci_business_app",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Accessibility rating of the application, from A to AAA."
+  },
+  {
+   "name": "apm_application_profile",
+   "label": "Application scoring profile",
+   "type": "reference",
+   "reference": "apm_application_profile",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_business_app",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Scoring profile that decides which indicators and weights apply. Empty means no profile is set."
+  },
+  {
+   "name": "migration_strategy",
+   "label": "Migration Strategy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "rehost",
+     "label": "Rehost"
+    },
+    {
+     "value": "replatform",
+     "label": "Replatform"
+    },
+    {
+     "value": "repurchase",
+     "label": "Repurchase"
+    },
+    {
+     "value": "refactor",
+     "label": "Refactor"
+    }
+   ],
+   "defined_on": "cmdb_ci_business_app",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "How the application will be moved. Only meaningful when the planned disposition is Migrate."
+  },
+  {
+   "name": "planned_disposition_date",
+   "label": "Planned disposition date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_business_app",
+   "confidence": "instance",
+   "plugin": "CMDB CI Class Models",
+   "description": "Day the planned disposition should take effect."
+  },
+  {
+   "name": "portfolio",
+   "label": "Portfolio",
+   "type": "reference",
+   "reference": "pm_portfolio",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_business_app",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Portfolio the application belongs to."
+  },
+  {
+   "name": "reasoning",
+   "label": "Reasoning",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "cmdb_ci_business_app",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Why this planned disposition was chosen."
+  },
+  {
+   "name": "target_business_app",
+   "label": "Target Business Application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_business_app",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Application this one moves to in a migration."
   },
   {
    "name": "name",

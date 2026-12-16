@@ -22,7 +22,7 @@ sources:
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `cmdb_ci_appl`, `cmdb_ci_app_server`, `cmdb_ci_app_server_jboss`, `cmdb_ci_app_server_tomcat`, `cmdb_ci_app_server_weblogic`, `cmdb_ci_app_server_websphere`, `cmdb_ci_db_instance`, `cmdb_ci_db_mssql_instance`, `cmdb_ci_db_mysql_instance`, `cmdb_ci_db_ora_instance`, `cmdb_ci_db_postgresql_instance`, `cmdb_ci_rubrik_db_ora_rac`, `cmdb_ci_infra_service`, `cmdb_ci_web_server`, `cmdb_ci_apache_web_server`, `cmdb_ci_lb_appl`, `cmdb_ci_lb_haproxy`, `cmdb_ci_lb_modjk`, `cmdb_ci_lb_modproxy`, `cmdb_ci_lb_nginx`, `cmdb_ci_vcenter`, `cmdb_ci_business_app`, `cmdb_ci_business_process`, `cmdb_ci_db_catalog`, `cmdb_ci_hardware`, `cmdb_ci_computer`, `cmdb_ci_server`, `cmdb_ci_lb`, `cmdb_ci_lb_a10`, `cmdb_ci_lb_ace`, `cmdb_ci_lb_alteon`, `cmdb_ci_lb_bigip`, `cmdb_ci_lb_cisco_csm`, `cmdb_ci_lb_cisco_css`, `cmdb_ci_lb_cisco_gss`, `cmdb_ci_lb_f5_gtm`, `cmdb_ci_lb_f5_ltm`, `cmdb_ci_lb_isa`, `cmdb_ci_lb_netscaler`, `cmdb_ci_lb_network`, `cmdb_ci_lb_radware`, `cmdb_ci_nsx_lb`, `cmdb_ci_linux_server`, `cmdb_ci_mainframe`, `cmdb_ci_unix_server`, `cmdb_ci_aix_server`, `cmdb_ci_hpux_server`, `cmdb_ci_solaris_server`, `cmdb_ci_virtualization_server`, `cmdb_ci_vcenter_server_obj`, `cmdb_ci_esx_server`, `cmdb_ci_win_server`, `cmdb_ci_netgear`, `cmdb_ci_ip_router`, `cmdb_ci_ip_switch`, `cmdb_ci_ip_address`, `cmdb_ci_lb_a10_partition`, `cmdb_ci_lb_interface`, `cmdb_ci_lb_pool`, `cmdb_ci_lb_pool_member`, `cmdb_ci_lb_service`, `cmdb_ci_lb_vlan`, `cmdb_ci_network_adapter`, `cmdb_ci_rubrik_sla_domain`, `cmdb_ci_service`, `cmdb_ci_service_auto`, `cmdb_ci_query_based_service`, `cmdb_ci_service_discovered`, `cmdb_ci_service_calculated`, `cmdb_ci_service_by_tags`, `cmdb_ci_service_business`, `cmdb_ci_service_technical`, `service_offering`, `cmdb_ci_spkg`, `cmdb_ci_vm_object`, `cmdb_ci_avi_controller`, `cmdb_ci_avi_controller_cluster`, `cmdb_ci_avi_service_engine`, `cmdb_ci_avi_tenant`, `cmdb_ci_cloud_service_account`, `cmdb_ci_lb_backend_server`, `cmdb_ci_lb_health_service`, `cmdb_ci_vm_instance`, `cmdb_ci_vmware_instance`
+- Subclasses (in this reference): `cmdb_ci_appl`, `cmdb_ci_app_server`, `cmdb_ci_app_server_jboss`, `cmdb_ci_app_server_tomcat`, `cmdb_ci_app_server_weblogic`, `cmdb_ci_app_server_websphere`, `cmdb_ci_db_instance`, `cmdb_ci_db_mssql_instance`, `cmdb_ci_db_mysql_instance`, `cmdb_ci_db_ora_instance`, `cmdb_ci_db_postgresql_instance`, `cmdb_ci_rubrik_db_ora_rac`, `cmdb_ci_infra_service`, `cmdb_ci_web_server`, `cmdb_ci_apache_web_server`, `cmdb_ci_lb_appl`, `cmdb_ci_lb_haproxy`, `cmdb_ci_lb_modjk`, `cmdb_ci_lb_modproxy`, `cmdb_ci_lb_nginx`, `cmdb_ci_vcenter`, `cmdb_ci_business_app`, `cmdb_ci_business_capability`, `cmdb_ci_business_process`, `cmdb_ci_certificate`, `cmdb_ci_db_catalog`, `cmdb_ci_firewall_manager`, `cmdb_ci_firewall_sec_policy`, `cmdb_ci_group`, `cmdb_ci_hardware`, `cmdb_ci_computer`, `cmdb_ci_server`, `cmdb_ci_lb`, `cmdb_ci_lb_a10`, `cmdb_ci_lb_ace`, `cmdb_ci_lb_alteon`, `cmdb_ci_lb_bigip`, `cmdb_ci_lb_cisco_csm`, `cmdb_ci_lb_cisco_css`, `cmdb_ci_lb_cisco_gss`, `cmdb_ci_lb_f5_gtm`, `cmdb_ci_lb_f5_ltm`, `cmdb_ci_lb_isa`, `cmdb_ci_lb_netscaler`, `cmdb_ci_lb_network`, `cmdb_ci_lb_radware`, `cmdb_ci_nsx_lb`, `cmdb_ci_linux_server`, `cmdb_ci_mainframe`, `cmdb_ci_unix_server`, `cmdb_ci_aix_server`, `cmdb_ci_hpux_server`, `cmdb_ci_solaris_server`, `cmdb_ci_virtualization_server`, `cmdb_ci_vcenter_server_obj`, `cmdb_ci_esx_server`, `cmdb_ci_win_server`, `cmdb_ci_netgear`, `cmdb_ci_ip_firewall`, `cmdb_ci_firewall_device`, `cmdb_ci_ip_router`, `cmdb_ci_ip_switch`, `cmdb_ci_information_object`, `cmdb_ci_ip_address`, `cmdb_ci_lb_a10_partition`, `cmdb_ci_lb_interface`, `cmdb_ci_lb_pool`, `cmdb_ci_lb_pool_member`, `cmdb_ci_lb_service`, `cmdb_ci_lb_vlan`, `cmdb_ci_network_adapter`, `cmdb_ci_rubrik_sla_domain`, `cmdb_ci_sdlc_component`, `cmdb_ci_service`, `cmdb_ci_service_auto`, `cmdb_ci_query_based_service`, `cmdb_ci_service_discovered`, `cmdb_ci_service_calculated`, `cmdb_ci_service_by_tags`, `cmdb_ci_service_business`, `cmdb_ci_service_technical`, `service_offering`, `cmdb_ci_spkg`, `cmdb_ci_vm_object`, `cmdb_ci_avi_controller`, `cmdb_ci_avi_controller_cluster`, `cmdb_ci_avi_service_engine`, `cmdb_ci_avi_tenant`, `cmdb_ci_cloud_service_account`, `cmdb_ci_lb_backend_server`, `cmdb_ci_lb_health_service`, `cmdb_ci_lb_listener`, `cmdb_ci_vm_instance`, `cmdb_ci_vmware_instance`, `sn_devops_package`
 
 ## Columns defined on `cmdb_ci`
 
@@ -265,8 +265,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `department` | `cmn_department` | `department.name` |
 | `location` | `cmn_location` | `location.name` |
 | `asset` | `alm_asset` | `asset.display_name` |
-| `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
-| `schedule` | `cmn_schedule` | `schedule.?` |
+| `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.name` |
+| `schedule` | `cmn_schedule` | `schedule.name` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
 | `attested_by` | `sys_user` | `attested_by.name` |
 | `business_unit` | `business_unit` | `business_unit.name` |
@@ -281,6 +281,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `alm_asset` | `ci` | `cmdb_ci` |
+| `alm_entitlement` | `allocated_to` | `cmdb_ci` |
+| `apm_app_indicator_score` | `cmdb_ci_business_app` | `cmdb_ci` |
+| `apm_app_score` | `cmdb_ci_business_app` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
 | `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
 | `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
@@ -290,13 +293,21 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_ci_outage` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_health_result` | `ci` | `cmdb_ci` |
+| `cmdb_key_value` | `configuration_item` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_sam_sw_install` | `installed_on` | `cmdb_ci` |
 | `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `contract_rel_ci` | `ci_item` | `cmdb_ci` |
+| `fm_expense_line` | `ci` | `cmdb_ci` |
+| `incident_alert` | `source_ci` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_devops_step` | `configuration_item` | `cmdb_ci` |
 | `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |

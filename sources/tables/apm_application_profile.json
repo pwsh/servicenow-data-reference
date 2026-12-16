@@ -1,0 +1,93 @@
+{
+  "table": "apm_application_profile",
+  "label": "Profile",
+  "extends": null,
+  "group": "portfolio",
+  "description": "A scoring profile: a named set of indicators with weights. Compare total scores only between items that use the same profile.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-attach-profile-indicators-with-application-scoring-profiles.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+  ],
+  "notes": [
+    "The indicators and weights are in apm_application_profile_indicator (not curated), one row per indicator in a profile.",
+    "Filter on ci_class to separate profiles for applications from those for capabilities.",
+    "The checked instance has 2 rows.",
+    "Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "cmdb_ci_business_app.apm_application_profile -> apm_application_profile",
+      "why": "Applications that use the profile"
+    },
+    {
+      "table": "apm_application_profile_indicator",
+      "via": "apm_application_profile_indicator.apm_application_profile -> apm_application_profile",
+      "why": "Indicators and weights"
+    }
+  ],
+  "columns": [
+    {
+      "name": "ci_class",
+      "label": "CI Class",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of item the profile scores: business application or business capability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture",
+      "choices": [
+        {
+          "value": "cmdb_ci_business_app",
+          "label": "Business Application"
+        },
+        {
+          "value": "cmdb_ci_business_capability",
+          "label": "Business Capability"
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Explanation of what the profile is for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the scoring profile.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "realign_weights",
+      "label": "Realign Weightage",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if indicator weights are adjusted again (inferred from the label). When this happens is not documented in the pages read.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Enterprise Architecture",
+  "display_field_confidence": "instance"
+}

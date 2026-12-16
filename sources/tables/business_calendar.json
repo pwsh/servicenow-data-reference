@@ -1,0 +1,144 @@
+{
+  "table": "business_calendar",
+  "label": "Business Calendar",
+  "extends": "sys_metadata",
+  "group": "platform",
+  "source": "instance",
+  "description": "Parent table of all calendars, business and fiscal. Classic schedules (cmn_schedule) are rows here too.",
+  "display_field": "label",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Only 4 of the 107 rows on the checked instance are not schedules. Query cmn_schedule for working hours and on-call calendars.",
+    "Name columns differ: calendar_name here, name on cmn_schedule.",
+    "No page about this table was read. The text rests on names, types and choices."
+  ],
+  "related_tables": [
+    {
+      "table": "business_calendar_span",
+      "via": "business_calendar_span.calendar -> business_calendar",
+      "why": "Periods of the calendar."
+    },
+    {
+      "table": "cmn_schedule",
+      "via": "cmn_schedule.parent -> business_calendar",
+      "why": "Schedules extend this table and can be limited by a parent."
+    }
+  ],
+  "columns": [
+    {
+      "name": "cal_type",
+      "label": "Calendar Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether it is a business or a fiscal calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars",
+      "choices": [
+        {
+          "value": "business_calendar",
+          "label": "Business Calendar"
+        },
+        {
+          "value": "fiscal_calendar",
+          "label": "Fiscal Calendar"
+        }
+      ]
+    },
+    {
+      "name": "calendar_name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the calendar. For schedules, read cmn_schedule.name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free text about the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "is_legacy_schedule",
+      "label": "Is legacy schedule",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the row is a classic schedule (inferred from the name).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "label",
+      "label": "Label",
+      "type": "translated_field",
+      "choice": false,
+      "reference": null,
+      "description": "Translated singular label shown to users.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "business_calendar",
+      "description": "Calendar whose hours limit this one. Empty if it stands alone.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "plural_label",
+      "label": "Plural label",
+      "type": "translated_field",
+      "choice": false,
+      "reference": null,
+      "description": "Translated plural label.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "time_zone",
+      "label": "Time zone",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Time zone of the calendar. Empty means floating, so no fixed zone.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars",
+      "choices": [
+        {
+          "value": "NULL_OVERRIDE",
+          "label": "-- Floating --"
+        }
+      ]
+    }
+  ],
+  "plugin": "Business Calendars",
+  "preinstalled": "first-list"
+}

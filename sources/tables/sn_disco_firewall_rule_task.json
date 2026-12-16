@@ -1,0 +1,423 @@
+{
+  "table": "sn_disco_firewall_rule_task",
+  "label": "Firewall Rule Task",
+  "extends": "task",
+  "group": "cmdb-network",
+  "description": "A request for one or more firewall rules, usually from the service catalog. It shows who asked for a rule, for which application and until when.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-requests.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "State values: 1 Open, 2 Work in Progress, 3 Closed Complete, 4 Closed Incomplete.",
+    "One request can hold several rules. Each is a row in sn_disco_firewall_rule_config with rule_task pointing here. Read addresses and ports from there when total_configs is above 0.",
+    "Since app version 1.12.0 requests are stored in the vendor child tables sn_disco_firewall_rule_task_panorama and sn_disco_firewall_rule_task_fortinet. Query this parent to get all.",
+    "The resulting rule is linked through sn_disco_firewall_rule_sec_policy_m2m. Discovery fills it when the firewall admin wrote the task or change number into the rule on the firewall.",
+    "When an approved request is closed complete, a change request can be created. No column added by this table holds that change.",
+    "Instance check: plugin: Not on a base instance; created by the Firewall Audits and Reporting plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_firewall_sec_policy",
+      "via": "sn_disco_firewall_rule_sec_policy_m2m.firewall_rule_task -> sn_disco_firewall_rule_task",
+      "why": "Resulting rules, through the link table"
+    },
+    {
+      "table": "cmdb_ci_appl",
+      "via": "sn_disco_firewall_rule_task.application -> cmdb_ci_appl",
+      "why": "Application that needs the rule"
+    },
+    {
+      "table": "cmdb_ci_service",
+      "via": "sn_disco_firewall_rule_task.service -> cmdb_ci_service",
+      "why": "Affected services (list)"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_disco_firewall_rule_task.requested_for / approver -> sys_user",
+      "why": "People"
+    },
+    {
+      "table": "sys_user_group",
+      "via": "sn_disco_firewall_rule_task.approval_group -> sys_user_group",
+      "why": "Approval group"
+    },
+    {
+      "table": "task",
+      "via": "extends task",
+      "why": "Number, state, assignment, dates"
+    }
+  ],
+  "columns": [
+    {
+      "name": "action",
+      "label": "Action",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the requested rule allows or blocks the traffic.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting",
+      "choices": [
+        {
+          "value": "allow",
+          "label": "Allow"
+        },
+        {
+          "value": "block",
+          "label": "Block"
+        }
+      ]
+    },
+    {
+      "name": "application",
+      "label": "Application",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_appl",
+      "description": "Application that needs the rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "approval_group",
+      "label": "Approval group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that has to approve the request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "approved_configs",
+      "label": "Approved Configs",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of rule configurations below this task that were approved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "approver",
+      "label": "Approver",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who has to approve the request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "days_of_the_week",
+      "label": "Days of the Week",
+      "type": "days_of_week",
+      "choice": false,
+      "reference": null,
+      "description": "Days on which the rule should apply.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "destination_ip",
+      "label": "Destination IP",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Address or range the traffic goes to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "destination_port",
+      "label": "Destination port",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Port or port range the traffic goes to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "dmz",
+      "label": "DMZ",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the request is marked as concerning the DMZ. Stored with the compliance flags.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "end_date",
+      "label": "End Date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last day the rule is needed. Use it to find temporary rules due for removal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "end_time",
+      "label": "End Time",
+      "type": "glide_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time of day at which the rule stops applying.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "hippa",
+      "label": "HIPAA",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if HIPAA health data rules apply. The column name is misspelled.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "nist",
+      "label": "NIST",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if NIST security standards apply.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "pci",
+      "label": "PCI",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if PCI payment card rules apply.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "previous_firewall_rule_task",
+      "label": "Previous Firewall Rule Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_disco_firewall_rule_task",
+      "description": "Earlier request that this one follows or replaces.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "protocol",
+      "label": "Protocol",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Network protocol of the traffic.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting",
+      "choices": [
+        {
+          "value": "TCP",
+          "label": "TCP"
+        },
+        {
+          "value": "UDP",
+          "label": "UDP"
+        }
+      ]
+    },
+    {
+      "name": "rejected_configs",
+      "label": "Rejected Configs",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of rule configurations below this task that were rejected.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who needs the rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "schedule",
+      "label": "Schedule",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How often the rule applies: daily, weekly or once.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting",
+      "choices": [
+        {
+          "value": "daily",
+          "label": "Daily"
+        },
+        {
+          "value": "weekly",
+          "label": "Weekly"
+        },
+        {
+          "value": "non_recurring",
+          "label": "Non-Recurring"
+        }
+      ]
+    },
+    {
+      "name": "service",
+      "label": "Service",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "Business services affected by the rule. A list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "source_ip",
+      "label": "Source IP",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Address or range the traffic comes from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "start_date",
+      "label": "Start Date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "First day the rule is needed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "start_time",
+      "label": "Start Time",
+      "type": "glide_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time of day at which the rule starts to apply.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "total_configs",
+      "label": "Total Configs",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of rule configurations below this task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "traffic",
+      "label": "Traffic",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the traffic comes in or goes out.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting",
+      "choices": [
+        {
+          "value": "Inbound",
+          "label": "Inbound"
+        },
+        {
+          "value": "Outbound",
+          "label": "Outbound"
+        }
+      ]
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Firewall product that the rule is meant for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting",
+      "choices": [
+        {
+          "value": "panorama",
+          "label": "Panorama"
+        },
+        {
+          "value": "forti_manager",
+          "label": "FortiManager"
+        }
+      ]
+    }
+  ],
+  "source": "instance",
+  "plugin": "Firewall Audits and Reporting",
+  "display_field_confidence": "instance"
+}

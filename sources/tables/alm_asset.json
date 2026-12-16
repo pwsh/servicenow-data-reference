@@ -1114,7 +1114,7 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True while an open transfer order is moving the asset between stockrooms.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1125,7 +1125,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How the asset is used, for example as a main device, a second device or a shared one.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -1150,7 +1150,7 @@
       "type": "glide_date_time",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Last time the asset was returned.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1161,7 +1161,7 @@
       "type": "glide_date_time",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Last time the asset was handed out.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1172,7 +1172,7 @@
       "type": "glide_date_time",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Date from which depreciation is counted.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1183,7 +1183,7 @@
       "type": "glide_date_time",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "When a lent asset must be returned. A past date on an asset still out means overdue.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1194,7 +1194,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Loan period used to work out the due date.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -1219,7 +1219,7 @@
       "type": "reference",
       "choice": false,
       "reference": "life_cycle_stage",
-      "description": "",
+      "description": "Broad CSDM life cycle stage. Read it together with life_cycle_stage_status.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1230,7 +1230,7 @@
       "type": "reference",
       "choice": false,
       "reference": "life_cycle_stage_status",
-      "description": "",
+      "description": "Detailed CSDM status within the stage. If it is empty, use install_status.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1241,7 +1241,7 @@
       "type": "reference",
       "choice": false,
       "reference": "cmdb_m2m_model_component",
-      "description": "",
+      "description": "Component of a bundled model that this asset stands for (inferred).",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -1252,7 +1252,7 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Identifier of this individual product, as text.",
       "confidence": "instance",
       "sources": [],
       "max_length": 255
@@ -1263,7 +1263,7 @@
       "type": "currency",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Money received when the asset was sold on.",
       "confidence": "instance",
       "sources": [],
       "max_length": 20
@@ -1303,6 +1303,30 @@
       "sources": [],
       "max_length": 32,
       "plugin": "Case Management Core"
+    },
+    {
+      "name": "purchase_line",
+      "label": "Purchase order line",
+      "type": "reference",
+      "choice": false,
+      "reference": "proc_po_item",
+      "description": "Order line the asset was bought on. Empty when the asset did not come through Procurement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "receiving_line",
+      "label": "Receiving line",
+      "type": "reference",
+      "choice": false,
+      "reference": "proc_rec_slip_item",
+      "description": "Receiving slip line that brought the asset in. Leads to the delivery date and stockroom.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
     }
   ]
 }

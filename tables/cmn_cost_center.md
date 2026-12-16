@@ -65,9 +65,11 @@ These come from parent classes (or are platform system fields) and can be querie
 | From table | Column | Points at |
 |---|---|---|
 | `alm_asset` | `cost_center` | `cmn_cost_center` |
+| `ast_contract` | `cost_center` | `cmn_cost_center` |
 | `cmdb_ci` | `cost_center` | `cmn_cost_center` |
 | `cmn_cost_center` | `parent` | `cmn_cost_center` |
 | `cmn_department` | `cost_center` | `cmn_cost_center` |
+| `fm_expense_line` | `cost_center` | `cmn_cost_center` |
 | `sys_user` | `cost_center` | `cmn_cost_center` |
 | `sys_user_group` | `cost_center` | `cmn_cost_center` |
 

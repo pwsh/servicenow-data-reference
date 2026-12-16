@@ -1,0 +1,62 @@
+{
+  "table": "cmdb_ci_information_object",
+  "label": "Information Object",
+  "extends": "cmdb_ci",
+  "group": "cmdb-app",
+  "description": "A kind of data that business applications use, such as employee data. Use it to find which applications handle sensitive data.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-information-objects.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/design-domain.html"
+  ],
+  "notes": [
+    "Applications are linked in cmdb_rel_ci: parent = business application, child = information object, type name Uses::Used by.",
+    "classification is a list of sys_ids from cmdb_data_classification. Use a contains filter or split the list.",
+    "cmdb_ci_business_app.data_classification is a separate value on the application. The two can disagree.",
+    "The checked instance has 61 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_rel_ci",
+      "via": "cmdb_rel_ci.child -> cmdb_ci_information_object",
+      "why": "Applications that use the data (parent side)"
+    },
+    {
+      "table": "cmdb_data_classification",
+      "via": "cmdb_ci_information_object.classification -> cmdb_data_classification",
+      "why": "Data classes"
+    },
+    {
+      "table": "sn_apm_data_domain",
+      "via": "cmdb_ci_information_object.sn_apm_data_domain -> sn_apm_data_domain",
+      "why": "Subject area"
+    }
+  ],
+  "columns": [
+    {
+      "name": "classification",
+      "label": "Data Classification",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_data_classification",
+      "description": "Data classes of the information, for example personal data. List of sys_ids.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024
+    },
+    {
+      "name": "sn_apm_data_domain",
+      "label": "Data domain",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_apm_data_domain",
+      "description": "Subject area the information belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "inferred"
+}

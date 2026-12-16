@@ -50,6 +50,8 @@ A paid subscription is normally needed in production. On this developer instance
 |---|---|---|---|---|
 | `amg_asset_evidence_task` | Asset Evidence Task | [`task`](../tables/task.md) | no |  |
 | `amg_evidence_remediation_task` | Evidence Remediation Task | [`task`](../tables/task.md) | no |  |
+| [`business_calendar`](../tables/business_calendar.md) | Business Calendar | [`sys_metadata`](../tables/sys_metadata.md) | yes | Parent table of all calendars, business and fiscal. |
+| [`business_calendar_span`](../tables/business_calendar_span.md) | Business Calendar Entry |  | yes | One period in a calendar, such as a week or a month. |
 | [`wm_order`](../tables/wm_order.md) | Work Order | [`sm_order`](../tables/sm_order.md) | yes | A work order: field work requested at a location, such as a repair or installation. |
 | [`wm_task`](../tables/wm_task.md) | Work Order Task | [`sm_task`](../tables/sm_task.md) | yes | A work order task: one visit or job that a technician does for a work order. |
 
@@ -61,7 +63,7 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 |---|---|---|---|
 | Agent Schedule | 7 | 76 |  |
 | Asset Audit Response | 5 | 65 |  |
-| Business Calendars | 5 | 41 |  |
+| Business Calendars | 5 | 41 | [`business_calendar`](../tables/business_calendar.md), [`business_calendar_span`](../tables/business_calendar_span.md) |
 | Field Service Management | 27 | 249 | [`wm_order`](../tables/wm_order.md), [`wm_task`](../tables/wm_task.md) |
 | Resource Matching Engine | 3 | 44 |  |
 | State Flows | 1 | 35 |  |
@@ -148,6 +150,41 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | `asset_evidence_task` | Asset evidence task | reference | `amg_asset_evidence_task` | Asset evidence task |
 | `display_name` | Display name | string |  | Display name |
 | `evidence_remediation_rule` | Evidence remediation rule | reference | `amg_evidence_remediation_rule` | Evidence remediation rule |
+
+### [`business_calendar`](../tables/business_calendar.md) Business Calendar
+
+Extends [`sys_metadata`](../tables/sys_metadata.md). Inherited columns are not repeated here.
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `cal_type` | Calendar Type | string |  | Whether it is a business or a fiscal calendar. |
+| `calendar_name` | Name | string |  | Name of the calendar. For schedules, read cmn_schedule.name. |
+| `description` | Description | string |  | Free text about the calendar. |
+| `is_legacy_schedule` | Is legacy schedule | boolean |  | True when the row is a classic schedule (inferred from the name). |
+| `label` | Label | translated_field |  | Translated singular label shown to users. |
+| `parent` | Parent | reference | [`business_calendar`](../tables/business_calendar.md) | Calendar whose hours limit this one. Empty if it stands alone. |
+| `plural_label` | Plural label | translated_field |  | Translated plural label. |
+| `time_zone` | Time zone | string |  | Time zone of the calendar. Empty means floating, so no fixed zone. |
+
+### [`business_calendar_span`](../tables/business_calendar_span.md) Business Calendar Entry
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `calendar` | Calendar | reference | [`business_calendar`](../tables/business_calendar.md) | Calendar the period belongs to. |
+| `counter` | Counter | integer |  | Running number of the period (inferred). |
+| `end` | End | calendar_date_time |  | End of the period. |
+| `index0` | Index0 | integer |  | Technical position number in the calendar. |
+| `index1` | Index1 | integer |  | Technical position number in the calendar. |
+| `index2` | Index2 | integer |  | Technical position number in the calendar. |
+| `index3` | Index3 | integer |  | Technical position number in the calendar. |
+| `index4` | Index4 | integer |  | Technical position number in the calendar. |
+| `index5` | Index5 | integer |  | Technical position number in the calendar. |
+| `index6` | Index6 | integer |  | Technical position number in the calendar. |
+| `index7` | Index7 | integer |  | Technical position number in the calendar. |
+| `index8` | Index8 | integer |  | Technical position number in the calendar. |
+| `index9` | Index9 | integer |  | Technical position number in the calendar. |
+| `span_name` | Name | reference | `business_calendar_span_name` | Name record of the period. |
+| `start` | Start | calendar_date_time |  | Start of the period. |
 
 ### [`wm_order`](../tables/wm_order.md) Work Order
 

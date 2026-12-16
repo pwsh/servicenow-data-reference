@@ -33,7 +33,10 @@
 
 ### platform
 
+- [business_calendar](tables/business_calendar.md) — Business Calendar: Parent table of all calendars, business and fiscal. Classic schedules (cmn_schedule) are rows here too.
+- [business_calendar_span](tables/business_calendar_span.md) — Business Calendar Entry: One period in a calendar, such as a week or a month. Parent table of schedule entries and fiscal periods.
 - [kb_knowledge](tables/kb_knowledge.md) — Knowledge: Knowledge article. Only the columns relevant to known error articles from problems are listed here; the full knowledge m
+- [kb_knowledge_base](tables/kb_knowledge_base.md) — Knowledge Base: A collection of knowledge articles with its own owner, managers and rules.
 - [kb_template_known_error_article](tables/kb_template_known_error_article.md) — Known Error article: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [sys_choice](tables/sys_choice.md) — Choice: Choice-list entries: the stored value and its per-language label for a table column. Use it to turn install_status=1 int
 - [sys_db_object](tables/sys_db_object.md) — Table: One row per table. Use it to get a table's label and its parent (super_class) to walk the class hierarchy.
@@ -43,13 +46,16 @@
 
 ### people
 
+- [cmn_skill](tables/cmn_skill.md) — Skill: A skill that people or groups can have, such as a technology or a language.
 - [customer_contact](tables/customer_contact.md) — Contact: A person at a customer organisation. It extends sys_user, so contacts can log in to the customer portal.
 - [sys_group_has_role](tables/sys_group_has_role.md) — Group Role: Join table of roles granted to a group; members receive them as inherited rows in sys_user_has_role.
 - [sys_user](tables/sys_user.md) — User: One row per person or service account that can sign in to or be referenced on the instance. Nearly every assigned-to, ca
+- [sys_user_delegate](tables/sys_user_delegate.md) — Delegate: A temporary substitute: one person lets another handle approvals, tasks or emails.
 - [sys_user_grmember](tables/sys_user_grmember.md) — Group Member: Join table with one row per user in a group. The only place group membership is stored.
 - [sys_user_group](tables/sys_user_group.md) — Group: A set of users that share a purpose and receive work or roles together. Used for assignment groups, approval groups and 
 - [sys_user_group_type](tables/sys_user_group_type.md) — Group Type: Lookup of categories assignable to groups (base values include catalog, itil, survey); used by reference qualifiers to f
 - [sys_user_has_role](tables/sys_user_has_role.md) — User Role: Join table of effective user-to-role grants, including those arriving through groups or containing roles.
+- [sys_user_has_skill](tables/sys_user_has_skill.md) — User Skill: One skill of one person, with the level and the dates it is valid.
 - [sys_user_role](tables/sys_user_role.md) — Role: A named permission bundle granted to users (sys_user_has_role) and groups (sys_group_has_role); roles can contain other 
 
 ### org
@@ -60,16 +66,29 @@
 - [cmn_location](tables/cmn_location.md) — Location: A physical place: campus, building, floor or room, hierarchical via parent. Used on users, assets, CIs and tasks.
 - [core_company](tables/core_company.md) — Company: An organisation record: your own company, customers, vendors and manufacturers; used to categorise users, groups and ass
 - [customer_account](tables/customer_account.md) — Account: A customer organisation. It extends core_company, so suppliers, manufacturers and customers share one parent table.
+- [fiscal_period](tables/fiscal_period.md) — Fiscal Period: One period of the financial year: a year, quarter, month or week. Use it to group costs by fiscal time.
 
 ### asset
 
 - [alm_asset](tables/alm_asset.md) — Asset: Financial and ownership record for a tracked item (hardware, license, consumable, facility, and so on). Each asset is pa
+- [alm_entitlement](tables/alm_entitlement.md) — License Entitlement: License rights given to one person or one device, taken from a software entitlement in alm_license. Use it to see who ho
 - [alm_hardware](tables/alm_hardware.md) — Hardware: Asset subclass for physical hardware; most queried columns (tag, serial, assigned_to, cost center) live on alm_asset.
 - [alm_license](tables/alm_license.md) — Software Entitlement: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [asset_task](tables/asset_task.md) — Asset Task: A work step on an asset or on a number of units of a model. It is a child of task, so number, state, assignment and date
+- [ast_contract](tables/ast_contract.md) — Contract: One contract with a vendor or customer: term, renewal, owners and cost. Use it for expiring contracts and contract value
 - [cmdb_application_product_model](tables/cmdb_application_product_model.md) — Application Model: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [cmdb_hardware_product_model](tables/cmdb_hardware_product_model.md) — Hardware Model: A hardware product of a manufacturer, such as a server or laptop model. Assets and CIs point to it.
 - [cmdb_model](tables/cmdb_model.md) — Product Model: Product model: catalogue definition (manufacturer plus model) from which assets and CIs are created. Hardware and enterp
 - [cmdb_model_category](tables/cmdb_model_category.md) — Model Category: Maps a model grouping to the CI class, asset class and model class its records use; also links Asset, CI and Install Bas
+- [cmdb_sam_sw_install](tables/cmdb_sam_sw_install.md) — Software Installation: One piece of software found on one device by Discovery or another tool. Use it to count installed software; a row does n
 - [cmdb_software_product_model](tables/cmdb_software_product_model.md) — Software Model: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [contract_rel_ci](tables/contract_rel_ci.md) — Contract CI: Links a contract to a CI that it covers. Part of the integration between contracts and SLAs.
+- [fm_expense_line](tables/fm_expense_line.md) — Expense Line: One cost on one date, linked to what caused it: an asset, CI, contract, task or user. Use it for cost over time by cost 
+- [proc_po](tables/proc_po.md) — Purchase Order: One order placed with one vendor. Use it for order status, vendor and payment terms; what was bought is on the lines in 
+- [proc_po_item](tables/proc_po_item.md) — Purchase order line items: One product with its quantity and price on a purchase order. The best table for spend by model, and the link between a r
+- [proc_rec_slip](tables/proc_rec_slip.md) — Receiving Slip: One delivery booked into a stockroom for a purchase order. What arrived is on the lines in proc_rec_slip_item.
+- [proc_rec_slip_item](tables/proc_rec_slip_item.md) — Receiving Slip Line: A quantity of one purchase order line that arrived in one delivery. It links the order to the assets that were created o
+- [sn_cm_core_contract_request](tables/sn_cm_core_contract_request.md) — Contract Request: A request to create, amend or renew a contract, followed from draft to signature. Use it for contract workload; the cont
 
 ### cmdb-core
 
@@ -77,8 +96,12 @@
 - [cmdb_ci](tables/cmdb_ci.md) — Configuration Item: Root of the CMDB class hierarchy; every CI row (server, switch, application, service...) lives here or in a descendant, 
 - [cmdb_ci_business_process](tables/cmdb_ci_business_process.md) — Business Process: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_ci_cloud_service_account](tables/cmdb_ci_cloud_service_account.md) — Cloud Service Account: An account, subscription or project at a cloud provider. Cloud resources found by Discovery or an import belong to one.
+- [cmdb_ci_group](tables/cmdb_ci_group.md) — Group: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_ci_rubrik_sla_domain](tables/cmdb_ci_rubrik_sla_domain.md) — Rubrik SLA Domain: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [cmdb_health_result](tables/cmdb_health_result.md) — CMDB Health Result: One failed health check of one CI, such as duplicate, stale, orphan or missing a required field. Use it to build cleanup
+- [cmdb_key_value](tables/cmdb_key_value.md) — Key Value: Tags of CIs, mostly from cloud resources: one row per CI and tag. Use it to group cloud CIs by tags such as cost center,
 - [cmdb_serial_number](tables/cmdb_serial_number.md) — Serial Number: Typed serial numbers of a hardware CI (many rows per CI).
+- [sys_object_source](tables/sys_object_source.md) — Source: Shows which source reported a CI and when: one row per CI, source and key in that source. Use it to see all sources of a
 
 ### cmdb-hardware
 
@@ -95,11 +118,17 @@
 
 ### cmdb-network
 
+- [cmdb_ci_firewall_device](tables/cmdb_ci_firewall_device.md) — Firewall Device: A firewall device, usually found through its central manager. Child tables exist per vendor, such as Palo Alto, Fortinet
+- [cmdb_ci_firewall_manager](tables/cmdb_ci_firewall_manager.md) — Firewall Manager: A central system that controls many firewall devices and their rules, such as Palo Alto Panorama.
+- [cmdb_ci_firewall_sec_policy](tables/cmdb_ci_firewall_sec_policy.md) — Firewall Security Policy: One firewall rule as discovered from the firewall manager. Use it to find unused, disabled or unaudited rules.
 - [cmdb_ci_ip_address](tables/cmdb_ci_ip_address.md) — IP Address: A single IPv4/IPv6 address, tied to an adapter and device.
+- [cmdb_ci_ip_firewall](tables/cmdb_ci_ip_firewall.md) — IP Firewall: A network firewall. Parent of the vendor neutral class cmdb_ci_firewall_device.
 - [cmdb_ci_ip_router](tables/cmdb_ci_ip_router.md) — IP Router: Network router.
 - [cmdb_ci_ip_switch](tables/cmdb_ci_ip_switch.md) — IP Switch: Network switch (including Cisco stacks).
 - [cmdb_ci_netgear](tables/cmdb_ci_netgear.md) — Network Gear: Network equipment such as routers, switches, hubs, gateways and bridges.
 - [cmdb_ci_network_adapter](tables/cmdb_ci_network_adapter.md) — Network Adapter: A network interface of a device, holding its MAC address and IP/netmask.
+- [sn_disco_firewall_audit_request](tables/sn_disco_firewall_audit_request.md) — Firewall Audit Request: A request to review firewall rules for a period. After approval it leads to audit tasks for the reviewers.
+- [sn_disco_firewall_rule_task](tables/sn_disco_firewall_rule_task.md) — Firewall Rule Task: A request for one or more firewall rules, usually from the service catalog. It shows who asked for a rule, for which app
 
 ### cmdb-lb
 
@@ -124,6 +153,7 @@
 - [cmdb_ci_lb_health_service](tables/cmdb_ci_lb_health_service.md) — Cloud Load Balancer Health Service: Health monitor/check used by pools of NSX and cloud load balancers.
 - [cmdb_ci_lb_interface](tables/cmdb_ci_lb_interface.md) — Load Balancer Interface: Network interface of a load balancer.
 - [cmdb_ci_lb_isa](tables/cmdb_ci_lb_isa.md) — ISA Server: Microsoft ISA server acting as load balancer.
+- [cmdb_ci_lb_listener](tables/cmdb_ci_lb_listener.md) — Load Balancer Listener: A listener of a load balancer: the port and protocol on which it accepts traffic, and the port and protocol toward the s
 - [cmdb_ci_lb_modjk](tables/cmdb_ci_lb_modjk.md) — Modjk Load Balancer: Apache mod_jk load balancer.
 - [cmdb_ci_lb_modproxy](tables/cmdb_ci_lb_modproxy.md) — ModProxy Load Balancer: Apache mod_proxy load balancer.
 - [cmdb_ci_lb_netscaler](tables/cmdb_ci_lb_netscaler.md) — Citrix Netscaler: Citrix NetScaler load balancer, including GSLB.
@@ -155,21 +185,28 @@
 - [cmdb_ci_app_server_websphere](tables/cmdb_ci_app_server_websphere.md) — IBM WebSphere AS: An IBM WebSphere application server instance.
 - [cmdb_ci_appl](tables/cmdb_ci_appl.md) — Application: A deployed, discoverable software application or middleware running on infrastructure, such as a web server, app server 
 - [cmdb_ci_business_app](tables/cmdb_ci_business_app.md) — Business Application: CSDM Business Application: a logical, business-level view of software across all its environments (dev, test, prod), use
+- [cmdb_ci_certificate](tables/cmdb_ci_certificate.md) — Unique Certificate: One TLS certificate, stored once however many places use it. This is the table for expiry reports.
 - [cmdb_ci_db_catalog](tables/cmdb_ci_db_catalog.md) — Database Catalog: A catalog (database) inside a database instance, holding objects like tables, views and indexes. Most vendors say catalo
 - [cmdb_ci_db_instance](tables/cmdb_ci_db_instance.md) — Database Instance: A running database engine instance, meaning the server process and its memory. Base for Oracle, MSSQL, MySQL, PostgreSQL
 - [cmdb_ci_db_mssql_instance](tables/cmdb_ci_db_mssql_instance.md) — MSFT SQL Instance: A Microsoft SQL Server instance.
 - [cmdb_ci_db_mysql_instance](tables/cmdb_ci_db_mysql_instance.md) — MySQL Instance: A MySQL database instance.
 - [cmdb_ci_db_ora_instance](tables/cmdb_ci_db_ora_instance.md) — Oracle Instance: An Oracle database instance discovered on UNIX or Windows.
 - [cmdb_ci_db_postgresql_instance](tables/cmdb_ci_db_postgresql_instance.md) — PostgreSQL Instance: A PostgreSQL database instance.
+- [cmdb_ci_information_object](tables/cmdb_ci_information_object.md) — Information Object: A kind of data that business applications use, such as employee data. Use it to find which applications handle sensitive
 - [cmdb_ci_infra_service](tables/cmdb_ci_infra_service.md) — Infrastructure Service: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
 - [cmdb_ci_rubrik_db_ora_rac](tables/cmdb_ci_rubrik_db_ora_rac.md) — Rubrik Oracle RAC: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_ci_spkg](tables/cmdb_ci_spkg.md) — Software: A generic software package definition (name, version, counts), not a running application.
 - [cmdb_ci_vcenter](tables/cmdb_ci_vcenter.md) — VMware vCenter Instance: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_ci_web_server](tables/cmdb_ci_web_server.md) — Web Server: A web server application (HTTP processing software) installed on a host, e.g. Apache or IIS. Represents the software, no
 - [cmdb_software_instance](tables/cmdb_software_instance.md) — Software Instance: One install of a software package on a server CI.
+- [sn_disco_certmgmt_certificate_task](tables/sn_disco_certmgmt_certificate_task.md) — Certificate task: A task in the manual certificate process: a request for a new certificate or a renewal that people carry out with the ce
+- [sn_disco_certmgmt_cmdb_installed_certificate](tables/sn_disco_certmgmt_cmdb_installed_certificate.md) — Installed Certificate: One place where a certificate was found, such as a port on a server. Use it to find which servers or load balancers are 
+- [sn_disco_certmgmt_task](tables/sn_disco_certmgmt_task.md) — Certificate task: A task in the automated certificate process, where the platform itself calls the certificate authority. New, renewal and
 
 ### cmdb-service
 
+- [cmdb_ci_business_capability](tables/cmdb_ci_business_capability.md) — Business Capability: Something the organization must be able to do, such as managing payroll. Use it to group applications, cost and risk by 
+- [cmdb_ci_outage](tables/cmdb_ci_outage.md) — Outage: One period in which a CI or service was down, degraded or in planned downtime. Despite its name it is not a CI class.
 - [cmdb_ci_query_based_service](tables/cmdb_ci_query_based_service.md) — Dynamic CI Group: Application service populated from a CMDB group (a saved query), e.g. all web servers in Detroit.
 - [cmdb_ci_service](tables/cmdb_ci_service.md) — Service: Base service table: an IT service that supports a business process. Parent of business, technical and service-instance t
 - [cmdb_ci_service_auto](tables/cmdb_ci_service_auto.md) — Service Instance: CSDM Service Instance (formerly Application Service): a logical, monitorable representation of a deployed application st
@@ -189,10 +226,16 @@
 ### task
 
 - [change_request](tables/change_request.md) — Change Request: A request to add, modify or remove something in the environment, typed normal/standard/emergency and driven by the chang
+- [change_risk_details](tables/change_risk_details.md) — Change Risk Details: Technical record of the latest risk calculation of a change: what the questionnaire and the risk conditions each returne
 - [change_task](tables/change_task.md) — Change Task: A unit of work (plan, implement, test, review) belonging to one change request.
+- [comm_plan](tables/comm_plan.md) — Communication Plan: General plan for keeping people informed about a task. For incidents the rows are in the child table incident_alert.
+- [comm_task](tables/comm_task.md) — Communication Task: One piece of communication in a plan, such as the hourly update to managers. It is a task.
 - [contract_sla](tables/contract_sla.md) — SLA Definition: Definition of an SLA: the target duration and the conditions that start, pause, stop and cancel it on a table of tasks.
 - [incident](tables/incident.md) — Incident: One record per unplanned interruption or degradation of an IT service; use for break/fix tracking with caller, priority 
+- [incident_alert](tables/incident_alert.md) — Incident Communication Plan: Communication plan of an incident, with facts about the disruption and its resolution. The label is Incident Communicati
+- [incident_alert_task](tables/incident_alert_task.md) — Incident Communication Task: One communication step for an incident, such as the first message or a conference call.
 - [incident_task](tables/incident_task.md) — Incident Task: A task under an incident used to request work from groups other than the one handling the incident.
+- [interaction](tables/interaction.md) — Interaction: One contact between a person and the service desk, such as a chat, call or walk-up visit. It can exist without any ticke
 - [planned_task](tables/planned_task.md) — Planned Task: Parent class for tasks that are planned: projects, GRC issues, audit engagements, policy exceptions and third-party asse
 - [problem](tables/problem.md) — Problem: The underlying cause of one or more incidents. A problem coordinator investigates root cause, records workaround and fix
 - [problem_task](tables/problem_task.md) — Problem Task: A unit of work under one problem, either a Root Cause Analysis task or a General task, assigned to subject matter expert
@@ -203,6 +246,7 @@
 - [sm_task](tables/sm_task.md) — Service Order Task: A service order task: one unit of work by one person, with dispatch, time-window and travel columns. Base class from Ser
 - [sn_customerservice_case](tables/sn_customerservice_case.md) — Case: A customer service case: a question or problem reported by a customer of the organisation. It is the outside counterpart
 - [sn_customerservice_escalation](tables/sn_customerservice_escalation.md) — Escalation: An escalation of a customer service case or a customer account, with its reason, manager and approval.
+- [std_change_proposal](tables/std_change_proposal.md) — Standard Change Proposal: A request to add, change or retire a standard change template. It is a task that Change Management approves.
 - [sysapproval_approver](tables/sysapproval_approver.md) — Approval: One approval record: a single approver (user) asked to approve or reject a specific record, often a task. A group approv
 - [sysapproval_group](tables/sysapproval_group.md) — Group approval: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [task](tables/task.md) — Task: Base table for all work-item records (incident, problem, change, requests, tasks); holds the shared fields such as numbe
@@ -217,7 +261,67 @@
 - [task_ci](tables/task_ci.md) — CIs Affected: Many-to-many link between a task (incident, change request, problem, etc.) and an affected configuration item. Backs the
 - [task_cmdb_ci_business_app](tables/task_cmdb_ci_business_app.md) — Impacted Business Applications: Link between a task and a business application; one of the related lists copyable from an originating incident or change
 - [task_cmdb_ci_service](tables/task_cmdb_ci_service.md) — Impacted Services: Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automat
+- [task_outage](tables/task_outage.md) — Outages Tasks Link: Link between an outage and a task, such as the incident it caused.
 - [task_service_offering](tables/task_service_offering.md) — Service Offerings: Link between a task and a service offering; backs the Service Offerings related list on tasks.
+
+### oncall
+
+- [cmn_rota](tables/cmn_rota.md) — Shift: One on-call shift of a support group: which hours are covered and what happens when nobody responds. Start here for ques
+- [cmn_rota_esc_step_def](tables/cmn_rota_esc_step_def.md) — Shift Escalation Step Definition: One step of a custom escalation: whom to contact, how often, and how long to wait before the next step.
+- [cmn_rota_escalation_set](tables/cmn_rota_escalation_set.md) — Shift Escalation Set: A set of custom escalation steps for a shift, used when a record matches its table and condition.
+- [cmn_rota_member](tables/cmn_rota_member.md) — On-call Member: One person in one roster, with the dates of membership and the place in the rotation.
+- [cmn_rota_roster](tables/cmn_rota_roster.md) — Roster: One line of duty inside a shift, such as primary or secondary. It holds the rotation rhythm and the reminder settings.
+- [cmn_schedule](tables/cmn_schedule.md) — Schedule: A schedule: working hours, holidays, maintenance windows, or the duty calendar of one on-call member. The times are in c
+- [cmn_schedule_span](tables/cmn_schedule_span.md) — Schedule Entry: One entry in a schedule: a working time block, a holiday, an on-call turn or time off. It may stand for a whole repeatin
+- [on_call_escalation](tables/on_call_escalation.md) — On-Call Escalation: One run of an on-call escalation for a record, such as an incident. Use it to measure how fast support groups respond.
+- [roster_schedule_span](tables/roster_schedule_span.md) — Roster Schedule Entry: An exception in an on-call roster: cover by somebody else, extra time, or time off. It must be applied on top of the nor
+- [roster_schedule_span_proposal](tables/roster_schedule_span_proposal.md) — Roster schedule entry proposal: A request for on-call time off that needs approval. It is a task.
+
+### portfolio
+
+- [apm_app_indicator_score](tables/apm_app_indicator_score.md) — Indicator Score: One score of one item on one indicator in one fiscal period. Use it to explain why a total application score is high or 
+- [apm_app_score](tables/apm_app_score.md) — CI Score: One total score of a business application or business capability per fiscal period. Use it to rank applications or show 
+- [apm_application_profile](tables/apm_application_profile.md) — Profile: A scoring profile: a named set of indicators with weights. Compare total scores only between items that use the same pro
+- [apm_metric](tables/apm_metric.md) — Indicator: An indicator that measures business applications or capabilities, for example cost, quality or technical risk. It define
+- [dmn_demand](tables/dmn_demand.md) — Dmn Demand: A request for new work that is assessed and ranked before it becomes a project, change or other work item.
+- [pm_portfolio](tables/pm_portfolio.md) — Portfolio: A group of projects, programs and demands managed together. Business applications can also belong to a portfolio.
+- [pm_project](tables/pm_project.md) — Pm Project: A project with its portfolio, business case, money and scores.
+- [resource_plan](tables/resource_plan.md) — Resource Plan: A request for people to work on a project, demand or daily operations, with planned, confirmed and actual hours and cost
+- [sn_apm_tpm_business_application_risk](tables/sn_apm_tpm_business_application_risk.md) — Business Application Risk: Current technology risk level of a business application, as low, moderate, high or not assessed. The simplest table for 
+- [sn_apm_tpm_service_software_model](tables/sn_apm_tpm_service_software_model.md) — Application Service Software Model: Links an application service to a software model and version it runs on. Use it to find which services and applications 
+- [sn_apm_tpm_technology_lifecycle](tables/sn_apm_tpm_technology_lifecycle.md) — TLM Technology Lifecycle: One technology (a software product version or a hardware model) with its vendor lifecycle dates. Use it to list what los
+- [sn_apm_tpm_technology_risk](tables/sn_apm_tpm_technology_risk.md) — TLM Technology Risk: Lifecycle risk score per month of a business application, an application service, a software product or a hardware model
+- [sn_audit_advanced_engagement_project](tables/sn_audit_advanced_engagement_project.md) — Engagement Project: An audit engagement kept as a project. It adds the audit plan and the objectives to the project columns.
+- [time_card](tables/time_card.md) — Time Card: Hours one person booked on one task or category in one week. Use it for effort per person, team, ticket or project.
+- [treemap_metric](tables/treemap_metric.md) — Treemap Indicator: Definition of a measure shown in a treemap. Parent table of the Enterprise Architecture indicators in apm_metric.
+
+### devops
+
+- [cmdb_ci_sdlc_component](tables/cmdb_ci_sdlc_component.md) — SDLC Component: A piece of software under development, recorded as a CI. DevOps apps point to it.
+- [sn_devops_app](tables/sn_devops_app.md) — App: An application as the DevOps tools see it. It groups plans, repositories and pipelines, and links them to a business app
+- [sn_devops_artifact_version](tables/sn_devops_artifact_version.md) — Artifact Version: One built version of an artifact, such as a library or a container image. It connects the build with the commits inside 
+- [sn_devops_base_planning_item](tables/sn_devops_base_planning_item.md) — Base Planning Item: Parent table of plans, work items and release versions that come from planning tools. Query the child tables unless you 
+- [sn_devops_change_reference](tables/sn_devops_change_reference.md) — Change Reference: A link between a change request and the DevOps data it covers, such as a package, a plan or pipeline runs. The docs ment
+- [sn_devops_commit](tables/sn_devops_commit.md) — Commit: One code commit received from a source code tool. Use it for development activity and to show which code went into a cha
+- [sn_devops_package](tables/sn_devops_package.md) — Package: A set of artifact versions that is released together. It is a CI, so it has the usual owner and support columns.
+- [sn_devops_pipeline](tables/sn_devops_pipeline.md) — Pipeline: A build or deployment pipeline known from an outside tool. This is the definition. Each run is a row in sn_devops_pipeli
+- [sn_devops_pipeline_execution](tables/sn_devops_pipeline_execution.md) — Pipeline Execution: One run of a whole pipeline. It is the center of DevOps reporting: step runs, artifact versions and packages lead back t
+- [sn_devops_plan](tables/sn_devops_plan.md) — Plan: A plan, board or project in a planning tool such as Jira or Azure Boards. Work items belong to it.
+- [sn_devops_repository](tables/sn_devops_repository.md) — Repository: A source code repository known from an outside tool. Use it to group commits by application.
+- [sn_devops_step](tables/sn_devops_step.md) — Step: A stage of a pipeline as it is modelled on the platform, with its type and its change control settings. This is the defi
+- [sn_devops_step_execution](tables/sn_devops_step_execution.md) — Step Execution: One run of one pipeline step. It is the link between a pipeline run and its change request, and the table for counting d
+- [sn_devops_task_execution](tables/sn_devops_task_execution.md) — Task Execution: One run of a job in the outside tool. It holds the technical result and is the point where commits are attached to a run
+- [sn_devops_test_summary](tables/sn_devops_test_summary.md) — Test Summary: Totals of one test run: how many tests passed, failed or were skipped. Use it for quality reports.
+- [sn_devops_tool](tables/sn_devops_tool.md) — DevOps Tool: One connection to an outside DevOps tool, such as Jenkins, GitHub or Jira. Use it to check whether the data in the other
+- [sn_devops_work_item](tables/sn_devops_work_item.md) — Work Item: A story, bug, task or similar item from a planning tool. Use it to explain why code was changed.
+
+### survey
+
+- [asmt_assessment_instance](tables/asmt_assessment_instance.md) — Assessment Instance: One survey or assessment sent to one person. Use it for response rates.
+- [asmt_metric](tables/asmt_metric.md) — Assessment Metric: One question of a survey or assessment, with its answer type, range and weight.
+- [asmt_metric_result](tables/asmt_metric_result.md) — Metric Result: One answer to one question of a survey or assessment. This is the table for survey scores.
+- [asmt_metric_type](tables/asmt_metric_type.md) — Assessment Metric Type: Definition of a survey, quiz or assessment. The same tables serve satisfaction surveys, change risk, GRC attestations an
+- [change_risk_asmt](tables/change_risk_asmt.md) — Change Risk Assessment: A risk questionnaire for changes. It has no columns of its own; all come from asmt_metric_type.
 
 ### hr
 
@@ -284,6 +388,8 @@
 - [sn_risk_m2m_risk_control](tables/sn_risk_m2m_risk_control.md) — Risk to Control: Link between a risk and a control that helps to reduce it.
 - [sn_risk_risk](tables/sn_risk_risk.md) — Risk: A risk: one risk statement applied to one entity, with its owner, scores and chosen response.
 - [sn_vdr_risk_asmt_assessment](tables/sn_vdr_risk_asmt_assessment.md) — External assessment: An external assessment of a third party (supplier): questionnaires and document requests are sent, answered and reviewed
+- [sn_vdr_risk_asmt_vdr_tiering_assessment](tables/sn_vdr_risk_asmt_vdr_tiering_assessment.md) — Internal assessment: An internal questionnaire that rates how risky a third party or one engagement is.
+- [vm_vdr_contact](tables/vm_vdr_contact.md) — Vendor Contact: A person at a vendor or other third party, stored as a kind of user. Use it to find whom to contact at a company.
 
 ### analytics
 
@@ -310,6 +416,7 @@
 - [sc_cat_item](tables/sc_cat_item.md) — Catalog Item: Definition of something orderable in the Service Catalog. Ordering one creates a requested item (sc_req_item) under a re
 - [sc_cat_item_guide](tables/sc_cat_item_guide.md) — Order guide: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [sc_cat_item_producer](tables/sc_cat_item_producer.md) — Record Producer: A record producer: a catalog form that creates a record in another table, such as an incident or an HR case, instead of 
+- [std_change_record_producer](tables/std_change_record_producer.md) — Standard Change Template: An approved template for standard changes, shown as a catalog item. Changes made from it need no normal approval.
 
 ## Plugins
 
@@ -320,10 +427,12 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [plugins/discovery-tables.md](plugins/discovery-tables.md) — Discovery: columns of the new tables
 - [plugins/discovery-catalog.md](plugins/discovery-catalog.md) — Discovery: columns of the new tables
 - [plugins/software-asset-management.md](plugins/software-asset-management.md) — Software Asset Management
+- [plugins/software-asset-management-catalog.md](plugins/software-asset-management-catalog.md) — Software Asset Management: columns of the new tables
 - [plugins/service-mapping.md](plugins/service-mapping.md) — Service Mapping
 - [plugins/event-management.md](plugins/event-management.md) — Event Management
 - [plugins/event-management-catalog.md](plugins/event-management-catalog.md) — Event Management: columns of the new tables
 - [plugins/itsm-applications.md](plugins/itsm-applications.md) — SOW ITSM Advanced Applications
+- [plugins/itsm-applications-catalog.md](plugins/itsm-applications-catalog.md) — SOW ITSM Advanced Applications: columns of the new tables
 - [plugins/vulnerability-response-dependencies.md](plugins/vulnerability-response-dependencies.md) — Vulnerability Response Dependencies
 - [plugins/grc-profile-dependencies.md](plugins/grc-profile-dependencies.md) — GRC: GRC Profile Dependencies
 - [plugins/grc-profile-dependencies-catalog.md](plugins/grc-profile-dependencies-catalog.md) — GRC: GRC Profile Dependencies: columns of the new tables
@@ -370,6 +479,26 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [plugins/hr-service-delivery-catalog.md](plugins/hr-service-delivery-catalog.md) — HR Service Delivery: columns of the new tables
 - [plugins/performance-analytics.md](plugins/performance-analytics.md) — Performance Analytics
 - [plugins/performance-analytics-catalog.md](plugins/performance-analytics-catalog.md) — Performance Analytics: columns of the new tables
+- [plugins/certificate-inventory-and-management.md](plugins/certificate-inventory-and-management.md) — Certificate Inventory and Management
+- [plugins/certificate-inventory-and-management-catalog.md](plugins/certificate-inventory-and-management-catalog.md) — Certificate Inventory and Management: columns of the new tables
+- [plugins/change-risk-assessment.md](plugins/change-risk-assessment.md) — Change Risk Assessment
+- [plugins/change-risk-assessment-catalog.md](plugins/change-risk-assessment-catalog.md) — Change Risk Assessment: columns of the new tables
+- [plugins/contracts-core.md](plugins/contracts-core.md) — Contracts Core
+- [plugins/contracts-core-catalog.md](plugins/contracts-core-catalog.md) — Contracts Core: columns of the new tables
+- [plugins/devops-change-velocity.md](plugins/devops-change-velocity.md) — DevOps Change Velocity
+- [plugins/devops-change-velocity-catalog.md](plugins/devops-change-velocity-catalog.md) — DevOps Change Velocity: columns of the new tables
+- [plugins/enterprise-architecture.md](plugins/enterprise-architecture.md) — Enterprise Architecture
+- [plugins/enterprise-architecture-catalog.md](plugins/enterprise-architecture-catalog.md) — Enterprise Architecture: columns of the new tables
+- [plugins/features-active-by-default.md](plugins/features-active-by-default.md) — Features that were already active
+- [plugins/features-active-by-default-catalog.md](plugins/features-active-by-default-catalog.md) — Features that were already active: columns of the new tables
+- [plugins/firewall-audits-and-reporting.md](plugins/firewall-audits-and-reporting.md) — Firewall Audits and Reporting
+- [plugins/firewall-audits-and-reporting-catalog.md](plugins/firewall-audits-and-reporting-catalog.md) — Firewall Audits and Reporting: columns of the new tables
+- [plugins/major-incident-management.md](plugins/major-incident-management.md) — Major Incident Management
+- [plugins/major-incident-management-catalog.md](plugins/major-incident-management-catalog.md) — Major Incident Management: columns of the new tables
+- [plugins/on-call-scheduling.md](plugins/on-call-scheduling.md) — On-Call Scheduling
+- [plugins/on-call-scheduling-catalog.md](plugins/on-call-scheduling-catalog.md) — On-Call Scheduling: columns of the new tables
+- [plugins/procurement.md](plugins/procurement.md) — Procurement
+- [plugins/procurement-catalog.md](plugins/procurement-catalog.md) — Procurement: columns of the new tables
 
 ## Queries
 

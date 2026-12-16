@@ -1,0 +1,402 @@
+{
+ "table": "sn_devops_task_execution",
+ "label": "Task Execution",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "build_number",
+   "label": "Build number",
+   "type": "string",
+   "max_length": 128,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Build number given by the outside tool."
+  },
+  {
+   "name": "downstream_executions",
+   "label": "Downstream executions",
+   "type": "glide_list",
+   "reference": "sn_devops_task_execution",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Job runs that came after this one. A list of references."
+  },
+  {
+   "name": "duration",
+   "label": "Duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "How long the job ran."
+  },
+  {
+   "name": "end_time",
+   "label": "End time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the job ended. Empty while it is running."
+  },
+  {
+   "name": "environment",
+   "label": "Environment",
+   "type": "reference",
+   "reference": "sn_devops_environment",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Environment the job deployed to or ran in."
+  },
+  {
+   "name": "execution_url",
+   "label": "Task Execution URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Link to the job run in the outside tool."
+  },
+  {
+   "name": "has_child",
+   "label": "Has Child Execution",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if other job runs sit below this one."
+  },
+  {
+   "name": "imported",
+   "label": "Imported",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if the run was loaded by an import rather than received as a live event (inferred)."
+  },
+  {
+   "name": "log",
+   "label": "Log",
+   "type": "string",
+   "max_length": 1048576,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Log text of the job run. Can be long, leave out of exports."
+  },
+  {
+   "name": "log_url",
+   "label": "Log URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Link to the log in the outside tool."
+  },
+  {
+   "name": "native_id",
+   "label": "Native ID",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Identifier of the run in the outside tool."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of the job run record."
+  },
+  {
+   "name": "orchestration_task",
+   "label": "Orchestration task",
+   "type": "reference",
+   "reference": "sn_devops_orchestration_task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Job that was run."
+  },
+  {
+   "name": "parent_execution",
+   "label": "Parent execution",
+   "type": "reference",
+   "reference": "sn_devops_task_execution",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Job run directly above this one."
+  },
+  {
+   "name": "post_processing_complete",
+   "label": "Post processing complete",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True once the platform has finished handling the run's data."
+  },
+  {
+   "name": "previous_attempt_execution",
+   "label": "Previous attempt execution",
+   "type": "reference",
+   "reference": "sn_devops_task_execution",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Earlier attempt of the same run. Filled in on a retry, so check it before counting."
+  },
+  {
+   "name": "processing_errors",
+   "label": "Processing errors",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Errors met while handling the run's data."
+  },
+  {
+   "name": "processing_status",
+   "label": "Processing status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "not_yet_processed",
+     "label": "Not yet processed"
+    },
+    {
+     "value": "processed_with_errors",
+     "label": "Processed with errors"
+    },
+    {
+     "value": "processed",
+     "label": "Processed"
+    }
+   ],
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Whether the run's data was handled. This is not the result of the job."
+  },
+  {
+   "name": "result",
+   "label": "Result",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "pending",
+     "label": "Pending"
+    },
+    {
+     "value": "building",
+     "label": "Building"
+    },
+    {
+     "value": "validating",
+     "label": "Validating"
+    },
+    {
+     "value": "successful",
+     "label": "Successful"
+    },
+    {
+     "value": "failed",
+     "label": "Failed"
+    },
+    {
+     "value": "cancelled",
+     "label": "Cancelled"
+    },
+    {
+     "value": "skipped",
+     "label": "Skipped"
+    }
+   ],
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Outcome of the job in the tool. Use this for success and failure rates."
+  },
+  {
+   "name": "start_time",
+   "label": "Start time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the job began."
+  },
+  {
+   "name": "trigger_type",
+   "label": "Trigger type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "upstream",
+     "label": "Upstream"
+    },
+    {
+     "value": "user",
+     "label": "User"
+    },
+    {
+     "value": "scm",
+     "label": "SCM"
+    }
+   ],
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "What started the job: an earlier job, a person or a source code change."
+  },
+  {
+   "name": "upstream_executions",
+   "label": "Upstream executions",
+   "type": "glide_list",
+   "reference": "sn_devops_task_execution",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_task_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Job runs that came before this one. A list of references."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/commits-and-task-executions-in-devops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

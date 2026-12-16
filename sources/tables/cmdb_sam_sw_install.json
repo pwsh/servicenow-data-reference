@@ -1,0 +1,763 @@
+{
+  "table": "cmdb_sam_sw_install",
+  "label": "Software Installation",
+  "extends": null,
+  "group": "asset",
+  "description": "One piece of software found on one device by Discovery or another tool. Use it to count installed software; a row does not show that a license was bought.",
+  "display_field": "display_name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-installation-fields.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-entitlement-fields.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/class-computer.html"
+  ],
+  "notes": [
+    "Count active = true to leave out duplicates. The default is false, so first check that duplicate processing has run (deduplicated); if not, active may not be reliable (inferred).",
+    "Group by norm_product and norm_publisher. The raw columns display_name and publisher can have many spellings.",
+    "Filter on last_scanned as well. Rows can remain for software that is no longer there (inferred).",
+    "Compare with licenses through software_model, which alm_license also has. Rows with no software_model drop out of that join, so report how many there are.",
+    "Counting rows is right only for licenses per installation. For licenses per user, core or processor use license_metric_result.",
+    "Several rows can belong to one suite (inferred_suite) and need only one license.",
+    "unlicensed_install can disagree with the compliance status. The docs say that some enterprise agreements count as compliant even with unlicensed installations.",
+    "When Software Asset Management is installed, software is stored here and not in cmdb_software_instance.",
+    "Software used in a browser (SaaS) is not installed and may be missing here (inferred).",
+    "The checked instance has 1345 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci",
+      "via": "cmdb_sam_sw_install.installed_on -> cmdb_ci",
+      "why": "Device"
+    },
+    {
+      "table": "cmdb_software_product_model",
+      "via": "cmdb_sam_sw_install.software_model -> cmdb_software_product_model",
+      "why": "Model shared with the entitlement"
+    },
+    {
+      "table": "cmdb_sam_sw_discovery_model",
+      "via": "cmdb_sam_sw_install.discovery_model -> cmdb_sam_sw_discovery_model",
+      "why": "Normalized product data"
+    },
+    {
+      "table": "sys_user",
+      "via": "cmdb_sam_sw_install.assigned_to -> sys_user",
+      "why": "User of the device"
+    },
+    {
+      "table": "core_company",
+      "via": "cmdb_sam_sw_install.norm_publisher -> core_company",
+      "why": "Publisher"
+    },
+    {
+      "table": "alm_license",
+      "via": "alm_license.software_model -> cmdb_software_product_model",
+      "why": "Licenses owned for the same model"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active install",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for an installation that counts. Duplicates point to it through primary_install. The default is false.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "allocation_needed",
+      "label": "Allocation needed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when this installation still needs an allocated right.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "assigned_to",
+      "label": "Assigned to",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User of the device. Join here for department and cost center.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "background",
+      "label": "Background",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time the software ran in the background.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "cloud_host_type",
+      "label": "Cloud host type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the cloud host is shared or dedicated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core",
+      "choices": [
+        {
+          "value": "shared",
+          "label": "Shared"
+        },
+        {
+          "value": "dedicated",
+          "label": "Dedicated"
+        }
+      ]
+    },
+    {
+      "name": "cloud_license_type",
+      "label": "Cloud license type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the license is brought by the customer (BYOL) or included in the cloud price.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core",
+      "choices": [
+        {
+          "value": "BYOL",
+          "label": "BYOL"
+        },
+        {
+          "value": "License Included",
+          "label": "License Included"
+        }
+      ]
+    },
+    {
+      "name": "cloud_license_type_source",
+      "label": "Cloud license type source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Where the value in cloud_license_type came from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core",
+      "choices": [
+        {
+          "value": "sn_discovery",
+          "label": "SN Discovery"
+        },
+        {
+          "value": "manual_tags",
+          "label": "Manual Tags"
+        },
+        {
+          "value": "cloud_insights",
+          "label": "Cloud Insights"
+        },
+        {
+          "value": "third_party_integration",
+          "label": "Third Party Integration"
+        },
+        {
+          "value": "defaulted_in_recon",
+          "label": "Defaulted In Recon"
+        }
+      ]
+    },
+    {
+      "name": "cloud_provider",
+      "label": "Cloud provider",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Cloud provider that hosts the machine. Empty for other devices.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core",
+      "choices": [
+        {
+          "value": "cmdb_ci_azure_datacenter",
+          "label": "Azure Datacenter"
+        },
+        {
+          "value": "cmdb_ci_aws_datacenter",
+          "label": "AWS Datacenter"
+        },
+        {
+          "value": "cmdb_ci_google_datacenter",
+          "label": "Google Datacenter"
+        }
+      ]
+    },
+    {
+      "name": "cloud_service_type",
+      "label": "Cloud service type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Infrastructure or platform service in the cloud.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core",
+      "choices": [
+        {
+          "value": "iaas",
+          "label": "IaaS"
+        },
+        {
+          "value": "paas",
+          "label": "PaaS"
+        }
+      ]
+    },
+    {
+      "name": "created_by_application_pattern",
+      "label": "Created by application pattern",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when a Discovery application pattern created the row.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "deduplicated",
+      "label": "Deduplication processed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the row has been through duplicate processing. It does not mean duplicate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "discovery_model",
+      "label": "Discovery model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_sam_sw_discovery_model",
+      "description": "Discovered product, version and edition. The main link to normalized names.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "discovery_source",
+      "label": "Discovery source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Tool that reported the installation. Two tools can report the same software.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "display_name",
+      "label": "Display name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Product name as discovered. Spelling varies, so group by norm_product instead.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "edition",
+      "label": "Edition override",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Edition set by hand when discovery did not find it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "entitlement",
+      "label": "Entitlement",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_entitlement",
+      "description": "Old link to an allocation. The docs call it deprecated and empty, so do not join on it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "foreground",
+      "label": "Foreground",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time the software was used in the foreground.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "inference_calculated",
+      "label": "Inference calculated",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the system has checked whether the row belongs to a suite.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "inferred_suite",
+      "label": "Inferred suite",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_software_product_model",
+      "description": "Suite that this installation seems to belong to. One suite license can cover several rows.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "inferred_suite_level",
+      "label": "Inferred Suite Level",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical level number used when working out suites.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "inferred_suite_product",
+      "label": "Inferred suite product",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_sw_product",
+      "description": "Normalized product of the suite found.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "install_date",
+      "label": "Install date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the software was installed, if the discovery tool reports it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "install_location",
+      "label": "Install location",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Folder where the software is installed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "installed_on",
+      "label": "Installed on",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "Device that has the software. Join here for the asset, owner and cost center.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "instance_key",
+      "label": "Instance key",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical unique key of this installation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "is_allocated",
+      "label": "Is allocated",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when a right has been allocated for this installation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "is_classified",
+      "label": "Is classified",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Technical marker that the row has been classified.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "is_reconciled",
+      "label": "Is Reconciled",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when license reconciliation has processed the row. It does not mean licensed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "last_scanned",
+      "label": "Last scanned",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last day the software was seen. An old date can mean it is gone.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "last_used",
+      "label": "Last used",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last day the software was used. Empty often means usage is not measured.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "license_metric_result",
+      "label": "License metric result",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_license_metric_result",
+      "description": "License calculation result that this row feeds into.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "lifecycle",
+      "label": "Installs associated to lifecycle (Deprecated)",
+      "type": "reference",
+      "choice": false,
+      "reference": "sam_sw_product_lifecycle_report",
+      "description": "Deprecated link to a product life cycle report.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "norm_product",
+      "label": "Normalized Product",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_sw_product",
+      "description": "Product after name cleanup. Best column for grouping by product.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "norm_publisher",
+      "label": "Normalized Publisher",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Publisher after name cleanup. Prefer it over the text column publisher.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "normalized_display_name",
+      "label": "Normalized display name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Cleaned-up product name as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "omit_from_suites",
+      "label": "Omit from suites",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when this row must not be counted as part of a suite.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "primary_install",
+      "label": "Primary install",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_sam_sw_install",
+      "description": "For a duplicate row, the installation that is counted instead.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "primary_key",
+      "label": "Primary key",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical key used to match rows.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 200,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "prod_id",
+      "label": "Prod id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Product ID from the manufacturer. The docs call it deprecated and empty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "product_result",
+      "label": "Product result",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_product_result",
+      "description": "Reconciliation result for the product.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "publisher",
+      "label": "Publisher",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Publisher name as discovered, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "reconciliation_state",
+      "label": "Reconciliation state",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical number for the reconciliation status. The export has no labels for it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "revision",
+      "label": "Revision",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Software revision. The docs call it deprecated and empty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "sccm_group_id",
+      "label": "Sccm group ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical group ID from Microsoft SCCM.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Graph Connector for Microsoft SCCM"
+    },
+    {
+      "name": "sccm_timestamp",
+      "label": "SCCM TimeStamp",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time stamp delivered by Microsoft SCCM.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Graph Connector for Microsoft SCCM"
+    },
+    {
+      "name": "serial_number",
+      "label": "ISO serial number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "ISO number of the software. Not the serial number of the device.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "software_model",
+      "label": "Minimum viable software model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_software_product_model",
+      "description": "Lowest software model that fits this installation. Can be matched with software_model on alm_license.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "software_model_result",
+      "label": "Software model result",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_software_model_result",
+      "description": "Reconciliation result for the software model.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "software_model_source",
+      "label": "Software model source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the software model was set: by the calculator or by automatic creation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core",
+      "choices": [
+        {
+          "value": "calculator",
+          "label": "Calculator"
+        },
+        {
+          "value": "automatic_smr_creation",
+          "label": "Automatic SMR creation"
+        }
+      ]
+    },
+    {
+      "name": "uninstall_string",
+      "label": "Uninstall string",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical command or key for uninstalling the software.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "unlicensed_install",
+      "label": "Unlicensed install",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the installation is marked as having no license. Only as fresh as the last reconciliation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Software Asset Management Core"
+    },
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Version as discovered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Software Asset Management Core"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Software Asset Management Core",
+  "display_field_confidence": "instance",
+  "preinstalled": "first-list"
+}

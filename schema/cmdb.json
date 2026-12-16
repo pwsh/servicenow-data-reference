@@ -5,7 +5,8 @@
  "extends": null,
  "ancestors": [],
  "children": [
-  "cmdb_ci"
+  "cmdb_ci",
+  "sn_disco_certmgmt_cmdb_installed_certificate"
  ],
  "descendants": [
   "cmdb_ci",
@@ -31,8 +32,13 @@
   "cmdb_ci_lb_nginx",
   "cmdb_ci_vcenter",
   "cmdb_ci_business_app",
+  "cmdb_ci_business_capability",
   "cmdb_ci_business_process",
+  "cmdb_ci_certificate",
   "cmdb_ci_db_catalog",
+  "cmdb_ci_firewall_manager",
+  "cmdb_ci_firewall_sec_policy",
+  "cmdb_ci_group",
   "cmdb_ci_hardware",
   "cmdb_ci_computer",
   "cmdb_ci_server",
@@ -62,8 +68,11 @@
   "cmdb_ci_esx_server",
   "cmdb_ci_win_server",
   "cmdb_ci_netgear",
+  "cmdb_ci_ip_firewall",
+  "cmdb_ci_firewall_device",
   "cmdb_ci_ip_router",
   "cmdb_ci_ip_switch",
+  "cmdb_ci_information_object",
   "cmdb_ci_ip_address",
   "cmdb_ci_lb_a10_partition",
   "cmdb_ci_lb_interface",
@@ -73,6 +82,7 @@
   "cmdb_ci_lb_vlan",
   "cmdb_ci_network_adapter",
   "cmdb_ci_rubrik_sla_domain",
+  "cmdb_ci_sdlc_component",
   "cmdb_ci_service",
   "cmdb_ci_service_auto",
   "cmdb_ci_query_based_service",
@@ -91,8 +101,11 @@
   "cmdb_ci_cloud_service_account",
   "cmdb_ci_lb_backend_server",
   "cmdb_ci_lb_health_service",
+  "cmdb_ci_lb_listener",
   "cmdb_ci_vm_instance",
-  "cmdb_ci_vmware_instance"
+  "cmdb_ci_vmware_instance",
+  "sn_devops_package",
+  "sn_disco_certmgmt_cmdb_installed_certificate"
  ],
  "display_field": "name",
  "group": "cmdb-core",

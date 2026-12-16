@@ -80,6 +80,10 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci` | `department` | `cmn_department` |
 | `cmdb_ci_business_app` | `department` | `cmn_department` |
 | `cmn_department` | `parent` | `cmn_department` |
+| `dmn_demand` | `department` | `cmn_department` |
+| `pm_portfolio` | `department` | `cmn_department` |
+| `pm_project` | `department` | `cmn_department` |
+| `proc_po` | `department` | `cmn_department` |
 | `sn_bia_analysis` | `department` | `cmn_department` |
 | `sn_grc_profile` | `cmn_department` | `cmn_department` |
 | `sn_hr_core_case` | `department` | `cmn_department` |

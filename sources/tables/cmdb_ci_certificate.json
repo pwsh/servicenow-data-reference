@@ -1,0 +1,572 @@
+{
+  "table": "cmdb_ci_certificate",
+  "label": "Unique Certificate",
+  "extends": "cmdb_ci",
+  "group": "cmdb-app",
+  "description": "One TLS certificate, stored once however many places use it. This is the table for expiry reports.",
+  "display_field": "subject_common_name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-tls.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/manual-cert-requests.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/run-cert-discovery.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/maintain-cert-chain-relationships.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "Expiry report: filter on valid_to, leave out state revoked and retired, and leave out is_ca = true if you want server certificates only. No state value means expired.",
+    "Responsible people: the docs say renewal tasks take assigned_to and assignment_group from the certificate. Both are inherited from cmdb_ci. If they are empty, use the owner or support group of the server.",
+    "Where it is installed: sn_disco_certmgmt_cmdb_installed_certificate.certificate points here, and its server column points to the server or load balancer. One certificate can have many installations, so count distinct certificates.",
+    "A renewed certificate is normally a new row with a new fingerprint (inferred). Check for a later certificate with the same common name before you raise an alarm.",
+    "A daily job creates renewal tasks, by default 60 days before expiry, and an incident when a certificate expires without a replacement. The default of renewal_tracking in the export is none, so check the setting on your instance.",
+    "Rows come from discovery or import. The docs say they cannot be added by hand.",
+    "Instance check: plugin: Not on a base instance; created by the CMDB CI Class Models plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_disco_certmgmt_cmdb_installed_certificate",
+      "via": "sn_disco_certmgmt_cmdb_installed_certificate.certificate -> cmdb_ci_certificate",
+      "why": "Where it is installed"
+    },
+    {
+      "table": "sn_disco_certmgmt_task",
+      "via": "sn_disco_certmgmt_task.certificate -> cmdb_ci_certificate",
+      "why": "Automated request, renewal and revocation"
+    },
+    {
+      "table": "cmdb_ci_certificate",
+      "via": "cmdb_ci_certificate.issuer / root_issuer -> cmdb_ci_certificate",
+      "why": "Certificate chain"
+    },
+    {
+      "table": "sys_user",
+      "via": "cmdb_ci_certificate.assigned_to -> sys_user",
+      "why": "Responsible person"
+    },
+    {
+      "table": "sys_user_group",
+      "via": "cmdb_ci_certificate.assignment_group -> sys_user_group",
+      "why": "Responsible group"
+    }
+  ],
+  "columns": [
+    {
+      "name": "cert_template",
+      "label": "Certificate Template",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Template at the certificate authority from which the certificate was issued.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "certificate_file",
+      "label": "Certificate file",
+      "type": "file_attachment",
+      "choice": false,
+      "reference": null,
+      "description": "The certificate itself as a file. Leave out of exports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "effective_revocation_date",
+      "label": "Effective Revocation Date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the revocation took effect. Empty if not revoked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "fingerprint",
+      "label": "Fingerprint",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Hash that identifies the certificate. Best key for matching the same certificate across sources.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "fingerprint_algorithm",
+      "label": "Fingerprint algorithm",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Method used to calculate the fingerprint.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "is_ca",
+      "label": "Is certificate authority",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for certificates of an authority, such as root and intermediate. Exclude them when you list server certificates.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "is_self_signed",
+      "label": "Is self-signed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the certificate signed itself instead of being issued by an authority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "issuer",
+      "label": "Issuer",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_certificate",
+      "description": "Certificate that signed this one. Can be empty when the chain is incomplete.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "issuer_common_name",
+      "label": "Issuer common name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short name of the issuer. Use it to group by certificate authority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "issuer_distinguished_name",
+      "label": "Issuer distinguished name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Full name of the issuer with organization and country.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "key_size",
+      "label": "Key size",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Length of the key in bits. Use it to find weak keys.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "other_state",
+      "label": "Other state",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "State in words, for when state is Other (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "renewal_tracking",
+      "label": "Renewal tracking",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether renewal tasks are created before expiry, and with which priority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models",
+      "choices": [
+        {
+          "value": "priority1",
+          "label": "Create priority 1 tasks"
+        },
+        {
+          "value": "priority3",
+          "label": "Create priority 3 tasks"
+        },
+        {
+          "value": "none",
+          "label": "Do not create renewal tasks"
+        }
+      ]
+    },
+    {
+      "name": "request_resolution_date",
+      "label": "Request Resolution Date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the certificate authority settled the request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "request_revocation_date",
+      "label": "Request Revocation Date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When someone asked for the revocation. The revocation itself has its own date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "request_submission_date",
+      "label": "Request Submission Date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the certificate was requested.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "request_type",
+      "label": "Request Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Format in which the certificate was requested. Technical.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models",
+      "choices": [
+        {
+          "value": "pkcs10",
+          "label": "PKCS10"
+        },
+        {
+          "value": "pkcs7",
+          "label": "PKCS7"
+        },
+        {
+          "value": "cmc",
+          "label": "CMC"
+        },
+        {
+          "value": "cert",
+          "label": "CERT"
+        },
+        {
+          "value": "scep",
+          "label": "SCEP"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "requester_name",
+      "label": "Requester Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Requester as plain text. Not a link to sys_user.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "revocation_reason",
+      "label": "Revocation Reason",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why the certificate was revoked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "root_issuer",
+      "label": "Root issuer",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_certificate",
+      "description": "Certificate at the top of the chain.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "service_type",
+      "label": "Service type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the certificate protects internal or external services.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models",
+      "choices": [
+        {
+          "value": "external",
+          "label": "External"
+        },
+        {
+          "value": "internal",
+          "label": "Internal"
+        }
+      ]
+    },
+    {
+      "name": "signature_algorithm",
+      "label": "Signature algorithm",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Method used for the signature. Use it to find outdated ones such as SHA-1.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Life stage of the certificate. Has no value for expired, so compare valid_to with today.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models",
+      "choices": [
+        {
+          "value": "issued",
+          "label": "Issued"
+        },
+        {
+          "value": "installed",
+          "label": "Installed"
+        },
+        {
+          "value": "revoked",
+          "label": "Revoked"
+        },
+        {
+          "value": "retired",
+          "label": "Retired"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "subject_alternative_name",
+      "label": "Subject alternative name",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "certificate_domain",
+      "description": "All host names the certificate covers, as links to certificate_domain. A list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "subject_common_name",
+      "label": "Subject common name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Main host name of the certificate. Use it as the label.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "subject_country",
+      "label": "Subject country",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Country of the certificate holder as a two-letter code.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 2,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "subject_distinguished_name",
+      "label": "Subject distinguished name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Full name of the holder, with all parts in one text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "subject_email",
+      "label": "Subject email",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Email address given for the holder.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "subject_locality",
+      "label": "Subject locality",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "City of the certificate holder.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 50,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "subject_organization",
+      "label": "Subject organization",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Organization the certificate was issued to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 50,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "subject_organizational_unit",
+      "label": "Subject organizational unit",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Department or unit named in the certificate. Free text, not a link to cmn_department.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 50,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "subject_state",
+      "label": "Subject state",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "State or province of the holder. Not the state of the certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 50,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "template_enrollment_flags",
+      "label": "Template Enrollment Flags",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical flags of the authority's template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "thumb_print",
+      "label": "Certificate ThumbPrint",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Thumbprint of the certificate. Prefer fingerprint for matching.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "valid_from",
+      "label": "Valid from",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "First moment the certificate is valid.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "valid_to",
+      "label": "Valid to",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Expiry date and time. Main column for expiry reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "X.509 version number. Technical.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    }
+  ],
+  "source": "instance",
+  "plugin": "CMDB CI Class Models",
+  "display_field_confidence": "instance"
+}

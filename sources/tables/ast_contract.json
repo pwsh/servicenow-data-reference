@@ -1,0 +1,1225 @@
+{
+  "table": "ast_contract",
+  "label": "Contract",
+  "extends": null,
+  "group": "asset",
+  "description": "One contract with a vendor or customer: term, renewal, owners and cost. Use it for expiring contracts and contract value.",
+  "display_field": "vendor_contract",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/contract-fields-eam.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-cml-feature-compare.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-linking-parent-child.html",
+    "https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html"
+  ],
+  "notes": [
+    "For contracts that end soon, filter state = active and ends in the period. Do not use the active column alone, because new drafts also have active = true.",
+    "To find the deadline to act, count back from ends by renewal_notice_period, or by termination_notice_period to stop a renewal (inferred). renewal_date is the start of the renewed term.",
+    "renewable is true by default. has_auto_renewal_clause is separate and describes the contract text, so show the two side by side.",
+    "total_cost, lifetime_cost, yearly_cost and monthly_cost describe the same money in different ways. Pick one and never add them together.",
+    "Docs and column help disagree on payment_amount: one says it is a single payment, the other the amount paid to date. Check with your own data.",
+    "Parent and child contracts can both carry a value. Decide whether to count the parent or its children.",
+    "Linked assets are in clm_m2m_contract_asset (contract, asset, added, removed) and users in clm_m2m_contract_user. A filled removed date means no longer covered (inferred).",
+    "Linked CIs are in contract_rel_ci. The table ast_contract_instance also links contracts and CIs and has 14 rows here. Otherwise go from contract to asset and then use alm_asset.ci.",
+    "A join to assets, CIs or orders repeats the contract. Total the value before the join.",
+    "state can lag behind the dates. Compare it with ends before you report a contract as running (inferred).",
+    "Money columns are standard currency fields. Each stores the amount as entered, its currency code and a converted value in the system's reference currency. Reports and exports normally show the session currency of the user, so run them as one user and state the currency. The conversion is made when the value is saved, so old values keep their old rate (inferred). cost_adjustment is a plain decimal with no currency.",
+    "The checked instance has 122 contracts. Its child tables ast_lease, ast_warranty and ast_service are empty."
+  ],
+  "related_tables": [
+    {
+      "table": "core_company",
+      "via": "ast_contract.vendor -> core_company",
+      "why": "Other party"
+    },
+    {
+      "table": "cmn_cost_center",
+      "via": "ast_contract.cost_center -> cmn_cost_center",
+      "why": "Who pays"
+    },
+    {
+      "table": "clm_m2m_contract_asset",
+      "via": "clm_m2m_contract_asset.contract -> ast_contract",
+      "why": "Assets covered"
+    },
+    {
+      "table": "contract_rel_ci",
+      "via": "contract_rel_ci.contract -> ast_contract",
+      "why": "CIs covered"
+    },
+    {
+      "table": "fm_expense_line",
+      "via": "fm_expense_line.contract -> ast_contract",
+      "why": "Costs booked for the contract"
+    },
+    {
+      "table": "proc_po",
+      "via": "proc_po.contract -> ast_contract",
+      "why": "Orders under the contract"
+    },
+    {
+      "table": "sys_user",
+      "via": "ast_contract.contract_administrator -> sys_user",
+      "why": "Person to ask about renewal"
+    },
+    {
+      "table": "ast_contract",
+      "via": "ast_contract.parent_contract -> ast_contract",
+      "why": "Master agreement"
+    },
+    {
+      "table": "sn_cm_core_contract_request",
+      "via": "sn_cm_core_contract_request.previous_contract -> ast_contract",
+      "why": "Requests that follow an existing contract"
+    }
+  ],
+  "columns": [
+    {
+      "name": "account",
+      "label": "Account",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_account",
+      "description": "Customer account the contract is with, for contracts with customers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the contract is in use. New drafts are also true by default, so filter on state too.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "affiliates_included",
+      "label": "Includes affiliates",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when affiliated companies are covered as well.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "applicable_taxes",
+      "label": "Applicable taxes",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether sales tax applies or the contract is exempt.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "exempt",
+          "label": "Exempt"
+        },
+        {
+          "value": "sales",
+          "label": "Sales"
+        }
+      ]
+    },
+    {
+      "name": "application_model",
+      "label": "Application model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_application_product_model",
+      "description": "Application product that the contract supports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "approval_history",
+      "label": "Approval History",
+      "type": "journal",
+      "choice": false,
+      "reference": null,
+      "description": "Log of approval comments. Not useful for counts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "approver",
+      "label": "Approver",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who reviews and approves the contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "average_lead_time",
+      "label": "Average lead time",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Usual lead time in days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "business_owner",
+      "label": "Business owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Internal person responsible for the goods or services under contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "commitment",
+      "label": "Commitment",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Spend we promised the vendor over the term. It is a promise, not actual spend.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "consumer",
+      "label": "Consumer",
+      "type": "reference",
+      "choice": false,
+      "reference": "csm_consumer",
+      "description": "Private customer the contract is with.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "contract_administrator",
+      "label": "Contract administrator",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Internal person who looks after the contract. Usually the right person for renewal reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "contract_composite",
+      "label": "Contract",
+      "type": "composite_field",
+      "choice": false,
+      "reference": null,
+      "description": "Technical display field built from other columns. Do not filter on it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 300,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "contract_duration",
+      "label": "Contract duration",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Length of the contract in years, stored as text. Use starts and ends for calculations.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "contract_model",
+      "label": "Contract model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "Kind of contract, such as a service contract or purchase agreement. Use it to group contracts by type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "contract_notification_participants",
+      "label": "Contract notification participants",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Users who get notifications about this contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "cost_adjustment",
+      "label": "Cost adjustment amount",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Amount by which the cost was changed. A plain number without a currency.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "cost_adjustment_percentage",
+      "label": "Cost adjustment percentage",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Percentage by which the cost was changed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "cost_adjustment_reason",
+      "label": "Cost adjustment reason",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why the cost was changed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "cost_adjustment_type",
+      "label": "Cost adjustment type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the cost change is set: fixed, manual or by a consumer price index.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "fixed",
+          "label": "Fixed"
+        },
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "cpi",
+          "label": "CPI"
+        }
+      ]
+    },
+    {
+      "name": "cost_center",
+      "label": "Cost center",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_cost_center",
+      "description": "Cost center that pays for the contract. Covered assets can have other cost centers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "cost_per_unit",
+      "label": "Cost per unit",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Cost of one unit covered by the contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "covers",
+      "label": "Covers",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free text saying what is covered. Do not join on it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Contract Management - Form Layouts and Behavior"
+    },
+    {
+      "name": "customer",
+      "label": "Customer",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company that is the customer in this contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management - Form Layouts and Behavior"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Longer text about the contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "discount",
+      "label": "Discount",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Discount the vendor gives on covered products.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "ends",
+      "label": "End date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last day of the contract. The main column for expiry reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "expiration",
+      "label": "Expiration",
+      "type": "reference",
+      "choice": false,
+      "reference": "clm_condition_checker",
+      "description": "Condition that shows which contract limit, if any, has been crossed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "governing_law",
+      "label": "Governing law",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Law that applies to the contract, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "has_auto_renewal_clause",
+      "label": "Auto renewal clause available",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the contract text contains an automatic renewal clause. Compare with renewable.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "invoice_payment_terms",
+      "label": "Invoice payment terms",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How soon invoices must be paid.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "net_monthly_account",
+          "label": "Net Monthly Account"
+        },
+        {
+          "value": "pia",
+          "label": "PIA"
+        },
+        {
+          "value": "net_7",
+          "label": "Net 7"
+        },
+        {
+          "value": "net_10",
+          "label": "Net 10"
+        },
+        {
+          "value": "net_30",
+          "label": "Net 30"
+        },
+        {
+          "value": "net_45",
+          "label": "Net 45"
+        },
+        {
+          "value": "net_60",
+          "label": "Net 60"
+        },
+        {
+          "value": "net_90",
+          "label": "Net 90"
+        },
+        {
+          "value": "eom",
+          "label": "EOM"
+        }
+      ]
+    },
+    {
+      "name": "is_force_majeure_applicable",
+      "label": "Force majeure applicable",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when a force majeure clause applies.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "is_publicity_restricted",
+      "label": "Publicity restriction applicable",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the contract limits publicity about the deal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "is_recipients_assigned",
+      "label": "Recipients assigned",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marker that recipients have been set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "late_payment_fees",
+      "label": "Late payment fees",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Charge for late payment, as text holding a number or a percentage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "liability_cap",
+      "label": "Liability limit",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Upper limit of liability, as text holding a number or a percentage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "license_quantity_entitled",
+      "label": "License quantity entitled",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "License rights written in the contract. Use alm_license for the rights recorded as entitlements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "license_type",
+      "label": "Agreement type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of license agreement, such as enterprise or subscription.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "enterprise",
+          "label": "Enterprise"
+        },
+        {
+          "value": "subscription",
+          "label": "Subscription"
+        },
+        {
+          "value": "saas",
+          "label": "SaaS"
+        }
+      ]
+    },
+    {
+      "name": "life_cycle_stage",
+      "label": "Life Cycle Stage",
+      "type": "reference",
+      "choice": false,
+      "reference": "life_cycle_stage",
+      "description": "Broad CSDM life cycle stage of the contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "life_cycle_stage_status",
+      "label": "Life Cycle Stage Status",
+      "type": "reference",
+      "choice": false,
+      "reference": "life_cycle_stage_status",
+      "description": "Detailed CSDM status within the stage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "lifetime_cost",
+      "label": "Lifetime cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Cost over the whole term. Do not add it to monthly or yearly cost.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Location that the contract covers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "monthly_cost",
+      "label": "Monthly cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Cost per month. An alternative view of the same money as yearly_cost.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "most_favorite_nation_applicable",
+      "label": "Most Favored Nation available",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when a most favored nation clause applies, which promises terms as good as other customers get.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "notice_date",
+      "label": "Notice date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date connected with giving notice. Check that it is filled before you rely on it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Internal contract number. The vendor's number is in vendor_contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "ongoing_contract_event",
+      "label": "Ongoing contract event",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Amendment or renewal now in progress, added by Contracts Core. Empty when none is open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Contracts Core",
+      "choices": [
+        {
+          "value": "amendment_in_progress",
+          "label": "Amendment In Progress"
+        },
+        {
+          "value": "renewal_in_progress",
+          "label": "Renewal In Progress"
+        }
+      ]
+    },
+    {
+      "name": "parent_contract",
+      "label": "Parent contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Master agreement above this contract. Costs may be recorded at both levels.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "payment_amount",
+      "label": "Payment amount",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Amount of one payment per the docs, but amount paid to date per its help text. Verify first.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "payment_schedule",
+      "label": "Payment schedule",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How often payments are due. New contracts start as monthly.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "daily",
+          "label": "Daily"
+        },
+        {
+          "value": "weekly",
+          "label": "Weekly"
+        },
+        {
+          "value": "weekly2",
+          "label": "Every 2 Weeks"
+        },
+        {
+          "value": "Monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "monthly2",
+          "label": "Every 2 Months"
+        },
+        {
+          "value": "Quarterly",
+          "label": "Quarterly"
+        },
+        {
+          "value": "semiannual",
+          "label": "Semi-Annually"
+        },
+        {
+          "value": "Annual",
+          "label": "Annually"
+        }
+      ]
+    },
+    {
+      "name": "po_number",
+      "label": "PO Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Order number as plain text. Orders link to contracts through proc_po.contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "process",
+      "label": "Process",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether an extension or a renewal is being worked on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "renewal",
+          "label": "Renewal"
+        },
+        {
+          "value": "extension",
+          "label": "Extension"
+        }
+      ]
+    },
+    {
+      "name": "process_non_contractual_slas",
+      "label": "Process non-contractual SLAs",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "When true, tasks can also get SLAs that are not tied to this contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Service Level Management - Contract Management Integration"
+    },
+    {
+      "name": "ratecard",
+      "label": "Has rate card",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when costs are controlled by rate cards.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "renewable",
+      "label": "Automatically renew",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marked to renew automatically. New contracts start as true, so it may not be a real decision.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "renewal_cap",
+      "label": "Renewal limit",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Upper limit for a renewal, as text holding a number or a percentage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "renewal_contact",
+      "label": "Renewal/Extension contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Vendor contact for a renewal or extension.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "renewal_date",
+      "label": "Renewal start date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "First day of the renewed term, not the deadline for deciding.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "renewal_end_date",
+      "label": "Renewal end date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last day of the renewed term.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "renewal_notice_period",
+      "label": "Renewal notice period",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days of notice needed for a renewal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "renewal_options",
+      "label": "Options",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Length of the renewal, in years.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "1 year",
+          "label": "1 Year"
+        },
+        {
+          "value": "2 years",
+          "label": "2 Years"
+        },
+        {
+          "value": "3 years",
+          "label": "3 Years"
+        }
+      ]
+    },
+    {
+      "name": "sales_tax",
+      "label": "Sales tax",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when sales tax is added to the cost.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "short_description",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the contract. Show this in reports, since the display column is a number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "starts",
+      "label": "Start date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "First day of the contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Main status of the contract. Filter on active for running contracts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "draft",
+          "label": "Draft"
+        },
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "expired",
+          "label": "Expired"
+        },
+        {
+          "value": "cancelled",
+          "label": "Cancelled"
+        }
+      ]
+    },
+    {
+      "name": "sub_total_cost",
+      "label": "Sub total cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Cost before tax (inferred from the name).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "substate",
+      "label": "Substate",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Step within the state, mostly about review, renewal or extension. Allowed values depend on state.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management",
+      "choices": [
+        {
+          "value": "extension_active",
+          "label": "Extension Active"
+        },
+        {
+          "value": "renewal_active",
+          "label": "Renewal Active"
+        }
+      ]
+    },
+    {
+      "name": "tax_cost",
+      "label": "Tax cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Tax part of the cost.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "tax_exempt",
+      "label": "Tax exempt",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when no tax is due.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "tax_rate",
+      "label": "Effective tax rate",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Tax rate for the contract. New contracts get a preset rate, so check it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "termination_fees",
+      "label": "Termination fees",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Charge for ending early, as text holding a number or a percentage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "termination_for_cause",
+      "label": "Termination for cause",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text on ending the contract for cause, such as a breach.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "termination_for_convience_rights",
+      "label": "Termination for convenience rights available",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the contract can be ended without a reason. The column name is misspelled.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "termination_notice_days",
+      "label": "Termination notice period",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days of notice needed to end the contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "termination_notice_period",
+      "label": "Renewal termination notice period",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days of notice needed to stop a renewal. Differs from termination_notice_days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "terms_and_conditions",
+      "label": "Terms and conditions",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "Full legal text as HTML. Leave it out of exports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10000,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "total_cost",
+      "label": "Total cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Value of the contract after adjustments. The usual column for contract value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company on the other side of the contract. Use it to group contracts by vendor.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "vendor_account",
+      "label": "Vendor account",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Our account at the vendor, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "vendor_contract",
+      "label": "Contract number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Contract number given by the vendor, as text. Also the display value of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Contract Management"
+    },
+    {
+      "name": "yearly_cost",
+      "label": "Yearly cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Cost per year. The best column for comparing contracts of different length.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Contract Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Contract Management",
+  "display_field_confidence": "instance",
+  "preinstalled": "first-list"
+}

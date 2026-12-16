@@ -1,0 +1,104 @@
+{
+  "table": "sys_object_source",
+  "label": "Source",
+  "extends": null,
+  "group": "cmdb-core",
+  "description": "Shows which source reported a CI and when: one row per CI, source and key in that source. Use it to see all sources of a CI.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/ire.html"
+  ],
+  "notes": [
+    "Join: target_sys_id = cmdb_ci.sys_id. target_table names the class, which may be a child class of cmdb_ci.",
+    "cmdb_ci.discovery_source holds only one source, the latest one. This table keeps one row for each.",
+    "A CI can have several rows, so joining multiplies CIs. Group by CI and collect the names.",
+    "A CI without a row was probably not loaded through identification with a source key, for example entered by hand (inferred).",
+    "Compare last_scan per source to find CIs that one tool still sees and another no longer does.",
+    "target_sys_id is a document ID, not a normal reference, so join it yourself. Rows of deleted CIs may remain (not checked).",
+    "The checked instance has 12 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci",
+      "via": "sys_object_source.target_sys_id -> cmdb_ci",
+      "why": "CI that was reported"
+    }
+  ],
+  "columns": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Key of the CI in the source system. Use it to match records with that system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 2048,
+      "plugin": "CI Identification"
+    },
+    {
+      "name": "last_scan",
+      "label": "Last scan",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Last time this source reported the CI. Old dates show a source that no longer sees it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CI Identification"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the discovery source, such as an inventory tool or a connector.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CI Identification"
+    },
+    {
+      "name": "source_feed",
+      "label": "Source feed",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Part or feed of the source that sent the CI.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CI Identification"
+    },
+    {
+      "name": "target_sys_id",
+      "label": "Target sys ID",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "sys_id of the record the source reported. Equals cmdb_ci.sys_id for CIs.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CI Identification"
+    },
+    {
+      "name": "target_table",
+      "label": "Target table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the reported record. Add it to the filter when joining.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "CI Identification"
+    }
+  ],
+  "source": "instance",
+  "plugin": "CI Identification",
+  "preinstalled": "first-list"
+}

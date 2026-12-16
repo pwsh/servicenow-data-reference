@@ -1,0 +1,927 @@
+{
+  "table": "interaction",
+  "label": "Interaction",
+  "extends": null,
+  "group": "task",
+  "description": "One contact between a person and the service desk, such as a chat, call or walk-up visit. It can exist without any ticket.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/api-reference/rest-apis/interaction-management-api.html"
+  ],
+  "notes": [
+    "Link to the ticket: interaction_related_record.interaction = interaction.sys_id. That row holds the ticket in task, or any record in document_table plus document_id. type tells task from knowledge.",
+    "One interaction can lead to several records and one ticket can have several interactions, so count distinct sys_ids.",
+    "For requests, sc_request.parent_interaction gives the conversation directly.",
+    "No related row means no ticket: the question was solved at once or the person left. Read state and state_reason to tell these apart.",
+    "Not a task: it has no row in task, and the state values are text.",
+    "context_document is technical data for the channel, not the ticket.",
+    "The checked instance has one row, so nothing about typical content was tested.",
+    "Durations are stored as a date-time counted from 1970-01-01 00:00:00. Convert to seconds before you average or compare."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user",
+      "via": "interaction.opened_for -> sys_user",
+      "why": "Person who needed help."
+    },
+    {
+      "table": "sys_user_group",
+      "via": "interaction.assignment_group -> sys_user_group",
+      "why": "Group that handled it."
+    },
+    {
+      "table": "sc_request",
+      "via": "sc_request.parent_interaction -> interaction",
+      "why": "Request that came from it."
+    },
+    {
+      "table": "task",
+      "via": "interaction_related_record.task -> task",
+      "why": "Ticket, through the link table interaction_related_record."
+    }
+  ],
+  "columns": [
+    {
+      "name": "account",
+      "label": "Account",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_account",
+      "description": "Customer company, for customer service contacts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the conversation is still open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "agent_average_response_time",
+      "label": "Agent Average Response Time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Average time the agent took to reply.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "agent_chat",
+      "label": "Agent chat",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether it was a chat with a live agent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "application",
+      "label": "Application",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_scope",
+      "description": "Application scope the conversation belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "assigned_at",
+      "label": "Assigned At",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When an agent got the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "assigned_to",
+      "label": "Assigned to",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Agent who handles the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "assignment_group",
+      "label": "Assignment group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that handles the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "auto_resolution",
+      "label": "Auto resolution",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether automatic resolution was involved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "caller_phone_number",
+      "label": "Caller Phone Number",
+      "type": "phone_number_e164",
+      "choice": false,
+      "reference": null,
+      "description": "Number the call came from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Category, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "channel_metadata_document",
+      "label": "Channel Metadata Record",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Sys_id of the channel's technical record; its table is in channel_metadata_table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "channel_metadata_table",
+      "label": "Channel Metadata Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table name that belongs to channel_metadata_document.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "channel_user_profile",
+      "label": "Channel user profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_cs_channel_user_profile",
+      "description": "Profile of the person in the chat channel.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "chat_summary",
+      "label": "Chat Summary",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short account of what was said in the chat.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 16000,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "client_host",
+      "label": "Client host",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical host name of the client.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 256,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "client_session_id",
+      "label": "Client Session Id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical session ID of the client.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 256,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "closed_at",
+      "label": "Closed",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the conversation ended.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "closed_by",
+      "label": "Closed by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who closed the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company the conversation is for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "consumer",
+      "label": "Consumer",
+      "type": "reference",
+      "choice": false,
+      "reference": "csm_consumer",
+      "description": "Private customer, when the contact is not from a company.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "consumer_profile",
+      "label": "Consumer Profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_csm_consumer_profile",
+      "description": "Profile of the private customer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "contact",
+      "label": "Contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_contact",
+      "description": "Customer contact person, for company accounts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "context",
+      "label": "Context",
+      "type": "reference",
+      "choice": false,
+      "reference": "v_interaction_context",
+      "description": "Technical link to the conversation's context values.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "context_document",
+      "label": "Context Record",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Sys_id of the record with context data. Not the resulting ticket.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "context_table",
+      "label": "Context Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table name that belongs to context_document.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "csat_score",
+      "label": "Customer Satisfaction Score",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Satisfaction score stored on the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "direction",
+      "label": "Direction",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Inbound when the requester made contact, outbound when the agent did.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management",
+      "choices": [
+        {
+          "value": "inbound",
+          "label": "Inbound"
+        },
+        {
+          "value": "outbound",
+          "label": "Outbound"
+        }
+      ]
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Total length of the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "first_response_wait_time",
+      "label": "First response wait time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "How long the requester waited for the agent's first reply.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "handling_duration",
+      "label": "Handling duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time spent to complete the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "help_requested",
+      "label": "Help requested",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the agent asked for help.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "help_requested_conversation",
+      "label": "Help requested conversation",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks a conversation in which help was asked for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "hold_duration",
+      "label": "Hold Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time the conversation spent on hold.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "internal_transcript",
+      "label": "Internal Transcript",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Full transcript with private messages. Treat as confidential.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 16000,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "last_msg_sent",
+      "label": "Last msg sent",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical sequence ID of the latest message.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Conversational Messaging"
+    },
+    {
+      "name": "live_handoff_time",
+      "label": "Live Handoff Time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the conversation was passed to a live agent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Place of the contact, for example a walk-up desk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Readable ID of the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "opened_at",
+      "label": "Opened",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the conversation started.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "opened_by",
+      "label": "Opened by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Account that created the record. Often not the requester.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "opened_for",
+      "label": "Opened for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who needed help. Use this column to count by requester.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "opened_for_email",
+      "label": "Opened for email",
+      "type": "email",
+      "choice": false,
+      "reference": null,
+      "description": "Email address for reaching the requester.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "opened_for_phone_number",
+      "label": "Opened for phone number",
+      "type": "ph_number",
+      "choice": false,
+      "reference": null,
+      "description": "Phone number for reaching the requester.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "interaction",
+      "description": "Parent conversation, if this one belongs to another.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "provider_application",
+      "label": "Provider application",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_cs_provider_application",
+      "description": "Messaging provider setup that carried the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Conversational Custom Chat Integration"
+    },
+    {
+      "name": "recording_url",
+      "label": "Recording URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the recording.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "requester_average_response_time",
+      "label": "Requester Average Response Time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Average time the requester took to reply.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "resiliency_mode",
+      "label": "Resiliency mode",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Technical flag for a fallback mode (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "sentiment",
+      "label": "Sentiment",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Sentiment score as a number. Its scale was not checked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "One-line subject of the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Progress, as text values. Closed has two values: complete and abandoned.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management",
+      "choices": [
+        {
+          "value": "on_hold",
+          "label": "On Hold"
+        },
+        {
+          "value": "new",
+          "label": "New"
+        },
+        {
+          "value": "work_in_progress",
+          "label": "Work in Progress"
+        },
+        {
+          "value": "closed_complete",
+          "label": "Closed Complete"
+        },
+        {
+          "value": "closed_abandoned",
+          "label": "Closed Abandoned"
+        },
+        {
+          "value": "wrap_up",
+          "label": "Wrap Up"
+        }
+      ]
+    },
+    {
+      "name": "state_changed_on",
+      "label": "State Changed On",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the state last changed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "state_reason",
+      "label": "State Reason",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Why it has this state, for example ended by the user or no activity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "subcategory",
+      "label": "Subcategory",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Subcategory, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "subtype",
+      "label": "Subtype",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Finer kind of contact below type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "supervisor_joined_conversation",
+      "label": "Supervisor joined conversation",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether a supervisor joined.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "system_wrap_up",
+      "label": "System Wrap Up",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Technical flag for the wrap-up phase.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "transcript",
+      "label": "Transcript",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Conversation text without private messages.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 16000,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "transcript_downloaded",
+      "label": "Transcript downloaded by requester",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the requester saved a copy of the transcript.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Agent Chat"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Channel: chat, phone, email, walk-up and so on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management",
+      "choices": [
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "messaging",
+          "label": "Messaging"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        },
+        {
+          "value": "walkup",
+          "label": "Walk-up"
+        }
+      ]
+    },
+    {
+      "name": "user_language",
+      "label": "User language",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Language of the requester.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "verified",
+      "label": "Verified",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the requester's identity was confirmed (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "virtual_agent",
+      "label": "Virtual agent",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the virtual agent took part.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "voice_used",
+      "label": "Voice used",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether voice was used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "wait_time",
+      "label": "Wait time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "How long the requester waited.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "work_notes",
+      "label": "Work notes",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Internal entries. Journal text is kept in sys_journal_field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Interactions Management"
+    },
+    {
+      "name": "wrap_up_duration",
+      "label": "Wrap Up Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time spent on follow-up work after the conversation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Interactions Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Interactions Management",
+  "display_field_confidence": "instance",
+  "preinstalled": "first-list"
+}

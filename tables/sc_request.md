@@ -32,9 +32,11 @@ sources:
 | `price` | Price | currency |  | instance | Total one-time price of the request. |
 | `special_instructions` | Special instructions | string |  | instance | Free-text notes the requester typed at checkout. |
 | `delivery_address` | Delivery address | string |  | instance | Address the requester wants the items delivered to. |
-| `calendar_stc` | Resolve Time | integer |  | instance |  |
-| `parent_interaction` | Parent interaction | reference | `interaction` | instance |  |
-| `requested_date` | Requested for date | glide_date |  | instance |  |
+| `calendar_stc` | Resolve Time | integer |  | instance | Elapsed time to resolve as a number, probably seconds, like the same column on incident. |
+| `parent_interaction` | Parent interaction | reference | `interaction` | instance | Conversation from which the request was created. |
+| `requested_date` | Requested for date | glide_date |  | instance | Date by which the requester wants delivery. |
+| `sourceable` | Sourceable | boolean |  | instance, plugin: [Procurement](../plugins/procurement.md) | Whether procurement can source items of this request. |
+| `sourced` | Sourced | boolean |  | instance, plugin: [Procurement](../plugins/procurement.md) | Whether procurement has provided for the request. |
 
 ## Inherited columns available on `sc_request`
 
@@ -106,6 +108,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sn_esign_document` | reference | `sys_attachment` | `task` |
 | `sn_esign_esignature_configuration` | reference | `sn_esign_configuration` | `task` |
 | `sn_hr_le_activity` | reference | `sn_hr_le_activity_base` | `task` |
+| `cmdb_ci_business_app` | reference | `cmdb_ci_business_app` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -149,7 +152,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | Column | → Table | Display with |
 |---|---|---|
 | `requested_for` | `sys_user` | `requested_for.name` |
-| `parent_interaction` | `interaction` | `parent_interaction.?` |
+| `parent_interaction` | `interaction` | `parent_interaction.number` |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -168,22 +171,32 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
-| `contract` | `ast_contract` | `contract.?` |
+| `contract` | `ast_contract` | `contract.vendor_contract` |
 | `universal_request` | `task` | `universal_request.number` |
 | `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sn_esign_document` | `sys_attachment` | `sn_esign_document.file_name` |
 | `sn_esign_esignature_configuration` | `sn_esign_configuration` | `sn_esign_esignature_configuration.?` |
 | `sn_hr_le_activity` | `sn_hr_le_activity_base` | `sn_hr_le_activity.?` |
+| `cmdb_ci_business_app` | `cmdb_ci_business_app` | `cmdb_ci_business_app.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sc_request` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
+| `proc_po` | `init_request` | `sc_request` |
 | `sc_req_item` | `request` | `sc_request` |
 | `sc_task` | `request` | `sc_request` |
+| `asmt_assessment_instance` | `task_id` | `task` |
+| `cmdb_ci_outage` | `task_number` | `task` |
+| `cmdb_health_result` | `additional_tasks` | `task` |
+| `cmdb_health_result` | `task` | `task` |
+| `comm_plan` | `source` | `task` |
+| `dmn_demand` | `related_records` | `task` |
+| `fm_expense_line` | `task` | `task` |
 | `kb_knowledge` | `source` | `task` |
 | `problem` | `first_reported_by_task` | `task` |
+| `resource_plan` | `task` | `task` |
 | `sm_order` | `initiated_from` | `task` |
 | `sm_task` | `initiated_from` | `task` |
 | `sn_grc_profile` | `task` | `task` |
@@ -199,8 +212,10 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
+| `task_outage` | `task` | `task` |
 | `task_service_offering` | `task` | `task` |
 | `task_sla` | `task` | `task` |
+| `time_card` | `task` | `task` |
 
 ## Related tables and join paths
 

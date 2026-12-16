@@ -1,0 +1,161 @@
+{
+  "table": "sn_vdr_risk_asmt_vdr_tiering_assessment",
+  "label": "Internal assessment",
+  "extends": "planned_task",
+  "group": "grc",
+  "source": "instance",
+  "description": "An internal questionnaire that rates how risky a third party or one engagement is.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-data-model.html"
+  ],
+  "notes": [
+    "state values: 0 Draft, 1 Awaiting response, 2 Tiering assignment, 3 Closed. They differ from normal task states.",
+    "The instance label is Internal assessment, while the docs call this table Tiering assessment and describe internal assessments as its child table.",
+    "Assessments that the third party itself answers are in sn_vdr_risk_asmt_assessment.",
+    "A third party can have several rows over time. Take the newest closed one for the current rating (inferred).",
+    "The checked instance has 13 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "core_company",
+      "via": "sn_vdr_risk_asmt_vdr_tiering_assessment.vendor -> core_company",
+      "why": "Third party"
+    },
+    {
+      "table": "sn_vdr_risk_asmt_vendor_engagement",
+      "via": "sn_vdr_risk_asmt_vdr_tiering_assessment.engagement -> sn_vdr_risk_asmt_vendor_engagement",
+      "why": "Engagement"
+    },
+    {
+      "table": "planned_task",
+      "via": "sn_vdr_risk_asmt_vdr_tiering_assessment.sys_id -> planned_task",
+      "why": "Parent table"
+    },
+    {
+      "table": "sn_vdr_risk_asmt_assessment",
+      "via": "sn_vdr_risk_asmt_assessment.vendor -> core_company",
+      "why": "External assessment of the same company"
+    }
+  ],
+  "columns": [
+    {
+      "name": "applies_to",
+      "label": "Applies to",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the whole third party or one engagement is rated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management",
+      "choices": [
+        {
+          "value": "vendor",
+          "label": "Third party"
+        },
+        {
+          "value": "engagement",
+          "label": "Engagement"
+        }
+      ]
+    },
+    {
+      "name": "ara_risk_assessment",
+      "label": "ARA risk assessment",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_advanced_risk_assessment_instance",
+      "description": "Connected assessment in Advanced Risk Assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "assessment_engine",
+      "label": "Assessment engine",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the classic or the smart questionnaire engine is used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management",
+      "choices": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "smart",
+          "label": "Smart"
+        }
+      ]
+    },
+    {
+      "name": "engagement",
+      "label": "Engagement",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vdr_risk_asmt_vendor_engagement",
+      "description": "Engagement being rated. Empty when the whole third party is rated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "tiering_assessment_assessors",
+      "label": "Respondents",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who answer the questions. A list, so use a contains filter.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "vendor",
+      "label": "Third party",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Third party being rated. Join here for the company name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "vendor_tier",
+      "label": "Risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Risk rating that results. Can be empty until the assessment is finished.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    }
+  ],
+  "plugin": "Third-party Risk Management"
+}

@@ -1,0 +1,368 @@
+{
+  "table": "on_call_escalation",
+  "label": "On-Call Escalation",
+  "extends": null,
+  "group": "oncall",
+  "description": "One run of an on-call escalation for a record, such as an incident. Use it to measure how fast support groups respond.",
+  "display_field": "source",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/subflows-installed-on-call-scheduling.html"
+  ],
+  "notes": [
+    "The checked instance has no rows.",
+    "Details are in child tables: on_call_escalation_level (escalation), then on_call_escalation_con_attempt (escalation_level), then on_call_escalation_comm (contact_attempt) with the person in user.",
+    "Join the ticket with source = its sys_id and table = its table name.",
+    "One ticket can have several escalations. Count distinct source for tickets.",
+    "For the average response time use only rows where acknowledged is true.",
+    "Durations are stored as a date-time counted from 1970-01-01 00:00:00. Convert to seconds before you average or compare.",
+    "Instance check: plugin: Not on a base instance; created by the On-Call Scheduling plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user_group",
+      "via": "on_call_escalation.group -> sys_user_group",
+      "why": "Group that was called."
+    },
+    {
+      "table": "incident",
+      "via": "on_call_escalation.source -> incident",
+      "why": "Escalated ticket, when table is incident."
+    }
+  ],
+  "columns": [
+    {
+      "name": "acknowledged",
+      "label": "Acknowledged",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether someone confirmed the call for help.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "acknowledged_at",
+      "label": "Acknowledged at",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When it was confirmed. Empty if nobody did.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "acknowledged_comm",
+      "label": "Acknowledged notification",
+      "type": "reference",
+      "choice": false,
+      "reference": "on_call_escalation_comm",
+      "description": "The notification that was confirmed; leads to the person who responded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the escalation is still running.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Style of escalation: assign on confirmation, assign automatically, only notify, or conference call.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "assign_by_acknowledgement",
+          "label": "Assign By Acknowledgement"
+        },
+        {
+          "value": "auto_assignment",
+          "label": "Auto Assignment"
+        },
+        {
+          "value": "notify_manual_assignment",
+          "label": "Notify And Manual Assignment"
+        },
+        {
+          "value": "conferencing",
+          "label": "Conferencing Hunt"
+        }
+      ]
+    },
+    {
+      "name": "channels",
+      "label": "Channels",
+      "type": "glide_list",
+      "choice": false,
+      "reference": null,
+      "description": "Communication channels used, as a list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "end_time",
+      "label": "End time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the escalation ended.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Support group that was called.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "ignore_def_reminders",
+      "label": "Ignore Definition Reminders",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when reminder settings of the step definitions are skipped.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "pa_number_list",
+      "label": "Number List",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Technical helper for Performance Analytics breakdowns. Not a measurement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "6",
+          "label": "6"
+        },
+        {
+          "value": "7",
+          "label": "7"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "9",
+          "label": "9"
+        },
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "11",
+          "label": "11"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        },
+        {
+          "value": "13",
+          "label": "13"
+        },
+        {
+          "value": "14",
+          "label": "14"
+        },
+        {
+          "value": "15",
+          "label": "15"
+        },
+        {
+          "value": "16",
+          "label": "16"
+        },
+        {
+          "value": "17",
+          "label": "17"
+        },
+        {
+          "value": "18",
+          "label": "18"
+        },
+        {
+          "value": "19",
+          "label": "19"
+        },
+        {
+          "value": "20",
+          "label": "20"
+        }
+      ]
+    },
+    {
+      "name": "parent_escalation_level",
+      "label": "Parent escalation level",
+      "type": "reference",
+      "choice": false,
+      "reference": "on_call_escalation_level",
+      "description": "Level of another escalation that started this one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Sys_id of the record being escalated, often an incident. Its table is in the table column.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "start_time",
+      "label": "Start time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the escalation began.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Live, completed or cancelled.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "live",
+          "label": "Live"
+        },
+        {
+          "value": "completed",
+          "label": "Completed"
+        },
+        {
+          "value": "cancelled",
+          "label": "Cancelled"
+        }
+      ]
+    },
+    {
+      "name": "subflow_context",
+      "label": "Subflow context",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_flow_context",
+      "description": "Technical link to the flow run behind the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "table",
+      "label": "Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table name of the record in source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "time_to_acknowledge",
+      "label": "Time to acknowledge",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time from start to confirmation. Use it for response time averages.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "workflow_context",
+      "label": "Workflow context",
+      "type": "reference",
+      "choice": false,
+      "reference": "wf_context",
+      "description": "Technical link to the older workflow run, if one was used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    }
+  ],
+  "source": "instance",
+  "plugin": "On-Call Scheduling",
+  "display_field_confidence": "instance"
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "features-active-by-default",
+  "title": "Features that were already active",
+  "install": {
+    "name": "Several platform plugins, none installed by hand",
+    "id": "several",
+    "kind": "plugin",
+    "export": "instance-planning",
+    "installed_with": []
+  },
+  "labels": [
+    "Assessment",
+    "Glide Conversation Server",
+    "Service Portal Surveys",
+    "Contract Management",
+    "Contract Management - Form Layouts and Behavior",
+    "Service Level Management - Contract Management Integration",
+    "Service Portal - Service Status",
+    "Outage Numbering",
+    "Task-Outage Relationship",
+    "Advanced Schedules Support",
+    "Agent Chat",
+    "Conversational Custom Chat Integration",
+    "Knowledge Management Artifacts",
+    "CI Identification",
+    "Delegation Plugin",
+    "Tree map"
+  ],
+  "summary": "A group of small platform plugins that own tables and columns in this reference, but that nobody installed on purpose. They cover surveys, contracts, outages, schedules, delegates, chat columns on interactions, and the link between a CI and the source that reported it.",
+  "what_it_adds": [
+    "Surveys and assessments: metric types, questions, one instance per person asked, and one result per answer.",
+    "Contracts (ast_contract) with the link table from a contract to the CIs it covers.",
+    "The link between a ticket and the outage it caused or suffered.",
+    "Schedules and their time spans, which on-call shifts, change windows and service levels all reuse.",
+    "User delegates: who may act for whom, and for which dates.",
+    "The source record (sys_object_source) that shows which discovery source reported a CI and when it last saw it."
+  ],
+  "data": [
+    {
+      "table": "asmt_metric_result",
+      "holds": "One answer or score from a survey or assessment.",
+      "written_by": "The platform, when a person submits the survey."
+    },
+    {
+      "table": "ast_contract",
+      "holds": "One contract with a vendor: dates, value, state and owner.",
+      "written_by": "Contract managers, on a form or by import."
+    },
+    {
+      "table": "task_outage",
+      "holds": "One link between a ticket and an outage.",
+      "written_by": "Agents, when they attach an outage to a ticket."
+    },
+    {
+      "table": "cmn_schedule_span",
+      "holds": "One time block in a schedule, often repeating.",
+      "written_by": "Administrators, and the on-call application for its shifts."
+    },
+    {
+      "table": "sys_user_delegate",
+      "holds": "One delegation from a person to another for a period.",
+      "written_by": "The person who delegates, or an administrator."
+    },
+    {
+      "table": "sys_object_source",
+      "holds": "One source system's own ID for a CI.",
+      "written_by": "The identification engine, when Discovery or an import updates a CI."
+    }
+  ],
+  "dependencies": [],
+  "license": "No separate purchase was needed on the checked developer instance. Check production entitlements with ServiceNow.",
+  "pdi_notes": [
+    "These tables were present in the first full table list taken from the checked instance, before most of the applications in this reference were installed. Only a few are proven to exist on an untouched instance, so check sys_db_object on yours."
+  ],
+  "table_notes": {},
+  "column_notes": {},
+  "doc_sources": [],
+  "confidence": "inferred",
+  "notes": [
+    "This page groups packages for convenience. It is not one product and there is nothing to install under this name."
+  ]
+}

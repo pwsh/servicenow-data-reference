@@ -1,0 +1,141 @@
+{
+  "slug": "devops-change-velocity",
+  "title": "DevOps Change Velocity",
+  "install": {
+    "name": "DevOps Change Velocity",
+    "id": "sn_devops_chgvlcty",
+    "kind": "store_app",
+    "version": "7.1.1",
+    "export": "instance-planning",
+    "installed_with": [
+      "DevOps Data Model (sn_devops) 7.1.1",
+      "DevOps Workspace (sn_devops_ws) 7.1.1",
+      "DevOps Insights (sn_devops_insights) 7.1.1",
+      "DevOps Integrations (sn_devops_ints) 7.1.1",
+      "Jenkins v2 Spoke (sn_jenkinsv2_spoke) 1.4.1",
+      "Jira Spoke (sn_jira_spoke) 6.1.3"
+    ]
+  },
+  "labels": [
+    "DevOps Data Model",
+    "DevOps Workspace",
+    "DevOps Insights",
+    "Jenkins v2 Spoke",
+    "Jira Spoke"
+  ],
+  "summary": "Collects data from planning, source code, build and test tools, and creates and approves change requests from deployment pipelines. Development teams, change managers and auditors use the data to see which code went into which change.",
+  "what_it_adds": [
+    "Apps, tools, plans, repositories and pipelines as definitions, with a link from the app to the business application.",
+    "Runs of pipelines, steps and jobs, with the change request on the step run.",
+    "Commits, work items, artifact versions and packages, connected through link tables.",
+    "Test and software quality results.",
+    "A devops_change flag and a DevOps category on change_request.",
+    "A workspace, and an Insights app with delivery metrics."
+  ],
+  "data": [
+    {
+      "table": "sn_devops_app",
+      "holds": "One application as seen by the DevOps tools.",
+      "written_by": "DevOps administrators or app owners."
+    },
+    {
+      "table": "sn_devops_tool",
+      "holds": "One connection to an outside tool.",
+      "written_by": "DevOps administrators or tool owners."
+    },
+    {
+      "table": "sn_devops_pipeline_execution",
+      "holds": "One run of a pipeline.",
+      "written_by": "Events from the orchestration tool."
+    },
+    {
+      "table": "sn_devops_step_execution",
+      "holds": "One run of a step, with its change request.",
+      "written_by": "Events from the tool. Approval flows update the state."
+    },
+    {
+      "table": "sn_devops_task_execution",
+      "holds": "One run of a job, with its result.",
+      "written_by": "Events from the orchestration tool."
+    },
+    {
+      "table": "sn_devops_commit",
+      "holds": "One code commit.",
+      "written_by": "Events or imports from the source code tool."
+    },
+    {
+      "table": "sn_devops_work_item",
+      "holds": "One story, bug or task.",
+      "written_by": "Events or imports from the planning tool."
+    },
+    {
+      "table": "sn_devops_artifact_version",
+      "holds": "One built version of an artifact.",
+      "written_by": "Calls from the pipeline, or an artifact tool such as JFrog."
+    },
+    {
+      "table": "sn_devops_package",
+      "holds": "A set of versions released together.",
+      "written_by": "Calls from the pipeline."
+    }
+  ],
+  "dependencies": [
+    "DevOps Data Model (sn_devops), which owns nearly all tables",
+    "Change Management with change models, for the change requests"
+  ],
+  "license": "A store app. A paid subscription is normally needed in production (inferred, not checked in the docs). It installed on the developer instance.",
+  "pdi_notes": [
+    "Installed with demo data on 2026-12-16: 3 apps, 3 pipelines, 110 pipeline executions, 448 step executions, 448 task executions, 306 commits, 11 artifact versions and 1 package.",
+    "No rows in sn_devops_change_reference, sn_devops_pull_request, sn_devops_project, sn_devops_environment, sn_devops_m2m_commit_work_item and sn_devops_m2m_artifact_execution."
+  ],
+  "table_notes": {
+    "sn_devops_m2m_commit_execution": "Run commits: connects a commit with a job run. 510 rows.",
+    "sn_devops_m2m_artifact_version_commit": "Connects an artifact version with the commits in it. 19 rows.",
+    "sn_devops_m2m_artifact_version_package": "Connects an artifact version with a package. 1 row.",
+    "sn_devops_m2m_artifact_execution": "Connects an artifact with the job run that deployed it. No rows.",
+    "sn_devops_m2m_branch_commit": "Connects a branch with its commits. 116 rows.",
+    "sn_devops_m2m_commit_work_item": "Connects a commit with several work items. No rows.",
+    "sn_devops_m2m_commit_pull_request": "Connects a commit with a pull request. No rows.",
+    "sn_devops_m2m_app_plan": "Connects an app with its plans. 3 rows.",
+    "sn_devops_m2m_work_item_plan_version": "Connects a work item with a release version. 1 row.",
+    "sn_devops_orchestration_task": "A job in the outside tool. Points to the step it belongs to.",
+    "sn_devops_artifact": "An artifact without its version.",
+    "sn_devops_artifact_repository": "A store for artifacts in an outside tool.",
+    "sn_devops_branch": "A code branch of a repository.",
+    "sn_devops_committer": "Commit statistics of one author. Points to the participant.",
+    "sn_devops_participant": "A person known from a tool, with a link to sys_user.",
+    "sn_devops_pull_request": "A pull request with its reviewers and dates. No rows.",
+    "sn_devops_plan_version": "A release version from the planning tool.",
+    "sn_devops_build_test_summary": "Totals of build tests per job run. Points to the task execution.",
+    "sn_devops_build_test_result": "One build test case with its result. 741 rows.",
+    "sn_devops_test_summary_relations": "Connects a test summary with any record. No rows.",
+    "sn_devops_software_quality_scan_summary": "One scan by a code quality tool. No rows.",
+    "sn_devops_commit_details": "Changed files of a commit. No rows.",
+    "sn_devops_callback": "Answers sent back to the tool after a change decision.",
+    "sn_devops_inbound_event": "Raw messages received from tools. Technical, useful to find missing data.",
+    "sn_devops_insights_change_request_repo_detail": "Reporting table that joins a change with its pipeline run and repositories. No rows."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/devops-landing-page-new.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-overview.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/commits-and-task-executions-in-devops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/associating-multiple-work-items-to-a-commit-in-devops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/devops-change-multimodel.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-insights-standard.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/insights-dashboard-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/retrieve-change-request-data-using-devopschangerelationshiphelper-script.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "From commit to change with artifacts: sn_devops_commit, sn_devops_m2m_artifact_version_commit, sn_devops_artifact_version, sn_devops_m2m_artifact_version_package, sn_devops_package, sn_devops_pipeline_execution (package_ref), sn_devops_step_execution, change_request.",
+    "From commit to change without artifacts: sn_devops_commit, sn_devops_m2m_commit_execution, sn_devops_task_execution, sn_devops_step_execution, change_request.",
+    "A step is the modelled stage, an orchestration task is the job in the tool, and an execution is one run. The step execution points to the pipeline execution and the task execution.",
+    "To separate DevOps changes from others, filter change_request on devops_change.",
+    "By default old rows are archived after 9 months and deleted 36 months after that.",
+    "The classic Insights dashboard is deprecated for new users. The workspace has the newer one."
+  ]
+}

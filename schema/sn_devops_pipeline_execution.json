@@ -1,0 +1,309 @@
+{
+ "table": "sn_devops_pipeline_execution",
+ "label": "Pipeline Execution",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "branch",
+   "label": "Branch",
+   "type": "reference",
+   "reference": "sn_devops_branch",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Code branch the run was started on."
+  },
+  {
+   "name": "build_number",
+   "label": "Build number",
+   "type": "string",
+   "max_length": 55,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Build number given by the outside tool."
+  },
+  {
+   "name": "build_test_passing_percent",
+   "label": "Build Test Passing %",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Share of build tests that passed in this run, in percent."
+  },
+  {
+   "name": "committer_score",
+   "label": "Committer score",
+   "type": "decimal",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Score of the people whose commits are in the run. A risk signal."
+  },
+  {
+   "name": "critical_vulnerabilities",
+   "label": "Critical vulnerabilities",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of critical security findings reported for the run."
+  },
+  {
+   "name": "current_step",
+   "label": "Current step",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Position of the step the run has reached. Compare with total_steps."
+  },
+  {
+   "name": "duration",
+   "label": "Duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "How long the run took."
+  },
+  {
+   "name": "end_time",
+   "label": "End time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the run ended. Empty while it is still running."
+  },
+  {
+   "name": "execution_url",
+   "label": "Pipeline Execution URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Link to the run in the outside tool."
+  },
+  {
+   "name": "important_vulnerabilities",
+   "label": "Important vulnerabilities",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of security findings rated important. Critical ones have their own column."
+  },
+  {
+   "name": "lead_time",
+   "label": "Lead time",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Time from the earliest commit until the code reached production."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of the run record. Use it as the label."
+  },
+  {
+   "name": "package_ref",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sn_devops_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Package handled by the run. Often the link from a release run to its artifacts."
+  },
+  {
+   "name": "pipeline",
+   "label": "Pipeline",
+   "type": "reference",
+   "reference": "sn_devops_pipeline",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Pipeline that was run. Go through it to reach the app and the tool."
+  },
+  {
+   "name": "pull_request",
+   "label": "Pull request",
+   "type": "reference",
+   "reference": "sn_devops_pull_request",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Pull request linked to the run."
+  },
+  {
+   "name": "sequence_number",
+   "label": "Sequence number",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Order of this run among others."
+  },
+  {
+   "name": "start_time",
+   "label": "Start time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the run began. Use it to place runs in a month."
+  },
+  {
+   "name": "testing_passed",
+   "label": "Testing passed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if testing passed. False is also the starting value, so it can mean not tested."
+  },
+  {
+   "name": "total_steps",
+   "label": "Total steps",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of steps in the run."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-insights-standard.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

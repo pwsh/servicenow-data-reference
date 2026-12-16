@@ -1,0 +1,532 @@
+{
+  "table": "fm_expense_line",
+  "label": "Expense Line",
+  "extends": null,
+  "group": "asset",
+  "description": "One cost on one date, linked to what caused it: an asset, CI, contract, task or user. Use it for cost over time by cost center.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_ExpenseLine.html",
+    "https://www.servicenow.com/docs/r/it-service-management/expense-line/r_InstalledWithExpenseLine.html",
+    "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_CreateExpenseLinesAutomatically.html",
+    "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_ExpenseLinesAndAllocations.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/expense-line-fields-eam.html",
+    "https://www.servicenow.com/docs/r/it-business-management/time-card-management/c_ManageCosts.html",
+    "https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html"
+  ],
+  "notes": [
+    "source_id can point to any table named in source_table. The columns asset, ci, contract, task, user and cost_center are filled from that source, so join on them when you can.",
+    "Double counting, case 1: rows with inherited = true repeat a cost from another line. Use inherited = false for totals.",
+    "Double counting, case 2: a new asset creates a line from its cost. Do not add alm_asset.cost or purchase order totals to expense lines.",
+    "Double counting, case 3: fm_expense_allocation splits a line among users, groups or departments. Sum lines or allocations, not both.",
+    "Double counting, case 4: one line can have asset, ci and contract filled together. Sums by asset and sums by contract overlap.",
+    "Rate cards and distribution costs create new lines each month. Compare them with yearly_cost on the contract only over a full year.",
+    "cost_center can be empty. For those rows you can fall back to the cost center of the asset, but that is the owner today, not on the date of the cost.",
+    "Labor costs come from approved project time cards or from closed tasks with a rate card.",
+    "state = pending means allocation has not run. It does not mean the cost is unconfirmed.",
+    "Money columns are standard currency fields. Each stores the amount as entered, its currency code and a converted value in the system's reference currency. Reports and exports normally show the session currency of the user, so run them as one user and state the currency. The conversion is made when the value is saved, so old values keep their old rate (inferred).",
+    "The checked instance has 2692 lines."
+  ],
+  "related_tables": [
+    {
+      "table": "cmn_cost_center",
+      "via": "fm_expense_line.cost_center -> cmn_cost_center",
+      "why": "Who was charged"
+    },
+    {
+      "table": "alm_asset",
+      "via": "fm_expense_line.asset -> alm_asset",
+      "why": "Asset behind the cost"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "fm_expense_line.ci -> cmdb_ci",
+      "why": "CI behind the cost"
+    },
+    {
+      "table": "ast_contract",
+      "via": "fm_expense_line.contract -> ast_contract",
+      "why": "Contract behind the cost"
+    },
+    {
+      "table": "task",
+      "via": "fm_expense_line.task -> task",
+      "why": "Work behind the cost"
+    },
+    {
+      "table": "sys_user",
+      "via": "fm_expense_line.user -> sys_user",
+      "why": "Person charged"
+    },
+    {
+      "table": "fm_expense_line",
+      "via": "fm_expense_line.parent -> fm_expense_line",
+      "why": "Line it was inherited from"
+    },
+    {
+      "table": "fm_expense_allocation",
+      "via": "fm_expense_allocation.expense_line -> fm_expense_line",
+      "why": "How the cost is split"
+    }
+  ],
+  "columns": [
+    {
+      "name": "amount",
+      "label": "Amount",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Amount of the cost. Credits are negative, so a plain sum gives the net cost.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "asset",
+      "label": "Asset",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_asset",
+      "description": "Asset that caused the cost. Set from the source record when possible.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "base_expense",
+      "label": "Base expense",
+      "type": "reference",
+      "choice": false,
+      "reference": "fm_expense_line",
+      "description": "First expense in a chain of derived expenses. Empty on original expenses.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Hardware, software or labor.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line",
+      "choices": [
+        {
+          "value": "hardware",
+          "label": "hardware"
+        },
+        {
+          "value": "labor",
+          "label": "Labor"
+        },
+        {
+          "value": "software",
+          "label": "software"
+        }
+      ]
+    },
+    {
+      "name": "ci",
+      "label": "Configuration Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "CI that caused the cost. One expense can have both an asset and its CI.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "contract",
+      "label": "Contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Contract that caused the cost. Use it to compare booked cost with contract value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "cost_center",
+      "label": "Cost center",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_cost_center",
+      "description": "Cost center charged. Use this instead of the asset's present cost center for past periods.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "cost_id",
+      "label": "Cost ID",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Cost record, such as a rate card cost, that created this expense. Its table is in cost_table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "cost_plan",
+      "label": "Cost plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "cost_plan",
+      "description": "Planned cost that this expense counts against.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "PPM Standard"
+    },
+    {
+      "name": "cost_table",
+      "label": "Cost table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record in cost_id.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "date",
+      "label": "Date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Day of the expense. Use it for periods; process_date only shows when processing ran.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "expense_type",
+      "label": "Expense type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Capital or operating cost. New lines are opex by default, so check the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "PPM Standard",
+      "choices": [
+        {
+          "value": "capex",
+          "label": "Capex"
+        },
+        {
+          "value": "opex",
+          "label": "Opex"
+        }
+      ]
+    },
+    {
+      "name": "fixed_asset",
+      "label": "Fixed asset",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_fixed_assets",
+      "description": "Accounting asset that groups the asset named on this line.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "inherited",
+      "label": "Inherited",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the cost is inherited from another line. Exclude these rows to avoid double counting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "investment",
+      "label": "Investment",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_invst_pln_invst_investment",
+      "description": "Investment in planning that the cost belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Financials Core"
+    },
+    {
+      "name": "month",
+      "label": "Month",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Year and month of the date as text, such as 2026-03. Handy for grouping.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the expense line.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "fm_expense_line",
+      "description": "Expense line this one is linked to when inherited is true.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "partition",
+      "label": "Partition",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_spm_ewd_partition",
+      "description": "Technical partition for access rules. Set by the system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "SPM Enterprise-Wide Deployment"
+    },
+    {
+      "name": "process_date",
+      "label": "Process date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the line was processed. Not the date of the cost.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "rate_card",
+      "label": "Rate Card",
+      "type": "reference",
+      "choice": false,
+      "reference": "fm_rate_card",
+      "description": "Rate card that created the cost. Empty for costs that come straight from an asset.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Cost Management"
+    },
+    {
+      "name": "rate_type",
+      "label": "Rate type",
+      "type": "reference",
+      "choice": false,
+      "reference": "rate_type",
+      "description": "Kind of rate on the rate card.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Cost Management"
+    },
+    {
+      "name": "recalled",
+      "label": "Recalled",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the expense was taken back (inferred). Check these rows before adding them up.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "resource_type",
+      "label": "Cost type",
+      "type": "reference",
+      "choice": false,
+      "reference": "resource_type_definition",
+      "description": "Kind of cost, linked to a resource type definition. The label is Cost type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "PPM Standard"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "One-line text about the expense.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "source_id",
+      "label": "Source ID",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Record that caused the cost, from any table. Its table is in source_table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "source_table",
+      "label": "Source table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record in source_id. Filter on it before you join.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether allocation has run. Pending lines are still costs.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line",
+      "choices": [
+        {
+          "value": "pending",
+          "label": "Pending"
+        },
+        {
+          "value": "processed",
+          "label": "Processed"
+        }
+      ]
+    },
+    {
+      "name": "summary_type",
+      "label": "Summary type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Purpose of the cost: run, grow or transform the business.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line",
+      "choices": [
+        {
+          "value": "grow_business",
+          "label": "Grow Business"
+        },
+        {
+          "value": "run_business",
+          "label": "Run Business"
+        },
+        {
+          "value": "transform_business",
+          "label": "Transform Business"
+        }
+      ]
+    },
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task that caused the cost, such as a change or project task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    },
+    {
+      "name": "time_card",
+      "label": "Time card",
+      "type": "reference",
+      "choice": false,
+      "reference": "time_card",
+      "description": "Time card behind a labor cost.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Time Card Management"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "One-time or recurring cost. Every posting of a recurring cost has its own row.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Expense Line",
+      "choices": [
+        {
+          "value": "one-time",
+          "label": "One-time"
+        },
+        {
+          "value": "recurring",
+          "label": "Recurring"
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person the cost was charged to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Expense Line"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Expense Line",
+  "display_field_confidence": "instance",
+  "preinstalled": "first-list"
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "change-risk-assessment",
+  "title": "Change Risk Assessment",
+  "install": {
+    "name": "Change Management - Risk Assessment",
+    "id": "com.snc.change_management.risk_assessment",
+    "kind": "plugin",
+    "export": "instance-planning",
+    "version": "2.0.0"
+  },
+  "labels": [
+    "Change Management - Risk Assessment"
+  ],
+  "summary": "Lets the person who plans a change answer a risk questionnaire. The weighted answers give a score, and thresholds turn the score into the risk of the change.",
+  "what_it_adds": [
+    "Risk questionnaires as a child table of asmt_metric_type, so they use the normal survey tables.",
+    "Thresholds that translate a score into a risk.",
+    "The column risk_value on change_request with the total score."
+  ],
+  "data": [
+    {
+      "table": "change_risk_asmt",
+      "holds": "One risk questionnaire.",
+      "written_by": "Change administrators."
+    },
+    {
+      "table": "change_risk_asmt_threshold",
+      "holds": "A score limit and the risk it leads to.",
+      "written_by": "Change administrators."
+    },
+    {
+      "table": "asmt_assessment_instance",
+      "holds": "The questionnaire filled in for one change.",
+      "written_by": "Created for the change, answered by its planner."
+    },
+    {
+      "table": "asmt_metric_result",
+      "holds": "The answers and their scores.",
+      "written_by": "The system, when the form is submitted."
+    }
+  ],
+  "dependencies": [
+    "Change Management - Risk Calculator (com.snc.bestpractice.change_risk)",
+    "Assessment (com.snc.assessment_core)",
+    "Assessment Designer (com.glide.assessment_designer)"
+  ],
+  "license": "No licensing statement was found in the pages read. Check the entitlement before production use.",
+  "pdi_notes": [
+    "Installed with demo data on 2026-12-16: one questionnaire and 3 thresholds. change_risk_details has no rows, so no calculation was recorded."
+  ],
+  "table_notes": {
+    "change_risk_asmt_threshold": "Score limits per questionnaire: assessment, score_greater_than and risk.",
+    "chg_risk_asmt_worker": "Technical work records of the calculation. Empty on the checked instance."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/activate-change-risk-assessment.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/t_DefineARiskAssessment.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/change-risk-conflict-analysis.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/legacy-change-risk-assessment-migration.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Report on change_request.risk for the level and on risk_value for the score. Scores of different questionnaires are not comparable.",
+    "The score is the sum of normalized_value in asmt_metric_result. A risk is reached when the score is above score_greater_than.",
+    "Risk conditions (risk_conditions, from the Risk Calculator plugin) can override the questionnaire.",
+    "An empty risk_value usually means nobody filled in the questionnaire, not that the change is safe (inferred).",
+    "The older plugin com.snc.change.risk_assessment used other tables. Upgraded instances may still hold them."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "table": "sn_devops_package",
+  "label": "Package",
+  "extends": "cmdb_ci",
+  "group": "devops",
+  "description": "A set of artifact versions that is released together. It is a CI, so it has the usual owner and support columns.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html"
+  ],
+  "notes": [
+    "Contents are in sn_devops_m2m_artifact_version_package. One package can have many versions.",
+    "For the deployment look for pipeline runs with package_ref set to the package.",
+    "It is a child of cmdb_ci and shows up in broad CI reports unless you filter on sys_class_name.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_pipeline_execution",
+      "via": "sn_devops_pipeline_execution.package_ref -> sn_devops_package",
+      "why": "Runs that handled the package"
+    },
+    {
+      "table": "sn_devops_artifact_version",
+      "via": "sn_devops_m2m_artifact_version_package.package_ref -> sn_devops_package",
+      "why": "Contents, through the link table"
+    },
+    {
+      "table": "sn_devops_task_execution",
+      "via": "sn_devops_package.task_execution -> sn_devops_task_execution",
+      "why": "Job that created it"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "extends cmdb_ci",
+      "why": "Owner, support group, status"
+    }
+  ],
+  "columns": [
+    {
+      "name": "built_on",
+      "label": "Built on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the package was put together.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "native_id",
+      "label": "Native ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the package in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "package_url",
+      "label": "Package URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the package in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "production_deploy",
+      "label": "Production deploy",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks a production deployment of the package. When it is set was not checked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "release_candidate",
+      "label": "Release candidate",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the package is a candidate for release.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "task_execution",
+      "label": "Built by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_task_execution",
+      "description": "Job run that created the package.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "inferred"
+}

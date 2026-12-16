@@ -125,7 +125,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `location` | `cmn_location` | `location.name` |
 | `building` | `cmn_building` | `building.?` |
 | `ldap_server` | `ldap_server_config` | `ldap_server.?` |
-| `schedule` | `cmn_schedule` | `schedule.?` |
+| `schedule` | `cmn_schedule` | `schedule.name` |
 | `default_perspective` | `sys_perspective` | `default_perspective.?` |
 | `time_sheet_policy` | `time_sheet_policy` | `time_sheet_policy.?` |
 | `hr_integration_source` | `sn_hr_integrations_source` | `hr_integration_source.?` |
@@ -137,6 +137,7 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `primary_contact` | `customer_contact` |
 | `customer_account` | `primary_contact` | `customer_contact` |
+| `interaction` | `contact` | `customer_contact` |
 | `sn_customerservice_case` | `contact` | `customer_contact` |
 | `sn_customerservice_case` | `partner_contact` | `customer_contact` |
 | `alm_asset` | `assigned_to` | `sys_user` |
@@ -144,6 +145,17 @@ These come from parent classes (or are platform system fields) and can be querie
 | `alm_asset` | `owned_by` | `sys_user` |
 | `alm_asset` | `reserved_for` | `sys_user` |
 | `alm_asset` | `supported_by` | `sys_user` |
+| `alm_entitlement` | `assigned_to` | `sys_user` |
+| `asmt_assessment_instance` | `user` | `sys_user` |
+| `asmt_metric_result` | `user` | `sys_user` |
+| `asmt_metric_type` | `overdue_notify_user` | `sys_user` |
+| `asmt_metric_type` | `survey_owners` | `sys_user` |
+| `asset_task` | `requested_for` | `sys_user` |
+| `ast_contract` | `approver` | `sys_user` |
+| `ast_contract` | `business_owner` | `sys_user` |
+| `ast_contract` | `contract_administrator` | `sys_user` |
+| `ast_contract` | `contract_notification_participants` | `sys_user` |
+| `ast_contract` | `renewal_contact` | `sys_user` |
 | `business_unit` | `bu_head` | `sys_user` |
 | `change_request` | `cab_delegate` | `sys_user` |
 | `change_request` | `change_manager` | `sys_user` |
@@ -155,6 +167,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci` | `supported_by` | `sys_user` |
 | `cmdb_ci_business_app` | `application_manager` | `sys_user` |
 | `cmdb_ci_business_app` | `it_application_owner` | `sys_user` |
+| `cmdb_ci_firewall_sec_policy` | `last_audited_by` | `sys_user` |
 | `cmdb_ci_hardware` | `most_frequent_user` | `sys_user` |
 | `cmdb_ci_service` | `business_contact` | `sys_user` |
 | `cmdb_ci_service` | `business_relation_manager` | `sys_user` |
@@ -162,40 +175,27 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci_service` | `service_owner_delegate` | `sys_user` |
 | `cmdb_ci_service` | `stakeholders` | `sys_user` |
 | `cmdb_model` | `owner` | `sys_user` |
+| `cmdb_sam_sw_install` | `assigned_to` | `sys_user` |
 | `cmn_cost_center` | `manager` | `sys_user` |
 | `cmn_department` | `dept_head` | `sys_user` |
 | `cmn_department` | `primary_contact` | `sys_user` |
 | `cmn_location` | `contact` | `sys_user` |
+| `cmn_rota` | `catch_all_member` | `sys_user` |
+| `cmn_rota_esc_step_def` | `sys_users` | `sys_user` |
+| `cmn_rota_member` | `member` | `sys_user` |
+| `cmn_schedule_span` | `user` | `sys_user` |
+| `comm_plan` | `assigned_to` | `sys_user` |
+| `comm_plan` | `closed_by` | `sys_user` |
+| `comm_plan` | `opened_by` | `sys_user` |
 | `core_company` | `business_owners` | `sys_user` |
 | `core_company` | `contact` | `sys_user` |
 | `core_company` | `vendor_manager` | `sys_user` |
-| `incident` | `caller_id` | `sys_user` |
-| `incident` | `reopened_by` | `sys_user` |
-| `incident` | `resolved_by` | `sys_user` |
-| `kb_knowledge` | `author` | `sys_user` |
-| `kb_knowledge` | `revised_by` | `sys_user` |
-| `pa_breakdowns` | `users` | `sys_user` |
-| `pa_indicators` | `contributor` | `sys_user` |
-| `pa_indicators_definition` | `users` | `sys_user` |
-| `pa_targets` | `owner` | `sys_user` |
-| `pa_targets` | `responsible_users` | `sys_user` |
-| `problem` | `confirmed_by` | `sys_user` |
-| `problem` | `fix_by` | `sys_user` |
-| `problem` | `fix_communicated_by` | `sys_user` |
-| `problem` | `reopened_by` | `sys_user` |
-| `problem` | `resolved_by` | `sys_user` |
-| `problem` | `workaround_communicated_by` | `sys_user` |
-| `problem_task` | `completed_by` | `sys_user` |
-| `problem_task` | `reopened_by` | `sys_user` |
-| `problem_task` | `started_by` | `sys_user` |
-| `sc_cat_item` | `owner` | `sys_user` |
-| `sc_req_item` | `requested_for` | `sys_user` |
-| `sc_request` | `requested_for` | `sys_user` |
-| `service_offering` | `technical_contact` | `sys_user` |
-| `sm_order` | `caller` | `sys_user` |
-| `sm_order` | `opened_for` | `sys_user` |
-| `sm_order` | `previous_agent` | `sys_user` |
-| … | 81 more in graph/references.json | |
+| `dmn_demand` | `collaborators` | `sys_user` |
+| `dmn_demand` | `demand_manager` | `sys_user` |
+| `dmn_demand` | `project_manager` | `sys_user` |
+| `dmn_demand` | `submitter` | `sys_user` |
+| `fm_expense_line` | `user` | `sys_user` |
+| … | 147 more in graph/references.json | |
 
 ## Related tables and join paths
 

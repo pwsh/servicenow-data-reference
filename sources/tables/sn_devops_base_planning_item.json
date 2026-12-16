@@ -1,0 +1,182 @@
+{
+  "table": "sn_devops_base_planning_item",
+  "label": "Base Planning Item",
+  "extends": null,
+  "group": "devops",
+  "description": "Parent table of plans, work items and release versions that come from planning tools. Query the child tables unless you need what they share.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html"
+  ],
+  "notes": [
+    "A query here mixes plans, work items and release versions. Filter on sys_class_name.",
+    "The 60 rows on the checked instance are 23 plans, 36 work items and 1 release version.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_plan",
+      "via": "sn_devops_plan extends sn_devops_base_planning_item",
+      "why": "Plans"
+    },
+    {
+      "table": "sn_devops_work_item",
+      "via": "sn_devops_work_item extends sn_devops_base_planning_item",
+      "why": "Work items"
+    },
+    {
+      "table": "sn_devops_tool",
+      "via": "sn_devops_base_planning_item.tool -> sn_devops_tool",
+      "why": "Planning tool"
+    }
+  ],
+  "columns": [
+    {
+      "name": "closed_date",
+      "label": "Completed date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the item was completed. Empty while it is open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "external_created_date",
+      "label": "External created date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the item was created in the planning tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "external_updated_date",
+      "label": "External updated date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the item last changed in the planning tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Readable key of the item, such as an issue key (inferred). Compare with native_id.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Title of the item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "native_id",
+      "label": "Native ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the item in the planning tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "previous_native_id",
+      "label": "Previous native IDs",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_devops_base_planning_item",
+      "description": "Records with identifiers the item had earlier, for example before a move.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "project",
+      "label": "Project",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_project",
+      "description": "Project in the tool that holds the item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "start_date",
+      "label": "Start date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When work on the item started.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "tool",
+      "label": "Tool",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_tool",
+      "description": "Planning tool the item comes from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "tool_id",
+      "label": "Tool ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the tool as text. Use the tool reference for joins.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 256,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "url",
+      "label": "URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the item in the planning tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "instance"
+}

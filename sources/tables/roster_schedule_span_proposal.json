@@ -1,0 +1,71 @@
+{
+  "table": "roster_schedule_span_proposal",
+  "label": "Roster schedule entry proposal",
+  "extends": "task",
+  "group": "oncall",
+  "source": "instance",
+  "description": "A request for on-call time off that needs approval. It is a task.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/schedule-time-off-and-cover-oncall.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/on-call-scheduling-capabilities.html"
+  ],
+  "notes": [
+    "The checked instance has no rows.",
+    "state has its own meaning: 1 Pending approval, 2 Additional info requested, 3 Rejected, 5 Approved, 9 Approval not required. 3 is not Closed Complete here.",
+    "The absence dates are on the linked roster_schedule_span, not on the task.",
+    "Groups can be set up without approval or without time off at all. No rows does not mean no absences."
+  ],
+  "related_tables": [
+    {
+      "table": "roster_schedule_span",
+      "via": "roster_schedule_span_proposal.roster_schedule_span -> roster_schedule_span",
+      "why": "Absence that is requested."
+    },
+    {
+      "table": "sys_user",
+      "via": "roster_schedule_span_proposal.proposed_cover -> sys_user",
+      "why": "Suggested replacement."
+    }
+  ],
+  "columns": [
+    {
+      "name": "auto_swap_coverage",
+      "label": "Automatically swap coverage",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when approval also creates cover by the suggested person.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "proposed_cover",
+      "label": "Proposed coverage",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Colleague suggested to take over the duty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "roster_schedule_span",
+      "label": "Roster schedule entry",
+      "type": "reference",
+      "choice": false,
+      "reference": "roster_schedule_span",
+      "description": "Calendar entry that waits for approval.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    }
+  ],
+  "plugin": "On-Call Scheduling"
+}

@@ -1,0 +1,92 @@
+{
+  "table": "cmdb_ci_lb_listener",
+  "label": "Load Balancer Listener",
+  "extends": "cmdb_ci_vm_object",
+  "group": "cmdb-lb",
+  "description": "A listener of a load balancer: the port and protocol on which it accepts traffic, and the port and protocol toward the servers.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-lb-service-pattern.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html"
+  ],
+  "notes": [
+    "For a report on load balancer endpoints start with cmdb_ci_lb_service. Count this table on your own instance, and add it only if it has rows.",
+    "Known: the columns could describe an endpoint, with port and protocol here and ip_address, fqdn and name inherited from cmdb_ci. object_id, cloud account and region come from cmdb_ci_vm_object.",
+    "Known: unlike cmdb_ci_lb_service it has no load_balancer, pool, port or service_port column. A link to the device would have to come from cmdb_rel_ci (not checked).",
+    "Known: no docs page read names this table. The load balancer patterns read write to cmdb_ci_lb_service, and that includes the one for AWS listeners.",
+    "Not known: what fills this table, and whether ip_address would be filled. The two tables share port, protocol and certificate columns, but neither extends the other.",
+    "The checked instance has no rows."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_vm_object",
+      "via": "cmdb_ci_lb_listener.sys_id -> cmdb_ci_vm_object",
+      "why": "Parent table"
+    },
+    {
+      "table": "cmdb_rel_ci",
+      "via": "cmdb_rel_ci.parent -> cmdb_ci_lb_listener",
+      "why": "Possible links to load balancers, in either direction (not checked)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "listener_port",
+      "label": "Listener Port",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Port on which the load balancer accepts traffic.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "listener_protocol",
+      "label": "Listener Protocol",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Protocol clients use to reach the load balancer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "server_port",
+      "label": "Server Port",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Port on the servers that receive the traffic.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "server_protocol",
+      "label": "Server Protocol",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Protocol used between the load balancer and the servers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "ssl_certificate_id",
+      "label": "SSL Certificate ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the certificate, as text. Not a link to a certificate record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "inferred"
+}

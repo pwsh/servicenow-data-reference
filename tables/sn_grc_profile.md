@@ -95,7 +95,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | Column | → Table | Display with |
 |---|---|---|
 | `alm_asset` | `alm_asset` | `alm_asset.display_name` |
-| `ast_contract` | `ast_contract` | `ast_contract.?` |
+| `ast_contract` | `ast_contract` | `ast_contract.vendor_contract` |
 | `cmdb_ci` | `cmdb_ci` | `cmdb_ci.name` |
 | `cmn_department` | `cmn_department` | `cmn_department.name` |
 | `cmn_location` | `cmn_location` | `cmn_location.name` |
@@ -114,6 +114,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | From table | Column | Points at |
 |---|---|---|
+| `asmt_assessment_instance` | `sn_grc_profile` | `sn_grc_profile` |
 | `sn_grc_issue` | `profile` | `sn_grc_profile` |
 | `sn_grc_item` | `profile` | `sn_grc_profile` |
 

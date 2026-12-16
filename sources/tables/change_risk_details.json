@@ -1,0 +1,208 @@
+{
+  "table": "change_risk_details",
+  "label": "Change Risk Details",
+  "extends": null,
+  "group": "task",
+  "description": "Technical record of the latest risk calculation of a change: what the questionnaire and the risk conditions each returned.",
+  "display_field": "change_request",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/change-risk-conflict-analysis.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/t_DefineARiskAssessment.html"
+  ],
+  "notes": [
+    "The checked instance has no rows.",
+    "For normal reports read change_request.risk and change_request.risk_value. Use this table to explain why the risk is what it is.",
+    "A risk condition can override the risk of the questionnaire, so the two risk columns may differ."
+  ],
+  "related_tables": [
+    {
+      "table": "change_request",
+      "via": "change_risk_details.change_request -> change_request",
+      "why": "The change."
+    },
+    {
+      "table": "asmt_assessment_instance",
+      "via": "change_risk_details.asmt_assessment_instance -> asmt_assessment_instance",
+      "why": "Filled-in questionnaire."
+    },
+    {
+      "table": "change_risk_asmt",
+      "via": "change_risk_details.change_risk_asmt -> change_risk_asmt",
+      "why": "Questionnaire definition."
+    }
+  ],
+  "columns": [
+    {
+      "name": "asmt_assessment_instance",
+      "label": "Change Risk Assessment Instance",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_assessment_instance",
+      "description": "The questionnaire that was filled in for the change.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Change Management - Risk Assessment"
+    },
+    {
+      "name": "change_request",
+      "label": "Change request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change that the calculation is about.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "change_risk_asmt",
+      "label": "Change Risk Assessment",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_risk_asmt",
+      "description": "Risk questionnaire definition that was used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Change Management - Risk Assessment"
+    },
+    {
+      "name": "impact_changed",
+      "label": "Impact changed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the calculation changed the impact.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "risk_assessment",
+      "label": "Risk assessment",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Risk that came from the questionnaire.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Change Management - Risk Assessment"
+    },
+    {
+      "name": "risk_assessment_has_run",
+      "label": "Risk assessment has run",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the questionnaire result was evaluated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Change Management - Risk Assessment"
+    },
+    {
+      "name": "risk_assessment_prev",
+      "label": "Risk assessment prev",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Previous risk from the questionnaire.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Change Management - Risk Assessment"
+    },
+    {
+      "name": "risk_changed",
+      "label": "Risk changed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the calculation changed the risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "risk_condition",
+      "label": "Risk condition",
+      "type": "reference",
+      "choice": false,
+      "reference": "risk_conditions",
+      "description": "Risk condition that matched the change.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "risk_condition_has_run",
+      "label": "Risk condition has run",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the risk conditions were evaluated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "risk_condition_impact",
+      "label": "Risk condition impact",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Impact set by the matching condition.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "risk_condition_impact_prev",
+      "label": "Risk condition impact prev",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Previous impact from the conditions.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "risk_condition_match_all",
+      "label": "Match All Risk Conditions",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the option to match every risk condition was on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "risk_condition_risk",
+      "label": "Risk condition risk",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Risk set by the matching condition.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "risk_condition_risk_prev",
+      "label": "Risk condition risk prev",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Previous risk from the conditions.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "instance"
+}

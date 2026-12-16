@@ -22,12 +22,12 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
 | `agent_daily_schedule` | Agent Daily Schedule |  | 8 | `user`→[`sys_user`](../tables/sys_user.md) |  |
-| `agent_events` | Agent Personal Schedule |  | 8 | `personal_schedule`→`cmn_schedule`, `user`→[`sys_user`](../tables/sys_user.md) |  |
+| `agent_events` | Agent Personal Schedule |  | 8 | `personal_schedule`→[`cmn_schedule`](../tables/cmn_schedule.md), `user`→[`sys_user`](../tables/sys_user.md) |  |
 | `agent_schedule_definition_theme` | Agent Schedule Definition Theme |  | 8 |  |  |
 | `agent_schedule_task_config` | Event Configuration |  | 26 | `color_theme`→`agent_schedule_definition_theme`, `color_variable`→`sys_ux_theme_property` |  |
 | `agent_schedule_task_config_rel_user_pref` | Agent Schedule Relationship |  | 8 | `config`→`agent_schedule_user_pref`, `task_config`→`agent_schedule_task_config` |  |
 | `agent_schedule_user_pref` | Agent Schedule User Config |  | 8 | `default_group`→[`sys_user_group`](../tables/sys_user_group.md), `user`→[`sys_user`](../tables/sys_user.md) |  |
-| `agent_work_schedule` | Agent Work Schedule |  | 10 | `user`→[`sys_user`](../tables/sys_user.md), `work_schedule`→`cmn_schedule` |  |
+| `agent_work_schedule` | Agent Work Schedule |  | 10 | `user`→[`sys_user`](../tables/sys_user.md), `work_schedule`→[`cmn_schedule`](../tables/cmn_schedule.md) |  |
 
 ## Asset Audit Response
 
@@ -47,11 +47,11 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
-| `business_calendar` | Business Calendar | [`sys_metadata`](../tables/sys_metadata.md) | 10 | `parent`→`business_calendar` |  |
-| `business_calendar_filter_option` | Business Calendar Filter Option | [`sys_metadata`](../tables/sys_metadata.md) | 2 | `calendar`→`business_calendar` |  |
+| [`business_calendar`](../tables/business_calendar.md) | Business Calendar | [`sys_metadata`](../tables/sys_metadata.md) | 10 | `parent`→[`business_calendar`](../tables/business_calendar.md) | Parent table of all calendars, business and fiscal. |
+| `business_calendar_filter_option` | Business Calendar Filter Option | [`sys_metadata`](../tables/sys_metadata.md) | 2 | `calendar`→[`business_calendar`](../tables/business_calendar.md) |  |
 | `business_calendar_group` | Business Calendar Group | [`sys_metadata`](../tables/sys_metadata.md) | 4 |  |  |
-| `business_calendar_span` | Business Calendar Entry |  | 21 | `calendar`→`business_calendar`, `span_name`→`business_calendar_span_name` |  |
-| `business_calendar_span_name` | Business Calendar Entry Name | [`sys_metadata`](../tables/sys_metadata.md) | 4 | `calendar`→`business_calendar` |  |
+| [`business_calendar_span`](../tables/business_calendar_span.md) | Business Calendar Entry |  | 21 | `calendar`→[`business_calendar`](../tables/business_calendar.md), `span_name`→`business_calendar_span_name` | One period in a calendar, such as a week or a month. |
+| `business_calendar_span_name` | Business Calendar Entry Name | [`sys_metadata`](../tables/sys_metadata.md) | 4 | `calendar`→[`business_calendar`](../tables/business_calendar.md) |  |
 
 ## Field Service Management
 

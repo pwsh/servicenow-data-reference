@@ -1,0 +1,212 @@
+{
+  "table": "business_calendar_span",
+  "label": "Business Calendar Entry",
+  "extends": null,
+  "group": "platform",
+  "source": "instance",
+  "description": "One period in a calendar, such as a week or a month. Parent table of schedule entries and fiscal periods.",
+  "display_field": "span_name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "For rows of cmn_schedule_span and its children use their own columns (schedule, start_date_time), not calendar, start and end (inferred).",
+    "316 of the 2393 rows on the checked instance are schedule entries, including fiscal periods.",
+    "No page about this table was read. The text rests on names, types and choices."
+  ],
+  "related_tables": [
+    {
+      "table": "business_calendar",
+      "via": "business_calendar_span.calendar -> business_calendar",
+      "why": "Calendar that owns the period."
+    },
+    {
+      "table": "cmn_schedule_span",
+      "via": "cmn_schedule_span.schedule -> cmn_schedule",
+      "why": "Child table with schedule entries."
+    }
+  ],
+  "columns": [
+    {
+      "name": "calendar",
+      "label": "Calendar",
+      "type": "reference",
+      "choice": false,
+      "reference": "business_calendar",
+      "description": "Calendar the period belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "counter",
+      "label": "Counter",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Running number of the period (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "end",
+      "label": "End",
+      "type": "calendar_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "End of the period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index0",
+      "label": "Index0",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index1",
+      "label": "Index1",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index2",
+      "label": "Index2",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index3",
+      "label": "Index3",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index4",
+      "label": "Index4",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index5",
+      "label": "Index5",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index6",
+      "label": "Index6",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index7",
+      "label": "Index7",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index8",
+      "label": "Index8",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "index9",
+      "label": "Index9",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Technical position number in the calendar.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "span_name",
+      "label": "Name",
+      "type": "reference",
+      "choice": false,
+      "reference": "business_calendar_span_name",
+      "description": "Name record of the period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Business Calendars"
+    },
+    {
+      "name": "start",
+      "label": "Start",
+      "type": "calendar_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Start of the period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Business Calendars"
+    }
+  ],
+  "plugin": "Business Calendars",
+  "preinstalled": "first-list"
+}

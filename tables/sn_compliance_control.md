@@ -140,7 +140,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | Column | → Table | Display with |
 |---|---|---|
 | `source_control` | `sn_compliance_control` | `source_control.name` |
-| `attestation` | `asmt_metric_type` | `attestation.?` |
+| `attestation` | `asmt_metric_type` | `attestation.name` |
 | `category` | `sn_grc_choice` | `category.?` |
 | `classification` | `sn_grc_choice` | `classification.?` |
 | `content` | `sn_grc_content` | `content.name` |
@@ -161,6 +161,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `sn_compliance_control` | `source_control` | `sn_compliance_control` |
 | `sn_risk_m2m_risk_control` | `sn_compliance_control` | `sn_compliance_control` |
+| `asmt_assessment_instance` | `sn_grc_item` | `sn_grc_item` |
 | `sn_grc_issue` | `item` | `sn_grc_item` |
 | `sn_grc_m2m_issue_item` | `sn_grc_item` | `sn_grc_item` |
 

@@ -58,7 +58,16 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 ## Columns added to existing tables
 
-_None found._
+| Table | Column | Label | Type | References | Note |
+|---|---|---|---|---|---|
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_ex_sp_pro_feedback_record_id` | Feedback record | string |  | Sys_id of the record that received portal feedback. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_ex_sp_pro_feedback_table` | Feedback table | table_name |  | Table name of the record that received portal feedback. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_ex_sp_pro_portal` | Portal | reference | `sp_portal` | Portal where the feedback was given. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_ex_sp_pro_portal_page` | Portal page | reference | `sp_page` | Portal page where the feedback was given. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_ex_sp_pro_portal_page_params` | Portal page params | simple_name_values |  | Technical page parameters of the feedback. |
+| [`asmt_metric_result`](../tables/asmt_metric_result.md) | `sn_ex_sp_pro_feedback_comment` | Feedback comment | string |  | Comment given with portal feedback. |
+| [`asmt_metric_result`](../tables/asmt_metric_result.md) | `sn_ex_sp_pro_scaled_value` | Scaled value | decimal |  | Scaled value for portal feedback only. Otherwise use scaled_value. |
+| [`asmt_metric_result`](../tables/asmt_metric_result.md) | `sn_ex_sp_pro_topic` | Topic | reference | `topic` | Topic the portal feedback is about. |
 
 ## Choices added
 

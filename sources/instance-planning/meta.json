@@ -1,0 +1,48 @@
+{
+ "build": {
+  "glide.war": "glide-brazil-08-25-2026__patch2m-11-05-2026_11-18-2026_1514.zip"
+ },
+ "choices": 6941,
+ "dictionary_entries": 82889,
+ "exported_at": "2026-12-16T21:50:28+00:00",
+ "labels": 83183,
+ "languages": [
+  "en",
+  "de"
+ ],
+ "note": "Instance URL and user intentionally not recorded.",
+ "prefixes": [
+  "cmn_rota",
+  "cmn_schedule",
+  "roster_",
+  "on_call_",
+  "sn_on_call_",
+  "incident_alert",
+  "major_",
+  "sn_major_",
+  "sn_comm_",
+  "comm_",
+  "sn_uni_task",
+  "apm_",
+  "sn_apm_",
+  "trm_",
+  "proc_",
+  "change_",
+  "asmt_",
+  "ast_",
+  "contract_",
+  "cmdb_health_",
+  "sn_itam_",
+  "business_",
+  "interaction",
+  "sn_disco_certmgmt",
+  "sn_disco_firewall",
+  "cmdb_ci_certificate",
+  "cmdb_ci_firewall",
+  "sn_cm_",
+  "sn_devops_"
+ ],
+ "relationship_types": 53,
+ "subclasses": true,
+ "tables": 1439
+}

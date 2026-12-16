@@ -284,7 +284,7 @@
      "label": "Unique Certificate",
      "extends": "cmdb_ci",
      "package": "CMDB CI Class Models",
-     "curated": false
+     "curated": true
     },
     {
      "name": "cmdb_ci_chassis",
@@ -844,14 +844,14 @@
      "label": "Firewall Manager",
      "extends": "cmdb_ci",
      "package": "CMDB CI Class Models",
-     "curated": false
+     "curated": true
     },
     {
      "name": "cmdb_ci_firewall_sec_policy",
      "label": "Firewall Security Policy",
      "extends": "cmdb_ci",
      "package": "CMDB CI Class Models",
-     "curated": false
+     "curated": true
     },
     {
      "name": "cmdb_ci_ftp_server",
@@ -1509,7 +1509,7 @@
      "label": "SDLC Component",
      "extends": "cmdb_ci",
      "package": "CMDB CI Class Models",
-     "curated": false
+     "curated": true
     },
     {
      "name": "cmdb_ci_sdwan_edge",
@@ -2339,7 +2339,7 @@
      "max_length": 32,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -2351,7 +2351,7 @@
      "max_length": 80,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -2363,7 +2363,7 @@
      "max_length": 32,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -2375,7 +2375,7 @@
      "max_length": 80,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -2387,7 +2387,7 @@
      "max_length": 32,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -2399,7 +2399,7 @@
      "max_length": 40,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -2411,7 +2411,7 @@
      "max_length": 32,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -2423,7 +2423,7 @@
      "max_length": 40,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -2435,7 +2435,7 @@
      "max_length": 40,
      "active": false,
      "package": "Asset Management Common",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": false
     },
     {
@@ -4547,7 +4547,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4559,7 +4559,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4571,7 +4571,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4583,7 +4583,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4595,7 +4595,7 @@
      "max_length": 20,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4607,7 +4607,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4619,7 +4619,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4631,7 +4631,7 @@
      "max_length": 32,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4643,7 +4643,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4655,7 +4655,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4667,7 +4667,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4679,7 +4679,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4691,7 +4691,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4703,7 +4703,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4715,7 +4715,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4727,7 +4727,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4739,7 +4739,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4751,7 +4751,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4763,7 +4763,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4775,7 +4775,7 @@
      "max_length": 32,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4787,7 +4787,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4799,7 +4799,7 @@
      "max_length": 20,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4811,7 +4811,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4823,7 +4823,7 @@
      "max_length": 1024,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4835,7 +4835,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4847,7 +4847,7 @@
      "max_length": 2,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4859,7 +4859,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4871,7 +4871,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4883,7 +4883,7 @@
      "max_length": 50,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4895,7 +4895,7 @@
      "max_length": 50,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4907,7 +4907,7 @@
      "max_length": 50,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4919,7 +4919,7 @@
      "max_length": 50,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4931,7 +4931,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4943,7 +4943,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4955,7 +4955,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4967,7 +4967,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -4979,7 +4979,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8279,7 +8279,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8291,7 +8291,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8303,7 +8303,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8315,7 +8315,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8327,7 +8327,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8339,7 +8339,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8351,7 +8351,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8363,7 +8363,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8375,7 +8375,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8387,7 +8387,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8399,7 +8399,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8411,7 +8411,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8423,7 +8423,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8435,7 +8435,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8447,7 +8447,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8459,7 +8459,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8471,7 +8471,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8483,7 +8483,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8495,7 +8495,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8507,7 +8507,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8519,7 +8519,7 @@
      "max_length": 1000,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8531,7 +8531,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8543,7 +8543,7 @@
      "max_length": 1000,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8555,7 +8555,7 @@
      "max_length": 32,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8567,7 +8567,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8579,7 +8579,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8591,7 +8591,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8603,7 +8603,7 @@
      "max_length": 32,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8615,7 +8615,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8627,7 +8627,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8639,7 +8639,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8651,7 +8651,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8663,7 +8663,7 @@
      "max_length": 1000,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8675,7 +8675,7 @@
      "max_length": 1000,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8687,7 +8687,7 @@
      "max_length": 1000,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8699,7 +8699,7 @@
      "max_length": 255,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8711,7 +8711,7 @@
      "max_length": 1000,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8723,7 +8723,7 @@
      "max_length": 1000,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8735,7 +8735,7 @@
      "max_length": 1000,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -8747,7 +8747,7 @@
      "max_length": 100,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -13559,7 +13559,7 @@
      "max_length": 40,
      "active": false,
      "package": "CMDB CI Class Models",
-     "table_curated": false,
+     "table_curated": true,
      "table_is_new": true
     },
     {
@@ -24532,7 +24532,7 @@
      "value": "none",
      "label": "Do not create renewal tasks",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24540,7 +24540,7 @@
      "value": "priority1",
      "label": "Create priority 1 tasks",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24548,7 +24548,7 @@
      "value": "priority3",
      "label": "Create priority 3 tasks",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24556,7 +24556,7 @@
      "value": "cert",
      "label": "CERT",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24564,7 +24564,7 @@
      "value": "cmc",
      "label": "CMC",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24572,7 +24572,7 @@
      "value": "other",
      "label": "Other",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24580,7 +24580,7 @@
      "value": "pkcs10",
      "label": "PKCS10",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24588,7 +24588,7 @@
      "value": "pkcs7",
      "label": "PKCS7",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24596,7 +24596,7 @@
      "value": "scep",
      "label": "SCEP",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24604,7 +24604,7 @@
      "value": "external",
      "label": "External",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24612,7 +24612,7 @@
      "value": "internal",
      "label": "Internal",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24620,7 +24620,7 @@
      "value": "installed",
      "label": "Installed",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24628,7 +24628,7 @@
      "value": "issued",
      "label": "Issued",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24636,7 +24636,7 @@
      "value": "other",
      "label": "Other",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24644,7 +24644,7 @@
      "value": "retired",
      "label": "Retired",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_certificate",
@@ -24652,7 +24652,7 @@
      "value": "revoked",
      "label": "Revoked",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_cloud_direct_connect",
@@ -26180,7 +26180,7 @@
      "value": "application",
      "label": "Application",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_sdlc_component",
@@ -26188,7 +26188,7 @@
      "value": "infrastructure",
      "label": "Infrastructure",
      "inactive": false,
-     "table_curated": false
+     "table_curated": true
     },
     {
      "table": "cmdb_ci_sim_card",
@@ -77425,6 +77425,4649 @@
        "sn_extra_data->em_alert_extra_data",
        "source_rule->sn_em_tbac_alert_clustering_definitions",
        "type->em_event_type"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "export": "instance-planning",
+   "exported_at": "2026-12-16T21:50:28+00:00",
+   "prefixes": [
+    "cmn_rota",
+    "cmn_schedule",
+    "roster_",
+    "on_call_",
+    "sn_on_call_",
+    "incident_alert",
+    "major_",
+    "sn_major_",
+    "sn_comm_",
+    "comm_",
+    "sn_uni_task",
+    "apm_",
+    "sn_apm_",
+    "trm_",
+    "proc_",
+    "change_",
+    "asmt_",
+    "ast_",
+    "contract_",
+    "cmdb_health_",
+    "sn_itam_",
+    "business_",
+    "interaction",
+    "sn_disco_certmgmt",
+    "sn_disco_firewall",
+    "cmdb_ci_certificate",
+    "cmdb_ci_firewall",
+    "sn_cm_",
+    "sn_devops_"
+   ],
+   "packages": {
+    "Advanced Schedules Support": [
+     {
+      "name": "cmn_schedule",
+      "label": "Schedule",
+      "extends": "business_calendar",
+      "own_columns": 5,
+      "references": []
+     },
+     {
+      "name": "cmn_schedule_page",
+      "label": "Schedule Page",
+      "extends": "sys_metadata",
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "cmn_schedule_span",
+      "label": "Schedule Entry",
+      "extends": "business_calendar_span",
+      "own_columns": 21,
+      "references": [
+       "group->sys_user_group",
+       "parent->cmn_schedule_span",
+       "schedule->cmn_schedule",
+       "user->sys_user"
+      ]
+     }
+    ],
+    "Assessment": [
+     {
+      "name": "asmt_assessable_record",
+      "label": "Assessable Record",
+      "extends": null,
+      "own_columns": 15,
+      "references": [
+       "live_feed_group->live_group_profile",
+       "metric_type->asmt_metric_type",
+       "metric_type_group->asmt_metric_type_group"
+      ]
+     },
+     {
+      "name": "asmt_assessment",
+      "label": "Assessment Group",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "metric_type->asmt_metric_type"
+      ]
+     },
+     {
+      "name": "asmt_assessment_instance",
+      "label": "Assessment Instance",
+      "extends": null,
+      "own_columns": 67,
+      "references": [
+       "assessment_group->asmt_assessment",
+       "metric_type->asmt_metric_type",
+       "notification_flow_context_id->sys_flow_context",
+       "original_risk_rating->sn_grc_choice",
+       "partition->sn_spm_ewd_partition",
+       "risk_rating->sn_grc_choice",
+       "signature->asmt_signature",
+       "sn_ex_sp_pro_portal->sp_portal",
+       "sn_ex_sp_pro_portal_page->sp_page",
+       "sn_grc_item->sn_grc_item",
+       "sn_grc_parent->asmt_assessment_instance",
+       "sn_grc_profile->sn_grc_profile",
+       "sn_vdr_risk_asmt_additional_assignees->vm_vdr_contact",
+       "sn_vdr_risk_asmt_assessment->sn_vdr_risk_asmt_assessment",
+       "sn_vdr_risk_asmt_reviewer_signature->sn_grc_esignature",
+       "sn_vdr_risk_asmt_vendor_signature->sn_grc_esignature",
+       "task_id->task",
+       "trigger_condition->asmt_condition",
+       "user->sys_user",
+       "vdr_tiering_assessment->sn_vdr_risk_asmt_vdr_tiering_assessment"
+      ]
+     },
+     {
+      "name": "asmt_assessment_instance_question",
+      "label": "Assessment Instance Question",
+      "extends": null,
+      "own_columns": 27,
+      "references": [
+       "category->asmt_metric_category",
+       "instance->asmt_assessment_instance",
+       "metric->asmt_metric",
+       "metric_definition->asmt_metric_definition",
+       "metric_type_group->asmt_metric_type_group"
+      ]
+     },
+     {
+      "name": "asmt_assessment_stat",
+      "label": "Assessment Stat",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "metric_type->asmt_metric_type",
+       "recent_completed->asmt_assessment_instance",
+       "recent_sent->asmt_assessment_instance",
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "asmt_bubble_chart",
+      "label": "Bubble Chart",
+      "extends": "sys_metadata",
+      "own_columns": 20,
+      "references": [
+       "metric_type->asmt_metric_type",
+       "metric_x_category->asmt_metric_category",
+       "metric_y_category->asmt_metric_category",
+       "metric_z_category->asmt_metric_category"
+      ]
+     },
+     {
+      "name": "asmt_category_result",
+      "label": "Assessment Category Result",
+      "extends": null,
+      "own_columns": 17,
+      "references": [
+       "assessment_group->asmt_assessment",
+       "category->asmt_metric_category",
+       "metric_type->asmt_metric_type",
+       "original_risk_rating->sn_grc_choice",
+       "partition->sn_spm_ewd_partition",
+       "risk_rating->sn_grc_choice"
+      ]
+     },
+     {
+      "name": "asmt_condition",
+      "label": "Trigger Condition",
+      "extends": "sys_metadata",
+      "own_columns": 19,
+      "references": [
+       "assessment->asmt_metric_type",
+       "assessment_record->asmt_assessable_record",
+       "business_rule->sys_script",
+       "sys_overrides->asmt_condition"
+      ]
+     },
+     {
+      "name": "asmt_custom_metric",
+      "label": "Custom Metric",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "macro->sys_ui_macro",
+       "widget->sp_widget"
+      ]
+     },
+     {
+      "name": "asmt_decision_matrix",
+      "label": "Decision Matrix",
+      "extends": "sys_metadata",
+      "own_columns": 18,
+      "references": [
+       "metric_type->asmt_metric_type"
+      ]
+     },
+     {
+      "name": "asmt_m2m_category_assessment",
+      "label": "Category Assessable Records",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "assessment_record->asmt_assessable_record",
+       "category->asmt_metric_category"
+      ]
+     },
+     {
+      "name": "asmt_m2m_category_user",
+      "label": "Assessment Category User",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "metric_category->asmt_metric_category",
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "asmt_m2m_recipientslist_survey",
+      "label": "Survey Recipients Lists",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "metric_type->asmt_metric_type",
+       "recipients_list->sn_publications_recipients_list"
+      ]
+     },
+     {
+      "name": "asmt_m2m_stakeholder",
+      "label": "Assessment Stakeholders",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "assessment_record->asmt_assessable_record",
+       "category_user->asmt_m2m_category_user"
+      ]
+     },
+     {
+      "name": "asmt_m2m_xcategory_matrix",
+      "label": "Assessment X Category Matrix",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": [
+       "decision_matrix->asmt_decision_matrix",
+       "metric_category->asmt_metric_category"
+      ]
+     },
+     {
+      "name": "asmt_m2m_ycategory_matrix",
+      "label": "Assessment Y Category Matrix",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": [
+       "decision_matrix->asmt_decision_matrix",
+       "metric_category->asmt_metric_category"
+      ]
+     },
+     {
+      "name": "asmt_metric",
+      "label": "Assessment Metric",
+      "extends": "sys_metadata",
+      "own_columns": 54,
+      "references": [
+       "category->asmt_metric_category",
+       "context->sys_cs_virtual_agent_context",
+       "correct_answer_choice->asmt_metric_definition",
+       "correct_answer_template->asmt_template_definition",
+       "custom_metric->asmt_custom_metric",
+       "depends_on->asmt_metric",
+       "displayed_when->asmt_metric_definition",
+       "displayed_when_template->asmt_template_definition",
+       "field_validation->sys_cs_field_script_validator",
+       "metric_type->asmt_metric_type",
+       "template->asmt_template"
+      ]
+     },
+     {
+      "name": "asmt_metric_category",
+      "label": "Metric Category",
+      "extends": "sys_metadata",
+      "own_columns": 15,
+      "references": [
+       "metric_type->asmt_metric_type"
+      ]
+     },
+     {
+      "name": "asmt_metric_definition",
+      "label": "Assessment Metric Definition",
+      "extends": "sys_metadata",
+      "own_columns": 9,
+      "references": [
+       "metric->asmt_metric"
+      ]
+     },
+     {
+      "name": "asmt_metric_result",
+      "label": "Metric Result",
+      "extends": null,
+      "own_columns": 33,
+      "references": [
+       "assessment_group->asmt_assessment",
+       "instance->asmt_assessment_instance",
+       "instance_question->asmt_assessment_instance_question",
+       "metric->asmt_metric",
+       "metric_definition->asmt_metric_definition",
+       "sn_ex_sp_pro_topic->topic",
+       "template_definition->asmt_template_definition",
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "asmt_metric_type",
+      "label": "Assessment Metric Type",
+      "extends": "sys_metadata",
+      "own_columns": 53,
+      "references": [
+       "business_rule->sys_script",
+       "delete_business_rule->sys_script",
+       "disable_ui_action->sys_ui_action",
+       "enable_ui_action->sys_ui_action",
+       "grc_classification->sn_grc_choice",
+       "job->sys_trigger",
+       "overdue_notify_user->sys_user",
+       "risk_area_definition->sn_vdr_risk_asmt_risk_area_definition",
+       "sample_metric->asmt_metric",
+       "signature->asmt_signature",
+       "survey_owners->sys_user",
+       "user_field_business_rule->sys_script"
+      ]
+     },
+     {
+      "name": "asmt_metric_type_group",
+      "label": "Assessment Metric Type Group",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "metric_type->asmt_metric_type"
+      ]
+     },
+     {
+      "name": "asmt_nps_definition",
+      "label": "Assessment NPS Definition",
+      "extends": "asmt_template_definition",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "asmt_nps_result",
+      "label": "Assessment Net Promoter Score",
+      "extends": null,
+      "own_columns": 17,
+      "references": [
+       "metric_type->asmt_metric_type",
+       "nps_metric->asmt_metric"
+      ]
+     },
+     {
+      "name": "asmt_nps_template",
+      "label": "Assessment NPS Template",
+      "extends": "asmt_template",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "asmt_signature",
+      "label": "Signature",
+      "extends": "sys_metadata",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "asmt_template",
+      "label": "Assessment Metric Template",
+      "extends": "sys_metadata",
+      "own_columns": 5,
+      "references": []
+     },
+     {
+      "name": "asmt_template_definition",
+      "label": "Assessment Template Definition",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "template->asmt_template"
+      ]
+     }
+    ],
+    "Asset Management": [
+     {
+      "name": "ast_execution_queue",
+      "label": "Ast Execution Queue",
+      "extends": null,
+      "own_columns": 20,
+      "references": [
+       "downstream->ast_execution_queue",
+       "job->sysauto",
+       "upstream->ast_execution_queue"
+      ]
+     },
+     {
+      "name": "sn_itam_ztr_fulfillment_req",
+      "label": "Zero Touch Refresh Fulfillment Request",
+      "extends": "task",
+      "own_columns": 22,
+      "references": []
+     }
+    ],
+    "Asset Management Common": [
+     {
+      "name": "sn_itam_common_asset_attestation",
+      "label": "Asset attestation",
+      "extends": null,
+      "own_columns": 17,
+      "references": [
+       "model_categories->cmdb_model_category",
+       "requested_by->sys_user",
+       "schedule->sn_itam_common_attestation_schedule"
+      ]
+     },
+     {
+      "name": "sn_itam_common_asset_onboarding_task",
+      "label": "Asset Onboarding Task",
+      "extends": "asset_task",
+      "own_columns": 10,
+      "references": [
+       "manufacturer->core_company",
+       "model_category->cmdb_model_category"
+      ]
+     },
+     {
+      "name": "sn_itam_common_asset_order",
+      "label": "Asset order",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "asset->alm_asset",
+       "assigned_to->sys_user",
+       "assignment_group->sys_user_group",
+       "current_task->task",
+       "flow_context->sys_flow_context",
+       "location->cmn_location",
+       "model->cmdb_model",
+       "model_classes->sys_db_object",
+       "opened_by->sys_user",
+       "parent->sn_itam_common_asset_order",
+       "requested_for->sys_user",
+       "stockroom->alm_stockroom"
+      ]
+     },
+     {
+      "name": "sn_itam_common_asset_orderline",
+      "label": "Asset order line",
+      "extends": null,
+      "own_columns": 29,
+      "references": [
+       "asset->alm_asset",
+       "assigned_to->sys_user",
+       "assignment_group->sys_user_group",
+       "current_task->task",
+       "flow_context->sys_flow_context",
+       "location->cmn_location",
+       "model->cmdb_model",
+       "opened_by->sys_user",
+       "parent->sn_itam_common_asset_order",
+       "stockroom->alm_stockroom"
+      ]
+     },
+     {
+      "name": "sn_itam_common_asset_rmdt_task",
+      "label": "Asset remediation task",
+      "extends": "asset_task",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "sn_itam_common_attestation_asset_m2m",
+      "label": "Attestations for asset",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "asset->alm_asset",
+       "attestation->sn_itam_common_asset_attestation",
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "sn_itam_common_attestation_schedule",
+      "label": "Asset attestation schedule",
+      "extends": null,
+      "own_columns": 21,
+      "references": [
+       "model_categories->cmdb_model_category",
+       "requested_by->sys_user"
+      ]
+     },
+     {
+      "name": "sn_itam_common_disposal_order",
+      "label": "Disposal Order",
+      "extends": null,
+      "own_columns": 22,
+      "references": [
+       "assigned_to->sys_user",
+       "carrier->sn_itam_common_shipping_carrier",
+       "location->cmn_location",
+       "shipped_to->cmn_location",
+       "stockroom->alm_stockroom",
+       "vendor->core_company"
+      ]
+     },
+     {
+      "name": "sn_itam_common_loaner_asset_order",
+      "label": "Loaner Asset Order",
+      "extends": "task",
+      "own_columns": 18,
+      "references": [
+       "asset->alm_asset",
+       "asset_stockroom->alm_stockroom",
+       "flow_context->sys_flow_context",
+       "model->cmdb_model",
+       "requested_for->sys_user"
+      ]
+     },
+     {
+      "name": "sn_itam_common_m2m_shipment_asset",
+      "label": "Shipment line",
+      "extends": null,
+      "own_columns": 7,
+      "references": []
+     },
+     {
+      "name": "sn_itam_common_recall_m2m_order_asset",
+      "label": "Recalled Asset",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "asset->alm_asset",
+       "flow_context->sys_flow_context",
+       "recall_order->sn_itam_common_recall_order",
+       "replacement_asset->alm_asset"
+      ]
+     },
+     {
+      "name": "sn_itam_common_recall_order",
+      "label": "Recall Order",
+      "extends": null,
+      "own_columns": 24,
+      "references": [
+       "assigned_to->sys_user",
+       "assignment_group->sys_user_group",
+       "location->cmn_location",
+       "model->cmdb_model",
+       "model_classes->sys_db_object",
+       "models->cmdb_model",
+       "recall_source->core_company"
+      ]
+     },
+     {
+      "name": "sn_itam_common_reclaim_line",
+      "label": "Asset Reclamation Line",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "asset->alm_asset",
+       "asset_reclaim_request->asset_reclamation_request",
+       "flow_context->sys_flow_context"
+      ]
+     },
+     {
+      "name": "sn_itam_common_refresh_line",
+      "label": "Asset Refresh Line",
+      "extends": null,
+      "own_columns": 17,
+      "references": [
+       "asset->alm_asset",
+       "flow_context->sys_flow_context",
+       "location->cmn_location",
+       "replacement_asset->alm_asset",
+       "replacement_model->cmdb_model",
+       "request_item->sc_req_item"
+      ]
+     },
+     {
+      "name": "sn_itam_common_resource_cat",
+      "label": "License Resource Category",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "schedule_item->sys_trigger"
+      ]
+     },
+     {
+      "name": "sn_itam_common_rma_order",
+      "label": "RMA Order",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "flow_context->sys_flow_context"
+      ]
+     },
+     {
+      "name": "sn_itam_common_rma_order_line",
+      "label": "RMA Order Line",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "asset->alm_asset",
+       "flow_context->sys_flow_context",
+       "model->cmdb_model",
+       "replacement_asset->alm_asset",
+       "replacement_asset_stockroom->alm_stockroom",
+       "replacement_model->cmdb_model",
+       "rma_order->sn_itam_common_rma_order",
+       "shipping_carrier->sn_itam_common_shipping_carrier",
+       "stockroom->alm_stockroom",
+       "vendor->core_company",
+       "vendor_shipping_carrier->sn_itam_common_shipping_carrier"
+      ]
+     },
+     {
+      "name": "sn_itam_common_shipment",
+      "label": "Shipment",
+      "extends": null,
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "sn_itam_eccn",
+      "label": "Export Control Classification Number (ECCN)",
+      "extends": null,
+      "own_columns": 10,
+      "references": []
+     }
+    ],
+    "Asset Management Workspace - Recommendations": [
+     {
+      "name": "sn_itam_recomm_action_card",
+      "label": "Important Action Card",
+      "extends": null,
+      "own_columns": 9,
+      "references": []
+     },
+     {
+      "name": "sn_itam_recomm_dashboard",
+      "label": "Important Actions Dashboard",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "job->sysauto",
+       "workspace->sn_itam_recomm_workspace"
+      ]
+     },
+     {
+      "name": "sn_itam_recomm_dashboard_result",
+      "label": "Important Actions Dashboard Result",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "dashboard->sn_itam_recomm_dashboard",
+       "schedule_item->sys_trigger"
+      ]
+     },
+     {
+      "name": "sn_itam_recomm_setup",
+      "label": "Important Actions Setup",
+      "extends": null,
+      "own_columns": 17,
+      "references": [
+       "action_card->sn_itam_recomm_action_card",
+       "dashboards->sn_itam_recomm_dashboard",
+       "roles->sys_user_role",
+       "sys_overrides->sn_itam_recomm_setup"
+      ]
+     },
+     {
+      "name": "sn_itam_recomm_setup_result",
+      "label": "Important Actions Setup Result",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "action_setup->sn_itam_recomm_setup"
+      ]
+     },
+     {
+      "name": "sn_itam_recomm_workspace",
+      "label": "Important Actions Workspace",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "job->sysauto"
+      ]
+     }
+    ],
+    "Business Calendars": [
+     {
+      "name": "business_calendar",
+      "label": "Business Calendar",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": [
+       "parent->business_calendar"
+      ]
+     },
+     {
+      "name": "business_calendar_filter_option",
+      "label": "Business Calendar Filter Option",
+      "extends": "sys_metadata",
+      "own_columns": 2,
+      "references": [
+       "calendar->business_calendar"
+      ]
+     },
+     {
+      "name": "business_calendar_group",
+      "label": "Business Calendar Group",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": []
+     },
+     {
+      "name": "business_calendar_span",
+      "label": "Business Calendar Entry",
+      "extends": null,
+      "own_columns": 21,
+      "references": [
+       "calendar->business_calendar",
+       "span_name->business_calendar_span_name"
+      ]
+     },
+     {
+      "name": "business_calendar_span_name",
+      "label": "Business Calendar Entry Name",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": [
+       "calendar->business_calendar"
+      ]
+     }
+    ],
+    "CMDB CI Class Models": [
+     {
+      "name": "cmdb_ci_certificate",
+      "label": "Unique Certificate",
+      "extends": "cmdb_ci",
+      "own_columns": 37,
+      "references": [
+       "issuer->cmdb_ci_certificate",
+       "root_issuer->cmdb_ci_certificate",
+       "subject_alternative_name->certificate_domain"
+      ]
+     },
+     {
+      "name": "cmdb_ci_firewall_cluster",
+      "label": "Firewall Cluster",
+      "extends": "cmdb_ci_cluster",
+      "own_columns": 2,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_cluster_fortinet",
+      "label": "Fortinet Firewall Cluster",
+      "extends": "cmdb_ci_firewall_cluster",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_cluster_juniper",
+      "label": "Juniper Firewall Cluster",
+      "extends": "cmdb_ci_firewall_cluster",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_device",
+      "label": "Firewall Device",
+      "extends": "cmdb_ci_ip_firewall",
+      "own_columns": 13,
+      "references": [
+       "firewall_manager->cmdb_ci_firewall_manager"
+      ]
+     },
+     {
+      "name": "cmdb_ci_firewall_device_cisco",
+      "label": "Cisco Firewall Device",
+      "extends": "cmdb_ci_firewall_device",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_device_fortinet",
+      "label": "Fortinet Firewall Device",
+      "extends": "cmdb_ci_firewall_device",
+      "own_columns": 2,
+      "references": [
+       "fortimanager->cmdb_ci_fortimanager_network_manager"
+      ]
+     },
+     {
+      "name": "cmdb_ci_firewall_device_group",
+      "label": "Firewall Device Group",
+      "extends": "cmdb_ci",
+      "own_columns": 3,
+      "references": [
+       "firewall_manager->cmdb_ci_firewall_manager"
+      ]
+     },
+     {
+      "name": "cmdb_ci_firewall_device_group_fortinet",
+      "label": "Fortinet Firewall ADOM",
+      "extends": "cmdb_ci_firewall_device_group",
+      "own_columns": 5,
+      "references": [
+       "fortimanager->cmdb_ci_fortimanager_network_manager"
+      ]
+     },
+     {
+      "name": "cmdb_ci_firewall_device_group_panorama",
+      "label": "Panorama Firewall Device Group",
+      "extends": "cmdb_ci_firewall_device_group",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_device_juniper",
+      "label": "Juniper Firewall Device",
+      "extends": "cmdb_ci_firewall_device",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_device_palo_alto",
+      "label": "Palo Alto Firewall Device",
+      "extends": "cmdb_ci_firewall_device",
+      "own_columns": 23,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_manager",
+      "label": "Firewall Manager",
+      "extends": "cmdb_ci",
+      "own_columns": 19,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_manager_panorama",
+      "label": "Panorama Firewall Manager",
+      "extends": "cmdb_ci_firewall_manager",
+      "own_columns": 19,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_policy_group",
+      "label": "Firewall Policy Group",
+      "extends": "cmdb_ci_networking_policy_group",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "cmdb_ci_firewall_sec_policy",
+      "label": "Firewall Security Policy",
+      "extends": "cmdb_ci",
+      "own_columns": 21,
+      "references": [
+       "firewall_manager->cmdb_ci_firewall_manager",
+       "last_audited_by->sys_user"
+      ]
+     },
+     {
+      "name": "cmdb_ci_firewall_sec_policy_panorama",
+      "label": "Panorama Firewall Security Policy",
+      "extends": "cmdb_ci_firewall_sec_policy",
+      "own_columns": 9,
+      "references": []
+     }
+    ],
+    "CRM Base Entities": [
+     {
+      "name": "contract_rel_contact",
+      "label": "Contract Contact",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "contact->customer_contact",
+       "contract->ast_contract"
+      ]
+     }
+    ],
+    "Certificate Inventory and Management": [
+     {
+      "name": "sn_disco_certmgmt_ca",
+      "label": "Certificate Authority",
+      "extends": "sys_metadata",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sn_disco_certmgmt_ca_api_url",
+      "label": "Certificate Authority API URL",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": [
+       "certificate_authority->sn_disco_certmgmt_ca"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_cert_url",
+      "label": "Certificate URL",
+      "extends": "sys_metadata",
+      "own_columns": 3,
+      "references": [
+       "certificate->cmdb_ci_certificate"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_cert_url_sched_m2m",
+      "label": "Scheduled Certificate URL",
+      "extends": "sys_metadata",
+      "own_columns": 5,
+      "references": [
+       "cert_url->sn_disco_certmgmt_cert_url",
+       "schedule->discovery_schedule"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_certificate_ca_credentials",
+      "label": "Certificate Management Credentials",
+      "extends": "discovery_credentials",
+      "own_columns": 18,
+      "references": [
+       "keystore->sys_certificate"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_certificate_extension",
+      "label": "Certificate Extension",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "certificate->cmdb_ci_certificate",
+       "certificate_authority->sn_disco_certmgmt_ca",
+       "credential_alias->sys_alias"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_certificate_history",
+      "label": "Discovered Certificate",
+      "extends": null,
+      "own_columns": 15,
+      "references": [
+       "cmdb_ci->cmdb_ci",
+       "server_certificate->cmdb_ci_certificate",
+       "status->discovery_status"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_certificate_metadata",
+      "label": "Certificate metadata",
+      "extends": null,
+      "own_columns": 16,
+      "references": [
+       "certificate->cmdb_ci_certificate",
+       "renew_certificate_task->sn_disco_certmgmt_renew_task"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_certificate_task",
+      "label": "Certificate task",
+      "extends": "task",
+      "own_columns": 19,
+      "references": [
+       "application->cmdb_ci_appl",
+       "approver->sys_user",
+       "installer_group->cmdb_ci_group",
+       "maintenance_group->cmdb_ci_group",
+       "requested_for->sys_user",
+       "root_issuer->cmdb_ci_certificate"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_cmdb_installed_certificate",
+      "label": "Installed Certificate",
+      "extends": "cmdb",
+      "own_columns": 6,
+      "references": [
+       "certificate->cmdb_ci_certificate",
+       "server->cmdb_ci_server"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_dns_challenge",
+      "label": "DNS Challenge",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "dns_task->sn_disco_certmgmt_dns_task"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_dns_task",
+      "label": "DNS Task",
+      "extends": "task",
+      "own_columns": 3,
+      "references": [
+       "certificate_task->sn_disco_certmgmt_task"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_microsoft_teams_channel",
+      "label": "Certificate Microsoft Teams channel",
+      "extends": null,
+      "own_columns": 10,
+      "references": []
+     },
+     {
+      "name": "sn_disco_certmgmt_microsoft_teams_notifications",
+      "label": "[Deprecated] Certificate Microsoft Teams notification",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "team->sys_user_group"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_new_task",
+      "label": "New certificate task",
+      "extends": "sn_disco_certmgmt_task",
+      "own_columns": 2,
+      "references": [
+       "dns_task->sn_disco_certmgmt_dns_task"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_notification_policy",
+      "label": "Certificate notification policy",
+      "extends": null,
+      "own_columns": 18,
+      "references": [
+       "email_event->sysevent_register",
+       "email_recipient_groups->sys_user_group",
+       "email_recipients->sys_user",
+       "ms_teams_channel->sn_disco_certmgmt_microsoft_teams_channel"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_renew_task",
+      "label": "Renew certificate task",
+      "extends": "sn_disco_certmgmt_task",
+      "own_columns": 3,
+      "references": [
+       "dns_task->sn_disco_certmgmt_dns_task",
+       "renewed_certificate->cmdb_ci_certificate"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_revoke_task",
+      "label": "Revoke certificate task",
+      "extends": "sn_disco_certmgmt_task",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "sn_disco_certmgmt_routing_policy",
+      "label": "Certificate Routing Policy",
+      "extends": null,
+      "own_columns": 42,
+      "references": [
+       "approval_group->sys_user_group",
+       "assignment_group->sys_user_group",
+       "ca_api_url->sn_disco_certmgmt_ca_api_url",
+       "certificate_authority->sn_disco_certmgmt_ca",
+       "credential_alias->sys_alias",
+       "dns_challenge_action->sys_hub_action_type_definition",
+       "dns_task_assignment_group->sys_user_group",
+       "mid_server->ecc_agent"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_task",
+      "label": "Certificate task",
+      "extends": "task",
+      "own_columns": 34,
+      "references": [
+       "application->cmdb_ci_appl",
+       "application_server->cmdb_ci_app_server",
+       "application_services->cmdb_ci_service_auto",
+       "approval_group->sys_user_group",
+       "certificate->cmdb_ci_certificate",
+       "certificate_owner->sys_user",
+       "certificate_owner_group->sys_user_group",
+       "credential_alias->sys_alias",
+       "routing_policy->sn_disco_certmgmt_routing_policy"
+      ]
+     },
+     {
+      "name": "sn_disco_certmgmt_uid_to_task_map",
+      "label": "Certificate Request UID to Task Map",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "certificate_task->sn_disco_certmgmt_task"
+      ]
+     }
+    ],
+    "Change Management - Collision Detector": [
+     {
+      "name": "cmn_schedule_blackout",
+      "label": "Blackout Schedule",
+      "extends": "cmn_schedule_condition",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "cmn_schedule_condition",
+      "label": "Condition Schedule",
+      "extends": "cmn_schedule",
+      "own_columns": 5,
+      "references": [
+       "assigned_to->sys_user",
+       "assignment_group->sys_user_group"
+      ]
+     },
+     {
+      "name": "cmn_schedule_information",
+      "label": "Information Schedule",
+      "extends": "cmn_schedule_condition",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "cmn_schedule_maintenance",
+      "label": "Maintenance Schedule",
+      "extends": "cmn_schedule_condition",
+      "own_columns": 1,
+      "references": []
+     }
+    ],
+    "Change Management - Lockdown": [
+     {
+      "name": "cmn_schedule_lockdown",
+      "label": "Change Lockdown",
+      "extends": "cmn_schedule_condition",
+      "own_columns": 4,
+      "references": []
+     },
+     {
+      "name": "cmn_schedule_lockdown_change",
+      "label": "Schedule Lockdown Change",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "change_request->change_request",
+       "cmn_schedule_lockdown->cmn_schedule_lockdown"
+      ]
+     }
+    ],
+    "Change Management - Risk Assessment": [
+     {
+      "name": "change_risk_asmt",
+      "label": "Change Risk Assessment",
+      "extends": "asmt_metric_type",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "change_risk_asmt_threshold",
+      "label": "Change Risk Assessment Threshold",
+      "extends": "sys_metadata",
+      "own_columns": 3,
+      "references": [
+       "assessment->change_risk_asmt"
+      ]
+     }
+    ],
+    "Change Request": [
+     {
+      "name": "change_phase",
+      "label": "Change Phase",
+      "extends": "task",
+      "own_columns": 7,
+      "references": [
+       "change->change_request"
+      ]
+     },
+     {
+      "name": "change_request",
+      "label": "Change Request",
+      "extends": "task",
+      "own_columns": 44,
+      "references": [
+       "cab_delegate->sys_user",
+       "change_manager->sys_user",
+       "chg_model->chg_model",
+       "chg_model_template->chg_template",
+       "copied_from->change_request",
+       "on_hold_task->change_task",
+       "requested_by->sys_user",
+       "risk_and_compliance_category->dynamic_category",
+       "std_change_producer_version->std_change_producer_version"
+      ]
+     },
+     {
+      "name": "change_request_imac",
+      "label": "IMAC",
+      "extends": "change_request",
+      "own_columns": 7,
+      "references": [
+       "move_department->cmn_department",
+       "move_from->cmn_location",
+       "move_from_dc->cmdb_ci",
+       "move_to->cmn_location",
+       "move_to_dc->cmdb_ci",
+       "move_user->sys_user"
+      ]
+     },
+     {
+      "name": "change_risk_condition_details",
+      "label": "Change Risk Condition Details",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "change_risk_details->change_risk_details",
+       "risk_condition->risk_conditions"
+      ]
+     },
+     {
+      "name": "change_risk_details",
+      "label": "Change Risk Details",
+      "extends": null,
+      "own_columns": 20,
+      "references": [
+       "asmt_assessment_instance->asmt_assessment_instance",
+       "change_request->change_request",
+       "change_risk_asmt->change_risk_asmt",
+       "risk_condition->risk_conditions"
+      ]
+     },
+     {
+      "name": "change_task",
+      "label": "Change Task",
+      "extends": "task",
+      "own_columns": 8,
+      "references": [
+       "change_request->change_request"
+      ]
+     }
+    ],
+    "Configuration Management (CMDB)": [
+     {
+      "name": "cmdb_ci_firewall_network",
+      "label": "Firewall Hardware",
+      "extends": "cmdb_ci_netgear",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "cmdb_health_config",
+      "label": "CMDB Health Configuration",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": [
+       "metric->cmdb_health_metric",
+       "sys_overrides->cmdb_health_config"
+      ]
+     },
+     {
+      "name": "cmdb_health_metric",
+      "label": "CMDB Health Metric",
+      "extends": "sys_metadata",
+      "own_columns": 8,
+      "references": [
+       "parent->cmdb_health_metric"
+      ]
+     },
+     {
+      "name": "cmdb_health_metric_pref",
+      "label": "CMDB Health Metric Preference",
+      "extends": "sys_metadata",
+      "own_columns": 9,
+      "references": [
+       "metric->cmdb_health_metric",
+       "sys_overrides->cmdb_health_metric_pref",
+       "task_assignee_group->sys_user_group"
+      ]
+     },
+     {
+      "name": "cmdb_health_metric_status",
+      "label": "CMDB Health Metric Status",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "metric->cmdb_health_metric"
+      ]
+     },
+     {
+      "name": "cmdb_health_orphan_rule",
+      "label": "CMDB Health Orphan Rule",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "sys_overrides->cmdb_health_orphan_rule"
+      ]
+     },
+     {
+      "name": "cmdb_health_processor_status",
+      "label": "CMDB Health Processor Status",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "metric->cmdb_health_metric"
+      ]
+     },
+     {
+      "name": "cmdb_health_result",
+      "label": "CMDB Health Result",
+      "extends": null,
+      "own_columns": 21,
+      "references": [
+       "additional_tasks->task",
+       "ci->cmdb_ci",
+       "metric->cmdb_health_metric",
+       "metric_status->cmdb_health_metric_status",
+       "task->task"
+      ]
+     },
+     {
+      "name": "cmdb_health_result_count",
+      "label": "CMDB Health Result Count",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "metric->cmdb_health_metric"
+      ]
+     },
+     {
+      "name": "cmdb_health_result_group_map",
+      "label": "CMDB Health Result Group Mapping",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "group->cmdb_group",
+       "result->cmdb_health_result"
+      ]
+     },
+     {
+      "name": "cmdb_health_result_rel_all",
+      "label": "CMDB Relationship All Rules Health Results",
+      "extends": null,
+      "own_columns": 16,
+      "references": [
+       "cmdb_rel_type->cmdb_rel_type",
+       "metric->cmdb_health_metric"
+      ]
+     },
+     {
+      "name": "cmdb_health_result_service_map",
+      "label": "CMDB Health Result Service Mapping",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "health_result->cmdb_health_result",
+       "service->cmdb_ci_service"
+      ]
+     },
+     {
+      "name": "cmdb_health_scorecard",
+      "label": "CMDB Health Scorecard",
+      "extends": null,
+      "own_columns": 15,
+      "references": [
+       "metric->cmdb_health_metric"
+      ]
+     },
+     {
+      "name": "cmdb_health_scorecard_group",
+      "label": "CMDB Group Health Scorecard",
+      "extends": "cmdb_health_scorecard",
+      "own_columns": 1,
+      "references": [
+       "cmdb_group->cmdb_group"
+      ]
+     },
+     {
+      "name": "cmdb_health_scorecard_group_threshold",
+      "label": "CMDB Health Group Scorecard Threshold",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "cmdb_group->cmdb_group",
+       "metric->cmdb_health_metric",
+       "sys_overrides->cmdb_health_scorecard_group_threshold"
+      ]
+     },
+     {
+      "name": "cmdb_health_scorecard_service",
+      "label": "CMDB Service Health Scorecard",
+      "extends": "cmdb_health_scorecard",
+      "own_columns": 1,
+      "references": [
+       "service->cmdb_ci_service"
+      ]
+     },
+     {
+      "name": "cmdb_health_scorecard_threshold",
+      "label": "CMDB Health Scorecard Threshold",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "metric->cmdb_health_metric",
+       "sys_overrides->cmdb_health_scorecard_threshold"
+      ]
+     },
+     {
+      "name": "cmdb_health_source_precedence",
+      "label": "CMDB Health Source Precedence",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "metric->cmdb_health_metric"
+      ]
+     },
+     {
+      "name": "cmdb_health_staleness_rule",
+      "label": "CMDB Health Staleness Rule",
+      "extends": "sys_metadata",
+      "own_columns": 5,
+      "references": [
+       "sys_overrides->cmdb_health_staleness_rule"
+      ]
+     }
+    ],
+    "Contract Management": [
+     {
+      "name": "ast_contract",
+      "label": "Contract",
+      "extends": null,
+      "own_columns": 96,
+      "references": [
+       "account->customer_account",
+       "application_model->cmdb_application_product_model",
+       "approver->sys_user",
+       "business_owner->sys_user",
+       "cmn_flow_context->sys_flow_context",
+       "consumer->csm_consumer",
+       "contract_administrator->sys_user",
+       "contract_model->cmdb_model",
+       "contract_notification_participants->sys_user",
+       "cost_center->cmn_cost_center",
+       "customer->core_company",
+       "expiration->clm_condition_checker",
+       "life_cycle_stage->life_cycle_stage",
+       "life_cycle_stage_status->life_cycle_stage_status",
+       "location->cmn_location",
+       "parent_contract->ast_contract",
+       "renewal_contact->sys_user",
+       "vendor->core_company"
+      ]
+     },
+     {
+      "name": "ast_contract_instance",
+      "label": "Lease Instance",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "ast_contract->ast_contract",
+       "ci_item->cmdb_ci"
+      ]
+     },
+     {
+      "name": "ast_lease",
+      "label": "Lease",
+      "extends": "ast_contract",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "ast_license_adobe",
+      "label": "Adobe Software License",
+      "extends": "ast_license_base",
+      "own_columns": 2,
+      "references": []
+     },
+     {
+      "name": "ast_license_base",
+      "label": "Software License",
+      "extends": null,
+      "own_columns": 33,
+      "references": [
+       "compliance_level->cmn_condition_checker",
+       "department->cmn_department",
+       "location->cmn_location",
+       "parent->ast_software_license",
+       "upgraded_from->ast_license_base",
+       "vendor->core_company"
+      ]
+     },
+     {
+      "name": "ast_license_generic",
+      "label": "Generic Software License",
+      "extends": "ast_license_base",
+      "own_columns": 1,
+      "references": [
+       "manufacturer->core_company"
+      ]
+     },
+     {
+      "name": "ast_license_msft",
+      "label": "Microsoft Software License",
+      "extends": "ast_license_base",
+      "own_columns": 5,
+      "references": []
+     },
+     {
+      "name": "ast_license_package_instance",
+      "label": "Software License Instance",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "ast_license->ast_license_base",
+       "ci_item->cmdb_ci_spkg"
+      ]
+     },
+     {
+      "name": "ast_license_software_instance",
+      "label": "Software License Instance",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "ast_license->ast_license_base",
+       "ci_item->cmdb_ci_computer"
+      ]
+     },
+     {
+      "name": "ast_license_symantec",
+      "label": "Symantec Software License",
+      "extends": "ast_license_base",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "ast_service",
+      "label": "Service Contract",
+      "extends": "ast_contract",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "ast_software_license",
+      "label": "Software License",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "manufacturer->core_company"
+      ]
+     },
+     {
+      "name": "ast_usage",
+      "label": "Software Usage",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "used_spkg->cmdb_ci_spkg",
+       "using_computer->cmdb_ci_computer"
+      ]
+     },
+     {
+      "name": "ast_warranty",
+      "label": "Warranty",
+      "extends": "ast_contract",
+      "own_columns": 0,
+      "references": []
+     }
+    ],
+    "Contracts Core": [
+     {
+      "name": "sn_cm_core_amendment_history",
+      "label": "Amendment history",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "amendment_request->sn_cm_core_contract_request",
+       "contract->ast_contract"
+      ]
+     },
+     {
+      "name": "sn_cm_core_clause",
+      "label": "Clause",
+      "extends": "sys_metadata",
+      "own_columns": 9,
+      "references": [
+       "contract_type->sn_cm_core_contract_type"
+      ]
+     },
+     {
+      "name": "sn_cm_core_clause_variation",
+      "label": "Clause Variation",
+      "extends": "sys_metadata",
+      "own_columns": 20,
+      "references": [
+       "applies_to->user_criteria",
+       "clause->sn_cm_core_clause",
+       "parent_clause_variation->sn_cm_core_clause_variation",
+       "source_content->sn_cm_core_clause_variation"
+      ]
+     },
+     {
+      "name": "sn_cm_core_clause_variation_field",
+      "label": "Clause Variation Field",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "clause_variation->sn_cm_core_clause_variation"
+      ]
+     },
+     {
+      "name": "sn_cm_core_contract_configuration",
+      "label": "Contract Configuration",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": [
+       "template->sn_doc_word_template"
+      ]
+     },
+     {
+      "name": "sn_cm_core_contract_execution",
+      "label": "Contract Execution",
+      "extends": null,
+      "own_columns": 19,
+      "references": [
+       "contract->ast_contract",
+       "contract_configuration->sn_cm_core_contract_configuration",
+       "contract_type->sn_cm_core_contract_type",
+       "contracts->ast_contract",
+       "request->task",
+       "template_rule->sn_cm_core_contract_template_rule"
+      ]
+     },
+     {
+      "name": "sn_cm_core_contract_repository_mapping",
+      "label": "Contract Repository Mapping",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": [
+       "contract_configuration->sn_cm_core_contract_configuration",
+       "record_producer->sc_cat_item_producer",
+       "template_mapping->sn_doc_pdf_template_mapping",
+       "variable->item_option_new"
+      ]
+     },
+     {
+      "name": "sn_cm_core_contract_request",
+      "label": "Contract Request",
+      "extends": "task",
+      "own_columns": 36,
+      "references": [
+       "contract_configuration->sn_cm_core_contract_configuration",
+       "contract_type->sn_cm_core_contract_type",
+       "parent_contract->ast_contract",
+       "parent_contract_request->sn_cm_core_contract_request",
+       "previous_contract->ast_contract",
+       "requested_for->sys_user",
+       "scope_application->sys_scope",
+       "signer_rule->sn_cm_core_signer_rule",
+       "template->sn_doc_word_template",
+       "template_rule->sn_cm_core_contract_template_rule"
+      ]
+     },
+     {
+      "name": "sn_cm_core_contract_request_m2m_contract_repository",
+      "label": "Contract Request Repository",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "contract_repository->ast_contract",
+       "contract_request->sn_cm_core_contract_request",
+       "contract_type->sn_cm_core_contract_type"
+      ]
+     },
+     {
+      "name": "sn_cm_core_contract_template_rule",
+      "label": "Contract Template Rule",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": [
+       "category->sn_doc_template_category",
+       "template->sn_doc_word_template"
+      ]
+     },
+     {
+      "name": "sn_cm_core_contract_type",
+      "label": "Contract Type",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": []
+     },
+     {
+      "name": "sn_cm_core_contract_type_m2m_contract_model",
+      "label": "Contract Type - Contract Model Mapping",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "contract_model->cmdb_contract_product_model",
+       "contract_type->sn_cm_core_contract_type"
+      ]
+     },
+     {
+      "name": "sn_cm_core_document",
+      "label": "Contract Document",
+      "extends": "ds_document",
+      "own_columns": 9,
+      "references": [
+       "contract_type->sn_cm_core_contract_type"
+      ]
+     },
+     {
+      "name": "sn_cm_core_document_reference",
+      "label": "Contract Document References",
+      "extends": "ds_document_references",
+      "own_columns": 1,
+      "references": [
+       "contract_request->sn_cm_core_contract_request"
+      ]
+     },
+     {
+      "name": "sn_cm_core_document_revision",
+      "label": "Contract Document Revision",
+      "extends": "ds_document_version",
+      "own_columns": 13,
+      "references": []
+     },
+     {
+      "name": "sn_cm_core_external_storage_comparisons",
+      "label": "External Storage Comparisons",
+      "extends": null,
+      "own_columns": 15,
+      "references": [
+       "additional_watchlist->sys_user",
+       "generated_compared_doc->sys_attachment",
+       "source_attachment_id->sys_attachment",
+       "source_document_revision->sn_cm_core_document_revision",
+       "target_attachment_id->sys_attachment",
+       "target_document_revision->sn_cm_core_document_revision",
+       "triggered_by->sys_user"
+      ]
+     },
+     {
+      "name": "sn_cm_core_external_storage_permission",
+      "label": "External Storage Permission",
+      "extends": null,
+      "own_columns": 18,
+      "references": [
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "sn_cm_core_imported_clause",
+      "label": "Imported Clause",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": [
+       "clause->sn_cm_core_clause",
+       "word_template->sn_doc_word_template"
+      ]
+     },
+     {
+      "name": "sn_cm_core_integration_core",
+      "label": "Contract Integration",
+      "extends": null,
+      "own_columns": 15,
+      "references": []
+     },
+     {
+      "name": "sn_cm_core_integration_esignature",
+      "label": "Electronic Signature",
+      "extends": "sn_cm_core_integration_core",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "sn_cm_core_integration_external_storage",
+      "label": "External Storage",
+      "extends": "sn_cm_core_integration_core",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "sn_cm_core_m2m_clause_word_template",
+      "label": "Clause mapping",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": [
+       "clause->sn_cm_core_clause",
+       "word_template->sn_doc_word_template"
+      ]
+     },
+     {
+      "name": "sn_cm_core_m2m_contract_type_template",
+      "label": "Contract Type Association",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": [
+       "contract_type->sn_cm_core_contract_type",
+       "template->sn_doc_word_template"
+      ]
+     },
+     {
+      "name": "sn_cm_core_parent_child_mapping",
+      "label": "Parent Child Mapping",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "child_contract_type->sn_cm_core_contract_type",
+       "parent_contract_type->sn_cm_core_contract_type"
+      ]
+     },
+     {
+      "name": "sn_cm_core_review_task",
+      "label": "Review Task",
+      "extends": "task",
+      "own_columns": 7,
+      "references": [
+       "contract_type->sn_cm_core_contract_type",
+       "document_revision->sn_cm_core_document_revision"
+      ]
+     },
+     {
+      "name": "sn_cm_core_signer_m2m_participant_mapping",
+      "label": "Signers Mapping",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "participant->sn_doc_participant",
+       "signer->sys_user",
+       "signer_rule->sn_cm_core_signer_rule"
+      ]
+     },
+     {
+      "name": "sn_cm_core_signer_rule",
+      "label": "Internal Signatory Rule",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "template->sn_doc_word_template"
+      ]
+     },
+     {
+      "name": "sn_cm_core_signer_task",
+      "label": "Signatory",
+      "extends": "sn_doc_task",
+      "own_columns": 9,
+      "references": [
+       "internal_signer->sys_user",
+       "signer->sn_cm_core_signer"
+      ]
+     },
+     {
+      "name": "sn_cm_core_supporting_file",
+      "label": "Supporting File",
+      "extends": "sn_cm_core_document_revision",
+      "own_columns": 0,
+      "references": []
+     }
+    ],
+    "DevOps Data Model": [
+     {
+      "name": "sn_devops_api_schema_definition",
+      "label": "API Schema Definition",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_app",
+      "label": "App",
+      "extends": null,
+      "own_columns": 15,
+      "references": [
+       "business_app->cmdb_ci_business_app",
+       "managed_by_group->sys_user_group",
+       "owner->sys_user",
+       "sdlc_component->cmdb_ci_sdlc_component"
+      ]
+     },
+     {
+      "name": "sn_devops_artifact",
+      "label": "Artifact",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "artifact_repository->sn_devops_artifact_repository"
+      ]
+     },
+     {
+      "name": "sn_devops_artifact_repository",
+      "label": "Artifact Repository",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "project->sn_devops_project",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_artifact_staging",
+      "label": "Artifact staged request",
+      "extends": null,
+      "own_columns": 28,
+      "references": [
+       "art_tool->sn_devops_tool",
+       "artifact->sn_devops_artifact",
+       "artifact_version->sn_devops_artifact_version",
+       "orch_tool->sn_devops_tool",
+       "package_ref->sn_devops_package",
+       "project->sn_devops_project",
+       "task_execution->sn_devops_task_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_artifact_version",
+      "label": "Artifact Version",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "artifact->sn_devops_artifact",
+       "pipeline_execution->sn_devops_pipeline_execution",
+       "task_execution->sn_devops_task_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_base_planning_item",
+      "label": "Base Planning Item",
+      "extends": null,
+      "own_columns": 19,
+      "references": [
+       "previous_native_id->sn_devops_base_planning_item",
+       "project->sn_devops_project",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_branch",
+      "label": "Branch",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "repository->sn_devops_repository"
+      ]
+     },
+     {
+      "name": "sn_devops_build_test_result",
+      "label": "Build Test Result",
+      "extends": null,
+      "own_columns": 16,
+      "references": [
+       "build_test_summary->sn_devops_build_test_summary"
+      ]
+     },
+     {
+      "name": "sn_devops_build_test_summary",
+      "label": "Build Test Summary",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "task_execution->sn_devops_task_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_callback",
+      "label": "Callback",
+      "extends": null,
+      "own_columns": 16,
+      "references": [
+       "step_execution->sn_devops_step_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_change_reference",
+      "label": "Change Reference",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "app->sn_devops_app",
+       "change_request->change_request",
+       "package_ref->sn_devops_package",
+       "pipeline_executions->sn_devops_pipeline_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_commit",
+      "label": "Commit",
+      "extends": null,
+      "own_columns": 25,
+      "references": [
+       "commit_reverted->sn_devops_commit",
+       "repository->sn_devops_repository",
+       "user->sn_devops_committer",
+       "work_item->sn_devops_work_item"
+      ]
+     },
+     {
+      "name": "sn_devops_commit_details",
+      "label": "Commit Details",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "commit->sn_devops_commit"
+      ]
+     },
+     {
+      "name": "sn_devops_committer",
+      "label": "Committer",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "participant->sn_devops_participant"
+      ]
+     },
+     {
+      "name": "sn_devops_contributor_score_chg_factor",
+      "label": "Contributor Score Change Factor",
+      "extends": null,
+      "own_columns": 10,
+      "references": []
+     },
+     {
+      "name": "sn_devops_environment",
+      "label": "Environment",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "configuration_item->cmdb_ci"
+      ]
+     },
+     {
+      "name": "sn_devops_evd_repo_version_relationship",
+      "label": "Evidence Repository Version Relationship",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "repository_version->sn_devops_evidence_repository_version"
+      ]
+     },
+     {
+      "name": "sn_devops_event",
+      "label": "Event",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "processor->sn_devops_event_processor",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_event_processor",
+      "label": "Event Processor",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_event_processor_timestamp",
+      "label": "Event Processor Timestamp",
+      "extends": null,
+      "own_columns": 9,
+      "references": []
+     },
+     {
+      "name": "sn_devops_evidence_payload",
+      "label": "Evidence Payload",
+      "extends": null,
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "sn_devops_evidence_repository",
+      "label": "Evidence Repository",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "app->sn_devops_app",
+       "project->sn_devops_project",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_evidence_repository_version",
+      "label": "Evidence Repository Version",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "evidence_repository->sn_devops_evidence_repository"
+      ]
+     },
+     {
+      "name": "sn_devops_import_filter",
+      "label": "Import Filter",
+      "extends": null,
+      "own_columns": 7,
+      "references": []
+     },
+     {
+      "name": "sn_devops_import_request",
+      "label": "Import Request",
+      "extends": null,
+      "own_columns": 34,
+      "references": [
+       "action->sn_devops_tool_action",
+       "capability->sn_devops_tool_type_capability",
+       "exclude_filters->sn_devops_import_filter",
+       "include_filters->sn_devops_import_filter",
+       "processor->sys_script_include",
+       "reference_tool_type->sn_devops_tool_integration",
+       "requested_by->sys_user"
+      ]
+     },
+     {
+      "name": "sn_devops_import_request_page",
+      "label": "Import Request Page",
+      "extends": null,
+      "own_columns": 26,
+      "references": [
+       "import_request->sn_devops_import_request"
+      ]
+     },
+     {
+      "name": "sn_devops_inbound_event",
+      "label": "Inbound Event",
+      "extends": null,
+      "own_columns": 28,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "project->sn_devops_project",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_integration_capability",
+      "label": "Integration Capability",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": [
+       "action->sn_devops_tool_action",
+       "capability_mapping->sn_devops_tool_capability_mapping",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_log",
+      "label": "Log",
+      "extends": "syslog",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_log0000",
+      "label": "Log",
+      "extends": "syslog0000",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_log0001",
+      "label": "Log",
+      "extends": "syslog0001",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_log0002",
+      "label": "Log",
+      "extends": "syslog0002",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_log0003",
+      "label": "Log",
+      "extends": "syslog0003",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_log0004",
+      "label": "Log",
+      "extends": "syslog0004",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_log0005",
+      "label": "Log",
+      "extends": "syslog0005",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_log0006",
+      "label": "Log",
+      "extends": "syslog0006",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_log0007",
+      "label": "Log",
+      "extends": "syslog0007",
+      "own_columns": 6,
+      "references": [
+       "app->sn_devops_app",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_app_artifact",
+      "label": "App to Artifact",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "app->sn_devops_app",
+       "artifact->sn_devops_artifact"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_app_artifact_repository",
+      "label": "App to Artifact Repository",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "app->sn_devops_app",
+       "artifact_repository->sn_devops_artifact_repository"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_app_plan",
+      "label": "App to Plan",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "app->sn_devops_app",
+       "plan->sn_devops_plan"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_artifact_execution",
+      "label": "Deployed Artifact to TaskExecution",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "artifact->sn_devops_artifact",
+       "task_execution->sn_devops_task_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_artifact_version_commit",
+      "label": "Artifact Version to Commit",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "artifact_version->sn_devops_artifact_version",
+       "commit->sn_devops_commit"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_artifact_version_package",
+      "label": "Artifact Version to Package",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "artifact_version->sn_devops_artifact_version",
+       "package_ref->sn_devops_package"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_branch_commit",
+      "label": "Branch To Commit",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "branch->sn_devops_branch",
+       "commit->sn_devops_commit"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_capability_transformer",
+      "label": "Integration Capability Transformer",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": [
+       "integration_capability->sn_devops_integration_capability",
+       "record_transformer->sys_record_transformer"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_commit_execution",
+      "label": "Run Commit",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "commit->sn_devops_commit",
+       "task_execution->sn_devops_task_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_commit_pull_request",
+      "label": "Commit to Pull Request",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "commit->sn_devops_commit",
+       "pull_request->sn_devops_pull_request"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_commit_work_item",
+      "label": "Commit To Work Item",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "commit->sn_devops_commit",
+       "workitem->sn_devops_work_item"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_inbound_event_import_request",
+      "label": "Import Request to Inbound Event Mapping",
+      "extends": "sn_devops_import_request",
+      "own_columns": 1,
+      "references": [
+       "inbound_event->sn_devops_inbound_event"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_plan_version_software_model",
+      "label": "Plan Version to Software Model",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "cmdb_software_product_model->cmdb_sw_component_model",
+       "sn_devops_plan_version->sn_devops_plan_version"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_tool_integration_configuration_template",
+      "label": "Tool Integration Configuration Template",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "configuration_template->sys_alias_templates",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_m2m_work_item_plan_version",
+      "label": "Work Item To Release Version",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "plan_version->sn_devops_plan_version",
+       "work_item->sn_devops_work_item"
+      ]
+     },
+     {
+      "name": "sn_devops_orchestration_integration_relation",
+      "label": "DevOps Orchestration Integration Relation",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_orchestration_task",
+      "label": "Orchestration Task",
+      "extends": null,
+      "own_columns": 18,
+      "references": [
+       "project->sn_devops_project",
+       "step->sn_devops_step",
+       "task_definition->sn_devops_orchestration_task_definition",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_orchestration_task_definition",
+      "label": "Orchestration Task Definition",
+      "extends": null,
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "sn_devops_package",
+      "label": "Package",
+      "extends": "cmdb_ci",
+      "own_columns": 6,
+      "references": [
+       "task_execution->sn_devops_task_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_participant",
+      "label": "Participant",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "sn_devops_performance_test_summary",
+      "label": "Performance test summary",
+      "extends": "sn_devops_test_summary",
+      "own_columns": 7,
+      "references": []
+     },
+     {
+      "name": "sn_devops_pipeline",
+      "label": "Pipeline",
+      "extends": null,
+      "own_columns": 17,
+      "references": [
+       "app->sn_devops_app",
+       "project->sn_devops_project",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_pipeline_execution",
+      "label": "Pipeline Execution",
+      "extends": null,
+      "own_columns": 25,
+      "references": [
+       "branch->sn_devops_branch",
+       "package_ref->sn_devops_package",
+       "pipeline->sn_devops_pipeline",
+       "pull_request->sn_devops_pull_request"
+      ]
+     },
+     {
+      "name": "sn_devops_pipeline_execution_context",
+      "label": "Pipeline execution context",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "pipeline->sn_devops_pipeline"
+      ]
+     },
+     {
+      "name": "sn_devops_plan",
+      "label": "Plan",
+      "extends": "sn_devops_base_planning_item",
+      "own_columns": 6,
+      "references": [
+       "team->sys_user_group"
+      ]
+     },
+     {
+      "name": "sn_devops_plan_version",
+      "label": "Release Version",
+      "extends": "sn_devops_base_planning_item",
+      "own_columns": 3,
+      "references": [
+       "plan->sn_devops_plan"
+      ]
+     },
+     {
+      "name": "sn_devops_processed_inbound_event",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_project",
+      "label": "Project",
+      "extends": null,
+      "own_columns": 18,
+      "references": [
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_pull_request",
+      "label": "Pull Request",
+      "extends": null,
+      "own_columns": 28,
+      "references": [
+       "approvers->sn_devops_participant",
+       "assignees->sn_devops_participant",
+       "closed_by->sn_devops_participant",
+       "destination_branch->sn_devops_branch",
+       "merged_by->sn_devops_participant",
+       "origin_branch->sn_devops_branch",
+       "raised_by->sn_devops_participant",
+       "repository->sn_devops_repository",
+       "reviewers->sn_devops_participant"
+      ]
+     },
+     {
+      "name": "sn_devops_repository",
+      "label": "Repository",
+      "extends": null,
+      "own_columns": 25,
+      "references": [
+       "app->sn_devops_app",
+       "project->sn_devops_project",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_software_quality_category",
+      "label": "Software Quality Category",
+      "extends": null,
+      "own_columns": 9,
+      "references": []
+     },
+     {
+      "name": "sn_devops_software_quality_category_detail",
+      "label": "Software Quality Category Detail",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "software_quality_scan_detail->sn_devops_software_quality_scan_detail",
+       "sub_category->sn_devops_software_quality_sub_category"
+      ]
+     },
+     {
+      "name": "sn_devops_software_quality_scan_detail",
+      "label": "Software Quality Scan Detail",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "category->sn_devops_software_quality_category",
+       "software_quality_summary->sn_devops_software_quality_scan_summary"
+      ]
+     },
+     {
+      "name": "sn_devops_software_quality_scan_summary",
+      "label": "Software Quality Scan Summary",
+      "extends": null,
+      "own_columns": 16,
+      "references": [
+       "initiated_by->sn_devops_participant",
+       "project->sn_devops_project",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_software_quality_scan_summary_relations",
+      "label": "Software Quality Scan Summary Relations",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "software_quality_scan_summary->sn_devops_software_quality_scan_summary"
+      ]
+     },
+     {
+      "name": "sn_devops_software_quality_sub_category",
+      "label": "Software Quality Sub Category",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "category->sn_devops_software_quality_category"
+      ]
+     },
+     {
+      "name": "sn_devops_st_commits_source",
+      "label": "Commits source",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "artifact_version->sn_devops_artifact_version",
+       "branch->sn_devops_branch",
+       "change_request->change_request",
+       "commit->sn_devops_commit",
+       "pipeline_execution->sn_devops_pipeline_execution",
+       "repository->sn_devops_repository"
+      ]
+     },
+     {
+      "name": "sn_devops_st_permission_check",
+      "label": "Tool permission check",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "connection_alias->sys_alias",
+       "release_connection_alias->sys_alias",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_step",
+      "label": "Step",
+      "extends": null,
+      "own_columns": 24,
+      "references": [
+       "business_service->cmdb_ci_service",
+       "change_approval_group->sys_user_group",
+       "change_model->chg_model",
+       "configuration_item->cmdb_ci",
+       "pipeline->sn_devops_pipeline",
+       "standard_change_template->std_change_record_producer",
+       "template->sys_template"
+      ]
+     },
+     {
+      "name": "sn_devops_step_execution",
+      "label": "Step Execution",
+      "extends": null,
+      "own_columns": 21,
+      "references": [
+       "change_request->change_request",
+       "orchestration_task->sn_devops_orchestration_task",
+       "pipeline_execution->sn_devops_pipeline_execution",
+       "step->sn_devops_step",
+       "task_execution->sn_devops_task_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_tag",
+      "label": "Tag",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "commit->sn_devops_commit",
+       "repository->sn_devops_repository"
+      ]
+     },
+     {
+      "name": "sn_devops_task_execution",
+      "label": "Task Execution",
+      "extends": null,
+      "own_columns": 28,
+      "references": [
+       "downstream_executions->sn_devops_task_execution",
+       "environment->sn_devops_environment",
+       "orchestration_task->sn_devops_orchestration_task",
+       "parent_execution->sn_devops_task_execution",
+       "previous_attempt_execution->sn_devops_task_execution",
+       "upstream_executions->sn_devops_task_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_test_execution",
+      "label": "Test Execution",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "project->sn_devops_project",
+       "task_execution->sn_devops_task_execution",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_test_result",
+      "label": "Test Result",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "test_execution->sn_devops_test_execution",
+       "type->sn_devops_test_type"
+      ]
+     },
+     {
+      "name": "sn_devops_test_summary",
+      "label": "Test Summary",
+      "extends": null,
+      "own_columns": 20,
+      "references": [
+       "project->sn_devops_project",
+       "test_type->sn_devops_test_type",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_test_summary_relations",
+      "label": "Test Summary Relations",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "test_summary->sn_devops_test_summary"
+      ]
+     },
+     {
+      "name": "sn_devops_test_type",
+      "label": "Test Type",
+      "extends": null,
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "sn_devops_test_type_mapping",
+      "label": "Test Type Mapping",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "test_type->sn_devops_test_type",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_tool",
+      "label": "DevOps Tool",
+      "extends": null,
+      "own_columns": 35,
+      "references": [
+       "connection_alias->sys_alias",
+       "connection_credential_template->sys_alias_templates",
+       "feed_connection_alias->sys_alias",
+       "managed_by_group->sys_user_group",
+       "release_connection_alias->sys_alias",
+       "secure_token->token_verification",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_tool_action",
+      "label": "Tool Action",
+      "extends": "sys_metadata",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sn_devops_tool_capability_mapping",
+      "label": "Tool Integration Capability Mapping",
+      "extends": "sys_metadata",
+      "own_columns": 5,
+      "references": [
+       "tool_integration->sn_devops_tool_integration",
+       "tool_type_capability->sn_devops_tool_type_capability"
+      ]
+     },
+     {
+      "name": "sn_devops_tool_configuration",
+      "label": "Tool Configuration",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "configuration->sn_devops_tool_integration_configuration",
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_tool_connection_status",
+      "label": "Tool Connection Status",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_tool_connectivity_history",
+      "label": "Tool Connectivity History",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "tool->sn_devops_tool"
+      ]
+     },
+     {
+      "name": "sn_devops_tool_integration",
+      "label": "DevOps Tool Integration",
+      "extends": "sys_metadata",
+      "own_columns": 12,
+      "references": [
+       "api_manager->sys_script_include"
+      ]
+     },
+     {
+      "name": "sn_devops_tool_integration_configuration",
+      "label": "Tool Integration Configuration",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": [
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_tool_permission",
+      "label": "Tool permission",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": [
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_tool_type_capability",
+      "label": "Tool Integration Capability",
+      "extends": "sys_metadata",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sn_devops_waiting_reason_tracking",
+      "label": "Waiting Reason Tracking",
+      "extends": null,
+      "own_columns": 11,
+      "references": []
+     },
+     {
+      "name": "sn_devops_work_item",
+      "label": "Work Item",
+      "extends": "sn_devops_base_planning_item",
+      "own_columns": 14,
+      "references": [
+       "assignee->sys_user",
+       "assignees->sn_devops_participant",
+       "owner->sys_user",
+       "parent->sn_devops_work_item",
+       "plan->sn_devops_plan"
+      ]
+     }
+    ],
+    "DevOps Insights": [
+     {
+      "name": "sn_devops_insights_application_product_detail",
+      "label": "Application Product Detail",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "app->sn_devops_app",
+       "products->cmdb_application_product_model"
+      ]
+     },
+     {
+      "name": "sn_devops_insights_auto_approval_rejection_action",
+      "label": "Auto Approval Rejection Action",
+      "extends": null,
+      "own_columns": 7,
+      "references": []
+     },
+     {
+      "name": "sn_devops_insights_change_request_repo_detail",
+      "label": "Change Request Repo Detail",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "business_apps->cmdb_ci_business_app",
+       "change_request->change_request",
+       "pipeline_execution->sn_devops_pipeline_execution",
+       "products->cmdb_application_product_model",
+       "repositories->sn_devops_repository",
+       "step_execution->sn_devops_step_execution"
+      ]
+     },
+     {
+      "name": "sn_devops_insights_st_summary",
+      "label": "Insights Summary",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "application->sn_devops_app",
+       "repositories->sn_devops_repository"
+      ]
+     },
+     {
+      "name": "sn_devops_insights_work_item_state_detail",
+      "label": "Work Item State Detail",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "apps->sn_devops_app",
+       "configuration_items->cmdb_ci",
+       "repositories->sn_devops_repository",
+       "services->cmdb_ci_service",
+       "work_item->sn_devops_work_item"
+      ]
+     }
+    ],
+    "DevOps Workspace": [
+     {
+      "name": "sn_devops_activity_help",
+      "label": "Activity Help",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": [
+       "activity_definition->sys_pd_activity_definition",
+       "capability->sn_devops_tool_type_capability",
+       "help_guidance->help_guidance",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_capability_activity_mapping",
+      "label": "Tool Capability Activity Mapping",
+      "extends": "sys_metadata",
+      "own_columns": 5,
+      "references": [
+       "activity_definition->sys_pd_activity_definition",
+       "capability->sn_devops_tool_type_capability"
+      ]
+     },
+     {
+      "name": "sn_devops_recommended_action",
+      "label": "Recommended Action",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": []
+     },
+     {
+      "name": "sn_devops_ws_app_activity",
+      "label": "App Activity",
+      "extends": null,
+      "own_columns": 4,
+      "references": [
+       "application->sn_devops_app"
+      ]
+     },
+     {
+      "name": "sn_devops_ws_onboarding_task",
+      "label": "Onboarding task",
+      "extends": "task",
+      "own_columns": 4,
+      "references": [
+       "onboarding_task_type->sn_devops_ws_onboarding_task_type"
+      ]
+     },
+     {
+      "name": "sn_devops_ws_onboarding_task_type",
+      "label": "Onboarding task type",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": [
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_ws_st_pipelines_with_change_control",
+      "label": "Pipelines with Change control",
+      "extends": null,
+      "own_columns": 5,
+      "references": [
+       "application->sn_devops_app",
+       "name->sn_devops_pipeline",
+       "project->sn_devops_project",
+       "tool->sn_devops_tool"
+      ]
+     }
+    ],
+    "Enterprise Architecture": [
+     {
+      "name": "apm_app_indicator_score",
+      "label": "Indicator Score",
+      "extends": null,
+      "own_columns": 17,
+      "references": [
+       "apm_application_profile_indicator->apm_application_profile_indicator",
+       "cmdb_ci_business_app->cmdb_ci",
+       "fiscal_period->fiscal_period"
+      ]
+     },
+     {
+      "name": "apm_app_score",
+      "label": "CI Score",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "cmdb_ci_business_app->cmdb_ci",
+       "fiscal_period->fiscal_period"
+      ]
+     },
+     {
+      "name": "apm_application_category",
+      "label": "Application Category",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "apm_application_category_group->apm_application_category_group"
+      ]
+     },
+     {
+      "name": "apm_application_category_group",
+      "label": "Application Category Group",
+      "extends": null,
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "apm_application_family",
+      "label": "Application Family",
+      "extends": null,
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "apm_application_profile",
+      "label": "Profile",
+      "extends": null,
+      "own_columns": 10,
+      "references": []
+     },
+     {
+      "name": "apm_application_profile_indicator",
+      "label": "Profile Indicator",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "apm_application_profile->apm_application_profile",
+       "apm_metric->apm_metric"
+      ]
+     },
+     {
+      "name": "apm_bubble_chart",
+      "label": "Application Bubble Chart",
+      "extends": "sys_metadata",
+      "own_columns": 18,
+      "references": [
+       "x_indicator->apm_metric",
+       "y_indicator->apm_metric",
+       "z_indicator->apm_metric"
+      ]
+     },
+     {
+      "name": "apm_capability_map_instance",
+      "label": "Capability Map Instance",
+      "extends": "sp_instance",
+      "own_columns": 8,
+      "references": [
+       "cmdb_rel_type->cmdb_rel_type"
+      ]
+     },
+     {
+      "name": "apm_idea_action",
+      "label": "Demand Action",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": []
+     },
+     {
+      "name": "apm_metric",
+      "label": "Indicator",
+      "extends": "treemap_metric",
+      "own_columns": 12,
+      "references": [
+       "asmt_metric_category->asmt_metric_category",
+       "asmt_metric_type->asmt_metric_type"
+      ]
+     },
+     {
+      "name": "apm_metric_dependency",
+      "label": "Indicator Dependency",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "child->apm_metric",
+       "parent->apm_metric"
+      ]
+     },
+     {
+      "name": "sn_apm_architectural_artifact",
+      "label": "Architectural Artifact",
+      "extends": "ds_document",
+      "own_columns": 2,
+      "references": [
+       "approved_version->sn_apm_architectural_version",
+       "architectural_category->sn_apm_architectural_category"
+      ]
+     },
+     {
+      "name": "sn_apm_architectural_category",
+      "label": "Architectural Category",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "parent_category->sn_apm_architectural_category"
+      ]
+     },
+     {
+      "name": "sn_apm_architectural_version",
+      "label": "Architectural Artifact Version",
+      "extends": "ds_document_version",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sn_apm_blacklisted_relationship",
+      "label": "Blacklisted Relationship",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "cmdb_relationship_type->cmdb_rel_type"
+      ]
+     },
+     {
+      "name": "sn_apm_business_service_hardware",
+      "label": "Map Application Service To Hardware",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "cmdb_ci_hardware->cmdb_ci_hardware",
+       "cmdb_ci_service->cmdb_ci_service"
+      ]
+     },
+     {
+      "name": "sn_apm_data_domain",
+      "label": "Data Domain",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "parent->sn_apm_data_domain"
+      ]
+     },
+     {
+      "name": "sn_apm_hardware_model_suggestion",
+      "label": "Hardware Model Suggestion",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "cmdb_ci_hardware->cmdb_ci_hardware",
+       "cmdb_sam_sw_discovery_model->cmdb_sam_sw_discovery_model",
+       "cmdb_sam_sw_install->cmdb_sam_sw_install",
+       "cmdb_software_product_model->cmdb_software_product_model",
+       "run_log_id->sn_apm_suggestion_engine_run_log"
+      ]
+     },
+     {
+      "name": "sn_apm_related_entities",
+      "label": "Related Entities",
+      "extends": "ds_document_references",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "sn_apm_service_software_model_suggestion",
+      "label": "Retrieved Software Models",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "cmdb_ci_service->cmdb_ci_service",
+       "cmdb_software_product_model->cmdb_software_product_model",
+       "run_log_id->sn_apm_suggestion_engine_run_log"
+      ]
+     },
+     {
+      "name": "sn_apm_suggestion_engine_run_log",
+      "label": "Technology Models Retrieval Logs",
+      "extends": null,
+      "own_columns": 16,
+      "references": [
+       "cmdb_ci_service->cmdb_ci_service",
+       "run_by->sys_user"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_app_service_hardware_model",
+      "label": "Application Service Hardware Models",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "cmdb_ci_service->cmdb_ci_service",
+       "cmdb_hardware_product_model->cmdb_hardware_product_model"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_business_application_risk",
+      "label": "Business Application Risk",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "cmdb_ci_business_app->cmdb_ci_business_app"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_business_service_risk",
+      "label": "Application Service Risk",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "business_service->cmdb_ci_service"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_hardware_model_risk",
+      "label": "Hardware Model Risk",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "cmdb_hardware_product_model->cmdb_hardware_product_model"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_hm_risk_param_score",
+      "label": "Hardware Risk Parameter Score",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "hardware_model->cmdb_hardware_product_model",
+       "risk_parameter->sn_apm_tpm_risk_parameter"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_risk_param_score",
+      "label": "Software Risk Parameter Score",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "risk_parameter->sn_apm_tpm_risk_parameter",
+       "software_model->cmdb_software_product_model"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_risk_parameter",
+      "label": "Risk Parameter",
+      "extends": null,
+      "own_columns": 11,
+      "references": []
+     },
+     {
+      "name": "sn_apm_tpm_service_software_model",
+      "label": "Application Service Software Model",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "business_service->cmdb_ci_service",
+       "software_model->cmdb_software_product_model"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_software_model_risk",
+      "label": "Software Model Risk",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "software_model->cmdb_software_product_model"
+      ]
+     }
+    ],
+    "Enterprise Architecture Core": [
+     {
+      "name": "business_app_request",
+      "label": "Business Application Request",
+      "extends": "task",
+      "own_columns": 4,
+      "references": [
+       "application_category->apm_application_category",
+       "ml_predicted_category->apm_application_category"
+      ]
+     }
+    ],
+    "Financials Core": [
+     {
+      "name": "business_case",
+      "label": "Business Case",
+      "extends": null,
+      "own_columns": 16,
+      "references": []
+     }
+    ],
+    "Firewall Audits and Reporting": [
+     {
+      "name": "sn_disco_firewall_audit_req_sec_pol_m2m",
+      "label": "Firewall Audit Request Security Policy M2M",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "firewall_audit_request->sn_disco_firewall_audit_request",
+       "firewall_sec_policy->cmdb_ci_firewall_sec_policy"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_audit_request",
+      "label": "Firewall Audit Request",
+      "extends": "task",
+      "own_columns": 4,
+      "references": [
+       "approver->sys_user"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_audit_response_task",
+      "label": "Firewall Audit Response Task",
+      "extends": "task",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_audit_task_sec_pol_m2m",
+      "label": "Firewall Audit Task Security Policy M2M",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "firewall_audit_task->sn_disco_firewall_audit_response_task",
+       "firewall_sec_policy->cmdb_ci_firewall_sec_policy"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_fortinet_address_object",
+      "label": "Fortinet Firewall Address Object",
+      "extends": "sn_disco_firewall_fortinet_object",
+      "own_columns": 7,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_fortinet_addrgrp_object",
+      "label": "Fortinet Firewall Address Group Object",
+      "extends": "sn_disco_firewall_fortinet_object",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_fortinet_isdb_object",
+      "label": "Fortinet Firewall ISDB Object",
+      "extends": "sn_disco_firewall_fortinet_object",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_fortinet_object",
+      "label": "Fortinet Firewall Object",
+      "extends": "sn_disco_firewall_object",
+      "own_columns": 2,
+      "references": [
+       "fortimanager->cmdb_ci_fortimanager_network_manager",
+       "parent_adom->cmdb_ci_firewall_device_group_fortinet"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_fortinet_service_object",
+      "label": "Fortinet Firewall Service Object",
+      "extends": "sn_disco_firewall_fortinet_object",
+      "own_columns": 6,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_fortinet_servicegrp_object",
+      "label": "Fortinet Firewall Service Group Object",
+      "extends": "sn_disco_firewall_fortinet_object",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_fortinet_vip_object",
+      "label": "Fortinet Firewall VIP Object",
+      "extends": "sn_disco_firewall_fortinet_object",
+      "own_columns": 7,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_fortinet_vipgrp_object",
+      "label": "Fortinet Firewall VIP Group Object",
+      "extends": "sn_disco_firewall_fortinet_object",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_object",
+      "label": "Firewall Object",
+      "extends": null,
+      "own_columns": 10,
+      "references": []
+     },
+     {
+      "name": "sn_disco_firewall_panorama_address_object",
+      "label": "Panorama Firewall Address Object",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "device_group->cmdb_ci_firewall_device_group_panorama",
+       "firewall_manager->cmdb_ci_firewall_manager_panorama"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_panorama_service_object",
+      "label": "Panorama Firewall Service Object",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "device_group->cmdb_ci_firewall_device_group_panorama",
+       "firewall_manager->cmdb_ci_firewall_manager_panorama"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_panorama_zones",
+      "label": "Panorama Firewall Zone",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "firewall_manager->cmdb_ci_firewall_manager_panorama"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_policy_object_m2m",
+      "label": "Firewall Policy Object M2M",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "firewall_object->sn_disco_firewall_object",
+       "firewall_policy->cmdb_ci_firewall_sec_policy"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_rule_config",
+      "label": "Firewall Rule Config",
+      "extends": "task",
+      "own_columns": 14,
+      "references": [
+       "rule_task->sn_disco_firewall_rule_task"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_rule_sec_policy_m2m",
+      "label": "Firewall Rule Task Security Policy M2M",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "firewall_rule_task->sn_disco_firewall_rule_task",
+       "firewall_sec_policy->cmdb_ci_firewall_sec_policy"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_rule_task",
+      "label": "Firewall Rule Task",
+      "extends": "task",
+      "own_columns": 26,
+      "references": [
+       "application->cmdb_ci_appl",
+       "approval_group->sys_user_group",
+       "approver->sys_user",
+       "previous_firewall_rule_task->sn_disco_firewall_rule_task",
+       "requested_for->sys_user",
+       "service->cmdb_ci_service"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_rule_task_fortinet",
+      "label": "Firewall Rule Task - Fortinet",
+      "extends": "sn_disco_firewall_rule_task",
+      "own_columns": 5,
+      "references": [
+       "adom->cmdb_ci_firewall_device_group_fortinet",
+       "policy_package->cmdb_ci_fortinet_firewall_policy_pkg",
+       "service_object->sn_disco_firewall_fortinet_service_object"
+      ]
+     },
+     {
+      "name": "sn_disco_firewall_rule_task_panorama",
+      "label": "Firewall Rule Task - Panorama",
+      "extends": "sn_disco_firewall_rule_task",
+      "own_columns": 3,
+      "references": [
+       "destination_zone->sn_disco_firewall_panorama_zones",
+       "device_group->cmdb_ci_firewall_device_group",
+       "source_zone->sn_disco_firewall_panorama_zones"
+      ]
+     }
+    ],
+    "Fiscal Calendar": [
+     {
+      "name": "business_calendar_group_fiscal",
+      "label": "Fiscal calendar group",
+      "extends": "business_calendar_group",
+      "own_columns": 0,
+      "references": []
+     }
+    ],
+    "Global": [
+     {
+      "name": "sn_devops_processed_inbound_event0000",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "event_domain->sys_user_group",
+       "sys_domain->sys_user_group",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_processed_inbound_event0001",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "event_domain->sys_user_group",
+       "sys_domain->sys_user_group",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_processed_inbound_event0002",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "event_domain->sys_user_group",
+       "sys_domain->sys_user_group",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_processed_inbound_event0003",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "event_domain->sys_user_group",
+       "sys_domain->sys_user_group",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_processed_inbound_event0004",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "event_domain->sys_user_group",
+       "sys_domain->sys_user_group",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_processed_inbound_event0005",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "event_domain->sys_user_group",
+       "sys_domain->sys_user_group",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_processed_inbound_event0006",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "event_domain->sys_user_group",
+       "sys_domain->sys_user_group",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     },
+     {
+      "name": "sn_devops_processed_inbound_event0007",
+      "label": "Processed Inbound Event",
+      "extends": null,
+      "own_columns": 31,
+      "references": [
+       "capability->sn_devops_tool_type_capability",
+       "event_domain->sys_user_group",
+       "sys_domain->sys_user_group",
+       "tool->sn_devops_tool",
+       "tool_integration->sn_devops_tool_integration"
+      ]
+     }
+    ],
+    "Incident Communications Management": [
+     {
+      "name": "incident_alert",
+      "label": "Incident Communication Plan",
+      "extends": "comm_plan",
+      "own_columns": 16,
+      "references": [
+       "resolved_by->sys_user",
+       "source_ci->cmdb_ci",
+       "source_incident->incident"
+      ]
+     },
+     {
+      "name": "incident_alert_task",
+      "label": "Incident Communication Task",
+      "extends": "comm_task",
+      "own_columns": 2,
+      "references": [
+       "incident_alert->incident_alert"
+      ]
+     }
+    ],
+    "Interactions Management": [
+     {
+      "name": "interaction",
+      "label": "Interaction",
+      "extends": null,
+      "own_columns": 76,
+      "references": [
+       "account->customer_account",
+       "application->sys_scope",
+       "assigned_to->sys_user",
+       "assignment_group->sys_user_group",
+       "channel_user_profile->sys_cs_channel_user_profile",
+       "closed_by->sys_user",
+       "company->core_company",
+       "consumer->csm_consumer",
+       "consumer_profile->sn_csm_consumer_profile",
+       "contact->customer_contact",
+       "context->v_interaction_context",
+       "location->cmn_location",
+       "opened_by->sys_user",
+       "opened_for->sys_user",
+       "parent->interaction",
+       "provider_application->sys_cs_provider_application"
+      ]
+     },
+     {
+      "name": "interaction_context",
+      "label": "Interaction Context",
+      "extends": null,
+      "own_columns": 8,
+      "references": [
+       "interaction->interaction"
+      ]
+     },
+     {
+      "name": "interaction_help_request",
+      "label": "Interaction Help Request",
+      "extends": null,
+      "own_columns": 19,
+      "references": [
+       "cancelled_by->sys_user",
+       "interaction->interaction",
+       "provided_by->sys_user",
+       "reason_code->interaction_help_request_reason",
+       "requested_by->sys_user"
+      ]
+     },
+     {
+      "name": "interaction_help_request_configuration",
+      "label": "Interaction Help Request Configuration",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": []
+     },
+     {
+      "name": "interaction_help_request_reason",
+      "label": "Interaction Help Request Reason",
+      "extends": "sys_metadata",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "interaction_json_blob",
+      "label": "JSON Blob",
+      "extends": null,
+      "own_columns": 6,
+      "references": []
+     },
+     {
+      "name": "interaction_log",
+      "label": "Interaction Log",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "interaction->interaction"
+      ]
+     },
+     {
+      "name": "interaction_related_record",
+      "label": "Interaction Related Record",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "interaction->interaction",
+       "knowledge_article->kb_knowledge",
+       "task->task"
+      ]
+     },
+     {
+      "name": "interaction_relationship_policy",
+      "label": "Interaction Relationship Policy",
+      "extends": "sys_metadata",
+      "own_columns": 9,
+      "references": [
+       "sys_overrides->interaction_relationship_policy"
+      ]
+     },
+     {
+      "name": "interaction_wrap_up_code",
+      "label": "Interaction Wrap Up Code",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": []
+     },
+     {
+      "name": "interaction_wrap_up_configuration",
+      "label": "Interaction Wrap Up Configuration",
+      "extends": "sys_metadata",
+      "own_columns": 16,
+      "references": [
+       "default_code->interaction_wrap_up_code"
+      ]
+     },
+     {
+      "name": "interaction_wrap_up_segment",
+      "label": "Interaction Wrap Up Segment",
+      "extends": null,
+      "own_columns": 26,
+      "references": [
+       "agent->sys_user",
+       "ai_wrap_up_code->interaction_wrap_up_code",
+       "interaction->interaction",
+       "wrap_up_code->interaction_wrap_up_code",
+       "wrap_up_configuration->interaction_wrap_up_configuration"
+      ]
+     }
+    ],
+    "Major Incident Management": [
+     {
+      "name": "major_incident_trigger_rule",
+      "label": "Major Incident Trigger Rule",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": []
+     }
+    ],
+    "On-Call Scheduling": [
+     {
+      "name": "cmn_rota",
+      "label": "Shift",
+      "extends": null,
+      "own_columns": 25,
+      "references": [
+       "based_on->cmn_schedule",
+       "catch_all_member->sys_user",
+       "catch_all_roster->cmn_rota_roster",
+       "group->sys_user_group",
+       "schedule->cmn_schedule"
+      ]
+     },
+     {
+      "name": "cmn_rota_contact_preference",
+      "label": "Shift Contact Preference",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "cmn_rota->cmn_rota",
+       "cmn_rota_escalation_set->cmn_rota_escalation_set",
+       "communication_types->on_call_communication_type",
+       "group->sys_user_group"
+      ]
+     },
+     {
+      "name": "cmn_rota_esc_step_def",
+      "label": "Shift Escalation Step Definition",
+      "extends": null,
+      "own_columns": 22,
+      "references": [
+       "cmn_notif_devices->cmn_notif_device",
+       "cmn_rota_roster_rtm->cmn_rota_roster",
+       "cmn_rota_rosters->cmn_rota_roster",
+       "escalation_set->cmn_rota_escalation_set",
+       "sys_user_groups->sys_user_group",
+       "sys_users->sys_user"
+      ]
+     },
+     {
+      "name": "cmn_rota_escalation",
+      "label": "Rotation Escalation",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "group->sys_user_group"
+      ]
+     },
+     {
+      "name": "cmn_rota_escalation_set",
+      "label": "Shift Escalation Set",
+      "extends": null,
+      "own_columns": 16,
+      "references": [
+       "cmn_rota->cmn_rota",
+       "group->sys_user_group",
+       "group_escalation->on_call_group_escalation"
+      ]
+     },
+     {
+      "name": "cmn_rota_member",
+      "label": "On-call Member",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "member->sys_user",
+       "roster->cmn_rota_roster",
+       "rotation_schedule->cmn_schedule"
+      ]
+     },
+     {
+      "name": "cmn_rota_resp_cache",
+      "label": "Shift Response Cache",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "group->sys_user_group",
+       "rota->cmn_rota",
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "cmn_rota_roster",
+      "label": "Roster",
+      "extends": null,
+      "own_columns": 26,
+      "references": [
+       "rota->cmn_rota"
+      ]
+     },
+     {
+      "name": "on_call_add_member",
+      "label": "On-Call Add Member",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "add_after->sys_user",
+       "current_roster->cmn_rota_roster",
+       "member->sys_user",
+       "rosters->cmn_rota_roster",
+       "rota->cmn_rota"
+      ]
+     },
+     {
+      "name": "on_call_communication_channel_config",
+      "label": "On-Call Communication Channel Config",
+      "extends": "sys_metadata",
+      "own_columns": 20,
+      "references": [
+       "channel_subflow->sys_hub_flow",
+       "channel_type->on_call_communication_type"
+      ]
+     },
+     {
+      "name": "on_call_communication_type",
+      "label": "On-Call Communication Type",
+      "extends": "sys_metadata",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "on_call_escalation",
+      "label": "On-Call Escalation",
+      "extends": null,
+      "own_columns": 24,
+      "references": [
+       "acknowledged_comm->on_call_escalation_comm",
+       "group->sys_user_group",
+       "parent_escalation_level->on_call_escalation_level",
+       "subflow_context->sys_flow_context",
+       "workflow_context->wf_context"
+      ]
+     },
+     {
+      "name": "on_call_escalation_comm",
+      "label": "On-Call Escalation Notification",
+      "extends": null,
+      "own_columns": 18,
+      "references": [
+       "contact_attempt->on_call_escalation_con_attempt",
+       "delegate->sys_user",
+       "device->cmn_notif_device",
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "on_call_escalation_con_attempt",
+      "label": "On-Call Escalation Contact Attempt",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "escalation_level->on_call_escalation_level"
+      ]
+     },
+     {
+      "name": "on_call_escalation_level",
+      "label": "On-Call Escalation Level",
+      "extends": null,
+      "own_columns": 17,
+      "references": [
+       "additional_escalations->on_call_escalation",
+       "custom_escalation_step->cmn_rota_esc_step_def",
+       "escalation->on_call_escalation",
+       "roster->cmn_rota_roster",
+       "rota->cmn_rota"
+      ]
+     },
+     {
+      "name": "on_call_escalation_response",
+      "label": "On-Call Escalation Response",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "subflow_context->sys_flow_context",
+       "user->sys_user",
+       "wf_context->wf_context"
+      ]
+     },
+     {
+      "name": "on_call_group_escalation",
+      "label": "Group Escalation",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "group->sys_user_group",
+       "rotas->cmn_rota"
+      ]
+     },
+     {
+      "name": "on_call_group_preference",
+      "label": "On-Call Group Preference",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "group->sys_user_group",
+       "rota_managers->sys_user"
+      ]
+     },
+     {
+      "name": "on_call_remove_member",
+      "label": "On-Call Remove Member",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "current_roster->cmn_rota_roster",
+       "ignore_shift->cmn_rota",
+       "rosters->cmn_rota_roster",
+       "rota->cmn_rota",
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "on_call_swap_member",
+      "label": "On-Call Move Member",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "current_roster->cmn_rota_roster",
+       "rosters->cmn_rota_roster",
+       "rota->cmn_rota",
+       "source_user->sys_user",
+       "target_user->sys_user"
+      ]
+     },
+     {
+      "name": "on_call_template_contact_attempt",
+      "label": "On-Call Contact Attempt Template",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "communication_type->on_call_communication_type",
+       "preference_template->on_call_template_contact_preference"
+      ]
+     },
+     {
+      "name": "on_call_template_contact_preference",
+      "label": "On-Call Contact Preference Template",
+      "extends": null,
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "on_call_template_escalation_policy",
+      "label": "On-Call Escalation Policy Template",
+      "extends": null,
+      "own_columns": 8,
+      "references": []
+     },
+     {
+      "name": "on_call_template_escalation_step",
+      "label": "On-Call Escalation Step Template",
+      "extends": null,
+      "own_columns": 20,
+      "references": [
+       "cmn_notif_devices->cmn_notif_device",
+       "escalation_policy_template->on_call_template_escalation_policy",
+       "sys_user_groups->sys_user_group",
+       "sys_users->sys_user"
+      ]
+     },
+     {
+      "name": "on_call_user_contact_preference",
+      "label": "On-Call User Contact Preference",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "devices->cmn_notif_device",
+       "email->sys_on_call_contact_source",
+       "on_call_user_preference->on_call_user_preference"
+      ]
+     },
+     {
+      "name": "on_call_user_preference",
+      "label": "On-Call User Preference",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "schedule->cmn_schedule",
+       "user->sys_user"
+      ]
+     },
+     {
+      "name": "roster_schedule_span",
+      "label": "Roster Schedule Entry",
+      "extends": "cmn_schedule_span",
+      "own_columns": 2,
+      "references": [
+       "roster->cmn_rota_roster",
+       "roster_schedule_span_proposal->roster_schedule_span_proposal"
+      ]
+     },
+     {
+      "name": "roster_schedule_span_proposal",
+      "label": "Roster schedule entry proposal",
+      "extends": "task",
+      "own_columns": 3,
+      "references": [
+       "proposed_cover->sys_user",
+       "roster_schedule_span->roster_schedule_span"
+      ]
+     }
+    ],
+    "Organization Extension": [
+     {
+      "name": "business_unit",
+      "label": "Business Unit",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "bu_head->sys_user",
+       "company->core_company",
+       "parent->business_unit"
+      ]
+     },
+     {
+      "name": "business_unit_strategy",
+      "label": "Business Unit Strategy",
+      "extends": "strategic_objective",
+      "own_columns": 3,
+      "references": [
+       "business_unit->business_unit",
+       "enterprise_strategy->strategic_objective"
+      ]
+     }
+    ],
+    "Procurement": [
+     {
+      "name": "proc_po",
+      "label": "Purchase Order",
+      "extends": null,
+      "own_columns": 34,
+      "references": [
+       "assigned_to->sys_user",
+       "bill_to->cmn_location",
+       "contract->ast_contract",
+       "department->cmn_department",
+       "init_request->sc_request",
+       "location->cmn_location",
+       "requested_by->sys_user",
+       "requested_for->sys_user",
+       "ship_to->alm_stockroom",
+       "vendor->core_company"
+      ]
+     },
+     {
+      "name": "proc_po_item",
+      "label": "Purchase order line items",
+      "extends": null,
+      "own_columns": 33,
+      "references": [
+       "asset_task->asset_task",
+       "license_metric->samp_sw_license_metric",
+       "metric_group->samp_sw_metric_group",
+       "model->cmdb_model",
+       "product_catalog->sc_cat_item",
+       "purchase_order->proc_po",
+       "request_line->sc_req_item",
+       "requested_for->sys_user",
+       "vendor->core_company"
+      ]
+     },
+     {
+      "name": "proc_rec_slip",
+      "label": "Receiving Slip",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "purchase_order->proc_po",
+       "stockroom->alm_stockroom"
+      ]
+     },
+     {
+      "name": "proc_rec_slip_item",
+      "label": "Receiving Slip Line",
+      "extends": null,
+      "own_columns": 14,
+      "references": [
+       "purchase_line->proc_po_item",
+       "received_by->sys_user",
+       "receiving_slip->proc_rec_slip",
+       "requested_for->sys_user"
+      ]
+     }
+    ],
+    "Service Level Management - Contract Management Integration": [
+     {
+      "name": "contract_rel_ci",
+      "label": "Contract CI",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "ci_item->cmdb_ci",
+       "contract->ast_contract"
+      ]
+     },
+     {
+      "name": "contract_rel_contract_sla",
+      "label": "Contract SLA",
+      "extends": null,
+      "own_columns": 9,
+      "references": [
+       "contract->ast_contract",
+       "contract_sla->contract_sla",
+       "schedule->cmn_schedule"
+      ]
+     },
+     {
+      "name": "contract_rel_group",
+      "label": "Contract group",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "contract->ast_contract",
+       "group->sys_user_group"
+      ]
+     },
+     {
+      "name": "contract_rel_location",
+      "label": "Contract Location",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "contract->ast_contract",
+       "location->cmn_location"
+      ]
+     },
+     {
+      "name": "contract_rel_user",
+      "label": "Contract User",
+      "extends": null,
+      "own_columns": 7,
+      "references": [
+       "contract->ast_contract",
+       "user->sys_user"
+      ]
+     }
+    ],
+    "Service level management": [
+     {
+      "name": "contract_sla",
+      "label": "SLA Definition",
+      "extends": "sys_metadata",
+      "own_columns": 34,
+      "references": [
+       "condition_class->sla_condition_class",
+       "duration_type->cmn_relative_duration",
+       "flow->sys_hub_flow",
+       "schedule->cmn_schedule",
+       "sys_overrides->contract_sla",
+       "vendor->core_company",
+       "workflow->wf_workflow"
+      ]
+     }
+    ],
+    "Skill Determination": [
+     {
+      "name": "interaction_m2m_skill",
+      "label": "Interaction Skill",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "interaction->interaction",
+       "skill->cmn_skill",
+       "skill_level->cmn_skill_level"
+      ]
+     }
+    ],
+    "Task Communications Management": [
+     {
+      "name": "comm_channel",
+      "label": "Communication Channel",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "comm_channel_config->comm_channel_config",
+       "comm_channel_definition->comm_channel_definition",
+       "comm_task->comm_task"
+      ]
+     },
+     {
+      "name": "comm_channel_config",
+      "label": "Communication Channel Configuration",
+      "extends": "sys_metadata",
+      "own_columns": 4,
+      "references": [
+       "config_script->sys_script_include"
+      ]
+     },
+     {
+      "name": "comm_channel_def_email",
+      "label": "Communication Channel Definition - Email",
+      "extends": "comm_channel_definition",
+      "own_columns": 2,
+      "references": [
+       "email_client_template->sys_email_client_template"
+      ]
+     },
+     {
+      "name": "comm_channel_definition",
+      "label": "Communication Channel Definition",
+      "extends": "sys_metadata",
+      "own_columns": 2,
+      "references": [
+       "channel->comm_channel_config",
+       "comm_task_definition->comm_task_definition"
+      ]
+     },
+     {
+      "name": "comm_channel_email",
+      "label": "Communication Channel - Email",
+      "extends": "comm_channel",
+      "own_columns": 2,
+      "references": [
+       "email_client_template->sys_email_client_template"
+      ]
+     },
+     {
+      "name": "comm_contact_definition",
+      "label": "Communication Contact Definition",
+      "extends": null,
+      "own_columns": 12,
+      "references": [
+       "comm_plan_definition->comm_plan_definition",
+       "contact_responsibility->contact_responsibility",
+       "csm_consumer->csm_consumer",
+       "recipients_list->sn_publications_recipients_list",
+       "sys_user->sys_user",
+       "sys_user_group->sys_user_group"
+      ]
+     },
+     {
+      "name": "comm_plan",
+      "label": "Communication Plan",
+      "extends": null,
+      "own_columns": 23,
+      "references": [
+       "assigned_to->sys_user",
+       "assignment_group->sys_user_group",
+       "closed_by->sys_user",
+       "comm_plan_definition->comm_plan_definition",
+       "comm_plan_type->comm_plan_type_lookup",
+       "opened_by->sys_user",
+       "source->task"
+      ]
+     },
+     {
+      "name": "comm_plan_definition",
+      "label": "Communication Plan Definition",
+      "extends": "sys_metadata",
+      "own_columns": 9,
+      "references": [
+       "comm_plan_type->comm_plan_type_lookup"
+      ]
+     },
+     {
+      "name": "comm_plan_type_lookup",
+      "label": "Communication Plan Type Lookup",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": []
+     },
+     {
+      "name": "comm_task",
+      "label": "Communication Task",
+      "extends": "task",
+      "own_columns": 7,
+      "references": [
+       "comm_plan->comm_plan",
+       "comm_task_definition->comm_task_definition",
+       "comm_task_type->comm_task_type_lookup"
+      ]
+     },
+     {
+      "name": "comm_task_definition",
+      "label": "Communication Task Definition",
+      "extends": "sys_metadata",
+      "own_columns": 8,
+      "references": [
+       "comm_plan_definition->comm_plan_definition",
+       "comm_task_type->comm_task_type_lookup"
+      ]
+     },
+     {
+      "name": "comm_task_handler",
+      "label": "Communication Task Handler",
+      "extends": "sys_metadata",
+      "own_columns": 5,
+      "references": [
+       "handler_si->sys_script_include"
+      ]
+     },
+     {
+      "name": "comm_task_type_lookup",
+      "label": "Communication Task Type Lookup",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": []
+     }
+    ],
+    "Task Communications Management UI Components for Configurable Workspaces": [
+     {
+      "name": "comm_channel_def_sidebar_discussion",
+      "label": "Communication Channel Definition - Sidebar Discussion",
+      "extends": "comm_channel_definition",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "comm_channel_sidebar_discussion",
+      "label": "Communication Channel - Sidebar Discussion",
+      "extends": "comm_channel",
+      "own_columns": 0,
+      "references": []
+     }
+    ],
+    "Technology Portfolio Management": [
+     {
+      "name": "sn_apm_tpm_discovered_technology",
+      "label": "TLM Discovered Technology",
+      "extends": null,
+      "own_columns": 16,
+      "references": [
+       "business_application->cmdb_ci_business_app",
+       "business_service->cmdb_ci_service",
+       "discovered_model->cmdb_sam_sw_discovery_model",
+       "hardware_model->cmdb_model",
+       "installed_on->cmdb_ci",
+       "technology_lifecycle->sn_apm_tpm_technology_lifecycle"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_discovered_technology_run_log",
+      "label": "TLM Discovered Technology Run Log",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "business_application->cmdb_ci_business_app",
+       "business_service->cmdb_ci_service"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_server_discovered_models",
+      "label": "TLM Server Discovered Models",
+      "extends": null,
+      "own_columns": 9,
+      "references": []
+     },
+     {
+      "name": "sn_apm_tpm_tech_debt_reason_config",
+      "label": "TLM Tech Debt Reason Config",
+      "extends": null,
+      "own_columns": 11,
+      "references": []
+     },
+     {
+      "name": "sn_apm_tpm_technology_lifecycle",
+      "label": "TLM Technology Lifecycle",
+      "extends": null,
+      "own_columns": 27,
+      "references": [
+       "discovered_model->cmdb_sam_sw_discovery_model",
+       "hardware_lifecycles->cmdb_hardware_model_lifecycle",
+       "hardware_model->cmdb_model",
+       "software_lifecycles->sam_sw_product_lifecycle",
+       "software_product->samp_sw_product"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_technology_lifecycle_exception",
+      "label": "TLM Technology Lifecycle Exception",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "lifecycles->sam_sw_product_lifecycle",
+       "technology_lifecycle->sn_apm_tpm_technology_lifecycle"
+      ]
+     },
+     {
+      "name": "sn_apm_tpm_technology_risk",
+      "label": "TLM Technology Risk",
+      "extends": null,
+      "own_columns": 11,
+      "references": [
+       "fiscal_period->fiscal_period"
+      ]
+     }
+    ],
+    "Universal Task": [
+     {
+      "name": "sn_uni_task_base_task_config",
+      "label": "Base Task Configuration",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "sys_overrides->sn_uni_task_base_task_config"
+      ]
+     },
+     {
+      "name": "sn_uni_task_catalog_task_config",
+      "label": "Catalog Task Configuration",
+      "extends": "sn_uni_task_base_task_config",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "sn_uni_task_config",
+      "label": "Universal Task Configuration",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": [
+       "portal->sp_portal",
+       "sys_overrides->sn_uni_task_config"
+      ]
+     },
+     {
+      "name": "sn_uni_task_dynamic_template_mapping",
+      "label": "Universal Task Dynamic Template Mapping",
+      "extends": "sys_metadata",
+      "own_columns": 8,
+      "references": [
+       "template_reference->sn_uni_task_template"
+      ]
+     },
+     {
+      "name": "sn_uni_task_emp_input_task_config",
+      "label": "Employee Input Task Configuration",
+      "extends": "sn_uni_task_base_task_config",
+      "own_columns": 0,
+      "references": []
+     },
+     {
+      "name": "sn_uni_task_employee_form",
+      "label": "Employee Form",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": [
+       "survey_form->asmt_metric_type"
+      ]
+     },
+     {
+      "name": "sn_uni_task_template",
+      "label": "Universal Task Template",
+      "extends": "sys_template",
+      "own_columns": 1,
+      "references": []
+     },
+     {
+      "name": "sn_uni_task_universal_task",
+      "label": "Universal Task",
+      "extends": "task",
+      "own_columns": 9,
+      "references": [
+       "catalog_item->sc_cat_item",
+       "employee_form->sn_uni_task_employee_form",
+       "survey_instance->asmt_assessment_instance",
+       "template->sn_uni_task_template"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "export": "instance-planning-extra",
+   "exported_at": "2026-12-16T22:08:42+00:00",
+   "prefixes": [
+    "sys_on_call_",
+    "trigger_rule",
+    "sn_lco_"
+   ],
+   "packages": {
+    "Legal and Contracts Common Utilities": [
+     {
+      "name": "sn_lco_cmn_application_property",
+      "label": "LCO Application Property",
+      "extends": null,
+      "own_columns": 9,
+      "references": []
+     },
+     {
+      "name": "sn_lco_cmn_legal_contract_analysis_playbook",
+      "label": "Legal and Contract Analysis Playbook",
+      "extends": "sys_metadata",
+      "own_columns": 10,
+      "references": []
+     },
+     {
+      "name": "sn_lco_overall_risk_assessment_score",
+      "label": "Overall risk assessment score",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "record->task",
+       "risk_assessment->sn_lco_risk_assessment"
+      ]
+     },
+     {
+      "name": "sn_lco_risk_assessment",
+      "label": "Risk assessment",
+      "extends": "sys_metadata",
+      "own_columns": 8,
+      "references": [
+       "report_template->sn_doc_template",
+       "risk_score_configuration->sys_decision"
+      ]
+     },
+     {
+      "name": "sn_lco_risk_factor",
+      "label": "Risk factor",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": [
+       "risk_assessment->sn_lco_risk_assessment",
+       "subflow->sys_hub_flow"
+      ]
+     },
+     {
+      "name": "sn_lco_risk_factor_conditions",
+      "label": "Risk factor conditions",
+      "extends": "sys_metadata",
+      "own_columns": 8,
+      "references": [
+       "risk_factor->sn_lco_risk_factor"
+      ]
+     },
+     {
+      "name": "sn_lco_risk_response",
+      "label": "Risk response",
+      "extends": null,
+      "own_columns": 13,
+      "references": [
+       "overall_assessment->sn_lco_overall_risk_assessment_score",
+       "record->task",
+       "risk_factor->sn_lco_risk_factor"
+      ]
+     }
+    ],
+    "On-Call Scheduling": [
+     {
+      "name": "sys_on_call_contact_source",
+      "label": "On-Call Contact Source",
+      "extends": "sys_metadata",
+      "own_columns": 7,
+      "references": []
+     },
+     {
+      "name": "sys_on_call_group_template",
+      "label": "On-Call Group Template",
+      "extends": "sys_metadata",
+      "own_columns": 3,
+      "references": []
+     },
+     {
+      "name": "sys_on_call_shift_template",
+      "label": "On-Call Shift Template",
+      "extends": "sys_metadata",
+      "own_columns": 12,
+      "references": [
+       "holiday_schedule->cmn_schedule",
+       "schedule_template->cmn_schedule",
+       "sys_on_call_group_template->sys_on_call_group_template"
+      ]
+     },
+     {
+      "name": "trigger_rule",
+      "label": "Trigger Rule",
+      "extends": "sysrule_assignment",
+      "own_columns": 8,
+      "references": [
+       "trigger_rule_table_cfg->trigger_rule_table_cfg",
+       "trigger_subflow->sys_hub_flow"
+      ]
+     },
+     {
+      "name": "trigger_rule_table_cfg",
+      "label": "Trigger Rule Table Config",
+      "extends": "sys_metadata",
+      "own_columns": 6,
+      "references": []
+     },
+     {
+      "name": "trigger_rule_wf_context",
+      "label": "Trigger Rule Context",
+      "extends": null,
+      "own_columns": 10,
+      "references": [
+       "parent_subflow_context->sys_flow_context",
+       "subflow_context->sys_flow_context",
+       "trigger_rule->trigger_rule"
       ]
      }
     ]

@@ -1,0 +1,139 @@
+{
+  "table": "fiscal_period",
+  "label": "Fiscal Period",
+  "extends": "cmn_schedule_span",
+  "group": "org",
+  "source": "instance",
+  "description": "One period of the financial year: a year, quarter, month or week. Use it to group costs by fiscal time.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Find the period of a date with fiscal_start_date_time <= date and fiscal_end_date_time >= date, plus one fiscal_type. Without the type filter each date matches a year, a quarter and a month, and sums multiply.",
+    "fiscal_year and parent_period point to rows of this same table.",
+    "The inherited start_date_time is in schedule format. Prefer the fiscal_ columns.",
+    "No page about this table was read. The text rests on names, types and choices."
+  ],
+  "related_tables": [
+    {
+      "table": "fiscal_period",
+      "via": "fiscal_period.fiscal_year -> fiscal_period",
+      "why": "Year of the period."
+    },
+    {
+      "table": "fiscal_period",
+      "via": "fiscal_period.parent_period -> fiscal_period",
+      "why": "Next larger period."
+    },
+    {
+      "table": "cmn_schedule",
+      "via": "fiscal_period.schedule -> cmn_schedule",
+      "why": "Fiscal calendar, through the inherited column."
+    }
+  ],
+  "columns": [
+    {
+      "name": "fiscal_end_date_time",
+      "label": "Fiscal end date time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "End of the fiscal period as a normal date-time. Use it for joins by date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Fiscal Calendar"
+    },
+    {
+      "name": "fiscal_start_date_time",
+      "label": "Fiscal start date time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Start of the fiscal period as a normal date-time. Use it for joins by date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Fiscal Calendar"
+    },
+    {
+      "name": "fiscal_type",
+      "label": "Fiscal Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Length of the period: year, quarter, month, week or a 4-4-5 style period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Fiscal Calendar",
+      "choices": [
+        {
+          "value": "month",
+          "label": "Month"
+        },
+        {
+          "value": "quarter",
+          "label": "Quarter"
+        },
+        {
+          "value": "year",
+          "label": "Year"
+        },
+        {
+          "value": "week",
+          "label": "Week"
+        },
+        {
+          "value": "445quarter",
+          "label": "Quarter"
+        },
+        {
+          "value": "445period",
+          "label": "Period"
+        },
+        {
+          "value": "quadweek",
+          "label": "Period"
+        }
+      ]
+    },
+    {
+      "name": "fiscal_year",
+      "label": "Fiscal Year",
+      "type": "reference",
+      "choice": false,
+      "reference": "fiscal_period",
+      "description": "The year row, in this same table, that contains the period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Fiscal Calendar"
+    },
+    {
+      "name": "open",
+      "label": "Open",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the period is still open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Fiscal Calendar"
+    },
+    {
+      "name": "parent_period",
+      "label": "Parent Period",
+      "type": "reference",
+      "choice": false,
+      "reference": "fiscal_period",
+      "description": "Next larger period, for example the quarter of a month. Not the inherited parent column.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Fiscal Calendar"
+    }
+  ],
+  "plugin": "Fiscal Calendar"
+}

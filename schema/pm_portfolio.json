@@ -1,0 +1,229 @@
+{
+ "table": "pm_portfolio",
+ "label": "Portfolio",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "Portfolio Management",
+   "description": "False if the portfolio is no longer used."
+  },
+  {
+   "name": "business_unit",
+   "label": "Business Unit",
+   "type": "reference",
+   "reference": "business_unit",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "Portfolio Management",
+   "description": "Business unit the portfolio belongs to."
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "ttb",
+     "label": "Transform business"
+    },
+    {
+     "value": "gtb",
+     "label": "Grow business"
+    },
+    {
+     "value": "rtb",
+     "label": "Run business"
+    }
+   ],
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "Portfolio Management",
+   "description": "Purpose of the investment: transform, grow or run the business."
+  },
+  {
+   "name": "department",
+   "label": "Department",
+   "type": "reference",
+   "reference": "cmn_department",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "Portfolio Management",
+   "description": "Department the portfolio belongs to."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "Portfolio Management",
+   "description": "Text about the content of the portfolio."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "Portfolio Management",
+   "description": "Name of the portfolio."
+  },
+  {
+   "name": "partition",
+   "label": "Partition",
+   "type": "reference",
+   "reference": "sn_spm_ewd_partition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "SPM Enterprise-Wide Deployment",
+   "description": "Data partition that decides who may see the row. Set by the system."
+  },
+  {
+   "name": "portfolio_manager",
+   "label": "Portfolio manager",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "Project Portfolio Suite",
+   "description": "Person who manages the portfolio."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "define",
+     "label": "Define"
+    },
+    {
+     "value": "analyse",
+     "label": "Analyze"
+    },
+    {
+     "value": "approve",
+     "label": "Approve"
+    },
+    {
+     "value": "charter",
+     "label": "Charter"
+    }
+   ],
+   "defined_on": "pm_portfolio",
+   "confidence": "instance",
+   "plugin": "Portfolio Management",
+   "description": "Planning stage of the portfolio."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-business-management/portfolio-management/t_CreateAPortfolio.html",
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html"
+ ],
+ "plugin": "Project Management"
+}

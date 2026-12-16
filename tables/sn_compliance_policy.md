@@ -134,7 +134,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `audience` | `sn_grc_audience` | `audience.?` |
 | `contributors` | `sys_user` | comma-separated sys_ids; split then join |
 | `kb_article` | `kb_knowledge` | `kb_article.display_number` |
-| `kb_knowledge_base` | `kb_knowledge_base` | `kb_knowledge_base.?` |
+| `kb_knowledge_base` | `kb_knowledge_base` | `kb_knowledge_base.title` |
 | `parent` | `sn_compliance_policy` | `parent.name` |
 | `policy_category` | `sn_compliance_policy_category` | comma-separated sys_ids; split then join |
 | `approvers` | `sys_user` | comma-separated sys_ids; split then join |

@@ -1,0 +1,213 @@
+{
+ "table": "cmdb_ci_outage",
+ "label": "Outage",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "short_description",
+ "group": "cmdb-service",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "begin",
+   "label": "Begin",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "description": "When the disruption started."
+  },
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration Item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "description": "Main CI that was down. Further CIs are in cmdb_outage_ci_mtom."
+  },
+  {
+   "name": "details",
+   "label": "Details",
+   "type": "html",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "plugin": "Service Portal - Service Status",
+   "description": "Longer HTML text for people who follow the service status."
+  },
+  {
+   "name": "duration",
+   "label": "Duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "description": "Length of the outage. Filled from begin and end when left empty."
+  },
+  {
+   "name": "end",
+   "label": "End",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "description": "When the disruption ended. Empty while it goes on."
+  },
+  {
+   "name": "message",
+   "label": "Message",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "description": "Short reason shown on the service status display."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "plugin": "Outage Numbering",
+   "description": "Readable ID of the outage."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "plugin": "Task-Outage Relationship",
+   "description": "One-line summary; display name of the row."
+  },
+  {
+   "name": "task_number",
+   "label": "Task number",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "plugin": "Task-Outage Relationship",
+   "description": "Task linked directly to the outage. For all linked tasks use task_outage."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "degradation",
+     "label": "Degradation"
+    },
+    {
+     "value": "outage",
+     "label": "Outage"
+    },
+    {
+     "value": "planned",
+     "label": "Planned Outage"
+    }
+   ],
+   "defined_on": "cmdb_ci_outage",
+   "confidence": "instance",
+   "description": "Unplanned outage, planned outage or degradation."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/service-portfolio-management/create-SPM2-outages.html",
+  "https://www.servicenow.com/docs/r/it-service-management/task-outage/task-outage.html"
+ ]
+}

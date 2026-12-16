@@ -1,0 +1,128 @@
+{
+  "table": "sn_devops_change_reference",
+  "label": "Change Reference",
+  "extends": null,
+  "group": "devops",
+  "description": "A link between a change request and the DevOps data it covers, such as a package, a plan or pipeline runs. The docs mention it for changes created by hand.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/retrieve-change-request-data-using-devopschangerelationshiphelper-script.html"
+  ],
+  "notes": [
+    "The checked instance has no rows although DevOps demo data is loaded. Do not rely on this table alone. Use sn_devops_step_execution.change_request for changes created by a pipeline.",
+    "pipeline_executions is a list of references. Split it before joining.",
+    "The script include DevOpsChangeRelationshipHelper returns the commits, work items, tests and artifact versions of one change. It is safer than rebuilding the logic.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "change_request",
+      "via": "sn_devops_change_reference.change_request -> change_request",
+      "why": "Change"
+    },
+    {
+      "table": "sn_devops_package",
+      "via": "sn_devops_change_reference.package_ref -> sn_devops_package",
+      "why": "Package"
+    },
+    {
+      "table": "sn_devops_app",
+      "via": "sn_devops_change_reference.app -> sn_devops_app",
+      "why": "App"
+    },
+    {
+      "table": "sn_devops_step_execution",
+      "via": "sn_devops_step_execution.change_request -> change_request",
+      "why": "Link for changes created by a pipeline"
+    }
+  ],
+  "columns": [
+    {
+      "name": "app",
+      "label": "App",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_app",
+      "description": "DevOps app that the change request concerns.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "change_request",
+      "label": "Change request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change request that the DevOps data is attached to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "data_type",
+      "label": "Data Type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Kind of data attached, for example a plan or a pipeline execution.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "data_value",
+      "label": "Data Value",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the attached data. Read it together with data_type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 2000,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "initiated_by",
+      "label": "Initiated by",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Who or what started the link. Stored as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 30,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "package_ref",
+      "label": "Package",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_package",
+      "description": "Package that the change releases.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "pipeline_executions",
+      "label": "Pipeline executions",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_devops_pipeline_execution",
+      "description": "Pipeline runs covered by the change. A list of references.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model"
+}

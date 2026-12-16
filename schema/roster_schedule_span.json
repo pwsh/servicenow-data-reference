@@ -1,0 +1,698 @@
+{
+ "table": "roster_schedule_span",
+ "label": "Roster Schedule Entry",
+ "release": "brazil",
+ "extends": "cmn_schedule_span",
+ "ancestors": [
+  "cmn_schedule_span",
+  "business_calendar_span"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "oncall",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "roster",
+   "label": "Roster",
+   "type": "reference",
+   "reference": "cmn_rota_roster",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "roster_schedule_span",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Roster the exception applies to."
+  },
+  {
+   "name": "roster_schedule_span_proposal",
+   "label": "Roster schedule span proposal",
+   "type": "reference",
+   "reference": "roster_schedule_span_proposal",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "roster_schedule_span",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Time-off request that produced the entry, if any."
+  },
+  {
+   "name": "all_day",
+   "label": "All day",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "True when the entry covers entire days."
+  },
+  {
+   "name": "days_of_week",
+   "label": "Repeat on",
+   "type": "days_of_week",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Weekdays of a weekly repeat, stored as day digits."
+  },
+  {
+   "name": "end_date_time",
+   "label": "End date time",
+   "type": "schedule_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "End of the first occurrence, not of the whole series. See the table notes for its format."
+  },
+  {
+   "name": "float_day",
+   "label": "Float day",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Sunday"
+    },
+    {
+     "value": "2",
+     "label": "Monday"
+    },
+    {
+     "value": "3",
+     "label": "Tuesday"
+    },
+    {
+     "value": "4",
+     "label": "Wednesday"
+    },
+    {
+     "value": "5",
+     "label": "Thursday"
+    },
+    {
+     "value": "6",
+     "label": "Friday"
+    },
+    {
+     "value": "7",
+     "label": "Saturday"
+    }
+   ],
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Weekday for a rule such as second Tuesday. 1 is Sunday."
+  },
+  {
+   "name": "float_week",
+   "label": "Float week",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1st"
+    },
+    {
+     "value": "2",
+     "label": "2nd"
+    },
+    {
+     "value": "3",
+     "label": "3rd"
+    },
+    {
+     "value": "4",
+     "label": "4th"
+    },
+    {
+     "value": "last",
+     "label": "Last"
+    }
+   ],
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Which week of the month the rule means, first to fourth or last."
+  },
+  {
+   "name": "group",
+   "label": "Group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Group the entry is for. Added by On-Call Scheduling."
+  },
+  {
+   "name": "month",
+   "label": "Month",
+   "type": "month_of_year",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Month for a yearly repeat."
+  },
+  {
+   "name": "monthly_type",
+   "label": "Monthly type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "dom",
+     "label": "Day of the month"
+    },
+    {
+     "value": "ldom",
+     "label": "Last Day of the Month"
+    },
+    {
+     "value": "lwdom",
+     "label": "Last Week Day of the Month"
+    },
+    {
+     "value": "nth",
+     "label": "Day of the Week"
+    }
+   ],
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "How a monthly repeat picks its day."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Title of the entry, for example a holiday."
+  },
+  {
+   "name": "notes",
+   "label": "Notes",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Free text. Added by On-Call Scheduling."
+  },
+  {
+   "name": "override_start_date",
+   "label": "Overridden Start Date",
+   "type": "integer_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Date of the occurrence that this entry replaces."
+  },
+  {
+   "name": "parent",
+   "label": "Overridden Item",
+   "type": "reference",
+   "reference": "cmn_schedule_span",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Repeating entry that this single occurrence replaces. Empty for normal entries."
+  },
+  {
+   "name": "repeat_count",
+   "label": "Repeat every",
+   "type": "repeat_count",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Interval between repeats, for example 2 with weekly is every other week."
+  },
+  {
+   "name": "repeat_type",
+   "label": "Repeats",
+   "type": "repeat_type",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "NULL_OVERRIDE",
+     "label": "Does not repeat"
+    },
+    {
+     "value": "daily",
+     "label": "Daily"
+    },
+    {
+     "value": "weekdays",
+     "label": "Every Weekday (Mon-Fri)"
+    },
+    {
+     "value": "weekends",
+     "label": "Every Weekend (Sat, Sun)"
+    },
+    {
+     "value": "weekMWF",
+     "label": "Every Mon, Wed, Fri"
+    },
+    {
+     "value": "weekTT",
+     "label": "Every Tue, Thu"
+    },
+    {
+     "value": "weekly",
+     "label": "Weekly"
+    },
+    {
+     "value": "monthly",
+     "label": "Monthly"
+    },
+    {
+     "value": "yearly",
+     "label": "Yearly"
+    },
+    {
+     "value": "specific",
+     "label": "Specific"
+    }
+   ],
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Repeat rule. Empty means the entry happens once."
+  },
+  {
+   "name": "repeat_until",
+   "label": "Repeat until",
+   "type": "integer_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Last date of the series. Empty means no end date is set."
+  },
+  {
+   "name": "schedule",
+   "label": "Schedule",
+   "type": "reference",
+   "reference": "cmn_schedule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Schedule this entry belongs to."
+  },
+  {
+   "name": "show_as",
+   "label": "Show as",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "busy",
+     "label": "Busy"
+    },
+    {
+     "value": "free",
+     "label": "Free"
+    },
+    {
+     "value": "tentative",
+     "label": "Tentative"
+    },
+    {
+     "value": "on_call",
+     "label": "On call"
+    }
+   ],
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "How the time counts: busy, free, tentative or on call."
+  },
+  {
+   "name": "start_date_time",
+   "label": "Start date time",
+   "type": "schedule_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Start of the first occurrence. Later ones must be computed from the repeat rule."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "time_off",
+     "label": "Time off"
+    },
+    {
+     "value": "appointment",
+     "label": "Appointment"
+    },
+    {
+     "value": "meeting",
+     "label": "Meeting"
+    },
+    {
+     "value": "call",
+     "label": "Phone call"
+    },
+    {
+     "value": "exclude",
+     "label": "Excluded"
+    },
+    {
+     "value": "on_call",
+     "label": "On call"
+    },
+    {
+     "value": "time_off_in_approval",
+     "label": "Time off - In approval"
+    },
+    {
+     "value": "time_off_rejected",
+     "label": "Time off - rejected"
+    }
+   ],
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Kind of entry: excluded time, time off, on-call duty, meeting and so on."
+  },
+  {
+   "name": "user",
+   "label": "User",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Person the entry is for, such as the one on duty or absent."
+  },
+  {
+   "name": "yearly_type",
+   "label": "Yearly type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "doy",
+     "label": "Day of the year"
+    },
+    {
+     "value": "float",
+     "label": "Floating"
+    }
+   ],
+   "defined_on": "cmn_schedule_span",
+   "confidence": "instance",
+   "plugin": "Advanced Schedules Support",
+   "description": "Whether a yearly repeat uses a fixed date or a rule."
+  },
+  {
+   "name": "calendar",
+   "label": "Calendar",
+   "type": "reference",
+   "reference": "business_calendar",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Calendar the period belongs to."
+  },
+  {
+   "name": "counter",
+   "label": "Counter",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Running number of the period (inferred)."
+  },
+  {
+   "name": "end",
+   "label": "End",
+   "type": "calendar_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "End of the period."
+  },
+  {
+   "name": "index0",
+   "label": "Index0",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index1",
+   "label": "Index1",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index2",
+   "label": "Index2",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index3",
+   "label": "Index3",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index4",
+   "label": "Index4",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index5",
+   "label": "Index5",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index6",
+   "label": "Index6",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index7",
+   "label": "Index7",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index8",
+   "label": "Index8",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index9",
+   "label": "Index9",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "span_name",
+   "label": "Name",
+   "type": "reference",
+   "reference": "business_calendar_span_name",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Name record of the period."
+  },
+  {
+   "name": "start",
+   "label": "Start",
+   "type": "calendar_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Start of the period."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html",
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/config-update-shift-oncall.html",
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/schedule-time-off-and-cover-oncall.html"
+ ],
+ "plugin": "On-Call Scheduling"
+}

@@ -207,7 +207,7 @@ Extends [`cmdb_model`](../tables/cmdb_model.md). Inherited columns are not repea
 | `checklist_template` | Checklist Template | reference | `checklist_template` | Checklist (checklist_template) copied onto each new service order. |
 | `is_migrated` | Migrated | boolean |  | Set on templates carried over from an older version of the data model (inferred). |
 | `order_description` | Description | string |  | Default description text copied onto the service order. |
-| `order_skills` | Skills | glide_list | `cmn_skill` | Skills (cmn_skill) the order needs; copied to the order and used for skill-based assignment. |
+| `order_skills` | Skills | glide_list | [`cmn_skill`](../tables/cmn_skill.md) | Skills (cmn_skill) the order needs; copied to the order and used for skill-based assignment. |
 | `priority` | Priority | integer |  | Default priority of the order, 1 Critical to 5 Planning. |
 | `qualification_group` | Qualification group | reference | [`sys_user_group`](../tables/sys_user_group.md) | Group that qualifies new orders from this template before they are dispatched. |
 | `workflow` | Workflow | reference | `wf_workflow` | Workflow (wf_workflow) started for orders created from this template. |
@@ -224,7 +224,7 @@ Extends [`cmdb_model`](../tables/cmdb_model.md). Inherited columns are not repea
 | `is_migrated` | Migrated | boolean |  | Set on templates carried over from an older version of the data model (inferred). |
 | `task_description` | Description | string |  | Default description text copied onto the service task. |
 | `task_estimated_duration` | Estimated duration | glide_duration |  | Default estimated duration copied onto new tasks. |
-| `task_skills` | Skills | glide_list | `cmn_skill` | Skills (cmn_skill) the task needs; copied to the task and used for skill-based assignment. |
+| `task_skills` | Skills | glide_list | [`cmn_skill`](../tables/cmn_skill.md) | Skills (cmn_skill) the task needs; copied to the task and used for skill-based assignment. |
 
 ### [`sm_order`](../tables/sm_order.md) Service Order
 

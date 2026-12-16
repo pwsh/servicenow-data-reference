@@ -36,7 +36,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | `pa_datasnapshot_indicator` | Data Snapshot Indicator | [`pa_indicators_definition`](../tables/pa_indicators_definition.md) | 3 | `data_snapshot_source`→`pa_dm_analytics_source` |  |
 | `pa_datasnapshot_usage` | PA Data Snapshot Usage | `paf_evt_aggregate` | 8 | `indicator`→`pa_datasnapshot_indicator` |  |
 | `pa_dm_bucket_group_mapping` | Bucket Group Mapping | [`sys_metadata`](../tables/sys_metadata.md) | 6 | `bucket_group`→`pa_bucket_groups`, `calculated_field`→`pa_calculated_field`, `data_snapshot_source`→`pa_dm_analytics_source`, `indicator`→`pa_datasnapshot_indicator` |  |
-| `pa_dm_kpi_configuration` | PA KPI Configuration | [`sys_metadata`](../tables/sys_metadata.md) | 18 | `analytics_source`→`pa_dm_analytics_source`, `calendar_freq`→`business_calendar`, `unit`→`pa_units` |  |
+| `pa_dm_kpi_configuration` | PA KPI Configuration | [`sys_metadata`](../tables/sys_metadata.md) | 18 | `analytics_source`→`pa_dm_analytics_source`, `calendar_freq`→[`business_calendar`](../tables/business_calendar.md), `unit`→`pa_units` |  |
 
 ## Data Snapshots Model
 
@@ -94,7 +94,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | `pa_bucket_groups` | Bucket group | [`sys_metadata`](../tables/sys_metadata.md) | 5 | `sys_overrides`→`pa_bucket_groups` | Groups of ranges used as a breakdown. |
 | `pa_buckets` | Bucket | [`sys_metadata`](../tables/sys_metadata.md) | 6 | `bucket_group`→`pa_bucket_groups` | Ranges, such as age 0 to 5 days. |
 | `pa_cached_scores` | Cached scores |  | 14 |  |  |
-| `pa_calendars_retention` | PA Business Calendar Retention Period | [`sys_metadata`](../tables/sys_metadata.md) | 6 | `business_calendar`→`business_calendar` |  |
+| `pa_calendars_retention` | PA Business Calendar Retention Period | [`sys_metadata`](../tables/sys_metadata.md) | 6 | `business_calendar`→[`business_calendar`](../tables/business_calendar.md) |  |
 | `pa_correlation_analyzer_state` | PA Correlation Analyser State |  | 17 |  |  |
 | `pa_correlation_result` | Pa Correlation Result |  | 15 |  |  |
 | [`pa_cubes`](../tables/pa_cubes.md) | Indicator Source | [`sys_metadata`](../tables/sys_metadata.md) | 18 | `report_source`→`sys_report_source`, `sys_overrides`→[`pa_cubes`](../tables/pa_cubes.md) | An indicator source: one table with a filter, used by one or more indicators. |

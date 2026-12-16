@@ -1,0 +1,113 @@
+{
+  "table": "cmn_rota_member",
+  "label": "On-call Member",
+  "extends": null,
+  "group": "oncall",
+  "description": "One person in one roster, with the dates of membership and the place in the rotation.",
+  "display_field": "member",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/managing-roster-members.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html"
+  ],
+  "notes": [
+    "Membership is not duty. All members of a roster are listed here, while normally one of them is on call at a time.",
+    "Filter current members with from <= today and to empty or >= today. Old rows can stay for history, so the same person may appear twice in a roster.",
+    "Duty turns are entries in the member's own schedule: cmn_rota_member.rotation_schedule = cmn_schedule_span.schedule.",
+    "Members should also be members of the shift's group. Compare with sys_user_grmember to find people who left the group.",
+    "Instance check: plugin: Not on a base instance; created by the On-Call Scheduling plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmn_rota_roster",
+      "via": "cmn_rota_member.roster -> cmn_rota_roster",
+      "why": "Roster, then shift and group."
+    },
+    {
+      "table": "sys_user",
+      "via": "cmn_rota_member.member -> sys_user",
+      "why": "The person."
+    },
+    {
+      "table": "cmn_schedule",
+      "via": "cmn_rota_member.rotation_schedule -> cmn_schedule",
+      "why": "Calendar with duty turns."
+    }
+  ],
+  "columns": [
+    {
+      "name": "from",
+      "label": "From",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "First date the person belongs to the roster. Not the date of a duty turn.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "member",
+      "label": "Member",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The person in the rotation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Place in the rotation; decides whose turn follows whose.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "roster",
+      "label": "Roster",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_rota_roster",
+      "description": "Roster the person belongs to; leads to the shift and the group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "rotation_schedule",
+      "label": "Rotation schedule",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_schedule",
+      "description": "Schedule with this member's duty turns. Its entries show when the person is on call.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "to",
+      "label": "To",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last date in the roster. Empty means no end date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    }
+  ],
+  "source": "instance",
+  "plugin": "On-Call Scheduling",
+  "display_field_confidence": "inferred"
+}

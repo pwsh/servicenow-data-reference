@@ -104,6 +104,15 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 | Table | Column | Label | Type | References | Note |
 |---|---|---|---|---|---|
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_grc_group_type` | Response type | string |  | Whether grouped GRC assessments share one answer or have separate ones. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_grc_item` | Control/Risk/Requirement | reference | [`sn_grc_item`](../tables/sn_grc_item.md) | Control, risk or requirement being assessed. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_grc_parent` | Grouped assessment | reference | [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | Group instance that contains this one. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_grc_profile` | Entity | reference | [`sn_grc_profile`](../tables/sn_grc_profile.md) | GRC entity being assessed. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_grc_status` | Processing status | string |  | Technical processing status of the group. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `take_attestation` | Take attestation | glide_action_list |  | Technical action button. No report value. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `view_response` | View responses | glide_action_list |  | Technical action button. No report value. |
+| [`asmt_metric_type`](../tables/asmt_metric_type.md) | `grc_classification` | Classification | reference | `sn_grc_choice` | Classification used by the GRC applications. |
+| [`asmt_metric_type`](../tables/asmt_metric_type.md) | `grc_type` | Type | string |  | GRC subtype, such as privacy. |
 | [`core_company`](../tables/core_company.md) | `risk_rating` | Risk rating | reference | `sn_grc_choice` | Risk rating of the third party. |
 | [`core_company`](../tables/core_company.md) | `risk_tier` | Risk tier | reference | `sn_grc_choice` | Risk tier of the third party. |
 | [`core_company`](../tables/core_company.md) | `vendor_tier` | Third-party tier | reference | `sn_grc_choice` | Tier of the third party. |
@@ -597,7 +606,7 @@ Extends [`sn_grc_document`](../tables/sn_grc_document.md). Inherited columns are
 | `first_run_date` | First acknowledgement | glide_date |  | Date of the first acknowledgement request. |
 | `has_downstream_controls` | Has downstream controls | boolean |  | True if control objectives under the policy have controls. |
 | `kb_article` | Published policy | reference | [`kb_knowledge`](../tables/kb_knowledge.md) | The knowledge article that holds the published policy. |
-| `kb_knowledge_base` | Policy knowledge base | reference | `kb_knowledge_base` | Knowledge base the policy is published to. |
+| `kb_knowledge_base` | Policy knowledge base | reference | [`kb_knowledge_base`](../tables/kb_knowledge_base.md) | Knowledge base the policy is published to. |
 | `last_sync_date` | Last sync date | string |  | When the connected document was last synchronised. |
 | `maximum_exception_duration` | Maximum exception duration (days) | integer |  | Longest allowed exception, in days. |
 | `next_run_time` | Next acknowledgement | glide_date |  | Date of the next acknowledgement request. |
@@ -775,7 +784,7 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
 | `active` | Active | boolean |  | True while the library record is in use. |
-| `attestation` | Attestation | reference | `asmt_metric_type` | Classic questionnaire used to attest items created from this content. |
+| `attestation` | Attestation | reference | [`asmt_metric_type`](../tables/asmt_metric_type.md) | Classic questionnaire used to attest items created from this content. |
 | `category` | Category | reference | `sn_grc_choice` | Category of the content. |
 | `classification` | Classification | reference | `sn_grc_choice` | Classification of the content. |
 | `comments` | Additional comments | journal_input |  | Journal comments. |
@@ -904,7 +913,7 @@ Extends [`planned_task`](../tables/planned_task.md). Inherited columns are not r
 |---|---|---|---|---|
 | `active` | Active | boolean |  | True while the control or risk is in use. |
 | `additional_information` | Additional Information | string |  | Extra free text. |
-| `attestation` | Attestation | reference | `asmt_metric_type` | Classic questionnaire used to attest the item. |
+| `attestation` | Attestation | reference | [`asmt_metric_type`](../tables/asmt_metric_type.md) | Classic questionnaire used to attest the item. |
 | `category` | Category | reference | `sn_grc_choice` | Category of the item. |
 | `classification` | Classification | reference | `sn_grc_choice` | Classification of the item. |
 | `comments` | Additional comments | journal_input |  | Journal comments. |
@@ -1040,7 +1049,7 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | `active` | Active | boolean |  | True while the entity is in scope for GRC. |
 | `alm_asset` | Asset | reference | [`alm_asset`](../tables/alm_asset.md) | The asset this entity stands for, when its source is an asset. |
 | `applies_to` | Applies to record | document_id |  | The source record the entity stands for; read it together with table. |
-| `ast_contract` | Contract | reference | `ast_contract` | The contract this entity stands for, when its source is a contract. |
+| `ast_contract` | Contract | reference | [`ast_contract`](../tables/ast_contract.md) | The contract this entity stands for, when its source is a contract. |
 | `attestation_frequency` | Attestation frequency | string |  | How often the controls of this entity must be attested. |
 | `audit_entry` | Audit entry | boolean |  | True for records kept by internal audit (third line) and hidden from second-line users. |
 | `auto_update_entity_name` | Auto sync entity name | boolean |  | If true, the name follows the source record. |

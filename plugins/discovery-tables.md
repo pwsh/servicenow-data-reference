@@ -423,49 +423,49 @@ Extends [`cmdb_ci_db_catalog`](../tables/cmdb_ci_db_catalog.md). Inherited colum
 | `cluster_name` | Cluster Name | string |  | Cluster Name (inactive) |
 | `keyspace_name` | Keyspace Name | string |  | Keyspace Name (inactive) |
 
-### `cmdb_ci_certificate` Unique Certificate
+### [`cmdb_ci_certificate`](../tables/cmdb_ci_certificate.md) Unique Certificate
 
 Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated here.
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `cert_template` | Certificate Template | string |  | Certificate Template (inactive) |
-| `certificate_file` | Certificate file | file_attachment |  | Certificate file (inactive) |
-| `effective_revocation_date` | Effective Revocation Date | glide_date_time |  | Effective Revocation Date (inactive) |
-| `fingerprint` | Fingerprint | string |  | Fingerprint (inactive) |
-| `fingerprint_algorithm` | Fingerprint algorithm | string |  | Fingerprint algorithm (inactive) |
-| `is_ca` | Is certificate authority | boolean |  | Is certificate authority (inactive) |
-| `is_self_signed` | Is self-signed | boolean |  | Is self-signed (inactive) |
-| `issuer` | Issuer | reference | `cmdb_ci_certificate` | Issuer (inactive) |
-| `issuer_common_name` | Issuer common name | string |  | Issuer common name (inactive) |
-| `issuer_distinguished_name` | Issuer distinguished name | string |  | Issuer distinguished name (inactive) |
-| `key_size` | Key size | integer |  | Key size (inactive) |
-| `other_state` | Other state | string |  | Other state (inactive) |
-| `renewal_tracking` | Renewal tracking | string |  | Renewal tracking (inactive) |
-| `request_resolution_date` | Request Resolution Date | glide_date_time |  | Request Resolution Date (inactive) |
-| `request_revocation_date` | Request Revocation Date | glide_date_time |  | Request Revocation Date (inactive) |
-| `request_submission_date` | Request Submission Date | glide_date_time |  | Request Submission Date (inactive) |
-| `request_type` | Request Type | string |  | Request Type (inactive) |
-| `requester_name` | Requester Name | string |  | Requester Name (inactive) |
-| `revocation_reason` | Revocation Reason | string |  | Revocation Reason (inactive) |
-| `root_issuer` | Root issuer | reference | `cmdb_ci_certificate` | Root issuer (inactive) |
-| `service_type` | Service type | choice |  | Service type (inactive) |
-| `signature_algorithm` | Signature algorithm | string |  | Signature algorithm (inactive) |
-| `state` | State | string |  | State (inactive) |
-| `subject_alternative_name` | Subject alternative name | glide_list | `certificate_domain` | Subject alternative name (inactive) |
-| `subject_common_name` | Subject common name | string |  | Subject common name (inactive) |
-| `subject_country` | Subject country | string |  | Subject country (inactive) |
-| `subject_distinguished_name` | Subject distinguished name | string |  | Subject distinguished name (inactive) |
-| `subject_email` | Subject email | string |  | Subject email (inactive) |
-| `subject_locality` | Subject locality | string |  | Subject locality (inactive) |
-| `subject_organization` | Subject organization | string |  | Subject organization (inactive) |
-| `subject_organizational_unit` | Subject organizational unit | string |  | Subject organizational unit (inactive) |
-| `subject_state` | Subject state | string |  | Subject state (inactive) |
-| `template_enrollment_flags` | Template Enrollment Flags | string |  | Template Enrollment Flags (inactive) |
-| `thumb_print` | Certificate ThumbPrint | string |  | Certificate ThumbPrint (inactive) |
-| `valid_from` | Valid from | glide_date_time |  | Valid from (inactive) |
-| `valid_to` | Valid to | glide_date_time |  | Valid to (inactive) |
-| `version` | Version | integer |  | Version (inactive) |
+| `cert_template` | Certificate Template | string |  | Template at the certificate authority from which the certificate was issued. (inactive) |
+| `certificate_file` | Certificate file | file_attachment |  | The certificate itself as a file. Leave out of exports. (inactive) |
+| `effective_revocation_date` | Effective Revocation Date | glide_date_time |  | When the revocation took effect. Empty if not revoked. (inactive) |
+| `fingerprint` | Fingerprint | string |  | Hash that identifies the certificate. Best key for matching the same certificate across sources. (inactive) |
+| `fingerprint_algorithm` | Fingerprint algorithm | string |  | Method used to calculate the fingerprint. (inactive) |
+| `is_ca` | Is certificate authority | boolean |  | True for certificates of an authority, such as root and intermediate. Exclude them when you list server certificates. (inactive) |
+| `is_self_signed` | Is self-signed | boolean |  | True if the certificate signed itself instead of being issued by an authority. (inactive) |
+| `issuer` | Issuer | reference | [`cmdb_ci_certificate`](../tables/cmdb_ci_certificate.md) | Certificate that signed this one. Can be empty when the chain is incomplete. (inactive) |
+| `issuer_common_name` | Issuer common name | string |  | Short name of the issuer. Use it to group by certificate authority. (inactive) |
+| `issuer_distinguished_name` | Issuer distinguished name | string |  | Full name of the issuer with organization and country. (inactive) |
+| `key_size` | Key size | integer |  | Length of the key in bits. Use it to find weak keys. (inactive) |
+| `other_state` | Other state | string |  | State in words, for when state is Other (inferred). (inactive) |
+| `renewal_tracking` | Renewal tracking | string |  | Whether renewal tasks are created before expiry, and with which priority. (inactive) |
+| `request_resolution_date` | Request Resolution Date | glide_date_time |  | When the certificate authority settled the request. (inactive) |
+| `request_revocation_date` | Request Revocation Date | glide_date_time |  | When someone asked for the revocation. The revocation itself has its own date. (inactive) |
+| `request_submission_date` | Request Submission Date | glide_date_time |  | When the certificate was requested. (inactive) |
+| `request_type` | Request Type | string |  | Format in which the certificate was requested. Technical. (inactive) |
+| `requester_name` | Requester Name | string |  | Requester as plain text. Not a link to sys_user. (inactive) |
+| `revocation_reason` | Revocation Reason | string |  | Why the certificate was revoked. (inactive) |
+| `root_issuer` | Root issuer | reference | [`cmdb_ci_certificate`](../tables/cmdb_ci_certificate.md) | Certificate at the top of the chain. (inactive) |
+| `service_type` | Service type | choice |  | Whether the certificate protects internal or external services. (inactive) |
+| `signature_algorithm` | Signature algorithm | string |  | Method used for the signature. Use it to find outdated ones such as SHA-1. (inactive) |
+| `state` | State | string |  | Life stage of the certificate. Has no value for expired, so compare valid_to with today. (inactive) |
+| `subject_alternative_name` | Subject alternative name | glide_list | `certificate_domain` | All host names the certificate covers, as links to certificate_domain. A list. (inactive) |
+| `subject_common_name` | Subject common name | string |  | Main host name of the certificate. Use it as the label. (inactive) |
+| `subject_country` | Subject country | string |  | Country of the certificate holder as a two-letter code. (inactive) |
+| `subject_distinguished_name` | Subject distinguished name | string |  | Full name of the holder, with all parts in one text. (inactive) |
+| `subject_email` | Subject email | string |  | Email address given for the holder. (inactive) |
+| `subject_locality` | Subject locality | string |  | City of the certificate holder. (inactive) |
+| `subject_organization` | Subject organization | string |  | Organization the certificate was issued to. (inactive) |
+| `subject_organizational_unit` | Subject organizational unit | string |  | Department or unit named in the certificate. Free text, not a link to cmn_department. (inactive) |
+| `subject_state` | Subject state | string |  | State or province of the holder. Not the state of the certificate. (inactive) |
+| `template_enrollment_flags` | Template Enrollment Flags | string |  | Technical flags of the authority's template. (inactive) |
+| `thumb_print` | Certificate ThumbPrint | string |  | Thumbprint of the certificate. Prefer fingerprint for matching. (inactive) |
+| `valid_from` | Valid from | glide_date_time |  | First moment the certificate is valid. (inactive) |
+| `valid_to` | Valid to | glide_date_time |  | Expiry date and time. Main column for expiry reports. (inactive) |
+| `version` | Version | integer |  | X.509 version number. Technical. (inactive) |
 
 ### `cmdb_ci_chassis` Chassis
 
@@ -1163,6 +1163,26 @@ Extends [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md). Inherited columns a
 
 _No own columns were in the export's scope._
 
+### [`cmdb_ci_firewall_device`](../tables/cmdb_ci_firewall_device.md) Firewall Device
+
+Extends [`cmdb_ci_ip_firewall`](../tables/cmdb_ci_ip_firewall.md). Inherited columns are not repeated here.
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `app_version` | Application version | string |  | Version of the application package on the device (inferred), not of the operating system. |
+| `family` | Family | string |  | Product family of the device. |
+| `firewall_manager` | Firewall Manager | reference | [`cmdb_ci_firewall_manager`](../tables/cmdb_ci_firewall_manager.md) | Central manager that controls the device. Empty if none is known. |
+| `ha_role` | High Availability Role | string |  | Role in a high availability pair: standalone, primary or secondary. |
+| `hostname` | Hostname | string |  | Host name of the device. |
+| `ipv6_address` | IPv6 address | string |  | IPv6 address of the device. The inherited ip_address normally holds the IPv4 one. |
+| `ipv6_default_gateway` | IPV6 default gateway | string |  | Gateway the device uses for IPv6 traffic. |
+| `ipv6_link_local_address` | IPv6 link local address | string |  | IPv6 address valid only on the local network segment. |
+| `is_connected` | Is connected | boolean |  | True if the device was connected to its manager at the last discovery (inferred). |
+| `is_deactivated` | Is deactivated | boolean |  | True if the device has been deactivated. |
+| `netmask` | Netmask | string |  | Network mask that belongs to the device address. |
+| `platform_family` | Platform family | string |  | Hardware or virtual platform the device belongs to. |
+| `uptime` | Uptime | string |  | Time since the last restart, stored as text. |
+
 ### `cmdb_ci_firewall_device_group` Firewall Device Group
 
 Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated here.
@@ -1170,62 +1190,62 @@ Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated he
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
 | `device_count` | Device Count | integer |  | Device Count (inactive) |
-| `firewall_manager` | Firewall Manager | reference | `cmdb_ci_firewall_manager` | Firewall Manager (inactive) |
+| `firewall_manager` | Firewall Manager | reference | [`cmdb_ci_firewall_manager`](../tables/cmdb_ci_firewall_manager.md) | Firewall Manager (inactive) |
 | `uuid` | UUID | string |  | UUID (inactive) |
 
-### `cmdb_ci_firewall_manager` Firewall Manager
+### [`cmdb_ci_firewall_manager`](../tables/cmdb_ci_firewall_manager.md) Firewall Manager
 
 Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated here.
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `app_release_date` | Application release date | glide_date_time |  | Application release date (inactive) |
-| `application_version` | Application version | string |  | Application version (inactive) |
-| `cloud_mode` | Cloud mode | string |  | Cloud mode (inactive) |
-| `cpu` | CPU | string |  | CPU (inactive) |
-| `default_gateway` | Default gateway | string |  | Default gateway (inactive) |
-| `family` | Family | string |  | Family (inactive) |
-| `host` | Host | string |  | Host (inactive) |
-| `hostname` | Hostname | string |  | Hostname (inactive) |
-| `ipv6_address` | IPv6 address | string |  | IPv6 address (inactive) |
-| `ipv6_default_gateway` | IPV6 default gateway | string |  | IPV6 default gateway (inactive) |
-| `ipv6_link_local_address` | IPv6 link local address | string |  | IPv6 link local address (inactive) |
-| `memory` | Memory | string |  | Memory (inactive) |
-| `netmask` | Netmask | string |  | Netmask (inactive) |
-| `platform_family` | Platform family | string |  | Platform family (inactive) |
-| `public_ip_address` | Public IP address | string |  | Public IP address (inactive) |
-| `software_version` | Software version | string |  | Software version (inactive) |
-| `uptime` | Uptime | string |  | Uptime (inactive) |
-| `vm_cpuid` | VM cpu id | string |  | VM cpu id (inactive) |
-| `vm_uuid` | VM UUID | string |  | VM UUID (inactive) |
+| `app_release_date` | Application release date | glide_date_time |  | When the installed application package was released. (inactive) |
+| `application_version` | Application version | string |  | Version of the application package on the manager. (inactive) |
+| `cloud_mode` | Cloud mode | string |  | Cloud operating mode of the manager, as text. (inactive) |
+| `cpu` | CPU | string |  | Number of processors, stored as text. (inactive) |
+| `default_gateway` | Default gateway | string |  | Gateway of the management interface. (inactive) |
+| `family` | Family | string |  | Product family of the manager. (inactive) |
+| `host` | Host | string |  | Host name taken from the manager's web address. (inactive) |
+| `hostname` | Hostname | string |  | Host name set on the manager itself. (inactive) |
+| `ipv6_address` | IPv6 address | string |  | IPv6 address used to manage it. (inactive) |
+| `ipv6_default_gateway` | IPV6 default gateway | string |  | IPv6 gateway of the management interface. (inactive) |
+| `ipv6_link_local_address` | IPv6 link local address | string |  | IPv6 address valid only on the local network segment. (inactive) |
+| `memory` | Memory | string |  | Amount of memory, stored as text. (inactive) |
+| `netmask` | Netmask | string |  | Network mask of the management interface. (inactive) |
+| `platform_family` | Platform family | string |  | Hardware or virtual platform the manager belongs to. (inactive) |
+| `public_ip_address` | Public IP address | string |  | Public address of the management interface. A value can mean it is reachable from outside. (inactive) |
+| `software_version` | Software version | string |  | Version of the management software. Use it for patch reports. (inactive) |
+| `uptime` | Uptime | string |  | Time since the last restart, stored as text. (inactive) |
+| `vm_cpuid` | VM cpu id | string |  | Technical processor identifier when the manager is a virtual machine. (inactive) |
+| `vm_uuid` | VM UUID | string |  | Identifier of the virtual machine that runs the manager. (inactive) |
 
-### `cmdb_ci_firewall_sec_policy` Firewall Security Policy
+### [`cmdb_ci_firewall_sec_policy`](../tables/cmdb_ci_firewall_sec_policy.md) Firewall Security Policy
 
 Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated here.
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `action` | Action | string |  | Action (inactive) |
-| `destination_address` | Destination address | string |  | Destination address (inactive) |
-| `destination_interface` | Destination interface | string |  | Destination interface (inactive) |
-| `destination_zones` | Destination zones | string |  | Destination zones (inactive) |
-| `firewall_manager` | Firewall Manager | reference | `cmdb_ci_firewall_manager` | Firewall Manager (inactive) |
-| `first_hit` | First hit | glide_date_time |  | First hit (inactive) |
-| `hits` | Hits | integer |  | Hits (inactive) |
-| `last_audited` | Last audited on | glide_date_time |  | Last audited on (inactive) |
-| `last_audited_by` | Last audited by | reference | [`sys_user`](../tables/sys_user.md) | Last audited by (inactive) |
-| `last_hit` | Last hit | glide_date_time |  | Last hit (inactive) |
-| `ordinal` | Ordinal | integer |  | Ordinal (inactive) |
-| `policy_enabled` | Policy Enabled | boolean |  | Policy Enabled (inactive) |
-| `policy_schedule_name` | Policy Schedule | string |  | Policy Schedule (inactive) |
-| `policy_tags` | Policy tags | string |  | Policy tags (inactive) |
-| `source_address` | Source address | string |  | Source address (inactive) |
-| `source_applications` | Source applications | string |  | Source applications (inactive) |
-| `source_interface` | Source interface | string |  | Source interface (inactive) |
-| `source_services` | Source services | string |  | Source services (inactive) |
-| `source_zones` | Source zones | string |  | Source zones (inactive) |
-| `url_categories` | URL categories | string |  | URL categories (inactive) |
-| `uuid` | UUID | string |  | UUID (inactive) |
+| `action` | Action | string |  | What the rule does with matching traffic, such as allow or deny. (inactive) |
+| `destination_address` | Destination address | string |  | Addresses the traffic goes to. Text that can hold several values or object names. (inactive) |
+| `destination_interface` | Destination interface | string |  | Network interface through which the traffic leaves. (inactive) |
+| `destination_zones` | Destination zones | string |  | Security zones the traffic goes to, as text. (inactive) |
+| `firewall_manager` | Firewall Manager | reference | [`cmdb_ci_firewall_manager`](../tables/cmdb_ci_firewall_manager.md) | Manager the rule was read from. There is no direct link to a device. (inactive) |
+| `first_hit` | First hit | glide_date_time |  | When traffic first matched the rule. Empty can mean never used. (inactive) |
+| `hits` | Hits | integer |  | How often traffic matched the rule. Zero marks a candidate for removal. (inactive) |
+| `last_audited` | Last audited on | glide_date_time |  | When the rule was last reviewed. Empty means no audit is recorded. (inactive) |
+| `last_audited_by` | Last audited by | reference | [`sys_user`](../tables/sys_user.md) | Person who did the last review. (inactive) |
+| `last_hit` | Last hit | glide_date_time |  | When traffic last matched the rule. An old date points to an unused rule. (inactive) |
+| `ordinal` | Ordinal | integer |  | Position of the rule. Firewalls normally apply the first match, so order matters. (inactive) |
+| `policy_enabled` | Policy Enabled | boolean |  | True if the rule is active. Filter on it before you assess exposure. (inactive) |
+| `policy_schedule_name` | Policy Schedule | string |  | Name of the time schedule during which the rule applies. (inactive) |
+| `policy_tags` | Policy tags | string |  | Labels set on the rule in the firewall tool, as text. (inactive) |
+| `source_address` | Source address | string |  | Addresses the traffic comes from. Text that can hold several values or object names. (inactive) |
+| `source_applications` | Source applications | string |  | Applications the rule applies to, as text. (inactive) |
+| `source_interface` | Source interface | string |  | Network interface through which the traffic enters. (inactive) |
+| `source_services` | Source services | string |  | Services or ports the rule applies to, as text. (inactive) |
+| `source_zones` | Source zones | string |  | Security zones the traffic comes from, as text. (inactive) |
+| `url_categories` | URL categories | string |  | Categories of websites the rule applies to. (inactive) |
+| `uuid` | UUID | string |  | Unique identifier of the rule in the firewall tool. (inactive) |
 
 ### `cmdb_ci_ftp_server` FTP Server
 
@@ -1322,7 +1342,7 @@ Extends [`cmdb_ci_computer`](../tables/cmdb_ci_computer.md). Inherited columns a
 | `rom_version` | ROM Version | string |  | ROM Version (inactive) |
 | `secure_boot_status` | Secure Boot Status | string |  | Secure Boot Status (inactive) |
 | `serial_number_logical` | Logical serial number | string |  | Logical serial number (inactive) |
-| `system_board_spare_part_number` | System Board Spare Part Number | reference | `cmdb_hardware_product_model` | System Board Spare Part Number (inactive) |
+| `system_board_spare_part_number` | System Board Spare Part Number | reference | [`cmdb_hardware_product_model`](../tables/cmdb_hardware_product_model.md) | System Board Spare Part Number (inactive) |
 | `uuid` | UUID | string |  | UUID (inactive) |
 | `uuid_logical` | Logical UUID | string |  | Logical UUID (inactive) |
 
@@ -2182,13 +2202,13 @@ Extends [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md). Inherited columns are not r
 |---|---|---|---|---|
 | `sap_patch_info` | Patch Level Info | string |  | Patch Level Info (inactive) |
 
-### `cmdb_ci_sdlc_component` SDLC Component
+### [`cmdb_ci_sdlc_component`](../tables/cmdb_ci_sdlc_component.md) SDLC Component
 
 Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated here.
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `type` | SDLC type | choice |  | SDLC type (inactive) |
+| `type` | SDLC type | choice |  | Whether the component is application code or infrastructure. (inactive) |
 
 ### `cmdb_ci_sdwan_edge` SDWAN Edge
 

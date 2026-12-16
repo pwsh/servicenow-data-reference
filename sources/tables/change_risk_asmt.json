@@ -1,0 +1,33 @@
+{
+  "table": "change_risk_asmt",
+  "label": "Change Risk Assessment",
+  "extends": "asmt_metric_type",
+  "group": "survey",
+  "source": "instance",
+  "description": "A risk questionnaire for changes. It has no columns of its own; all come from asmt_metric_type.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/t_DefineARiskAssessment.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/activate-change-risk-assessment.html"
+  ],
+  "notes": [
+    "condition decides which changes get the questionnaire. Usually the first one that matches is used.",
+    "The total is the sum of normalized_value over the answers in asmt_metric_result. change_risk_asmt_threshold (assessment, score_greater_than, risk) turns the total into a risk.",
+    "Questions are asmt_metric rows with metric_type = this row. Filled-in forms are asmt_assessment_instance rows; change_risk_details links them to the change, and task_id probably does too (inferred)."
+  ],
+  "related_tables": [
+    {
+      "table": "asmt_metric",
+      "via": "asmt_metric.metric_type -> asmt_metric_type",
+      "why": "Questions."
+    },
+    {
+      "table": "change_risk_details",
+      "via": "change_risk_details.change_risk_asmt -> change_risk_asmt",
+      "why": "Calculations that used it."
+    }
+  ],
+  "columns": [],
+  "plugin": "Change Management - Risk Assessment"
+}

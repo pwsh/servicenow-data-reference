@@ -1,0 +1,509 @@
+{
+  "table": "cmn_rota_roster",
+  "label": "Roster",
+  "extends": null,
+  "group": "oncall",
+  "description": "One line of duty inside a shift, such as primary or secondary. It holds the rotation rhythm and the reminder settings.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/config-roster-oncall.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html"
+  ],
+  "notes": [
+    "Default escalation goes through the rosters of a shift by order. If cmn_rota.use_custom_escalation is true, the steps in cmn_rota_esc_step_def count instead.",
+    "Weekday numbers differ: dow_for_rotate has 1 = Monday, rotation_start_dow has 1 = Sunday.",
+    "With 2 reminders at a 10 minute pause, the next person is contacted after 30 minutes, because the first contact also has its waiting time.",
+    "Durations are stored as a date-time counted from 1970-01-01 00:00:00. Convert to seconds before you average or compare.",
+    "Instance check: plugin: Not on a base instance; created by the On-Call Scheduling plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmn_rota",
+      "via": "cmn_rota_roster.rota -> cmn_rota",
+      "why": "Shift and group."
+    },
+    {
+      "table": "cmn_rota_member",
+      "via": "cmn_rota_member.roster -> cmn_rota_roster",
+      "why": "People in the rotation."
+    },
+    {
+      "table": "roster_schedule_span",
+      "via": "roster_schedule_span.roster -> cmn_rota_roster",
+      "why": "Cover and time off."
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the roster takes part in on-call operations.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "attempts",
+      "label": "Number of reminders",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many reminders a silent member gets before escalation moves on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "dow_for_rotate",
+      "label": "Day of week for rotation",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Weekday on which duty changes hands. Here 1 is Monday, unlike rotation_start_dow.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Monday"
+        },
+        {
+          "value": "2",
+          "label": "Tuesday"
+        },
+        {
+          "value": "3",
+          "label": "Wednesday"
+        },
+        {
+          "value": "4",
+          "label": "Thursday"
+        },
+        {
+          "value": "5",
+          "label": "Friday"
+        },
+        {
+          "value": "6",
+          "label": "Saturday"
+        },
+        {
+          "value": "7",
+          "label": "Sunday"
+        }
+      ]
+    },
+    {
+      "name": "forced_communication_channel",
+      "label": "Forced communication channel",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Channel that must be used, whatever the member prefers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "email",
+          "label": "Email"
+        }
+      ]
+    },
+    {
+      "name": "last_reminder_time",
+      "label": "Last reminder time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the last duty reminder was sent for this roster.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the roster, for example primary or secondary.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Position of the roster in the shift; lower is contacted earlier.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "reminder_lead_time",
+      "label": "Reminder lead time (days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days of notice in duty reminders for this roster.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "rota",
+      "label": "Shift",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_rota",
+      "description": "Shift this roster belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "rotation_all_day",
+      "label": "All day rotation",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when duty changes at the day boundary instead of a set clock time.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "rotation_interval_count",
+      "label": "Rotate every",
+      "type": "repeat_count",
+      "choice": false,
+      "reference": null,
+      "description": "Number of intervals between changes, for example 2 with weekly means every two weeks.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "rotation_interval_type",
+      "label": "Rotation interval",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Unit of the rotation: day, week or month.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "daily",
+          "label": "Daily"
+        },
+        {
+          "value": "weekly",
+          "label": "Weekly"
+        },
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        }
+      ]
+    },
+    {
+      "name": "rotation_payload",
+      "label": "Rotation payload",
+      "type": "json",
+      "choice": false,
+      "reference": null,
+      "description": "Technical JSON data of the rotation setup.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "rotation_start_date",
+      "label": "Rotation start date",
+      "type": "integer_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the rotation starts counting from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "rotation_start_dom",
+      "label": "Start rotation on",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Day of the month for a monthly change, when monthly rotation uses a specific day.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "6",
+          "label": "6"
+        },
+        {
+          "value": "7",
+          "label": "7"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "9",
+          "label": "9"
+        },
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "11",
+          "label": "11"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        },
+        {
+          "value": "13",
+          "label": "13"
+        },
+        {
+          "value": "14",
+          "label": "14"
+        },
+        {
+          "value": "15",
+          "label": "15"
+        },
+        {
+          "value": "16",
+          "label": "16"
+        },
+        {
+          "value": "17",
+          "label": "17"
+        },
+        {
+          "value": "18",
+          "label": "18"
+        },
+        {
+          "value": "19",
+          "label": "19"
+        },
+        {
+          "value": "20",
+          "label": "20"
+        },
+        {
+          "value": "21",
+          "label": "21"
+        },
+        {
+          "value": "22",
+          "label": "22"
+        },
+        {
+          "value": "23",
+          "label": "23"
+        },
+        {
+          "value": "24",
+          "label": "24"
+        },
+        {
+          "value": "25",
+          "label": "25"
+        },
+        {
+          "value": "26",
+          "label": "26"
+        },
+        {
+          "value": "27",
+          "label": "27"
+        },
+        {
+          "value": "28",
+          "label": "28"
+        },
+        {
+          "value": "29",
+          "label": "29"
+        },
+        {
+          "value": "30",
+          "label": "30"
+        },
+        {
+          "value": "31",
+          "label": "31"
+        }
+      ]
+    },
+    {
+      "name": "rotation_start_dom_type",
+      "label": "Monthly rotation type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a monthly change is on a fixed day or at the end of the month.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "specific_day",
+          "label": "Specific day"
+        },
+        {
+          "value": "last_working_day_of_month",
+          "label": "Last day of the month"
+        }
+      ]
+    },
+    {
+      "name": "rotation_start_dow",
+      "label": "Start rotation on",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Weekday the rotation starts on. Here 1 is Sunday, unlike dow_for_rotate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Sunday"
+        },
+        {
+          "value": "2",
+          "label": "Monday"
+        },
+        {
+          "value": "3",
+          "label": "Tuesday"
+        },
+        {
+          "value": "4",
+          "label": "Wednesday"
+        },
+        {
+          "value": "5",
+          "label": "Thursday"
+        },
+        {
+          "value": "6",
+          "label": "Friday"
+        },
+        {
+          "value": "7",
+          "label": "Saturday"
+        }
+      ]
+    },
+    {
+      "name": "rotation_start_time",
+      "label": "Rotation start time",
+      "type": "integer_time",
+      "choice": false,
+      "reference": null,
+      "description": "Clock time of the change, in the time zone of the shift's schedule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "send_reminders",
+      "label": "Send on-call reminders",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether this roster's members are reminded of upcoming duty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "time_before_escalation",
+      "label": "Time before escalation",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time from first contacting a silent member to contacting the next one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "time_between_reminders",
+      "label": "Time between reminders",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Pause between two reminders to the same member.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    }
+  ],
+  "source": "instance",
+  "plugin": "On-Call Scheduling",
+  "display_field_confidence": "inferred"
+}

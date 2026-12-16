@@ -1,0 +1,267 @@
+{
+  "table": "cmdb_ci_firewall_manager",
+  "label": "Firewall Manager",
+  "extends": "cmdb_ci",
+  "group": "cmdb-network",
+  "source": "instance",
+  "description": "A central system that controls many firewall devices and their rules, such as Palo Alto Panorama.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-fw.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/disco-firewall-policies.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "Devices, device groups and policies all point here with firewall_manager. It is the common key of the firewall inventory.",
+    "Fortinet devices and policies also have a fortimanager column that points to cmdb_ci_fortimanager_network_manager. Check both columns for Fortinet."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_firewall_device",
+      "via": "cmdb_ci_firewall_device.firewall_manager -> cmdb_ci_firewall_manager",
+      "why": "Managed devices"
+    },
+    {
+      "table": "cmdb_ci_firewall_sec_policy",
+      "via": "cmdb_ci_firewall_sec_policy.firewall_manager -> cmdb_ci_firewall_manager",
+      "why": "Rules"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "extends cmdb_ci",
+      "why": "Owner, support group, status"
+    }
+  ],
+  "columns": [
+    {
+      "name": "app_release_date",
+      "label": "Application release date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the installed application package was released.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "application_version",
+      "label": "Application version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Version of the application package on the manager.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "cloud_mode",
+      "label": "Cloud mode",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Cloud operating mode of the manager, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "cpu",
+      "label": "CPU",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of processors, stored as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "default_gateway",
+      "label": "Default gateway",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Gateway of the management interface.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "family",
+      "label": "Family",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Product family of the manager.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "host",
+      "label": "Host",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Host name taken from the manager's web address.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "hostname",
+      "label": "Hostname",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Host name set on the manager itself.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ipv6_address",
+      "label": "IPv6 address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "IPv6 address used to manage it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ipv6_default_gateway",
+      "label": "IPV6 default gateway",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "IPv6 gateway of the management interface.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "ipv6_link_local_address",
+      "label": "IPv6 link local address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "IPv6 address valid only on the local network segment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "memory",
+      "label": "Memory",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Amount of memory, stored as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "netmask",
+      "label": "Netmask",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Network mask of the management interface.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "platform_family",
+      "label": "Platform family",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Hardware or virtual platform the manager belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "public_ip_address",
+      "label": "Public IP address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Public address of the management interface. A value can mean it is reachable from outside.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "software_version",
+      "label": "Software version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Version of the management software. Use it for patch reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "uptime",
+      "label": "Uptime",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Time since the last restart, stored as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "vm_cpuid",
+      "label": "VM cpu id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical processor identifier when the manager is a virtual machine.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "vm_uuid",
+      "label": "VM UUID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the virtual machine that runs the manager.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "CMDB CI Class Models"
+    }
+  ],
+  "plugin": "CMDB CI Class Models"
+}

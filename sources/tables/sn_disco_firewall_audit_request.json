@@ -1,0 +1,119 @@
+{
+  "table": "sn_disco_firewall_audit_request",
+  "label": "Firewall Audit Request",
+  "extends": "task",
+  "group": "cmdb-network",
+  "description": "A request to review firewall rules for a period. After approval it leads to audit tasks for the reviewers.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/Firewall-audits.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-report-explore.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "State values: -5 Pending, 1 Open, 2 Work in Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Closed Skipped.",
+    "The rules in scope are in sn_disco_firewall_audit_req_sec_pol_m2m.",
+    "The work is in sn_disco_firewall_audit_response_task, which repeats period and year. The decision per rule is in sn_disco_firewall_audit_task_sec_pol_m2m.action.",
+    "Instance check: plugin: Not on a base instance; created by the Firewall Audits and Reporting plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_firewall_sec_policy",
+      "via": "sn_disco_firewall_audit_req_sec_pol_m2m.firewall_audit_request -> sn_disco_firewall_audit_request",
+      "why": "Rules in scope, through the link table"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_disco_firewall_audit_request.approver -> sys_user",
+      "why": "Approver"
+    },
+    {
+      "table": "task",
+      "via": "extends task",
+      "why": "Number, state, assignment, dates"
+    }
+  ],
+  "columns": [
+    {
+      "name": "approver",
+      "label": "Request approver",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who approves or rejects the audit before its tasks are created.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "period",
+      "label": "Audit period",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Quarter, half year or full year that the audit covers. Read it together with year.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting",
+      "choices": [
+        {
+          "value": "q1",
+          "label": "Q1"
+        },
+        {
+          "value": "q2",
+          "label": "Q2"
+        },
+        {
+          "value": "q3",
+          "label": "Q3"
+        },
+        {
+          "value": "q4",
+          "label": "Q4"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "annual",
+          "label": "Annual"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "label": "Tags",
+      "type": "related_tags",
+      "choice": false,
+      "reference": null,
+      "description": "Tags of the audit request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    },
+    {
+      "name": "year",
+      "label": "Audit year",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Year of the audit. Whether it is a calendar or fiscal year is not documented here.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Firewall Audits and Reporting"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Firewall Audits and Reporting",
+  "display_field_confidence": "instance"
+}

@@ -100,7 +100,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
-| `kb_knowledge_base` | `kb_knowledge_base` | `kb_knowledge_base.?` |
+| `kb_knowledge_base` | `kb_knowledge_base` | `kb_knowledge_base.title` |
 | `kb_category` | `kb_category` | `kb_category.?` |
 | `source` | `task` | `source.number` |
 | `version` | `kb_version` | `version.?` |

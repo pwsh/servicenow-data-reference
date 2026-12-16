@@ -1,0 +1,461 @@
+{
+  "table": "proc_po",
+  "label": "Purchase Order",
+  "extends": null,
+  "group": "asset",
+  "description": "One order placed with one vendor. Use it for order status, vendor and payment terms; what was bought is on the lines in proc_po_item.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAPurchaseOrder.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_FollowAPurchaseOrderStatus.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_TablesProcurement.html",
+    "https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html"
+  ],
+  "notes": [
+    "Path from request to cost center: sc_req_item <- proc_po_item.request_line; proc_po_item <- proc_rec_slip_item.purchase_line; proc_rec_slip_item <- alm_asset.receiving_line; then alm_asset.cost_center.",
+    "Shorter path that skips the delivery: proc_po_item <- alm_asset.purchase_line. alm_asset.po_number is plain text and only a fallback.",
+    "The order has no cost center. Use department -> cost_center for the payer, or the cost center of the received assets. The two can differ.",
+    "After a join to the lines the order total repeats for every line. Sum proc_po_item.total_cost, or sum orders without the join.",
+    "The order becomes Received only when all lines are received. For partly delivered orders look at remaining_quantity on the lines.",
+    "Pending Delivery means that assets were created before the goods arrived. The docs do not explain the choice Suspended.",
+    "Money columns are standard currency fields. Each stores the amount as entered, its currency code and a converted value in the system's reference currency. Reports and exports normally show the session currency of the user, so run them as one user and state the currency. The conversion is made when the value is saved, so old values keep their old rate (inferred).",
+    "The checked instance has 20 orders, installed with demo data.",
+    "Instance check: plugin: Not on a base instance; created by the Procurement plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "proc_po_item",
+      "via": "proc_po_item.purchase_order -> proc_po",
+      "why": "Lines: model, quantity and price"
+    },
+    {
+      "table": "proc_rec_slip",
+      "via": "proc_rec_slip.purchase_order -> proc_po",
+      "why": "Deliveries for the order"
+    },
+    {
+      "table": "sc_request",
+      "via": "proc_po.init_request -> sc_request",
+      "why": "Request that started the order"
+    },
+    {
+      "table": "ast_contract",
+      "via": "proc_po.contract -> ast_contract",
+      "why": "Contract the order falls under"
+    },
+    {
+      "table": "cmn_department",
+      "via": "proc_po.department -> cmn_department",
+      "why": "Paying department and its cost center"
+    },
+    {
+      "table": "core_company",
+      "via": "proc_po.vendor -> core_company",
+      "why": "Supplier"
+    },
+    {
+      "table": "alm_stockroom",
+      "via": "proc_po.ship_to -> alm_stockroom",
+      "why": "Where the goods go"
+    }
+  ],
+  "columns": [
+    {
+      "name": "asset_operation",
+      "label": "Asset operation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical marker for an asset action that is currently running on this order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "assigned_to",
+      "label": "Assigned to",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Procurement person who handles the order, not the person who needs the goods.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "bill_to",
+      "label": "Bill to",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Location that pays the bill. It is not a cost center.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "budget_number",
+      "label": "Budget number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Budget number typed as free text, with no link to a budget record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "contract",
+      "label": "Contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Vendor contract under which the goods are bought. Prefer it over the text column vendor_contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "department",
+      "label": "Department",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_department",
+      "description": "Department that pays for the order. Use its cost center, because the order has no cost center column.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Longer text about what is being ordered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "due_by",
+      "label": "Due by",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Payment deadline for the order total, not a delivery date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "expected_delivery",
+      "label": "Expected delivery",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the goods should arrive in the stockroom. Each line has its own copy that can differ.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "init_request",
+      "label": "Initial request",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_request",
+      "description": "Catalog request that led to this order. Empty for orders not raised from the catalog.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_location",
+      "description": "Location recorded on the order. Use ship_to for the delivery stockroom and bill_to for the payer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Purchase order number, the key people quote.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "ordered",
+      "label": "Ordered",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the order was placed with the vendor. Empty while the order is only requested.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "po_date",
+      "label": "PO date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the order record was created, set by default to the creation time.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "received",
+      "label": "Received",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the whole order reached status Received. Empty while any line is still open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "requested",
+      "label": "Requested",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the requester asked for the goods. Defaults to the creation time of the order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "requested_by",
+      "label": "Requested by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who asked for the goods.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who should get the goods. Lines can name somebody else, so prefer the line value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "ship_rate",
+      "label": "Ship rate",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Shipping charge for the order. The docs count it as part of total_cost.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "ship_to",
+      "label": "Ship to",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_stockroom",
+      "description": "Stockroom where the goods should be delivered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "shipping",
+      "label": "Shipping",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Delivery method chosen for the order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement",
+      "choices": [
+        {
+          "value": "15_days_ground",
+          "label": "15 Days Ground"
+        },
+        {
+          "value": "2_days_ground",
+          "label": "2 Day Ground"
+        },
+        {
+          "value": "ground",
+          "label": "Ground"
+        },
+        {
+          "value": "next_day_ground",
+          "label": "Next Day Ground"
+        }
+      ]
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "One-line summary of the order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Order progress, set by the system. Exclude canceled when you sum spend.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement",
+      "choices": [
+        {
+          "value": "canceled",
+          "label": "Canceled"
+        },
+        {
+          "value": "ordered",
+          "label": "Ordered"
+        },
+        {
+          "value": "pending",
+          "label": "Pending Delivery"
+        },
+        {
+          "value": "received",
+          "label": "Received"
+        },
+        {
+          "value": "requested",
+          "label": "Requested"
+        },
+        {
+          "value": "suspended",
+          "label": "Suspended"
+        }
+      ]
+    },
+    {
+      "name": "terms",
+      "label": "Terms",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Payment terms agreed for this order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement",
+      "choices": [
+        {
+          "value": "credit",
+          "label": "Credit"
+        },
+        {
+          "value": "net_30",
+          "label": "Net 30 Days"
+        },
+        {
+          "value": "net_90",
+          "label": "Net 90 Days"
+        }
+      ]
+    },
+    {
+      "name": "total_cost",
+      "label": "Total cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Order value. The docs include shipping, so it can be higher than the sum of the lines.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company that supplies the goods. One order has one vendor.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "vendor_account",
+      "label": "Vendor account",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Our account number at the vendor, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "vendor_contract",
+      "label": "Contract number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Contract number as free text. Use contract for a real link to the contract record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Procurement",
+  "display_field_confidence": "instance"
+}

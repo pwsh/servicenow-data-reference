@@ -612,6 +612,144 @@
       "name_basis": "crosscheck",
       "max_length": 40,
       "doc_confidence": "crosscheck"
+    },
+    {
+      "name": "actions_taken",
+      "label": "Actions taken",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Log of updates on the major incident. Journal text is kept in sys_journal_field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Major Incident Management"
+    },
+    {
+      "name": "lessons_learned",
+      "label": "Findings",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Findings for the review after a major incident, as HTML.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65000,
+      "plugin": "Major Incident Management"
+    },
+    {
+      "name": "major_incident_state",
+      "label": "Major incident state",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Step in the major incident process. Use accepted to list real major incidents; empty means ordinary.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Major Incident Management",
+      "choices": [
+        {
+          "value": "proposed",
+          "label": "Proposed"
+        },
+        {
+          "value": "accepted",
+          "label": "Accepted"
+        },
+        {
+          "value": "rejected",
+          "label": "Rejected"
+        },
+        {
+          "value": "canceled",
+          "label": "Canceled"
+        }
+      ]
+    },
+    {
+      "name": "overview",
+      "label": "Overview",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Overview text for the major incident, as HTML.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65000,
+      "plugin": "Major Incident Management"
+    },
+    {
+      "name": "promoted_by",
+      "label": "Promoted by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who turned it into a major incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Major Incident Management"
+    },
+    {
+      "name": "promoted_on",
+      "label": "Promoted",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When it became a major incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Major Incident Management"
+    },
+    {
+      "name": "proposed_by",
+      "label": "Proposed by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who suggested it as a candidate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Major Incident Management"
+    },
+    {
+      "name": "proposed_on",
+      "label": "Proposed",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When it was suggested as a candidate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Major Incident Management"
+    },
+    {
+      "name": "timeline",
+      "label": "Timeline",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Course of events of the major incident, as HTML.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024000,
+      "plugin": "Major Incident Management"
+    },
+    {
+      "name": "trigger_rule",
+      "label": "Trigger Rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "major_incident_trigger_rule",
+      "description": "Major incident rule that matched this incident. Empty if none did.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
     }
   ]
 }

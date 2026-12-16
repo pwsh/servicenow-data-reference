@@ -12,7 +12,19 @@ Indented = extends the table above. Querying a parent returns rows of all childr
 alm_asset  (Asset)
   alm_hardware  (Hardware)
   alm_license  (Software Entitlement)
+alm_entitlement  (License Entitlement)
+apm_app_indicator_score  (Indicator Score)
+apm_app_score  (CI Score)
+apm_application_profile  (Profile)
+asmt_assessment_instance  (Assessment Instance)
+asmt_metric_result  (Metric Result)
+ast_contract  (Contract)
+business_calendar_span  (Business Calendar Entry)
+  cmn_schedule_span  (Schedule Entry)
+    fiscal_period  (Fiscal Period)
+    roster_schedule_span  (Roster Schedule Entry)
 business_unit  (Business Unit)
+change_risk_details  (Change Risk Details)
 cmdb  (Base Configuration Item)
   cmdb_ci  (Configuration Item)
     cmdb_ci_appl  (Application)
@@ -37,8 +49,13 @@ cmdb  (Base Configuration Item)
         cmdb_ci_lb_nginx  (Nginx Load Balancer)
       cmdb_ci_vcenter  (VMware vCenter Instance)
     cmdb_ci_business_app  (Business Application)
+    cmdb_ci_business_capability  (Business Capability)
     cmdb_ci_business_process  (Business Process)
+    cmdb_ci_certificate  (Unique Certificate)
     cmdb_ci_db_catalog  (Database Catalog)
+    cmdb_ci_firewall_manager  (Firewall Manager)
+    cmdb_ci_firewall_sec_policy  (Firewall Security Policy)
+    cmdb_ci_group  (Group)
     cmdb_ci_hardware  (Hardware)
       cmdb_ci_computer  (Computer)
         cmdb_ci_server  (Server)
@@ -68,8 +85,11 @@ cmdb  (Base Configuration Item)
               cmdb_ci_esx_server  (ESX Server)
           cmdb_ci_win_server  (Windows Server)
       cmdb_ci_netgear  (Network Gear)
+        cmdb_ci_ip_firewall  (IP Firewall)
+          cmdb_ci_firewall_device  (Firewall Device)
         cmdb_ci_ip_router  (IP Router)
         cmdb_ci_ip_switch  (IP Switch)
+    cmdb_ci_information_object  (Information Object)
     cmdb_ci_ip_address  (IP Address)
     cmdb_ci_lb_a10_partition  (A10 Load Balancer Partition)
     cmdb_ci_lb_interface  (Load Balancer Interface)
@@ -79,6 +99,7 @@ cmdb  (Base Configuration Item)
     cmdb_ci_lb_vlan  (Load Balancer VLAN)
     cmdb_ci_network_adapter  (Network Adapter)
     cmdb_ci_rubrik_sla_domain  (Rubrik SLA Domain)
+    cmdb_ci_sdlc_component  (SDLC Component)
     cmdb_ci_service  (Service)
       cmdb_ci_service_auto  (Service Instance)
         cmdb_ci_query_based_service  (Dynamic CI Group)
@@ -97,28 +118,76 @@ cmdb  (Base Configuration Item)
       cmdb_ci_cloud_service_account  (Cloud Service Account)
       cmdb_ci_lb_backend_server  (LB Backend Server)
       cmdb_ci_lb_health_service  (Cloud Load Balancer Health Service)
+      cmdb_ci_lb_listener  (Load Balancer Listener)
       cmdb_ci_vm_instance  (Virtual Machine Instance)
         cmdb_ci_vmware_instance  (VMware Virtual Machine Instance)
+    sn_devops_package  (Package)
+  sn_disco_certmgmt_cmdb_installed_certificate  (Installed Certificate)
+cmdb_ci_outage  (Outage)
+cmdb_health_result  (CMDB Health Result)
+cmdb_key_value  (Key Value)
 cmdb_model  (Product Model)
   cmdb_application_product_model  (Application Model)
+  cmdb_hardware_product_model  (Hardware Model)
   cmdb_software_product_model  (Software Model)
 cmdb_rel_ci  (CI Relationship)
+cmdb_sam_sw_install  (Software Installation)
 cmdb_serial_number  (Serial Number)
 cmdb_software_instance  (Software Instance)
 cmn_cost_center  (Cost Center)
 cmn_department  (Department)
 cmn_location  (Location)
+cmn_rota  (Shift)
+cmn_rota_esc_step_def  (Shift Escalation Step Definition)
+cmn_rota_escalation_set  (Shift Escalation Set)
+cmn_rota_member  (On-call Member)
+cmn_rota_roster  (Roster)
+comm_plan  (Communication Plan)
+  incident_alert  (Incident Communication Plan)
+contract_rel_ci  (Contract CI)
 core_company  (Company)
   customer_account  (Account)
+dmn_demand  (Dmn Demand)
+fm_expense_line  (Expense Line)
+interaction  (Interaction)
 kb_knowledge  (Knowledge)
   kb_template_known_error_article  (Known Error article)
+kb_knowledge_base  (Knowledge Base)
+on_call_escalation  (On-Call Escalation)
 pa_scores_l1  (Score Level 1)
 pa_scores_l2  (Score Level 2)
+pm_portfolio  (Portfolio)
+pm_project  (Pm Project)
+  sn_audit_advanced_engagement_project  (Engagement Project)
+proc_po  (Purchase Order)
+proc_po_item  (Purchase order line items)
+proc_rec_slip  (Receiving Slip)
+proc_rec_slip_item  (Receiving Slip Line)
+resource_plan  (Resource Plan)
 sc_item_option  (Options)
 sc_item_option_mtom  (Variable Ownership)
+sn_apm_tpm_business_application_risk  (Business Application Risk)
+sn_apm_tpm_service_software_model  (Application Service Software Model)
+sn_apm_tpm_technology_lifecycle  (TLM Technology Lifecycle)
+sn_apm_tpm_technology_risk  (TLM Technology Risk)
 sn_bia_dependency  (Dependency)
 sn_bia_result  (Result)
 sn_compliance_m2m_statement_citation  (Control Objective to Citation)
+sn_devops_app  (App)
+sn_devops_artifact_version  (Artifact Version)
+sn_devops_base_planning_item  (Base Planning Item)
+  sn_devops_plan  (Plan)
+  sn_devops_work_item  (Work Item)
+sn_devops_change_reference  (Change Reference)
+sn_devops_commit  (Commit)
+sn_devops_pipeline  (Pipeline)
+sn_devops_pipeline_execution  (Pipeline Execution)
+sn_devops_repository  (Repository)
+sn_devops_step  (Step)
+sn_devops_step_execution  (Step Execution)
+sn_devops_task_execution  (Task Execution)
+sn_devops_test_summary  (Test Summary)
+sn_devops_tool  (DevOps Tool)
 sn_grc_content  (Content)
   sn_compliance_citation  (Citation)
   sn_compliance_policy_statement  (Control objective)
@@ -161,8 +230,14 @@ sys_choice  (Choice)
 sys_group_has_role  (Group Role)
 sys_journal_field  (Journal Entry)
 sys_metadata  (Application File)
+  asmt_metric  (Assessment Metric)
+  asmt_metric_type  (Assessment Metric Type)
+    change_risk_asmt  (Change Risk Assessment)
+  business_calendar  (Business Calendar)
+    cmn_schedule  (Schedule)
   cmdb_model_category  (Model Category)
   cmdb_rel_type  (CI Relationship Type)
+  cmn_skill  (Skill)
   contract_sla  (SLA Definition)
   pa_aggregates  (Time series)
   pa_breakdowns  (Breakdown)
@@ -176,6 +251,7 @@ sys_metadata  (Application File)
   sc_cat_item  (Catalog Item)
     sc_cat_item_guide  (Order guide)
     sc_cat_item_producer  (Record Producer)
+      std_change_record_producer  (Standard Change Template)
   sn_bcm_recovery_tier  (Recovery Tier)
   sn_bcm_timeframe  (Recovery Timeframe)
   sn_bia_template  (BIA template)
@@ -186,24 +262,33 @@ sys_metadata  (Application File)
   sys_dictionary  (Dictionary Entry)
   sys_documentation  (Field Label)
   sys_user_role  (Role)
+sys_object_source  (Source)
 sys_user  (User)
   customer_contact  (Contact)
+  vm_vdr_contact  (Vendor Contact)
+sys_user_delegate  (Delegate)
 sys_user_grmember  (Group Member)
 sys_user_group  (Group)
 sys_user_group_type  (Group Type)
 sys_user_has_role  (User Role)
+sys_user_has_skill  (User Skill)
 sysapproval_approver  (Approval)
 task  (Task)
+  asset_task  (Asset Task)
   change_request  (Change Request)
   change_task  (Change Task)
+  comm_task  (Communication Task)
+    incident_alert_task  (Incident Communication Task)
   incident  (Incident)
   incident_task  (Incident Task)
   planned_task  (Planned Task)
     sn_audit_engagement  (Engagement)
     sn_grc_issue  (Issue)
     sn_vdr_risk_asmt_assessment  (External assessment)
+    sn_vdr_risk_asmt_vdr_tiering_assessment  (Internal assessment)
   problem  (Problem)
   problem_task  (Problem Task)
+  roster_schedule_span_proposal  (Roster schedule entry proposal)
   sc_req_item  (Requested Item)
   sc_request  (Request)
   sc_task  (Catalog Task)
@@ -214,8 +299,13 @@ task  (Task)
     sn_si_task  (Security Incident Response Task)
     wm_task  (Work Order Task)
   sn_bia_analysis  (Impact analysis)
+  sn_cm_core_contract_request  (Contract Request)
   sn_customerservice_case  (Case)
   sn_customerservice_escalation  (Escalation)
+  sn_disco_certmgmt_certificate_task  (Certificate task)
+  sn_disco_certmgmt_task  (Certificate task)
+  sn_disco_firewall_audit_request  (Firewall Audit Request)
+  sn_disco_firewall_rule_task  (Firewall Rule Task)
   sn_doc_task  (Document Task)
   sn_hr_core_case  (HR Case)
     sn_hr_er_case  (Employee Relations Case)
@@ -223,18 +313,26 @@ task  (Task)
   sn_hr_core_task  (HR Task)
   sn_vul_vulnerability  (Vulnerability)
   sn_vulc_result_group  (Remediation Task)
+  std_change_proposal  (Standard Change Proposal)
   sysapproval_group  (Group approval)
 task_ci  (CIs Affected)
 task_cmdb_ci_business_app  (Impacted Business Applications)
 task_cmdb_ci_service  (Impacted Services)
+task_outage  (Outages Tasks Link)
 task_service_offering  (Service Offerings)
 task_sla  (Task SLA)
+time_card  (Time Card)
+treemap_metric  (Treemap Indicator)
+  apm_metric  (Indicator)
 ```
 
 ```mermaid
 graph TD
   alm_asset --> alm_hardware
   alm_asset --> alm_license
+  business_calendar_span --> cmn_schedule_span
+  cmn_schedule_span --> fiscal_period
+  cmn_schedule_span --> roster_schedule_span
   cmdb --> cmdb_ci
   cmdb_ci --> cmdb_ci_appl
   cmdb_ci_appl --> cmdb_ci_app_server
@@ -258,8 +356,13 @@ graph TD
   cmdb_ci_lb_appl --> cmdb_ci_lb_nginx
   cmdb_ci_appl --> cmdb_ci_vcenter
   cmdb_ci --> cmdb_ci_business_app
+  cmdb_ci --> cmdb_ci_business_capability
   cmdb_ci --> cmdb_ci_business_process
+  cmdb_ci --> cmdb_ci_certificate
   cmdb_ci --> cmdb_ci_db_catalog
+  cmdb_ci --> cmdb_ci_firewall_manager
+  cmdb_ci --> cmdb_ci_firewall_sec_policy
+  cmdb_ci --> cmdb_ci_group
   cmdb_ci --> cmdb_ci_hardware
   cmdb_ci_hardware --> cmdb_ci_computer
   cmdb_ci_computer --> cmdb_ci_server
@@ -289,8 +392,11 @@ graph TD
   cmdb_ci_vcenter_server_obj --> cmdb_ci_esx_server
   cmdb_ci_server --> cmdb_ci_win_server
   cmdb_ci_hardware --> cmdb_ci_netgear
+  cmdb_ci_netgear --> cmdb_ci_ip_firewall
+  cmdb_ci_ip_firewall --> cmdb_ci_firewall_device
   cmdb_ci_netgear --> cmdb_ci_ip_router
   cmdb_ci_netgear --> cmdb_ci_ip_switch
+  cmdb_ci --> cmdb_ci_information_object
   cmdb_ci --> cmdb_ci_ip_address
   cmdb_ci --> cmdb_ci_lb_a10_partition
   cmdb_ci --> cmdb_ci_lb_interface
@@ -300,6 +406,7 @@ graph TD
   cmdb_ci --> cmdb_ci_lb_vlan
   cmdb_ci --> cmdb_ci_network_adapter
   cmdb_ci --> cmdb_ci_rubrik_sla_domain
+  cmdb_ci --> cmdb_ci_sdlc_component
   cmdb_ci --> cmdb_ci_service
   cmdb_ci_service --> cmdb_ci_service_auto
   cmdb_ci_service_auto --> cmdb_ci_query_based_service
@@ -318,12 +425,20 @@ graph TD
   cmdb_ci_vm_object --> cmdb_ci_cloud_service_account
   cmdb_ci_vm_object --> cmdb_ci_lb_backend_server
   cmdb_ci_vm_object --> cmdb_ci_lb_health_service
+  cmdb_ci_vm_object --> cmdb_ci_lb_listener
   cmdb_ci_vm_object --> cmdb_ci_vm_instance
   cmdb_ci_vm_instance --> cmdb_ci_vmware_instance
+  cmdb_ci --> sn_devops_package
+  cmdb --> sn_disco_certmgmt_cmdb_installed_certificate
   cmdb_model --> cmdb_application_product_model
+  cmdb_model --> cmdb_hardware_product_model
   cmdb_model --> cmdb_software_product_model
+  comm_plan --> incident_alert
   core_company --> customer_account
   kb_knowledge --> kb_template_known_error_article
+  pm_project --> sn_audit_advanced_engagement_project
+  sn_devops_base_planning_item --> sn_devops_plan
+  sn_devops_base_planning_item --> sn_devops_work_item
   sn_grc_content --> sn_compliance_citation
   sn_grc_content --> sn_compliance_policy_statement
   sn_grc_content --> sn_risk_definition
@@ -334,8 +449,14 @@ graph TD
   sn_grc_m2m_issue_base --> sn_grc_m2m_issue_item
   sn_vul_entry --> sn_vul_nvd_entry
   sn_vul_entry --> sn_vul_third_party_entry
+  sys_metadata --> asmt_metric
+  sys_metadata --> asmt_metric_type
+  asmt_metric_type --> change_risk_asmt
+  sys_metadata --> business_calendar
+  business_calendar --> cmn_schedule
   sys_metadata --> cmdb_model_category
   sys_metadata --> cmdb_rel_type
+  sys_metadata --> cmn_skill
   sys_metadata --> contract_sla
   sys_metadata --> pa_aggregates
   sys_metadata --> pa_breakdowns
@@ -349,6 +470,7 @@ graph TD
   sys_metadata --> sc_cat_item
   sc_cat_item --> sc_cat_item_guide
   sc_cat_item --> sc_cat_item_producer
+  sc_cat_item_producer --> std_change_record_producer
   sys_metadata --> sn_bcm_recovery_tier
   sys_metadata --> sn_bcm_timeframe
   sys_metadata --> sn_bia_template
@@ -360,16 +482,22 @@ graph TD
   sys_metadata --> sys_documentation
   sys_metadata --> sys_user_role
   sys_user --> customer_contact
+  sys_user --> vm_vdr_contact
+  task --> asset_task
   task --> change_request
   task --> change_task
+  task --> comm_task
+  comm_task --> incident_alert_task
   task --> incident
   task --> incident_task
   task --> planned_task
   planned_task --> sn_audit_engagement
   planned_task --> sn_grc_issue
   planned_task --> sn_vdr_risk_asmt_assessment
+  planned_task --> sn_vdr_risk_asmt_vdr_tiering_assessment
   task --> problem
   task --> problem_task
+  task --> roster_schedule_span_proposal
   task --> sc_req_item
   task --> sc_request
   task --> sc_task
@@ -380,8 +508,13 @@ graph TD
   sm_task --> sn_si_task
   sm_task --> wm_task
   task --> sn_bia_analysis
+  task --> sn_cm_core_contract_request
   task --> sn_customerservice_case
   task --> sn_customerservice_escalation
+  task --> sn_disco_certmgmt_certificate_task
+  task --> sn_disco_certmgmt_task
+  task --> sn_disco_firewall_audit_request
+  task --> sn_disco_firewall_rule_task
   task --> sn_doc_task
   task --> sn_hr_core_case
   sn_hr_core_case --> sn_hr_er_case
@@ -389,5 +522,7 @@ graph TD
   task --> sn_hr_core_task
   task --> sn_vul_vulnerability
   task --> sn_vulc_result_group
+  task --> std_change_proposal
   task --> sysapproval_group
+  treemap_metric --> apm_metric
 ```

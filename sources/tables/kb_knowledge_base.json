@@ -1,0 +1,336 @@
+{
+  "table": "kb_knowledge_base",
+  "label": "Knowledge Base",
+  "extends": null,
+  "group": "platform",
+  "description": "A collection of knowledge articles with its own owner, managers and rules.",
+  "display_field": "title",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/create-a-knowledgebase.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/Installed-with-km-core.html"
+  ],
+  "notes": [
+    "Articles point here with kb_knowledge.kb_knowledge_base.",
+    "Who may read or write is not on this row. It is in kb_uc_can_read_mtom, kb_uc_can_contribute_mtom and their cannot counterparts.",
+    "article_validity sets the valid-to date of new articles. Without it they get the year 2100, so they never look expired."
+  ],
+  "related_tables": [
+    {
+      "table": "kb_knowledge",
+      "via": "kb_knowledge.kb_knowledge_base -> kb_knowledge_base",
+      "why": "Articles in it."
+    },
+    {
+      "table": "sys_user",
+      "via": "kb_knowledge_base.owner -> sys_user",
+      "why": "Responsible person."
+    },
+    {
+      "table": "sys_user",
+      "via": "kb_knowledge_base.kb_managers -> sys_user",
+      "why": "Managers (list)."
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the knowledge base is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "application",
+      "label": "Application",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_scope",
+      "description": "Application scope that owns the knowledge base.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "approval_description",
+      "label": "Approval description",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Text that explains who approves articles.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "article_validity",
+      "label": "Article Validity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days until a new article expires by default. Empty leads to a date far in the future.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "card_color",
+      "label": "Card color",
+      "type": "color",
+      "choice": false,
+      "reference": null,
+      "description": "Display color of the knowledge base.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "checklist",
+      "label": "Checklist",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_quality_checklist",
+      "description": "Quality checklist used to rate articles.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "data_policy",
+      "label": "Data policy",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_data_policy2",
+      "description": "Technical data policy that belongs to the knowledge base.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "What the knowledge base is about.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "disable_category_editing",
+      "label": "Disable category editing",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when only knowledge managers may change categories.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "disable_commenting",
+      "label": "Disable commenting",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when readers cannot comment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "disable_mark_as_helpful",
+      "label": "Disable mark as helpful",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when readers cannot vote an article helpful.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "disable_rating",
+      "label": "Disable rating",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when readers cannot give stars.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "disable_suggesting",
+      "label": "Disable suggesting",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when readers cannot flag articles.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "enable_socialqa",
+      "label": "Enable social questions and answers",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether questions and answers between users are allowed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "icon",
+      "label": "Icon",
+      "type": "user_image",
+      "choice": false,
+      "reference": null,
+      "description": "Picture of the knowledge base.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "kb_managers",
+      "label": "Managers",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who manage the content, as a list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "kb_publish_flow",
+      "label": "Publish flow",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_hub_flow",
+      "description": "Flow used to publish an article.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Knowledge Management Artifacts"
+    },
+    {
+      "name": "kb_retire_flow",
+      "label": "Retire flow",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_hub_flow",
+      "description": "Flow used to retire an article.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Knowledge Management Artifacts"
+    },
+    {
+      "name": "kb_version",
+      "label": "Release version",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Technical version of the knowledge feature. Not a content version.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ]
+    },
+    {
+      "name": "mandatory_fields",
+      "label": "Mandatory fields",
+      "type": "slushbucket",
+      "choice": false,
+      "reference": null,
+      "description": "Article fields that authors must fill in.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Sort position, used for pinned articles.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "owner",
+      "label": "Owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person responsible for the knowledge base. Managers are in kb_managers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "question_annotation",
+      "label": "Question annotation",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "Help text shown with questions.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65000
+    },
+    {
+      "name": "table",
+      "label": "Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table that holds the articles, normally kb_knowledge.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "template",
+      "label": "Set default knowledge field values",
+      "type": "template_value",
+      "choice": false,
+      "reference": null,
+      "description": "Preset field values for new articles.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65000
+    },
+    {
+      "name": "title",
+      "label": "Title",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the knowledge base.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "instance"
+}

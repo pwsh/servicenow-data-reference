@@ -23,7 +23,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 |---|---|---|---|---|---|
 | `sn_ce_app_reaction_config_m2m` | App Reaction Config | [`sys_metadata`](../tables/sys_metadata.md) | 4 | `reaction_config`→`sn_ce_reaction_config` |  |
 | `sn_ce_comment` | Comment |  | 13 | `parent_comment`→`sn_ce_comment`, `user`→[`sys_user`](../tables/sys_user.md) | Comments on a content item. |
-| `sn_ce_flag` | Flag |  | 13 | `assessment_instance`→`asmt_assessment_instance`, `user`→[`sys_user`](../tables/sys_user.md) |  |
+| `sn_ce_flag` | Flag |  | 13 | `assessment_instance`→[`asmt_assessment_instance`](../tables/asmt_assessment_instance.md), `user`→[`sys_user`](../tables/sys_user.md) |  |
 | `sn_ce_reaction` | Reaction |  | 11 | `reaction_config`→`sn_ce_reaction_config`, `user`→[`sys_user`](../tables/sys_user.md) |  |
 | `sn_ce_reaction_config` | Reaction Config | [`sys_metadata`](../tables/sys_metadata.md) | 8 |  |  |
 | `sn_ce_view` | View |  | 10 | `user`→[`sys_user`](../tables/sys_user.md) | Views of a content item. |
@@ -71,7 +71,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | `sn_cd_content_mobile` | Mobile Content | `sn_cd_content_base` | 7 | `url_link`→`sn_cd_url_asset`, `video_link`→`sn_cd_url_asset` |  |
 | `sn_cd_content_news` | Article Content | `sn_cd_content_base` | 12 | `company_event`→`sn_cd_company_event`, `content_template`→`sn_cd_content_template` |  |
 | `sn_cd_content_notification` | Notification Content | `sn_cd_content_base` | 6 | `teams_url`→`sn_cd_url_asset` |  |
-| `sn_cd_content_portal` | Portal Content | `sn_cd_content_base` | 32 | `schedule`→`cmn_schedule`, `url_asset`→`sn_cd_url_asset`, `video_link`→`sn_cd_url_asset` |  |
+| `sn_cd_content_portal` | Portal Content | `sn_cd_content_base` | 32 | `schedule`→[`cmn_schedule`](../tables/cmn_schedule.md), `url_asset`→`sn_cd_url_asset`, `video_link`→`sn_cd_url_asset` |  |
 | `sn_cd_content_processor` | Content Processor | [`sys_metadata`](../tables/sys_metadata.md) | 5 | `processor`→`sys_hub_flow`, `provider_mapping`→`sn_cd_content_provider_mapping` |  |
 | `sn_cd_content_provider` | Content Provider | [`sys_metadata`](../tables/sys_metadata.md) | 4 |  |  |
 | `sn_cd_content_provider_mapping` | Content Provider Mapping | [`sys_metadata`](../tables/sys_metadata.md) | 4 | `content_type`→`sn_cd_content_type`, `provider`→`sn_cd_content_provider` |  |
@@ -127,7 +127,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 |---|---|---|---|---|---|
 | `sn_ex_sp_pro_application_category` | Application category |  | 8 |  |  |
 | `sn_ex_sp_pro_feedback_configuration` | Feedback Configuration | [`sys_metadata`](../tables/sys_metadata.md) | 21 | `feedback_portal`→`sp_portal` |  |
-| `sn_ex_sp_pro_feedback_definition` | Feedback Definition | `asmt_metric_type` | 28 | `applicable_pages`→`sp_page`, `applicable_topics`→`topic`, `assignment_group`→[`sys_user_group`](../tables/sys_user_group.md), `assignment_groups`→[`sys_user_group`](../tables/sys_user_group.md), `audience`→`user_criteria`, `email_notification`→`sysevent_email_action`, `excluded_pages`→`sp_page`, `portals`→`sp_portal`, `survey`→`asmt_metric_type`, `survey_rating_metric`→`asmt_metric` |  |
+| `sn_ex_sp_pro_feedback_definition` | Feedback Definition | [`asmt_metric_type`](../tables/asmt_metric_type.md) | 28 | `applicable_pages`→`sp_page`, `applicable_topics`→`topic`, `assignment_group`→[`sys_user_group`](../tables/sys_user_group.md), `assignment_groups`→[`sys_user_group`](../tables/sys_user_group.md), `audience`→`user_criteria`, `email_notification`→`sysevent_email_action`, `excluded_pages`→`sp_page`, `portals`→`sp_portal`, `survey`→[`asmt_metric_type`](../tables/asmt_metric_type.md), `survey_rating_metric`→[`asmt_metric`](../tables/asmt_metric.md) |  |
 | `sn_ex_sp_pro_feedback_submission` | Feedback submission |  | 12 | `feedback_definition`→`sn_ex_sp_pro_feedback_definition`, `portal`→`sp_portal`, `portal_page`→`sp_page`, `user`→[`sys_user`](../tables/sys_user.md) |  |
 | `sn_ex_sp_pro_feedback_task` | Feedback Task | [`task`](../tables/task.md) | 4 | `assessment_response`→`asmt_assessment_instance_question`, `feedback_definition`→`sn_ex_sp_pro_feedback_definition`, `feedback_provided_by`→[`sys_user`](../tables/sys_user.md) | Follow-up on employee feedback. |
 | `sn_ex_sp_pro_m2m_application_topic` | Application topic |  | 8 | `application`→`sn_ex_sp_pro_web_application`, `topic`→`topic` |  |

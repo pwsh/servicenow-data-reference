@@ -1,0 +1,834 @@
+{
+  "table": "asmt_metric",
+  "label": "Assessment Metric",
+  "extends": "sys_metadata",
+  "group": "survey",
+  "description": "One question of a survey or assessment, with its answer type, range and weight.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/c_AssessmentMetrics.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/c_AssessmentMetricCategories.html",
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/t_DefineARiskAssessment.html"
+  ],
+  "notes": [
+    "Average only questions of one datatype with the same min and max, or use scaled_value from the results.",
+    "If scale is low, a small number is the good answer. Turn it around before comparing.",
+    "Edits also change how old answers look. The docs warn against changing the meaning of a question that is in use.",
+    "Date, date-time and text questions have no score."
+  ],
+  "related_tables": [
+    {
+      "table": "asmt_metric_type",
+      "via": "asmt_metric.metric_type -> asmt_metric_type",
+      "why": "Survey that owns the question."
+    },
+    {
+      "table": "asmt_metric_result",
+      "via": "asmt_metric_result.metric -> asmt_metric",
+      "why": "Answers."
+    },
+    {
+      "table": "asmt_metric",
+      "via": "asmt_metric.depends_on -> asmt_metric",
+      "why": "Parent question."
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the question is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "add_info_label",
+      "label": "Additional information label",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Caption of the extra text box.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "ai_reasoning_label",
+      "label": "AI Reasoning label",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Caption of the AI reasoning box.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "allow_add_info",
+      "label": "Allow additional information",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the respondent can add free text to the answer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "allow_not_applicable",
+      "label": "Allow not applicable",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether not applicable is a possible answer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "auto_gen",
+      "label": "Auto dependent",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the system created the question as a follow-up.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_metric_category",
+      "description": "Category that groups the question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "cond_question",
+      "label": "Ask question",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether to still ask when a default answer exists.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "condition",
+      "label": "Condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Filter on the records a reference question offers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "context",
+      "label": "Context",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_cs_virtual_agent_context",
+      "description": "Virtual agent setting for the question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Glide Conversation Server"
+    },
+    {
+      "name": "correct_answer",
+      "label": "Correct answer",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Right answer as a number, for quizzes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "correct_answer_checkbox",
+      "label": "Correct answer",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Right answer for a checkbox question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Checked"
+        },
+        {
+          "value": "0",
+          "label": "Unchecked"
+        }
+      ]
+    },
+    {
+      "name": "correct_answer_choice",
+      "label": "Correct answer",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "asmt_metric_definition",
+      "description": "Right options for a choice question, as a list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "correct_answer_template",
+      "label": "Correct answer",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "asmt_template_definition",
+      "description": "Right options when the question uses an answer template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "correct_answer_yesno",
+      "label": "Correct answer",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Right answer for a yes or no question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "0",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "custom_metric",
+      "label": "Custom Metric",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_custom_metric",
+      "description": "Custom question type used by the question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "datatype",
+      "label": "Data type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Answer type. Decides which result column holds the answer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment",
+      "choices": [
+        {
+          "value": "attachment",
+          "label": "Attachment"
+        },
+        {
+          "value": "checkbox",
+          "label": "Checkbox"
+        },
+        {
+          "value": "choice",
+          "label": "Choice"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        },
+        {
+          "value": "date",
+          "label": "Date"
+        },
+        {
+          "value": "datetime",
+          "label": "Date/Time"
+        },
+        {
+          "value": "duration",
+          "label": "Duration"
+        },
+        {
+          "value": "imagescale",
+          "label": "Image Scale"
+        },
+        {
+          "value": "scale",
+          "label": "Likert Scale"
+        },
+        {
+          "value": "multiplecheckbox",
+          "label": "Multiple Selection"
+        },
+        {
+          "value": "long",
+          "label": "Number"
+        },
+        {
+          "value": "numericscale",
+          "label": "Numeric Scale"
+        },
+        {
+          "value": "percentage",
+          "label": "Percentage"
+        },
+        {
+          "value": "ranking",
+          "label": "Ranking"
+        },
+        {
+          "value": "rating",
+          "label": "Ratings"
+        },
+        {
+          "value": "reference",
+          "label": "Reference"
+        },
+        {
+          "value": "string",
+          "label": "String"
+        },
+        {
+          "value": "template",
+          "label": "Template"
+        },
+        {
+          "value": "boolean",
+          "label": "Yes/No"
+        }
+      ]
+    },
+    {
+      "name": "default_value_field",
+      "label": "Default answer",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "Field from which the default answer is read.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "depends_on",
+      "label": "Depends on",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_metric",
+      "description": "Parent question. This one appears only after a certain answer there.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Tooltip of the question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "details",
+      "label": "Details",
+      "type": "translated_html",
+      "choice": false,
+      "reference": null,
+      "description": "Longer explanation shown with the question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "displayed_when",
+      "label": "Displayed when",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "asmt_metric_definition",
+      "description": "Options of the parent question that make this one appear.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "displayed_when_checkbox",
+      "label": "Displayed when",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Checkbox answer of the parent that makes this one appear.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Checked"
+        },
+        {
+          "value": "0",
+          "label": "Unchecked"
+        }
+      ]
+    },
+    {
+      "name": "displayed_when_template",
+      "label": "Displayed when",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "asmt_template_definition",
+      "description": "Template options of the parent that make this one appear.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "displayed_when_yesno",
+      "label": "Displayed when",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Yes or no answer of the parent that makes this one appear.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "0",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Duration value belonging to the question. Its use was not checked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "field_validation",
+      "label": "Field validation",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_cs_field_script_validator",
+      "description": "Format check for the answer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "hide_label",
+      "label": "Hide label",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the question text is hidden on the form.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "is_default",
+      "label": "Default",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks the question as default. Meaning not documented in the pages read.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "mandatory",
+      "label": "Mandatory",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the question must be answered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "max",
+      "label": "Max",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Highest possible answer. Needed to read a raw score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "max_weight",
+      "label": "Max weight",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Upper limit of the weight.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "maximum_normalization_input",
+      "label": "Maximum normalization input",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Technical option for how scores are normalized.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "method",
+      "label": "Method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Where the value comes from: the respondent, a default, or a script.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "metric_type",
+      "label": "Type",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_metric_type",
+      "description": "Survey or assessment that contains the question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "min",
+      "label": "Min",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Lowest possible answer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Short name of the question. The full wording is in question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Place of the question in the survey.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "plugin",
+      "label": "Dependent plugin",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Plugin this metric depends on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Assessment",
+      "choices": [
+        {
+          "value": "com.snc.asset_management",
+          "label": "Asset Management"
+        },
+        {
+          "value": "com.snc.cmdb",
+          "label": "CMDB"
+        },
+        {
+          "value": "com.snc.core",
+          "label": "Core"
+        },
+        {
+          "value": "com.snc.cost_management",
+          "label": "Cost Management"
+        },
+        {
+          "value": "com.snc.procurement",
+          "label": "Procurement"
+        },
+        {
+          "value": "com.snc.software_asset_management",
+          "label": "Software Asset Management"
+        }
+      ]
+    },
+    {
+      "name": "question",
+      "label": "Question",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Wording shown to the respondent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "randomize_answers",
+      "label": "Randomize answers",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether answer options appear in random order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "read_only",
+      "label": "Read only",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the respondent cannot change the answer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "reference_table",
+      "label": "Reference table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table from which a reference question offers records.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "scale",
+      "label": "Scale definition",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a high or a low number is the good result. Check it before ranking.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment",
+      "choices": [
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "name": "scored",
+      "label": "Scored",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the answer counts in the result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "script",
+      "label": "Script",
+      "type": "script",
+      "choice": false,
+      "reference": null,
+      "description": "Script that computes the value when no person answers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "sn_sig_asmt_track_progress_in_portal",
+      "label": "Track progress in portal",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the question counts for progress in the portal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "source_field",
+      "label": "Source field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "Field that passes an extra value into the question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "string_option",
+      "label": "String option",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Size of the text box.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Assessment",
+      "choices": [
+        {
+          "value": "short",
+          "label": "Single line"
+        },
+        {
+          "value": "wide",
+          "label": "Single line wide"
+        },
+        {
+          "value": "multiline",
+          "label": "Multiline"
+        }
+      ]
+    },
+    {
+      "name": "template",
+      "label": "Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_template",
+      "description": "Reusable set of answer options.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "value_parameters",
+      "label": "Value parameters",
+      "type": "simple_name_values",
+      "choice": false,
+      "reference": null,
+      "description": "Technical name and value pairs passed to the question.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Assessment"
+    },
+    {
+      "name": "weight",
+      "label": "Weight",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Importance of the question against others in its category.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Assessment"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Assessment",
+  "display_field_confidence": "instance",
+  "preinstalled": "first-list"
+}

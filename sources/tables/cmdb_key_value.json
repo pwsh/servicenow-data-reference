@@ -1,0 +1,80 @@
+{
+  "table": "cmdb_key_value",
+  "label": "Key Value",
+  "extends": null,
+  "group": "cmdb-core",
+  "description": "Tags of CIs, mostly from cloud resources: one row per CI and tag. Use it to group cloud CIs by tags such as cost center, owner or environment.",
+  "display_field": "key",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/azure-vm-pattern.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/aws-classic-lb-pattern.html"
+  ],
+  "notes": [
+    "Join: configuration_item = cmdb_ci.sys_id, once per tag name, for example with key = owner. Without the filter on key every CI appears once per tag.",
+    "To list untagged CIs use a left join with key in the join condition and look for empty results.",
+    "Tag values are free text. Match them to cost centers or people by text, and expect misses.",
+    "The tag sits on the resource that was tagged, such as the virtual machine instance or the cloud load balancer, not on the server CI that belongs to it.",
+    "Filter on key, not on the column called tag.",
+    "The checked instance has no rows."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci",
+      "via": "cmdb_key_value.configuration_item -> cmdb_ci",
+      "why": "CI with the tag"
+    },
+    {
+      "table": "cmdb_ci_vm_instance",
+      "via": "cmdb_key_value.configuration_item -> cmdb_ci_vm_instance",
+      "why": "Cloud virtual machines"
+    }
+  ],
+  "columns": [
+    {
+      "name": "configuration_item",
+      "label": "Configuration item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "CI that carries the tag.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "key",
+      "label": "Key",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the tag. Spelling and case can differ between clouds and teams.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 254
+    },
+    {
+      "name": "tag",
+      "label": "Tag",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical grouping mark for the key. The tag name itself is in key.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 254
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Value of the tag, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 254
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "instance"
+}

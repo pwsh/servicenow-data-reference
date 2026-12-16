@@ -1,0 +1,827 @@
+{
+ "table": "resource_plan",
+ "label": "Resource Plan",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "actual_cost",
+   "label": "Actual cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Cost of the hours worked so far, from approved time cards."
+  },
+  {
+   "name": "actual_hours",
+   "label": "Actual hours",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Hours worked so far, summed from time cards."
+  },
+  {
+   "name": "allocated_cost",
+   "label": "Confirmed / Allocated cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Cost of the confirmed or allocated hours."
+  },
+  {
+   "name": "allocated_hours",
+   "label": "Confirmed / Allocated hours",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Hours confirmed or allocated by the resource manager. Compare with planned_hours for the gap."
+  },
+  {
+   "name": "allocated_members_list",
+   "label": "Confirmed / Allocated users",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "People confirmed or allocated. List of sys_ids."
+  },
+  {
+   "name": "assigned_cost",
+   "label": "Assigned cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Cost of the assigned hours."
+  },
+  {
+   "name": "assigned_hours",
+   "label": "Assigned hours",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Hours assigned to people."
+  },
+  {
+   "name": "assignment_type",
+   "label": "Assignment type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "Kind of assignment, as text."
+  },
+  {
+   "name": "distribution",
+   "label": "Allocation type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "weekly",
+     "label": "Weekly"
+    },
+    {
+     "value": "monthly",
+     "label": "Monthly"
+    },
+    {
+     "value": "plan_duration",
+     "label": "Plan duration"
+    }
+   ],
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Length of each allocation: a week, a month or the whole plan."
+  },
+  {
+   "name": "distribution_type",
+   "label": "Allocation spread",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "even",
+     "label": "Even"
+    },
+    {
+     "value": "front_load",
+     "label": "Front load"
+    }
+   ],
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "How hours are spread over the days: evenly or as early as possible."
+  },
+  {
+   "name": "employee_type",
+   "label": "Employee type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "Kind of employee wanted, as text."
+  },
+  {
+   "name": "end_date",
+   "label": "End date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Last day of the plan."
+  },
+  {
+   "name": "extension",
+   "label": "Extension",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "requested",
+     "label": "Requested"
+    },
+    {
+     "value": "completed",
+     "label": "Allocated"
+    }
+   ],
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Whether a longer period was requested or has been allocated. Empty if never extended."
+  },
+  {
+   "name": "extension_request_type",
+   "label": "Extension Request Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Unit in which the extension was requested (inferred)."
+  },
+  {
+   "name": "extension_start_date",
+   "label": "Extension start date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "First day of the extended period."
+  },
+  {
+   "name": "extension_value",
+   "label": "Extension value",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Amount requested for the extension, in the unit of extension_request_type (inferred)."
+  },
+  {
+   "name": "fte",
+   "label": "FTE",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Number of full-time people requested. Filled when request_type is FTE."
+  },
+  {
+   "name": "group_resource",
+   "label": "Group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Group asked to supply the people. The main link for team workload."
+  },
+  {
+   "name": "is_roll_up_from_allocations",
+   "label": "Roll up from allocations",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Technical flag: the plan takes its totals from its allocations."
+  },
+  {
+   "name": "man_days",
+   "label": "Person days",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Person days requested. Filled when request_type is Person Days."
+  },
+  {
+   "name": "members_list",
+   "label": "Members list",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Named people requested, when specific members were chosen. List of sys_ids."
+  },
+  {
+   "name": "members_preference",
+   "label": "Members preference",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Whether all, any or only specific members are requested."
+  },
+  {
+   "name": "migration",
+   "label": "Migration",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "in_progress",
+     "label": "In progress"
+    },
+    {
+     "value": "completed",
+     "label": "Completed"
+    },
+    {
+     "value": "failed",
+     "label": "Migration failed"
+    }
+   ],
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "Progress of moving the plan to resource assignments (inferred)."
+  },
+  {
+   "name": "notes",
+   "label": "Notes",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Entry field for notes. The history is in the journal table."
+  },
+  {
+   "name": "notes_list",
+   "label": "Notes History",
+   "type": "journal_list",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Technical field that shows earlier notes."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Number of the plan, used as display value."
+  },
+  {
+   "name": "operational_work_type",
+   "label": "Operational work type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "ktlo",
+     "label": "KTLO"
+    },
+    {
+     "value": "admin",
+     "label": "Admin"
+    },
+    {
+     "value": "meeting",
+     "label": "Meeting"
+    },
+    {
+     "value": "training",
+     "label": "Training"
+    },
+    {
+     "value": "ooo",
+     "label": "Out of office"
+    },
+    {
+     "value": "external_labor",
+     "label": "External labor"
+    },
+    {
+     "value": "time_off",
+     "label": "Time off"
+    },
+    {
+     "value": "appointment",
+     "label": "Appointment"
+    },
+    {
+     "value": "call",
+     "label": "Phone call"
+    }
+   ],
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Kind of work outside projects, such as meetings or training."
+  },
+  {
+   "name": "partition",
+   "label": "Partition",
+   "type": "reference",
+   "reference": "sn_spm_ewd_partition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "SPM Enterprise-Wide Deployment",
+   "description": "Data partition that decides who may see the row. Set by the system."
+  },
+  {
+   "name": "percent_allocated",
+   "label": "% Plan",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Share of the planned hours that has been allocated."
+  },
+  {
+   "name": "percent_capacity",
+   "label": "% Capacity",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Share of the capacity requested, for plans in percent."
+  },
+  {
+   "name": "plan_type",
+   "label": "Plan type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "task",
+     "label": "Task"
+    },
+    {
+     "value": "operational_work",
+     "label": "Operational work"
+    }
+   ],
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Whether the plan is for a task or for daily operations."
+  },
+  {
+   "name": "planned_cost",
+   "label": "Planned cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "First cost estimate: planned hours times hourly rate."
+  },
+  {
+   "name": "planned_hours",
+   "label": "Planned hours",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Hours requested. Use this for demand on people."
+  },
+  {
+   "name": "planned_schedule",
+   "label": "Planned schedule",
+   "type": "reference",
+   "reference": "cmn_schedule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Working calendar used to calculate the planned hours."
+  },
+  {
+   "name": "portfolio",
+   "label": "Portfolio",
+   "type": "reference",
+   "reference": "pm_portfolio",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Project Portfolio Suite",
+   "description": "Portfolio the plan belongs to."
+  },
+  {
+   "name": "program",
+   "label": "Program",
+   "type": "reference",
+   "reference": "pm_program",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Project Portfolio Suite",
+   "description": "Program the plan belongs to."
+  },
+  {
+   "name": "rate_model",
+   "label": "Rate model",
+   "type": "reference",
+   "reference": "rate_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Rates used to turn hours into cost."
+  },
+  {
+   "name": "rate_override",
+   "label": "Rate override",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "True if resource_rate replaces the normal hourly rate."
+  },
+  {
+   "name": "request_type",
+   "label": "Request type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Unit of the request: hours, FTE, person days or percent of capacity."
+  },
+  {
+   "name": "resource_rate",
+   "label": "Resource rate",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Manual hourly rate. Only used when rate_override is true."
+  },
+  {
+   "name": "resource_type",
+   "label": "Resource type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "group",
+     "label": "Group"
+    },
+    {
+     "value": "user",
+     "label": "User"
+    },
+    {
+     "value": "role",
+     "label": "Role"
+    },
+    {
+     "value": "attribute",
+     "label": "Attribute"
+    }
+   ],
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "What is requested: a group, a user, a role or an attribute."
+  },
+  {
+   "name": "role",
+   "label": "Role",
+   "type": "reference",
+   "reference": "resource_role",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Project role requested, not a system access role."
+  },
+  {
+   "name": "short_description",
+   "label": "Name",
+   "type": "string",
+   "max_length": 130,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Name of the plan."
+  },
+  {
+   "name": "skills",
+   "label": "Skills",
+   "type": "glide_list",
+   "reference": "cmn_skill",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Skills the people should have. List of sys_ids."
+  },
+  {
+   "name": "start_date",
+   "label": "Start date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "First day of the plan."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "10",
+     "label": "Cancel in progress"
+    },
+    {
+     "value": "11",
+     "label": "Confirmed"
+    },
+    {
+     "value": "12",
+     "label": "Confirmation in progress"
+    },
+    {
+     "value": "13",
+     "label": "Completion in progress"
+    },
+    {
+     "value": "9",
+     "label": "Allocation in progress"
+    },
+    {
+     "value": "1",
+     "label": "Planning"
+    },
+    {
+     "value": "2",
+     "label": "Requested"
+    },
+    {
+     "value": "3",
+     "label": "Allocated"
+    },
+    {
+     "value": "4",
+     "label": "Rejected"
+    },
+    {
+     "value": "5",
+     "label": "Change"
+    },
+    {
+     "value": "6",
+     "label": "Work In progress"
+    },
+    {
+     "value": "7",
+     "label": "Completed"
+    },
+    {
+     "value": "8",
+     "label": "Canceled"
+    }
+   ],
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Status as a number. 1 to 3 are Planning, Requested and Allocated. 4 is Rejected, 7 Completed, 8 Canceled, 11 Confirmed."
+  },
+  {
+   "name": "state_change_from_raw",
+   "label": "State change from allocation workbench",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Technical flag: the state was changed in the allocation workbench."
+  },
+  {
+   "name": "task",
+   "label": "Task",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Project, demand or other ticket the people are needed for. Empty for operational work (inferred)."
+  },
+  {
+   "name": "top_task",
+   "label": "Top task",
+   "type": "reference",
+   "reference": "planned_task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Project Portfolio Suite",
+   "description": "Project at the top of the task tree. Use it to total a whole project."
+  },
+  {
+   "name": "user_resource",
+   "label": "User",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "resource_plan",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Person requested, when resource_type is user."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-plan-form.html",
+  "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-plan-form-tabs.html",
+  "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-form.html",
+  "https://www.servicenow.com/docs/r/it-business-management/resource-management/request-extension-allocated-resource-plan.html"
+ ],
+ "plugin": "SPM Enterprise-Wide Deployment"
+}

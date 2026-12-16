@@ -39,31 +39,38 @@ sources:
 | `user_base` | User base | string (choice) |  | instance | Number of users. |
 | `active_user_count` | Active user count | integer |  | instance | Active users out of the user base. |
 | `technology_stack` | Technology stack | string (choice) |  | instance | Technology stack the application is built on. |
-| `application_category` | Application category | string |  | inferred, NOT on base instance (name inferred) | Purpose or function category for rationalization. |
-| `application_family` | Application family | string |  | inferred, NOT on base instance (name inferred) | Set of related applications. |
-| `planned_disposition` | Planned disposition | string |  | inferred, NOT on base instance (name inferred) | Invest, sustain, migrate, retire style decision. |
+| `application_category` | Application category | reference | `apm_application_category` | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Purpose or function category for rationalization. |
+| `apm_application_family` | Application family | reference | `apm_application_family` | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Set of related applications. (Docs/older name: `application_family`.) |
+| `planned_disposition` | Planned disposition | string (choice) |  | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Invest, sustain, migrate, retire style decision. |
 | `support_vendor` | Support vendor | reference | `core_company` | instance | Vendor currently supporting the app. |
 | `contract_end_date` | Contract end date | glide_date |  | instance | Expiry of subscription or support contract. |
-| `active` | Active | boolean |  | instance |  |
-| `age_in_month` | Age in months | string |  | instance |  |
-| `application_manager` | Application portfolio manager | reference | `sys_user` | instance |  |
-| `appraisal_fiscal_type` | Score trend frequency | string (choice) |  | instance |  |
-| `audience_type` | Audience type | string (choice) |  | instance |  |
-| `business_criticality` | Business criticality | string (choice) |  | instance |  |
-| `certified` | Certified | boolean |  | instance |  |
-| `cmdb_software_product_model` | Software model | reference | `cmdb_software_product_model` | instance |  |
-| `currency` | Currency | string (choice) |  | instance |  |
-| `data_classification` | Data classification | string (choice) |  | instance |  |
-| `emergency_tier` | Emergency tier | string (choice) |  | instance |  |
-| `it_application_owner` | IT Application owner | reference | `sys_user` | instance |  |
-| `last_change_date` | Last change applied date | glide_date |  | instance |  |
-| `next_assessment_date` | Next assessment date | glide_date |  | instance |  |
-| `organization_unit_count` | Organization unit count | integer |  | instance |  |
-| `platform` | Platform | string (choice) |  | instance |  |
-| `product_support_status` | Product support status | string (choice) |  | instance |  |
-| `software_license` | License | reference | `alm_license` | instance |  |
-| `url` | Application URL | url |  | instance |  |
-| `work_notes` | Work notes | journal_input |  | instance |  |
+| `active` | Active | boolean |  | instance | False if the application record is no longer in use. |
+| `age_in_month` | Age in months | string |  | instance | Months since the installed date, stored as text. Convert it before calculating. |
+| `application_manager` | Application portfolio manager | reference | `sys_user` | instance | Person who manages the application portfolio, not the owner of this single application. |
+| `appraisal_fiscal_type` | Score trend frequency | string (choice) |  | instance | Period length used for the score trend of the application. |
+| `audience_type` | Audience type | string (choice) |  | instance | Who uses the application, such as other businesses, consumers or departments. |
+| `business_criticality` | Business criticality | string (choice) |  | instance | How important the application is for the business. The main column for ranking applications. |
+| `certified` | Certified | boolean |  | instance | True if the application meets the rules of the organization. |
+| `cmdb_software_product_model` | Software model | reference | `cmdb_software_product_model` | instance | Software model this application corresponds to. |
+| `currency` | Currency | string (choice) |  | instance | How far the installed version is behind the newest one. Not about money. |
+| `data_classification` | Data classification | string (choice) |  | instance | How sensitive the data in the application is, from public to highly sensitive. |
+| `emergency_tier` | Emergency tier | string (choice) |  | instance | How important the application is in an emergency. Separate from business criticality. |
+| `it_application_owner` | IT Application owner | reference | `sys_user` | instance | Responsible owner on the IT side. The business side is in the inherited owned_by column (inferred). |
+| `last_change_date` | Last change applied date | glide_date |  | instance | Day the last upgrade, fix or patch was installed. |
+| `next_assessment_date` | Next assessment date | glide_date |  | instance | Day the application should be assessed again. |
+| `organization_unit_count` | Organization unit count | integer |  | instance | Number of organization units that use the application (inferred from the label). |
+| `platform` | Platform | string (choice) |  | instance | Operating system or cloud the application runs on. |
+| `product_support_status` | Product support status | string (choice) |  | instance | Support status of the product, as text. |
+| `software_license` | License | reference | `alm_license` | instance | License asset linked to the application. |
+| `url` | Application URL | url |  | instance | Web address of the application. |
+| `work_notes` | Work notes | journal_input |  | instance | Internal notes. This is an entry field, the history is in the journal table. |
+| `accessibility_level` | Accessibility level | string (choice) |  | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Accessibility rating of the application, from A to AAA. |
+| `apm_application_profile` | Application scoring profile | reference | `apm_application_profile` | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Scoring profile that decides which indicators and weights apply. Empty means no profile is set. |
+| `migration_strategy` | Migration Strategy | string (choice) |  | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | How the application will be moved. Only meaningful when the planned disposition is Migrate. |
+| `planned_disposition_date` | Planned disposition date | glide_date |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Day the planned disposition should take effect. |
+| `portfolio` | Portfolio | reference | `pm_portfolio` | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Portfolio the application belongs to. |
+| `reasoning` | Reasoning | string |  | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Why this planned disposition was chosen. |
+| `target_business_app` | Target Business Application | reference | `cmdb_ci_business_app` | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Application this one moves to in a migration. |
 
 ## Inherited columns available on `cmdb_ci_business_app`
 
@@ -220,6 +227,17 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `serverless` | Serverless |
 | `flutter` | Flutter |
 
+### Choice values for `cmdb_ci_business_app.planned_disposition`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `invest` | Invest |
+| `sustain` | Sustain |
+| `migrate` | Migrate |
+| `retire` | Retire |
+
 ### Choice values for `cmdb_ci_business_app.appraisal_fiscal_type`
 
 Filter on the value; the label is translated (see concepts/localization-notes.md).
@@ -308,6 +326,27 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `servicenow` | ServiceNow |
 | `google` | Google Cloud Platform |
 
+### Choice values for `cmdb_ci_business_app.accessibility_level`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `a` | A (lowest) |
+| `aa` | AA (mid-range) |
+| `aaa` | AAA (highest) |
+
+### Choice values for `cmdb_ci_business_app.migration_strategy`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `rehost` | Rehost |
+| `replatform` | Replatform |
+| `repurchase` | Repurchase |
+| `refactor` | Refactor |
+
 ## Outgoing references from `cmdb_ci_business_app` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -317,11 +356,16 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `vendor` | `core_company` | `vendor.name` |
 | `apm_business_process` | `cmdb_ci_business_process` | `apm_business_process.name` |
 | `platform_host` | `cmdb_ci_business_app` | `platform_host.name` |
+| `application_category` | `apm_application_category` | `application_category.?` |
+| `apm_application_family` | `apm_application_family` | `apm_application_family.?` |
 | `support_vendor` | `core_company` | `support_vendor.name` |
 | `application_manager` | `sys_user` | `application_manager.name` |
 | `cmdb_software_product_model` | `cmdb_software_product_model` | `cmdb_software_product_model.display_name` |
 | `it_application_owner` | `sys_user` | `it_application_owner.name` |
 | `software_license` | `alm_license` | `software_license.display_name` |
+| `apm_application_profile` | `apm_application_profile` | `apm_application_profile.name` |
+| `portfolio` | `pm_portfolio` | `portfolio.name` |
+| `target_business_app` | `cmdb_ci_business_app` | `target_business_app.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `company` | `core_company` | `company.name` |
@@ -335,8 +379,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cost_center` | `cmn_cost_center` | `cost_center.name` |
 | `location` | `cmn_location` | `location.name` |
 | `asset` | `alm_asset` | `asset.display_name` |
-| `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
-| `schedule` | `cmn_schedule` | `schedule.?` |
+| `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.name` |
+| `schedule` | `cmn_schedule` | `schedule.name` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
 | `attested_by` | `sys_user` | `attested_by.name` |
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
@@ -350,13 +394,22 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `cmdb_ci_business_app` | `platform_host` | `cmdb_ci_business_app` |
+| `cmdb_ci_business_app` | `target_business_app` | `cmdb_ci_business_app` |
+| `dmn_demand` | `business_applications` | `cmdb_ci_business_app` |
+| `pm_project` | `business_applications` | `cmdb_ci_business_app` |
+| `sn_apm_tpm_business_application_risk` | `cmdb_ci_business_app` | `cmdb_ci_business_app` |
+| `sn_devops_app` | `business_app` | `cmdb_ci_business_app` |
 | `sn_vul_app_vulnerable_item` | `business_application` | `cmdb_ci_business_app` |
 | `sn_vul_entry` | `business_application` | `cmdb_ci_business_app` |
 | `sn_vul_entry` | `business_applications` | `cmdb_ci_business_app` |
 | `sn_vulc_test` | `business_application` | `cmdb_ci_business_app` |
 | `sn_vulc_test` | `business_applications` | `cmdb_ci_business_app` |
+| `task` | `cmdb_ci_business_app` | `cmdb_ci_business_app` |
 | `task_cmdb_ci_business_app` | `business_application` | `cmdb_ci_business_app` |
 | `alm_asset` | `ci` | `cmdb_ci` |
+| `alm_entitlement` | `allocated_to` | `cmdb_ci` |
+| `apm_app_indicator_score` | `cmdb_ci_business_app` | `cmdb_ci` |
+| `apm_app_score` | `cmdb_ci_business_app` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
 | `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
 | `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
@@ -366,13 +419,21 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_ci_outage` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_health_result` | `ci` | `cmdb_ci` |
+| `cmdb_key_value` | `configuration_item` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_sam_sw_install` | `installed_on` | `cmdb_ci` |
 | `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `contract_rel_ci` | `ci_item` | `cmdb_ci` |
+| `fm_expense_line` | `ci` | `cmdb_ci` |
+| `incident_alert` | `source_ci` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_devops_step` | `configuration_item` | `cmdb_ci` |
 | `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |

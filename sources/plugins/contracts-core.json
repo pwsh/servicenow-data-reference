@@ -1,0 +1,103 @@
+{
+  "slug": "contracts-core",
+  "title": "Contracts Core",
+  "install": {
+    "name": "Contracts Core",
+    "id": "sn_cm_core",
+    "kind": "store_app",
+    "version": "3.6.4",
+    "export": "instance-planning",
+    "installed_with": [
+      "Legal and Contracts Common Utilities (sn_lco_cmn) 1.2.4"
+    ]
+  },
+  "labels": [
+    "Contracts Core",
+    "Legal and Contracts Common Utilities"
+  ],
+  "summary": "The base layer for writing, reviewing, approving and signing contracts, used by Contract Management Pro. It handles the work up to the signature; the contract itself is a record in ast_contract.",
+  "what_it_adds": [
+    "Contract requests, a child of task, for new contracts, amendments and renewals.",
+    "Contract documents with revisions, review tasks and signing tasks.",
+    "A library of clauses, template rules and contract types.",
+    "Connections to outside document storage and electronic signature services.",
+    "Tables for scoring the risk of legal and contract records.",
+    "The column ast_contract.ongoing_contract_event, which shows an open amendment or renewal."
+  ],
+  "data": [
+    {
+      "table": "sn_cm_core_contract_request",
+      "holds": "One request for a new, changed or renewed contract.",
+      "written_by": "Employees who need a contract, and the contracts team."
+    },
+    {
+      "table": "sn_cm_core_contract_request_m2m_contract_repository",
+      "holds": "Link between a request and its record in ast_contract.",
+      "written_by": "The application (inferred)."
+    },
+    {
+      "table": "sn_cm_core_contract_execution",
+      "holds": "The process that builds a contract and gets it signed, with its status.",
+      "written_by": "The application (inferred)."
+    },
+    {
+      "table": "sn_cm_core_signer_task",
+      "holds": "One signature that is needed.",
+      "written_by": "The application creates it and the signer completes it (inferred)."
+    },
+    {
+      "table": "sn_cm_core_contract_type",
+      "holds": "A kind of contract.",
+      "written_by": "Contract administrators; some come with the application (inferred)."
+    }
+  ],
+  "dependencies": [
+    "Legal and Contracts Common Utilities (sn_lco_cmn), installed at the same time. Other dependencies were not checked."
+  ],
+  "license": "Not checked for Contracts Core itself. The docs describe Contract Management Pro for Legal Service Delivery, which builds on it, as separately licensed.",
+  "pdi_notes": [
+    "Installed with demo data on 2026-12-16, but almost empty: 10 contract types, 1 link between a contract type and a contract model, and 1 application property. The other tables have no rows.",
+    "Table and column names could be checked, but not how real rows look."
+  ],
+  "table_notes": {
+    "sn_cm_core_contract_request_m2m_contract_repository": "Joins a request to its record in ast_contract.",
+    "sn_cm_core_contract_execution": "The process that builds and signs a contract. Links a request (any task) to ast_contract.",
+    "sn_cm_core_amendment_history": "Old and new values of contract fields changed by an amendment.",
+    "sn_cm_core_contract_type": "List of contract types. 10 rows on the checked instance.",
+    "sn_cm_core_contract_type_m2m_contract_model": "Maps contract types to contract models, which ast_contract uses.",
+    "sn_cm_core_contract_configuration": "Setup that says which template and contract table a request uses.",
+    "sn_cm_core_contract_repository_mapping": "Says which request fields are copied to the contract record.",
+    "sn_cm_core_contract_template_rule": "Rules that choose a template.",
+    "sn_cm_core_parent_child_mapping": "Fields that a child contract takes over from its parent.",
+    "sn_cm_core_document": "A contract document.",
+    "sn_cm_core_document_revision": "One version of a contract document, with approval and review status.",
+    "sn_cm_core_review_task": "Task for a colleague to review a document.",
+    "sn_cm_core_signer_task": "One person's signature. signature_date_time shows when it was given.",
+    "sn_cm_core_signer_rule": "Rules that choose who signs for our company.",
+    "sn_cm_core_clause": "Standard clauses for use in contracts.",
+    "sn_cm_core_clause_variation": "Alternative wording of a clause.",
+    "sn_cm_core_integration_esignature": "Setup of an electronic signature service.",
+    "sn_cm_core_integration_external_storage": "Setup of an outside document store.",
+    "sn_lco_overall_risk_assessment_score": "Total risk score and level for one task.",
+    "sn_lco_risk_response": "Score and reasoning for one risk factor.",
+    "sn_lco_risk_factor": "One thing that is looked at when scoring risk, with its weight.",
+    "sn_lco_risk_assessment": "Setup of a risk assessment for a table."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-cml-feature-compare.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cncore-cr-state-status.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-linking-parent-child.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cncore-properties-installed.html",
+    "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-install-mcp-app.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Do not confuse this with Contract Management (com.snc.contract_management), an older and separate plugin from IT asset management. That plugin owns ast_contract and its links to assets and users. Contracts Core adds the request, document and signature steps, and points to ast_contract for the contract itself.",
+    "For expiry dates, renewal, vendor and value, query ast_contract. For how long drafting or signing takes, query sn_cm_core_contract_request.",
+    "Contracts entered straight into ast_contract have no request here. Do not count requests to get the number of contracts.",
+    "The docs describe Contract Management Pro, a larger application on top of this one. Some of its statuses and features may be missing when only Contracts Core is installed.",
+    "Table notes are based mostly on table and column names, because the docs pages used here do not describe each table.",
+    "By default a reminder about an expiring contract goes out 30 days before the end (property sn_cm_core.contract_expiring_days)."
+  ]
+}

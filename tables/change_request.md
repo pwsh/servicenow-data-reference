@@ -63,16 +63,18 @@ sources:
 | `std_change_producer_version` | Standard Change Template version | reference | `std_change_producer_version` | instance | Standard change template version used to create the change. |
 | `chg_model` | Model | reference | `chg_model` | instance | Change model governing states and approvals. Docs describe change models; the column name is not confirmed. |
 | `cab_required` | CAB required | boolean |  | instance | Whether CAB approval is needed. Docs say CAB is required by type; the column is not confirmed. |
-| `cab_date_time` | CAB date/time | glide_date_time |  | instance |  |
-| `cab_delegate` | CAB delegate | reference | `sys_user` | instance |  |
-| `change_manager` | Change manager | reference | `sys_user` | instance |  |
-| `chg_model_template` | Change Model Template | reference | `chg_template` | instance |  |
-| `copied_from` | Copied from | reference | `change_request` | instance |  |
-| `exclude_from_conflict_detection` | Exclude from conflict detection | boolean |  | instance |  |
-| `on_hold_task` | On Hold Change Tasks | glide_list | `change_task` | instance |  |
-| `risk_and_compliance_attributes` | Risk and compliance attributes | dynamic_attribute_store |  | instance |  |
-| `risk_and_compliance_category` | Risk and compliance category | reference | `dynamic_category` | instance |  |
-| `unauthorized` | Unauthorized | boolean |  | instance |  |
+| `cab_date_time` | CAB date/time | glide_date_time |  | instance | Date and time of the CAB meeting. Compare with the similar column cab_date. |
+| `cab_delegate` | CAB delegate | reference | `sys_user` | instance | Person who attends the CAB meeting for the assignee. |
+| `change_manager` | Change manager | reference | `sys_user` | instance | Change manager responsible for this change. Not the assignee. |
+| `chg_model_template` | Change Model Template | reference | `chg_template` | instance | Template of the change model used for this change. |
+| `copied_from` | Copied from | reference | `change_request` | instance | Change request that this one was copied from. |
+| `exclude_from_conflict_detection` | Exclude from conflict detection | boolean |  | instance | True when conflict checks skip this change. No conflict found then proves nothing. |
+| `on_hold_task` | On Hold Change Tasks | glide_list | `change_task` | instance | Change tasks put on hold together with the change, as a list. |
+| `risk_and_compliance_attributes` | Risk and compliance attributes | dynamic_attribute_store |  | instance | Risk and compliance details, all packed in one dynamic field. |
+| `risk_and_compliance_category` | Risk and compliance category | reference | `dynamic_category` | instance | Category that decides which risk and compliance details apply. |
+| `unauthorized` | Unauthorized | boolean |  | instance | True when the work was found without approval beforehand. |
+| `devops_change` | DevOps change | boolean |  | instance, plugin: [DevOps Data Model](../plugins/devops-change-velocity.md) | Marks a change handled through DevOps. Added by the DevOps data model. |
+| `risk_value` | Risk value | integer |  | instance, plugin: [Change Management - Risk Assessment](../plugins/change-risk-assessment.md) | Total score of the risk questionnaire. The resulting level is in risk. |
 
 ## Inherited columns available on `change_request`
 
@@ -143,6 +145,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sn_esign_document` | reference | `sys_attachment` | `task` |
 | `sn_esign_esignature_configuration` | reference | `sn_esign_configuration` | `task` |
 | `sn_hr_le_activity` | reference | `sn_hr_le_activity_base` | `task` |
+| `cmdb_ci_business_app` | reference | `cmdb_ci_business_app` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -193,17 +196,18 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 Filter on the value; the label is translated (see concepts/localization-notes.md).
 
-| Value | Label |
-|---|---|
-| `Hardware` | Hardware |
-| `Software` | Software |
-| `Service` | Service |
-| `System Software` | System Software |
-| `Applications Software` | Applications Software |
-| `Network` | Network |
-| `Telecom` | Telecom |
-| `Documentation` | Documentation |
-| `Other` | Other |
+| Value | Label | Added by |
+|---|---|---|
+| `Hardware` | Hardware | base |
+| `Software` | Software | base |
+| `Service` | Service | base |
+| `System Software` | System Software | base |
+| `Applications Software` | Applications Software | base |
+| `Network` | Network | base |
+| `Telecom` | Telecom | base |
+| `Documentation` | Documentation | base |
+| `Other` | Other | base |
+| `DevOps` | DevOps | [DevOps Data Model](../plugins/devops-change-velocity.md) |
 
 ### Choice values for `change_request.reason`
 
@@ -295,12 +299,13 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
-| `contract` | `ast_contract` | `contract.?` |
+| `contract` | `ast_contract` | `contract.vendor_contract` |
 | `universal_request` | `task` | `universal_request.number` |
 | `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sn_esign_document` | `sys_attachment` | `sn_esign_document.file_name` |
 | `sn_esign_esignature_configuration` | `sn_esign_configuration` | `sn_esign_esignature_configuration.?` |
 | `sn_hr_le_activity` | `sn_hr_le_activity_base` | `sn_hr_le_activity.?` |
+| `cmdb_ci_business_app` | `cmdb_ci_business_app` | `cmdb_ci_business_app.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `change_request` or its parents)
@@ -308,16 +313,30 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `change_request` | `copied_from` | `change_request` |
+| `change_risk_details` | `change_request` | `change_request` |
 | `change_task` | `change_request` | `change_request` |
+| `dmn_demand` | `change` | `change_request` |
 | `incident` | `caused_by` | `change_request` |
 | `incident` | `rfc` | `change_request` |
 | `problem` | `rfc` | `change_request` |
 | `sn_customerservice_case` | `caused_by` | `change_request` |
 | `sn_customerservice_case` | `change` | `change_request` |
+| `sn_devops_change_reference` | `change_request` | `change_request` |
+| `sn_devops_step_execution` | `change_request` | `change_request` |
 | `sn_si_incident` | `change_request` | `change_request` |
 | `sn_vulc_result_group` | `change_request` | `change_request` |
+| `std_change_proposal` | `change_requests` | `change_request` |
+| `std_change_proposal` | `created_from_change` | `change_request` |
+| `asmt_assessment_instance` | `task_id` | `task` |
+| `cmdb_ci_outage` | `task_number` | `task` |
+| `cmdb_health_result` | `additional_tasks` | `task` |
+| `cmdb_health_result` | `task` | `task` |
+| `comm_plan` | `source` | `task` |
+| `dmn_demand` | `related_records` | `task` |
+| `fm_expense_line` | `task` | `task` |
 | `kb_knowledge` | `source` | `task` |
 | `problem` | `first_reported_by_task` | `task` |
+| `resource_plan` | `task` | `task` |
 | `sm_order` | `initiated_from` | `task` |
 | `sm_task` | `initiated_from` | `task` |
 | `sn_grc_profile` | `task` | `task` |
@@ -333,8 +352,10 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
+| `task_outage` | `task` | `task` |
 | `task_service_offering` | `task` | `task` |
 | `task_sla` | `task` | `task` |
+| `time_card` | `task` | `task` |
 
 ## Related tables and join paths
 

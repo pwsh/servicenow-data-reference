@@ -157,7 +157,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `firmware_manufacturer` | `core_company` | `firmware_manufacturer.name` |
 | `most_frequent_user` | `sys_user` | `most_frequent_user.name` |
 | `processor_name` | `samp_processor_definition` | `processor_name.?` |
-| `os_install` | `cmdb_sam_sw_install` | `os_install.?` |
+| `os_install` | `cmdb_sam_sw_install` | `os_install.display_name` |
 | `cmdb_ci_vm_object` | `cmdb_ci_vm_object` | `cmdb_ci_vm_object.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
@@ -174,8 +174,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `department` | `cmn_department` | `department.name` |
 | `location` | `cmn_location` | `location.name` |
 | `asset` | `alm_asset` | `asset.display_name` |
-| `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
-| `schedule` | `cmn_schedule` | `schedule.?` |
+| `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.name` |
+| `schedule` | `cmn_schedule` | `schedule.name` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
 | `attested_by` | `sys_user` | `attested_by.name` |
 | `business_unit` | `business_unit` | `business_unit.name` |
@@ -190,6 +190,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | From table | Column | Points at |
 |---|---|---|
 | `alm_asset` | `ci` | `cmdb_ci` |
+| `alm_entitlement` | `allocated_to` | `cmdb_ci` |
+| `apm_app_indicator_score` | `cmdb_ci_business_app` | `cmdb_ci` |
+| `apm_app_score` | `cmdb_ci_business_app` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
 | `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
 | `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
@@ -199,13 +202,21 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_ci_outage` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_health_result` | `ci` | `cmdb_ci` |
+| `cmdb_key_value` | `configuration_item` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_sam_sw_install` | `installed_on` | `cmdb_ci` |
 | `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `contract_rel_ci` | `ci_item` | `cmdb_ci` |
+| `fm_expense_line` | `ci` | `cmdb_ci` |
+| `incident_alert` | `source_ci` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_devops_step` | `configuration_item` | `cmdb_ci` |
 | `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |

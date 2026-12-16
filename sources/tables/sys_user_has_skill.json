@@ -1,0 +1,174 @@
+{
+  "table": "sys_user_has_skill",
+  "label": "User Skill",
+  "extends": null,
+  "group": "people",
+  "description": "One skill of one person, with the level and the dates it is valid.",
+  "display_field": "skill",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/exploring-skills-management.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/assign-it-skills-users.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/define-skill-level-type.html"
+  ],
+  "notes": [
+    "The same skill can come directly and through a group, so count distinct user and skill.",
+    "Current skills: active is true and skill_expiration_date is empty or in the future. Whether expiry switches active off was not checked.",
+    "An empty skill_level means the person has the skill without a rated level.",
+    "Compare levels by the number on cmn_skill_level, and only within one level type."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user",
+      "via": "sys_user_has_skill.user -> sys_user",
+      "why": "The person."
+    },
+    {
+      "table": "cmn_skill",
+      "via": "sys_user_has_skill.skill -> cmn_skill",
+      "why": "The skill."
+    },
+    {
+      "table": "sys_user_group",
+      "via": "sys_user_has_skill.inherited_from -> sys_user_group",
+      "why": "Group that gave it."
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the person's skill assignment is valid now.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "included_in_skill",
+      "label": "Included in skill",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_has_skill",
+      "description": "The person's broader skill that brought this one along.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "included_in_skill_instance",
+      "label": "Included in skill instance",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_skill_contains",
+      "description": "Rule that links the broader skill with this one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "inherited",
+      "label": "Inherited",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the skill was not given directly but came through a group or broader skill.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "inherited_from",
+      "label": "Inherited from",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that passed on the skill. Empty for a direct assignment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "skill",
+      "label": "Skill",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_skill",
+      "description": "The skill.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "skill_acquisition_date",
+      "label": "Skill acquisition date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the person gained the skill.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "skill_expiration_date",
+      "label": "Skill expiration date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the skill lapses, for example a certificate. Empty means no date was set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "skill_level",
+      "label": "Skill level",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_skill_level",
+      "description": "Proficiency of the person. Empty when no level was set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "skill_level_inherited",
+      "label": "Skill level inherited",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the level also came by inheritance.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Skills Management"
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who has the skill.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Skills Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Skills Management",
+  "display_field_confidence": "instance",
+  "preinstalled": "first-list"
+}

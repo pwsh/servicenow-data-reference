@@ -1,0 +1,855 @@
+{
+ "table": "change_risk_asmt",
+ "label": "Change Risk Assessment",
+ "release": "brazil",
+ "extends": "asmt_metric_type",
+ "ancestors": [
+  "asmt_metric_type",
+  "sys_metadata"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "survey",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether the survey or assessment can be sent out."
+  },
+  {
+   "name": "allow_public",
+   "label": "Allow Public",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether people without a login can answer."
+  },
+  {
+   "name": "allow_retake",
+   "label": "Allow retake",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether answers can be changed after submitting, until the deadline."
+  },
+  {
+   "name": "anonymize",
+   "label": "Anonymize responses",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "True when the respondent is removed from the answers. Do not expect names then."
+  },
+  {
+   "name": "business_rule",
+   "label": "Business rule",
+   "type": "reference",
+   "reference": "sys_script",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical generated rule that creates assessable records."
+  },
+  {
+   "name": "chat_survey",
+   "label": "Chat Survey",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Glide Conversation Server",
+   "description": "Whether the survey runs in virtual agent chats."
+  },
+  {
+   "name": "classification",
+   "label": "Classification",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "questionnaire_template",
+     "label": "Questionnaire template"
+    },
+    {
+     "value": "document_request_template",
+     "label": "Document request template"
+    },
+    {
+     "value": "tiering_questionnaire_template",
+     "label": "Tiering questionnaire template"
+    },
+    {
+     "value": "fourth_party_template",
+     "label": "Fourth-party template"
+    },
+    {
+     "value": "irq_template",
+     "label": "IRQ template"
+    }
+   ],
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Template kind used in third-party risk. Ignore it for normal surveys."
+  },
+  {
+   "name": "condition",
+   "label": "Condition",
+   "type": "conditions",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Filter that picks the records to assess from the table."
+  },
+  {
+   "name": "default_filter",
+   "label": "Default matrix filter",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Preselected filter in decision matrixes."
+  },
+  {
+   "name": "delete_business_rule",
+   "label": "Deletion business rule",
+   "type": "reference",
+   "reference": "sys_script",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical generated rule that removes assessable records."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "translated_text",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "What the survey or assessment is for."
+  },
+  {
+   "name": "disable_ui_action",
+   "label": "Disable UI Action",
+   "type": "reference",
+   "reference": "sys_ui_action",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical generated button, counterpart of enable_ui_action."
+  },
+  {
+   "name": "display_all_filters",
+   "label": "Display all filters",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether every filter choice is shown."
+  },
+  {
+   "name": "display_field",
+   "label": "Filter field",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Field that supplies the filter choices in matrixes and scorecards."
+  },
+  {
+   "name": "duration",
+   "label": "Assessment duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Time allowed for answering, counted from when the survey is sent."
+  },
+  {
+   "name": "enable_ui_action",
+   "label": "Enable UI Action",
+   "type": "reference",
+   "reference": "sys_ui_action",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical generated button that starts assessing a record."
+  },
+  {
+   "name": "end_note",
+   "label": "End note",
+   "type": "translated_html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Closing text for the respondent."
+  },
+  {
+   "name": "enforce_condition",
+   "label": "Enforce condition",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "True when assessable records that stop matching the condition are deleted."
+  },
+  {
+   "name": "evaluation_method",
+   "label": "Evaluation method",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "assessment",
+     "label": "Assessment"
+    },
+    {
+     "value": "survey",
+     "label": "Survey"
+    },
+    {
+     "value": "quiz",
+     "label": "Quiz"
+    },
+    {
+     "value": "attestation",
+     "label": "Legacy Attestation"
+    },
+    {
+     "value": "attestation_v2",
+     "label": "Attestation"
+    },
+    {
+     "value": "risk_assessment",
+     "label": "Risk Assessment"
+    },
+    {
+     "value": "vdr_risk_asmt",
+     "label": "Third-party risk assessment"
+    }
+   ],
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Kind of definition. Filter on survey to leave out quizzes, attestations and risk assessments."
+  },
+  {
+   "name": "filter_condition",
+   "label": "Filter condition",
+   "type": "conditions",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Filter for the records offered as filter choices."
+  },
+  {
+   "name": "filter_table",
+   "label": "Filter table",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table that supplies the filter choices."
+  },
+  {
+   "name": "grc_classification",
+   "label": "Classification",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Classification used by the GRC applications."
+  },
+  {
+   "name": "grc_type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Privacy"
+    }
+   ],
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "GRC subtype, such as privacy."
+  },
+  {
+   "name": "introduction",
+   "label": "Introduction",
+   "type": "translated_html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Opening text for the respondent."
+  },
+  {
+   "name": "job",
+   "label": "Scheduled job",
+   "type": "reference",
+   "reference": "sys_trigger",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical job that sends recurring assessments."
+  },
+  {
+   "name": "live_feed",
+   "label": "Live feed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether live feed groups are created for new assessable records."
+  },
+  {
+   "name": "ms_adaptive_cards",
+   "label": "Outlook Actionable Message",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether the survey can be answered inside an Outlook message."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "translated_text",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Name of the survey or assessment."
+  },
+  {
+   "name": "not_show_intro_note",
+   "label": "Do not show survey introduction notes",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Service Portal Surveys",
+   "description": "Whether the opening text is hidden."
+  },
+  {
+   "name": "notify_if_overdue",
+   "label": "Notify manager if overdue",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether the manager is told about late answers."
+  },
+  {
+   "name": "notify_user",
+   "label": "Send notifications",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether respondents get emails about new and nearly due surveys."
+  },
+  {
+   "name": "one_click_survey",
+   "label": "One Click Survey",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Service Portal Surveys",
+   "description": "Whether one click in the message answers the survey."
+  },
+  {
+   "name": "overdue_notify_user",
+   "label": "Assessment manager",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Person in charge of the assessment; told about late answers (inferred)."
+  },
+  {
+   "name": "portal_pagination",
+   "label": "Pagination setting for Service Portal view",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "category",
+     "label": "Category"
+    },
+    {
+     "value": "question",
+     "label": "Question"
+    },
+    {
+     "value": "none",
+     "label": "None"
+    }
+   ],
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Service Portal Surveys",
+   "description": "How questions are split over pages in the portal."
+  },
+  {
+   "name": "publish_state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "draft",
+     "label": "Draft"
+    },
+    {
+     "value": "published",
+     "label": "Published"
+    }
+   ],
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Draft or published."
+  },
+  {
+   "name": "risk_area_definition",
+   "label": "Third-party risk area",
+   "type": "reference",
+   "reference": "sn_vdr_risk_asmt_risk_area_definition",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Third-party risk area that the questionnaire covers."
+  },
+  {
+   "name": "roles",
+   "label": "Roles",
+   "type": "user_roles",
+   "max_length": 200,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Roles that may read this definition."
+  },
+  {
+   "name": "sample_metric",
+   "label": "Sample metric",
+   "type": "reference",
+   "reference": "asmt_metric",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Question shown as an example in the email."
+  },
+  {
+   "name": "scale_factor",
+   "label": "Scale factor",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Common scale to which results are converted. Needed to read scaled values."
+  },
+  {
+   "name": "schedule_period",
+   "label": "Schedule period",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "2",
+     "label": "Only Once"
+    },
+    {
+     "value": "0",
+     "label": "No Limit"
+    },
+    {
+     "value": "11",
+     "label": "Daily"
+    },
+    {
+     "value": "3",
+     "label": "Weekly"
+    },
+    {
+     "value": "4",
+     "label": "Monthly"
+    },
+    {
+     "value": "6",
+     "label": "Yearly"
+    }
+   ],
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "How often the assessment repeats."
+  },
+  {
+   "name": "schedule_type",
+   "label": "Schedule type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "scheduled",
+     "label": "Scheduled"
+    },
+    {
+     "value": "on_demand",
+     "label": "On demand"
+    }
+   ],
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether it is sent by schedule or on demand."
+  },
+  {
+   "name": "scoring_type",
+   "label": "Scoring type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "percent",
+     "label": "Percent"
+    },
+    {
+     "value": "absolute",
+     "label": "All or nothing"
+    }
+   ],
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Scoring by percentage, or only full marks count."
+  },
+  {
+   "name": "signature",
+   "label": "Signature",
+   "type": "reference",
+   "reference": "asmt_signature",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Declaration the respondent signs when submitting."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_reviewer_signature_required",
+   "label": "Reviewer signature required",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Whether the reviewer must sign, in third-party risk."
+  },
+  {
+   "name": "sn_vdr_risk_asmt_vendor_signature_required",
+   "label": "Third-party signature required",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Whether the third party must sign."
+  },
+  {
+   "name": "source_table",
+   "label": "Source table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table whose records pass extra values into the survey."
+  },
+  {
+   "name": "survey_owners",
+   "label": "Owners",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "People who own the survey, as a list."
+  },
+  {
+   "name": "table",
+   "label": "Table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table of the records being assessed."
+  },
+  {
+   "name": "url",
+   "label": "Return URL",
+   "type": "string",
+   "max_length": 500,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Page that opens after submitting."
+  },
+  {
+   "name": "user_field",
+   "label": "User field",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Field on the assessed record that names the respondents."
+  },
+  {
+   "name": "user_field_business_rule",
+   "label": "Business rule",
+   "type": "reference",
+   "reference": "sys_script",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_type",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical generated rule that reacts to changes of the respondent field."
+  },
+  {
+   "name": "sys_name",
+   "label": "Display name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_package",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sys_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_policy",
+   "label": "Protection policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "read",
+     "label": "Read-only"
+    },
+    {
+     "value": "protected",
+     "label": "Protected"
+    }
+   ],
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_scope",
+   "label": "Application",
+   "type": "reference",
+   "reference": "sys_scope",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_update_name",
+   "label": "Update name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sys_metadata",
+   "confidence": "instance"
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/change-management/t_DefineARiskAssessment.html",
+  "https://www.servicenow.com/docs/r/it-service-management/change-management/activate-change-risk-assessment.html"
+ ],
+ "plugin": "Change Management - Risk Assessment"
+}

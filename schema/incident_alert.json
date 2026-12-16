@@ -1,0 +1,565 @@
+{
+ "table": "incident_alert",
+ "label": "Incident Communication Plan",
+ "release": "brazil",
+ "extends": "comm_plan",
+ "ancestors": [
+  "comm_plan"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "task",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "actual_disruption_time",
+   "label": "Actual disruption time",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "How long the disruption really took."
+  },
+  {
+   "name": "affected_users",
+   "label": "Affected users",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0_25",
+     "label": "0-25"
+    },
+    {
+     "value": "25_100",
+     "label": "25-100"
+    },
+    {
+     "value": "100_250",
+     "label": "100-250"
+    },
+    {
+     "value": "250",
+     "label": "250+"
+    }
+   ],
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Size band of the affected audience, not a number."
+  },
+  {
+   "name": "background",
+   "label": "Background",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Background text about the event."
+  },
+  {
+   "name": "bs_impact",
+   "label": "Business/Service impact",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Yes or no: is the business or a service affected. Text, not a boolean."
+  },
+  {
+   "name": "estd_disruption_time",
+   "label": "Estimated disruption time",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "How long the disruption was expected to take."
+  },
+  {
+   "name": "event_type",
+   "label": "Event type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "outage",
+     "label": "Outage"
+    },
+    {
+     "value": "degradation",
+     "label": "Degradation"
+    },
+    {
+     "value": "capacity",
+     "label": "Capacity"
+    },
+    {
+     "value": "sla_delay",
+     "label": "SLA/Delay"
+    },
+    {
+     "value": "fail_over",
+     "label": "Fail-Over"
+    }
+   ],
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Nature of the event: outage, degradation, capacity, delay or fail-over."
+  },
+  {
+   "name": "lessons_learned",
+   "label": "Lessons learned",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "What was learned from the event."
+  },
+  {
+   "name": "resolution_code",
+   "label": "Resolution code",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "complete",
+     "label": "Complete"
+    },
+    {
+     "value": "complete_with_actions",
+     "label": "Complete with actions"
+    },
+    {
+     "value": "not_complete",
+     "label": "Not Complete"
+    }
+   ],
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Outcome of the plan. Set to complete by default, so check the state too."
+  },
+  {
+   "name": "resolution_notes",
+   "label": "Resolution notes",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Text about how it was resolved."
+  },
+  {
+   "name": "resolved_at",
+   "label": "Resolved",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "When the plan was marked resolved."
+  },
+  {
+   "name": "resolved_by",
+   "label": "Resolved by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Person who marked it resolved."
+  },
+  {
+   "name": "severity",
+   "label": "Severity",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "major",
+     "label": "Major"
+    },
+    {
+     "value": "high",
+     "label": "High"
+    },
+    {
+     "value": "medium",
+     "label": "Medium"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    }
+   ],
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Severity in words. Separate from incident.severity and priority."
+  },
+  {
+   "name": "source_ci",
+   "label": "Source CI",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "CI that the event started from."
+  },
+  {
+   "name": "source_incident",
+   "label": "Source incident",
+   "type": "reference",
+   "reference": "incident",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Incident this plan communicates about. Main join to incident."
+  },
+  {
+   "name": "summary",
+   "label": "Summary",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Short account of the event."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "business",
+     "label": "Business Communication"
+    },
+    {
+     "value": "technical",
+     "label": "Technical Communication"
+    }
+   ],
+   "defined_on": "incident_alert",
+   "confidence": "instance",
+   "plugin": "Incident Communications Management",
+   "description": "Audience: business or technical."
+  },
+  {
+   "name": "assigned_to",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Person responsible for the communication."
+  },
+  {
+   "name": "assignment_group",
+   "label": "Assignment group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Group responsible for the communication."
+  },
+  {
+   "name": "closed_at",
+   "label": "Closed",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "When the plan was closed. Empty while it is open."
+  },
+  {
+   "name": "closed_by",
+   "label": "Closed by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Person who closed the plan."
+  },
+  {
+   "name": "comm_plan_definition",
+   "label": "Communication plan definition",
+   "type": "reference",
+   "reference": "comm_plan_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Template the plan was made from. Empty for a plan made by hand."
+  },
+  {
+   "name": "comm_plan_type",
+   "label": "Type",
+   "type": "reference",
+   "reference": "comm_plan_type_lookup",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Kind of communication, from a lookup table."
+  },
+  {
+   "name": "comments",
+   "label": "Comments",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Entries visible to others. Journal text is kept in sys_journal_field."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Longer text about the plan."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Readable ID of the plan."
+  },
+  {
+   "name": "opened_at",
+   "label": "Opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "When the plan was created."
+  },
+  {
+   "name": "opened_by",
+   "label": "Opened by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Person who created the plan."
+  },
+  {
+   "name": "order",
+   "label": "Order",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Sort position among plans."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Title of the plan."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Task the plan is about, for example the major incident."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "open",
+     "label": "Open"
+    },
+    {
+     "value": "cancelled",
+     "label": "Canceled"
+    },
+    {
+     "value": "closed",
+     "label": "Closed"
+    }
+   ],
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Open, canceled or closed. Text values, not task numbers."
+  },
+  {
+   "name": "work_notes",
+   "label": "Work notes",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "comm_plan",
+   "confidence": "instance",
+   "plugin": "Task Communications Management",
+   "description": "Internal entries. Journal text is kept in sys_journal_field."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/explore-inci-comm-mngmt.html",
+  "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/incident-comm-plan-new-state-model.html",
+  "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/c_IncidentAlertContact.html"
+ ],
+ "plugin": "Incident Communications Management"
+}

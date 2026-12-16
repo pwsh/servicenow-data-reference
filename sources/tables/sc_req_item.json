@@ -253,7 +253,7 @@
       "type": "reference",
       "choice": false,
       "reference": "sys_flow_context",
-      "description": "",
+      "description": "Technical link to the flow run that fulfills the item.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -264,7 +264,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "How often the recurring price is charged, for example monthly.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -275,10 +275,46 @@
       "type": "reference",
       "choice": false,
       "reference": "sc_catalog",
-      "description": "",
+      "description": "Catalog from which the item was ordered.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
+    },
+    {
+      "name": "quantity_sourced",
+      "label": "Quantity Sourced",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many units procurement has already provided for. Added by Procurement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "received",
+      "label": "Received",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the ordered goods have arrived.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "sourced",
+      "label": "Sourced",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether procurement has provided for the whole item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
     }
   ]
 }

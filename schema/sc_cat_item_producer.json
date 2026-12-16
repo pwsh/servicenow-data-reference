@@ -7,8 +7,12 @@
   "sc_cat_item",
   "sys_metadata"
  ],
- "children": [],
- "descendants": [],
+ "children": [
+  "std_change_record_producer"
+ ],
+ "descendants": [
+  "std_change_record_producer"
+ ],
  "display_field": "name",
  "group": "catalog",
  "instance_status": null,

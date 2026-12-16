@@ -1,0 +1,393 @@
+{
+  "table": "sn_disco_certmgmt_certificate_task",
+  "label": "Certificate task",
+  "extends": "task",
+  "group": "cmdb-app",
+  "description": "A task in the manual certificate process: a request for a new certificate or a renewal that people carry out with the certificate authority.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/manual-cert-requests.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/create-renew-cert-requests.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/archive-cert-task.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "Two tables have the label Certificate task. The automated process uses sn_disco_certmgmt_task.",
+    "The columns added by this table hold no reference to the certificate itself. Match on certificate_common_name, or see whether cmdb_ci from task is filled (not checked).",
+    "Renewal tasks are created by a daily job, by default 60 days before expiry, with priority 3. No second task is made while one exists for the certificate.",
+    "On renewals assigned_to and requested_for come from assigned_to of the certificate, and assignment_group is copied too.",
+    "installer_group and maintenance_group point to cmdb_ci_group, not to sys_user_group. Use assignment_group from task for people.",
+    "An archive rule for closed tasks older than a year exists but is off by default.",
+    "Instance check: plugin: Not on a base instance; created by the Certificate Inventory and Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_group",
+      "via": "sn_disco_certmgmt_certificate_task.installer_group / maintenance_group -> cmdb_ci_group",
+      "why": "CI groups"
+    },
+    {
+      "table": "cmdb_ci_appl",
+      "via": "sn_disco_certmgmt_certificate_task.application -> cmdb_ci_appl",
+      "why": "Application"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_disco_certmgmt_certificate_task.requested_for / approver -> sys_user",
+      "why": "People"
+    },
+    {
+      "table": "cmdb_ci_certificate",
+      "via": "sn_disco_certmgmt_certificate_task.root_issuer -> cmdb_ci_certificate",
+      "why": "Root certificate only"
+    },
+    {
+      "table": "task",
+      "via": "extends task",
+      "why": "Number, state, assignment, priority"
+    }
+  ],
+  "columns": [
+    {
+      "name": "application",
+      "label": "Application",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_appl",
+      "description": "Application that uses the certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "approver",
+      "label": "Approver",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who has to approve the request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate_authority",
+      "label": "Certificate authority",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Authority that should issue the certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "sectigo_comodo_certificate_authority",
+          "label": "Sectigo (Comodo) Certificate Authority"
+        },
+        {
+          "value": "geotrust_certificate_authority",
+          "label": "GeoTrust Certificate Authority"
+        },
+        {
+          "value": "rapidssl_certificate_authority",
+          "label": "RapidSSL Certificate Authority"
+        },
+        {
+          "value": "entrust_certificate_authority",
+          "label": "Entrust Certificate Authority"
+        },
+        {
+          "value": "symantec_certificate_authority",
+          "label": "Symantec Certificate Authority"
+        },
+        {
+          "value": "thawte_certificate_authority",
+          "label": "Thawte Certificate Authority"
+        },
+        {
+          "value": "others",
+          "label": "Others"
+        }
+      ]
+    },
+    {
+      "name": "certificate_common_name",
+      "label": "Certificate common name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Main host name of the certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate_expiration_date",
+      "label": "Certificate expiration date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the certificate expires, as stored on the task. Prefer valid_to on the CI.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate_format",
+      "label": "Certificate Format",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "File format wanted for the certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "PEM",
+          "label": "PEM"
+        },
+        {
+          "value": "DER",
+          "label": "DER"
+        },
+        {
+          "value": "PKCS12",
+          "label": "PKCS12"
+        }
+      ]
+    },
+    {
+      "name": "certificate_task_type",
+      "label": "Certificate task type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a new certificate or a renewal is wanted.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "new",
+          "label": "New"
+        },
+        {
+          "value": "renewal",
+          "label": "Renewal"
+        }
+      ]
+    },
+    {
+      "name": "certificate_type",
+      "label": "Certificate type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of certificate, by validation level or by number of names covered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "organization_validated_certificate",
+          "label": "Organization Validated Certificate (OV SSL)"
+        },
+        {
+          "value": "domain_validated_certificate",
+          "label": "Domain Validated Certificate (DV SSL)"
+        },
+        {
+          "value": "extended_validation_certificate",
+          "label": "Extended Validation Certificate (EV SSL)"
+        },
+        {
+          "value": "single_name_ssl_certificate",
+          "label": "Single-name SSL Certificate"
+        },
+        {
+          "value": "subject_alternative_name_certificate",
+          "label": "Subject Alternative Name / Multi-Domain SSL Certificate (MDC)"
+        },
+        {
+          "value": "wildcard_ssl_certificate",
+          "label": "Wildcard SSL Certificate"
+        },
+        {
+          "value": "multi_domain_wildcard_ssl_certificate",
+          "label": "Multi Domain Wildcard SSL Certificate"
+        },
+        {
+          "value": "unified_communications_certificate",
+          "label": "Unified Communications Certificate (UCC)"
+        },
+        {
+          "value": "others",
+          "label": "Others"
+        }
+      ]
+    },
+    {
+      "name": "csr",
+      "label": "Certificate Signing Request (CSR)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text of the signing request. Leave out of reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15000,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "environment",
+      "label": "Environment",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Environment in which the certificate will be used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "development",
+          "label": "Development"
+        },
+        {
+          "value": "disaster_recovery",
+          "label": "Disaster recovery"
+        },
+        {
+          "value": "production",
+          "label": "Production"
+        },
+        {
+          "value": "sub_production",
+          "label": "Sub-Production"
+        }
+      ]
+    },
+    {
+      "name": "externally_signed",
+      "label": "Externally signed",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if an outside authority signs the certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "installer_group",
+      "label": "Installer group",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_group",
+      "description": "Group that installs the certificate. Points to a CI group, not to sys_user_group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "maintenance_group",
+      "label": "Maintenance group",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_group",
+      "description": "Group that maintains the certificate. Points to a CI group, not to sys_user_group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "other_certificate_authority",
+      "label": "Other certificate authority",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the authority when certificate_authority is Others.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "other_certificate_type",
+      "label": "Other certificate type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Kind of certificate when certificate_type is Others.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person the certificate is for. On renewals it comes from assigned_to of the certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "root_issuer",
+      "label": "Root issuer",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_certificate",
+      "description": "Certificate at the top of the chain of the one being renewed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "subject_alternative_name",
+      "label": "Subject Alternative Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Host names the certificate should cover, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "validity_period",
+      "label": "Validity period (In Months)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Requested lifetime in months. The automated task table uses days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Certificate Inventory and Management",
+  "display_field_confidence": "instance"
+}

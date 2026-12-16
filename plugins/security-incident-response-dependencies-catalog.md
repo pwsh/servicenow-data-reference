@@ -21,7 +21,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
-| `clm_m2m_contract_document` | Contract |  | 7 | `contract`→`ast_contract`, `document`→`dms_document` |  |
+| `clm_m2m_contract_document` | Contract |  | 7 | `contract`→[`ast_contract`](../tables/ast_contract.md), `document`→`dms_document` |  |
 
 ## Security Support Core
 

@@ -58,6 +58,16 @@ sources:
 | `origin_id` | Origin | document_id |  | instance | sys_id of the record the incident was created from. |
 | `calendar_stc` | Resolve time | integer |  | instance | Seconds from open to resolve (calendar). |
 | `business_stc` | Business resolve time | integer |  | instance | Business seconds from open to resolve. |
+| `actions_taken` | Actions taken | journal_input |  | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | Log of updates on the major incident. Journal text is kept in sys_journal_field. |
+| `lessons_learned` | Findings | html |  | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | Findings for the review after a major incident, as HTML. |
+| `major_incident_state` | Major incident state | string (choice) |  | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | Step in the major incident process. Use accepted to list real major incidents; empty means ordinary. |
+| `overview` | Overview | html |  | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | Overview text for the major incident, as HTML. |
+| `promoted_by` | Promoted by | reference | `sys_user` | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | Person who turned it into a major incident. |
+| `promoted_on` | Promoted | glide_date_time |  | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | When it became a major incident. |
+| `proposed_by` | Proposed by | reference | `sys_user` | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | Person who suggested it as a candidate. |
+| `proposed_on` | Proposed | glide_date_time |  | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | When it was suggested as a candidate. |
+| `timeline` | Timeline | html |  | instance, plugin: [Major Incident Management](../plugins/major-incident-management.md) | Course of events of the major incident, as HTML. |
+| `trigger_rule` | Trigger Rule | reference | `major_incident_trigger_rule` | instance, plugin: [On-Call Scheduling](../plugins/on-call-scheduling.md) | Major incident rule that matched this incident. Empty if none did. |
 
 ## Inherited columns available on `incident`
 
@@ -129,6 +139,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sn_esign_document` | reference | `sys_attachment` | `task` |
 | `sn_esign_esignature_configuration` | reference | `sn_esign_configuration` | `task` |
 | `sn_hr_le_activity` | reference | `sn_hr_le_activity_base` | `task` |
+| `cmdb_ci_business_app` | reference | `cmdb_ci_business_app` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -221,6 +232,17 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `2` | Send Email |
 | `3` | Telephone |
 
+### Choice values for `incident.major_incident_state`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `proposed` | Proposed |
+| `accepted` | Accepted |
+| `rejected` | Rejected |
+| `canceled` | Canceled |
+
 ## Outgoing references from `incident` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -232,6 +254,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `parent_incident` | `incident` | `parent_incident.number` |
 | `resolved_by` | `sys_user` | `resolved_by.name` |
 | `reopened_by` | `sys_user` | `reopened_by.name` |
+| `promoted_by` | `sys_user` | `promoted_by.name` |
+| `proposed_by` | `sys_user` | `proposed_by.name` |
+| `trigger_rule` | `major_incident_trigger_rule` | `trigger_rule.?` |
 | `assignment_group` | `sys_user_group` | `assignment_group.name` |
 | `assigned_to` | `sys_user` | `assigned_to.name` |
 | `opened_by` | `sys_user` | `opened_by.name` |
@@ -250,12 +275,13 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
-| `contract` | `ast_contract` | `contract.?` |
+| `contract` | `ast_contract` | `contract.vendor_contract` |
 | `universal_request` | `task` | `universal_request.number` |
 | `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sn_esign_document` | `sys_attachment` | `sn_esign_document.file_name` |
 | `sn_esign_esignature_configuration` | `sn_esign_configuration` | `sn_esign_esignature_configuration.?` |
 | `sn_hr_le_activity` | `sn_hr_le_activity_base` | `sn_hr_le_activity.?` |
+| `cmdb_ci_business_app` | `cmdb_ci_business_app` | `cmdb_ci_business_app.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `incident` or its parents)
@@ -263,11 +289,20 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `incident` | `parent_incident` | `incident` |
+| `incident_alert` | `source_incident` | `incident` |
 | `incident_task` | `incident` | `incident` |
 | `sn_customerservice_case` | `incident` | `incident` |
 | `sn_si_incident` | `incident` | `incident` |
+| `asmt_assessment_instance` | `task_id` | `task` |
+| `cmdb_ci_outage` | `task_number` | `task` |
+| `cmdb_health_result` | `additional_tasks` | `task` |
+| `cmdb_health_result` | `task` | `task` |
+| `comm_plan` | `source` | `task` |
+| `dmn_demand` | `related_records` | `task` |
+| `fm_expense_line` | `task` | `task` |
 | `kb_knowledge` | `source` | `task` |
 | `problem` | `first_reported_by_task` | `task` |
+| `resource_plan` | `task` | `task` |
 | `sm_order` | `initiated_from` | `task` |
 | `sm_task` | `initiated_from` | `task` |
 | `sn_grc_profile` | `task` | `task` |
@@ -283,8 +318,10 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
+| `task_outage` | `task` | `task` |
 | `task_service_offering` | `task` | `task` |
 | `task_sla` | `task` | `task` |
+| `time_card` | `task` | `task` |
 
 ## Related tables and join paths
 

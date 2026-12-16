@@ -1,0 +1,78 @@
+{
+  "table": "sn_apm_tpm_business_application_risk",
+  "label": "Business Application Risk",
+  "extends": null,
+  "group": "portfolio",
+  "description": "Current technology risk level of a business application, as low, moderate, high or not assessed. The simplest table for a list of applications on outdated technology.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-technology-risk-calc.html"
+  ],
+  "notes": [
+    "Two results exist. This table holds one word per application without a date. sn_apm_tpm_technology_risk holds a numeric score per month. They are calculated differently, so do not mix them.",
+    "The level comes from below: software and hardware models, then production application services, then the application. One high item makes the application high.",
+    "To find the cause, go from the application to its application services in cmdb_rel_ci, then to sn_apm_tpm_service_software_model and the model risk tables sn_apm_tpm_software_model_risk and sn_apm_tpm_hardware_model_risk (not curated).",
+    "Treat NA as a gap in the data, not as safe.",
+    "The docs pages read describe the calculation but do not name this table.",
+    "The checked instance has 83 rows and 87 business applications.",
+    "Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "sn_apm_tpm_business_application_risk.cmdb_ci_business_app -> cmdb_ci_business_app",
+      "why": "Application"
+    },
+    {
+      "table": "sn_apm_tpm_technology_risk",
+      "via": "sn_apm_tpm_technology_risk.technology -> cmdb_ci_business_app",
+      "why": "Score per month, where table_name is the business application table"
+    }
+  ],
+  "columns": [
+    {
+      "name": "cmdb_ci_business_app",
+      "label": "Business Application",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "Business application the risk level is about. Join here for owner, department and criticality.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "risk",
+      "label": "Risk",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Current technology risk level. NA means not assessed, which is not the same as low.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture",
+      "choices": [
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "moderate",
+          "label": "Moderate"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "NA",
+          "label": "Not Assessed"
+        }
+      ]
+    }
+  ],
+  "source": "instance",
+  "plugin": "Enterprise Architecture"
+}

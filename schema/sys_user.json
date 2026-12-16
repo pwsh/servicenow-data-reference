@@ -5,10 +5,12 @@
  "extends": null,
  "ancestors": [],
  "children": [
-  "customer_contact"
+  "customer_contact",
+  "vm_vdr_contact"
  ],
  "descendants": [
-  "customer_contact"
+  "customer_contact",
+  "vm_vdr_contact"
  ],
  "display_field": "name",
  "group": "people",
@@ -1104,7 +1106,8 @@
    "max_length": 4000,
    "choice": false,
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Technical text with collected roles. Use sys_user_has_role for role reports."
   },
   {
    "name": "avatar",
@@ -1113,7 +1116,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Profile picture. Computed, no report value."
   },
   {
    "name": "default_perspective",
@@ -1123,7 +1127,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Technical start perspective of the old interface (inferred)."
   },
   {
    "name": "enable_multifactor_authn",
@@ -1132,7 +1137,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Whether a second login factor is switched on for this account."
   },
   {
    "name": "fax",
@@ -1141,7 +1147,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Fax number."
   },
   {
    "name": "federated_id",
@@ -1150,7 +1157,8 @@
    "max_length": 100,
    "choice": false,
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Account ID used by single sign-on (inferred)."
   },
   {
    "name": "hashed_user_id",
@@ -1159,7 +1167,8 @@
    "max_length": 200,
    "choice": false,
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Technical hash of the user ID."
   },
   {
    "name": "identity_type",
@@ -1186,7 +1195,8 @@
     }
    ],
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Whether the account is a person, a machine or an AI agent. Unclassified shows a dash."
   },
   {
    "name": "manager_hp1",
@@ -1195,7 +1205,8 @@
    "max_length": 255,
    "choice": false,
    "defined_on": "sys_user",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Technical path of the manager chain. Follow manager when in doubt."
   },
   {
    "name": "agent_status",

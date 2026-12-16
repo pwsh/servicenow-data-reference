@@ -1,0 +1,517 @@
+{
+  "table": "sn_disco_certmgmt_task",
+  "label": "Certificate task",
+  "extends": "task",
+  "group": "cmdb-app",
+  "description": "A task in the automated certificate process, where the platform itself calls the certificate authority. New, renewal and revocation tasks are child tables.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/automated-cert-requests.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/run-cert-discovery.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "Two tables have the label Certificate task. This one is for the automated process, sn_disco_certmgmt_certificate_task is for the manual one. A complete report needs both.",
+    "State values differ from other tasks: 1 Work In Progress, 2 Completed, 3 Failed. Do not reuse the usual rule that 3 means closed complete.",
+    "sys_class_name shows the kind: sn_disco_certmgmt_new_task, sn_disco_certmgmt_renew_task or sn_disco_certmgmt_revoke_task.",
+    "validity_period is in days here and in months on the manual table.",
+    "application, application_server and application_services are lists.",
+    "Instance check: plugin: Not on a base instance; created by the Certificate Inventory and Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_certificate",
+      "via": "sn_disco_certmgmt_task.certificate -> cmdb_ci_certificate",
+      "why": "Certificate"
+    },
+    {
+      "table": "sys_user",
+      "via": "sn_disco_certmgmt_task.certificate_owner -> sys_user",
+      "why": "Owner"
+    },
+    {
+      "table": "sys_user_group",
+      "via": "sn_disco_certmgmt_task.certificate_owner_group / approval_group -> sys_user_group",
+      "why": "Owner and approval group"
+    },
+    {
+      "table": "cmdb_ci_appl",
+      "via": "sn_disco_certmgmt_task.application -> cmdb_ci_appl",
+      "why": "Applications (list)"
+    },
+    {
+      "table": "task",
+      "via": "extends task",
+      "why": "Number, assignment, dates"
+    }
+  ],
+  "columns": [
+    {
+      "name": "application",
+      "label": "Application",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_ci_appl",
+      "description": "Applications that use the certificate. A list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "application_server",
+      "label": "Application server",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_ci_app_server",
+      "description": "Application servers that use the certificate. A list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "application_services",
+      "label": "Application services",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_ci_service_auto",
+      "description": "Application services that depend on the certificate. A list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "approval_group",
+      "label": "Task Approval Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that has to approve the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "auto_renew_days_before_expiry",
+      "label": "Auto renew days before expiry",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many days before expiry the automatic renewal starts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "auto_renew_enabled",
+      "label": "Auto renew enabled",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if renewal happens without a person asking for it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate",
+      "label": "Certificate",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_certificate",
+      "description": "Certificate the task is about. Probably empty for a new request until it is issued (not checked).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate_id",
+      "label": "Certificate id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the certificate at the certificate authority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate_manager",
+      "label": "Certificate Manager",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "System that manages the certificate. The starting value is servicenow.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate_owner",
+      "label": "Certificate owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person the certificate is requested or renewed for.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate_owner_group",
+      "label": "Certificate owner group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that owns and uses the certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "certificate_purpose",
+      "label": "Certificate purpose",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the certificate is for internal or external use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "internal",
+          "label": "Internal"
+        },
+        {
+          "value": "external",
+          "label": "External"
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "label": "Country",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Country to put in the certificate request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "credential_alias",
+      "label": "Credential alias",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_alias",
+      "description": "Alias of the credentials used to call the certificate authority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "csr",
+      "label": "Certificate signing request (CSR)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text of the signing request sent to the authority. Leave out of reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15000,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "email",
+      "label": "Email Address",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Email address to put in the certificate request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "environment",
+      "label": "Environment",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Environment in which the certificate will be used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "development",
+          "label": "Development"
+        },
+        {
+          "value": "disaster_recovery",
+          "label": "Disaster recovery"
+        },
+        {
+          "value": "production",
+          "label": "Production"
+        },
+        {
+          "value": "sub_production",
+          "label": "Sub-Production"
+        }
+      ]
+    },
+    {
+      "name": "flow_context_id",
+      "label": "Flow Execution Context Id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical identifier of the flow run that handles the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "key_algorithm",
+      "label": "Key Algorithm for CSR Generation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Key type and length for the signing request when CyberArk creates it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "locality",
+      "label": "Locality",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "City to put in the certificate request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "opened_through",
+      "label": "Opened through",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the task started: a catalog request, the scheduled job or an AI agent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "service_catalog",
+          "label": "Semi-Automated"
+        },
+        {
+          "value": "scheduled_job",
+          "label": "Fully-Automated"
+        },
+        {
+          "value": "ai_agent",
+          "label": "AI Agent Assisted"
+        }
+      ]
+    },
+    {
+      "name": "order_id",
+      "label": "Order id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Order identifier at the certificate authority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "organization",
+      "label": "Organization",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Organization to put in the certificate request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "organizational_unit",
+      "label": "Organizational unit",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Department or unit to put in the certificate request. Free text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "private_key_reference",
+      "label": "Private key reference",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the private key in the vault. Not the key itself.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "province",
+      "label": "Province",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "State or province to put in the certificate request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "renewal_tracking",
+      "label": "Renewal tracking",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether later renewal tasks are wanted, and with which priority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management",
+      "choices": [
+        {
+          "value": "priority1",
+          "label": "Create priority 1 tasks"
+        },
+        {
+          "value": "priority3",
+          "label": "Create priority 3 tasks"
+        },
+        {
+          "value": "none",
+          "label": "Do not create renewal tasks"
+        }
+      ]
+    },
+    {
+      "name": "request_id",
+      "label": "Request id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Request identifier at the certificate authority.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "routing_policy",
+      "label": "Routing policy",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_disco_certmgmt_routing_policy",
+      "description": "Policy that decides the authority, the approval and the assignment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "subject_alternative_name",
+      "label": "Subject alternative name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Host names the certificate should cover. Plain text here, unlike on cmdb_ci_certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "subject_common_name",
+      "label": "Subject common name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Main host name of the requested certificate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "trigger_id",
+      "label": "Trigger id",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical identifier set when the task was created.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "validity_period",
+      "label": "Validity period (In Days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Requested lifetime in days. The manual task table uses months.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Certificate Inventory and Management"
+    },
+    {
+      "name": "vault_type",
+      "label": "Vault type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Product that stores the private key.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Certificate Inventory and Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Certificate Inventory and Management",
+  "display_field_confidence": "instance"
+}

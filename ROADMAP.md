@@ -146,6 +146,18 @@
 - Tables with `"preinstalled": true` in `sources/tables/` (the `pa_*` tables) were there before the first plugin, although the base export did not cover them. The merge, inventory and build tools read this flag.
 - Follow-ups: check `pa_aggregates.func` codes, whether formula indicators store scores, and that an empty `breakdown` marks the total in `pa_scores_l1`. No example queries for HR or Performance Analytics exist yet.
 
+### On-call, portfolio, purchasing, DevOps and certificates (2026-12-16)
+- Installed with `tools/install_apps.py --demo-data`: On-Call Scheduling, Major Incident Management, Change Risk Assessment, Enterprise Architecture, Procurement, Technology Portfolio Management, DevOps Change Velocity with its data model, Certificate Inventory and Management, Firewall Audits and Reporting, Contracts Core.
+- Exports: `sources/instance-planning` (curated tables, catalog and prefixes) and `sources/instance-planning-extra`.
+- 95 new curated tables. They also cover tables that were there before: contracts, expense lines, software licenses, outages, projects and demand, surveys, interactions, skills, delegates, CMDB health, tags and discovery sources. Four new table groups: `oncall`, `portfolio`, `devops`, `survey`.
+- Nine new plugin pages, plus one page for features that were already active (`plugins/features-active-by-default.md`).
+- **Projects and demands are incomplete on the checked instance.** `pm_project` and `dmn_demand` have no parent table there and lack number, short description and state. Their pages say so. Check the structure on another instance before writing queries for them.
+- `cmdb_ci_lb_listener` was checked for query 30 and left out: no device or pool column, no rows, and the docs patterns write to `cmdb_ci_lb_service`.
+- `"preinstalled": "first-list"` in `sources/tables/` marks tables that were already in the first full table list, taken after the first plugins. They are probably there by default, but only a few are proven to be.
+- **Roles that cannot be granted:** five admin roles for external users (`customer_account_admin`, `sn_customerservice.customer_admin`, `sn_customerservice.partner_admin`, `sn_esm_partner_admin`, `sn_esm_user_admin`). They contain `snc_external`, which the platform refuses next to the administrator's `snc_internal`. This is expected. Do not remove `snc_internal`.
+- More hand corrections that a new merge could overwrite: package names where the export only says "Global" (major incident columns on `incident`, risk columns on `change_risk_details`, two columns on `interaction`, one on `asmt_metric_type`).
+- Follow-ups: curate `apm_application_profile_indicator` and `sn_apm_tpm_discovered_technology`, which are needed for score and lifecycle joins; no example queries for the new areas yet.
+
 ### Planned: setup kit for a new developer instance
 To build when the research and the list of apps are complete. Goal: go from an empty developer instance to the state of the one used here.
 - **Guide:** step by step, including what has to be done by hand (request the instance, set the `SN_*` variables, elevate roles, load demo data in the web interface).

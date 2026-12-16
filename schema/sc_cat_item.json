@@ -12,7 +12,8 @@
  ],
  "descendants": [
   "sc_cat_item_guide",
-  "sc_cat_item_producer"
+  "sc_cat_item_producer",
+  "std_change_record_producer"
  ],
  "display_field": "name",
  "group": "catalog",

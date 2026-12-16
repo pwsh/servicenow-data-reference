@@ -159,7 +159,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "sc_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Elapsed time to resolve as a number, probably seconds, like the same column on incident."
   },
   {
    "name": "parent_interaction",
@@ -169,7 +170,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "sc_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Conversation from which the request was created."
   },
   {
    "name": "requested_date",
@@ -178,7 +180,30 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "sc_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Date by which the requester wants delivery."
+  },
+  {
+   "name": "sourceable",
+   "label": "Sourceable",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_request",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Whether procurement can source items of this request."
+  },
+  {
+   "name": "sourced",
+   "label": "Sourced",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_request",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Whether procurement has provided for the request."
   },
   {
    "name": "number",
@@ -1369,6 +1394,18 @@
    "confidence": "instance",
    "plugin": "Human Resources: Lifecycle Events",
    "description": "Lifecycle event activity that created the task."
+  },
+  {
+   "name": "cmdb_ci_business_app",
+   "label": "Business Application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Business application the task is about. Several per task are kept in task_cmdb_ci_business_app."
   },
   {
    "name": "sys_id",

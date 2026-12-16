@@ -1,0 +1,468 @@
+{
+  "table": "cmn_schedule_span",
+  "label": "Schedule Entry",
+  "extends": "business_calendar_span",
+  "group": "oncall",
+  "description": "One entry in a schedule: a working time block, a holiday, an on-call turn or time off. It may stand for a whole repeating series.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html"
+  ],
+  "notes": [
+    "A repeating entry is one row. start_date_time and end_date_time describe only its first occurrence, so a plain BETWEEN on them misses all later ones.",
+    "start_date_time and end_date_time are schedule_date_time values, not normal date-times. They hold local time as text such as 20261216T080000, and a trailing Z means UTC (general platform knowledge, not checked).",
+    "The time zone comes from the schedule, not from the entry.",
+    "type exclude cuts time out of a schedule. Subtract these rows. show_as free has a similar sense.",
+    "A row with parent filled replaces one occurrence, on override_start_date, of the parent series.",
+    "Child tables: fiscal_period and roster_schedule_span. Filter on sys_class_name if you want only plain entries; 187 of the 316 rows on the checked instance are fiscal periods."
+  ],
+  "related_tables": [
+    {
+      "table": "cmn_schedule",
+      "via": "cmn_schedule_span.schedule -> cmn_schedule",
+      "why": "Schedule that owns the entry."
+    },
+    {
+      "table": "sys_user",
+      "via": "cmn_schedule_span.user -> sys_user",
+      "why": "Person on duty or absent."
+    },
+    {
+      "table": "sys_user_group",
+      "via": "cmn_schedule_span.group -> sys_user_group",
+      "why": "Support group."
+    }
+  ],
+  "columns": [
+    {
+      "name": "all_day",
+      "label": "All day",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the entry covers entire days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "days_of_week",
+      "label": "Repeat on",
+      "type": "days_of_week",
+      "choice": false,
+      "reference": null,
+      "description": "Weekdays of a weekly repeat, stored as day digits.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "end_date_time",
+      "label": "End date time",
+      "type": "schedule_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "End of the first occurrence, not of the whole series. See the table notes for its format.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "float_day",
+      "label": "Float day",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Weekday for a rule such as second Tuesday. 1 is Sunday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Sunday"
+        },
+        {
+          "value": "2",
+          "label": "Monday"
+        },
+        {
+          "value": "3",
+          "label": "Tuesday"
+        },
+        {
+          "value": "4",
+          "label": "Wednesday"
+        },
+        {
+          "value": "5",
+          "label": "Thursday"
+        },
+        {
+          "value": "6",
+          "label": "Friday"
+        },
+        {
+          "value": "7",
+          "label": "Saturday"
+        }
+      ]
+    },
+    {
+      "name": "float_week",
+      "label": "Float week",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Which week of the month the rule means, first to fourth or last.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1st"
+        },
+        {
+          "value": "2",
+          "label": "2nd"
+        },
+        {
+          "value": "3",
+          "label": "3rd"
+        },
+        {
+          "value": "4",
+          "label": "4th"
+        },
+        {
+          "value": "last",
+          "label": "Last"
+        }
+      ]
+    },
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group the entry is for. Added by On-Call Scheduling.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "month",
+      "label": "Month",
+      "type": "month_of_year",
+      "choice": false,
+      "reference": null,
+      "description": "Month for a yearly repeat.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "monthly_type",
+      "label": "Monthly type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How a monthly repeat picks its day.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support",
+      "choices": [
+        {
+          "value": "dom",
+          "label": "Day of the month"
+        },
+        {
+          "value": "ldom",
+          "label": "Last Day of the Month"
+        },
+        {
+          "value": "lwdom",
+          "label": "Last Week Day of the Month"
+        },
+        {
+          "value": "nth",
+          "label": "Day of the Week"
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Title of the entry, for example a holiday.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free text. Added by On-Call Scheduling.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "override_start_date",
+      "label": "Overridden Start Date",
+      "type": "integer_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date of the occurrence that this entry replaces.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "parent",
+      "label": "Overridden Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_schedule_span",
+      "description": "Repeating entry that this single occurrence replaces. Empty for normal entries.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "repeat_count",
+      "label": "Repeat every",
+      "type": "repeat_count",
+      "choice": false,
+      "reference": null,
+      "description": "Interval between repeats, for example 2 with weekly is every other week.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "repeat_type",
+      "label": "Repeats",
+      "type": "repeat_type",
+      "choice": true,
+      "reference": null,
+      "description": "Repeat rule. Empty means the entry happens once.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support",
+      "choices": [
+        {
+          "value": "NULL_OVERRIDE",
+          "label": "Does not repeat"
+        },
+        {
+          "value": "daily",
+          "label": "Daily"
+        },
+        {
+          "value": "weekdays",
+          "label": "Every Weekday (Mon-Fri)"
+        },
+        {
+          "value": "weekends",
+          "label": "Every Weekend (Sat, Sun)"
+        },
+        {
+          "value": "weekMWF",
+          "label": "Every Mon, Wed, Fri"
+        },
+        {
+          "value": "weekTT",
+          "label": "Every Tue, Thu"
+        },
+        {
+          "value": "weekly",
+          "label": "Weekly"
+        },
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "yearly",
+          "label": "Yearly"
+        },
+        {
+          "value": "specific",
+          "label": "Specific"
+        }
+      ]
+    },
+    {
+      "name": "repeat_until",
+      "label": "Repeat until",
+      "type": "integer_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last date of the series. Empty means no end date is set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "schedule",
+      "label": "Schedule",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_schedule",
+      "description": "Schedule this entry belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "show_as",
+      "label": "Show as",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the time counts: busy, free, tentative or on call.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support",
+      "choices": [
+        {
+          "value": "busy",
+          "label": "Busy"
+        },
+        {
+          "value": "free",
+          "label": "Free"
+        },
+        {
+          "value": "tentative",
+          "label": "Tentative"
+        },
+        {
+          "value": "on_call",
+          "label": "On call"
+        }
+      ]
+    },
+    {
+      "name": "start_date_time",
+      "label": "Start date time",
+      "type": "schedule_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Start of the first occurrence. Later ones must be computed from the repeat rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of entry: excluded time, time off, on-call duty, meeting and so on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support",
+      "choices": [
+        {
+          "value": "time_off",
+          "label": "Time off"
+        },
+        {
+          "value": "appointment",
+          "label": "Appointment"
+        },
+        {
+          "value": "meeting",
+          "label": "Meeting"
+        },
+        {
+          "value": "call",
+          "label": "Phone call"
+        },
+        {
+          "value": "exclude",
+          "label": "Excluded"
+        },
+        {
+          "value": "on_call",
+          "label": "On call"
+        },
+        {
+          "value": "time_off_in_approval",
+          "label": "Time off - In approval"
+        },
+        {
+          "value": "time_off_rejected",
+          "label": "Time off - rejected"
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person the entry is for, such as the one on duty or absent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "yearly_type",
+      "label": "Yearly type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a yearly repeat uses a fixed date or a rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Advanced Schedules Support",
+      "choices": [
+        {
+          "value": "doy",
+          "label": "Day of the year"
+        },
+        {
+          "value": "float",
+          "label": "Floating"
+        }
+      ]
+    }
+  ],
+  "source": "instance",
+  "plugin": "Advanced Schedules Support",
+  "display_field_confidence": "instance",
+  "preinstalled": "first-list"
+}

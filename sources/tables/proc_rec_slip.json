@@ -1,0 +1,90 @@
+{
+  "table": "proc_rec_slip",
+  "label": "Receiving Slip",
+  "extends": null,
+  "group": "asset",
+  "description": "One delivery booked into a stockroom for a purchase order. What arrived is on the lines in proc_rec_slip_item.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAReceivingSlip.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/c_ReceiveAssets.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_TablesProcurement.html"
+  ],
+  "notes": [
+    "One order can have several slips, so delivery time per order needs the first or last received date, not a plain join.",
+    "Slips are normally created by the receive action. They can also be entered by hand.",
+    "Once an order has a slip, the order itself can no longer be edited.",
+    "The checked instance has 8 slips, installed with demo data.",
+    "Instance check: plugin: Not on a base instance; created by the Procurement plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "proc_po",
+      "via": "proc_rec_slip.purchase_order -> proc_po",
+      "why": "Order being delivered"
+    },
+    {
+      "table": "proc_rec_slip_item",
+      "via": "proc_rec_slip_item.receiving_slip -> proc_rec_slip",
+      "why": "What arrived"
+    },
+    {
+      "table": "alm_stockroom",
+      "via": "proc_rec_slip.stockroom -> alm_stockroom",
+      "why": "Where it arrived"
+    }
+  ],
+  "columns": [
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the receiving slip.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "purchase_order",
+      "label": "Purchase Order",
+      "type": "reference",
+      "choice": false,
+      "reference": "proc_po",
+      "description": "Order that the delivery belongs to. One order can have several slips.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "received",
+      "label": "Received",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the delivery was booked in.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "stockroom",
+      "label": "Receiving stockroom",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_stockroom",
+      "description": "Stockroom that took in the goods. It can differ from ship_to on the order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Procurement"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Procurement",
+  "display_field_confidence": "instance"
+}

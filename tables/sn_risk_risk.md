@@ -162,7 +162,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `calculated_score` | `sn_risk_criteria` | `calculated_score.?` |
 | `impact` | `sn_risk_criteria` | `impact.?` |
-| `insurance_contract` | `ast_contract` | `insurance_contract.?` |
+| `insurance_contract` | `ast_contract` | `insurance_contract.vendor_contract` |
 | `likelihood` | `sn_risk_criteria` | `likelihood.?` |
 | `original_calculated_score` | `sn_risk_criteria` | `original_calculated_score.?` |
 | `original_residual_score` | `sn_risk_criteria` | `original_residual_score.?` |
@@ -174,7 +174,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `source_risk` | `sn_risk_risk` | `source_risk.name` |
 | `statement` | `sn_risk_definition` | `statement.name` |
 | `vendor` | `core_company` | `vendor.name` |
-| `attestation` | `asmt_metric_type` | `attestation.?` |
+| `attestation` | `asmt_metric_type` | `attestation.name` |
 | `category` | `sn_grc_choice` | `category.?` |
 | `classification` | `sn_grc_choice` | `classification.?` |
 | `content` | `sn_grc_content` | `content.name` |
@@ -195,6 +195,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `sn_risk_m2m_risk_control` | `sn_risk_risk` | `sn_risk_risk` |
 | `sn_risk_risk` | `source_risk` | `sn_risk_risk` |
+| `asmt_assessment_instance` | `sn_grc_item` | `sn_grc_item` |
 | `sn_grc_issue` | `item` | `sn_grc_item` |
 | `sn_grc_m2m_issue_item` | `sn_grc_item` | `sn_grc_item` |
 

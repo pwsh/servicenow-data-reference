@@ -1,0 +1,61 @@
+{
+  "table": "contract_rel_ci",
+  "label": "Contract CI",
+  "extends": null,
+  "group": "asset",
+  "description": "Links a contract to a CI that it covers. Part of the integration between contracts and SLAs.",
+  "display_field": null,
+  "doc_sources": [],
+  "notes": [
+    "Two contracts can cover the same CI, and one contract can cover many CIs, so joins can repeat rows on both sides.",
+    "This is only one way to link contracts and CIs. Contracts can also be linked to assets in clm_m2m_contract_asset; from there use alm_asset.ci.",
+    "The table has no dates of its own. Use the state and dates of the contract.",
+    "The checked instance has no rows. An empty result does not prove that CIs have no contract."
+  ],
+  "related_tables": [
+    {
+      "table": "ast_contract",
+      "via": "contract_rel_ci.contract -> ast_contract",
+      "why": "Contract"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "contract_rel_ci.ci_item -> cmdb_ci",
+      "why": "Covered CI"
+    },
+    {
+      "table": "clm_m2m_contract_asset",
+      "via": "clm_m2m_contract_asset.contract -> ast_contract",
+      "why": "The same idea for assets"
+    }
+  ],
+  "columns": [
+    {
+      "name": "ci_item",
+      "label": "Configuration Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "CI covered by the contract.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Level Management - Contract Management Integration"
+    },
+    {
+      "name": "contract",
+      "label": "Contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Contract that covers the CI.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Service Level Management - Contract Management Integration"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Service Level Management - Contract Management Integration",
+  "preinstalled": "first-list"
+}

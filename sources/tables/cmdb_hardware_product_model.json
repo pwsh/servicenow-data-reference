@@ -1,0 +1,61 @@
+{
+  "table": "cmdb_hardware_product_model",
+  "label": "Hardware Model",
+  "extends": "cmdb_model",
+  "group": "asset",
+  "description": "A hardware product of a manufacturer, such as a server or laptop model. Assets and CIs point to it.",
+  "display_field": "display_name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/product-catalog/r_ModelFormFields.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/foundation-domain.html"
+  ],
+  "notes": [
+    "Extends cmdb_model: name, manufacturer, model number, cost and status are stored there.",
+    "Replacement date: the purchase date of the asset plus useful_life in months. If useful_life is empty, choose your own default.",
+    "For vendor end of life use sn_apm_tpm_technology_lifecycle, not useful_life.",
+    "The checked instance has 80 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci",
+      "via": "cmdb_ci.model_id -> cmdb_hardware_product_model",
+      "why": "CIs of the model (the column is typed as cmdb_model)"
+    },
+    {
+      "table": "alm_asset",
+      "via": "alm_asset.model -> cmdb_hardware_product_model",
+      "why": "Assets of the model (the column is typed as cmdb_model)"
+    },
+    {
+      "table": "sn_apm_tpm_technology_lifecycle",
+      "via": "sn_apm_tpm_technology_lifecycle.hardware_model -> cmdb_model",
+      "why": "Vendor lifecycle dates"
+    }
+  ],
+  "columns": [
+    {
+      "name": "socket_count",
+      "label": "Socket count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of processor sockets in the model.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "useful_life",
+      "label": "Useful life (months)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Expected time in use, in months. Add it to the purchase date to plan replacement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "instance"
+}

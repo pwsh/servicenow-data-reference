@@ -1,0 +1,52 @@
+{
+  "table": "cmdb_ci_sdlc_component",
+  "label": "SDLC Component",
+  "extends": "cmdb_ci",
+  "group": "devops",
+  "source": "instance",
+  "description": "A piece of software under development, recorded as a CI. DevOps apps point to it.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [
+    "Owner, support group and status are inherited from cmdb_ci.",
+    "No documentation page was used for this class. The meaning is inferred from its label, choices and references."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_app",
+      "via": "sn_devops_app.sdlc_component -> cmdb_ci_sdlc_component",
+      "why": "DevOps app"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "extends cmdb_ci",
+      "why": "Owner, support group, status"
+    }
+  ],
+  "columns": [
+    {
+      "name": "type",
+      "label": "SDLC type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the component is application code or infrastructure.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CMDB CI Class Models",
+      "choices": [
+        {
+          "value": "application",
+          "label": "Application"
+        },
+        {
+          "value": "infrastructure",
+          "label": "Infrastructure"
+        }
+      ]
+    }
+  ],
+  "plugin": "CMDB CI Class Models"
+}

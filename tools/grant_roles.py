@@ -15,6 +15,8 @@ Usage:
 --match picks roles whose last name part is admin or ends in _admin (sn_x.admin, x_admin). Roles the user already
 has, directly or through another role or group, are skipped. security_admin is never picked by --match; some
 high-security roles can only be granted in the web interface after elevating to security_admin.
+Admin roles meant for external users (for example customer_account_admin) contain snc_external. The platform refuses
+them for a user who has snc_internal ("explicit role collision"). That is expected: do not remove snc_internal.
 Sign out and in again (web interface) before judging the new access.
 Verified on a Brazil developer instance (2026-12-16). Standard library only.
 """

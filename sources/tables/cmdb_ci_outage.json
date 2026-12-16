@@ -1,0 +1,170 @@
+{
+  "table": "cmdb_ci_outage",
+  "label": "Outage",
+  "extends": null,
+  "group": "cmdb-service",
+  "description": "One period in which a CI or service was down, degraded or in planned downtime. Despite its name it is not a CI class.",
+  "display_field": "short_description",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-portfolio-management/create-SPM2-outages.html",
+    "https://www.servicenow.com/docs/r/it-service-management/task-outage/task-outage.html"
+  ],
+  "notes": [
+    "duration is filled from begin and end if nobody typed a value, so it can differ from end minus begin. Compute end minus begin when you need the clock time.",
+    "An open outage has an empty end. Use the current time for it or leave it out.",
+    "Durations are stored as a date-time counted from 1970-01-01 00:00:00. Convert to seconds before you average or compare.",
+    "Only type outage counts against availability of an offering. Keep planned and degradation apart.",
+    "cmdb_ci is the main CI. More CIs of the same outage are in cmdb_outage_ci_mtom, so a report by CI needs both.",
+    "Outages of one CI can overlap. Adding durations then counts the same minutes twice.",
+    "An outage on a service can also list its child offerings as affected CIs."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci",
+      "via": "cmdb_ci_outage.cmdb_ci -> cmdb_ci",
+      "why": "CI or service that was down."
+    },
+    {
+      "table": "task_outage",
+      "via": "task_outage.outage -> cmdb_ci_outage",
+      "why": "Related incidents, problems and changes."
+    },
+    {
+      "table": "task",
+      "via": "cmdb_ci_outage.task_number -> task",
+      "why": "Directly linked task."
+    }
+  ],
+  "columns": [
+    {
+      "name": "begin",
+      "label": "Begin",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the disruption started.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "cmdb_ci",
+      "label": "Configuration Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "Main CI that was down. Further CIs are in cmdb_outage_ci_mtom.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "details",
+      "label": "Details",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Longer HTML text for people who follow the service status.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Service Portal - Service Status"
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Length of the outage. Filled from begin and end when left empty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "end",
+      "label": "End",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the disruption ended. Empty while it goes on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short reason shown on the service status display.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Readable ID of the outage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Outage Numbering"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "One-line summary; display name of the row.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Task-Outage Relationship"
+    },
+    {
+      "name": "task_number",
+      "label": "Task number",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Task linked directly to the outage. For all linked tasks use task_outage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task-Outage Relationship"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Unplanned outage, planned outage or degradation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "degradation",
+          "label": "Degradation"
+        },
+        {
+          "value": "outage",
+          "label": "Outage"
+        },
+        {
+          "value": "planned",
+          "label": "Planned Outage"
+        }
+      ]
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "instance"
+}

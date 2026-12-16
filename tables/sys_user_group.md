@@ -84,9 +84,18 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci` | `support_group` | `sys_user_group` |
 | `cmdb_ci_service` | `user_group` | `sys_user_group` |
 | `cmn_location` | `managed_by_group` | `sys_user_group` |
+| `cmn_rota` | `group` | `sys_user_group` |
+| `cmn_rota_esc_step_def` | `sys_user_groups` | `sys_user_group` |
+| `cmn_rota_escalation_set` | `group` | `sys_user_group` |
+| `cmn_schedule_span` | `group` | `sys_user_group` |
+| `comm_plan` | `assignment_group` | `sys_user_group` |
+| `interaction` | `assignment_group` | `sys_user_group` |
 | `kb_knowledge` | `ownership_group` | `sys_user_group` |
+| `on_call_escalation` | `group` | `sys_user_group` |
 | `pa_breakdowns` | `groups` | `sys_user_group` |
 | `pa_indicators_definition` | `groups` | `sys_user_group` |
+| `pm_project` | `group_resource_assignee` | `sys_user_group` |
+| `resource_plan` | `group_resource` | `sys_user_group` |
 | `sc_cat_item` | `group` | `sys_user_group` |
 | `sm_order` | `qualification_group` | `sys_user_group` |
 | `sm_task` | `dispatch_group` | `sys_user_group` |
@@ -94,6 +103,13 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sn_bia_analysis` | `owner_group` | `sys_user_group` |
 | `sn_compliance_policy_statement` | `owning_groups` | `sys_user_group` |
 | `sn_customerservice_case` | `contributor_groups` | `sys_user_group` |
+| `sn_devops_app` | `managed_by_group` | `sys_user_group` |
+| `sn_devops_plan` | `team` | `sys_user_group` |
+| `sn_devops_step` | `change_approval_group` | `sys_user_group` |
+| `sn_devops_tool` | `managed_by_group` | `sys_user_group` |
+| `sn_disco_certmgmt_task` | `approval_group` | `sys_user_group` |
+| `sn_disco_certmgmt_task` | `certificate_owner_group` | `sys_user_group` |
+| `sn_disco_firewall_rule_task` | `approval_group` | `sys_user_group` |
 | `sn_grc_document` | `owning_group` | `sys_user_group` |
 | `sn_grc_issue` | `confidential_user_groups` | `sys_user_group` |
 | `sn_grc_issue` | `issue_manager_group` | `sys_user_group` |
@@ -109,6 +125,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_user_grmember` | `group` | `sys_user_group` |
 | `sys_user_group` | `parent` | `sys_user_group` |
 | `sys_user_has_role` | `granted_by` | `sys_user_group` |
+| `sys_user_has_skill` | `inherited_from` | `sys_user_group` |
 | `task` | `assignment_group` | `sys_user_group` |
 | `task` | `group_list` | `sys_user_group` |
 

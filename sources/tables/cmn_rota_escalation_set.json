@@ -1,0 +1,170 @@
+{
+  "table": "cmn_rota_escalation_set",
+  "label": "Shift Escalation Set",
+  "extends": null,
+  "group": "oncall",
+  "description": "A set of custom escalation steps for a shift, used when a record matches its table and condition.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/c_OnCallScheduling.html"
+  ],
+  "notes": [
+    "Only relevant when cmn_rota.use_custom_escalation is true (inferred). Otherwise the order of the rosters decides.",
+    "Sets are tested by order. default marks the fallback set.",
+    "Instance check: plugin: Not on a base instance; created by the On-Call Scheduling plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmn_rota",
+      "via": "cmn_rota_escalation_set.cmn_rota -> cmn_rota",
+      "why": "Shift that owns the set."
+    },
+    {
+      "table": "cmn_rota_esc_step_def",
+      "via": "cmn_rota_esc_step_def.escalation_set -> cmn_rota_escalation_set",
+      "why": "Steps of the set."
+    },
+    {
+      "table": "sys_user_group",
+      "via": "cmn_rota_escalation_set.group -> sys_user_group",
+      "why": "Group of the set."
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the set is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "cmn_rota",
+      "label": "Shift",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmn_rota",
+      "description": "Shift that owns this set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "condition",
+      "label": "Condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Filter on the record that decides whether the set applies.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "default",
+      "label": "Default",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for the set the shift uses when no other matches.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free text about the set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Support group of the set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "group_escalation",
+      "label": "Group escalation",
+      "type": "reference",
+      "choice": false,
+      "reference": "on_call_group_escalation",
+      "description": "Group-level escalation that this set belongs to, if any.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Sequence in which sets are tested; lower first.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "override_user_contact_preference",
+      "label": "Override user preference",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the set's contact settings win over personal ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "On-Call Scheduling"
+    },
+    {
+      "name": "table",
+      "label": "Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the table whose records the set handles, such as incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "On-Call Scheduling"
+    }
+  ],
+  "source": "instance",
+  "plugin": "On-Call Scheduling",
+  "display_field_confidence": "instance"
+}

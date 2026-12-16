@@ -396,5 +396,5 @@ ORDER BY lb.name, vs.name, e.source_rank, bu.name;
 ## Gaps
 
 - No documented column or relationship links a pool member to its server.
-- The instance also has a `cmdb_ci_lb_listener` table (Load Balancer Listener). It is not documented here and not included in this query. Check whether your cloud discovery fills it.
+- The instance also has a `cmdb_ci_lb_listener` table (Load Balancer Listener). It is not in this query: it has no column for the device, the pool or the service port, it had no rows on the checked instance, and the load balancer patterns in the docs we read (including the one for AWS listeners) write to `cmdb_ci_lb_service`. If it has rows on your instance, see [its page](../tables/cmdb_ci_lb_listener.md) and look for the device in `cmdb_rel_ci`.
 - The ranking of the sources is our choice and should be agreed with the people who use the report.

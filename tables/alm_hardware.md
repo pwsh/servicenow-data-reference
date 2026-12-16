@@ -106,6 +106,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `account` | reference | `customer_account` | `alm_asset` |
 | `consumer` | reference | `csm_consumer` | `alm_asset` |
 | `primary_contact` | reference | `customer_contact` | `alm_asset` |
+| `purchase_line` | reference | `proc_po_item` | `alm_asset` |
+| `receiving_line` | reference | `proc_rec_slip_item` | `alm_asset` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -145,6 +147,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `account` | `customer_account` | `account.?` |
 | `consumer` | `csm_consumer` | `consumer.?` |
 | `primary_contact` | `customer_contact` | `primary_contact.?` |
+| `purchase_line` | `proc_po_item` | `purchase_line.number` |
+| `receiving_line` | `proc_rec_slip_item` | `receiving_line.number` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `alm_hardware` or its parents)
@@ -152,7 +156,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | From table | Column | Points at |
 |---|---|---|
 | `alm_asset` | `parent` | `alm_asset` |
+| `asset_task` | `asset` | `alm_asset` |
 | `cmdb_ci` | `asset` | `alm_asset` |
+| `fm_expense_line` | `asset` | `alm_asset` |
 | `sm_order` | `asset` | `alm_asset` |
 | `sm_task` | `asset` | `alm_asset` |
 | `sn_customerservice_case` | `asset` | `alm_asset` |

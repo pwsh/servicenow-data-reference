@@ -1,0 +1,1047 @@
+{
+ "table": "pm_project",
+ "label": "Pm Project",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [
+  "sn_audit_advanced_engagement_project"
+ ],
+ "descendants": [
+  "sn_audit_advanced_engagement_project"
+ ],
+ "display_field": null,
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "apm_idea_action",
+   "label": "Action",
+   "type": "reference",
+   "reference": "apm_idea_action",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Enterprise Architecture action linked to the project (inferred from the reference)."
+  },
+  {
+   "name": "approved_end_date",
+   "label": "Approved end date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Approved end. Task planning does not move it. Copied from the demand if there was one."
+  },
+  {
+   "name": "approved_start_date",
+   "label": "Approved start date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Approved start. Task planning does not move it. Copied from the demand if there was one."
+  },
+  {
+   "name": "assumptions",
+   "label": "Assumptions",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Assumptions behind the plan and estimates."
+  },
+  {
+   "name": "attr_based_planning",
+   "label": "Attribute based planning",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "True if resources are planned by attributes instead of named people (inferred)."
+  },
+  {
+   "name": "auto_save",
+   "label": "Auto save",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Workspace",
+   "description": "True if changes in the workspace are saved without a click."
+  },
+  {
+   "name": "barriers",
+   "label": "Barriers",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "What could stop the project."
+  },
+  {
+   "name": "business_applications",
+   "label": "Impacted Business Applications",
+   "type": "glide_list",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Business applications the project changes or adds. List of sys_ids, so one project can match several."
+  },
+  {
+   "name": "business_capabilities",
+   "label": "Business Capabilities",
+   "type": "glide_list",
+   "reference": "cmdb_ci_business_capability",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Business capabilities the project changes or adds. List of sys_ids."
+  },
+  {
+   "name": "business_case",
+   "label": "Business case",
+   "type": "html",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Reasons for doing the project."
+  },
+  {
+   "name": "business_unit",
+   "label": "Business Unit",
+   "type": "reference",
+   "reference": "business_unit",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Business unit the project belongs to."
+  },
+  {
+   "name": "capex_estimate_to_completion",
+   "label": "Capital estimate to completion",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Capital money still to be spent until the project ends."
+  },
+  {
+   "name": "capex_forecast_cost",
+   "label": "Capital estimate at completion",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Expected total capital cost when the project ends."
+  },
+  {
+   "name": "demand",
+   "label": "Demand",
+   "type": "reference",
+   "reference": "dmn_demand",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Demand the project was created from. Empty if it was created directly."
+  },
+  {
+   "name": "department",
+   "label": "Department",
+   "type": "reference",
+   "reference": "cmn_department",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Department the project belongs to."
+  },
+  {
+   "name": "discount_rate",
+   "label": "Discount Rate %",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Interest rate in percent used for the net present value."
+  },
+  {
+   "name": "enablers",
+   "label": "Enablers",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "What helps the project succeed."
+  },
+  {
+   "name": "estimate_to_completion",
+   "label": "Estimate to completion",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Planned cost of the remaining fiscal periods."
+  },
+  {
+   "name": "execution_type",
+   "label": "Execution type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "waterfall",
+     "label": "Waterfall"
+    },
+    {
+     "value": "agile",
+     "label": "Agile"
+    },
+    {
+     "value": "hybrid",
+     "label": "Hybrid"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Method used to run the project: waterfall, agile or hybrid."
+  },
+  {
+   "name": "expense_type",
+   "label": "Expense type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "capex",
+     "label": "Capex"
+    },
+    {
+     "value": "opex",
+     "label": "Opex"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "Main kind of expense, capital or operating."
+  },
+  {
+   "name": "forecast_cost",
+   "label": "Estimate at completion",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Expected total cost at the end: actual cost so far plus planned cost still to come."
+  },
+  {
+   "name": "goal",
+   "label": "Goal",
+   "type": "reference",
+   "reference": "goal",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Single goal, in another table than primary_goal. See also goals."
+  },
+  {
+   "name": "goals",
+   "label": "Goals",
+   "type": "glide_list",
+   "reference": "goal",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Goals the project supports. List of sys_ids."
+  },
+  {
+   "name": "group_resource_assignee",
+   "label": "Group resource assignee",
+   "type": "glide_list",
+   "reference": "sys_user_group",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "Groups assigned to the project as resources. List of sys_ids."
+  },
+  {
+   "name": "impacted_business_units",
+   "label": "Impacted Business Units",
+   "type": "glide_list",
+   "reference": "business_unit",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Business units that feel the effect of the project. List of sys_ids."
+  },
+  {
+   "name": "in_scope",
+   "label": "In scope",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "What the project covers."
+  },
+  {
+   "name": "investment_class",
+   "label": "Investment Class",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "run",
+     "label": "Run"
+    },
+    {
+     "value": "change",
+     "label": "Change"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Whether the money keeps the business running or changes it."
+  },
+  {
+   "name": "investment_type",
+   "label": "Investment Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "cost_reduction",
+     "label": "Cost Reduction"
+    },
+    {
+     "value": "end_user_experience",
+     "label": "End User Experience"
+    },
+    {
+     "value": "legal_and_regulatory",
+     "label": "Legal and Regulatory"
+    },
+    {
+     "value": "revenue_generating",
+     "label": "Revenue Generating"
+    },
+    {
+     "value": "service_sustaining",
+     "label": "Service Sustaining"
+    },
+    {
+     "value": "strategic_enabler",
+     "label": "Strategic Enabler"
+    },
+    {
+     "value": "artificial_intelligence",
+     "label": "Artificial Intelligence"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "Main purpose of the investment, such as cost reduction."
+  },
+  {
+   "name": "irr_value",
+   "label": "Internal rate of return %",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Interest rate in percent at which the net present value is zero."
+  },
+  {
+   "name": "marked_for_delete",
+   "label": "Marked for delete",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "True if the project is marked to be deleted. Exclude these rows."
+  },
+  {
+   "name": "npv_value",
+   "label": "Net present value",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Value today of the expected future cash flows."
+  },
+  {
+   "name": "opex_estimate_to_completion",
+   "label": "Operating estimate to completion",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Operating money still to be spent until the project ends."
+  },
+  {
+   "name": "opex_forecast_cost",
+   "label": "Operating estimate at completion",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "PPM Standard",
+   "description": "Expected total operating cost when the project ends."
+  },
+  {
+   "name": "out_of_scope",
+   "label": "Out of scope",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "What the project does not cover."
+  },
+  {
+   "name": "partition",
+   "label": "Partition",
+   "type": "reference",
+   "reference": "sn_spm_ewd_partition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "SPM Enterprise-Wide Deployment",
+   "description": "Data partition that decides who may see the row. Set by the system."
+  },
+  {
+   "name": "phase",
+   "label": "Phase",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "initiating",
+     "label": "Initiating"
+    },
+    {
+     "value": "planning",
+     "label": "Planning"
+    },
+    {
+     "value": "executing",
+     "label": "Executing"
+    },
+    {
+     "value": "delivering",
+     "label": "Delivering"
+    },
+    {
+     "value": "closing",
+     "label": "Closing"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Lifecycle phase of the project. Not the same as its state."
+  },
+  {
+   "name": "primary_goal",
+   "label": "Primary goal",
+   "type": "reference",
+   "reference": "sn_gf_goal",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Goal Framework",
+   "description": "Most important goal, in the table sn_gf_goal."
+  },
+  {
+   "name": "primary_portfolio",
+   "label": "Portfolio",
+   "type": "reference",
+   "reference": "pm_portfolio",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Main portfolio. Use it to group projects without counting any twice."
+  },
+  {
+   "name": "primary_program",
+   "label": "Program",
+   "type": "reference",
+   "reference": "pm_program",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Program Management",
+   "description": "Main program the project belongs to."
+  },
+  {
+   "name": "proj_dynamic_category",
+   "label": "Project dynamic category",
+   "type": "reference",
+   "reference": "dynamic_category",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Workspace",
+   "description": "Category that decides which extra attributes the project has (inferred)."
+  },
+  {
+   "name": "proj_type",
+   "label": "Project type",
+   "type": "reference",
+   "reference": "project_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Workspace",
+   "description": "Project type record. Not the same as project_type."
+  },
+  {
+   "name": "proj_type_fields",
+   "label": "Project type fields",
+   "type": "dynamic_attribute_store",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Workspace",
+   "description": "Technical store for the extra attributes of the project type."
+  },
+  {
+   "name": "project_manager",
+   "label": "Project manager",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Person who leads the project."
+  },
+  {
+   "name": "project_schedule_date_format",
+   "label": "Project schedule date format",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "date_time",
+     "label": "Date and Time"
+    },
+    {
+     "value": "date",
+     "label": "Date"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Whether planning shows dates with a time."
+  },
+  {
+   "name": "project_type",
+   "label": "Project type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "regular",
+     "label": "Regular"
+    },
+    {
+     "value": "workbench",
+     "label": "Workbench"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Whether it is a regular project or a workbench project."
+  },
+  {
+   "name": "rate_model",
+   "label": "Rate Model",
+   "type": "reference",
+   "reference": "rate_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Rates used to turn hours into cost."
+  },
+  {
+   "name": "resource_assignee",
+   "label": "Resource assignee",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "SPM Planning Attributes Core",
+   "description": "People assigned to the project. List of sys_ids."
+  },
+  {
+   "name": "resources_from_resource_plan",
+   "label": "Derive assignee list from resource plan",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "True if only people from the resource plans can be assigned."
+  },
+  {
+   "name": "risk",
+   "label": "Risk",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "critical",
+     "label": "Critical"
+    },
+    {
+     "value": "high",
+     "label": "High"
+    },
+    {
+     "value": "moderate",
+     "label": "Moderate"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    },
+    {
+     "value": "planning",
+     "label": "Planning"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Risk level of the project."
+  },
+  {
+   "name": "risk_cost",
+   "label": "Risk cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Money value of all risks of the project together."
+  },
+  {
+   "name": "risk_of_not_performing",
+   "label": "Risk of not performing",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "What could go wrong if the project is not done."
+  },
+  {
+   "name": "risk_of_performing",
+   "label": "Risk of performing",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "What could go wrong if the project is done."
+  },
+  {
+   "name": "roi",
+   "label": "Planned ROI %",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Planned return as a percentage of the estimated cost."
+  },
+  {
+   "name": "schedule",
+   "label": "Schedule",
+   "type": "reference",
+   "reference": "cmn_schedule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Working calendar used to calculate dates and durations."
+  },
+  {
+   "name": "score",
+   "label": "Score",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Total project score, combined from the risk, value and size scores."
+  },
+  {
+   "name": "score_risk",
+   "label": "Risk Score",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Part of the score that comes from the project risk."
+  },
+  {
+   "name": "score_size",
+   "label": "Size Score",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Part of the score that comes from the planned cost."
+  },
+  {
+   "name": "score_value",
+   "label": "Value Score",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Part of the score that comes from the return percentage."
+  },
+  {
+   "name": "show_on_program_status_report",
+   "label": "Show on Program Status Report",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "True if the project appears in the status report of its program."
+  },
+  {
+   "name": "status_report",
+   "label": "Status Report",
+   "type": "reference",
+   "reference": "project_status",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Workspace",
+   "description": "Latest published status report."
+  },
+  {
+   "name": "status_updated_by",
+   "label": "Status updated by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Workspace",
+   "description": "Person who last changed the status color."
+  },
+  {
+   "name": "status_updated_on",
+   "label": "Status updated on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Workspace",
+   "description": "Time the status color was last changed. Use it to find projects without recent reporting."
+  },
+  {
+   "name": "strategic_objectives",
+   "label": "Strategies",
+   "type": "glide_list",
+   "reference": "strategic_objective",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Strategies the project supports. List of sys_ids."
+  },
+  {
+   "name": "time_card_preference",
+   "label": "Allow time card reporting on",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "project",
+     "label": "Project only"
+    },
+    {
+     "value": "project_task",
+     "label": "Project tasks only"
+    },
+    {
+     "value": "project_project_task",
+     "label": "Project and project tasks"
+    },
+    {
+     "value": "no_time_card",
+     "label": "No time reporting"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Level at which time can be booked: project, tasks, both or none."
+  },
+  {
+   "name": "time_component_from_planned",
+   "label": "Derive time component from planned dates",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "True if actual dates take their time of day from the planned dates."
+  },
+  {
+   "name": "title",
+   "label": "Title",
+   "type": "string",
+   "max_length": 120,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Title of the project."
+  },
+  {
+   "name": "update_actual_effort_from_time_card",
+   "label": "Update actual effort from time card",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Yes if approved time cards fill the actual effort. If no, booked time and effort can differ."
+  },
+  {
+   "name": "update_score_on_value_change",
+   "label": "Recalculate score on project change",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Yes if the score follows changes of cost, return or risk."
+  },
+  {
+   "name": "value",
+   "label": "Planned return",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "pm_project",
+   "confidence": "instance",
+   "plugin": "Project Management",
+   "description": "Planned return in money: planned benefit minus planned cost. Not the benefit itself."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-business-management/project-management/create-a-project-form.html",
+  "https://www.servicenow.com/docs/r/it-business-management/project-management/project-and-project-task-states.html",
+  "https://www.servicenow.com/docs/r/it-business-management/components-installed-with-ewd.html"
+ ],
+ "plugin": "SPM Enterprise-Wide Deployment"
+}

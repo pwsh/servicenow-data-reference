@@ -91,21 +91,23 @@ sources:
 | `skip_sync` | Skip sync | boolean |  | instance | Suppresses asset/CI sync for the record. |
 | `old_status` | Old status | string |  | instance | Legacy previous status. |
 | `old_substatus` | Old substatus | string |  | instance | Legacy previous substatus. |
-| `active_to` | Active transfer order | boolean |  | instance |  |
-| `asset_function` | Asset function | string (choice) |  | instance |  |
-| `checked_in` | Checked in | glide_date_time |  | instance |  |
-| `checked_out` | Checked out | glide_date_time |  | instance |  |
-| `depreciation_date` | Depreciation effective date | glide_date_time |  | instance |  |
-| `due` | Due | glide_date_time |  | instance |  |
-| `due_in` | Due in | string (choice) |  | instance |  |
-| `life_cycle_stage` | Life Cycle Stage | reference | `life_cycle_stage` | instance |  |
-| `life_cycle_stage_status` | Life Cycle Stage Status | reference | `life_cycle_stage_status` | instance |  |
-| `model_component_id` | Model component | reference | `cmdb_m2m_model_component` | instance |  |
-| `product_instance_id` | Product instance identifier | string |  | instance |  |
-| `resold_value` | Resold value | currency |  | instance |  |
+| `active_to` | Active transfer order | boolean |  | instance | True while an open transfer order is moving the asset between stockrooms. |
+| `asset_function` | Asset function | string (choice) |  | instance | How the asset is used, for example as a main device, a second device or a shared one. |
+| `checked_in` | Checked in | glide_date_time |  | instance | Last time the asset was returned. |
+| `checked_out` | Checked out | glide_date_time |  | instance | Last time the asset was handed out. |
+| `depreciation_date` | Depreciation effective date | glide_date_time |  | instance | Date from which depreciation is counted. |
+| `due` | Due | glide_date_time |  | instance | When a lent asset must be returned. A past date on an asset still out means overdue. |
+| `due_in` | Due in | string (choice) |  | instance | Loan period used to work out the due date. |
+| `life_cycle_stage` | Life Cycle Stage | reference | `life_cycle_stage` | instance | Broad CSDM life cycle stage. Read it together with life_cycle_stage_status. |
+| `life_cycle_stage_status` | Life Cycle Stage Status | reference | `life_cycle_stage_status` | instance | Detailed CSDM status within the stage. If it is empty, use install_status. |
+| `model_component_id` | Model component | reference | `cmdb_m2m_model_component` | instance | Component of a bundled model that this asset stands for (inferred). |
+| `product_instance_id` | Product instance identifier | string |  | instance | Identifier of this individual product, as text. |
+| `resold_value` | Resold value | currency |  | instance | Money received when the asset was sold on. |
 | `account` | Account | reference | `customer_account` | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | Customer account the asset belongs to. |
 | `consumer` | Consumer | reference | `csm_consumer` | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | Private customer the asset belongs to. |
 | `primary_contact` | Primary Contact | reference | `customer_contact` | instance, plugin: [Case Management Core](../plugins/customer-service-management.md) | Main customer contact for the asset. |
+| `purchase_line` | Purchase order line | reference | `proc_po_item` | instance, plugin: [Procurement](../plugins/procurement.md) | Order line the asset was bought on. Empty when the asset did not come through Procurement. |
+| `receiving_line` | Receiving line | reference | `proc_rec_slip_item` | instance, plugin: [Procurement](../plugins/procurement.md) | Receiving slip line that brought the asset in. Leads to the delivery date and stockroom. |
 
 ## Inherited columns available on `alm_asset`
 
@@ -224,6 +226,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `account` | `customer_account` | `account.?` |
 | `consumer` | `csm_consumer` | `consumer.?` |
 | `primary_contact` | `customer_contact` | `primary_contact.?` |
+| `purchase_line` | `proc_po_item` | `purchase_line.number` |
+| `receiving_line` | `proc_rec_slip_item` | `receiving_line.number` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `alm_asset` or its parents)
@@ -231,7 +235,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `alm_asset` | `parent` | `alm_asset` |
+| `asset_task` | `asset` | `alm_asset` |
 | `cmdb_ci` | `asset` | `alm_asset` |
+| `fm_expense_line` | `asset` | `alm_asset` |
 | `sm_order` | `asset` | `alm_asset` |
 | `sm_task` | `asset` | `alm_asset` |
 | `sn_customerservice_case` | `asset` | `alm_asset` |

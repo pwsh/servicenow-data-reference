@@ -1,0 +1,276 @@
+{
+  "table": "sn_devops_repository",
+  "label": "Repository",
+  "extends": null,
+  "group": "devops",
+  "description": "A source code repository known from an outside tool. Use it to group commits by application.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html"
+  ],
+  "notes": [
+    "The totals and averages are stored numbers. Count sn_devops_commit yourself when you need a date range.",
+    "Repositories with track set to false can have missing commits (inferred from the label).",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_app",
+      "via": "sn_devops_repository.app -> sn_devops_app",
+      "why": "Application"
+    },
+    {
+      "table": "sn_devops_tool",
+      "via": "sn_devops_repository.tool -> sn_devops_tool",
+      "why": "Source code tool"
+    },
+    {
+      "table": "sn_devops_commit",
+      "via": "sn_devops_commit.repository -> sn_devops_repository",
+      "why": "Commits"
+    }
+  ],
+  "columns": [
+    {
+      "name": "app",
+      "label": "App",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_app",
+      "description": "DevOps app that the repository belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "avg_files_per_commit",
+      "label": "Average files per commit",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Average number of files touched by a commit.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "avg_lines_per_commit",
+      "label": "Average lines per commit",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Average number of lines changed by a commit.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "avg_no_committers",
+      "label": "Average number of committers",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Average number of people committing. The period is not documented here.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "configure_status",
+      "label": "Configure status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the webhook of the repository has been set up (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "unconfigured",
+          "label": "Unconfigured"
+        },
+        {
+          "value": "configured",
+          "label": "Configured"
+        }
+      ]
+    },
+    {
+      "name": "external_created_date",
+      "label": "External created date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the repository was created in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "fork",
+      "label": "Fork",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the repository is a copy of another one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the repository.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 150,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "native_id",
+      "label": "Native ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier of the repository in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "project",
+      "label": "Project",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_project",
+      "description": "Project in the tool that holds the repository.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "record_type",
+      "label": "Record type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical type marker of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "repository_score",
+      "label": "Repository score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Calculated score of the repository. The formula is not documented here.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "repository_url",
+      "label": "Repository URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the repository in the outside tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "tool",
+      "label": "Tool",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_tool",
+      "description": "Source code tool that hosts the repository.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "total_commits",
+      "label": "Total commits",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Stored count of commits. Can differ from the rows in sn_devops_commit.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "total_merges",
+      "label": "Total merges",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Stored count of merge commits.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "total_reverts",
+      "label": "Total reverts",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Stored count of commits that undo earlier ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "track",
+      "label": "Track",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if data of this repository is collected.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "track_file_changes",
+      "label": "Track file changes",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if changes are also recorded per file.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "inferred"
+}

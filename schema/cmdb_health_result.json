@@ -1,0 +1,249 @@
+{
+ "table": "cmdb_health_result",
+ "label": "CMDB Health Result",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "ci",
+ "group": "cmdb-core",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "True if the finding is current (inferred). Filter on it before counting."
+  },
+  {
+   "name": "additional_tasks",
+   "label": "Additonal Tasks",
+   "type": "glide_list",
+   "reference": "task",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Further tickets that deal with the finding. List of sys_ids."
+  },
+  {
+   "name": "ci",
+   "label": "CI",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "CI that failed the check. Join here for owner, group and class."
+  },
+  {
+   "name": "class_name",
+   "label": "Class Name",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Class of the CI, as a table name."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Text about the finding."
+  },
+  {
+   "name": "discovery_source",
+   "label": "Discovery source",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Source that reported the CI, as text."
+  },
+  {
+   "name": "failure_description",
+   "label": "Failure Description",
+   "type": "journal",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Why the CI failed the check."
+  },
+  {
+   "name": "last_evaluated_on",
+   "label": "Last Evaluated On",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Time the CI was last checked."
+  },
+  {
+   "name": "metric",
+   "label": "Metric",
+   "type": "reference",
+   "reference": "cmdb_health_metric",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Check that failed, such as duplicate, orphan, stale or required field."
+  },
+  {
+   "name": "metric_status",
+   "label": "Metric status",
+   "type": "reference",
+   "reference": "cmdb_health_metric_status",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Processing status of the check in that run."
+  },
+  {
+   "name": "ownership",
+   "label": "Ownership",
+   "type": "string",
+   "max_length": 251,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Responsible party, as text. Not a link to a person or group."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "CLOUD_DISCOVERY",
+     "label": "Cloud Discovery"
+    },
+    {
+     "value": "CMDB_HEALTH_AUDIT",
+     "label": "Cmdb Health Audit"
+    }
+   ],
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "What made the finding: the health jobs or Cloud Discovery."
+  },
+  {
+   "name": "task",
+   "label": "Task",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Ticket opened to fix the finding. Empty if none."
+  },
+  {
+   "name": "to_delete",
+   "label": "To Delete",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_health_result",
+   "confidence": "instance",
+   "description": "Technical flag: the row is marked for removal."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/overview-cmdb-health.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_CMDBHealthMetrics.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_TablesInstalledCMDBHealth.html"
+ ]
+}

@@ -43,6 +43,9 @@ INSTALLED = {
                         "and Service Graph Connectors",
     "instance-hr": "HR Service Delivery (core, Employee Relations, Lifecycle Events), Performance Analytics Premium, CSDM "
                    "Activation, AIOps Experience and Cloud Discovery Workspace",
+    "instance-planning": "On-Call Scheduling, Major Incident Management, Enterprise Architecture, Change Risk Assessment, "
+                         "Procurement, Certificate Inventory and Management, Firewall Audits and Reporting, Contracts Core, "
+                         "DevOps Change Velocity and Technology Portfolio Management",
 }
 NOTES = {
     "instance-discovery": "Compared with the base export, which predates sys_package in the export and covered fewer "
@@ -60,6 +63,8 @@ NOTES = {
                         "but not which install brought it.",
     "instance-hr": "Several plugins and store apps were installed before this export, so it shows which package owns each "
                    "table and column but not which install brought it.",
+    "instance-planning": "Eleven plugins and store apps were installed before this export, so it shows which package owns "
+                         "each table and column but not which install brought it.",
 }
 
 

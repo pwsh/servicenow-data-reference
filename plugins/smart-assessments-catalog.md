@@ -131,9 +131,9 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
 | `sn_smart_asmt_mig_question_bank_migration` | Question Bank Migration |  | 18 | `purposes`→`sn_smart_asmt_template_category`, `source_metric_categories`→`asmt_metric_category`, `source_sae_template`→`sn_smart_asmt_template`, `target_question_bank`→`sn_smart_asmt_template` |  |
-| `sn_smart_asmt_mig_question_migration` | Question migration |  | 11 | `metric`→`asmt_metric`, `question`→`sn_smart_asmt_question`, `section_migration`→`sn_smart_asmt_mig_section_migration` |  |
+| `sn_smart_asmt_mig_question_migration` | Question migration |  | 11 | `metric`→[`asmt_metric`](../tables/asmt_metric.md), `question`→`sn_smart_asmt_question`, `section_migration`→`sn_smart_asmt_mig_section_migration` |  |
 | `sn_smart_asmt_mig_response_option_migration` | Response option migration |  | 12 | `metric_definition`→`asmt_metric_definition`, `question_migration`→`sn_smart_asmt_mig_question_migration`, `response_option`→`sn_smart_asmt_response_option`, `template_definition`→`asmt_template_definition` |  |
 | `sn_smart_asmt_mig_section_migration` | Section migration |  | 13 | `metric_category`→`asmt_metric_category`, `question_bank_migration`→`sn_smart_asmt_mig_question_bank_migration`, `section`→`sn_smart_asmt_section`, `template_migration`→`sn_smart_asmt_mig_template_migration` |  |
-| `sn_smart_asmt_mig_template_migration` | Assessment template migration |  | 13 | `metric_type`→`asmt_metric_type`, `template`→`sn_smart_asmt_template`, `template_category`→`sn_smart_asmt_template_category` |  |
+| `sn_smart_asmt_mig_template_migration` | Assessment template migration |  | 13 | `metric_type`→[`asmt_metric_type`](../tables/asmt_metric_type.md), `template`→`sn_smart_asmt_template`, `template_category`→`sn_smart_asmt_template_category` |  |
 
 **How to use this in queries:** the tables and columns above exist only on instances where this plugin is installed. Check `sys_db_object` and `sys_dictionary` on the target instance before you query them; `sys_dictionary` is the final word.

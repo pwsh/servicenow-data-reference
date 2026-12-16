@@ -254,7 +254,7 @@ def apply_instance(c, t, inst: Instance, log):
         if BASE is not None:
             base_vals = {x["value"] for x in BASE.choice_list(t, c["name"])[1]}
             for x in new:
-                if x["value"] not in base_vals and not c.get("plugin"):
+                if x["value"] not in base_vals and not c.get("plugin") and t in BASE.objects:
                     x["plugin"] = old.get(x["value"], {}).get("plugin") or PLUGIN_LABEL
                 else:
                     x.pop("plugin", None)

@@ -71,6 +71,8 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 | Table | Column | Label | Type | References | Note |
 |---|---|---|---|---|---|
+| [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | `sccm_group_id` | Sccm group ID | string |  | Technical group ID from Microsoft SCCM. |
+| [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | `sccm_timestamp` | SCCM TimeStamp | glide_date_time |  | Time stamp delivered by Microsoft SCCM. |
 | [`cmdb_software_instance`](../tables/cmdb_software_instance.md) | `sccm_group_id` | Sccm group ID | string |  | Group identifier from Microsoft SCCM. |
 | [`cmdb_software_instance`](../tables/cmdb_software_instance.md) | `sccm_timestamp` | SCCM TimeStamp | glide_date_time |  | Timestamp from Microsoft SCCM. |
 

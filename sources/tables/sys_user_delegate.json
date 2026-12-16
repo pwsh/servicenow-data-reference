@@ -1,0 +1,138 @@
+{
+  "table": "sys_user_delegate",
+  "label": "Delegate",
+  "extends": null,
+  "group": "people",
+  "description": "A temporary substitute: one person lets another handle approvals, tasks or emails.",
+  "display_field": "delegate",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/self-service/c_ServiceDelegation.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/self-service/t_DelegateApprovalsTasks.html"
+  ],
+  "notes": [
+    "The checked instance has no rows.",
+    "Active today: starts <= now and (ends is empty or ends >= now).",
+    "Approvals and tasks stay assigned to the original person. A delegate can act, but sysapproval_approver.approver does not change (inferred).",
+    "Delegation does not chain: a delegate cannot pass the work to a third person.",
+    "With approvals on but notifications off, the docs say the delegate does not receive the approvals."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user",
+      "via": "sys_user_delegate.user -> sys_user",
+      "why": "Person who is replaced."
+    },
+    {
+      "table": "sys_user",
+      "via": "sys_user_delegate.delegate -> sys_user",
+      "why": "Substitute."
+    },
+    {
+      "table": "sysapproval_approver",
+      "via": "sysapproval_approver.approver -> sys_user",
+      "why": "Approvals that still name the original person."
+    }
+  ],
+  "columns": [
+    {
+      "name": "approvals",
+      "label": "Approvals",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "The substitute may approve for the user.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Delegation Plugin"
+    },
+    {
+      "name": "assignments",
+      "label": "Assignments",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "The substitute may work on the user's assigned tasks.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Delegation Plugin"
+    },
+    {
+      "name": "delegate",
+      "label": "Delegate",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The substitute, who acts for the user.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Delegation Plugin"
+    },
+    {
+      "name": "ends",
+      "label": "Ends",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the delegation stops.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Delegation Plugin"
+    },
+    {
+      "name": "invitations",
+      "label": "Meeting invitations",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "The substitute gets copies of meeting invitations.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Delegation Plugin"
+    },
+    {
+      "name": "notifications",
+      "label": "All notifications",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "The substitute gets copies of other email notifications.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Delegation Plugin"
+    },
+    {
+      "name": "starts",
+      "label": "Starts",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the delegation begins.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Delegation Plugin"
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "The person who hands over the work.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Delegation Plugin"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Delegation Plugin",
+  "display_field_confidence": "instance",
+  "preinstalled": "first-list"
+}

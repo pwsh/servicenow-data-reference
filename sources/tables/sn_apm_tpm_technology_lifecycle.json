@@ -1,0 +1,305 @@
+{
+  "table": "sn_apm_tpm_technology_lifecycle",
+  "label": "TLM Technology Lifecycle",
+  "extends": null,
+  "group": "portfolio",
+  "description": "One technology (a software product version or a hardware model) with its vendor lifecycle dates. Use it to list what loses support and when.",
+  "display_field": "description",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-with-eaw.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-tpm.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-view-tech-lifecycle.html"
+  ],
+  "notes": [
+    "To list the applications affected by a date, join sn_apm_tpm_discovered_technology (not curated). It has technology_lifecycle, business_application, business_service and installed_on.",
+    "An empty date means no date is known, not supported forever. Approximate or missing data is listed in sn_apm_tpm_technology_lifecycle_exception.",
+    "A scheduled job fills the table. Software dates need a Software Asset Management plugin.",
+    "The docs now call the feature Technology Lifecycle Management. Table names keep the old short name tpm.",
+    "The checked instance has 11 rows.",
+    "Instance check: plugin: Not on a base instance; created by the Technology Portfolio Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_apm_tpm_discovered_technology",
+      "via": "sn_apm_tpm_discovered_technology.technology_lifecycle -> sn_apm_tpm_technology_lifecycle",
+      "why": "Where the technology is used, by application and service"
+    },
+    {
+      "table": "cmdb_model",
+      "via": "sn_apm_tpm_technology_lifecycle.hardware_model -> cmdb_model",
+      "why": "Hardware model"
+    },
+    {
+      "table": "samp_sw_product",
+      "via": "sn_apm_tpm_technology_lifecycle.software_product -> samp_sw_product",
+      "why": "Software product"
+    }
+  ],
+  "columns": [
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text that names the technology. Used as display value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 300,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "discovered_model",
+      "label": "Discovered model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_sam_sw_discovery_model",
+      "description": "Software discovery model the product was recognized from. Only for software (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "earliest_lifecycle_date",
+      "label": "Earliest lifecycle date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Earliest of the known lifecycle dates of the technology (inferred from the label).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "eoes_date",
+      "label": "End of extended support date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Day on which extended vendor support ends.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "eol_date",
+      "label": "End of life date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Day on which the product reaches end of life.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "eos_date",
+      "label": "End of support date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Day on which regular vendor support ends. Often the first date to report on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "ga_date",
+      "label": "GA date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Day the product became generally available.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "hardware_lifecycles",
+      "label": "Hardware lifecycles",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_hardware_model_lifecycle",
+      "description": "Hardware lifecycle records behind the dates. List of sys_ids.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "hardware_model",
+      "label": "Product model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "Product model, filled for hardware (inferred from the column name).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "match_exceptions",
+      "label": "Exception",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Exception marker from matching the product to lifecycle data. Its numbers are not documented in the pages read.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "match_notes",
+      "label": "Match notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Explanation of how the lifecycle data was matched.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "match_status",
+      "label": "Match status",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Outcome of matching the product to lifecycle data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 75,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "product_edition",
+      "label": "Product edition",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Edition of the software product.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "product_full_version",
+      "label": "Product full version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Complete version number of the software product.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 130,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "product_version",
+      "label": "Product version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short version of the software product.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 75,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "run_id",
+      "label": "Run ID",
+      "type": "GUID",
+      "choice": false,
+      "reference": null,
+      "description": "Technical identifier of the job run that wrote the row.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "software_lifecycles",
+      "label": "Software lifecycles",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sam_sw_product_lifecycle",
+      "description": "Software lifecycle records behind the dates. List of sys_ids.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "software_product",
+      "label": "Software product",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_sw_product",
+      "description": "Software product in Software Asset Management. Only for software.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "trm_risk",
+      "label": "TRM risk",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Risk that comes from the Technology Reference Model, the list of approved products (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the technology is hardware or software.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management",
+      "choices": [
+        {
+          "value": "hardware",
+          "label": "Hardware"
+        },
+        {
+          "value": "software",
+          "label": "Software"
+        }
+      ]
+    },
+    {
+      "name": "type_model_product",
+      "label": "Composite unique key",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical key, probably made of type, model and product. Keeps rows unique.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 400,
+      "plugin": "Technology Portfolio Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Technology Portfolio Management",
+  "display_field_confidence": "instance"
+}

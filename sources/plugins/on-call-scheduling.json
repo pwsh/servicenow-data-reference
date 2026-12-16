@@ -1,0 +1,109 @@
+{
+  "slug": "on-call-scheduling",
+  "title": "On-Call Scheduling",
+  "install": {
+    "name": "On-Call Scheduling",
+    "id": "com.snc.on_call_rotation",
+    "kind": "plugin",
+    "export": "instance-planning",
+    "version": "2.0.0"
+  },
+  "labels": [
+    "On-Call Scheduling",
+    "On-Call UI Components for Configurable Workspaces"
+  ],
+  "summary": "Plans which member of a support group is on duty outside or during office hours, and calls the next person when the first does not answer. Support managers use its data to check coverage and response times.",
+  "what_it_adds": [
+    "Shifts per group, rosters inside a shift, and members with their place in the rotation.",
+    "Custom escalation sets with steps, as an alternative to the plain roster order.",
+    "Trigger rules that start an escalation when a record matches.",
+    "A log of each escalation with its levels, contact attempts, notifications and confirmations.",
+    "Time-off requests and cover entries for rosters.",
+    "The columns group and notes on schedule entries (cmn_schedule_span)."
+  ],
+  "data": [
+    {
+      "table": "cmn_rota",
+      "holds": "One shift of a support group.",
+      "written_by": "Shift administrators and shift managers."
+    },
+    {
+      "table": "cmn_rota_roster",
+      "holds": "One line of duty in a shift, with rotation and reminder settings.",
+      "written_by": "Shift administrators."
+    },
+    {
+      "table": "cmn_rota_member",
+      "holds": "One person in a roster.",
+      "written_by": "Filled from the group at first, then kept by shift managers."
+    },
+    {
+      "table": "cmn_rota_esc_step_def",
+      "holds": "One step of a custom escalation.",
+      "written_by": "Shift administrators."
+    },
+    {
+      "table": "roster_schedule_span",
+      "holds": "Cover, extra time or time off in a roster.",
+      "written_by": "Members and shift managers in the on-call calendar."
+    },
+    {
+      "table": "on_call_escalation",
+      "holds": "One run of an escalation for a record.",
+      "written_by": "The on-call flows that a trigger rule starts."
+    }
+  ],
+  "dependencies": [
+    "Schedules (com.glide.schedules)",
+    "Subscription Based Notifications (com.glide.notification)",
+    "Remote Tables (com.glide.script.vtable)"
+  ],
+  "license": "No licensing statement was found in the pages read. Check the entitlement before production use.",
+  "pdi_notes": [
+    "Installed with demo data on 2026-12-16: 13 shifts, 22 rosters, 60 members, 3 escalation sets with 9 steps and 5 trigger rules.",
+    "The escalation log and the time-off tables are empty, so response time queries could not be tested."
+  ],
+  "table_notes": {
+    "trigger_rule": "Rules that decide when an escalation starts for a record.",
+    "on_call_escalation_level": "Levels reached in one escalation, with roster, shift and confirmation.",
+    "on_call_escalation_con_attempt": "Attempts to reach people within a level.",
+    "on_call_escalation_comm": "Single notifications with person, device, response and status.",
+    "on_call_escalation_response": "Temporary responses. Rows are deleted after use, so do not report on them.",
+    "cmn_rota_escalation": "Rotation escalations by event, with group and record. Prefer on_call_escalation for response times.",
+    "cmn_rota_contact_preference": "Contact settings of a shift.",
+    "on_call_group_escalation": "Escalation defined for a whole group.",
+    "on_call_group_preference": "Settings per group: shift managers, approval of time off, overlap of shifts.",
+    "on_call_user_preference": "Personal on-call settings of a member.",
+    "on_call_user_contact_preference": "How a member wants to be contacted.",
+    "on_call_communication_type": "Channels that can be used for escalations.",
+    "on_call_add_member": "Requests to add a member to a roster.",
+    "on_call_remove_member": "Requests to take a member out of a roster.",
+    "on_call_swap_member": "Requests to move or exchange members in the rotation.",
+    "sys_on_call_group_template": "Templates for setting up a group.",
+    "sys_on_call_shift_template": "Templates for setting up a shift.",
+    "st_on_call_hour": "On-call hours, by its name. Empty on the checked instance.",
+    "trigger_rule_table_cfg": "Tables that may have trigger rules although they are not tasks.",
+    "v_rotation": "Computed view of shift turns. Not a stored table.",
+    "v_user_rotation": "Computed view of turns by person. Not a stored table.",
+    "v_on_call": "Computed view of reminder notifications. Not a stored table."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/c_OnCallScheduling.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/t_ActivateOnCallScheduling.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/config-roster-oncall.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/oncall-schedule-engine.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/subflows-installed-on-call-scheduling.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/schedule-time-off-and-cover-oncall.html",
+    "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/on-call-scheduling-capabilities.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Path from group to person: cmn_rota.group, cmn_rota_roster.rota, cmn_rota_member.roster, cmn_rota_member.member. This gives the candidates, not who is on duty at this moment.",
+    "Who is on duty now cannot be read with a plain join, because turns are repeat rules in cmn_schedule_span that must be expanded, then corrected by roster_schedule_span. See the notes on cmn_rota.",
+    "Views that start with v_ look like the easy answer, but the docs advise against building reports on them.",
+    "Default escalation goes through the rosters in order. Custom escalation uses cmn_rota_escalation_set and its steps.",
+    "Roles: rota_admin for setup, rota_manager for managing the shifts of a group."
+  ]
+}

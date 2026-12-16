@@ -1,0 +1,80 @@
+{
+  "table": "incident_alert_task",
+  "label": "Incident Communication Task",
+  "extends": "comm_task",
+  "group": "task",
+  "description": "One communication step for an incident, such as the first message or a conference call.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-task-definition.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/incident-comm-plan-new-state-model.html"
+  ],
+  "notes": [
+    "Inherits the send count, last send time and frequency from comm_task, and state, owner and dates from task.",
+    "state values are those of comm_task: -5 Pending, 1 Open, 2 In Progress, 3 Complete, 7 Skipped.",
+    "incident_alert and the inherited comm_plan both lead to the plan.",
+    "Instance check: plugin: Not on a base instance; created by the Incident Communications Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "incident_alert",
+      "via": "incident_alert_task.incident_alert -> incident_alert",
+      "why": "Plan, then the incident."
+    }
+  ],
+  "columns": [
+    {
+      "name": "incident_alert",
+      "label": "Incident Communication Plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "incident_alert",
+      "description": "Incident communication plan of this task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Incident Communications Management"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "What to do: first message, update, resolution message, conference call, status page or phone system update.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Incident Communications Management",
+      "choices": [
+        {
+          "value": "initiate_conference",
+          "label": "Initiate conference call"
+        },
+        {
+          "value": "initial",
+          "label": "Initial Notification"
+        },
+        {
+          "value": "update",
+          "label": "Send Update"
+        },
+        {
+          "value": "resolution",
+          "label": "Resolution Notification"
+        },
+        {
+          "value": "status_pg",
+          "label": "Status Page Update"
+        },
+        {
+          "value": "ivr",
+          "label": "IVR Update"
+        }
+      ]
+    }
+  ],
+  "source": "instance",
+  "plugin": "Incident Communications Management",
+  "display_field_confidence": "instance"
+}

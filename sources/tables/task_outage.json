@@ -1,0 +1,59 @@
+{
+  "table": "task_outage",
+  "label": "Outages Tasks Link",
+  "extends": null,
+  "group": "task-link",
+  "description": "Link between an outage and a task, such as the incident it caused.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/task-outage/components-instld-with-task-outage.html",
+    "https://www.servicenow.com/docs/r/it-service-management/task-outage/task-outage.html",
+    "https://www.servicenow.com/docs/r/it-service-management/task-outage/t_AssociateATaskToAnOutage.html"
+  ],
+  "notes": [
+    "Many-to-many. Adding outage durations after this join counts an outage once per linked task, so deduplicate first.",
+    "The link does not say whether the task caused the outage or fixed it. Look at the task class and the dates.",
+    "Only 4 links for 407 outages on the checked instance. Most outages have no task here."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_outage",
+      "via": "task_outage.outage -> cmdb_ci_outage",
+      "why": "The outage."
+    },
+    {
+      "table": "task",
+      "via": "task_outage.task -> task",
+      "why": "The incident, problem or change."
+    }
+  ],
+  "columns": [
+    {
+      "name": "outage",
+      "label": "Outage",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_outage",
+      "description": "The outage in this link.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task-Outage Relationship"
+    },
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "The incident, problem or change in this link.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Task-Outage Relationship"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Task-Outage Relationship",
+  "preinstalled": "first-list"
+}

@@ -1,0 +1,109 @@
+{
+  "table": "std_change_record_producer",
+  "label": "Standard Change Template",
+  "extends": "sc_cat_item_producer",
+  "group": "catalog",
+  "source": "instance",
+  "description": "An approved template for standard changes, shown as a catalog item. Changes made from it need no normal approval.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-operations-workspace/propose-standard-change-sow.html"
+  ],
+  "notes": [
+    "Name, category and short description are inherited from sc_cat_item.",
+    "To count changes per template: change_request.std_change_producer_version leads to std_change_producer_version, and that row belongs to the template. Versions change, so group by template.",
+    "The stored counts and percentage are snapshots. Count change_request yourself when the numbers matter (their refresh was not checked)."
+  ],
+  "related_tables": [
+    {
+      "table": "std_change_proposal",
+      "via": "std_change_proposal.std_change_producer -> std_change_record_producer",
+      "why": "Proposals about the template."
+    },
+    {
+      "table": "change_request",
+      "via": "change_request.std_change_producer_version -> std_change_producer_version",
+      "why": "Changes, through the version."
+    }
+  ],
+  "columns": [
+    {
+      "name": "available_in_ui",
+      "label": "Available in 'Create New'",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether people can pick the template for a new change.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "closed_change_count",
+      "label": "Closed Change count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Stored count of closed changes made from this template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "color",
+      "label": "Color",
+      "type": "color",
+      "choice": false,
+      "reference": null,
+      "description": "Display color of the template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "current_version",
+      "label": "Current version",
+      "type": "reference",
+      "choice": false,
+      "reference": "std_change_producer_version",
+      "description": "Version now in use. Changes point to a version, not to this row.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "percent_successful",
+      "label": "Percent successful",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Stored share of changes that went well, in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "retired",
+      "label": "Retired",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True when the template is no longer offered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "unsuccessful_change_count",
+      "label": "Unsuccessful Change count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Stored count of changes from this template that did not succeed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ]
+}

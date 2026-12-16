@@ -1631,6 +1631,18 @@
    "description": "Lifecycle event activity that created the task."
   },
   {
+   "name": "cmdb_ci_business_app",
+   "label": "Business Application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Business application the task is about. Several per task are kept in task_cmdb_ci_business_app."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

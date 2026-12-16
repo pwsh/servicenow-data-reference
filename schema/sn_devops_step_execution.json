@@ -1,0 +1,318 @@
+{
+ "table": "sn_devops_step_execution",
+ "label": "Step Execution",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "calculated_impact",
+   "label": "Calculated impact",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Impact worked out for the change of this step run."
+  },
+  {
+   "name": "calculated_risk",
+   "label": "Calculated risk",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Risk worked out for the change of this step run."
+  },
+  {
+   "name": "change_comments",
+   "label": "Change Comments",
+   "type": "string",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Comments about the change decision."
+  },
+  {
+   "name": "change_request",
+   "label": "Change request",
+   "type": "reference",
+   "reference": "change_request",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Change request raised for this step run. Empty when no change was needed."
+  },
+  {
+   "name": "committer_risk_score",
+   "label": "Committer risk score",
+   "type": "decimal",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Risk score based on the people who wrote the commits."
+  },
+  {
+   "name": "devops_data_on_change",
+   "label": "DevOps data on change",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "partial",
+     "label": "Partial"
+    },
+    {
+     "value": "complete",
+     "label": "Complete"
+    }
+   ],
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Whether all DevOps data has reached the change request or only part of it."
+  },
+  {
+   "name": "duration",
+   "label": "Duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "How long the step ran. Whether waiting for approval counts was not checked."
+  },
+  {
+   "name": "end_time",
+   "label": "End time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the step ended. Use it as the deployment date for finished production steps."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of the step run record."
+  },
+  {
+   "name": "orchestration_task",
+   "label": "Orchestration task",
+   "type": "reference",
+   "reference": "sn_devops_orchestration_task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Job in the outside tool that carried out the step."
+  },
+  {
+   "name": "pipeline_execution",
+   "label": "Pipeline execution",
+   "type": "reference",
+   "reference": "sn_devops_pipeline_execution",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Pipeline run that this step run is part of."
+  },
+  {
+   "name": "start_time",
+   "label": "Start time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the step began."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "started",
+     "label": "Started"
+    },
+    {
+     "value": "completed",
+     "label": "Completed"
+    },
+    {
+     "value": "pending_decision",
+     "label": "Pending Decision"
+    },
+    {
+     "value": "decided",
+     "label": "Decided"
+    },
+    {
+     "value": "canceled_by_user",
+     "label": "Canceled by user"
+    },
+    {
+     "value": "failed",
+     "label": "Failed"
+    },
+    {
+     "value": "approved",
+     "label": "Approved"
+    },
+    {
+     "value": "rejected",
+     "label": "Rejected"
+    },
+    {
+     "value": "skipped",
+     "label": "Skipped"
+    },
+    {
+     "value": "error",
+     "label": "Error"
+    }
+   ],
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Progress of the step. Covers both the work and the change decision."
+  },
+  {
+   "name": "step",
+   "label": "Step",
+   "type": "reference",
+   "reference": "sn_devops_step",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Step definition. Holds the type, the service and the change settings."
+  },
+  {
+   "name": "task_execution",
+   "label": "Task execution",
+   "type": "reference",
+   "reference": "sn_devops_task_execution",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_step_execution",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Job run behind the step. Holds the result, the log and the links to commits."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-insights-standard.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/using-dev-ops-model-change-flow.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

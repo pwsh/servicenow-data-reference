@@ -1,0 +1,87 @@
+{
+  "slug": "firewall-audits-and-reporting",
+  "title": "Firewall Audits and Reporting",
+  "install": {
+    "name": "Firewall Audits and Reporting",
+    "id": "sn_disco_firewall",
+    "kind": "store_app",
+    "version": "3.0.0",
+    "export": "instance-planning",
+    "installed_with": []
+  },
+  "labels": [
+    "Firewall Audits and Reporting"
+  ],
+  "summary": "Reads firewall devices and rules from Palo Alto Panorama and Fortinet FortiManager, and handles requests for new rules and regular rule reviews. Network security teams and auditors use it.",
+  "what_it_adds": [
+    "Rule requests with one configuration record per requested rule, and child tables per vendor.",
+    "Audit requests, audit response tasks and a decision per rule.",
+    "Link tables that connect rules with requests and audits.",
+    "Address, service and zone objects from the firewall managers."
+  ],
+  "data": [
+    {
+      "table": "sn_disco_firewall_rule_task",
+      "holds": "One request for firewall rules.",
+      "written_by": "Users in the service catalog."
+    },
+    {
+      "table": "sn_disco_firewall_rule_config",
+      "holds": "One requested rule within a request.",
+      "written_by": "Created with the request."
+    },
+    {
+      "table": "sn_disco_firewall_audit_request",
+      "holds": "One review of firewall rules for a period.",
+      "written_by": "Firewall administrators."
+    },
+    {
+      "table": "sn_disco_firewall_audit_response_task",
+      "holds": "One review task for a reviewer.",
+      "written_by": "Created from the audit request."
+    },
+    {
+      "table": "cmdb_ci_firewall_sec_policy",
+      "holds": "One firewall rule. The class belongs to the CMDB CI Class Models app.",
+      "written_by": "Discovery, through the firewall manager."
+    }
+  ],
+  "dependencies": [
+    "CMDB CI Class Models, which owns the firewall classes",
+    "Discovery, to read the firewall managers"
+  ],
+  "license": "A store app. A paid subscription is normally needed in production (inferred, not checked in the docs). It installed on the developer instance.",
+  "pdi_notes": [
+    "Installed with the demo data option on 2026-12-16, but all its tables and the firewall CI classes are empty."
+  ],
+  "table_notes": {
+    "sn_disco_firewall_rule_config": "One requested rule with addresses, ports, risk level and compliance result. rule_task points to the request.",
+    "sn_disco_firewall_rule_task_panorama": "Rule requests for Palo Alto Panorama, with zones and device group.",
+    "sn_disco_firewall_rule_task_fortinet": "Rule requests for Fortinet, with interfaces and policy package.",
+    "sn_disco_firewall_rule_sec_policy_m2m": "Connects a rule request with the rule on the firewall.",
+    "sn_disco_firewall_audit_response_task": "Review task for the people who check the rules.",
+    "sn_disco_firewall_audit_req_sec_pol_m2m": "Connects an audit request with the rules in scope.",
+    "sn_disco_firewall_audit_task_sec_pol_m2m": "Decision per rule: 1 retain without changes, 2 retain with changes, 3 delete.",
+    "sn_disco_firewall_object": "Parent of the Fortinet address and service objects.",
+    "sn_disco_firewall_policy_object_m2m": "Connects a rule with the objects it uses.",
+    "sn_disco_firewall_panorama_address_object": "Named address in Panorama. Use it to turn object names into IP addresses.",
+    "sn_disco_firewall_panorama_service_object": "Named service in Panorama.",
+    "sn_disco_firewall_panorama_zones": "Security zones in Panorama."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-reporting.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-report-explore.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-report-config.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/disco-firewall-policies.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/Firewall-audits.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-requests.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-fw.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Devices, device groups and rules share the key firewall_manager. A rule has no direct column for a device.",
+    "A rule request and a discovered rule are different records. The link table is filled when the task or change number is written into the rule on the firewall.",
+    "Requests opened before app version 1.12.0 are read-only."
+  ]
+}

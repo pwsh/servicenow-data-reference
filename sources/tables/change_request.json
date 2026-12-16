@@ -244,6 +244,11 @@
         {
           "value": "Other",
           "label": "Other"
+        },
+        {
+          "value": "DevOps",
+          "label": "DevOps",
+          "plugin": "DevOps Data Model"
         }
       ]
     },
@@ -773,7 +778,7 @@
       "type": "glide_date_time",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Date and time of the CAB meeting. Compare with the similar column cab_date.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -784,7 +789,7 @@
       "type": "reference",
       "choice": false,
       "reference": "sys_user",
-      "description": "",
+      "description": "Person who attends the CAB meeting for the assignee.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -795,7 +800,7 @@
       "type": "reference",
       "choice": false,
       "reference": "sys_user",
-      "description": "",
+      "description": "Change manager responsible for this change. Not the assignee.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -806,7 +811,7 @@
       "type": "reference",
       "choice": false,
       "reference": "chg_template",
-      "description": "",
+      "description": "Template of the change model used for this change.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -817,7 +822,7 @@
       "type": "reference",
       "choice": false,
       "reference": "change_request",
-      "description": "",
+      "description": "Change request that this one was copied from.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -828,7 +833,7 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True when conflict checks skip this change. No conflict found then proves nothing.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -839,7 +844,7 @@
       "type": "glide_list",
       "choice": false,
       "reference": "change_task",
-      "description": "",
+      "description": "Change tasks put on hold together with the change, as a list.",
       "confidence": "instance",
       "sources": [],
       "max_length": 4000
@@ -850,7 +855,7 @@
       "type": "dynamic_attribute_store",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Risk and compliance details, all packed in one dynamic field.",
       "confidence": "instance",
       "sources": [],
       "max_length": 5000
@@ -861,7 +866,7 @@
       "type": "reference",
       "choice": false,
       "reference": "dynamic_category",
-      "description": "",
+      "description": "Category that decides which risk and compliance details apply.",
       "confidence": "instance",
       "sources": [],
       "max_length": 222
@@ -872,10 +877,34 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "True when the work was found without approval beforehand.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
+    },
+    {
+      "name": "devops_change",
+      "label": "DevOps change",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks a change handled through DevOps. Added by the DevOps data model.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "risk_value",
+      "label": "Risk value",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Total score of the risk questionnaire. The resulting level is in risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Change Management - Risk Assessment"
     }
   ]
 }

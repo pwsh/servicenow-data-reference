@@ -1,0 +1,315 @@
+{
+ "table": "sn_devops_repository",
+ "label": "Repository",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "app",
+   "label": "App",
+   "type": "reference",
+   "reference": "sn_devops_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "DevOps app that the repository belongs to."
+  },
+  {
+   "name": "avg_files_per_commit",
+   "label": "Average files per commit",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Average number of files touched by a commit."
+  },
+  {
+   "name": "avg_lines_per_commit",
+   "label": "Average lines per commit",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Average number of lines changed by a commit."
+  },
+  {
+   "name": "avg_no_committers",
+   "label": "Average number of committers",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Average number of people committing. The period is not documented here."
+  },
+  {
+   "name": "configure_status",
+   "label": "Configure status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "unconfigured",
+     "label": "Unconfigured"
+    },
+    {
+     "value": "configured",
+     "label": "Configured"
+    }
+   ],
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Whether the webhook of the repository has been set up (inferred)."
+  },
+  {
+   "name": "external_created_date",
+   "label": "External created date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the repository was created in the outside tool."
+  },
+  {
+   "name": "fork",
+   "label": "Fork",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if the repository is a copy of another one."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 150,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Name of the repository."
+  },
+  {
+   "name": "native_id",
+   "label": "Native ID",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Identifier of the repository in the outside tool."
+  },
+  {
+   "name": "project",
+   "label": "Project",
+   "type": "reference",
+   "reference": "sn_devops_project",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Project in the tool that holds the repository."
+  },
+  {
+   "name": "record_type",
+   "label": "Record type",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Technical type marker of the record."
+  },
+  {
+   "name": "repository_score",
+   "label": "Repository score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Calculated score of the repository. The formula is not documented here."
+  },
+  {
+   "name": "repository_url",
+   "label": "Repository URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Link to the repository in the outside tool."
+  },
+  {
+   "name": "tool",
+   "label": "Tool",
+   "type": "reference",
+   "reference": "sn_devops_tool",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Source code tool that hosts the repository."
+  },
+  {
+   "name": "total_commits",
+   "label": "Total commits",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Stored count of commits. Can differ from the rows in sn_devops_commit."
+  },
+  {
+   "name": "total_merges",
+   "label": "Total merges",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Stored count of merge commits."
+  },
+  {
+   "name": "total_reverts",
+   "label": "Total reverts",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Stored count of commits that undo earlier ones."
+  },
+  {
+   "name": "track",
+   "label": "Track",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if data of this repository is collected."
+  },
+  {
+   "name": "track_file_changes",
+   "label": "Track file changes",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_repository",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if changes are also recorded per file."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

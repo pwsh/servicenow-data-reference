@@ -26,7 +26,7 @@ sources:
 - Display field: `number` (reference fields pointing here show this value) — instance
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `change_request`, `change_task`, `incident`, `incident_task`, `planned_task`, `sn_audit_engagement`, `sn_grc_issue`, `sn_vdr_risk_asmt_assessment`, `problem`, `problem_task`, `sc_req_item`, `sc_request`, `sc_task`, `sm_order`, `sn_si_incident`, `wm_order`, `sm_task`, `sn_si_task`, `wm_task`, `sn_bia_analysis`, `sn_customerservice_case`, `sn_customerservice_escalation`, `sn_doc_task`, `sn_hr_core_case`, `sn_hr_er_case`, `sn_hr_le_case`, `sn_hr_core_task`, `sn_vul_vulnerability`, `sn_vulc_result_group`, `sysapproval_group`
+- Subclasses (in this reference): `asset_task`, `change_request`, `change_task`, `comm_task`, `incident_alert_task`, `incident`, `incident_task`, `planned_task`, `sn_audit_engagement`, `sn_grc_issue`, `sn_vdr_risk_asmt_assessment`, `sn_vdr_risk_asmt_vdr_tiering_assessment`, `problem`, `problem_task`, `roster_schedule_span_proposal`, `sc_req_item`, `sc_request`, `sc_task`, `sm_order`, `sn_si_incident`, `wm_order`, `sm_task`, `sn_si_task`, `wm_task`, `sn_bia_analysis`, `sn_cm_core_contract_request`, `sn_customerservice_case`, `sn_customerservice_escalation`, `sn_disco_certmgmt_certificate_task`, `sn_disco_certmgmt_task`, `sn_disco_firewall_audit_request`, `sn_disco_firewall_rule_task`, `sn_doc_task`, `sn_hr_core_case`, `sn_hr_er_case`, `sn_hr_le_case`, `sn_hr_core_task`, `sn_vul_vulnerability`, `sn_vulc_result_group`, `std_change_proposal`, `sysapproval_group`
 
 ## Columns defined on `task`
 
@@ -96,6 +96,7 @@ sources:
 | `sn_esign_document` | E-signature document | reference | `sys_attachment` | instance, plugin: [E-Signature](../plugins/hr-service-delivery.md) | Attachment that has to be signed. |
 | `sn_esign_esignature_configuration` | E-signature template | reference | `sn_esign_configuration` | instance, plugin: [E-Signature](../plugins/hr-service-delivery.md) | E-signature template used for the task. |
 | `sn_hr_le_activity` | Activity | reference | `sn_hr_le_activity_base` | instance, plugin: [Human Resources: Lifecycle Events](../plugins/hr-service-delivery.md) | Lifecycle event activity that created the task. |
+| `cmdb_ci_business_app` | Business Application | reference | `cmdb_ci_business_app` | instance, plugin: [Enterprise Architecture](../plugins/enterprise-architecture.md) | Business application the task is about. Several per task are kept in task_cmdb_ci_business_app. |
 
 ## Inherited columns available on `task`
 
@@ -258,20 +259,29 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
-| `contract` | `ast_contract` | `contract.?` |
+| `contract` | `ast_contract` | `contract.vendor_contract` |
 | `universal_request` | `task` | `universal_request.number` |
 | `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sn_esign_document` | `sys_attachment` | `sn_esign_document.file_name` |
 | `sn_esign_esignature_configuration` | `sn_esign_configuration` | `sn_esign_esignature_configuration.?` |
 | `sn_hr_le_activity` | `sn_hr_le_activity_base` | `sn_hr_le_activity.?` |
+| `cmdb_ci_business_app` | `cmdb_ci_business_app` | `cmdb_ci_business_app.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `task` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
+| `asmt_assessment_instance` | `task_id` | `task` |
+| `cmdb_ci_outage` | `task_number` | `task` |
+| `cmdb_health_result` | `additional_tasks` | `task` |
+| `cmdb_health_result` | `task` | `task` |
+| `comm_plan` | `source` | `task` |
+| `dmn_demand` | `related_records` | `task` |
+| `fm_expense_line` | `task` | `task` |
 | `kb_knowledge` | `source` | `task` |
 | `problem` | `first_reported_by_task` | `task` |
+| `resource_plan` | `task` | `task` |
 | `sm_order` | `initiated_from` | `task` |
 | `sm_task` | `initiated_from` | `task` |
 | `sn_grc_profile` | `task` | `task` |
@@ -287,8 +297,10 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
+| `task_outage` | `task` | `task` |
 | `task_service_offering` | `task` | `task` |
 | `task_sla` | `task` | `task` |
+| `time_card` | `task` | `task` |
 
 ## Related tables and join paths
 

@@ -1,0 +1,109 @@
+{
+  "table": "sn_apm_tpm_technology_risk",
+  "label": "TLM Technology Risk",
+  "extends": null,
+  "group": "portfolio",
+  "description": "Lifecycle risk score per month of a business application, an application service, a software product or a hardware model. The main table for end-of-life risk per application over time.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-schedule-job-generate-tpm-risk.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-with-eaw.html"
+  ],
+  "notes": [
+    "For business applications filter table_name = cmdb_ci_business_app and join technology to cmdb_ci_business_app.sys_id.",
+    "Never add up all rows: the score of an application is already the sum of its services, and a service is the sum of its products and models.",
+    "Scores are made for fiscal periods of type month. Pick one fiscal_period for a current list.",
+    "The score of a product or model uses three dates: regular support, extended support and end of life. Those dates are in sn_apm_tpm_technology_lifecycle, without a direct reference from here.",
+    "For a plain low, moderate or high level use sn_apm_tpm_business_application_risk.",
+    "The checked instance has 17 rows.",
+    "Instance check: plugin: Not on a base instance; created by the Technology Portfolio Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "sn_apm_tpm_technology_risk.technology -> cmdb_ci_business_app",
+      "why": "When table_name is the business application table"
+    },
+    {
+      "table": "fiscal_period",
+      "via": "sn_apm_tpm_technology_risk.fiscal_period -> fiscal_period",
+      "why": "Period of the score"
+    }
+  ],
+  "columns": [
+    {
+      "name": "fiscal_period",
+      "label": "Fiscal period",
+      "type": "reference",
+      "choice": false,
+      "reference": "fiscal_period",
+      "description": "Month the risk score is for. Filter on one month.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "product_edition",
+      "label": "Product edition",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Edition, for rows about a software product (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "product_version",
+      "label": "Product version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Version, for rows about a software product (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 75,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "risk_score",
+      "label": "Risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Lifecycle risk score. A product or model has at most 100. Services and applications are sums and can be higher.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "table_name",
+      "label": "Table Name",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the scored record. Use it to separate applications, services, products and models.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "technology",
+      "label": "Technology",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "The scored record itself. Holds a sys_id from the table in table_name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Technology Portfolio Management"
+}

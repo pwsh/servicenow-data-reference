@@ -1,0 +1,123 @@
+{
+  "table": "alm_entitlement",
+  "label": "License Entitlement",
+  "extends": null,
+  "group": "asset",
+  "description": "License rights given to one person or one device, taken from a software entitlement in alm_license. Use it to see who holds licenses, not how many were bought.",
+  "display_field": "display_name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-entitlement-fields.html"
+  ],
+  "notes": [
+    "The names are confusing: this table (License Entitlement) holds allocations. Purchased rights are in alm_license (Software Entitlement).",
+    "Child tables: alm_entitlement_user for people (433 rows here) and alm_entitlement_asset for devices (202 rows here). Together they make up the 635 rows of this table.",
+    "Licenses owned against installed: sum alm_license.rights per software_model, and count cmdb_sam_sw_install rows with active = true for the same software_model.",
+    "That comparison is only a first look. It ignores the license metric (core, processor, user), suites, upgrade and downgrade rights, unlimited agreements and cloud licenses.",
+    "For a compliance answer use the reconciliation result in alm_license.license_metric_result.",
+    "Purchased rights can exist without any allocation, so a missing row here does not mean that the license is unused.",
+    "An allocation does not prove use. Compare with last_used on the installation."
+  ],
+  "related_tables": [
+    {
+      "table": "alm_license",
+      "via": "alm_entitlement.licensed_by -> alm_license",
+      "why": "Purchased rights, cost and dates"
+    },
+    {
+      "table": "sys_user",
+      "via": "alm_entitlement.assigned_to -> sys_user",
+      "why": "Person with the right"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "alm_entitlement.allocated_to -> cmdb_ci",
+      "why": "Device with the right"
+    },
+    {
+      "table": "cmdb_sam_sw_install",
+      "via": "cmdb_sam_sw_install.entitlement -> alm_entitlement",
+      "why": "Old link, empty according to the docs"
+    }
+  ],
+  "columns": [
+    {
+      "name": "allocated_to",
+      "label": "Allocated to",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "Device that holds these rights. Filled on device allocations.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "assigned_to",
+      "label": "Assigned to",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who holds these rights. Filled on user allocations.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "cached",
+      "label": "Cached",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Technical marker used by license counting. Ignore it in reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "display_name",
+      "label": "Display name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the allocation as shown in lists.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "license_key",
+      "label": "License key",
+      "type": "reference",
+      "choice": false,
+      "reference": "samp_sw_license_key",
+      "description": "License key given to this person or device.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "licensed_by",
+      "label": "Entitlement",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_license",
+      "description": "Software entitlement that supplies the rights. Join to alm_license for model, cost and dates.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Rights given to this person or device. Sum this instead of counting rows.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "instance"
+}

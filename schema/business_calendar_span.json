@@ -1,0 +1,264 @@
+{
+ "table": "business_calendar_span",
+ "label": "Business Calendar Entry",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [
+  "cmn_schedule_span"
+ ],
+ "descendants": [
+  "cmn_schedule_span",
+  "fiscal_period",
+  "roster_schedule_span"
+ ],
+ "display_field": "span_name",
+ "group": "platform",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "calendar",
+   "label": "Calendar",
+   "type": "reference",
+   "reference": "business_calendar",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Calendar the period belongs to."
+  },
+  {
+   "name": "counter",
+   "label": "Counter",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Running number of the period (inferred)."
+  },
+  {
+   "name": "end",
+   "label": "End",
+   "type": "calendar_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "End of the period."
+  },
+  {
+   "name": "index0",
+   "label": "Index0",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index1",
+   "label": "Index1",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index2",
+   "label": "Index2",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index3",
+   "label": "Index3",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index4",
+   "label": "Index4",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index5",
+   "label": "Index5",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index6",
+   "label": "Index6",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index7",
+   "label": "Index7",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index8",
+   "label": "Index8",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "index9",
+   "label": "Index9",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Technical position number in the calendar."
+  },
+  {
+   "name": "span_name",
+   "label": "Name",
+   "type": "reference",
+   "reference": "business_calendar_span_name",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Name record of the period."
+  },
+  {
+   "name": "start",
+   "label": "Start",
+   "type": "calendar_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "business_calendar_span",
+   "confidence": "instance",
+   "plugin": "Business Calendars",
+   "description": "Start of the period."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "Business Calendars"
+}

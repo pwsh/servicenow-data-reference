@@ -1,0 +1,281 @@
+{
+  "table": "sn_devops_step_execution",
+  "label": "Step Execution",
+  "extends": null,
+  "group": "devops",
+  "description": "One run of one pipeline step. It is the link between a pipeline run and its change request, and the table for counting deployments.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-insights-standard.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/using-dev-ops-model-change-flow.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+  ],
+  "notes": [
+    "Successful production deployments: step.type = prod_deploy and state = completed. The documented deployment frequency uses the same rule.",
+    "From change to commits: match change_request, follow task_execution, then use sn_devops_m2m_commit_execution to reach the commits seen by that job. Other commits of the change can come from the artifact versions.",
+    "The approval flows update state after the change decision, so approved and rejected are about the change, not about the technical result. See sn_devops_task_execution.result for that.",
+    "change_request is empty for steps without change control. Use a left join.",
+    "Archive rules move old rows out of this table (9 months by default), so long-term trends can miss rows. The archive table has the prefix ar_.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "change_request",
+      "via": "sn_devops_step_execution.change_request -> change_request",
+      "why": "Change of the step run"
+    },
+    {
+      "table": "sn_devops_pipeline_execution",
+      "via": "sn_devops_step_execution.pipeline_execution -> sn_devops_pipeline_execution",
+      "why": "Pipeline run"
+    },
+    {
+      "table": "sn_devops_step",
+      "via": "sn_devops_step_execution.step -> sn_devops_step",
+      "why": "Type, service, change settings"
+    },
+    {
+      "table": "sn_devops_task_execution",
+      "via": "sn_devops_step_execution.task_execution -> sn_devops_task_execution",
+      "why": "Job run with the result"
+    }
+  ],
+  "columns": [
+    {
+      "name": "calculated_impact",
+      "label": "Calculated impact",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Impact worked out for the change of this step run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "calculated_risk",
+      "label": "Calculated risk",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Risk worked out for the change of this step run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "change_comments",
+      "label": "Change Comments",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Comments about the change decision.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "change_request",
+      "label": "Change request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change request raised for this step run. Empty when no change was needed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "committer_risk_score",
+      "label": "Committer risk score",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Risk score based on the people who wrote the commits.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "devops_data_on_change",
+      "label": "DevOps data on change",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether all DevOps data has reached the change request or only part of it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "partial",
+          "label": "Partial"
+        },
+        {
+          "value": "complete",
+          "label": "Complete"
+        }
+      ]
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "How long the step ran. Whether waiting for approval counts was not checked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "end_time",
+      "label": "End time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the step ended. Use it as the deployment date for finished production steps.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the step run record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "orchestration_task",
+      "label": "Orchestration task",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_orchestration_task",
+      "description": "Job in the outside tool that carried out the step.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "pipeline_execution",
+      "label": "Pipeline execution",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_pipeline_execution",
+      "description": "Pipeline run that this step run is part of.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "start_time",
+      "label": "Start time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the step began.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Progress of the step. Covers both the work and the change decision.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "started",
+          "label": "Started"
+        },
+        {
+          "value": "completed",
+          "label": "Completed"
+        },
+        {
+          "value": "pending_decision",
+          "label": "Pending Decision"
+        },
+        {
+          "value": "decided",
+          "label": "Decided"
+        },
+        {
+          "value": "canceled_by_user",
+          "label": "Canceled by user"
+        },
+        {
+          "value": "failed",
+          "label": "Failed"
+        },
+        {
+          "value": "approved",
+          "label": "Approved"
+        },
+        {
+          "value": "rejected",
+          "label": "Rejected"
+        },
+        {
+          "value": "skipped",
+          "label": "Skipped"
+        },
+        {
+          "value": "error",
+          "label": "Error"
+        }
+      ]
+    },
+    {
+      "name": "step",
+      "label": "Step",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_step",
+      "description": "Step definition. Holds the type, the service and the change settings.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "task_execution",
+      "label": "Task execution",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_task_execution",
+      "description": "Job run behind the step. Holds the result, the log and the links to commits.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "inferred"
+}

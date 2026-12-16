@@ -1,0 +1,118 @@
+{
+  "table": "cmdb_ci_business_capability",
+  "label": "Business Capability",
+  "extends": "cmdb_ci",
+  "group": "cmdb-service",
+  "description": "Something the organization must be able to do, such as managing payroll. Use it to group applications, cost and risk by business purpose.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-capabilities.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/design-domain.html"
+  ],
+  "notes": [
+    "Applications are linked in cmdb_rel_ci: parent = capability, child = business application, type name Provided By::Provides. This table has no reference column for it.",
+    "An application can support several capabilities, so cost per capability counts it more than once.",
+    "Capabilities form a tree by parent. Applications may be linked at any level (not checked), so walk down the tree before you count.",
+    "The inherited column business_unit holds one unit. Newer versions keep several units in a separate related list, which is not covered here.",
+    "Planning data: the docs say these CIs are not for use on incidents, problems or changes.",
+    "The checked instance has 156 rows."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_rel_ci",
+      "via": "cmdb_rel_ci.parent -> cmdb_ci_business_capability",
+      "why": "Links to business applications (child side)"
+    },
+    {
+      "table": "cmdb_ci_business_capability",
+      "via": "cmdb_ci_business_capability.parent -> cmdb_ci_business_capability",
+      "why": "Capability above"
+    },
+    {
+      "table": "apm_app_score",
+      "via": "apm_app_score.cmdb_ci_business_app -> cmdb_ci",
+      "why": "Scores of capabilities, despite the column name"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "False if the capability is no longer used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "hierarchy_id",
+      "label": "Hierarchy ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number that shows the place in the capability tree, set by the system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "hierarchy_level",
+      "label": "Level",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Depth in the tree. 1 is the top, and the docs advise at most 6 levels.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "leaf_node",
+      "label": "Leaf Node",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the capability has no capabilities below it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Position among capabilities when displayed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_capability",
+      "description": "Capability one level above. Empty for a top capability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "use_for_assessment",
+      "label": "Use for assessment",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the capability is included in assessments.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "inferred"
+}

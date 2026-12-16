@@ -1,0 +1,113 @@
+{
+  "slug": "major-incident-management",
+  "title": "Major Incident Management",
+  "install": {
+    "name": "Incident Management - Major Incident Management",
+    "id": "com.snc.incident.mim",
+    "kind": "plugin",
+    "export": "instance-planning",
+    "version": "1.0.0",
+    "installed_with": [
+      "Incident Communications Management (com.snc.iam) 1.0.1",
+      "Task Communications Management (com.snc.task_communication_management)",
+      "Contact Management",
+      "Universal Task",
+      "Incident Management for Service Operations Workspace"
+    ]
+  },
+  "labels": [
+    "Major Incident Management",
+    "Incident Communications Management",
+    "Task Communications Management",
+    "Contact Management",
+    "Universal Task",
+    "Incident Management for Service Operations Workspace"
+  ],
+  "summary": "Adds a process for the most serious incidents: somebody proposes a candidate, a major incident manager accepts it, and communication plans keep people informed. Its data shows which incidents were major and how well they were communicated.",
+  "what_it_adds": [
+    "Columns on incident for the major incident state, who proposed and promoted it, and the review texts.",
+    "Trigger rules that find major incident candidates.",
+    "Communication plans and communication tasks, with definitions, channels and contacts.",
+    "The task type Universal Task, and a post incident review record for the workspace."
+  ],
+  "data": [
+    {
+      "table": "incident",
+      "holds": "The major incident itself: an incident with major_incident_state filled.",
+      "written_by": "Support staff or a trigger rule propose it, a major incident manager accepts or rejects it."
+    },
+    {
+      "table": "incident_alert",
+      "holds": "A communication plan of an incident.",
+      "written_by": "Created from a plan definition, or by a communications manager."
+    },
+    {
+      "table": "incident_alert_task",
+      "holds": "One message or call in a plan.",
+      "written_by": "Created with the plan, then worked on by its owner."
+    },
+    {
+      "table": "contact",
+      "holds": "One recipient of a plan or task, with the responsibility.",
+      "written_by": "Set from contact definitions or added by hand."
+    },
+    {
+      "table": "comm_channel_email",
+      "holds": "The email of a communication task.",
+      "written_by": "Created with the task and edited before sending."
+    },
+    {
+      "table": "major_incident_trigger_rule",
+      "holds": "A rule that marks candidates.",
+      "written_by": "Incident managers and major incident administrators."
+    }
+  ],
+  "dependencies": [
+    "Incident Communications Management (com.snc.iam)",
+    "Task-Outage Relationship (com.snc.task_outage)",
+    "Incident Updates (com.snc.incident.updates)"
+  ],
+  "license": "No licensing statement was found in the pages read. Check the entitlement before production use.",
+  "pdi_notes": [
+    "Installed with demo data on 2026-12-16: 13 communication plans, 38 communication tasks, 63 contacts and 6 trigger rules.",
+    "There are no universal tasks and one post incident review."
+  ],
+  "table_notes": {
+    "major_incident_trigger_rule": "Rules that mark an incident as a candidate.",
+    "contact": "Recipients of a plan or task: user or group, responsibility, and the record in table plus document. Not the customer contact.",
+    "contact_responsibility": "Kinds of role a recipient has, such as incident manager.",
+    "contact_definition": "Rules for who gets a responsibility.",
+    "contact_default_override": "Exceptions to a contact definition.",
+    "comm_plan_definition": "Templates for communication plans, with the condition for use.",
+    "comm_task_definition": "Templates for the tasks in a plan.",
+    "comm_contact_definition": "Recipients set in a template.",
+    "comm_channel": "Channel used by a task, with state and last send time.",
+    "comm_channel_email": "Email channel of a task.",
+    "comm_channel_definition": "Templates for channels.",
+    "comm_plan_type_lookup": "List of plan types.",
+    "comm_task_type_lookup": "List of communication task types.",
+    "impacted_ci": "CIs affected, by its name. Empty on the checked instance; for incidents use task_ci.",
+    "sn_sow_inc_post_incident_review": "Review after a major incident, written in the workspace.",
+    "sn_uni_task_universal_task": "General task for employees. Empty on the checked instance.",
+    "sn_uni_task_template": "Templates for universal tasks.",
+    "sn_uni_task_config": "Settings for universal tasks."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/installed-with-mim.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/c_IncidentAlertManagement.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/explore-inci-comm-mngmt.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/incident-comm-plan-new-state-model.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-plan-definition.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-contact-definition.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/c_IncidentAlertContact.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "List of major incidents: incident.major_incident_state = accepted. Priority 1 is not the same; many priority 1 incidents were never promoted.",
+    "Path from an incident to its messages: incident_alert.source_incident, then incident_alert_task.incident_alert, then comm_channel.comm_task.",
+    "A demoted incident loses its major status. Read sys_audit for the history (not checked).",
+    "Old texts call a communication plan an incident alert. The table name kept that word.",
+    "Roles: mim_manager for the process, communication_manager for the messages."
+  ]
+}

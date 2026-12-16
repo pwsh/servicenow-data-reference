@@ -51,7 +51,7 @@ Foundation and Professional are separate subscriptions in production; publisher 
 |---|---|---|
 | [`alm_license`](../tables/alm_license.md) | A software entitlement: rights purchased for a software model. | Users (workspace or form), entitlement import, SAM jobs for upgrade/downgrade copies. |
 | [`cmdb_software_product_model`](../tables/cmdb_software_product_model.md) | A software model: the licensable product definition that installs are matched to. | Users, guided setup, entitlement import, and automatic creation from discovery models (property controlled). |
-| `cmdb_sam_sw_install` | A discovered software installation on a device (referenced by cmdb_ci_appl.software_install). | Discovery or SCCM integration, then normalized by SAM jobs. |
+| [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | A discovered software installation on a device (referenced by cmdb_ci_appl.software_install). | Discovery or SCCM integration, then normalized by SAM jobs. |
 | `samp_sw_reclamation_candidate` | An install flagged as a removal candidate. | Reclamation rules and reconciliation. |
 | `samp_asset_reclaim_task` | Task to reclaim software from a user or device. | Reclamation rules; users close the task. |
 | `samp_sw_eol_request` | Request raised for software reaching end of life. | SAM lifecycle processes and users. |
@@ -62,6 +62,7 @@ Foundation and Professional are separate subscriptions in production; publisher 
 
 | Table | Label | Extends | Curated | Note |
 |---|---|---|---|---|
+| [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | Software Installation |  | yes | One piece of software found on one device by Discovery or another tool. |
 | `samp_asset_reclaim_task` | Software Asset Reclamation Task | [`task`](../tables/task.md) | no | Task to reclaim software from a user or device; created from reclamation rules. |
 | `samp_sw_eol_request` | Software EOL Request | [`task`](../tables/task.md) | no | Request raised for software reaching end of life; created by SAM lifecycle processes. |
 | `samp_sw_eol_task` | Software EOL Task | [`task`](../tables/task.md) | no | Task that works an end-of-life request; created by SAM lifecycle processes. |
@@ -69,13 +70,21 @@ Foundation and Professional are separate subscriptions in production; publisher 
 | `sn_itam_common_loaner_asset_order` | Loaner Asset Order | [`task`](../tables/task.md) | no | Order for a loaner asset; created by users in the asset workspace. |
 | `success_activity` | Success Activity | [`task`](../tables/task.md) | no | Success activity task used by guided asset/success processes; created by the platform. |
 
+## All tables of the application
+
+A `--prefix` export listed every table of these packages, whenever it was installed. Full list with each table's reference columns: [software-asset-management-catalog.md](software-asset-management-catalog.md).
+
+| Package | Tables | Own columns | Curated here |
+|---|---|---|---|
+| Asset Management Common | 19 | 304 |  |
+
 ## Columns added to existing tables
 
 | Table | Column | Label | Type | References | Note |
 |---|---|---|---|---|---|
 | [`alm_asset`](../tables/alm_asset.md) | `attestation_number` | Attestation number | reference | `sn_itam_common_asset_attestation` | Attestation number (inactive) |
 | [`alm_asset`](../tables/alm_asset.md) | `attested_by` | Attested by | reference | [`sys_user`](../tables/sys_user.md) | Attested by (inactive) |
-| [`alm_asset`](../tables/alm_asset.md) | `cmn_lease_contract` | Lease contract | reference | `ast_contract` | Lease contract (inactive) |
+| [`alm_asset`](../tables/alm_asset.md) | `cmn_lease_contract` | Lease contract | reference | [`ast_contract`](../tables/ast_contract.md) | Lease contract (inactive) |
 | [`alm_asset`](../tables/alm_asset.md) | `cmn_lease_expiration_date` | Lease expiration date | glide_date |  | Lease expiration date (inactive) |
 | [`alm_asset`](../tables/alm_asset.md) | `cmn_lease_term_months` | Lease term (months) | integer |  | Lease term (months) (inactive) |
 | [`alm_asset`](../tables/alm_asset.md) | `cmn_monthly_lease_payment` | Monthly lease payment | currency |  | Monthly lease payment (inactive) |
@@ -122,16 +131,16 @@ Foundation and Professional are separate subscriptions in production; publisher 
 | [`alm_license`](../tables/alm_license.md) | `unrestricted_consumption` | Unrestricted consumption | boolean |  | True when any install may use the entitlement regardless of consumption rules (company, department, country and so on). |
 | [`alm_license`](../tables/alm_license.md) | `upgrade_entitlement` | Upgraded Entitlements | reference | `samp_upgraded_entitlement` | Link to the record describing the upgraded entitlement chain that this license participates in. Maintained by SAM jobs. |
 | `alm_transfer_order_line_task` | `substate` | Substate | integer |  | Numeric sub-state of the task; added by Asset Management Common but the column is inactive. (inactive) |
-| `asset_task` | `asset_order` | Asset order | document_id |  | Order record the task belongs to (document id; table is in asset_order_table); inactive. (inactive) |
-| `asset_task` | `asset_order_table` | Asset order table | table_name |  | Table that asset_order points into; inactive. (inactive) |
-| `asset_task` | `asset_orderline` | Asset order line | document_id |  | Order line record the task belongs to (document id); inactive. (inactive) |
-| `asset_task` | `asset_orderline_table` | Asset order line table | table_name |  | Table that asset_orderline points into; inactive. (inactive) |
-| `asset_task` | `failure_code` | Failure code | reference | `sn_ent_asset_service_code` | Reference to a failure service code describing why work failed; inactive. (inactive) |
-| `asset_task` | `multi_asset` | Is multi asset | boolean |  | True when one task covers several assets; inactive. (inactive) |
-| `asset_task` | `resolution_code` | Resolution code | reference | `sn_ent_asset_service_code` | Reference to a service code describing how the task was resolved; inactive. (inactive) |
-| `asset_task` | `substate` | Substate | integer |  | Numeric sub-state of the task; inactive. (inactive) |
-| `asset_task` | `task_source` | Source of task | choice |  | Choice for where the task originated; inactive. (inactive) |
-| [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md) | `software_install` | Software Install | reference | `cmdb_sam_sw_install` | The software installation record (cmdb_sam_sw_install) this application CI corresponds to. Set by SAM, linking an application CI to its installed software. |
+| [`asset_task`](../tables/asset_task.md) | `asset_order` | Asset order | document_id |  | Order record the task belongs to (document id; table is in asset_order_table); inactive. (inactive) |
+| [`asset_task`](../tables/asset_task.md) | `asset_order_table` | Asset order table | table_name |  | Table that asset_order points into; inactive. (inactive) |
+| [`asset_task`](../tables/asset_task.md) | `asset_orderline` | Asset order line | document_id |  | Order line record the task belongs to (document id); inactive. (inactive) |
+| [`asset_task`](../tables/asset_task.md) | `asset_orderline_table` | Asset order line table | table_name |  | Table that asset_orderline points into; inactive. (inactive) |
+| [`asset_task`](../tables/asset_task.md) | `failure_code` | Failure code | reference | `sn_ent_asset_service_code` | Reference to a failure service code describing why work failed; inactive. (inactive) |
+| [`asset_task`](../tables/asset_task.md) | `multi_asset` | Is multi asset | boolean |  | True when one task covers several assets; inactive. (inactive) |
+| [`asset_task`](../tables/asset_task.md) | `resolution_code` | Resolution code | reference | `sn_ent_asset_service_code` | Reference to a service code describing how the task was resolved; inactive. (inactive) |
+| [`asset_task`](../tables/asset_task.md) | `substate` | Substate | integer |  | Numeric sub-state of the task; inactive. (inactive) |
+| [`asset_task`](../tables/asset_task.md) | `task_source` | Source of task | choice |  | Choice for where the task originated; inactive. (inactive) |
+| [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md) | `software_install` | Software Install | reference | [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | The software installation record (cmdb_sam_sw_install) this application CI corresponds to. Set by SAM, linking an application CI to its installed software. |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `processor_name` | Processor name | reference | `samp_processor_definition` | Normalized processor definition for the hardware, used by SAM for per-processor and per-core license metrics. Set by SAM normalization of discovered CPU data. |
 | [`cmdb_model_category`](../tables/cmdb_model_category.md) | `license_resource_category` | License resource category | reference | `sn_itam_common_resource_cat` | License resource category (inactive) |
 | [`cmdb_software_product_model`](../tables/cmdb_software_product_model.md) | `allow_content_updates` | Allow automated content update | boolean |  | When true, the SAM content service may update this software model's data (such as downgrade rights and lifecycle) automatically. Clear it to protect manual changes. |
@@ -371,6 +380,63 @@ Foundation and Professional are separate subscriptions in production; publisher 
 
 ## Columns of the new tables
 
+### [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) Software Installation
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `active` | Active install | boolean |  | True for an installation that counts. Duplicates point to it through primary_install. The default is false. |
+| `allocation_needed` | Allocation needed | boolean |  | True when this installation still needs an allocated right. |
+| `assigned_to` | Assigned to | reference | [`sys_user`](../tables/sys_user.md) | User of the device. Join here for department and cost center. |
+| `background` | Background | glide_duration |  | Time the software ran in the background. |
+| `cloud_host_type` | Cloud host type | string |  | Whether the cloud host is shared or dedicated. |
+| `cloud_license_type` | Cloud license type | string |  | Whether the license is brought by the customer (BYOL) or included in the cloud price. |
+| `cloud_license_type_source` | Cloud license type source | string |  | Where the value in cloud_license_type came from. |
+| `cloud_provider` | Cloud provider | string |  | Cloud provider that hosts the machine. Empty for other devices. |
+| `cloud_service_type` | Cloud service type | string |  | Infrastructure or platform service in the cloud. |
+| `created_by_application_pattern` | Created by application pattern | boolean |  | True when a Discovery application pattern created the row. |
+| `deduplicated` | Deduplication processed | boolean |  | True when the row has been through duplicate processing. It does not mean duplicate. |
+| `discovery_model` | Discovery model | reference | `cmdb_sam_sw_discovery_model` | Discovered product, version and edition. The main link to normalized names. |
+| `discovery_source` | Discovery source | string |  | Tool that reported the installation. Two tools can report the same software. |
+| `display_name` | Display name | string |  | Product name as discovered. Spelling varies, so group by norm_product instead. |
+| `edition` | Edition override | string |  | Edition set by hand when discovery did not find it. |
+| `entitlement` | Entitlement | reference | [`alm_entitlement`](../tables/alm_entitlement.md) | Old link to an allocation. The docs call it deprecated and empty, so do not join on it. |
+| `foreground` | Foreground | glide_duration |  | Time the software was used in the foreground. |
+| `inference_calculated` | Inference calculated | boolean |  | True when the system has checked whether the row belongs to a suite. |
+| `inferred_suite` | Inferred suite | reference | [`cmdb_software_product_model`](../tables/cmdb_software_product_model.md) | Suite that this installation seems to belong to. One suite license can cover several rows. |
+| `inferred_suite_level` | Inferred Suite Level | integer |  | Technical level number used when working out suites. |
+| `inferred_suite_product` | Inferred suite product | reference | `samp_sw_product` | Normalized product of the suite found. |
+| `install_date` | Install date | glide_date_time |  | When the software was installed, if the discovery tool reports it. |
+| `install_location` | Install location | string |  | Folder where the software is installed. |
+| `installed_on` | Installed on | reference | [`cmdb_ci`](../tables/cmdb_ci.md) | Device that has the software. Join here for the asset, owner and cost center. |
+| `instance_key` | Instance key | string |  | Technical unique key of this installation. |
+| `is_allocated` | Is allocated | boolean |  | True when a right has been allocated for this installation. |
+| `is_classified` | Is classified | boolean |  | Technical marker that the row has been classified. |
+| `is_reconciled` | Is Reconciled | boolean |  | True when license reconciliation has processed the row. It does not mean licensed. |
+| `last_scanned` | Last scanned | glide_date |  | Last day the software was seen. An old date can mean it is gone. |
+| `last_used` | Last used | glide_date |  | Last day the software was used. Empty often means usage is not measured. |
+| `license_metric_result` | License metric result | reference | `samp_license_metric_result` | License calculation result that this row feeds into. |
+| `lifecycle` | Installs associated to lifecycle (Deprecated) | reference | `sam_sw_product_lifecycle_report` | Deprecated link to a product life cycle report. |
+| `norm_product` | Normalized Product | reference | `samp_sw_product` | Product after name cleanup. Best column for grouping by product. |
+| `norm_publisher` | Normalized Publisher | reference | [`core_company`](../tables/core_company.md) | Publisher after name cleanup. Prefer it over the text column publisher. |
+| `normalized_display_name` | Normalized display name | string |  | Cleaned-up product name as text. |
+| `omit_from_suites` | Omit from suites | boolean |  | True when this row must not be counted as part of a suite. |
+| `primary_install` | Primary install | reference | [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | For a duplicate row, the installation that is counted instead. |
+| `primary_key` | Primary key | string |  | Technical key used to match rows. |
+| `prod_id` | Prod id | string |  | Product ID from the manufacturer. The docs call it deprecated and empty. |
+| `product_result` | Product result | reference | `samp_product_result` | Reconciliation result for the product. |
+| `publisher` | Publisher | string |  | Publisher name as discovered, as text. |
+| `reconciliation_state` | Reconciliation state | integer |  | Technical number for the reconciliation status. The export has no labels for it. |
+| `revision` | Revision | string |  | Software revision. The docs call it deprecated and empty. |
+| `sccm_group_id` | Sccm group ID | string |  | Technical group ID from Microsoft SCCM. |
+| `sccm_timestamp` | SCCM TimeStamp | glide_date_time |  | Time stamp delivered by Microsoft SCCM. |
+| `serial_number` | ISO serial number | string |  | ISO number of the software. Not the serial number of the device. |
+| `software_model` | Minimum viable software model | reference | [`cmdb_software_product_model`](../tables/cmdb_software_product_model.md) | Lowest software model that fits this installation. Can be matched with software_model on alm_license. |
+| `software_model_result` | Software model result | reference | `samp_software_model_result` | Reconciliation result for the software model. |
+| `software_model_source` | Software model source | string |  | How the software model was set: by the calculator or by automatic creation. |
+| `uninstall_string` | Uninstall string | string |  | Technical command or key for uninstalling the software. |
+| `unlicensed_install` | Unlicensed install | boolean |  | True when the installation is marked as having no license. Only as fresh as the last reconciliation. |
+| `version` | Version | string |  | Version as discovered. |
+
 ### `samp_asset_reclaim_task` Software Asset Reclamation Task
 
 Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
@@ -428,7 +494,7 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | `reclamation_error` | Reclamation error | string |  | Reclamation error |
 | `reclamation_rule` | Reclamation rule | reference | `samp_sw_reclamation_rule` | Reclamation rule |
 | `reclamation_summary` | Reclamation summary | reference | `samp_sw_reclamation_summary` | Reclamation summary (inactive) |
-| `software_install` | Software installation | reference | `cmdb_sam_sw_install` | Software installation |
+| `software_install` | Software installation | reference | [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | Software installation |
 | `software_model` | Software model | reference | [`cmdb_software_product_model`](../tables/cmdb_software_product_model.md) | Software model |
 | `sso_profile` | SSO profile | reference | `samp_sso_integration_profile` | SSO profile (inactive) |
 | `subscription_profile` | Subscription profile | reference | `samp_sw_subscription_profile` | Subscription profile (inactive) |

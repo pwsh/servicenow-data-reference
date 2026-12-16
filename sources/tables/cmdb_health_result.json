@@ -1,0 +1,206 @@
+{
+  "table": "cmdb_health_result",
+  "label": "CMDB Health Result",
+  "extends": null,
+  "group": "cmdb-core",
+  "description": "One failed health check of one CI, such as duplicate, stale, orphan or missing a required field. Use it to build cleanup lists per owner or group.",
+  "display_field": "ci",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/overview-cmdb-health.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_CMDBHealthMetrics.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_TablesInstalledCMDBHealth.html"
+  ],
+  "notes": [
+    "Holds findings of the last run, not history. Scores over time are in cmdb_health_scorecard.",
+    "A CI without a row passed or was never checked (inferred). Make sure the check ran for its class before you call it healthy.",
+    "One CI can fail several checks. Count distinct ci.",
+    "A check stops when it reaches its failure limit, so counts may be too low.",
+    "Stale findings can come from Cloud Discovery instead of the health jobs. See source.",
+    "The checked instance has 1 row."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci",
+      "via": "cmdb_health_result.ci -> cmdb_ci",
+      "why": "CI that failed"
+    },
+    {
+      "table": "cmdb_health_metric",
+      "via": "cmdb_health_result.metric -> cmdb_health_metric",
+      "why": "Check"
+    },
+    {
+      "table": "task",
+      "via": "cmdb_health_result.task -> task",
+      "why": "Ticket to fix it"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the finding is current (inferred). Filter on it before counting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "additional_tasks",
+      "label": "Additonal Tasks",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "task",
+      "description": "Further tickets that deal with the finding. List of sys_ids.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "ci",
+      "label": "CI",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "CI that failed the check. Join here for owner, group and class.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "class_name",
+      "label": "Class Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Class of the CI, as a table name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text about the finding.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "discovery_source",
+      "label": "Discovery source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Source that reported the CI, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "failure_description",
+      "label": "Failure Description",
+      "type": "journal",
+      "choice": false,
+      "reference": null,
+      "description": "Why the CI failed the check.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "last_evaluated_on",
+      "label": "Last Evaluated On",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time the CI was last checked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "metric",
+      "label": "Metric",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_health_metric",
+      "description": "Check that failed, such as duplicate, orphan, stale or required field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "metric_status",
+      "label": "Metric status",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_health_metric_status",
+      "description": "Processing status of the check in that run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "ownership",
+      "label": "Ownership",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Responsible party, as text. Not a link to a person or group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 251
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "What made the finding: the health jobs or Cloud Discovery.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "CLOUD_DISCOVERY",
+          "label": "Cloud Discovery"
+        },
+        {
+          "value": "CMDB_HEALTH_AUDIT",
+          "label": "Cmdb Health Audit"
+        }
+      ]
+    },
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "reference",
+      "choice": false,
+      "reference": "task",
+      "description": "Ticket opened to fix the finding. Empty if none.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "to_delete",
+      "label": "To Delete",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Technical flag: the row is marked for removal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "instance"
+}

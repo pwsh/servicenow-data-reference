@@ -6,12 +6,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:28+00:00"
  },
+ "appportman/eaw-attach-profile-indicators-with-application-scoring-profiles": {
+  "title": "Attach profile indicator",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-attach-profile-indicators-with-application-scoring-profiles.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:00+00:00"
+ },
  "appportman/eaw-business-application-form": {
   "title": "Business application form",
   "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-application-form.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:27+00:00"
+ },
+ "appportman/eaw-business-capabilities": {
+  "title": "Exploring business capabilities",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-business-capabilities.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:51+00:00"
  },
  "appportman/eaw-business-units": {
   "title": "Exploring business units",
@@ -27,6 +41,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:42+00:00"
  },
+ "appportman/eaw-create-indicator": {
+  "title": "Add or edit an application indicator",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-indicator.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:59+00:00"
+ },
  "appportman/eaw-create-new-department-form": {
   "title": "Create department form",
   "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-new-department-form.html",
@@ -41,6 +62,34 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:41+00:00"
  },
+ "appportman/eaw-information-objects": {
+  "title": "Exploring information objects",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-information-objects.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:52+00:00"
+ },
+ "appportman/eaw-install-tpm": {
+  "title": "Activate the Technology Lifecycle Management (TLM) plugin",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-install-tpm.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:01+00:00"
+ },
+ "appportman/eaw-installed-tables": {
+  "title": "Tables installed with Enterprise Architecture Workspace",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-tables.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:57+00:00"
+ },
+ "appportman/eaw-installed-with-eaw": {
+  "title": "Components installed with Enterprise Architecture Workspace",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-with-eaw.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:56+00:00"
+ },
  "appportman/eaw-manage-application-services": {
   "title": "Exploring application services",
   "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-manage-application-services.html",
@@ -54,6 +103,55 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:25+00:00"
+ },
+ "appportman/eaw-managing-the-technology-portfolio": {
+  "title": "Technology Reference Model in Enterprise Architecture Workspace",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-managing-the-technology-portfolio.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:53+00:00"
+ },
+ "appportman/eaw-schedule-job-generate-tpm-risk": {
+  "title": "Schedule a job to generate TLM technology risk",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-schedule-job-generate-tpm-risk.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:03+00:00"
+ },
+ "appportman/eaw-setup-indicators": {
+  "title": "Configure indicators",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-setup-indicators.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:58+00:00"
+ },
+ "appportman/eaw-technology-risk-calc": {
+  "title": "Technology risk calculation in Enterprise Architecture Workspace",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-technology-risk-calc.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:55+00:00"
+ },
+ "appportman/eaw-tpm": {
+  "title": "Exploring Technology Lifecycle Management (TLM) in Enterprise Architecture Workspace",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-tpm.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:20:54+00:00"
+ },
+ "appportman/eaw-view-audit-risk-details": {
+  "title": "View technology portfolio audit risk details",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-view-audit-risk-details.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:02+00:00"
+ },
+ "appportman/eaw-view-tech-lifecycle": {
+  "title": "View technology lifecycle details",
+  "url": "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-view-tech-lifecycle.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:01+00:00"
  },
  "cbs/activate-cbs-bu-version": {
   "title": "Enable Core Business Suite Foundation business units",
@@ -96,6 +194,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:24:13+00:00"
+ },
+ "crapiref/interaction-management-api": {
+  "title": "Interaction Management API",
+  "url": "https://www.servicenow.com/docs/r/api-reference/rest-apis/interaction-management-api.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:04+00:00"
  },
  "crapiref/retrieving-journal-entries": {
   "title": "Retrieving journal entries",
@@ -145,6 +250,62 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-16T18:56:48+00:00"
+ },
+ "emplsm/cmpro-cml-feature-compare": {
+  "title": "Contract Management solutions",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-cml-feature-compare.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:08+00:00"
+ },
+ "emplsm/cmpro-install-mcp-app": {
+  "title": "Configure Contract Management Pro MCP Server",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-install-mcp-app.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:10+00:00"
+ },
+ "emplsm/cmpro-linking-parent-child": {
+  "title": "Linking parent-child contracts",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-linking-parent-child.html",
+  "release": "Brazil",
+  "updated": "June 11, 2026",
+  "fetched_at": "2026-12-16T22:21:06+00:00"
+ },
+ "emplsm/cmpro-na-kg-table": {
+  "title": "Configure conversational search tables",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-na-kg-table.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:05+00:00"
+ },
+ "emplsm/cmpro-na-states": {
+  "title": "Contract analysis states",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cmpro-na-states.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:07+00:00"
+ },
+ "emplsm/cncore-cr-state-status": {
+  "title": "Contract request states",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cncore-cr-state-status.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:11+00:00"
+ },
+ "emplsm/cncore-install-cmpro": {
+  "title": "Install CM Pro",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cncore-install-cmpro.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:10+00:00"
+ },
+ "emplsm/cncore-properties-installed": {
+  "title": "Properties installed to configure expiry notifications",
+  "url": "https://www.servicenow.com/docs/r/employee-service-management/contract-management-pro/cncore-properties-installed.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:12+00:00"
  },
  "emplsm/components-installed-with-case-and-knowledge-management": {
   "title": "Components installed",
@@ -356,6 +517,27 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:44+00:00"
  },
+ "itam/c_models": {
+  "title": "Models",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/product-catalog/c_Models.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:22+00:00"
+ },
+ "itam/c_procurement": {
+  "title": "Procurement",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/c_Procurement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:13+00:00"
+ },
+ "itam/c_receiveassets": {
+  "title": "Receive assets",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/c_ReceiveAssets.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:20+00:00"
+ },
  "itam/configure-a-cost-center-spend-limit": {
   "title": "Configure a cost center or department spend limit",
   "url": "https://www.servicenow.com/docs/r/it-asset-management/asset-management/configure-a-cost-center-spend-limit.html",
@@ -369,6 +551,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:51+00:00"
+ },
+ "itam/contract-fields-eam": {
+  "title": "Contract fields for Enterprise Asset Management",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/contract-fields-eam.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:12+00:00"
+ },
+ "itam/contract-mgmt-view": {
+  "title": "Contract management view",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/contract-mgmt-view.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:11+00:00"
  },
  "itam/eam-data-model": {
   "title": "Enterprise Asset Management data model",
@@ -398,6 +594,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:57+00:00"
  },
+ "itam/expense-line-fields-eam": {
+  "title": "Expense line fields for Enterprise Asset Management",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/expense-line-fields-eam.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:13+00:00"
+ },
  "itam/hardware-model-fields": {
   "title": "Hardware model details",
   "url": "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/hardware-model-fields.html",
@@ -418,6 +621,83 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:55+00:00"
+ },
+ "itam/r_followapurchaseorderstatus": {
+  "title": "Purchase order status",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_FollowAPurchaseOrderStatus.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:19+00:00"
+ },
+ "itam/r_installedwithprocurement": {
+  "title": "Components installed with Procurement",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_InstalledWithProcurement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:15+00:00"
+ },
+ "itam/r_modelformfields": {
+  "title": "Model form fields",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/product-catalog/r_ModelFormFields.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:23+00:00"
+ },
+ "itam/r_tablesprocurement": {
+  "title": "Tables installed with Procurement",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_TablesProcurement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:16+00:00"
+ },
+ "itam/software-entitlement-fields": {
+  "title": "Software entitlement fields",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-entitlement-fields.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:09+00:00"
+ },
+ "itam/software-installation-fields": {
+  "title": "Software installation fields",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-installation-fields.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:09+00:00"
+ },
+ "itam/t_activateprocurement": {
+  "title": "Activate Procurement",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_ActivateProcurement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:14+00:00"
+ },
+ "itam/t_createapurchaseorder": {
+  "title": "Create a purchase order",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAPurchaseOrder.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:17+00:00"
+ },
+ "itam/t_createapurchaseorderlineitem": {
+  "title": "Create a purchase order line item",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAPurchaseOrderLineItem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:18+00:00"
+ },
+ "itam/t_createareceivingslip": {
+  "title": "Create a receiving slip",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAReceivingSlip.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:21+00:00"
+ },
+ "itam/t_createareceivingslipline": {
+  "title": "Create a receiving slip line",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAReceivingSlipLine.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:22+00:00"
  },
  "itam/t_createassetandcifieldsmapping": {
   "title": "Map asset and CI fields",
@@ -440,12 +720,292 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:47+00:00"
  },
+ "itam/t_creatinghardwaremodels": {
+  "title": "Create hardware models",
+  "url": "https://www.servicenow.com/docs/r/it-asset-management/product-catalog/t_CreatingHardwareModels.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:24+00:00"
+ },
  "itam/work-with-asset-ci": {
   "title": "Work with Asset and CI",
   "url": "https://www.servicenow.com/docs/r/it-asset-management/asset-management/work-with-asset-ci.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:45+00:00"
+ },
+ "itbm/c_demandmanagement": {
+  "title": "Demand Management",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/demand-management/c_DemandManagement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:27+00:00"
+ },
+ "itbm/c_managecosts": {
+  "title": "Manage costs",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/time-card-management/c_ManageCosts.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:40+00:00"
+ },
+ "itbm/c_recordtimeworked": {
+  "title": "Record time worked",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/time-card-management/c_RecordTimeWorked.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:39+00:00"
+ },
+ "itbm/c_timecards": {
+  "title": "Time cards",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/time-card-management/c_TimeCards.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:38+00:00"
+ },
+ "itbm/cancel-resource-plan-from-project-or-demand": {
+  "title": "Cancel a resource plan",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/cancel-resource-plan-from-project-or-demand.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:20+00:00"
+ },
+ "itbm/complete-resource-plan-from-project-or-demand": {
+  "title": "Complete a resource plan",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/complete-resource-plan-from-project-or-demand.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:20+00:00"
+ },
+ "itbm/components-installed-with-ewd": {
+  "title": "Components installed with Enterprise-Wide Deployment",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/components-installed-with-ewd.html",
+  "release": "Brazil",
+  "updated": "November 19, 2026",
+  "fetched_at": "2026-12-16T22:21:26+00:00"
+ },
+ "itbm/confirm-allocate-resource-plan": {
+  "title": "Confirm and allocate a resource plan",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/confirm-allocate-resource-plan.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:18+00:00"
+ },
+ "itbm/confirm-resource-plan": {
+  "title": "Confirm a resource plan",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/confirm-resource-plan.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:18+00:00"
+ },
+ "itbm/create-a-project-form": {
+  "title": "Project form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/project-management/create-a-project-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:31+00:00"
+ },
+ "itbm/create-new-rsrc-wrkbnch-form": {
+  "title": "Create New form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/create-new-rsrc-wrkbnch-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:32+00:00"
+ },
+ "itbm/create-op-ra-form-rmw": {
+  "title": "New Operational Assignment form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/create-op-ra-form-rmw.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:15+00:00"
+ },
+ "itbm/create-ra-form-rmw": {
+  "title": "New Resource Assignment form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/create-ra-form-rmw.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:14+00:00"
+ },
+ "itbm/create-resource-plan-with-finder": {
+  "title": "Use Resource Finder to analyze resource availability",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/create-resource-plan-with-finder.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:17+00:00"
+ },
+ "itbm/demand-form-dw": {
+  "title": "Demand details form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/strategic-planning/demand-form-dw.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:25+00:00"
+ },
+ "itbm/diag-feature-form": {
+  "title": "Diagnostics Feature form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/diag-feature-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:35+00:00"
+ },
+ "itbm/diag-scripts-form": {
+  "title": "Diagnostics Scripts form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/diag-scripts-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:36+00:00"
+ },
+ "itbm/diagnostics-form": {
+  "title": "Diagnostics form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/diagnostics-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:37+00:00"
+ },
+ "itbm/extend-resource-plan": {
+  "title": "Extend a resource plan",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/extend-resource-plan.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:21+00:00"
+ },
+ "itbm/install-timesheet-mobile": {
+  "title": "Install Mobile Time Sheets",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/time-card-management/install-timesheet-mobile.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:41+00:00"
+ },
+ "itbm/new-event-form": {
+  "title": "New event form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/new-event-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:35+00:00"
+ },
+ "itbm/project-and-project-task-states": {
+  "title": "Project and project task states",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/project-management/project-and-project-task-states.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:29+00:00"
+ },
+ "itbm/r_demandmanagementprocessflow": {
+  "title": "Process flow",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/demand-management/r_DemandManagementProcessFlow.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:28+00:00"
+ },
+ "itbm/r_installedwithprojectmanagement": {
+  "title": "Properties installed with Project Management",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/project-management/r_InstalledWithProjectManagement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:30+00:00"
+ },
+ "itbm/reduce-resource-plan": {
+  "title": "Reduce the duration of a resource plan",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/reduce-resource-plan.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:23+00:00"
+ },
+ "itbm/request-extension-allocated-resource-plan": {
+  "title": "Request extension of an allocated resource plan",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/request-extension-allocated-resource-plan.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:22+00:00"
+ },
+ "itbm/requested-allocation-form": {
+  "title": "Requested Allocation form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/requested-allocation-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:29+00:00"
+ },
+ "itbm/reset-demand-to-draft-state": {
+  "title": "Reset a demand to Draft state",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/demand-management/reset-demand-to-draft-state.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:13+00:00"
+ },
+ "itbm/resource-assignment-form": {
+  "title": "Resource assignment form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/resource-assignment-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:27+00:00"
+ },
+ "itbm/rsrc-allocation-form": {
+  "title": "Resource Allocation form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-allocation-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:31+00:00"
+ },
+ "itbm/rsrc-event-form": {
+  "title": "Resource Event form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-event-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:33+00:00"
+ },
+ "itbm/rsrc-form": {
+  "title": "Resource form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:28+00:00"
+ },
+ "itbm/rsrc-plan-form": {
+  "title": "Resource Plan form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-plan-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:25+00:00"
+ },
+ "itbm/rsrc-plan-form-tabs": {
+  "title": "Resource Plan form tabs",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-plan-form-tabs.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:26+00:00"
+ },
+ "itbm/rsrc-req-extn-form": {
+  "title": "Request Extension form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-req-extn-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:29+00:00"
+ },
+ "itbm/rsrc-role-form": {
+  "title": "Resource Role form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-role-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:30+00:00"
+ },
+ "itbm/rsrc-rprts-form": {
+  "title": "Resource Reports form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/rsrc-rprts-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:34+00:00"
+ },
+ "itbm/t_createaportfolio": {
+  "title": "Create a portfolio",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/portfolio-management/t_CreateAPortfolio.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:32+00:00"
+ },
+ "itbm/t_rejectresourceplanform": {
+  "title": "Reject a resource plan from the Resource Plan form",
+  "url": "https://www.servicenow.com/docs/r/it-business-management/resource-management/t_RejectResourcePlanForm.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:24+00:00"
  },
  "itom/alibaba-virtual-machine": {
   "title": "Alibaba Cloud virtual machines",
@@ -460,6 +1020,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:35+00:00"
+ },
+ "itom/archive-cert-task": {
+  "title": "Archive certificate tasks",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/archive-cert-task.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:48+00:00"
+ },
+ "itom/automated-cert-requests": {
+  "title": "Automated certificate management for TLS certificates",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/automated-cert-requests.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:48+00:00"
  },
  "itom/avi-load-balancer-discovery": {
   "title": "Avi Vantage load balancer",
@@ -657,12 +1231,40 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:54+00:00"
  },
+ "itom/cert-inventory-mgmt": {
+  "title": "Certificate Inventory and Management",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/cert-inventory-mgmt.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:41+00:00"
+ },
+ "itom/cert-inventory-mgmt-workflow": {
+  "title": "Certificate alerts and notifications",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/cert-inventory-mgmt-workflow.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:49+00:00"
+ },
+ "itom/certificate-routing-policy-form-table": {
+  "title": "Certificate routing policy form for EJBCA ACME",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/certificate-routing-policy-form-table.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:41+00:00"
+ },
  "itom/cloud-ops-wrksp-dashboard": {
   "title": "Cloud Discovery Workspace dashboard",
   "url": "https://www.servicenow.com/docs/r/it-operations-management/cloud-discovery-workspace/cloud-ops-wrksp-dashboard.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-16T18:57:11+00:00"
+ },
+ "itom/components-installed-tag-governance": {
+  "title": "Components",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/tag-governance/components-installed-tag-governance.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:51+00:00"
  },
  "itom/components-installed-with-sow-itom": {
   "title": "Components installed with AIOps Experience",
@@ -678,6 +1280,20 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-16T18:57:09+00:00"
  },
+ "itom/create-renew-cert-requests": {
+  "title": "Create renewal certificate requests",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/create-renew-cert-requests.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:46+00:00"
+ },
+ "itom/customize-cert-inventory-mgmt": {
+  "title": "Customize Certificate Inventory and Management",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/customize-cert-inventory-mgmt.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:45+00:00"
+ },
  "itom/data-collected-by-itom-visibility": {
   "title": "Data collected by ITOM Visibility",
   "url": "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/data-collected-by-itom-visibility.html",
@@ -691,6 +1307,69 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:17+00:00"
+ },
+ "itom/disco-firewall-policies": {
+  "title": "Discover firewall policies",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/disco-firewall-policies.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:36+00:00"
+ },
+ "itom/exploring-tag-governance": {
+  "title": "Explore",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/tag-governance/exploring-tag-governance.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:51+00:00"
+ },
+ "itom/firewall-audit-report-config": {
+  "title": "Configure",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-report-config.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:35+00:00"
+ },
+ "itom/firewall-audit-report-explore": {
+  "title": "Explore",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-report-explore.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:34+00:00"
+ },
+ "itom/firewall-audit-report-reference": {
+  "title": "Reference",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-report-reference.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:39+00:00"
+ },
+ "itom/firewall-audit-report-references": {
+  "title": "Firewall Audits and Reporting calibration",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-report-references.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:40+00:00"
+ },
+ "itom/firewall-audit-reporting": {
+  "title": "Firewall Audits and Reporting",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-audit-reporting.html",
+  "release": "Brazil",
+  "updated": "November 26, 2026",
+  "fetched_at": "2026-12-16T22:21:33+00:00"
+ },
+ "itom/firewall-audits": {
+  "title": "Firewall audits",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/Firewall-audits.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:37+00:00"
+ },
+ "itom/firewall-requests": {
+  "title": "Firewall rule requests",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/firewall-requests.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:38+00:00"
  },
  "itom/gcp-load-balancer-pattern": {
   "title": "GCP Load Balancer",
@@ -712,6 +1391,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-16T18:57:10+00:00"
+ },
+ "itom/maintain-cert-chain-relationships": {
+  "title": "Maintaining certificate chain relationships",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/maintain-cert-chain-relationships.html",
+  "release": "Brazil",
+  "updated": "July 31, 2025",
+  "fetched_at": "2026-12-16T22:21:43+00:00"
+ },
+ "itom/manual-cert-requests": {
+  "title": "Manual flow for certificate requests",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/manual-cert-requests.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:45+00:00"
  },
  "itom/mssql-data-collected-pattern": {
   "title": "Microsoft SQL Server and Cluster",
@@ -874,6 +1567,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:47:08+00:00"
  },
+ "itom/run-cert-discovery": {
+  "title": "Visibility to TLS certificates",
+  "url": "https://www.servicenow.com/docs/r/it-operations-management/discovery/run-cert-discovery.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:42+00:00"
+ },
  "itom/set-network-adapter-preferred-ip": {
   "title": "Set preferred IP version for network adapters",
   "url": "https://www.servicenow.com/docs/r/it-operations-management/itom-visibility/set-network-adapter-preferred-ip.html",
@@ -902,6 +1602,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:52+00:00"
  },
+ "itsm/activate-change-risk-assessment": {
+  "title": "Activate Change Management - Risk Assessment",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/activate-change-risk-assessment.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:07+00:00"
+ },
  "itsm/add-multi-change-req-to-prob": {
   "title": "Add multiple change requests to a problem",
   "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/add-multi-change-req-to-prob.html",
@@ -923,6 +1630,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:01+00:00"
  },
+ "itsm/archive-devops-tables-data": {
+  "title": "Data archiving rules for DevOps tables",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:20+00:00"
+ },
  "itsm/assess-a-problem": {
   "title": "Assess a problem",
   "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/assess-a-problem.html",
@@ -930,12 +1644,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:00+00:00"
  },
+ "itsm/associate-artifacts-jfrog": {
+  "title": "Associate steps from GitHub, GitLab, and Azure DevOps with JFrog",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/associate-artifacts-jfrog.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:15+00:00"
+ },
  "itsm/associate-cis-with-incident": {
   "title": "Associate CIs with an incident",
   "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/associate-cis-with-incident.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:58+00:00"
+ },
+ "itsm/associating-multiple-work-items-to-a-commit-in-devops": {
+  "title": "Associating multiple work items to a commit in DevOps",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/associating-multiple-work-items-to-a-commit-in-devops.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:22+00:00"
  },
  "itsm/c_affectedcisandimpactedservices": {
   "title": "Associated CIs on a change request",
@@ -951,6 +1679,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:21+00:00"
  },
+ "itsm/c_createexpenselinesautomatically": {
+  "title": "Automatic expense line creation",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_CreateExpenseLinesAutomatically.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:27+00:00"
+ },
  "itsm/c_createknowledge": {
   "title": "Knowledge articles from problems",
   "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_CreateKnowledge.html",
@@ -965,12 +1700,40 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:42+00:00"
  },
+ "itsm/c_expenseline": {
+  "title": "Expense Line",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_ExpenseLine.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:25+00:00"
+ },
+ "itsm/c_expenselinesandallocations": {
+  "title": "Expense lines and expense allocations",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/expense-line/c_ExpenseLinesAndAllocations.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:27+00:00"
+ },
  "itsm/c_gatherproblemdata": {
   "title": "Data for problem resolution",
   "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_GatherProblemData.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:20+00:00"
+ },
+ "itsm/c_incidentalertcontact": {
+  "title": "Incident Communications Management and contacts",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/c_IncidentAlertContact.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:36+00:00"
+ },
+ "itsm/c_incidentalertmanagement": {
+  "title": "Incident Communications Management",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/c_IncidentAlertManagement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:28+00:00"
  },
  "itsm/c_incidentmanagementstatemodel": {
   "title": "Incident life cycle",
@@ -993,6 +1756,20 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:24:55+00:00"
  },
+ "itsm/c_models": {
+  "title": "Models",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/product-catalog/c_Models.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:03+00:00"
+ },
+ "itsm/c_oncallscheduling": {
+  "title": "On-Call Scheduling",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/c_OnCallScheduling.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:37+00:00"
+ },
  "itsm/c_problemmanagement": {
   "title": "Problem Management",
   "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/c_ProblemManagement.html",
@@ -1006,6 +1783,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:06:49+00:00"
+ },
+ "itsm/c_procurement": {
+  "title": "Procurement",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/c_Procurement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:52+00:00"
+ },
+ "itsm/c_receiveassets": {
+  "title": "Receive assets",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/c_ReceiveAssets.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:00+00:00"
  },
  "itsm/c_slaconditions": {
   "title": "SLA conditions",
@@ -1056,12 +1847,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:36+00:00"
  },
+ "itsm/change-risk-conflict-analysis": {
+  "title": "Analyze change request risk and impact",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-risk-conflict-analysis.html",
+  "release": "Brazil",
+  "updated": "October 7, 2026",
+  "fetched_at": "2026-12-16T22:22:09+00:00"
+ },
  "itsm/change-types": {
   "title": "Change types",
   "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:19+00:00"
+ },
+ "itsm/commits-and-task-executions-in-devops": {
+  "title": "Commits and task executions in DevOps",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/commits-and-task-executions-in-devops.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:21+00:00"
  },
  "itsm/communicate-a-fix": {
   "title": "Communicate a fix",
@@ -1076,6 +1881,62 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:09+00:00"
+ },
+ "itsm/communication-channel-definition": {
+  "title": "Communication channel definitions",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-channel-definition.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:35+00:00"
+ },
+ "itsm/communication-contact-definition": {
+  "title": "Communication contact definitions",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-contact-definition.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:34+00:00"
+ },
+ "itsm/communication-plan-definition": {
+  "title": "Communication plan definitions",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-plan-definition.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:32+00:00"
+ },
+ "itsm/communication-task-definition": {
+  "title": "Communication task definitions",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/communication-task-definition.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:33+00:00"
+ },
+ "itsm/components-installed-with-on-call-scheduling": {
+  "title": "Components installed with On-call scheduling",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/components-installed-with-on-call-scheduling.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:43+00:00"
+ },
+ "itsm/components-instld-with-task-outage": {
+  "title": "Components installed with Task-Outage Relationship",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/task-outage/components-instld-with-task-outage.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:50+00:00"
+ },
+ "itsm/config-roster-oncall": {
+  "title": "Configure a roster",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/config-roster-oncall.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:44+00:00"
+ },
+ "itsm/config-update-shift-oncall": {
+  "title": "Configure or update an On-Call shift",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/config-update-shift-oncall.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:44+00:00"
  },
  "itsm/configure-change-model-states": {
   "title": "Configure change model states",
@@ -1104,6 +1965,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:19+00:00"
+ },
+ "itsm/configure-tables-for-escalation-trigger-rule": {
+  "title": "Configure a table for escalation trigger rules",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/configure-tables-for-escalation-trigger-rule.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:43+00:00"
  },
  "itsm/copy-incident-or-create-child-incident": {
   "title": "Copy an incident or create a child incident",
@@ -1154,12 +2022,61 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:15+00:00"
  },
+ "itsm/create-spm2-outages": {
+  "title": "Log outages",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/service-portfolio-management/create-SPM2-outages.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:48+00:00"
+ },
  "itsm/def-prio-lookup-rules": {
   "title": "Define priority lookup rules",
   "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:05+00:00"
+ },
+ "itsm/dev-ops-commits-release": {
+  "title": "Commits included in DevOps change request",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:17+00:00"
+ },
+ "itsm/dev-ops-insights-standard": {
+  "title": "DevOps Insights Standard dashboard - Classic",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-insights-standard.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:24+00:00"
+ },
+ "itsm/dev-ops-overview": {
+  "title": "Integrations",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-overview.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:13+00:00"
+ },
+ "itsm/devops-change-multimodel": {
+  "title": "DevOps change models",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/devops-change-multimodel.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:18+00:00"
+ },
+ "itsm/devops-landing-page-new": {
+  "title": "DevOps Change Velocity",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/devops-landing-page-new.html",
+  "release": "Brazil",
+  "updated": "November 2, 2026",
+  "fetched_at": "2026-12-16T22:22:12+00:00"
+ },
+ "itsm/explore-inci-comm-mngmt": {
+  "title": "Exploring Incident Communications Management",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/explore-inci-comm-mngmt.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:29+00:00"
  },
  "itsm/exploring-problem-management": {
   "title": "Exploring Problem Management",
@@ -1182,6 +2099,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:08+00:00"
  },
+ "itsm/incident-comm-plan-new-state-model": {
+  "title": "Incident communication plan state model",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/incident-comm-plan-new-state-model.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:30+00:00"
+ },
  "itsm/incident-management-properties": {
   "title": "Incident Management properties",
   "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/incident-management-properties.html",
@@ -1195,6 +2119,27 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:03+00:00"
+ },
+ "itsm/insights-dashboard-dev-ops": {
+  "title": "Dashboards",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/insights-dashboard-dev-ops.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:13+00:00"
+ },
+ "itsm/installed-with-change-risk-calc": {
+  "title": "Installed with Change Management - Risk Calculator",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/installed-with-change-risk-calc.html",
+  "release": null,
+  "updated": null,
+  "fetched_at": "2026-12-16T22:22:06+00:00"
+ },
+ "itsm/installed-with-dev-ops": {
+  "title": "Installed components",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:23+00:00"
  },
  "itsm/installed-with-incident": {
   "title": "Components installed with Incident",
@@ -1245,6 +2190,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:15+00:00"
  },
+ "itsm/legacy-change-risk-assessment-migration": {
+  "title": "Migrate to legacy change risk assessments",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/legacy-change-risk-assessment-migration.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:11+00:00"
+ },
  "itsm/legacy-problem-form": {
   "title": "Legacy Problem form",
   "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/legacy-problem-form.html",
@@ -1258,6 +2210,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:37+00:00"
+ },
+ "itsm/manage-schedules-and-shifts": {
+  "title": "Managing schedules and shifts",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/manage-schedules-and-shifts.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:43+00:00"
+ },
+ "itsm/managing-roster-members": {
+  "title": "Managing roster members",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/managing-roster-members.html",
+  "release": null,
+  "updated": null,
+  "fetched_at": "2026-12-16T22:22:45+00:00"
  },
  "itsm/map-problem-state": {
   "title": "Map problem states",
@@ -1279,6 +2245,27 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:20+00:00"
+ },
+ "itsm/on-call-new-trigger-engine": {
+  "title": "On-Call Scheduling new trigger engine",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/on-call-new-trigger-engine.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:40+00:00"
+ },
+ "itsm/on-call-scheduling-capabilities": {
+  "title": "On-Call Scheduling actions by role",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/on-call-scheduling-capabilities.html",
+  "release": "Brazil",
+  "updated": "October 21, 2026",
+  "fetched_at": "2026-12-16T22:22:38+00:00"
+ },
+ "itsm/oncall-schedule-engine": {
+  "title": "On-Call Scheduling new schedule engine",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/oncall-schedule-engine.html",
+  "release": "Brazil",
+  "updated": "November 19, 2026",
+  "fetched_at": "2026-12-16T22:22:39+00:00"
  },
  "itsm/parent-child-state-sync": {
   "title": "Synchronizing parent and child incidents",
@@ -1350,6 +2337,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:14+00:00"
  },
+ "itsm/propose-standard-change-sow": {
+  "title": "Propose a standard change template",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/service-operations-workspace/propose-standard-change-sow.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:47+00:00"
+ },
  "itsm/r_categorizingincidents": {
   "title": "Incident categories and subcategories",
   "url": "https://www.servicenow.com/docs/r/it-service-management/incident-management/r_CategorizingIncidents.html",
@@ -1364,6 +2358,34 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:32+00:00"
  },
+ "itsm/r_followapurchaseorderstatus": {
+  "title": "Purchase order status",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/r_FollowAPurchaseOrderStatus.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:59+00:00"
+ },
+ "itsm/r_incidentalertlifecycle": {
+  "title": "Legacy incident communication plan state model",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/incident-communications-management/r_IncidentAlertLifeCycle.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:32+00:00"
+ },
+ "itsm/r_installedwithexpenseline": {
+  "title": "Components installed with Expense Line",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/expense-line/r_InstalledWithExpenseLine.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:26+00:00"
+ },
+ "itsm/r_installedwithprocurement": {
+  "title": "Components installed with Procurement",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/r_InstalledWithProcurement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:54+00:00"
+ },
  "itsm/r_installedwithstatemodel": {
   "title": "Installed with Change Management - State Model",
   "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/r_InstalledWithStateModel.html",
@@ -1371,12 +2393,26 @@
   "updated": null,
   "fetched_at": "2026-12-10T17:23:26+00:00"
  },
+ "itsm/r_modelformfields": {
+  "title": "Model form fields",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/product-catalog/r_ModelFormFields.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:04+00:00"
+ },
  "itsm/r_slatransitions": {
   "title": "SLA transitions",
   "url": "https://www.servicenow.com/docs/r/it-service-management/service-level-management/r_SLATransitions.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:24:56+00:00"
+ },
+ "itsm/r_tablesprocurement": {
+  "title": "Tables installed with Procurement",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/r_TablesProcurement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:56+00:00"
  },
  "itsm/r_taskslatable": {
   "title": "Task SLA table",
@@ -1420,6 +2456,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:40+00:00"
  },
+ "itsm/request-cm-risk-assessment": {
+  "title": "Request Change Management - Risk Assessment",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/request-cm-risk-assessment.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:08+00:00"
+ },
  "itsm/request-fulfillment": {
   "title": "Service Catalog request fulfillment",
   "url": "https://www.servicenow.com/docs/r/it-service-management/request-management/request-fulfillment.html",
@@ -1448,12 +2491,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:04+00:00"
  },
+ "itsm/retrieve-change-request-data-using-devopschangerelationshiphelper-script": {
+  "title": "Retrieve change request data",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/retrieve-change-request-data-using-devopschangerelationshiphelper-script.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:19+00:00"
+ },
  "itsm/risk-lookup": {
   "title": "Calculated Risk Score",
   "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/risk-lookup.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:35+00:00"
+ },
+ "itsm/schedule-time-off-and-cover-oncall": {
+  "title": "Request time off and suggest who can cover",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/schedule-time-off-and-cover-oncall.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:42+00:00"
  },
  "itsm/state-closure-request": {
   "title": "State closure in the request fulfillment execution plan",
@@ -1476,12 +2533,33 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:27+00:00"
  },
+ "itsm/subflows-installed-on-call-scheduling": {
+  "title": "Subflows installed with On-Call Scheduling",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/subflows-installed-on-call-scheduling.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:45+00:00"
+ },
  "itsm/sync-btwn-inci-prob": {
   "title": "Synchronization between incident and problem records",
   "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/sync-btwn-inci-prob.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:07:21+00:00"
+ },
+ "itsm/t_activateoncallscheduling": {
+  "title": "Activate On-Call Scheduling",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/t_ActivateOnCallScheduling.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:41+00:00"
+ },
+ "itsm/t_activateprocurement": {
+  "title": "Activate Procurement",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/t_ActivateProcurement.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:53+00:00"
  },
  "itsm/t_addanewstate": {
   "title": "Add a state to the state model",
@@ -1504,6 +2582,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:31+00:00"
  },
+ "itsm/t_associateatasktoanoutage": {
+  "title": "Associate a task with an outage",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/task-outage/t_AssociateATaskToAnOutage.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:50+00:00"
+ },
  "itsm/t_closerelatedincfromaprb": {
   "title": "Resolve related incidents from a problem",
   "url": "https://www.servicenow.com/docs/r/it-service-management/problem-management/t_CloseRelatedIncFromAPRB.html",
@@ -1517,6 +2602,48 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:30+00:00"
+ },
+ "itsm/t_createapurchaseorder": {
+  "title": "Create a purchase order",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/t_CreateAPurchaseOrder.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:57+00:00"
+ },
+ "itsm/t_createapurchaseorderlineitem": {
+  "title": "Create a purchase order line item",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/t_CreateAPurchaseOrderLineItem.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:21:58+00:00"
+ },
+ "itsm/t_createareceivingslip": {
+  "title": "Create a receiving slip",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/t_CreateAReceivingSlip.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:01+00:00"
+ },
+ "itsm/t_createareceivingslipline": {
+  "title": "Create a receiving slip line",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/procurement/t_CreateAReceivingSlipLine.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:02+00:00"
+ },
+ "itsm/t_creatinghardwaremodels": {
+  "title": "Create hardware models",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/product-catalog/t_CreatingHardwareModels.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:05+00:00"
+ },
+ "itsm/t_defineariskassessment": {
+  "title": "Define risk assessments",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/t_DefineARiskAssessment.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:10+00:00"
  },
  "itsm/t_extendmultipleciassociation": {
   "title": "Extend or disable multiple CI association",
@@ -1538,6 +2665,20 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:17+00:00"
+ },
+ "itsm/tables-oob-oncall": {
+  "title": "Tables installed with On-Call Scheduling",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:44+00:00"
+ },
+ "itsm/task-outage": {
+  "title": "Task Outage",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/task-outage/task-outage.html",
+  "release": null,
+  "updated": null,
+  "fetched_at": "2026-12-16T22:22:49+00:00"
  },
  "itsm/track-ci": {
   "title": "Capture affected CI information",
@@ -1566,6 +2707,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T18:06:51+00:00"
+ },
+ "itsm/using-dev-ops-model-change-flow": {
+  "title": "Customizing DevOps flows",
+  "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/using-dev-ops-model-change-flow.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:16+00:00"
  },
  "itsm/working-incident-record-form": {
   "title": "Working with the incident record form",
@@ -2547,6 +3695,20 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:39+00:00"
  },
+ "platcap/assessment-metric-form": {
+  "title": "Assessment Metric form",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/assessment-metric-form.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:04+00:00"
+ },
+ "platcap/assign-it-skills-users": {
+  "title": "Assign skill proficiency levels for skills",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/assign-it-skills-users.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:08+00:00"
+ },
  "platcap/build-domain": {
   "title": "Build & Integration domain",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/build-domain.html",
@@ -2567,6 +3729,27 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:24:49+00:00"
+ },
+ "platcap/c_assessmentmetriccategories": {
+  "title": "Assessment metric categories",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/c_AssessmentMetricCategories.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:01+00:00"
+ },
+ "platcap/c_assessmentmetrics": {
+  "title": "Assessment metrics",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/c_AssessmentMetrics.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:01+00:00"
+ },
+ "platcap/c_assessmentresultscalculation": {
+  "title": "Assessment results calculation",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/c_AssessmentResultsCalculation.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:03+00:00"
  },
  "platcap/c_baselinecmdb": {
   "title": "Baseline CMDB",
@@ -2595,6 +3778,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:15+00:00"
+ },
+ "platcap/c_cmdbhealth": {
+  "title": "CMDB Health",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_CMDBHealth.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:51+00:00"
  },
  "platcap/c_cmdbidentifyandreconcile": {
   "title": "CMDB Identification and Reconciliation (IRE)",
@@ -2638,12 +3828,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:26+00:00"
  },
+ "platcap/c_servicedelegation": {
+  "title": "Service Delegation",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/self-service/c_ServiceDelegation.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:57+00:00"
+ },
  "platcap/c_servicerulesmetadata": {
   "title": "CMDB dependent relationship rules",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/c_ServiceRulesMetadata.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:33+00:00"
+ },
+ "platcap/c_surveyresults": {
+  "title": "Survey responses and results",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/c_SurveyResults.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:59+00:00"
  },
  "platcap/c_worknotes": {
   "title": "Work notes",
@@ -2925,6 +4129,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:42+00:00"
  },
+ "platcap/create-a-knowledgebase": {
+  "title": "Create a knowledge base",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/create-a-knowledgebase.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:55+00:00"
+ },
  "platcap/create-incdnt-chngrqust-rqustditem": {
   "title": "Create incidents and change requests from a requested item",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/self-service/create-incdnt-chngrqust-rqustditem.html",
@@ -3023,6 +4234,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:13+00:00"
  },
+ "platcap/define-skill-level-type": {
+  "title": "Define a skill level type",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/define-skill-level-type.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:07+00:00"
+ },
  "platcap/design-domain": {
   "title": "Design & Planning domain",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/design-domain.html",
@@ -3037,12 +4255,26 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:29+00:00"
  },
+ "platcap/exploring-skills-management": {
+  "title": "Exploring Skills Management",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/exploring-skills-management.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:05+00:00"
+ },
  "platcap/foundation-domain": {
   "title": "Foundation domain",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/foundation-domain.html",
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:05+00:00"
+ },
+ "platcap/how-skill-determination-works": {
+  "title": "Learn how Skill Determination works",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/how-skill-determination-works.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:09+00:00"
  },
  "platcap/id-detect-dup-ci": {
   "title": "Detecting duplicate CIs",
@@ -3057,6 +4289,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:06+00:00"
+ },
+ "platcap/installed-with-km-core": {
+  "title": "Components installed with Knowledge Management Core",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/Installed-with-km-core.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:56+00:00"
  },
  "platcap/ire": {
   "title": "Identification and Reconciliation Engine (IRE)",
@@ -3107,6 +4346,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:41+00:00"
  },
+ "platcap/overview-cmdb-health": {
+  "title": "Overview of CMDB Health",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/overview-cmdb-health.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:52+00:00"
+ },
  "platcap/populate-app-service-dynamic-group": {
   "title": "Dynamic CI Group",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/populate-app-service-dynamic-group.html",
@@ -3127,6 +4373,20 @@
   "release": "Brazil",
   "updated": "September 30, 2026",
   "fetched_at": "2026-12-10T17:24:49+00:00"
+ },
+ "platcap/r_assessmentresults": {
+  "title": "Assessment results",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/r_AssessmentResults.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:02+00:00"
+ },
+ "platcap/r_cmdbhealthmetrics": {
+  "title": "CMDB Health KPIs and metrics",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_CMDBHealthMetrics.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:53+00:00"
  },
  "platcap/r_cmdbrecordtypes": {
   "title": "CMDB record types",
@@ -3170,6 +4430,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:45:25+00:00"
  },
+ "platcap/r_tablesinstalledcmdbhealth": {
+  "title": "Components",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_TablesInstalledCMDBHealth.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:54+00:00"
+ },
  "platcap/r_upgradtomultpleservicecats": {
   "title": "Tables provided with multiple service catalogs",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/r_UpgradToMultpleServiceCats.html",
@@ -3198,6 +4465,13 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:46:11+00:00"
  },
+ "platcap/survey-result-database-view": {
+  "title": "Survey responses in a database view",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/survey-result-database-view.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:23:00+00:00"
+ },
  "platcap/t_createcitype": {
   "title": "Create a CI class",
   "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_CreateCIType.html",
@@ -3211,6 +4485,13 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:23:52+00:00"
+ },
+ "platcap/t_delegateapprovalstasks": {
+  "title": "Delegate approvals and tasks to another user",
+  "url": "https://www.servicenow.com/docs/r/servicenow-platform/self-service/t_DelegateApprovalsTasks.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T22:22:58+00:00"
  },
  "platcap/t_manuallyreclassifyci": {
   "title": "Reclassify a CI",

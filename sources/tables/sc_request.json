@@ -187,7 +187,7 @@
       "type": "integer",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Elapsed time to resolve as a number, probably seconds, like the same column on incident.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -198,7 +198,7 @@
       "type": "reference",
       "choice": false,
       "reference": "interaction",
-      "description": "",
+      "description": "Conversation from which the request was created.",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -209,10 +209,34 @@
       "type": "glide_date",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Date by which the requester wants delivery.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
+    },
+    {
+      "name": "sourceable",
+      "label": "Sourceable",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether procurement can source items of this request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
+    },
+    {
+      "name": "sourced",
+      "label": "Sourced",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether procurement has provided for the request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Procurement"
     }
   ]
 }

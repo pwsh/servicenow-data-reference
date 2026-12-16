@@ -50,6 +50,8 @@ A paid subscription is normally needed in production. On this developer instance
 | Table | Label | Extends | Curated | Note |
 |---|---|---|---|---|
 | [`sn_vdr_risk_asmt_assessment`](../tables/sn_vdr_risk_asmt_assessment.md) | External assessment | [`planned_task`](../tables/planned_task.md) | yes | An external assessment of a third party (supplier): questionnaires and document requests are sent, answered and reviewed, and a risk rating results. |
+| [`sn_vdr_risk_asmt_vdr_tiering_assessment`](../tables/sn_vdr_risk_asmt_vdr_tiering_assessment.md) | Internal assessment | [`planned_task`](../tables/planned_task.md) | yes | An internal questionnaire that rates how risky a third party or one engagement is. |
+| [`vm_vdr_contact`](../tables/vm_vdr_contact.md) | Vendor Contact | [`sys_user`](../tables/sys_user.md) | yes | A person at a vendor or other third party, stored as a kind of user. |
 
 ## All tables of the application
 
@@ -57,12 +59,36 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 | Package | Tables | Own columns | Curated here |
 |---|---|---|---|
-| Third-party Risk Management | 63 | 635 | [`sn_vdr_risk_asmt_assessment`](../tables/sn_vdr_risk_asmt_assessment.md) |
+| Third-party Risk Management | 63 | 635 | [`sn_vdr_risk_asmt_assessment`](../tables/sn_vdr_risk_asmt_assessment.md), [`sn_vdr_risk_asmt_vdr_tiering_assessment`](../tables/sn_vdr_risk_asmt_vdr_tiering_assessment.md) |
 
 ## Columns added to existing tables
 
 | Table | Column | Label | Type | References | Note |
 |---|---|---|---|---|---|
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `original_risk_rating` | Original risk rating | reference | `sn_grc_choice` | Risk rating before a later change (inferred). |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `risk_rating` | Risk rating | reference | `sn_grc_choice` | Current risk rating, in GRC assessments. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_additional_assignees` | Additional Assignees | glide_list | [`vm_vdr_contact`](../tables/vm_vdr_contact.md) | Further third-party contacts who may answer. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_assessment` | Assessment number | reference | [`sn_vdr_risk_asmt_assessment`](../tables/sn_vdr_risk_asmt_assessment.md) | Third-party risk assessment this questionnaire belongs to. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_assessment_name` | Assessment name | string |  | Name of that third-party risk assessment. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_comments` | Internal Comment | simple_name_values |  | Internal remarks, as name and value pairs. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_ext_comments` | External Comment | simple_name_values |  | Remarks shared with the third party, as name and value pairs. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_is_calculating` | Is calculating percentage | boolean |  | Technical flag while the percentage is being computed. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_mandatory_unanswered` | Unanswered mandatory questions | integer |  | Number of required questions still open. The default is -1, not 0. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_quantitative_score` | Risk score | integer |  | Risk score of the questionnaire. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_reviewer_signature` | Reviewer signature | reference | `sn_grc_esignature` | Signature given by the reviewer. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_reviewer_signature_required` | Reviewer signature required | boolean |  | Whether the reviewer must sign. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_starred` | Follow Up | simple_name_values |  | Questions marked for follow-up, as name and value pairs. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_tiering_score` | Internal risk score | integer |  | Internal risk score of the third party. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_toggle_risk_rating` | Toggle risk rating | boolean |  | Technical switch for the risk rating. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_vendor_signature` | Third-party signature | reference | `sn_grc_esignature` | Signature given by the third party. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `sn_vdr_risk_asmt_vendor_signature_required` | Third-party signature required | boolean |  | Whether the third party must sign. |
+| [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md) | `vdr_tiering_assessment` | Internal assessment | reference | [`sn_vdr_risk_asmt_vdr_tiering_assessment`](../tables/sn_vdr_risk_asmt_vdr_tiering_assessment.md) | Internal tiering assessment for a third party. |
+| [`asmt_metric`](../tables/asmt_metric.md) | `is_default` | Default | boolean |  | Marks the question as default. Meaning not documented in the pages read. |
+| [`asmt_metric`](../tables/asmt_metric.md) | `sn_sig_asmt_track_progress_in_portal` | Track progress in portal | boolean |  | Whether the question counts for progress in the portal. |
+| [`asmt_metric_type`](../tables/asmt_metric_type.md) | `classification` | Classification | string |  | Template kind used in third-party risk. Ignore it for normal surveys. |
+| [`asmt_metric_type`](../tables/asmt_metric_type.md) | `risk_area_definition` | Third-party risk area | reference | `sn_vdr_risk_asmt_risk_area_definition` | Third-party risk area that the questionnaire covers. |
+| [`asmt_metric_type`](../tables/asmt_metric_type.md) | `sn_vdr_risk_asmt_reviewer_signature_required` | Reviewer signature required | boolean |  | Whether the reviewer must sign, in third-party risk. |
+| [`asmt_metric_type`](../tables/asmt_metric_type.md) | `sn_vdr_risk_asmt_vendor_signature_required` | Third-party signature required | boolean |  | Whether the third party must sign. |
 | [`core_company`](../tables/core_company.md) | `asessment_risk_rating` | Assessment risk rating | reference | `sn_grc_choice` | Rating from assessments of the third party. The column name really is spelled this way. |
 | [`core_company`](../tables/core_company.md) | `business_owners` | Business owner | glide_list | [`sys_user`](../tables/sys_user.md) | Employees responsible for the relationship with the third party. |
 | [`core_company`](../tables/core_company.md) | `child_vendor_risk_rating` | Subsidiary risk rating | reference | `sn_grc_choice` | Rating taken from subsidiaries. |
@@ -136,6 +162,38 @@ Extends [`planned_task`](../tables/planned_task.md). Inherited columns are not r
 | `submitted_to_vendor` | Submitted to third party | glide_date_time |  | When questionnaires were sent. |
 | `triggered_by_vdr_tier` | Trigger by third-party tier | boolean |  | True if the third party's tier triggered the assessment. |
 | `vendor` | Third party | reference | [`core_company`](../tables/core_company.md) | The third party being assessed. |
+
+### [`sn_vdr_risk_asmt_vdr_tiering_assessment`](../tables/sn_vdr_risk_asmt_vdr_tiering_assessment.md) Internal assessment
+
+Extends [`planned_task`](../tables/planned_task.md). Inherited columns are not repeated here.
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `applies_to` | Applies to | string |  | Whether the whole third party or one engagement is rated. |
+| `ara_risk_assessment` | ARA risk assessment | reference | `sn_risk_advanced_risk_assessment_instance` | Connected assessment in Advanced Risk Assessment. |
+| `assessment_engine` | Assessment engine | string |  | Whether the classic or the smart questionnaire engine is used. |
+| `engagement` | Engagement | reference | `sn_vdr_risk_asmt_vendor_engagement` | Engagement being rated. Empty when the whole third party is rated. |
+| `name` | Name | string |  | Name of the assessment. |
+| `tiering_assessment_assessors` | Respondents | glide_list | [`sys_user`](../tables/sys_user.md) | People who answer the questions. A list, so use a contains filter. |
+| `vendor` | Third party | reference | [`core_company`](../tables/core_company.md) | Third party being rated. Join here for the company name. |
+| `vendor_tier` | Risk rating | reference | `sn_grc_choice` | Risk rating that results. Can be empty until the assessment is finished. |
+
+### [`vm_vdr_contact`](../tables/vm_vdr_contact.md) Vendor Contact
+
+Extends [`sys_user`](../tables/sys_user.md). Inherited columns are not repeated here.
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `assistant_name` | Assistant name | string |  | Name of the contact's assistant. |
+| `assistant_phone` | Assistant phone | ph_number |  | Phone number of the contact's assistant. |
+| `country_str` | Country | string |  | Country of the contact as free text. |
+| `department_str` | Department | string |  | Department at the vendor as text. Not linked to our own departments. |
+| `division` | Division | string |  | Division at the vendor, as text. |
+| `notes` | Notes | string |  | Free notes about the contact. |
+| `other_phone` | Other phone | ph_number |  | Another phone number for the contact. |
+| `primary_contact` | Primary contact | boolean |  | True for the main contact of the vendor. Nothing proves there is only one. |
+| `registration_status` | Registration status | string |  | Whether the registration invitation was sent and completed (inferred). |
+| `role` | Role | string |  | What the person handles at the vendor. Not a ServiceNow access role. |
 
 ## Notes for models
 

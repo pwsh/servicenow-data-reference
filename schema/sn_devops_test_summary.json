@@ -1,0 +1,252 @@
+{
+ "table": "sn_devops_test_summary",
+ "label": "Test Summary",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "blocked_tests",
+   "label": "Blocked tests",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of tests that could not be run."
+  },
+  {
+   "name": "duration",
+   "label": "Duration",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Length of the test run in seconds."
+  },
+  {
+   "name": "failed_tests",
+   "label": "Failed tests",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of tests that failed."
+  },
+  {
+   "name": "finish_time",
+   "label": "Finish time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the test run ended."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 150,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Name of the test run."
+  },
+  {
+   "name": "passed_tests",
+   "label": "Passed tests",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of tests that passed."
+  },
+  {
+   "name": "passing_percent",
+   "label": "Passing %",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Share of tests that passed, in percent. Weight it by total_tests before averaging."
+  },
+  {
+   "name": "project",
+   "label": "Project",
+   "type": "reference",
+   "reference": "sn_devops_project",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Project in the tool that the tests belong to."
+  },
+  {
+   "name": "skipped_tests",
+   "label": "Skipped tests",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of tests left out."
+  },
+  {
+   "name": "start_time",
+   "label": "Start time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the test run began."
+  },
+  {
+   "name": "test_type",
+   "label": "Test type",
+   "type": "reference",
+   "reference": "sn_devops_test_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Kind of test, such as unit or functional."
+  },
+  {
+   "name": "tool",
+   "label": "Tool",
+   "type": "reference",
+   "reference": "sn_devops_tool",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Tool that reported the tests."
+  },
+  {
+   "name": "total_tests",
+   "label": "Total tests",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of tests in the run."
+  },
+  {
+   "name": "url",
+   "label": "Test URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_test_summary",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Link to the test results in the outside tool."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/retrieve-change-request-data-using-devopschangerelationshiphelper-script.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

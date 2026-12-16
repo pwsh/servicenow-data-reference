@@ -83,7 +83,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `task` | `task` | `task.number` |
 | `sla` | `contract_sla` | `sla.name` |
-| `schedule` | `cmn_schedule` | `schedule.?` |
+| `schedule` | `cmn_schedule` | `schedule.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Related tables and join paths

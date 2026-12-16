@@ -36,7 +36,7 @@ RELEASE = "brazil"
 
 GROUP_ORDER = ["platform", "people", "org", "asset", "cmdb-core", "cmdb-hardware", "cmdb-network",
                "cmdb-lb", "cmdb-virtual", "cmdb-app", "cmdb-service", "cmdb-rel",
-               "task", "task-link", "hr", "security", "grc", "analytics", "journal", "catalog"]
+               "task", "task-link", "oncall", "portfolio", "devops", "survey", "hr", "security", "grc", "analytics", "journal", "catalog"]
 CONFIDENCE = {"instance", "documented", "crosscheck", "inferred"}
 KNOWN_TYPES = {
     "string", "integer", "decimal", "float", "currency", "currency2", "price", "boolean", "glide_date",
@@ -53,6 +53,7 @@ KNOWN_TYPES = {
     "markdown", "sys_class_code", "table_type", "template_value", "glide_var", "simple_name_values",
     "collection", "ip_address", "slushbucket", "integer_date", "formula", "breakdown_element", "auto_increment",
     "html_script", "le_progress", "Choice", "field_list",
+    "days_of_week", "related_tags", "schedule_date_time", "repeat_type", "repeat_count", "month_of_year", "integer_time", "file_attachment", "calendar_date_time",
 }
 
 # Platform system fields present on every table (general platform knowledge; see concepts/).
@@ -840,7 +841,9 @@ def render_md(t, d, ch, cols, children, incoming, tables, desc, label_slug=None)
               "provides it is installed. Check `sys_db_object` before querying it.", ""]
     elif d.get("plugin"):
         L += [f"> **Plugin table:** created by the **{plink(d['plugin'])}** plugin; "
-              + ("already active before any plugin was added on the checked instance." if d.get("preinstalled")
+              + ("already active in the first full table list of the checked instance, so it is probably there by default."
+                 if d.get("preinstalled") == "first-list"
+                 else "already active before any plugin was added on the checked instance." if d.get("preinstalled")
                  else "not on a base instance."), ""]
     L += [f"**TL;DR:** {d.get('description', '').strip()}", ""]
     L += [f"- Table name: `{t}`  |  Label: {d.get('label')}  |  Release: Brazil",

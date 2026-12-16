@@ -1,0 +1,181 @@
+{
+ "table": "sn_disco_certmgmt_cmdb_installed_certificate",
+ "label": "Installed Certificate",
+ "release": "brazil",
+ "extends": "cmdb",
+ "ancestors": [
+  "cmdb"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "cmdb-app",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "certificate",
+   "label": "Unique Certificate",
+   "type": "reference",
+   "reference": "cmdb_ci_certificate",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_disco_certmgmt_cmdb_installed_certificate",
+   "confidence": "instance",
+   "plugin": "Certificate Inventory and Management",
+   "description": "Unique certificate found at this place. Holds the expiry date and the names."
+  },
+  {
+   "name": "discovery_method",
+   "label": "Discovery method",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Local",
+     "label": "Local"
+    },
+    {
+     "value": "Remote",
+     "label": "Remote"
+    },
+    {
+     "value": "URL",
+     "label": "URL"
+    },
+    {
+     "value": "trust",
+     "label": "CA Trust"
+    }
+   ],
+   "defined_on": "sn_disco_certmgmt_cmdb_installed_certificate",
+   "confidence": "instance",
+   "plugin": "Certificate Inventory and Management",
+   "description": "How the certificate was found: on the host, from a remote scan, by URL or from the authority."
+  },
+  {
+   "name": "path",
+   "label": "Path",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_disco_certmgmt_cmdb_installed_certificate",
+   "confidence": "instance",
+   "plugin": "Certificate Inventory and Management",
+   "description": "Where the certificate was found, such as a file path."
+  },
+  {
+   "name": "port",
+   "label": "Port",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_disco_certmgmt_cmdb_installed_certificate",
+   "confidence": "instance",
+   "plugin": "Certificate Inventory and Management",
+   "description": "Network port on which the certificate was presented."
+  },
+  {
+   "name": "server",
+   "label": "Server",
+   "type": "reference",
+   "reference": "cmdb_ci_server",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_disco_certmgmt_cmdb_installed_certificate",
+   "confidence": "instance",
+   "plugin": "Certificate Inventory and Management",
+   "description": "Server that holds the certificate. Load balancers are a server class and fit here too."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_disco_certmgmt_cmdb_installed_certificate",
+   "confidence": "instance",
+   "plugin": "Certificate Inventory and Management",
+   "description": "IP address or URL that was scanned. Useful when server is empty."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-operations-management/discovery/run-cert-discovery.html"
+ ],
+ "plugin": "Certificate Inventory and Management"
+}

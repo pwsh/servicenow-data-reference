@@ -143,10 +143,14 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `alm_asset` | `location` | `cmn_location` |
+| `ast_contract` | `location` | `cmn_location` |
 | `cmdb_ci` | `location` | `cmn_location` |
 | `cmn_cost_center` | `location` | `cmn_location` |
 | `cmn_location` | `parent` | `cmn_location` |
 | `cmn_location` | `primary_location` | `cmn_location` |
+| `interaction` | `location` | `cmn_location` |
+| `proc_po` | `bill_to` | `cmn_location` |
+| `proc_po` | `location` | `cmn_location` |
 | `sc_cat_item` | `location` | `cmn_location` |
 | `sn_grc_profile` | `cmn_location` | `cmn_location` |
 | `sn_hr_core_job` | `location` | `cmn_location` |

@@ -1,0 +1,115 @@
+{
+  "table": "sn_devops_plan",
+  "label": "Plan",
+  "extends": "sn_devops_base_planning_item",
+  "group": "devops",
+  "source": "instance",
+  "description": "A plan, board or project in a planning tool such as Jira or Azure Boards. Work items belong to it.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-overview.html"
+  ],
+  "notes": [
+    "Plans and apps are linked through sn_devops_m2m_app_plan, so one plan can serve several apps.",
+    "Plans with track set to false can have missing work items (inferred from the label)."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_work_item",
+      "via": "sn_devops_work_item.plan -> sn_devops_plan",
+      "why": "Work items"
+    },
+    {
+      "table": "sn_devops_app",
+      "via": "sn_devops_m2m_app_plan.plan -> sn_devops_plan",
+      "why": "Apps, through the link table"
+    },
+    {
+      "table": "sys_user_group",
+      "via": "sn_devops_plan.team -> sys_user_group",
+      "why": "Team"
+    },
+    {
+      "table": "sn_devops_base_planning_item",
+      "via": "extends sn_devops_base_planning_item",
+      "why": "Name, dates, tool"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the plan is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "discovered",
+      "label": "Discovered",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the plan was first found in the tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "last_import",
+      "label": "Last import",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When data of the plan was last imported.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "record_type",
+      "label": "Record type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical type marker of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "team",
+      "label": "Team",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group responsible for the plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "track",
+      "label": "Track",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if work items of this plan are collected.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "plugin": "DevOps Data Model"
+}

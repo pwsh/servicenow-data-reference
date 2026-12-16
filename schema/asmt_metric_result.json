@@ -1,0 +1,389 @@
+{
+ "table": "asmt_metric_result",
+ "label": "Metric Result",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "metric",
+ "group": "survey",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "actual_value",
+   "label": "Actual value",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "The answer as a raw number. -1 means it does not count, for example not answered."
+  },
+  {
+   "name": "add_info",
+   "label": "Additional Information",
+   "type": "string",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Free text the respondent added to the answer."
+  },
+  {
+   "name": "ai_reasoning",
+   "label": "AI Reasoning",
+   "type": "string",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "AI-written reasoning for the answer."
+  },
+  {
+   "name": "assessment_group",
+   "label": "Assessment group",
+   "type": "reference",
+   "reference": "asmt_assessment",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Assessment group (batch) this answer belongs to."
+  },
+  {
+   "name": "assign_to_order",
+   "label": "Assign to - order",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Technical sort key from respondent and question order."
+  },
+  {
+   "name": "duration_value",
+   "label": "Duration value",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Answer of a duration question."
+  },
+  {
+   "name": "instance",
+   "label": "Instance",
+   "type": "reference",
+   "reference": "asmt_assessment_instance",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "The filled-in survey. Use it to count responses; one response has many rows."
+  },
+  {
+   "name": "instance_question",
+   "label": "Question",
+   "type": "reference",
+   "reference": "asmt_assessment_instance_question",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "The question row of the instance that this result came from."
+  },
+  {
+   "name": "is_default",
+   "label": "Question default",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Default flag copied from the question (inferred)."
+  },
+  {
+   "name": "metric",
+   "label": "Metric",
+   "type": "reference",
+   "reference": "asmt_metric",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "The question that was answered."
+  },
+  {
+   "name": "metric_definition",
+   "label": "Metric definition",
+   "type": "reference",
+   "reference": "asmt_metric_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Chosen answer option, when the question defines its own options."
+  },
+  {
+   "name": "normalized_value",
+   "label": "Normalized value",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Score after scaling and weighting. Summed for change risk. -1 means left out."
+  },
+  {
+   "name": "nps_value",
+   "label": "NPS value",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Value for a Net Promoter Score question."
+  },
+  {
+   "name": "passed",
+   "label": "Passed",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Whether the quiz answer was right, as text."
+  },
+  {
+   "name": "reference_table",
+   "label": "Reference table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table name for reference_value."
+  },
+  {
+   "name": "reference_value",
+   "label": "Reference value",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Sys_id of the record chosen in a reference question."
+  },
+  {
+   "name": "scaled_value",
+   "label": "Scaled value",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Answer converted to the common scale, before weighting. -1 means left out."
+  },
+  {
+   "name": "sn_ex_sp_pro_feedback_comment",
+   "label": "Feedback comment",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Employee Center Pro",
+   "description": "Comment given with portal feedback."
+  },
+  {
+   "name": "sn_ex_sp_pro_scaled_value",
+   "label": "Scaled value",
+   "type": "decimal",
+   "max_length": 6,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Employee Center Pro",
+   "description": "Scaled value for portal feedback only. Otherwise use scaled_value."
+  },
+  {
+   "name": "sn_ex_sp_pro_topic",
+   "label": "Topic",
+   "type": "reference",
+   "reference": "topic",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Employee Center Pro",
+   "description": "Topic the portal feedback is about."
+  },
+  {
+   "name": "source_id",
+   "label": "Source",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Sys_id of the record being rated; table in source_table."
+  },
+  {
+   "name": "source_table",
+   "label": "Source table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Table name for source_id."
+  },
+  {
+   "name": "string_value",
+   "label": "String value",
+   "type": "string",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "The answer as text. Also lists names of attached files."
+  },
+  {
+   "name": "template_definition",
+   "label": "Template definition",
+   "type": "reference",
+   "reference": "asmt_template_definition",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Chosen answer option, when the question uses a template."
+  },
+  {
+   "name": "user",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Person who answered. May be hidden if the survey is anonymous."
+  },
+  {
+   "name": "weighted_value",
+   "label": "Weighted value",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "asmt_metric_result",
+   "confidence": "instance",
+   "plugin": "Assessment",
+   "description": "Score with the weight applied."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/servicenow-platform/c_SurveyResults.html",
+  "https://www.servicenow.com/docs/r/servicenow-platform/r_AssessmentResults.html",
+  "https://www.servicenow.com/docs/r/it-service-management/change-management/t_DefineARiskAssessment.html"
+ ],
+ "plugin": "Assessment"
+}

@@ -203,7 +203,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "sc_req_item",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Technical link to the flow run that fulfills the item."
   },
   {
    "name": "recurring_frequency",
@@ -212,7 +213,8 @@
    "max_length": 40,
    "choice": true,
    "defined_on": "sc_req_item",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "How often the recurring price is charged, for example monthly."
   },
   {
    "name": "sc_catalog",
@@ -222,7 +224,41 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "sc_req_item",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Catalog from which the item was ordered."
+  },
+  {
+   "name": "quantity_sourced",
+   "label": "Quantity Sourced",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_req_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "How many units procurement has already provided for. Added by Procurement."
+  },
+  {
+   "name": "received",
+   "label": "Received",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_req_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Whether the ordered goods have arrived."
+  },
+  {
+   "name": "sourced",
+   "label": "Sourced",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sc_req_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Whether procurement has provided for the whole item."
   },
   {
    "name": "number",
@@ -1413,6 +1449,18 @@
    "confidence": "instance",
    "plugin": "Human Resources: Lifecycle Events",
    "description": "Lifecycle event activity that created the task."
+  },
+  {
+   "name": "cmdb_ci_business_app",
+   "label": "Business Application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Business application the task is about. Several per task are kept in task_cmdb_ci_business_app."
   },
   {
    "name": "sys_id",

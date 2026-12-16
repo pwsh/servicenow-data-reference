@@ -1141,7 +1141,7 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Technical text with collected roles. Use sys_user_has_role for role reports.",
       "confidence": "instance",
       "sources": [],
       "max_length": 4000
@@ -1152,7 +1152,7 @@
       "type": "user_image",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Profile picture. Computed, no report value.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1163,7 +1163,7 @@
       "type": "reference",
       "choice": false,
       "reference": "sys_perspective",
-      "description": "",
+      "description": "Technical start perspective of the old interface (inferred).",
       "confidence": "instance",
       "sources": [],
       "max_length": 32
@@ -1174,7 +1174,7 @@
       "type": "boolean",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Whether a second login factor is switched on for this account.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1185,7 +1185,7 @@
       "type": "phone_number_e164",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Fax number.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40
@@ -1196,7 +1196,7 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Account ID used by single sign-on (inferred).",
       "confidence": "instance",
       "sources": [],
       "max_length": 100
@@ -1207,7 +1207,7 @@
       "type": "string",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Technical hash of the user ID.",
       "confidence": "instance",
       "sources": [],
       "max_length": 200
@@ -1218,7 +1218,7 @@
       "type": "string",
       "choice": true,
       "reference": null,
-      "description": "",
+      "description": "Whether the account is a person, a machine or an AI agent. Unclassified shows a dash.",
       "confidence": "instance",
       "sources": [],
       "max_length": 40,
@@ -1247,7 +1247,7 @@
       "type": "record_hierarchy_path",
       "choice": false,
       "reference": null,
-      "description": "",
+      "description": "Technical path of the manager chain. Follow manager when in doubt.",
       "confidence": "instance",
       "sources": [],
       "max_length": 255

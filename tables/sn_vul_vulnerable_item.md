@@ -267,7 +267,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci` | `cmdb_ci` | `cmdb_ci.name` |
 | `effort` | `sn_vul_remediation_effort` | `effort.?` |
 | `ignored_by` | `sys_user` | `ignored_by.name` |
-| `installation` | `cmdb_sam_sw_install` | `installation.?` |
+| `installation` | `cmdb_sam_sw_install` | `installation.display_name` |
 | `integration` | `sn_sec_int_integration` | `integration.?` |
 | `integration_fw_run` | `sn_vul_int_fw_integration_run` | `integration_fw_run.?` |
 | `integration_instance` | `sn_sec_int_impl` | `integration_instance.?` |

@@ -1,0 +1,252 @@
+{
+ "table": "change_risk_details",
+ "label": "Change Risk Details",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "change_request",
+ "group": "task",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "asmt_assessment_instance",
+   "label": "Change Risk Assessment Instance",
+   "type": "reference",
+   "reference": "asmt_assessment_instance",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "plugin": "Change Management - Risk Assessment",
+   "description": "The questionnaire that was filled in for the change."
+  },
+  {
+   "name": "change_request",
+   "label": "Change request",
+   "type": "reference",
+   "reference": "change_request",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Change that the calculation is about."
+  },
+  {
+   "name": "change_risk_asmt",
+   "label": "Change Risk Assessment",
+   "type": "reference",
+   "reference": "change_risk_asmt",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "plugin": "Change Management - Risk Assessment",
+   "description": "Risk questionnaire definition that was used."
+  },
+  {
+   "name": "impact_changed",
+   "label": "Impact changed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Whether the calculation changed the impact."
+  },
+  {
+   "name": "risk_assessment",
+   "label": "Risk assessment",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "plugin": "Change Management - Risk Assessment",
+   "description": "Risk that came from the questionnaire."
+  },
+  {
+   "name": "risk_assessment_has_run",
+   "label": "Risk assessment has run",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "plugin": "Change Management - Risk Assessment",
+   "description": "Whether the questionnaire result was evaluated."
+  },
+  {
+   "name": "risk_assessment_prev",
+   "label": "Risk assessment prev",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "plugin": "Change Management - Risk Assessment",
+   "description": "Previous risk from the questionnaire."
+  },
+  {
+   "name": "risk_changed",
+   "label": "Risk changed",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Whether the calculation changed the risk."
+  },
+  {
+   "name": "risk_condition",
+   "label": "Risk condition",
+   "type": "reference",
+   "reference": "risk_conditions",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Risk condition that matched the change."
+  },
+  {
+   "name": "risk_condition_has_run",
+   "label": "Risk condition has run",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Whether the risk conditions were evaluated."
+  },
+  {
+   "name": "risk_condition_impact",
+   "label": "Risk condition impact",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Impact set by the matching condition."
+  },
+  {
+   "name": "risk_condition_impact_prev",
+   "label": "Risk condition impact prev",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Previous impact from the conditions."
+  },
+  {
+   "name": "risk_condition_match_all",
+   "label": "Match All Risk Conditions",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Whether the option to match every risk condition was on."
+  },
+  {
+   "name": "risk_condition_risk",
+   "label": "Risk condition risk",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Risk set by the matching condition."
+  },
+  {
+   "name": "risk_condition_risk_prev",
+   "label": "Risk condition risk prev",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "change_risk_details",
+   "confidence": "instance",
+   "description": "Previous risk from the conditions."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/change-management/change-risk-conflict-analysis.html",
+  "https://www.servicenow.com/docs/r/it-service-management/change-management/t_DefineARiskAssessment.html"
+ ]
+}

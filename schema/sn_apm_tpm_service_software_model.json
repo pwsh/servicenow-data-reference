@@ -1,0 +1,162 @@
+{
+ "table": "sn_apm_tpm_service_software_model",
+ "label": "Application Service Software Model",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "business_service",
+   "label": "Application Service",
+   "type": "reference",
+   "reference": "cmdb_ci_service",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_service_software_model",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Application service that runs the software, not the business application itself."
+  },
+  {
+   "name": "full_version",
+   "label": "Lifecycle Full Version",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_service_software_model",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Full version of the software, used to find its lifecycle dates."
+  },
+  {
+   "name": "ignore_risk",
+   "label": "Ignore Technical Risk",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_service_software_model",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "True if this software is left out of the risk calculation. Exclude or flag these rows in risk reports."
+  },
+  {
+   "name": "primary_model",
+   "label": "Primary Software Model",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_service_software_model",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "True for the main software model of the application service."
+  },
+  {
+   "name": "software_model",
+   "label": "Software Model",
+   "type": "reference",
+   "reference": "cmdb_software_product_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_service_software_model",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Software model the application service uses."
+  },
+  {
+   "name": "system_suggested",
+   "label": "System Suggested",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_service_software_model",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "True if the system proposed the link, false if a person added it (inferred)."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-technology-risk-calc.html",
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-tpm.html"
+ ],
+ "plugin": "Enterprise Architecture"
+}

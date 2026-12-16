@@ -1,0 +1,175 @@
+{
+ "table": "sn_devops_change_reference",
+ "label": "Change Reference",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "app",
+   "label": "App",
+   "type": "reference",
+   "reference": "sn_devops_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_change_reference",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "DevOps app that the change request concerns."
+  },
+  {
+   "name": "change_request",
+   "label": "Change request",
+   "type": "reference",
+   "reference": "change_request",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_change_reference",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Change request that the DevOps data is attached to."
+  },
+  {
+   "name": "data_type",
+   "label": "Data Type",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_devops_change_reference",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Kind of data attached, for example a plan or a pipeline execution."
+  },
+  {
+   "name": "data_value",
+   "label": "Data Value",
+   "type": "string",
+   "max_length": 2000,
+   "choice": false,
+   "defined_on": "sn_devops_change_reference",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Identifier of the attached data. Read it together with data_type."
+  },
+  {
+   "name": "initiated_by",
+   "label": "Initiated by",
+   "type": "string",
+   "max_length": 30,
+   "choice": false,
+   "defined_on": "sn_devops_change_reference",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Who or what started the link. Stored as text."
+  },
+  {
+   "name": "package_ref",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sn_devops_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_change_reference",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Package that the change releases."
+  },
+  {
+   "name": "pipeline_executions",
+   "label": "Pipeline executions",
+   "type": "glide_list",
+   "reference": "sn_devops_pipeline_execution",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_change_reference",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Pipeline runs covered by the change. A list of references."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/retrieve-change-request-data-using-devopschangerelationshiphelper-script.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

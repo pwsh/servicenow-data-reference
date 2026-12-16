@@ -1,0 +1,188 @@
+{
+ "table": "proc_rec_slip_item",
+ "label": "Receiving Slip Line",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "asset",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "cost",
+   "label": "Unit cost",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "proc_rec_slip_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Cost of one unit as recorded at receipt. It can be edited and differ from the order line."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "proc_rec_slip_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Number of the receiving slip line."
+  },
+  {
+   "name": "purchase_line",
+   "label": "Purchase Order Line",
+   "type": "reference",
+   "reference": "proc_po_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "proc_rec_slip_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Order line that was delivered. The join back to the model, price and request."
+  },
+  {
+   "name": "quantity",
+   "label": "Quantity",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "proc_rec_slip_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Units taken in with this delivery, not the total ordered."
+  },
+  {
+   "name": "received",
+   "label": "Received",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "proc_rec_slip_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "When these units were booked in."
+  },
+  {
+   "name": "received_by",
+   "label": "Received by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "proc_rec_slip_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Person who booked the goods in, not the final user."
+  },
+  {
+   "name": "receiving_slip",
+   "label": "Receiving Slip",
+   "type": "reference",
+   "reference": "proc_rec_slip",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "proc_rec_slip_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "The slip this line belongs to. Join here for the stockroom."
+  },
+  {
+   "name": "requested_for",
+   "label": "Requested for",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "proc_rec_slip_item",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Person who should get the goods."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAReceivingSlipLine.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/procurement/c_ReceiveAssets.html",
+  "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_TablesProcurement.html",
+  "https://www.servicenow.com/docs/r/platform-administration/currency-administration/configure-and-use-default-currency-fields.html"
+ ],
+ "plugin": "Procurement"
+}

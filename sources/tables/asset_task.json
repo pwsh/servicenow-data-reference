@@ -1,0 +1,111 @@
+{
+  "table": "asset_task",
+  "label": "Asset Task",
+  "extends": "task",
+  "group": "asset",
+  "source": "instance",
+  "description": "A work step on an asset or on a number of units of a model. It is a child of task, so number, state, assignment and dates come from there.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "No docs page about this table was used. The text is based on column names and types.",
+    "Other plugins add child tables, such as consume_asset_task from Procurement. Use sys_class_name to tell them apart.",
+    "The checked instance has no rows."
+  ],
+  "related_tables": [
+    {
+      "table": "task",
+      "via": "asset_task.sys_id -> task",
+      "why": "Parent table with state and assignment"
+    },
+    {
+      "table": "alm_asset",
+      "via": "asset_task.asset -> alm_asset",
+      "why": "Asset being worked on"
+    },
+    {
+      "table": "cmdb_model",
+      "via": "asset_task.model -> cmdb_model",
+      "why": "Model being worked on"
+    },
+    {
+      "table": "alm_stockroom",
+      "via": "asset_task.stockroom -> alm_stockroom",
+      "why": "Stockroom involved"
+    },
+    {
+      "table": "proc_po_item",
+      "via": "proc_po_item.asset_task -> asset_task",
+      "why": "Order line connected with the work"
+    }
+  ],
+  "columns": [
+    {
+      "name": "asset",
+      "label": "Asset",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_asset",
+      "description": "Asset the work is about. Can be empty for work on a model and quantity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "model",
+      "label": "Model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "Product model the work is about.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of units the task covers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "requested_for",
+      "label": "Requested for",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person the asset work is done for, unlike assigned_to, who does the work.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "stockroom",
+      "label": "Stockroom",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_stockroom",
+      "description": "Stockroom connected with the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "task_name",
+      "label": "Task name",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Name of the work step.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ]
+}

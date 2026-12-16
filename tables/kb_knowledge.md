@@ -149,7 +149,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | Column | → Table | Display with |
 |---|---|---|
-| `kb_knowledge_base` | `kb_knowledge_base` | `kb_knowledge_base.?` |
+| `kb_knowledge_base` | `kb_knowledge_base` | `kb_knowledge_base.title` |
 | `kb_category` | `kb_category` | `kb_category.?` |
 | `source` | `task` | `source.number` |
 | `version` | `kb_version` | `version.?` |

@@ -83,7 +83,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | Column | → Table | Display with |
 |---|---|---|
-| `attestation` | `asmt_metric_type` | `attestation.?` |
+| `attestation` | `asmt_metric_type` | `attestation.name` |
 | `category` | `sn_grc_choice` | `category.?` |
 | `classification` | `sn_grc_choice` | `classification.?` |
 | `content_provider` | `sn_grc_provider` | `content_provider.?` |

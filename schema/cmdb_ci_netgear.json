@@ -9,10 +9,13 @@
   "cmdb"
  ],
  "children": [
+  "cmdb_ci_ip_firewall",
   "cmdb_ci_ip_router",
   "cmdb_ci_ip_switch"
  ],
  "descendants": [
+  "cmdb_ci_ip_firewall",
+  "cmdb_ci_firewall_device",
   "cmdb_ci_ip_router",
   "cmdb_ci_ip_switch"
  ],

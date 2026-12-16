@@ -130,6 +130,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sn_esign_document` | reference | `sys_attachment` | `task` |
 | `sn_esign_esignature_configuration` | reference | `sn_esign_configuration` | `task` |
 | `sn_hr_le_activity` | reference | `sn_hr_le_activity_base` | `task` |
+| `cmdb_ci_business_app` | reference | `cmdb_ci_business_app` | `task` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -188,20 +189,29 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `delivery_task` | `sc_cat_item_delivery_task` | `delivery_task.?` |
 | `wf_activity` | `wf_activity` | `wf_activity.?` |
 | `rejection_goto` | `task` | `rejection_goto.number` |
-| `contract` | `ast_contract` | `contract.?` |
+| `contract` | `ast_contract` | `contract.vendor_contract` |
 | `universal_request` | `task` | `universal_request.number` |
 | `skills` | `cmn_skill` | comma-separated sys_ids; split then join |
 | `sn_esign_document` | `sys_attachment` | `sn_esign_document.file_name` |
 | `sn_esign_esignature_configuration` | `sn_esign_configuration` | `sn_esign_esignature_configuration.?` |
 | `sn_hr_le_activity` | `sn_hr_le_activity_base` | `sn_hr_le_activity.?` |
+| `cmdb_ci_business_app` | `cmdb_ci_business_app` | `cmdb_ci_business_app.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sm_order` or its parents)
 
 | From table | Column | Points at |
 |---|---|---|
+| `asmt_assessment_instance` | `task_id` | `task` |
+| `cmdb_ci_outage` | `task_number` | `task` |
+| `cmdb_health_result` | `additional_tasks` | `task` |
+| `cmdb_health_result` | `task` | `task` |
+| `comm_plan` | `source` | `task` |
+| `dmn_demand` | `related_records` | `task` |
+| `fm_expense_line` | `task` | `task` |
 | `kb_knowledge` | `source` | `task` |
 | `problem` | `first_reported_by_task` | `task` |
+| `resource_plan` | `task` | `task` |
 | `sm_order` | `initiated_from` | `task` |
 | `sm_task` | `initiated_from` | `task` |
 | `sn_grc_profile` | `task` | `task` |
@@ -217,8 +227,10 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `task_ci` | `task` | `task` |
 | `task_cmdb_ci_business_app` | `task` | `task` |
 | `task_cmdb_ci_service` | `task` | `task` |
+| `task_outage` | `task` | `task` |
 | `task_service_offering` | `task` | `task` |
 | `task_sla` | `task` | `task` |
+| `time_card` | `task` | `task` |
 
 ## Notes for models
 

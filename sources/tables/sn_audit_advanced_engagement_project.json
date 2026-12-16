@@ -1,0 +1,57 @@
+{
+  "table": "sn_audit_advanced_engagement_project",
+  "label": "Engagement Project",
+  "extends": "pm_project",
+  "group": "portfolio",
+  "source": "instance",
+  "description": "An audit engagement kept as a project. It adds the audit plan and the objectives to the project columns.",
+  "display_field": null,
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [
+    "Its parent is pm_project, which is incomplete on the checked instance: number, short_description and state are missing there, so they are missing here too. Check both tables in sys_db_object and sys_dictionary on your own instance.",
+    "The rows also appear in pm_project. Filter sys_class_name there if audits must not count as projects.",
+    "The audit docs page read describes engagements in general and does not name this table.",
+    "The checked instance has no rows.",
+    "Instance check: plugin: Not on a base instance; created by the GRC: Advanced Audit plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "pm_project",
+      "via": "sn_audit_advanced_engagement_project.sys_id -> pm_project",
+      "why": "Parent table"
+    },
+    {
+      "table": "sn_audit_advanced_plan",
+      "via": "sn_audit_advanced_engagement_project.plan -> sn_audit_advanced_plan",
+      "why": "Audit plan"
+    }
+  ],
+  "columns": [
+    {
+      "name": "objectives",
+      "label": "Objectives",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the audit engagement should find out.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "plan",
+      "label": "Plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_audit_advanced_plan",
+      "description": "Audit plan the engagement belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Advanced Audit"
+    }
+  ],
+  "plugin": "GRC: Advanced Audit"
+}

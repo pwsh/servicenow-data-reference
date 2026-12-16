@@ -1,0 +1,176 @@
+{
+  "table": "apm_app_indicator_score",
+  "label": "Indicator Score",
+  "extends": null,
+  "group": "portfolio",
+  "description": "One score of one item on one indicator in one fiscal period. Use it to explain why a total application score is high or low.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-attach-profile-indicators-with-application-scoring-profiles.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-with-eaw.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-schedule-job-generate-tpm-risk.html"
+  ],
+  "notes": [
+    "To get the indicator name, go through apm_application_profile_indicator (not curated): its apm_metric column points to the indicator, its apm_application_profile column to the profile, and weightage holds the weight.",
+    "The same indicator can be in several profiles with different weights, so group by profile before you compare.",
+    "use_in_app_score_calc on the profile indicator tells whether it counts toward the total in apm_app_score (inferred from the name).",
+    "Many rows per application: one per indicator and period. Always filter on fiscal_period.",
+    "Look at direction on the indicator (inherited from treemap_metric) to know whether a low raw value is good.",
+    "For the technology lifecycle risk indicator, application_weight takes the risk score of the application, the same number as in sn_apm_tpm_technology_risk.",
+    "The checked instance has 6440 rows, installed with demo data.",
+    "Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "apm_application_profile_indicator",
+      "via": "apm_app_indicator_score.apm_application_profile_indicator -> apm_application_profile_indicator",
+      "why": "Bridge to the indicator and the profile"
+    },
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "apm_app_indicator_score.cmdb_ci_business_app -> cmdb_ci_business_app",
+      "why": "Application that was scored (the column is typed as cmdb_ci)"
+    },
+    {
+      "table": "fiscal_period",
+      "via": "apm_app_indicator_score.fiscal_period -> fiscal_period",
+      "why": "Period of the score"
+    }
+  ],
+  "columns": [
+    {
+      "name": "apm_application_profile_indicator",
+      "label": "Indicator",
+      "type": "reference",
+      "choice": false,
+      "reference": "apm_application_profile_indicator",
+      "description": "Profile indicator that was scored. Leads to both the indicator and the scoring profile.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "application_weight",
+      "label": "Application weight",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Raw measured value of the item for this indicator, before normalizing (inferred from the docs on technology risk).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "cmdb_ci_business_app",
+      "label": "Configuration Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "Item that was scored. Points to cmdb_ci, so it may also be a business capability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "fiscal_period",
+      "label": "Fiscal period",
+      "type": "reference",
+      "choice": false,
+      "reference": "fiscal_period",
+      "description": "Period the indicator score belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "indicator_score",
+      "label": "Indicator score",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Score of the item on this indicator in the period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "max_weight",
+      "label": "Target maximum",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Upper target value used for the scale when the score was made.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "min_weight",
+      "label": "Target minimum",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Lower target value used for the scale when the score was made.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "normalized_value",
+      "label": "Normalized value",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Raw value converted to a common scale, so that different indicators can be compared.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "total_weight",
+      "label": "Total weight",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Total weight used in the calculation. How it is formed is not documented in the pages read.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "valid_from",
+      "label": "Valid from",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "First day the score is valid.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "valid_to",
+      "label": "Valid to",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last day the score is valid.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Enterprise Architecture"
+}

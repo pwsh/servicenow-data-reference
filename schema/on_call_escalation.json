@@ -1,0 +1,411 @@
+{
+ "table": "on_call_escalation",
+ "label": "On-Call Escalation",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "source",
+ "group": "oncall",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "acknowledged",
+   "label": "Acknowledged",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Whether someone confirmed the call for help."
+  },
+  {
+   "name": "acknowledged_at",
+   "label": "Acknowledged at",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "When it was confirmed. Empty if nobody did."
+  },
+  {
+   "name": "acknowledged_comm",
+   "label": "Acknowledged notification",
+   "type": "reference",
+   "reference": "on_call_escalation_comm",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "The notification that was confirmed; leads to the person who responded."
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Whether the escalation is still running."
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "assign_by_acknowledgement",
+     "label": "Assign By Acknowledgement"
+    },
+    {
+     "value": "auto_assignment",
+     "label": "Auto Assignment"
+    },
+    {
+     "value": "notify_manual_assignment",
+     "label": "Notify And Manual Assignment"
+    },
+    {
+     "value": "conferencing",
+     "label": "Conferencing Hunt"
+    }
+   ],
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Style of escalation: assign on confirmation, assign automatically, only notify, or conference call."
+  },
+  {
+   "name": "channels",
+   "label": "Channels",
+   "type": "glide_list",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Communication channels used, as a list."
+  },
+  {
+   "name": "end_time",
+   "label": "End time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "When the escalation ended."
+  },
+  {
+   "name": "group",
+   "label": "Group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Support group that was called."
+  },
+  {
+   "name": "ignore_def_reminders",
+   "label": "Ignore Definition Reminders",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "True when reminder settings of the step definitions are skipped."
+  },
+  {
+   "name": "pa_number_list",
+   "label": "Number List",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1"
+    },
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    },
+    {
+     "value": "4",
+     "label": "4"
+    },
+    {
+     "value": "5",
+     "label": "5"
+    },
+    {
+     "value": "6",
+     "label": "6"
+    },
+    {
+     "value": "7",
+     "label": "7"
+    },
+    {
+     "value": "8",
+     "label": "8"
+    },
+    {
+     "value": "9",
+     "label": "9"
+    },
+    {
+     "value": "10",
+     "label": "10"
+    },
+    {
+     "value": "11",
+     "label": "11"
+    },
+    {
+     "value": "12",
+     "label": "12"
+    },
+    {
+     "value": "13",
+     "label": "13"
+    },
+    {
+     "value": "14",
+     "label": "14"
+    },
+    {
+     "value": "15",
+     "label": "15"
+    },
+    {
+     "value": "16",
+     "label": "16"
+    },
+    {
+     "value": "17",
+     "label": "17"
+    },
+    {
+     "value": "18",
+     "label": "18"
+    },
+    {
+     "value": "19",
+     "label": "19"
+    },
+    {
+     "value": "20",
+     "label": "20"
+    }
+   ],
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Technical helper for Performance Analytics breakdowns. Not a measurement."
+  },
+  {
+   "name": "parent_escalation_level",
+   "label": "Parent escalation level",
+   "type": "reference",
+   "reference": "on_call_escalation_level",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Level of another escalation that started this one."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Sys_id of the record being escalated, often an incident. Its table is in the table column."
+  },
+  {
+   "name": "start_time",
+   "label": "Start time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "When the escalation began."
+  },
+  {
+   "name": "status",
+   "label": "Status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "live",
+     "label": "Live"
+    },
+    {
+     "value": "completed",
+     "label": "Completed"
+    },
+    {
+     "value": "cancelled",
+     "label": "Cancelled"
+    }
+   ],
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Live, completed or cancelled."
+  },
+  {
+   "name": "subflow_context",
+   "label": "Subflow context",
+   "type": "reference",
+   "reference": "sys_flow_context",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Technical link to the flow run behind the escalation."
+  },
+  {
+   "name": "table",
+   "label": "Table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Table name of the record in source."
+  },
+  {
+   "name": "time_to_acknowledge",
+   "label": "Time to acknowledge",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Time from start to confirmation. Use it for response time averages."
+  },
+  {
+   "name": "workflow_context",
+   "label": "Workflow context",
+   "type": "reference",
+   "reference": "wf_context",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "on_call_escalation",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Technical link to the older workflow run, if one was used."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/tables-oob-oncall.html",
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/subflows-installed-on-call-scheduling.html"
+ ],
+ "plugin": "On-Call Scheduling"
+}

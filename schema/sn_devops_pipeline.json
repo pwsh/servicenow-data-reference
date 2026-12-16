@@ -1,0 +1,227 @@
+{
+ "table": "sn_devops_pipeline",
+ "label": "Pipeline",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "app",
+   "label": "App",
+   "type": "reference",
+   "reference": "sn_devops_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "DevOps app the pipeline belongs to. Use it to group pipelines by application."
+  },
+  {
+   "name": "auto_close_change",
+   "label": "Auto close change",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "update_only",
+     "label": "Update Change Only"
+    },
+    {
+     "value": "update_close",
+     "label": "Update and Close Change"
+    }
+   ],
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Whether a finished run only updates its change request or also closes it."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Free text about the pipeline."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 400,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Name of the pipeline."
+  },
+  {
+   "name": "native_id",
+   "label": "Native ID",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Identifier of the pipeline in the outside tool."
+  },
+  {
+   "name": "orch_pipeline",
+   "label": "Orchestration pipeline",
+   "type": "string",
+   "max_length": 400,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Name of the pipeline in the outside tool, used to match incoming runs."
+  },
+  {
+   "name": "pipeline_url",
+   "label": "Pipeline URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Link to the pipeline in the outside tool."
+  },
+  {
+   "name": "project",
+   "label": "Project",
+   "type": "reference",
+   "reference": "sn_devops_project",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Project in the tool that holds the pipeline."
+  },
+  {
+   "name": "record_type",
+   "label": "Record type",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Technical type marker of the record."
+  },
+  {
+   "name": "tool",
+   "label": "Tool",
+   "type": "reference",
+   "reference": "sn_devops_tool",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Tool that runs the pipeline."
+  },
+  {
+   "name": "track",
+   "label": "Track",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_pipeline",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if data of this pipeline is collected. False is the starting value."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

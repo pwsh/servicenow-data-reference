@@ -1,0 +1,310 @@
+{
+ "table": "sn_devops_commit",
+ "label": "Commit",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "additions",
+   "label": "Additions",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of lines added."
+  },
+  {
+   "name": "commit_api_url",
+   "label": "Commit API URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Address of the commit in the tool's API. Technical."
+  },
+  {
+   "name": "commit_id",
+   "label": "Commit ID",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Hash of the commit in the source code tool. Match outside data on this."
+  },
+  {
+   "name": "commit_reverted",
+   "label": "Commit reverted",
+   "type": "reference",
+   "reference": "sn_devops_commit",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Earlier commit that this one undoes."
+  },
+  {
+   "name": "commit_url",
+   "label": "Commit URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Link to the commit in the outside tool."
+  },
+  {
+   "name": "committed_at",
+   "label": "Committed at",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the code was committed. Use this date, not the date the record was created."
+  },
+  {
+   "name": "committer_email",
+   "label": "Committer email",
+   "type": "email",
+   "max_length": 256,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Email address of the author. Personal data."
+  },
+  {
+   "name": "deletions",
+   "label": "Deletions",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of lines removed."
+  },
+  {
+   "name": "invalid_app",
+   "label": "Invalid app",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if the app could not be matched correctly (inferred from the label)."
+  },
+  {
+   "name": "merge",
+   "label": "Merge",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True for a merge commit. Consider leaving these out when you measure individual work."
+  },
+  {
+   "name": "message",
+   "label": "Message",
+   "type": "string",
+   "max_length": 2000,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Commit message. Work item keys in it create the link to the work item."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of the commit record here. The hash is in commit_id."
+  },
+  {
+   "name": "record_type",
+   "label": "Record type",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Technical type marker of the record."
+  },
+  {
+   "name": "repository",
+   "label": "Repository",
+   "type": "reference",
+   "reference": "sn_devops_repository",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Repository the commit was made in. Leads to the app and the tool."
+  },
+  {
+   "name": "revert",
+   "label": "Revert",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "True if this commit undoes an earlier one. Such commits are left out of change requests."
+  },
+  {
+   "name": "total_changes",
+   "label": "Total changes",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of lines changed, added and removed together."
+  },
+  {
+   "name": "total_files",
+   "label": "Total files",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Number of files touched."
+  },
+  {
+   "name": "user",
+   "label": "Committer",
+   "type": "reference",
+   "reference": "sn_devops_committer",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Author as a committer record, not a sys_user. Reach the person through the participant."
+  },
+  {
+   "name": "work_item",
+   "label": "Work item",
+   "type": "reference",
+   "reference": "sn_devops_work_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_commit",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "A single work item of the commit. Several are linked through sn_devops_m2m_commit_work_item."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-commits-release.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/associating-multiple-work-items-to-a-commit-in-devops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/commits-and-task-executions-in-devops.html",
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/archive-devops-tables-data.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

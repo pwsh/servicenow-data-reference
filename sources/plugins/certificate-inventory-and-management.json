@@ -1,0 +1,84 @@
+{
+  "slug": "certificate-inventory-and-management",
+  "title": "Certificate Inventory and Management",
+  "install": {
+    "name": "Certificate Inventory and Management",
+    "id": "sn_disco_certmgmt",
+    "kind": "store_app",
+    "version": "4.5.0",
+    "export": "instance-planning",
+    "installed_with": []
+  },
+  "labels": [
+    "Certificate Inventory and Management"
+  ],
+  "summary": "Finds TLS certificates, records where they are installed, and handles requests, renewals and revocations. Security and infrastructure teams use it to avoid outages from expired certificates.",
+  "what_it_adds": [
+    "A record for each place where a certificate is installed.",
+    "Two task tables: one for manual requests and one, with three child tables, for requests the platform sends to the certificate authority.",
+    "Routing policies that choose the authority and the groups.",
+    "Notification policies for expiring and expired certificates."
+  ],
+  "data": [
+    {
+      "table": "cmdb_ci_certificate",
+      "holds": "One certificate. The class belongs to the CMDB CI Class Models app.",
+      "written_by": "Discovery, certificate import or a certificate authority scan."
+    },
+    {
+      "table": "sn_disco_certmgmt_cmdb_installed_certificate",
+      "holds": "One place where a certificate was found.",
+      "written_by": "Certificate discovery."
+    },
+    {
+      "table": "sn_disco_certmgmt_certificate_task",
+      "holds": "One manual request or renewal.",
+      "written_by": "A daily job before expiry, or users in the service catalog."
+    },
+    {
+      "table": "sn_disco_certmgmt_task",
+      "holds": "One automated request, renewal or revocation.",
+      "written_by": "Users in the service catalog, a scheduled job or an AI agent."
+    }
+  ],
+  "dependencies": [
+    "CMDB CI Class Models, which owns the certificate class",
+    "Discovery, to find certificates"
+  ],
+  "license": "A store app. A paid subscription is normally needed in production (inferred, not checked in the docs). It installed on the developer instance.",
+  "pdi_notes": [
+    "Installed with the demo data option on 2026-12-16, but the certificate, installation and task tables are empty. Only setup rows exist: 12 certificate authorities, 7 API addresses and 6 notification policies."
+  ],
+  "table_notes": {
+    "sn_disco_certmgmt_new_task": "Automated request for a new certificate.",
+    "sn_disco_certmgmt_renew_task": "Automated renewal. renewed_certificate points to the new certificate.",
+    "sn_disco_certmgmt_revoke_task": "Automated revocation, with the reason.",
+    "sn_disco_certmgmt_certificate_history": "Each discovery result, with the CI, host name and port. Labelled Discovered Certificate.",
+    "sn_disco_certmgmt_certificate_extension": "Order number, serial number and status from the certificate authority.",
+    "sn_disco_certmgmt_certificate_metadata": "Automatic renewal settings and planned renewal date of a certificate.",
+    "sn_disco_certmgmt_routing_policy": "Rules that choose the authority, approval group and assignment group.",
+    "sn_disco_certmgmt_notification_policy": "Who is told about expiring certificates, and how.",
+    "sn_disco_certmgmt_ca": "Supported certificate authorities.",
+    "sn_disco_certmgmt_cert_url": "Web addresses to scan, each with the certificate it uses.",
+    "sn_disco_certmgmt_dns_task": "Task to prove control of a domain. State 1 in progress, 2 completed, 3 failed."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/cert-inventory-mgmt.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/cert-inventory-mgmt-workflow.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/run-cert-discovery.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/manual-cert-requests.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/automated-cert-requests.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/create-renew-cert-requests.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/maintain-cert-chain-relationships.html",
+    "https://www.servicenow.com/docs/r/it-operations-management/discovery/archive-cert-task.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-tls.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Expiry reports start from cmdb_ci_certificate.valid_to. Add sn_disco_certmgmt_cmdb_installed_certificate to see the servers and load balancers.",
+    "Responsibility: assigned_to and assignment_group on the certificate first, then the support group of the server.",
+    "Both task tables are labelled Certificate task. State 3 means Failed on sn_disco_certmgmt_task.",
+    "An expired certificate without a replacement leads to one incident."
+  ]
+}

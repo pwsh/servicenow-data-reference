@@ -570,6 +570,137 @@
    ]
   },
   {
+   "name": "actions_taken",
+   "label": "Actions taken",
+   "type": "journal_input",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "Log of updates on the major incident. Journal text is kept in sys_journal_field."
+  },
+  {
+   "name": "lessons_learned",
+   "label": "Findings",
+   "type": "html",
+   "max_length": 65000,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "Findings for the review after a major incident, as HTML."
+  },
+  {
+   "name": "major_incident_state",
+   "label": "Major incident state",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "proposed",
+     "label": "Proposed"
+    },
+    {
+     "value": "accepted",
+     "label": "Accepted"
+    },
+    {
+     "value": "rejected",
+     "label": "Rejected"
+    },
+    {
+     "value": "canceled",
+     "label": "Canceled"
+    }
+   ],
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "Step in the major incident process. Use accepted to list real major incidents; empty means ordinary."
+  },
+  {
+   "name": "overview",
+   "label": "Overview",
+   "type": "html",
+   "max_length": 65000,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "Overview text for the major incident, as HTML."
+  },
+  {
+   "name": "promoted_by",
+   "label": "Promoted by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "Person who turned it into a major incident."
+  },
+  {
+   "name": "promoted_on",
+   "label": "Promoted",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "When it became a major incident."
+  },
+  {
+   "name": "proposed_by",
+   "label": "Proposed by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "Person who suggested it as a candidate."
+  },
+  {
+   "name": "proposed_on",
+   "label": "Proposed",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "When it was suggested as a candidate."
+  },
+  {
+   "name": "timeline",
+   "label": "Timeline",
+   "type": "html",
+   "max_length": 1024000,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "Major Incident Management",
+   "description": "Course of events of the major incident, as HTML."
+  },
+  {
+   "name": "trigger_rule",
+   "label": "Trigger Rule",
+   "type": "reference",
+   "reference": "major_incident_trigger_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "incident",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Major incident rule that matched this incident. Empty if none did."
+  },
+  {
    "name": "number",
    "label": "Number",
    "type": "string",
@@ -1758,6 +1889,18 @@
    "confidence": "instance",
    "plugin": "Human Resources: Lifecycle Events",
    "description": "Lifecycle event activity that created the task."
+  },
+  {
+   "name": "cmdb_ci_business_app",
+   "label": "Business Application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Business application the task is about. Several per task are kept in task_cmdb_ci_business_app."
   },
   {
    "name": "sys_id",

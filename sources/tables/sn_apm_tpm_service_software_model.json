@@ -1,0 +1,113 @@
+{
+  "table": "sn_apm_tpm_service_software_model",
+  "label": "Application Service Software Model",
+  "extends": null,
+  "group": "portfolio",
+  "description": "Links an application service to a software model and version it runs on. Use it to find which services and applications depend on a software product.",
+  "display_field": null,
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-technology-risk-calc.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-tpm.html"
+  ],
+  "notes": [
+    "One service can have many rows, one per software model and version. Count distinct services.",
+    "The row points to the application service. Reach the business application through cmdb_rel_ci.",
+    "Leave out rows with ignore_risk = true when you rebuild the risk level.",
+    "Hardware is in a separate table, sn_apm_tpm_app_service_hardware_model (not curated).",
+    "The checked instance has 35 rows.",
+    "Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_service",
+      "via": "sn_apm_tpm_service_software_model.business_service -> cmdb_ci_service",
+      "why": "Application service"
+    },
+    {
+      "table": "cmdb_software_product_model",
+      "via": "sn_apm_tpm_service_software_model.software_model -> cmdb_software_product_model",
+      "why": "Software model"
+    },
+    {
+      "table": "sn_apm_tpm_software_model_risk",
+      "via": "sn_apm_tpm_software_model_risk.software_model -> cmdb_software_product_model",
+      "why": "Risk of the same model. Match full_version too"
+    }
+  ],
+  "columns": [
+    {
+      "name": "business_service",
+      "label": "Application Service",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "Application service that runs the software, not the business application itself.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "full_version",
+      "label": "Lifecycle Full Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Full version of the software, used to find its lifecycle dates.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "ignore_risk",
+      "label": "Ignore Technical Risk",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if this software is left out of the risk calculation. Exclude or flag these rows in risk reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "primary_model",
+      "label": "Primary Software Model",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for the main software model of the application service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "software_model",
+      "label": "Software Model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_software_product_model",
+      "description": "Software model the application service uses.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "system_suggested",
+      "label": "System Suggested",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the system proposed the link, false if a person added it (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Enterprise Architecture"
+}

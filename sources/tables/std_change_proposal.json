@@ -1,0 +1,156 @@
+{
+  "table": "std_change_proposal",
+  "label": "Standard Change Proposal",
+  "extends": "task",
+  "group": "task",
+  "description": "A request to add, change or retire a standard change template. It is a task that Change Management approves.",
+  "display_field": "number",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/service-operations-workspace/propose-standard-change-sow.html"
+  ],
+  "notes": [
+    "state values: 1 New, 2 In Progress, 3 Closed, 4 Canceled.",
+    "proposal_type values: 1 new, 2 modify, 3 retire.",
+    "Not a change request. Changes made from the approved template are change_request rows."
+  ],
+  "related_tables": [
+    {
+      "table": "std_change_record_producer",
+      "via": "std_change_proposal.std_change_producer -> std_change_record_producer",
+      "why": "Template to change or retire."
+    },
+    {
+      "table": "change_request",
+      "via": "std_change_proposal.created_from_change -> change_request",
+      "why": "Change that gave the idea."
+    }
+  ],
+  "columns": [
+    {
+      "name": "business_justification",
+      "label": "Business justification",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why the standard change is wanted.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "catalog",
+      "label": "Catalog",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_catalog",
+      "description": "Catalog in which the approved template will appear.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "reference",
+      "choice": false,
+      "reference": "sc_category",
+      "description": "Catalog category for the approved template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "change_requests",
+      "label": "Sample Change Requests",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Earlier changes given as examples, as a list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "created_from_change",
+      "label": "Created from change",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change request from which the proposal was started. Empty if made from scratch.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "proposal_type",
+      "label": "Proposal type",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a template is added, changed or retired.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "1",
+          "label": "New Template"
+        },
+        {
+          "value": "2",
+          "label": "Modify an Existing Template"
+        },
+        {
+          "value": "3",
+          "label": "Retire an Existing Template"
+        }
+      ]
+    },
+    {
+      "name": "std_change_producer",
+      "label": "Template to modify/retire",
+      "type": "reference",
+      "choice": false,
+      "reference": "std_change_record_producer",
+      "description": "Existing template that should be changed or retired. Empty for a new one.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "std_change_producer_version",
+      "label": "Template version",
+      "type": "reference",
+      "choice": false,
+      "reference": "std_change_producer_version",
+      "description": "Template version that came out of the proposal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "template_name",
+      "label": "Template name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name for the template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "template_value",
+      "label": "Change Request values",
+      "type": "template_value",
+      "choice": false,
+      "reference": null,
+      "description": "Preset field values for changes made from the template, as an encoded string.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65000
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "instance"
+}

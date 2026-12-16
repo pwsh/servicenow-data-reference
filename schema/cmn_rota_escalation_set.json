@@ -1,0 +1,217 @@
+{
+ "table": "cmn_rota_escalation_set",
+ "label": "Shift Escalation Set",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "oncall",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Whether the set is in use."
+  },
+  {
+   "name": "cmn_rota",
+   "label": "Shift",
+   "type": "reference",
+   "reference": "cmn_rota",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Shift that owns this set."
+  },
+  {
+   "name": "condition",
+   "label": "Condition",
+   "type": "conditions",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Filter on the record that decides whether the set applies."
+  },
+  {
+   "name": "default",
+   "label": "Default",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "True for the set the shift uses when no other matches."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Free text about the set."
+  },
+  {
+   "name": "group",
+   "label": "Group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Support group of the set."
+  },
+  {
+   "name": "group_escalation",
+   "label": "Group escalation",
+   "type": "reference",
+   "reference": "on_call_group_escalation",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Group-level escalation that this set belongs to, if any."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Name of the set."
+  },
+  {
+   "name": "order",
+   "label": "Order",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Sequence in which sets are tested; lower first."
+  },
+  {
+   "name": "override_user_contact_preference",
+   "label": "Override user preference",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "True when the set's contact settings win over personal ones."
+  },
+  {
+   "name": "table",
+   "label": "Table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "cmn_rota_escalation_set",
+   "confidence": "instance",
+   "plugin": "On-Call Scheduling",
+   "description": "Name of the table whose records the set handles, such as incident."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/c_OnCallScheduling.html"
+ ],
+ "plugin": "On-Call Scheduling"
+}

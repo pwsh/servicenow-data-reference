@@ -49,6 +49,7 @@ A paid subscription is normally needed in production. On this developer instance
 
 | Table | Label | Extends | Curated | Note |
 |---|---|---|---|---|
+| [`sn_audit_advanced_engagement_project`](../tables/sn_audit_advanced_engagement_project.md) | Engagement Project | [`pm_project`](../tables/pm_project.md) | yes | An audit engagement kept as a project. |
 | [`sn_audit_engagement`](../tables/sn_audit_engagement.md) | Engagement | [`planned_task`](../tables/planned_task.md) | yes | An audit engagement: one audit with its scope, auditors, dates, findings and result. |
 | `sn_grc_m2m_issue_engagement` | Issue to Engagement | [`sn_grc_m2m_issue_base`](../tables/sn_grc_m2m_issue_base.md) | no |  |
 
@@ -58,7 +59,7 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 | Package | Tables | Own columns | Curated here |
 |---|---|---|---|
-| GRC: Advanced Audit | 15 | 144 |  |
+| GRC: Advanced Audit | 15 | 144 | [`sn_audit_advanced_engagement_project`](../tables/sn_audit_advanced_engagement_project.md) |
 | GRC: Audit Management | 19 | 197 | [`sn_audit_engagement`](../tables/sn_audit_engagement.md) |
 
 ## Columns added to existing tables
@@ -81,6 +82,15 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 _None found._
 
 ## Columns of the new tables
+
+### [`sn_audit_advanced_engagement_project`](../tables/sn_audit_advanced_engagement_project.md) Engagement Project
+
+Extends [`pm_project`](../tables/pm_project.md). Inherited columns are not repeated here.
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `objectives` | Objectives | string |  | What the audit engagement should find out. |
+| `plan` | Plan | reference | `sn_audit_advanced_plan` | Audit plan the engagement belongs to. |
 
 ### [`sn_audit_engagement`](../tables/sn_audit_engagement.md) Engagement
 
@@ -109,13 +119,13 @@ Extends [`planned_task`](../tables/planned_task.md). Inherited columns are not r
 | `is_confidential` | Confidential | boolean |  | True if access is limited to the allowed users and groups. |
 | `kb_article` | Report | reference | [`kb_knowledge`](../tables/kb_knowledge.md) | Published audit report. |
 | `kb_article_draft` | KB article draft | reference | [`kb_knowledge`](../tables/kb_knowledge.md) | Draft of the audit report article. |
-| `kb_knowledge_base` | Report knowledge base | reference | `kb_knowledge_base` | Knowledge base the report is published to. |
+| `kb_knowledge_base` | Report knowledge base | reference | [`kb_knowledge_base`](../tables/kb_knowledge_base.md) | Knowledge base the report is published to. |
 | `milestones_progress` | Milestones progress | string |  | Whether milestones are overdue or on track. |
 | `name` | Name | string |  | Name of the engagement. |
 | `objectives` | Objectives | string |  | What the audit is meant to establish. |
 | `opinion` | Opinion | string |  | The auditors' conclusion in words. |
 | `planned_resources` | Planned resources | glide_duration |  | Planned hours. |
-| `project` | Project | reference | `sn_audit_advanced_engagement_project` | Project behind the engagement when advanced planning is used. |
+| `project` | Project | reference | [`sn_audit_advanced_engagement_project`](../tables/sn_audit_advanced_engagement_project.md) | Project behind the engagement when advanced planning is used. |
 | `rem_expense_budget` | Remaining expense budget (%) | integer |  | Remaining expense budget in percent. |
 | `rem_resource_budget` | Remaining resource budget (%) | integer |  | Remaining resource budget in percent. |
 | `remaining_budgeted_expenses` | Remaining budgeted expenses | currency |  | Remaining expense budget in currency. |

@@ -124,13 +124,19 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | From table | Column | Points at |
 |---|---|---|
+| `ast_contract` | `application_model` | `cmdb_application_product_model` |
 | `cmdb_software_product_model` | `application_model` | `cmdb_application_product_model` |
 | `alm_asset` | `model` | `cmdb_model` |
+| `asset_task` | `model` | `cmdb_model` |
+| `ast_contract` | `contract_model` | `cmdb_model` |
 | `cmdb_ci` | `model_id` | `cmdb_model` |
+| `dmn_demand` | `model_id` | `cmdb_model` |
 | `planned_task` | `model_id` | `cmdb_model` |
+| `proc_po_item` | `model` | `cmdb_model` |
 | `sc_cat_item` | `model` | `cmdb_model` |
 | `sm_order` | `template` | `cmdb_model` |
 | `sm_task` | `template` | `cmdb_model` |
+| `sn_apm_tpm_technology_lifecycle` | `hardware_model` | `cmdb_model` |
 | `sn_customerservice_case` | `product` | `cmdb_model` |
 | `sn_vul_app_vulnerable_item` | `product_model` | `cmdb_model` |
 

@@ -168,7 +168,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | Column | → Table | Display with |
 |---|---|---|
-| `schedule` | `cmn_schedule` | `schedule.?` |
+| `schedule` | `cmn_schedule` | `schedule.name` |
 | `condition_class` | `sla_condition_class` | `condition_class.?` |
 | `duration_type` | `cmn_relative_duration` | `duration_type.?` |
 | `flow` | `sys_hub_flow` | `flow.?` |

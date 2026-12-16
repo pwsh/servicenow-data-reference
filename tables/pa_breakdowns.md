@@ -114,6 +114,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `pa_scores_l2` | `breakdown_level2` | `pa_breakdowns` |
 | `pa_targets` | `breakdown` | `pa_breakdowns` |
 | `pa_targets` | `breakdown_level2` | `pa_breakdowns` |
+| `treemap_metric` | `default_breakdown` | `pa_breakdowns` |
 
 ## Related tables and join paths
 

@@ -17,12 +17,13 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 
 ## CRM Base Entities
 
-8 tables.
+9 tables.
 
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
 | `account_address_relationship` | Account Address |  | 9 | `account`→[`customer_account`](../tables/customer_account.md), `location`→[`cmn_location`](../tables/cmn_location.md), `type`→`cmn_location_type` |  |
 | `account_relationship` | Account Relationship |  | 12 | `from_company`→[`customer_account`](../tables/customer_account.md), `relationship_type`→`sn_customerservice_account_relationship_type`, `to_company`→[`customer_account`](../tables/customer_account.md) |  |
+| `contract_rel_contact` | Contract Contact |  | 7 | `contact`→[`customer_contact`](../tables/customer_contact.md), `contract`→[`ast_contract`](../tables/ast_contract.md) |  |
 | `csm_consumer` | Consumer |  | 42 | `household`→`csm_household`, `sys_domain`→[`sys_user_group`](../tables/sys_user_group.md), `user`→[`sys_user`](../tables/sys_user.md) | Private customer. |
 | `csm_consumer_user` | Consumer User | [`sys_user`](../tables/sys_user.md) | 0 |  |  |
 | `csm_household` | Household |  | 7 |  |  |
@@ -65,8 +66,8 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
 | `messaging_action` | Messaging Action | [`sys_metadata`](../tables/sys_metadata.md) | 10 | `sys_overrides`→`messaging_action` |  |
-| `messaging_action_timer` | Messaging Action Timer |  | 10 | `interaction`→`interaction`, `messaging_action`→`messaging_action` |  |
-| `messaging_unread` | Messaging Unread |  | 8 | `interaction`→`interaction` |  |
+| `messaging_action_timer` | Messaging Action Timer |  | 10 | `interaction`→[`interaction`](../tables/interaction.md), `messaging_action`→`messaging_action` |  |
+| `messaging_unread` | Messaging Unread |  | 8 | `interaction`→[`interaction`](../tables/interaction.md) |  |
 
 ## Customer Central
 
@@ -94,12 +95,24 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 
 ## Interactions Management
 
-2 tables.
+14 tables.
 
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
 | `agent_chat_workspace` | Agent Chat Workspace | [`sys_metadata`](../tables/sys_metadata.md) | 4 | `workspace_id`→`sys_ux_page_registry` |  |
 | `agent_chat_workspace_feature` | Agent Chat Workspace Feature | [`sys_metadata`](../tables/sys_metadata.md) | 6 | `workspace`→`agent_chat_workspace` |  |
+| [`interaction`](../tables/interaction.md) | Interaction |  | 76 | `account`→[`customer_account`](../tables/customer_account.md), `application`→`sys_scope`, `assigned_to`→[`sys_user`](../tables/sys_user.md), `assignment_group`→[`sys_user_group`](../tables/sys_user_group.md), `channel_user_profile`→`sys_cs_channel_user_profile`, `closed_by`→[`sys_user`](../tables/sys_user.md), `company`→[`core_company`](../tables/core_company.md), `consumer`→`csm_consumer`, `consumer_profile`→`sn_csm_consumer_profile`, `contact`→[`customer_contact`](../tables/customer_contact.md), `context`→`v_interaction_context`, `location`→[`cmn_location`](../tables/cmn_location.md), `opened_by`→[`sys_user`](../tables/sys_user.md), `opened_for`→[`sys_user`](../tables/sys_user.md), `parent`→[`interaction`](../tables/interaction.md), `provider_application`→`sys_cs_provider_application` | One contact between a person and the service desk, such as a chat, call or walk-up visit. |
+| `interaction_context` | Interaction Context |  | 8 | `interaction`→[`interaction`](../tables/interaction.md) |  |
+| `interaction_help_request` | Interaction Help Request |  | 19 | `cancelled_by`→[`sys_user`](../tables/sys_user.md), `interaction`→[`interaction`](../tables/interaction.md), `provided_by`→[`sys_user`](../tables/sys_user.md), `reason_code`→`interaction_help_request_reason`, `requested_by`→[`sys_user`](../tables/sys_user.md) |  |
+| `interaction_help_request_configuration` | Interaction Help Request Configuration | [`sys_metadata`](../tables/sys_metadata.md) | 6 |  |  |
+| `interaction_help_request_reason` | Interaction Help Request Reason | [`sys_metadata`](../tables/sys_metadata.md) | 3 |  |  |
+| `interaction_json_blob` | JSON Blob |  | 6 |  |  |
+| `interaction_log` | Interaction Log |  | 11 | `interaction`→[`interaction`](../tables/interaction.md) |  |
+| `interaction_related_record` | Interaction Related Record |  | 12 | `interaction`→[`interaction`](../tables/interaction.md), `knowledge_article`→[`kb_knowledge`](../tables/kb_knowledge.md), `task`→[`task`](../tables/task.md) |  |
+| `interaction_relationship_policy` | Interaction Relationship Policy | [`sys_metadata`](../tables/sys_metadata.md) | 9 | `sys_overrides`→`interaction_relationship_policy` |  |
+| `interaction_wrap_up_code` | Interaction Wrap Up Code | [`sys_metadata`](../tables/sys_metadata.md) | 4 |  |  |
+| `interaction_wrap_up_configuration` | Interaction Wrap Up Configuration | [`sys_metadata`](../tables/sys_metadata.md) | 16 | `default_code`→`interaction_wrap_up_code` |  |
+| `interaction_wrap_up_segment` | Interaction Wrap Up Segment |  | 26 | `agent`→[`sys_user`](../tables/sys_user.md), `ai_wrap_up_code`→`interaction_wrap_up_code`, `interaction`→[`interaction`](../tables/interaction.md), `wrap_up_code`→`interaction_wrap_up_code`, `wrap_up_configuration`→`interaction_wrap_up_configuration` |  |
 
 ## Lookup Verify
 

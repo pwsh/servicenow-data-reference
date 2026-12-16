@@ -1,0 +1,467 @@
+{
+  "table": "sn_devops_tool",
+  "label": "DevOps Tool",
+  "extends": null,
+  "group": "devops",
+  "description": "One connection to an outside DevOps tool, such as Jenkins, GitHub or Jira. Use it to check whether the data in the other DevOps tables is complete.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html",
+    "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/dev-ops-overview.html"
+  ],
+  "notes": [
+    "overall_status is the quickest health check. last_event_received and credential_expiry help to explain gaps in the data.",
+    "The product is in tool_integration, the name of this one connection is in name.",
+    "Do not export secure_token.",
+    "Instance check: plugin: Not on a base instance; created by the DevOps Data Model plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_devops_pipeline",
+      "via": "sn_devops_pipeline.tool -> sn_devops_tool",
+      "why": "Pipelines in the tool"
+    },
+    {
+      "table": "sn_devops_repository",
+      "via": "sn_devops_repository.tool -> sn_devops_tool",
+      "why": "Repositories in the tool"
+    },
+    {
+      "table": "sn_devops_base_planning_item",
+      "via": "sn_devops_base_planning_item.tool -> sn_devops_tool",
+      "why": "Plans and work items"
+    },
+    {
+      "table": "sn_devops_test_summary",
+      "via": "sn_devops_test_summary.tool -> sn_devops_tool",
+      "why": "Test results"
+    }
+  ],
+  "columns": [
+    {
+      "name": "allow_access_to_app_owners",
+      "label": "All App Owners can view and associate tool objects to applications",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if every app owner may see the tool's plans, repositories and pipelines and link them to an app.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "configuration_status",
+      "label": "Configuration status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the webhook that sends data from the tool has been set up.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "unconfigured",
+          "label": "Unconfigured"
+        },
+        {
+          "value": "configured",
+          "label": "Configured"
+        }
+      ]
+    },
+    {
+      "name": "connected_date",
+      "label": "Connected date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the tool was connected.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "connection_alias",
+      "label": "Connection alias",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_alias",
+      "description": "Connection and credential alias used to call the tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "connection_credential_template",
+      "label": "Connection and credential template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_alias_templates",
+      "description": "Template used to create the connection and its credentials.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "connection_state",
+      "label": "Connection state",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the tool is connected. For a broader health view use overall_status.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "disconnected",
+          "label": "Disconnected"
+        },
+        {
+          "value": "connected",
+          "label": "Connected"
+        }
+      ]
+    },
+    {
+      "name": "creation_source",
+      "label": "Creation source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "How the tool record came to exist. The values are not documented here.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "credential_expiry",
+      "label": "Credentials expiration",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the stored credentials stop working. Useful for finding connections about to break.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "external_url",
+      "label": "External URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Address of the tool for outside access.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "feed_connection_alias",
+      "label": "Feed connection alias",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_alias",
+      "description": "Connection alias used for the tool's package feeds (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "last_discovery",
+      "label": "Last discovery",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When plans, repositories and pipelines were last discovered from the tool.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "last_event_received",
+      "label": "Last webhook activity",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the tool last sent a webhook message. An old date can mean missing data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "last_permission_check",
+      "label": "Last permission check",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the rights of the stored credentials were last tested.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "last_permission_check_result",
+      "label": "Permission check result",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Outcome of the last test of the credentials' rights.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "not_checked",
+          "label": "Not checked"
+        },
+        {
+          "value": "no_permissions",
+          "label": "No permissions"
+        },
+        {
+          "value": "partial_permissions",
+          "label": "Partial permissions"
+        },
+        {
+          "value": "full_permissions",
+          "label": "Full permissions"
+        },
+        {
+          "value": "expired_credentials",
+          "label": "Expired Credentials"
+        },
+        {
+          "value": "connection_error",
+          "label": "Connection error"
+        }
+      ]
+    },
+    {
+      "name": "managed_by_group",
+      "label": "Maintained by",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups that maintain the tool. Empty means access depends on roles alone.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "manual_configuration",
+      "label": "Manual configuration",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the webhook was set up by hand (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name given to the tool connection.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "overall_status",
+      "label": "Overall status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Combined health of the connection. Best column for finding tools that need work.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "disconnected",
+          "label": "Disconnected"
+        },
+        {
+          "value": "connected",
+          "label": "Connected"
+        },
+        {
+          "value": "needs_attention",
+          "label": "Needs attention"
+        },
+        {
+          "value": "throttled",
+          "label": "Throttled"
+        }
+      ]
+    },
+    {
+      "name": "project_count",
+      "label": "Projects",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of projects in the tool. Stored as text, so convert it before doing maths.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "record_type",
+      "label": "Record type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Technical type marker of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "release_connection_alias",
+      "label": "Release connection alias",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_alias",
+      "description": "Connection alias used for the tool's release service (inferred).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "secure_token",
+      "label": "Secure Token",
+      "type": "reference",
+      "choice": false,
+      "reference": "token_verification",
+      "description": "Token that verifies calls coming from the tool. Sensitive, leave out of reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "tool_integration",
+      "label": "Tool integration",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_devops_tool_integration",
+      "description": "Kind of product, such as Jenkins or GitHub. Group tools by this.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "tool_url",
+      "label": "Tool URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Address of the tool itself.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "track_specific_pipeline",
+      "label": "Track Specific Pipeline",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if only chosen pipelines are followed (inferred from the label).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "valid_credentials",
+      "label": "Tool credentials",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the stored credentials work.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model"
+    },
+    {
+      "name": "webhook",
+      "label": "Webhook",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "State of the webhook that delivers the tool's events.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "DevOps Data Model",
+      "choices": [
+        {
+          "value": "configured",
+          "label": "Configured"
+        },
+        {
+          "value": "not_configured",
+          "label": "Not configured"
+        },
+        {
+          "value": "needs_attention",
+          "label": "Needs attention"
+        },
+        {
+          "value": "not_determined",
+          "label": "Configured (unverified)"
+        },
+        {
+          "value": "dash",
+          "label": "-"
+        }
+      ]
+    },
+    {
+      "name": "webhook_url",
+      "label": "Webhook URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Address to which the tool sends its events.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "DevOps Data Model"
+    }
+  ],
+  "source": "instance",
+  "plugin": "DevOps Data Model",
+  "display_field_confidence": "instance"
+}

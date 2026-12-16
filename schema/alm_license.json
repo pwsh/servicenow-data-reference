@@ -1607,7 +1607,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "True while an open transfer order is moving the asset between stockrooms."
   },
   {
    "name": "asset_function",
@@ -1630,7 +1631,8 @@
     }
    ],
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "How the asset is used, for example as a main device, a second device or a shared one."
   },
   {
    "name": "checked_in",
@@ -1639,7 +1641,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Last time the asset was returned."
   },
   {
    "name": "checked_out",
@@ -1648,7 +1651,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Last time the asset was handed out."
   },
   {
    "name": "depreciation_date",
@@ -1657,7 +1661,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Date from which depreciation is counted."
   },
   {
    "name": "due",
@@ -1666,7 +1671,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "When a lent asset must be returned. A past date on an asset still out means overdue."
   },
   {
    "name": "due_in",
@@ -1689,7 +1695,8 @@
     }
    ],
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Loan period used to work out the due date."
   },
   {
    "name": "life_cycle_stage",
@@ -1699,7 +1706,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Broad CSDM life cycle stage. Read it together with life_cycle_stage_status."
   },
   {
    "name": "life_cycle_stage_status",
@@ -1709,7 +1717,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Detailed CSDM status within the stage. If it is empty, use install_status."
   },
   {
    "name": "model_component_id",
@@ -1719,7 +1728,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Component of a bundled model that this asset stands for (inferred)."
   },
   {
    "name": "product_instance_id",
@@ -1728,7 +1738,8 @@
    "max_length": 255,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Identifier of this individual product, as text."
   },
   {
    "name": "resold_value",
@@ -1737,7 +1748,8 @@
    "max_length": 20,
    "choice": false,
    "defined_on": "alm_asset",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Money received when the asset was sold on."
   },
   {
    "name": "account",
@@ -1774,6 +1786,30 @@
    "confidence": "instance",
    "plugin": "Case Management Core",
    "description": "Main customer contact for the asset."
+  },
+  {
+   "name": "purchase_line",
+   "label": "Purchase order line",
+   "type": "reference",
+   "reference": "proc_po_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Order line the asset was bought on. Empty when the asset did not come through Procurement."
+  },
+  {
+   "name": "receiving_line",
+   "label": "Receiving line",
+   "type": "reference",
+   "reference": "proc_rec_slip_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance",
+   "plugin": "Procurement",
+   "description": "Receiving slip line that brought the asset in. Leads to the delivery date and stockroom."
   },
   {
    "name": "sys_id",

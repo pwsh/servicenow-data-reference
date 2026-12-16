@@ -200,6 +200,11 @@
     {
      "value": "Other",
      "label": "Other"
+    },
+    {
+     "value": "DevOps",
+     "label": "DevOps",
+     "plugin": "DevOps Data Model"
     }
    ],
    "defined_on": "change_request",
@@ -740,7 +745,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Date and time of the CAB meeting. Compare with the similar column cab_date."
   },
   {
    "name": "cab_delegate",
@@ -750,7 +756,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Person who attends the CAB meeting for the assignee."
   },
   {
    "name": "change_manager",
@@ -760,7 +767,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Change manager responsible for this change. Not the assignee."
   },
   {
    "name": "chg_model_template",
@@ -770,7 +778,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Template of the change model used for this change."
   },
   {
    "name": "copied_from",
@@ -780,7 +789,8 @@
    "max_length": 32,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Change request that this one was copied from."
   },
   {
    "name": "exclude_from_conflict_detection",
@@ -789,7 +799,8 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "True when conflict checks skip this change. No conflict found then proves nothing."
   },
   {
    "name": "on_hold_task",
@@ -799,7 +810,8 @@
    "max_length": 4000,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Change tasks put on hold together with the change, as a list."
   },
   {
    "name": "risk_and_compliance_attributes",
@@ -808,7 +820,8 @@
    "max_length": 5000,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Risk and compliance details, all packed in one dynamic field."
   },
   {
    "name": "risk_and_compliance_category",
@@ -818,7 +831,8 @@
    "max_length": 222,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "Category that decides which risk and compliance details apply."
   },
   {
    "name": "unauthorized",
@@ -827,7 +841,30 @@
    "max_length": 40,
    "choice": false,
    "defined_on": "change_request",
-   "confidence": "instance"
+   "confidence": "instance",
+   "description": "True when the work was found without approval beforehand."
+  },
+  {
+   "name": "devops_change",
+   "label": "DevOps change",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "change_request",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Marks a change handled through DevOps. Added by the DevOps data model."
+  },
+  {
+   "name": "risk_value",
+   "label": "Risk value",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "change_request",
+   "confidence": "instance",
+   "plugin": "Change Management - Risk Assessment",
+   "description": "Total score of the risk questionnaire. The resulting level is in risk."
   },
   {
    "name": "number",
@@ -1975,6 +2012,18 @@
    "confidence": "instance",
    "plugin": "Human Resources: Lifecycle Events",
    "description": "Lifecycle event activity that created the task."
+  },
+  {
+   "name": "cmdb_ci_business_app",
+   "label": "Business Application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "plugin": "Enterprise Architecture",
+   "description": "Business application the task is about. Several per task are kept in task_cmdb_ci_business_app."
   },
   {
    "name": "sys_id",

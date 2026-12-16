@@ -1,0 +1,412 @@
+{
+ "table": "treemap_metric",
+ "label": "Treemap Indicator",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [
+  "apm_metric"
+ ],
+ "descendants": [
+  "apm_metric"
+ ],
+ "display_field": "name",
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "False if the indicator is no longer offered."
+  },
+  {
+   "name": "automatic_refresh_interval",
+   "label": "Automatic refresh interval",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Off"
+    },
+    {
+     "value": "300",
+     "label": "5 minutes"
+    },
+    {
+     "value": "900",
+     "label": "15 minutes"
+    },
+    {
+     "value": "1800",
+     "label": "30 minutes"
+    },
+    {
+     "value": "3600",
+     "label": "1 hour"
+    }
+   ],
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Seconds between automatic refreshes of the treemap. 0 means no refresh."
+  },
+  {
+   "name": "click_through_url_script",
+   "label": "Click through URL script",
+   "type": "script",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Technical script that creates the link opened from a tile."
+  },
+  {
+   "name": "custom_script",
+   "label": "Custom script",
+   "type": "script",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Technical script that returns the data when the source is a custom script."
+  },
+  {
+   "name": "data_source",
+   "label": "Data source",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "pa",
+     "label": "Performance Analytics"
+    },
+    {
+     "value": "script",
+     "label": "Custom Script"
+    },
+    {
+     "value": "condition",
+     "label": "Query Condition"
+    }
+   ],
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Where the values come from: Performance Analytics, a script or a table query."
+  },
+  {
+   "name": "default_breakdown",
+   "label": "Default breakdown",
+   "type": "reference",
+   "reference": "pa_breakdowns",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Breakdown shown first when the data comes from Performance Analytics."
+  },
+  {
+   "name": "dimension",
+   "label": "Category",
+   "type": "reference",
+   "reference": "treemap_dimension",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Category the indicator is grouped under."
+  },
+  {
+   "name": "direction",
+   "label": "Direction",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "maximize",
+     "label": "Maximize"
+    },
+    {
+     "value": "minimize",
+     "label": "Minimize"
+    }
+   ],
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Whether a high value or a low value is good. Check this before ranking scores."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "translated_text",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Name of the indicator. Text can be translated."
+  },
+  {
+   "name": "order",
+   "label": "Order",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Sort position in the list of indicators."
+  },
+  {
+   "name": "query_aggregate_field",
+   "label": "Aggregate field",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Field that is summed or averaged when the source is a table query."
+  },
+  {
+   "name": "query_aggregate_type",
+   "label": "Aggregate type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "SUM",
+     "label": "SUM"
+    },
+    {
+     "value": "COUNT",
+     "label": "COUNT"
+    },
+    {
+     "value": "AVG",
+     "label": "AVG"
+    },
+    {
+     "value": "MIN",
+     "label": "MIN"
+    },
+    {
+     "value": "MAX",
+     "label": "MAX"
+    }
+   ],
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Calculation applied to the queried rows, such as count or sum."
+  },
+  {
+   "name": "query_conditions",
+   "label": "Query conditions",
+   "type": "conditions",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Filter applied to the query table."
+  },
+  {
+   "name": "query_group_by",
+   "label": "Group by",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Field that splits the queried rows into tiles."
+  },
+  {
+   "name": "query_table",
+   "label": "Query table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Table the values are read from when the source is a query."
+  },
+  {
+   "name": "result_limit",
+   "label": "Result limit",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Largest number of tiles shown."
+  },
+  {
+   "name": "result_precision",
+   "label": "Result precision",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Number of decimals shown."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Short text used as a heading."
+  },
+  {
+   "name": "source_pa_indicator",
+   "label": "Indicator",
+   "type": "reference",
+   "reference": "pa_indicators",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Performance Analytics indicator that supplies the values. Empty for other sources."
+  },
+  {
+   "name": "unit",
+   "label": "Unit",
+   "type": "reference",
+   "reference": "pa_units",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Unit of the values, for example a currency or a percentage."
+  },
+  {
+   "name": "url_navigation_type",
+   "label": "Click through URL navigation type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "window",
+     "label": "New Window"
+    },
+    {
+     "value": "current",
+     "label": "Current Window"
+    },
+    {
+     "value": "modal",
+     "label": "Modal Dialog"
+    }
+   ],
+   "defined_on": "treemap_metric",
+   "confidence": "instance",
+   "plugin": "Tree map",
+   "description": "Where the link of a tile opens: new window, same window or dialog."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "Tree map"
+}

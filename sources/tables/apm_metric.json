@@ -1,0 +1,221 @@
+{
+  "table": "apm_metric",
+  "label": "Indicator",
+  "extends": "treemap_metric",
+  "group": "portfolio",
+  "description": "An indicator that measures business applications or capabilities, for example cost, quality or technical risk. It defines the source of the value and the scale.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-create-indicator.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-setup-indicators.html"
+  ],
+  "notes": [
+    "Extends treemap_metric: name, active, direction, unit and the query columns are stored on the parent.",
+    "An indicator counts only through a scoring profile. Join apm_application_profile_indicator.apm_metric (table not curated).",
+    "Not a Performance Analytics indicator. If the values come from there, source_pa_indicator links to pa_indicators.",
+    "The checked instance has 17 rows.",
+    "Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "treemap_metric",
+      "via": "apm_metric.sys_id -> treemap_metric",
+      "why": "Parent table with name and direction"
+    },
+    {
+      "table": "asmt_metric_type",
+      "via": "apm_metric.asmt_metric_type -> asmt_metric_type",
+      "why": "Assessment that supplies the value"
+    },
+    {
+      "table": "pa_indicators",
+      "via": "apm_metric.source_pa_indicator -> pa_indicators",
+      "why": "Performance Analytics source"
+    }
+  ],
+  "columns": [
+    {
+      "name": "asmt_metric_category",
+      "label": "Assessment Metric Category",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_metric_category",
+      "description": "Assessment category that supplies the value when the indicator comes from an assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "asmt_metric_type",
+      "label": "Assessment Metric Type",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_metric_type",
+      "description": "Assessment type that supplies the value when the indicator comes from an assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "ci_class",
+      "label": "CI Class",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Class of item the indicator measures, such as business application or business capability.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "condition",
+      "label": "Condition",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Filter that limits which records count for the indicator.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "consider_absolute_values",
+      "label": "Consider Absolute Values",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if plain values are used without scaling (inferred from the label).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "consolidate_field",
+      "label": "Consolidation Field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "Source field whose values are combined into one value per fiscal period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "consolidation_type",
+      "label": "Consolidation",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How several source values become one: sum, average, minimum or maximum.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture",
+      "choices": [
+        {
+          "value": "SUM",
+          "label": "Sum"
+        },
+        {
+          "value": "AVG",
+          "label": "Average"
+        },
+        {
+          "value": "MIN",
+          "label": "Minimum"
+        },
+        {
+          "value": "MAX",
+          "label": "Maximum"
+        }
+      ]
+    },
+    {
+      "name": "frequency",
+      "label": "Frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Length of the fiscal period for which scores are made.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture",
+      "choices": [
+        {
+          "value": "daily",
+          "label": "Daily"
+        },
+        {
+          "value": "month",
+          "label": "Month"
+        },
+        {
+          "value": "quarter",
+          "label": "Quarter"
+        },
+        {
+          "value": "year",
+          "label": "Year"
+        },
+        {
+          "value": "445quarter",
+          "label": "Quarter"
+        },
+        {
+          "value": "445period",
+          "label": "Period"
+        },
+        {
+          "value": "quadweek",
+          "label": "Period"
+        }
+      ]
+    },
+    {
+      "name": "max_weight",
+      "label": "Target maximum",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Upper target value, the top of the scoring scale.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "min_weight",
+      "label": "Target minimum",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Lower target value, the bottom of the scoring scale.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "normalization_script",
+      "label": "Normalization script",
+      "type": "script",
+      "choice": false,
+      "reference": null,
+      "description": "Technical script that converts the raw value to the common scale.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Enterprise Architecture"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Enterprise Architecture",
+  "display_field_confidence": "instance"
+}

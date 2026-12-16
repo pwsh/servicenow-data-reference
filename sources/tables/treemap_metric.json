@@ -1,0 +1,371 @@
+{
+  "table": "treemap_metric",
+  "label": "Treemap Indicator",
+  "extends": null,
+  "group": "portfolio",
+  "source": "instance",
+  "description": "Definition of a measure shown in a treemap. Parent table of the Enterprise Architecture indicators in apm_metric.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Holds definitions only. The scores are in apm_app_indicator_score or in Performance Analytics.",
+    "Which columns are filled depends on data_source: query columns for a condition, source_pa_indicator for Performance Analytics, custom_script for a script.",
+    "The checked instance has 21 rows, of which 17 belong to apm_metric."
+  ],
+  "related_tables": [
+    {
+      "table": "apm_metric",
+      "via": "apm_metric.sys_id -> treemap_metric",
+      "why": "Child table for Enterprise Architecture"
+    },
+    {
+      "table": "pa_indicators",
+      "via": "treemap_metric.source_pa_indicator -> pa_indicators",
+      "why": "Source of the values"
+    },
+    {
+      "table": "pa_breakdowns",
+      "via": "treemap_metric.default_breakdown -> pa_breakdowns",
+      "why": "Breakdown shown first"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "False if the indicator is no longer offered.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "automatic_refresh_interval",
+      "label": "Automatic refresh interval",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Seconds between automatic refreshes of the treemap. 0 means no refresh.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Off"
+        },
+        {
+          "value": "300",
+          "label": "5 minutes"
+        },
+        {
+          "value": "900",
+          "label": "15 minutes"
+        },
+        {
+          "value": "1800",
+          "label": "30 minutes"
+        },
+        {
+          "value": "3600",
+          "label": "1 hour"
+        }
+      ]
+    },
+    {
+      "name": "click_through_url_script",
+      "label": "Click through URL script",
+      "type": "script",
+      "choice": false,
+      "reference": null,
+      "description": "Technical script that creates the link opened from a tile.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "custom_script",
+      "label": "Custom script",
+      "type": "script",
+      "choice": false,
+      "reference": null,
+      "description": "Technical script that returns the data when the source is a custom script.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "data_source",
+      "label": "Data source",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Where the values come from: Performance Analytics, a script or a table query.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map",
+      "choices": [
+        {
+          "value": "pa",
+          "label": "Performance Analytics"
+        },
+        {
+          "value": "script",
+          "label": "Custom Script"
+        },
+        {
+          "value": "condition",
+          "label": "Query Condition"
+        }
+      ]
+    },
+    {
+      "name": "default_breakdown",
+      "label": "Default breakdown",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_breakdowns",
+      "description": "Breakdown shown first when the data comes from Performance Analytics.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "dimension",
+      "label": "Category",
+      "type": "reference",
+      "choice": false,
+      "reference": "treemap_dimension",
+      "description": "Category the indicator is grouped under.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "direction",
+      "label": "Direction",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether a high value or a low value is good. Check this before ranking scores.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map",
+      "choices": [
+        {
+          "value": "maximize",
+          "label": "Maximize"
+        },
+        {
+          "value": "minimize",
+          "label": "Minimize"
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "translated_text",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the indicator. Text can be translated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Sort position in the list of indicators.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "query_aggregate_field",
+      "label": "Aggregate field",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "Field that is summed or averaged when the source is a table query.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "query_aggregate_type",
+      "label": "Aggregate type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Calculation applied to the queried rows, such as count or sum.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map",
+      "choices": [
+        {
+          "value": "SUM",
+          "label": "SUM"
+        },
+        {
+          "value": "COUNT",
+          "label": "COUNT"
+        },
+        {
+          "value": "AVG",
+          "label": "AVG"
+        },
+        {
+          "value": "MIN",
+          "label": "MIN"
+        },
+        {
+          "value": "MAX",
+          "label": "MAX"
+        }
+      ]
+    },
+    {
+      "name": "query_conditions",
+      "label": "Query conditions",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Filter applied to the query table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "query_group_by",
+      "label": "Group by",
+      "type": "field_name",
+      "choice": false,
+      "reference": null,
+      "description": "Field that splits the queried rows into tiles.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "query_table",
+      "label": "Query table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table the values are read from when the source is a query.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "result_limit",
+      "label": "Result limit",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Largest number of tiles shown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "result_precision",
+      "label": "Result precision",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of decimals shown.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short text used as a heading.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "source_pa_indicator",
+      "label": "Indicator",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_indicators",
+      "description": "Performance Analytics indicator that supplies the values. Empty for other sources.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "unit",
+      "label": "Unit",
+      "type": "reference",
+      "choice": false,
+      "reference": "pa_units",
+      "description": "Unit of the values, for example a currency or a percentage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Tree map"
+    },
+    {
+      "name": "url_navigation_type",
+      "label": "Click through URL navigation type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Where the link of a tile opens: new window, same window or dialog.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Tree map",
+      "choices": [
+        {
+          "value": "window",
+          "label": "New Window"
+        },
+        {
+          "value": "current",
+          "label": "Current Window"
+        },
+        {
+          "value": "modal",
+          "label": "Modal Dialog"
+        }
+      ]
+    }
+  ],
+  "plugin": "Tree map",
+  "preinstalled": "first-list"
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "procurement",
+  "title": "Procurement",
+  "install": {
+    "name": "Procurement",
+    "id": "com.snc.procurement",
+    "kind": "plugin",
+    "version": "1.0.0",
+    "export": "instance-planning",
+    "installed_with": [
+      "Asset Receiving Mobile (com.sn_itam_mobile)"
+    ]
+  },
+  "labels": [
+    "Procurement"
+  ],
+  "summary": "Tracks what the company orders from vendors and what arrives. Buyers create purchase orders, often from catalog requests, and stockroom deliveries are booked against them, which creates or updates assets.",
+  "what_it_adds": [
+    "Purchase orders with lines for each product, quantity and price.",
+    "Receiving slips with lines for each delivered quantity.",
+    "Columns on alm_asset that link an asset to its order line and receiving line.",
+    "Columns on sc_request and sc_req_item that show whether items are sourced and received."
+  ],
+  "data": [
+    {
+      "table": "proc_po",
+      "holds": "One order to one vendor.",
+      "written_by": "Procurement users, or the ordering process of a catalog request."
+    },
+    {
+      "table": "proc_po_item",
+      "holds": "One product, quantity and price on an order.",
+      "written_by": "Procurement users, or the ordering process of a catalog request."
+    },
+    {
+      "table": "proc_rec_slip",
+      "holds": "One delivery into a stockroom.",
+      "written_by": "Created when goods are received, or entered by hand."
+    },
+    {
+      "table": "proc_rec_slip_item",
+      "holds": "The quantity of an order line that arrived in a delivery.",
+      "written_by": "Created when goods are received, or entered by hand."
+    }
+  ],
+  "dependencies": [
+    "Asset Receiving Mobile (com.sn_itam_mobile)"
+  ],
+  "license": "The docs pages used here do not mention a separate license. Check your contract before production use.",
+  "pdi_notes": [
+    "Installed with demo data on 2026-12-16: 20 orders, 31 order lines, 8 receiving slips and 15 receiving slip lines.",
+    "There are 2828 assets but only 31 order lines, so do not expect most assets to have an order."
+  ],
+  "table_notes": {
+    "alm_licenses_assigned": "Software allocations linked to the catalog request and task they came from. No rows on the checked instance.",
+    "consume_asset_task": "Child of asset_task, by its name for using up consumables. No rows on the checked instance.",
+    "imp_asset_tags": "Import staging table for asset tags. Do not report on it."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/c_Procurement.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_ActivateProcurement.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_InstalledWithProcurement.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_TablesProcurement.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAPurchaseOrder.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAPurchaseOrderLineItem.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/r_FollowAPurchaseOrderStatus.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/c_ReceiveAssets.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAReceivingSlip.html",
+    "https://www.servicenow.com/docs/r/it-asset-management/procurement/t_CreateAReceivingSlipLine.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Path from request to cost center: sc_req_item, then proc_po_item.request_line, proc_rec_slip_item.purchase_line, alm_asset.receiving_line, alm_asset.cost_center.",
+    "There is no cost center on orders. Use the department of the order, or the cost center of the assets.",
+    "Moves between our own stockrooms are transfer orders, which are separate from purchase orders.",
+    "The price of one purchase can appear on the order line, the receiving line, the asset and an expense line. Choose one source for a spend report.",
+    "This plugin adds no invoice table. Asset records only hold an invoice number as text."
+  ]
+}

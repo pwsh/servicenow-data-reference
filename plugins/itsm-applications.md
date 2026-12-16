@@ -59,7 +59,17 @@ Needs ITSM Pro or Enterprise style entitlement in production (inferred, not stat
 
 | Table | Label | Extends | Curated | Note |
 |---|---|---|---|---|
+| [`cmn_skill`](../tables/cmn_skill.md) | Skill | [`sys_metadata`](../tables/sys_metadata.md) | yes | A skill that people or groups can have, such as a technology or a language. |
+| [`sys_user_has_skill`](../tables/sys_user_has_skill.md) | User Skill |  | yes | One skill of one person, with the level and the dates it is valid. |
 | `wu_appointment` | Walk-up Appointment | [`task`](../tables/task.md) | no | Walk-up Appointment, extends task. A booked visit to a walk-up location with a time window, a contact and an interaction. States: 1 Draft, 10 Ready, 16 Assigned, 17 Accepted, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Canceled. Create rows through the location's record producer, which must use the sn_appointment_variable_set and sn_walkup_variable_set variable sets. |
+
+## All tables of the application
+
+A `--prefix` export listed every table of these packages, whenever it was installed. Full list with each table's reference columns: [itsm-applications-catalog.md](itsm-applications-catalog.md).
+
+| Package | Tables | Own columns | Curated here |
+|---|---|---|---|
+| Global | 8 | 248 |  |
 
 ## Columns added to existing tables
 
@@ -68,7 +78,7 @@ Needs ITSM Pro or Enterprise style entitlement in production (inferred, not stat
 | [`incident`](../tables/incident.md) | `caused_by` | Caused by Change | reference | [`change_request`](../tables/change_request.md) | Change request that caused this incident (Caused by Change on the form). Entered by hand by the agent after root-cause work; no automation fills it (verified: set to CHG0040018 on INC0000014). Different from rfc, which is the change that fixes it. |
 | [`incident`](../tables/incident.md) | `problem_id` | Problem | reference | [`problem`](../tables/problem.md) | The problem record this incident is linked to (Problem on the form), the main incident-to-problem link. Filled when an agent picks a problem on the incident, or when incidents are added through the problem's Incidents related list (verified on the instance: all added incidents got problem_id, none got parent). Use it, not parent, to find the incidents of a problem. |
 | [`incident`](../tables/incident.md) | `rfc` | Change Request | reference | [`change_request`](../tables/change_request.md) | Change request raised to fix this incident (Change Request on the form). Create Normal Change on the incident fills it (verified: INC0008111 to CHG0030002). One change per incident; for the reverse direction read the change's own links. |
-| [`task`](../tables/task.md) | `skills` | Skills | glide_list | `cmn_skill` | Skills (cmn_skill) needed to work this task. Skill-based routing and assignment rules compare them with the skills of candidate agents, so fill it with the minimum skill set, not nice-to-haves. Edited on the task form or set by routing rules and templates. Added by Skills Management; absent on instances without it. |
+| [`task`](../tables/task.md) | `skills` | Skills | glide_list | [`cmn_skill`](../tables/cmn_skill.md) | Skills (cmn_skill) needed to work this task. Skill-based routing and assignment rules compare them with the skills of candidate agents, so fill it with the minimum skill set, not nice-to-haves. Edited on the task form or set by routing rules and templates. Added by Skills Management; absent on instances without it. |
 
 ## Choices added
 
@@ -96,6 +106,35 @@ Needs ITSM Pro or Enterprise style entitlement in production (inferred, not stat
 
 ## Columns of the new tables
 
+### [`cmn_skill`](../tables/cmn_skill.md) Skill
+
+Extends [`sys_metadata`](../tables/sys_metadata.md). Inherited columns are not repeated here.
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `active` | Active | boolean |  | Whether the skill is in use. |
+| `description` | Description | translated_text |  | What the skill covers. |
+| `display_skill_name` | Display skill name | translated_text |  | Name shown to users, translated. Use name for matching. |
+| `keywords` | Keywords | string |  | Search words for the skill. |
+| `level_type` | Level type | reference | `cmn_skill_level_type` | Scale of proficiency levels that fits this skill. |
+| `name` | Name | string |  | Name of the skill. |
+
+### [`sys_user_has_skill`](../tables/sys_user_has_skill.md) User Skill
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `active` | Active | boolean |  | Whether the person's skill assignment is valid now. |
+| `included_in_skill` | Included in skill | reference | [`sys_user_has_skill`](../tables/sys_user_has_skill.md) | The person's broader skill that brought this one along. |
+| `included_in_skill_instance` | Included in skill instance | reference | `cmn_skill_contains` | Rule that links the broader skill with this one. |
+| `inherited` | Inherited | boolean |  | True when the skill was not given directly but came through a group or broader skill. |
+| `inherited_from` | Inherited from | reference | [`sys_user_group`](../tables/sys_user_group.md) | Group that passed on the skill. Empty for a direct assignment. |
+| `skill` | Skill | reference | [`cmn_skill`](../tables/cmn_skill.md) | The skill. |
+| `skill_acquisition_date` | Skill acquisition date | glide_date |  | Date the person gained the skill. |
+| `skill_expiration_date` | Skill expiration date | glide_date |  | Date the skill lapses, for example a certificate. Empty means no date was set. |
+| `skill_level` | Skill level | reference | `cmn_skill_level` | Proficiency of the person. Empty when no level was set. |
+| `skill_level_inherited` | Skill level inherited | boolean |  | Whether the level also came by inheritance. |
+| `user` | User | reference | [`sys_user`](../tables/sys_user.md) | Person who has the skill. |
+
 ### `wu_appointment` Walk-up Appointment
 
 Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
@@ -105,7 +144,7 @@ Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 | `appointment` | Appointment | reference | `sn_apptmnt_booking_appointment_booking` | The Appointment Booking record (sn_apptmnt_booking_appointment_booking) that holds the booked slot for this walk-up visit. |
 | `contact` | Contact | reference | [`sys_user`](../tables/sys_user.md) | The person who booked, or is booked for, the visit. A sys_user reference. |
 | `event_id` | Event ID | string |  | Identifier of the matching calendar event, if one was created (inferred: free text, up to 1000 characters). |
-| `interaction` | Interaction | reference | `interaction` | The interaction record opened when the visitor checks in or is served, linking the appointment to the walk-up conversation. |
+| `interaction` | Interaction | reference | [`interaction`](../tables/interaction.md) | The interaction record opened when the visitor checks in or is served, linking the appointment to the walk-up conversation. |
 | `sn_appointment_rule_id` | Appointment Booking Configuration Rule | reference | `sn_apptmnt_booking_config_rule` | The Appointment Booking configuration rule that governed the slot choice for this appointment. |
 | `window_end` | Window end | glide_date_time |  | End of the booked time window. |
 | `window_start` | Window start | glide_date_time |  | Start of the booked time window. |

@@ -1,0 +1,234 @@
+{
+ "table": "sn_devops_base_planning_item",
+ "label": "Base Planning Item",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [
+  "sn_devops_plan",
+  "sn_devops_work_item"
+ ],
+ "descendants": [
+  "sn_devops_plan",
+  "sn_devops_work_item"
+ ],
+ "display_field": "name",
+ "group": "devops",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "closed_date",
+   "label": "Completed date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the item was completed. Empty while it is open."
+  },
+  {
+   "name": "external_created_date",
+   "label": "External created date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the item was created in the planning tool."
+  },
+  {
+   "name": "external_updated_date",
+   "label": "External updated date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When the item last changed in the planning tool."
+  },
+  {
+   "name": "id",
+   "label": "ID",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Readable key of the item, such as an issue key (inferred). Compare with native_id."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Title of the item."
+  },
+  {
+   "name": "native_id",
+   "label": "Native ID",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Identifier of the item in the planning tool."
+  },
+  {
+   "name": "previous_native_id",
+   "label": "Previous native IDs",
+   "type": "glide_list",
+   "reference": "sn_devops_base_planning_item",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Records with identifiers the item had earlier, for example before a move."
+  },
+  {
+   "name": "project",
+   "label": "Project",
+   "type": "reference",
+   "reference": "sn_devops_project",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Project in the tool that holds the item."
+  },
+  {
+   "name": "start_date",
+   "label": "Start date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "When work on the item started."
+  },
+  {
+   "name": "tool",
+   "label": "Tool",
+   "type": "reference",
+   "reference": "sn_devops_tool",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Planning tool the item comes from."
+  },
+  {
+   "name": "tool_id",
+   "label": "Tool ID",
+   "type": "string",
+   "max_length": 256,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Identifier of the tool as text. Use the tool reference for joins."
+  },
+  {
+   "name": "url",
+   "label": "URL",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_devops_base_planning_item",
+   "confidence": "instance",
+   "plugin": "DevOps Data Model",
+   "description": "Link to the item in the planning tool."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/installed-with-dev-ops.html"
+ ],
+ "plugin": "DevOps Data Model"
+}

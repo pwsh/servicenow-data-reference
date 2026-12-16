@@ -1,0 +1,55 @@
+{
+  "table": "cmdb_ci_ip_firewall",
+  "label": "IP Firewall",
+  "extends": "cmdb_ci_netgear",
+  "group": "cmdb-network",
+  "description": "A network firewall. Parent of the vendor neutral class cmdb_ci_firewall_device.",
+  "display_field": "name",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/cmdb-ci-class-models/cmdb-ci-class-models-fw.html",
+    "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-tables-details.html"
+  ],
+  "notes": [
+    "The checked instance has no rows, so nothing here was tested against data.",
+    "Query this class to get all firewalls including the children. Devices from a central manager are in cmdb_ci_firewall_device.",
+    "Clusters are in cmdb_ci_firewall_cluster, which is not a child of this class."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_firewall_device",
+      "via": "cmdb_ci_firewall_device extends cmdb_ci_ip_firewall",
+      "why": "Devices with manager and status"
+    },
+    {
+      "table": "cmdb_ci_netgear",
+      "via": "extends cmdb_ci_netgear",
+      "why": "Network device columns"
+    }
+  ],
+  "columns": [
+    {
+      "name": "hardware_os",
+      "label": "Hardware OS",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Operating system the firewall runs.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    },
+    {
+      "name": "hardware_os_version",
+      "label": "Hardware OS Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Version of that operating system. Use it for patch and end of support reports.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100
+    }
+  ],
+  "source": "instance",
+  "display_field_confidence": "inferred"
+}

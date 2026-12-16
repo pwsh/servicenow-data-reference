@@ -1,0 +1,14 @@
+{
+  "table": "cmdb_ci_group",
+  "label": "Group",
+  "extends": "cmdb_ci",
+  "group": "cmdb-core",
+  "source": "instance",
+  "description": "Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every column of its parent classes.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [],
+  "columns": []
+}

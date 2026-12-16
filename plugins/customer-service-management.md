@@ -50,6 +50,7 @@ A paid subscription is normally needed in production. On this developer instance
 |---|---|---|---|---|
 | [`customer_account`](../tables/customer_account.md) | Account | [`core_company`](../tables/core_company.md) | yes | A customer organisation. |
 | [`customer_contact`](../tables/customer_contact.md) | Contact | [`sys_user`](../tables/sys_user.md) | yes | A person at a customer organisation. |
+| [`interaction`](../tables/interaction.md) | Interaction |  | yes | One contact between a person and the service desk, such as a chat, call or walk-up visit. |
 | [`sn_customerservice_case`](../tables/sn_customerservice_case.md) | Case | [`task`](../tables/task.md) | yes | A customer service case: a question or problem reported by a customer of the organisation. |
 | [`sn_customerservice_escalation`](../tables/sn_customerservice_escalation.md) | Escalation | [`task`](../tables/task.md) | yes | An escalation of a customer service case or a customer account, with its reason, manager and approval. |
 | `sn_customerservice_task` | Task | [`task`](../tables/task.md) | no | Task within a case. |
@@ -60,12 +61,12 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 | Package | Tables | Own columns | Curated here |
 |---|---|---|---|
-| CRM Base Entities | 8 | 94 |  |
+| CRM Base Entities | 9 | 101 |  |
 | Case Management Core | 21 | 239 | [`sn_customerservice_case`](../tables/sn_customerservice_case.md), [`sn_customerservice_escalation`](../tables/sn_customerservice_escalation.md) |
 | Conversational Messaging | 3 | 28 |  |
 | Customer Central | 7 | 21 |  |
 | Customer Service integration with Social Media Store | 3 | 25 |  |
-| Interactions Management | 2 | 10 |  |
+| Interactions Management | 14 | 206 | [`interaction`](../tables/interaction.md) |
 | Lookup Verify | 2 | 17 |  |
 | Openframe | 3 | 55 |  |
 | Query rules | 1 | 6 |  |
@@ -79,6 +80,9 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | [`alm_asset`](../tables/alm_asset.md) | `account` | Account | reference | [`customer_account`](../tables/customer_account.md) | Customer account the asset belongs to. |
 | [`alm_asset`](../tables/alm_asset.md) | `consumer` | Consumer | reference | `csm_consumer` | Private customer the asset belongs to. |
 | [`alm_asset`](../tables/alm_asset.md) | `primary_contact` | Primary Contact | reference | [`customer_contact`](../tables/customer_contact.md) | Main customer contact for the asset. |
+| [`ast_contract`](../tables/ast_contract.md) | `account` | Account | reference | [`customer_account`](../tables/customer_account.md) | Customer account the contract is with, for contracts with customers. |
+| [`ast_contract`](../tables/ast_contract.md) | `consumer` | Consumer | reference | `csm_consumer` | Private customer the contract is with. |
+| [`ast_contract`](../tables/ast_contract.md) | `contract_composite` | Contract | composite_field |  | Technical display field built from other columns. Do not filter on it. |
 | [`cmdb_model`](../tables/cmdb_model.md) | `company` | Company | reference | [`core_company`](../tables/core_company.md) | Company the model record belongs to. |
 | [`cmdb_model`](../tables/cmdb_model.md) | `customer_visible` | Customer Visible | boolean |  | If true, the model is visible to customers. |
 | [`cmn_location`](../tables/cmn_location.md) | `consumer` | Consumer | reference | `csm_consumer` | Private customer the location belongs to. |
@@ -263,6 +267,79 @@ Extends [`sys_user`](../tables/sys_user.md). Inherited columns are not repeated 
 |---|---|---|---|---|
 | `account` | Account | reference | [`customer_account`](../tables/customer_account.md) | Account the contact belongs to. |
 | `external_id` | External ID | string |  | Identifier in an outside system, for matching. |
+
+### [`interaction`](../tables/interaction.md) Interaction
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `account` | Account | reference | [`customer_account`](../tables/customer_account.md) | Customer company, for customer service contacts. |
+| `active` | Active | boolean |  | Whether the conversation is still open. |
+| `agent_average_response_time` | Agent Average Response Time | glide_duration |  | Average time the agent took to reply. |
+| `agent_chat` | Agent chat | boolean |  | Whether it was a chat with a live agent. |
+| `application` | Application | reference | `sys_scope` | Application scope the conversation belongs to. |
+| `assigned_at` | Assigned At | glide_date_time |  | When an agent got the conversation. |
+| `assigned_to` | Assigned to | reference | [`sys_user`](../tables/sys_user.md) | Agent who handles the conversation. |
+| `assignment_group` | Assignment group | reference | [`sys_user_group`](../tables/sys_user_group.md) | Group that handles the conversation. |
+| `auto_resolution` | Auto resolution | boolean |  | Whether automatic resolution was involved. |
+| `caller_phone_number` | Caller Phone Number | phone_number_e164 |  | Number the call came from. |
+| `category` | Category | string |  | Category, as text. |
+| `channel_metadata_document` | Channel Metadata Record | document_id |  | Sys_id of the channel's technical record; its table is in channel_metadata_table. |
+| `channel_metadata_table` | Channel Metadata Table | table_name |  | Table name that belongs to channel_metadata_document. |
+| `channel_user_profile` | Channel user profile | reference | `sys_cs_channel_user_profile` | Profile of the person in the chat channel. |
+| `chat_summary` | Chat Summary | string |  | Short account of what was said in the chat. |
+| `client_host` | Client host | string |  | Technical host name of the client. |
+| `client_session_id` | Client Session Id | string |  | Technical session ID of the client. |
+| `closed_at` | Closed | glide_date_time |  | When the conversation ended. |
+| `closed_by` | Closed by | reference | [`sys_user`](../tables/sys_user.md) | Person who closed the conversation. |
+| `company` | Company | reference | [`core_company`](../tables/core_company.md) | Company the conversation is for. |
+| `consumer` | Consumer | reference | `csm_consumer` | Private customer, when the contact is not from a company. |
+| `consumer_profile` | Consumer Profile | reference | `sn_csm_consumer_profile` | Profile of the private customer. |
+| `contact` | Contact | reference | [`customer_contact`](../tables/customer_contact.md) | Customer contact person, for company accounts. |
+| `context` | Context | reference | `v_interaction_context` | Technical link to the conversation's context values. |
+| `context_document` | Context Record | document_id |  | Sys_id of the record with context data. Not the resulting ticket. |
+| `context_table` | Context Table | table_name |  | Table name that belongs to context_document. |
+| `csat_score` | Customer Satisfaction Score | decimal |  | Satisfaction score stored on the conversation. |
+| `direction` | Direction | string |  | Inbound when the requester made contact, outbound when the agent did. |
+| `duration` | Duration | glide_duration |  | Total length of the conversation. |
+| `first_response_wait_time` | First response wait time | glide_duration |  | How long the requester waited for the agent's first reply. |
+| `handling_duration` | Handling duration | glide_duration |  | Time spent to complete the conversation. |
+| `help_requested` | Help requested | boolean |  | Whether the agent asked for help. |
+| `help_requested_conversation` | Help requested conversation | boolean |  | Marks a conversation in which help was asked for. |
+| `hold_duration` | Hold Duration | glide_duration |  | Time the conversation spent on hold. |
+| `internal_transcript` | Internal Transcript | string |  | Full transcript with private messages. Treat as confidential. |
+| `last_msg_sent` | Last msg sent | string |  | Technical sequence ID of the latest message. |
+| `live_handoff_time` | Live Handoff Time | glide_date_time |  | When the conversation was passed to a live agent. |
+| `location` | Location | reference | [`cmn_location`](../tables/cmn_location.md) | Place of the contact, for example a walk-up desk. |
+| `number` | Number | string |  | Readable ID of the conversation. |
+| `opened_at` | Opened | glide_date_time |  | When the conversation started. |
+| `opened_by` | Opened by | reference | [`sys_user`](../tables/sys_user.md) | Account that created the record. Often not the requester. |
+| `opened_for` | Opened for | reference | [`sys_user`](../tables/sys_user.md) | Person who needed help. Use this column to count by requester. |
+| `opened_for_email` | Opened for email | email |  | Email address for reaching the requester. |
+| `opened_for_phone_number` | Opened for phone number | ph_number |  | Phone number for reaching the requester. |
+| `parent` | Parent | reference | [`interaction`](../tables/interaction.md) | Parent conversation, if this one belongs to another. |
+| `provider_application` | Provider application | reference | `sys_cs_provider_application` | Messaging provider setup that carried the conversation. |
+| `recording_url` | Recording URL | url |  | Link to the recording. |
+| `requester_average_response_time` | Requester Average Response Time | glide_duration |  | Average time the requester took to reply. |
+| `resiliency_mode` | Resiliency mode | boolean |  | Technical flag for a fallback mode (inferred). |
+| `sentiment` | Sentiment | decimal |  | Sentiment score as a number. Its scale was not checked. |
+| `short_description` | Short description | string |  | One-line subject of the conversation. |
+| `state` | State | string |  | Progress, as text values. Closed has two values: complete and abandoned. |
+| `state_changed_on` | State Changed On | glide_date_time |  | When the state last changed. |
+| `state_reason` | State Reason | string |  | Why it has this state, for example ended by the user or no activity. |
+| `subcategory` | Subcategory | string |  | Subcategory, as text. |
+| `subtype` | Subtype | string |  | Finer kind of contact below type. |
+| `supervisor_joined_conversation` | Supervisor joined conversation | boolean |  | Whether a supervisor joined. |
+| `system_wrap_up` | System Wrap Up | boolean |  | Technical flag for the wrap-up phase. |
+| `transcript` | Transcript | string |  | Conversation text without private messages. |
+| `transcript_downloaded` | Transcript downloaded by requester | boolean |  | Whether the requester saved a copy of the transcript. |
+| `type` | Type | string |  | Channel: chat, phone, email, walk-up and so on. |
+| `user_language` | User language | string |  | Language of the requester. |
+| `verified` | Verified | boolean |  | Whether the requester's identity was confirmed (inferred). |
+| `virtual_agent` | Virtual agent | boolean |  | Whether the virtual agent took part. |
+| `voice_used` | Voice used | boolean |  | Whether voice was used. |
+| `wait_time` | Wait time | glide_duration |  | How long the requester waited. |
+| `work_notes` | Work notes | journal_input |  | Internal entries. Journal text is kept in sys_journal_field. |
+| `wrap_up_duration` | Wrap Up Duration | glide_duration |  | Time spent on follow-up work after the conversation. |
 
 ### [`sn_customerservice_case`](../tables/sn_customerservice_case.md) Case
 

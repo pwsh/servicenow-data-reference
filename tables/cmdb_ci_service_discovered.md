@@ -232,8 +232,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `department` | `cmn_department` | `department.name` |
 | `location` | `cmn_location` | `location.name` |
 | `asset` | `alm_asset` | `asset.display_name` |
-| `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.?` |
-| `schedule` | `cmn_schedule` | `schedule.?` |
+| `maintenance_schedule` | `cmn_schedule` | `maintenance_schedule.name` |
+| `schedule` | `cmn_schedule` | `schedule.name` |
 | `duplicate_of` | `cmdb_ci` | `duplicate_of.name` |
 | `attested_by` | `sys_user` | `attested_by.name` |
 | `business_unit` | `business_unit` | `business_unit.name` |
@@ -247,9 +247,13 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | From table | Column | Points at |
 |---|---|---|
+| `sn_disco_certmgmt_task` | `application_services` | `cmdb_ci_service_auto` |
 | `cmdb_ci_service` | `parent` | `cmdb_ci_service` |
 | `cmdb_ci_service` | `published_ref` | `cmdb_ci_service` |
 | `service_offering` | `parent` | `cmdb_ci_service` |
+| `sn_apm_tpm_service_software_model` | `business_service` | `cmdb_ci_service` |
+| `sn_devops_step` | `business_service` | `cmdb_ci_service` |
+| `sn_disco_firewall_rule_task` | `service` | `cmdb_ci_service` |
 | `sn_vul_entry` | `service` | `cmdb_ci_service` |
 | `sn_vul_entry` | `services` | `cmdb_ci_service` |
 | `sn_vulc_test` | `service` | `cmdb_ci_service` |
@@ -257,6 +261,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `svc_ci_assoc` | `service_id` | `cmdb_ci_service` |
 | `task` | `business_service` | `cmdb_ci_service` |
 | `alm_asset` | `ci` | `cmdb_ci` |
+| `alm_entitlement` | `allocated_to` | `cmdb_ci` |
+| `apm_app_indicator_score` | `cmdb_ci_business_app` | `cmdb_ci` |
+| `apm_app_score` | `cmdb_ci_business_app` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
 | `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
 | `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | `cmdb_ci` |
@@ -266,13 +273,21 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci_lb_service` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_lb_vlan` | `load_balancer` | `cmdb_ci` |
 | `cmdb_ci_network_adapter` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_ci_outage` | `cmdb_ci` | `cmdb_ci` |
+| `cmdb_health_result` | `ci` | `cmdb_ci` |
+| `cmdb_key_value` | `configuration_item` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
+| `cmdb_sam_sw_install` | `installed_on` | `cmdb_ci` |
 | `cmdb_serial_number` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_software_instance` | `installed_on` | `cmdb_ci` |
+| `contract_rel_ci` | `ci_item` | `cmdb_ci` |
+| `fm_expense_line` | `ci` | `cmdb_ci` |
+| `incident_alert` | `source_ci` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_devops_step` | `configuration_item` | `cmdb_ci` |
 | `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
