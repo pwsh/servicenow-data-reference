@@ -69,10 +69,10 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 | medium | Cloud Discovery (Cloud Discovery Workspace) | Part of Discovery (com.snc.discovery, already installed); workspace is an add-on, id unverified | plugin | IT Operations Management | `cmdb_ci_cloud_service_account`, `cmdb_ci_cloud_org`, `cmdb_ci_cloud_database`, `cmdb_ci_cloud_load_balancer`, `cmdb_ci_vm_instance` |
 | medium | CMDB Health, CMDB Data Manager and Data Certification (CMDB Workspace) | Part of the CMDB / platform; CMDB Workspace scope sn_cmdb_ws | plugin | CMDB / Data quality | `sn_cmdb_ws_attestation_task_to_ci`, `cmdb_ci_end_of_life_ledger`, `cmdb_ci_state_management_task_to_ci`, `cmdb_health_* (unverified)` |
 | low | Cloud Provisioning and Governance | Plugin id unverified | plugin | IT Operations Management | `unverified (cmdb_ci_cloud_* classes and cloud catalog item tables)` |
-| low | Enterprise Asset Management | Store app, scope unverified | store_app | IT Asset Management | `unverified, see the install pages` |
+| low | Enterprise Asset Management | sn_eam (store app) | store_app | IT Asset Management | `unverified, see the install pages` |
 | low | Hardware Asset Management Professional | sn_hamp (store app) | store_app | IT Asset Management | `sn_hamp_hw_product_model`, `sn_hamp_hw_manufacturer`, `sn_hamp_hw_product`, `sn_hamp_rma_request`, `sn_hamp_hardware_disposal`, `sn_hamp_asset_audit`, `sn_hamp_lifecycle_definition`, `sn_itam_common_asset_order`, `sn_itam_common_shipment` |
 | low | HR Service Delivery | sn_hr_core and sn_hr_service_delivery (ids unverified); AI-native install bundle sn_hr_ia | plugin | Employee Workflow | `sn_hr_core_case (unverified)`, `sn_hr_core_profile (unverified)`, `sn_hr_core_task (unverified)`, `sn_hr_core_service (unverified)` |
-| low | ITOM AIOps and Health Log Analytics | com.snc.pa.premium is a prerequisite for the HLA content; AIOps apps are installed through Setup Hub (ids unverified) | store_app | IT Operations Management | `em_alert (unverified)`, `em_event (unverified)`, `em_alert_group (unverified)` |
+| low | ITOM AIOps and Health Log Analytics | sn_occ (Health Log Analytics) and sn_sow_aiops (AIOps Experience), store apps | store_app | IT Operations Management | `em_alert (unverified)`, `em_event (unverified)`, `em_alert_group (unverified)` |
 | low | Performance Analytics | com.snc.pa.premium (premium; base com.snc.pa unverified) | plugin | Platform | `pa_indicators`, `pa_scores`, `pa_dashboards (names unverified)` |
 
 ### Common Service Data Model (CSDM) plugin
@@ -115,7 +115,7 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 
 - Why: Applies the asset model to non-IT assets (facilities, healthcare, OT). Lower priority until HAM is in.
 - Links to: `alm_asset`, `cmdb_model`, `cmn_location`
-- On a PDI: Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Scope not confirmed.
+- On a PDI: Not available on developer instances (confirmed on this one, 2026-12-16, version 11.0.1); its dependency sn_itam_common is not available either. Documenting it needs an export from a licensed instance.
 - Export with: `--catalog (find tables after install)`
 - Source: https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/installing-eam.html
 - Source: https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/installed-with-eam.html
@@ -142,7 +142,7 @@ Plugins and store apps worth installing on the developer instance next, ordered 
 
 - Why: Builds on Event Management (installed): alerts, anomalies and log findings link to CIs and create incidents. Event Management is already there, so AIOps adds alert grouping and insight tables. Needs Performance Analytics.
 - Links to: `cmdb_ci`, `incident`, `cmdb_ci_service`
-- On a PDI: Unknown. Needs the full Performance Analytics subscription for HLA, and data to show anything.
+- On a PDI: sn_occ 40.5.2 did not install on this instance (2026-12-16): its dependency sn_hla_admin_exper is blocked. sn_sow_aiops 27.2.68 passed the checks, not installed yet.
 - Export with: `--catalog`
 - Source: https://www.servicenow.com/docs/r/it-operations-management/install-aiops-plugins.html
 - Source: https://www.servicenow.com/docs/r/it-operations-management/health-log-analytics/hla-install.html

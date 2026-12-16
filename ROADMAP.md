@@ -149,4 +149,4 @@ To build when the research and the list of apps are complete. Goal: go from an e
 - **One list file** with every plugin and app: id, version used here, order, demo data yes or no, the tables that should have rows afterwards.
 - **Report:** per item installed, already there, failed (with the reason), not available, or installed without demo data. Saved to a file without the instance name.
 - **Safe to run again:** compares the instance with the list and only does what is missing. It should offer a check-only mode, and retry failed items.
-- Known limits to handle: demo data can only be chosen at the first install, `sn_hamp` is not available on developer instances, some roles can only be granted by hand, and a newer app version may be the only one offered.
+- Known limits to handle: demo data can only be chosen at the first install, `sn_hamp`, `sn_eam`, `sn_itam_common` and `sn_occ` cannot be installed on developer instances (`tools/install_apps.py` skips such apps, because one of them makes the whole batch fail), some roles can only be granted by hand, and a newer app version may be the only one offered.

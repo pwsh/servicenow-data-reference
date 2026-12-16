@@ -27,6 +27,9 @@ Demo data has to be chosen when an app is FIRST installed. The API refuses an ap
 version ("no upgrade necessary"), so this script cannot add demo data to it later; ServiceNow's workaround is
 Now Support article KB0722909. --reinstall therefore applies to plugins only.
 
+Some store apps are not offered on developer instances (for example sn_eam, sn_hamp). --list marks them BLOCKED and
+--install skips them, also when only a dependency is blocked, because one such app makes the whole batch fail.
+
 A package is a plugin id (com.snc.x), an app scope (sn_x), scope@version, or <app sys_id>@version.
 
 --list works on a Brazil developer instance: sys_remote_app is readable, sys_store_app answers HTTP 403.
@@ -50,7 +53,8 @@ sys.path.append(str(Path(__file__).resolve().parent))
 from export_instance import Client, flat, make_client  # noqa: E402
 
 PLUGIN_FIELDS = ["id", "name", "active", "version", "requires", "sys_id"]
-APP_FIELDS = ["name", "scope", "version", "latest_version", "active", "sys_id"]
+APP_FIELDS = ["name", "scope", "version", "latest_version", "active", "sys_id",
+              "block_install", "indicators", "dependencies"]
 APP_TABLES = ["sys_remote_app", "sys_store_app"]     # available apps first, then known store apps
 SYS_ID = re.compile(r"[0-9a-f]{32}")
 DEV_HOST = re.compile(r"https://dev\d+\.service-now\.com")
@@ -94,11 +98,35 @@ def load_apps(cl) -> tuple[dict[str, list[dict]], dict[str, dict], list[str]]:
         rows.sort(key=lambda r: vkey(r["_version"]), reverse=True)
     installed = {}
     try:
-        installed = {r["scope"]: r for r in read_table(cl, "sys_scope", ["name", "scope", "version", "sys_id"])
-                     if r.get("scope") and r["scope"] != "global"}
+        installed = {r["scope"]: r for r in read_table(cl, "sys_scope", ["name", "scope", "version", "active", "sys_id"])
+                     if r.get("scope") and r["scope"] != "global"
+                     # A removed or never installed store app can leave an inactive record without a version.
+                     and (r.get("version") or str(r.get("active")).lower() != "false")}
     except ReadError as e:
         problems.append(str(e))
     return apps, installed, problems
+
+
+def blocked(scope: str, apps: dict, installed: dict, path: tuple = ()) -> str:
+    """Why this app cannot be installed here, or "". Follows its dependencies, because one blocked app fails a batch."""
+    row = next((r for r in apps.get(scope, []) if r["_table"] == "sys_remote_app"), None)
+    if not row or scope in path:
+        return ""
+    if str(row.get("block_install")).lower() == "true":
+        try:
+            why = "; ".join(i.get("tooltip") or i.get("message") or "" for i in json.loads(row.get("indicators") or "[]")
+                            if i.get("type") == "error")
+        except (ValueError, AttributeError, TypeError):
+            why = ""
+        return why or "the store blocks its installation on this instance"
+    for dep in (row.get("dependencies") or "").split(","):
+        name, _, version = dep.strip().partition(":")
+        if not name or version == "sys" or (name in installed and vkey(installed[name].get("version")) >= vkey(version)):
+            continue      # a plugin, or already there
+        why = blocked(name, apps, installed, path + (scope,))
+        if why:
+            return f"needs {name}: {why}"
+    return ""
 
 
 def is_active(plugin: dict) -> bool:
@@ -122,7 +150,9 @@ def cmd_list(cl, text: str, with_installed: bool) -> int:
         if text in f"{scope} {r.get('name')}".lower() and (with_installed or scope not in installed):
             n += 1
             have = f"installed {installed[scope].get('version') or ''}" if scope in installed else "available"
-            print(f"  {have:20}  {scope}  |  {r.get('name')}  {r['_version']}  ({r['_table']})")
+            why = "" if scope in installed else blocked(scope, apps, installed)
+            print(f"  {'BLOCKED' if why else have:20}  {scope}  |  {r.get('name')}  {r['_version']}  ({r['_table']})"
+                  + (f"  {why}" if why else ""))
     print(f"  {n} shown of {len(apps)}")
     for p in problems:
         print(f"  could not read {p}")
@@ -209,6 +239,10 @@ def resolve(cl, specs: list[str], demo: bool, reinstall: bool) -> tuple[list[dic
             if inst and vkey(have) >= vkey(version):
                 notes.append(f"{key}: {have} already installed, skipped (the API refuses the same version)"
                              + ("; for demo data see KB0722909 on Now Support" if demo else ""))
+                continue
+            why = blocked(key, apps, installed)
+            if why:
+                notes.append(f"{key}: SKIPPED, cannot be installed here ({why})")
                 continue
             if inst:
                 notes.append(f"{key}: {have} is installed; this CHANGES it to {version}")
@@ -297,6 +331,8 @@ def watch(cl, progress_id: str, result_id: str, max_minutes: int) -> int:
     for i in items:
         print(f"  {i.get('state'):12} {i.get('name')} {i.get('version') or ''}  {i.get('status_message') or ''}".rstrip())
     ok = status == "2" and plan.get("state") == "Installed" and all(i.get("state") == "Installed" for i in items)
+    if not ok and any(i.get("state") == "Ready" for i in items):
+        print("  Ready means checked but not installed. Send those packages again without the invalid ones.")
     print("All packages installed. You can run the exports now." if ok else "Not everything was installed; see above.")
     return 0 if ok else 1
 

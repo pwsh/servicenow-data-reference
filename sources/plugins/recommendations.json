@@ -3,7 +3,7 @@
   "items": [
     {
       "name": "Enterprise Asset Management",
-      "id": "Store app, scope unverified",
+      "id": "sn_eam (store app)",
       "kind": "store_app",
       "area": "IT Asset Management",
       "why": "Applies the asset model to non-IT assets (facilities, healthcare, OT). Lower priority until HAM is in.",
@@ -15,7 +15,7 @@
         "cmdb_model",
         "cmn_location"
       ],
-      "pdi": "Store app, installed from All > System Applications > All Available Applications. The docs say entitlements are not needed on non-production instances, so a PDI should work (unconfirmed on this instance). Scope not confirmed.",
+      "pdi": "Not available on developer instances (confirmed on this one, 2026-12-16, version 11.0.1); its dependency sn_itam_common is not available either. Documenting it needs an export from a licensed instance.",
       "export_hint": "--catalog (find tables after install)",
       "priority": "low",
       "doc_sources": [
@@ -149,7 +149,7 @@
     },
     {
       "name": "ITOM AIOps and Health Log Analytics",
-      "id": "com.snc.pa.premium is a prerequisite for the HLA content; AIOps apps are installed through Setup Hub (ids unverified)",
+      "id": "sn_occ (Health Log Analytics) and sn_sow_aiops (AIOps Experience), store apps",
       "kind": "store_app",
       "area": "IT Operations Management",
       "why": "Builds on Event Management (installed): alerts, anomalies and log findings link to CIs and create incidents. Event Management is already there, so AIOps adds alert grouping and insight tables. Needs Performance Analytics.",
@@ -163,7 +163,7 @@
         "incident",
         "cmdb_ci_service"
       ],
-      "pdi": "Unknown. Needs the full Performance Analytics subscription for HLA, and data to show anything.",
+      "pdi": "sn_occ 40.5.2 did not install on this instance (2026-12-16): its dependency sn_hla_admin_exper is blocked. sn_sow_aiops 27.2.68 passed the checks, not installed yet.",
       "export_hint": "--catalog",
       "priority": "low",
       "doc_sources": [
