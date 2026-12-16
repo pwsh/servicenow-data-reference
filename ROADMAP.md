@@ -96,3 +96,18 @@
 ### SQL Server versions of the queries (2026-12-15)
 - `tools/build_mssql.py` generates `queries/mssql/` (21 files, 46 complete T-SQL statements) from the ANSI blocks in `queries/*.md`. It checks syntax leftovers, aliases and columns. All statements also parse in Microsoft's ScriptDom parser (161.9142.1) for SQL Server 2016, 2017 and 2022. Nothing has been run on a SQL Server yet.
 - Hardware Asset Management (`sn_hamp`) is not available on developer instances, so it cannot be exported with the current method.
+
+### Installing apps with demo data (2026-12-15)
+- `tools/install_apps.py` lists, installs and upgrades plugins and store apps through the CI/CD API. Reading `sys_remote_app` works on the developer instance; `sys_store_app` answers HTTP 403.
+- Loading demo data into the installed `sn_risk` 23.0.3 failed: the batch ended as `Invalid` because the app was already at that version. Demo data has to be chosen at the first install. The product docs say the same and point to Now Support article KB0722909 for adding it later.
+- **Demo data needed** (installed without it at first; loaded from the web interface afterwards, ticked where the row counts of `sources/instance-modules-apps` show data):
+  - [x] `sn_compliance` (1,994 controls)
+  - [x] `sn_risk` (626 risks, 0 before)
+  - [x] `sn_vdr_risk_asmt` (135 assessments)
+  - [x] `sn_vulc` (5,058 test results)
+  - [x] `sn_cs_sm` (13 customer service cases; not proof for this app itself)
+  - [ ] `sn_tanium_integ` (its 5 tables are still empty; not known whether it ships demo data for them)
+  - [x] `sn_vul` (10,015 vulnerable items)
+  - [x] `sn_bia` (20 analyses)
+  - [ ] `sn_si` (reloaded, but `sn_si_incident` still counts 0)
+- Follow-ups: find out why `sn_si_incident` is empty or hidden; run queries 19 and 21 on the demo data.

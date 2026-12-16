@@ -121,6 +121,15 @@ python -I tools/export_instance.py --catalog --out sources/instance-sir
 python -I tools/export_instance.py --languages en,de --subclasses --counts --prefix sn_vul_,sn_sec_,sn_si_,sn_ti_,sn_bia_,sn_bcm_,sn_grc_,sn_doc_ --out sources/instance-apps
 ```
 
+`tools/install_apps.py` lists and installs plugins and store apps on a developer instance through the CI/CD API, with demo data if wanted. It uses the same environment variables. Unlike the export, it changes the instance, so it only prints the plan unless `--yes` is given. The user needs the `admin` or `sn_cicd.sys_ci_automation` role. Choose demo data at the first install: the API refuses an app that is already at the requested version, so demo data cannot be added later this way. Listing and that refusal are confirmed on a developer instance; a successful install has only been tested against a simulated server:
+
+```
+python -I tools/install_apps.py --list grc                                                # what can be installed
+python -I tools/install_apps.py --install com.snc.grc_policy_dep,sn_risk --demo-data        # plan only
+python -I tools/install_apps.py --install com.snc.grc_policy_dep,sn_risk --demo-data --yes  # install and wait
+python -I tools/install_apps.py --rows sn_risk                                             # row counts, to see what demo data added
+```
+
 `tools/plugin_inventory.py` compares the per-install exports in order and writes `sources/plugins/inventory.json` (what each install added). A `--prefix` export is not compared with the previous snapshot; its tables are listed by owning package under `app_tables` and rendered to `plugins/<slug>-catalog.md`. Plugin descriptions live in `sources/plugins/<slug>.json` ([format](tools/PLUGIN_FORMAT.md)); `tools/build.py` renders them to `plugins/`.
 
 After changing SQL in `queries/*.md`, run `python -I tools/build_mssql.py` to regenerate the T-SQL versions, then `tools/build.py`. `--check` only reports whether they are out of date.
