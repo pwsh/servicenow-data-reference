@@ -1,0 +1,54 @@
+{
+  "table": "cmdb_outage_ci_mtom",
+  "label": "Affected CIs",
+  "extends": null,
+  "group": "cmdb-service",
+  "description": "Links an outage to a further CI it affected, one row per CI. The main CI of the outage is on the outage itself.",
+  "display_field": null,
+  "doc_sources": [],
+  "notes": [
+    "The main CI (cmdb_ci_outage.cmdb_ci) can also be listed here, so remove doubles before you count (inferred).",
+    "A CI listed here was affected. That does not prove that it was fully down. Read the type of the outage.",
+    "Joining outages to this table repeats the outage. Do not add up durations after the join.",
+    "Times and type are on the outage. This table has no columns of its own besides the two references.",
+    "No docs page names this table. The text rests on its label and references.",
+    "The checked instance has no rows, although it has 407 outages."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci_outage",
+      "via": "cmdb_outage_ci_mtom.outage -> cmdb_ci_outage",
+      "why": "Times, type and main CI"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "cmdb_outage_ci_mtom.ci_item -> cmdb_ci",
+      "why": "Affected CI"
+    }
+  ],
+  "columns": [
+    {
+      "name": "ci_item",
+      "label": "Configuration Item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "CI that was affected.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "outage",
+      "label": "Outage",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_outage",
+      "description": "Outage that affected the CI.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    }
+  ],
+  "source": "instance"
+}

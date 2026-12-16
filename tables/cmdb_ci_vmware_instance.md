@@ -202,6 +202,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci_outage` | `cmdb_ci` | `cmdb_ci` |
 | `cmdb_health_result` | `ci` | `cmdb_ci` |
 | `cmdb_key_value` | `configuration_item` | `cmdb_ci` |
+| `cmdb_outage_ci_mtom` | `ci_item` | `cmdb_ci` |
 | `cmdb_rel_ci` | `child` | `cmdb_ci` |
 | `cmdb_rel_ci` | `parent` | `cmdb_ci` |
 | `cmdb_sam_sw_install` | `installed_on` | `cmdb_ci` |

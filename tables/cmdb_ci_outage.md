@@ -74,6 +74,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | From table | Column | Points at |
 |---|---|---|
+| `cmdb_outage_ci_mtom` | `outage` | `cmdb_ci_outage` |
 | `task_outage` | `outage` | `cmdb_ci_outage` |
 
 ## Related tables and join paths
@@ -81,6 +82,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 - `cmdb_ci` — via cmdb_ci_outage.cmdb_ci -> cmdb_ci. CI or service that was down.
 - `task_outage` — via task_outage.outage -> cmdb_ci_outage. Related incidents, problems and changes.
 - `task` — via cmdb_ci_outage.task_number -> task. Directly linked task.
+- `cmdb_outage_ci_mtom` — via cmdb_outage_ci_mtom.outage -> cmdb_ci_outage. Further CIs of the outage
 
 ## Notes for models
 

@@ -322,6 +322,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmdb_ci_outage` | `cmdb_ci` | reference | 0 |
 | `cmdb_health_result` | `ci` | reference | 0 |
 | `cmdb_key_value` | `configuration_item` | reference | 0 |
+| `cmdb_outage_ci_mtom` | `ci_item` | reference | 0 |
 | `cmdb_rel_ci` | `child` | reference | 0 |
 | `cmdb_rel_ci` | `parent` | reference | 0 |
 | `cmdb_sam_sw_install` | `installed_on` | reference | 0 |
@@ -489,6 +490,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `cmdb_outage_ci_mtom` | `outage` | reference | 0 |
 | `task_outage` | `outage` | reference | 0 |
 
 ## → `cmdb_ci_query_based_service` (display field `name`)

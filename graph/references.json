@@ -875,6 +875,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_outage_ci_mtom",
+  "column": "ci_item",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_rel_ci",
   "column": "child",
   "to_table": "cmdb_ci",
@@ -1375,6 +1382,13 @@
   "from_table": "cmdb_ci_ip_address",
   "column": "nic",
   "to_table": "cmdb_ci_network_adapter",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_outage_ci_mtom",
+  "column": "outage",
+  "to_table": "cmdb_ci_outage",
   "type": "reference",
   "confidence": "instance"
  },

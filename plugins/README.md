@@ -75,6 +75,7 @@ The plugins were installed one after another on the same developer instance, wit
 | `instance-sir-app` | Security Incident Response (store app sn_si 14.4.4) | `instance-vr-app` | 2 | 5 | 10 |  |
 | `instance-modules` | Several store apps in one step: GRC (compliance, risk, audit, third-party risk), Configuration Compliance, Customer Service, Field Service, project and financial management, AI Control Tower and Service Graph Connectors | `instance-sir-app` | 47 | 787 | 444 | Many apps were installed before this export, so it shows which package owns each table and column but not which install brought it. |
 | `instance-hr` | HR Service Delivery (core, Employee Relations, Lifecycle Events), Performance Analytics Premium, CSDM Activation, AIOps Experience and Cloud Discovery Workspace | `instance-modules` | 4 | 125 | 85 | Several plugins and store apps were installed before this export, so it shows which package owns each table and column but not which install brought it. |
+| `instance-outage` | unknown | `instance-hr` | 1 | 38 | 20 |  |
 
 ## Recommended plugins to add
 

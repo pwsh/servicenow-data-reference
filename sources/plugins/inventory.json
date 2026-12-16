@@ -43892,6 +43892,647 @@
      "table_curated": true
     }
    ]
+  },
+  {
+   "export": "instance-outage",
+   "exported_at": "2026-12-16T22:56:26+00:00",
+   "installed": "unknown",
+   "note": null,
+   "compared_with": "instance-hr",
+   "counts": {
+    "tables": 1,
+    "columns": 38,
+    "choices": 20
+   },
+   "new_tables": [
+    {
+     "name": "cmdb_outage_ci_mtom",
+     "label": "Affected CIs",
+     "extends": null,
+     "package": "Configuration Management (CMDB)",
+     "curated": true
+    }
+   ],
+   "new_columns": [
+    {
+     "table": "alm_asset",
+     "column": "purchase_line",
+     "label": "Purchase order line",
+     "type": "reference",
+     "reference": "proc_po_item",
+     "max_length": 32,
+     "active": true,
+     "package": "Procurement",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "alm_asset",
+     "column": "receiving_line",
+     "label": "Receiving line",
+     "type": "reference",
+     "reference": "proc_rec_slip_item",
+     "max_length": 32,
+     "active": true,
+     "package": "Procurement",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "change_request",
+     "column": "devops_change",
+     "label": "DevOps change",
+     "type": "boolean",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "DevOps Data Model",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "change_request",
+     "column": "risk_value",
+     "label": "Risk value",
+     "type": "integer",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Change Management - Risk Assessment",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "accessibility_level",
+     "label": "Accessibility level",
+     "type": "choice",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "apm_application_family",
+     "label": "Application family",
+     "type": "reference",
+     "reference": "apm_application_family",
+     "max_length": 32,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "apm_application_profile",
+     "label": "Application scoring profile",
+     "type": "reference",
+     "reference": "apm_application_profile",
+     "max_length": 32,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "application_category",
+     "label": "Application category",
+     "type": "reference",
+     "reference": "apm_application_category",
+     "max_length": 32,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "migration_strategy",
+     "label": "Migration Strategy",
+     "type": "choice",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "planned_disposition",
+     "label": "Planned disposition",
+     "type": "choice",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "planned_disposition_date",
+     "label": "Planned disposition date",
+     "type": "glide_date",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "CMDB CI Class Models",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "portfolio",
+     "label": "Portfolio",
+     "type": "reference",
+     "reference": "pm_portfolio",
+     "max_length": 32,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "reasoning",
+     "label": "Reasoning",
+     "type": "string",
+     "reference": null,
+     "max_length": 1000,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "target_business_app",
+     "label": "Target Business Application",
+     "type": "reference",
+     "reference": "cmdb_ci_business_app",
+     "max_length": 32,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_ci_information_object",
+     "column": "sn_apm_data_domain",
+     "label": "Data domain",
+     "type": "reference",
+     "reference": "sn_apm_data_domain",
+     "max_length": 32,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "cmdb_outage_ci_mtom",
+     "column": "ci_item",
+     "label": "Configuration Item",
+     "type": "reference",
+     "reference": "cmdb_ci",
+     "max_length": 32,
+     "active": true,
+     "package": "Configuration Management (CMDB)",
+     "table_curated": true,
+     "table_is_new": true
+    },
+    {
+     "table": "cmdb_outage_ci_mtom",
+     "column": "outage",
+     "label": "Outage",
+     "type": "reference",
+     "reference": "cmdb_ci_outage",
+     "max_length": 32,
+     "active": true,
+     "package": "Configuration Management (CMDB)",
+     "table_curated": true,
+     "table_is_new": true
+    },
+    {
+     "table": "cmdb_outage_ci_mtom",
+     "column": "sys_created_by",
+     "label": "Created by",
+     "type": "string",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "",
+     "table_curated": true,
+     "table_is_new": true
+    },
+    {
+     "table": "cmdb_outage_ci_mtom",
+     "column": "sys_created_on",
+     "label": "Created",
+     "type": "glide_date_time",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "",
+     "table_curated": true,
+     "table_is_new": true
+    },
+    {
+     "table": "cmdb_outage_ci_mtom",
+     "column": "sys_mod_count",
+     "label": "Updates",
+     "type": "integer",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "",
+     "table_curated": true,
+     "table_is_new": true
+    },
+    {
+     "table": "cmdb_outage_ci_mtom",
+     "column": "sys_updated_by",
+     "label": "Updated by",
+     "type": "string",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "",
+     "table_curated": true,
+     "table_is_new": true
+    },
+    {
+     "table": "cmdb_outage_ci_mtom",
+     "column": "sys_updated_on",
+     "label": "Updated",
+     "type": "glide_date_time",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "",
+     "table_curated": true,
+     "table_is_new": true
+    },
+    {
+     "table": "incident",
+     "column": "actions_taken",
+     "label": "Actions taken",
+     "type": "journal_input",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "lessons_learned",
+     "label": "Findings",
+     "type": "html",
+     "reference": null,
+     "max_length": 65000,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "major_incident_state",
+     "label": "Major incident state",
+     "type": "string",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "overview",
+     "label": "Overview",
+     "type": "html",
+     "reference": null,
+     "max_length": 65000,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "promoted_by",
+     "label": "Promoted by",
+     "type": "reference",
+     "reference": "sys_user",
+     "max_length": 32,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "promoted_on",
+     "label": "Promoted",
+     "type": "glide_date_time",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "proposed_by",
+     "label": "Proposed by",
+     "type": "reference",
+     "reference": "sys_user",
+     "max_length": 32,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "proposed_on",
+     "label": "Proposed",
+     "type": "glide_date_time",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "timeline",
+     "label": "Timeline",
+     "type": "html",
+     "reference": null,
+     "max_length": 1024000,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "incident",
+     "column": "trigger_rule",
+     "label": "Trigger Rule",
+     "type": "reference",
+     "reference": "major_incident_trigger_rule",
+     "max_length": 32,
+     "active": true,
+     "package": "Global",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "sc_req_item",
+     "column": "quantity_sourced",
+     "label": "Quantity Sourced",
+     "type": "integer",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Procurement",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "sc_req_item",
+     "column": "received",
+     "label": "Received",
+     "type": "boolean",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Procurement",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "sc_req_item",
+     "column": "sourced",
+     "label": "Sourced",
+     "type": "boolean",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Procurement",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "sc_request",
+     "column": "sourceable",
+     "label": "Sourceable",
+     "type": "boolean",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Procurement",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "sc_request",
+     "column": "sourced",
+     "label": "Sourced",
+     "type": "boolean",
+     "reference": null,
+     "max_length": 40,
+     "active": true,
+     "package": "Procurement",
+     "table_curated": true,
+     "table_is_new": false
+    },
+    {
+     "table": "task",
+     "column": "cmdb_ci_business_app",
+     "label": "Business Application",
+     "type": "reference",
+     "reference": "cmdb_ci_business_app",
+     "max_length": 32,
+     "active": true,
+     "package": "Enterprise Architecture",
+     "table_curated": true,
+     "table_is_new": false
+    }
+   ],
+   "new_choices": [
+    {
+     "table": "change_request",
+     "column": "category",
+     "value": "DevOps",
+     "label": "DevOps",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "accessibility_level",
+     "value": "a",
+     "label": "A (lowest)",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "accessibility_level",
+     "value": "aa",
+     "label": "AA (mid-range)",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "accessibility_level",
+     "value": "aaa",
+     "label": "AAA (highest)",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "group_by",
+     "value": "apm_application_family",
+     "label": "Application Family",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "group_by",
+     "value": "application_category",
+     "label": "Application Category",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "group_by",
+     "value": "manufacturer",
+     "label": "Manufacture",
+     "inactive": true,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "group_by",
+     "value": "rel_parent",
+     "label": "Business Capability",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "migration_strategy",
+     "value": "refactor",
+     "label": "Refactor",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "migration_strategy",
+     "value": "rehost",
+     "label": "Rehost",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "migration_strategy",
+     "value": "replatform",
+     "label": "Replatform",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "migration_strategy",
+     "value": "repurchase",
+     "label": "Repurchase",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "planned_disposition",
+     "value": "invest",
+     "label": "Invest",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "planned_disposition",
+     "value": "migrate",
+     "label": "Migrate",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "planned_disposition",
+     "value": "retire",
+     "label": "Retire",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "cmdb_ci_business_app",
+     "column": "planned_disposition",
+     "value": "sustain",
+     "label": "Sustain",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "incident",
+     "column": "major_incident_state",
+     "value": "accepted",
+     "label": "Accepted",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "incident",
+     "column": "major_incident_state",
+     "value": "canceled",
+     "label": "Canceled",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "incident",
+     "column": "major_incident_state",
+     "value": "proposed",
+     "label": "Proposed",
+     "inactive": false,
+     "table_curated": true
+    },
+    {
+     "table": "incident",
+     "column": "major_incident_state",
+     "value": "rejected",
+     "label": "Rejected",
+     "inactive": false,
+     "table_curated": true
+    }
+   ]
   }
  ],
  "app_tables": [

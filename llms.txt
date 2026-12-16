@@ -216,6 +216,7 @@
 - [cmdb_ci_service_calculated](tables/cmdb_ci_service_calculated.md) — Calculated Application Service: Dynamic application service whose members follow cmdb_rel_ci relationships automatically; legacy business services conve
 - [cmdb_ci_service_discovered](tables/cmdb_ci_service_discovered.md) — Mapped Application Service: Application service created by Service Mapping (top-down), by manual population, or by the application service API; each
 - [cmdb_ci_service_technical](tables/cmdb_ci_service_technical.md) — Technology Management Service: CSDM Technology Management Service (formerly Technical Service): provider-focused technology published to service owners
+- [cmdb_outage_ci_mtom](tables/cmdb_outage_ci_mtom.md) — Affected CIs: Links an outage to a further CI it affected, one row per CI. The main CI of the outage is on the outage itself.
 - [service_offering](tables/service_offering.md) — Offering: A stratified option of a service (availability, geography, environment, pricing, support) that consumers actually pick. 
 - [svc_ci_assoc](tables/svc_ci_assoc.md) — Service Configuration Item Association: Binds an application service to a CI to record which CIs belong to the service.
 
@@ -535,6 +536,10 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [queries/28-accountability-and-ownership.md](queries/28-accountability-and-ownership.md)
 - [queries/29-keyword-research-all-text.md](queries/29-keyword-research-all-text.md)
 - [queries/30-load-balancer-endpoint-business-units.md](queries/30-load-balancer-endpoint-business-units.md)
+- [queries/31-contracts-ending-soon.md](queries/31-contracts-ending-soon.md)
+- [queries/32-purchase-order-to-asset-and-cost-center.md](queries/32-purchase-order-to-asset-and-cost-center.md)
+- [queries/33-applications-on-end-of-life-technology.md](queries/33-applications-on-end-of-life-technology.md)
+- [queries/34-outages-by-service.md](queries/34-outages-by-service.md)
 - [queries/mssql/01-ci-ownership-and-cost-center.md](queries/mssql/01-ci-ownership-and-cost-center.md)
 - [queries/mssql/02-cost-center-rollup.md](queries/mssql/02-cost-center-rollup.md)
 - [queries/mssql/03-group-membership.md](queries/mssql/03-group-membership.md)
@@ -565,5 +570,9 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [queries/mssql/28-accountability-and-ownership.md](queries/mssql/28-accountability-and-ownership.md)
 - [queries/mssql/29-keyword-research-all-text.md](queries/mssql/29-keyword-research-all-text.md)
 - [queries/mssql/30-load-balancer-endpoint-business-units.md](queries/mssql/30-load-balancer-endpoint-business-units.md)
+- [queries/mssql/31-contracts-ending-soon.md](queries/mssql/31-contracts-ending-soon.md)
+- [queries/mssql/32-purchase-order-to-asset-and-cost-center.md](queries/mssql/32-purchase-order-to-asset-and-cost-center.md)
+- [queries/mssql/33-applications-on-end-of-life-technology.md](queries/mssql/33-applications-on-end-of-life-technology.md)
+- [queries/mssql/34-outages-by-service.md](queries/mssql/34-outages-by-service.md)
 - [queries/mssql/README.md](queries/mssql/README.md)
 - [queries/README.md](queries/README.md)

@@ -33,6 +33,11 @@
       "table": "task",
       "via": "cmdb_ci_outage.task_number -> task",
       "why": "Directly linked task."
+    },
+    {
+      "table": "cmdb_outage_ci_mtom",
+      "via": "cmdb_outage_ci_mtom.outage -> cmdb_ci_outage",
+      "why": "Further CIs of the outage"
     }
   ],
   "columns": [

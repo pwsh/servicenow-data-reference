@@ -45,7 +45,7 @@ Each file answers one question three ways: **REST Table API** (with `sysparm_dis
 | [31-contracts-ending-soon.md](31-contracts-ending-soon.md) | Contracts that end before a date, the last day to act, and what they cover | `ast_contract` | `clm_m2m_contract_asset`, `contract_rel_ci`, reference columns |
 | [32-purchase-order-to-asset-and-cost-center.md](32-purchase-order-to-asset-and-cost-center.md) | Which assets an order produced and which cost center has them now | `proc_po_item` | `alm_asset.purchase_line`, `receiving_line` |
 | [33-applications-on-end-of-life-technology.md](33-applications-on-end-of-life-technology.md) | Applications on technology that is out of support or soon will be | `cmdb_ci_business_app` | `sn_apm_tpm_discovered_technology` |
-| [34-outages-by-service.md](34-outages-by-service.md) | Outages in a period, minutes lost per service without double counting, availability | `cmdb_ci_outage` | `cmdb_ci_outage.cmdb_ci`, `task_outage` |
+| [34-outages-by-service.md](34-outages-by-service.md) | Outages in a period, minutes lost per service without double counting, availability | `cmdb_ci_outage` | `cmdb_ci_outage.cmdb_ci`, `cmdb_outage_ci_mtom`, `task_outage` |
 
 ## Conventions
 

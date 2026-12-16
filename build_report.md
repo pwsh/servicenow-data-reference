@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 318  Edges: 1376  Plugin files: 39
+Tables: 319  Edges: 1378  Plugin files: 39
 
 ## Errors
 
@@ -105,6 +105,7 @@ Tables: 318  Edges: 1376  Plugin files: 39
 - cmdb_model.life_cycle_stage: reference target life_cycle_stage not curated
 - cmdb_model.life_cycle_stage_status: reference target life_cycle_stage_status not curated
 - cmdb_model.main_component: reference target cmdb_m2m_model_component not curated
+- cmdb_outage_ci_mtom: no display_field
 - cmdb_sam_sw_install.discovery_model: reference target cmdb_sam_sw_discovery_model not curated
 - cmdb_sam_sw_install.inferred_suite_product: reference target samp_sw_product not curated
 - cmdb_sam_sw_install.license_metric_result: reference target samp_license_metric_result not curated
@@ -212,6 +213,8 @@ Tables: 318  Edges: 1376  Plugin files: 39
 - plugins: instance-discovery: 2 choice values are on columns no plugin file claims (the inventory has no package for choices)
 - plugins: instance-discovery: package '01681f828305d31021889730ceaad310' is not covered by any plugin file (1 tables/columns)
 - plugins: instance-hr: 8 choice values are on columns no plugin file claims (the inventory has no package for choices)
+- plugins: instance-outage: package '(none)' is not covered by any plugin file (5 tables/columns)
+- plugins: instance-outage: package 'Global' is not covered by any plugin file (10 tables/columns)
 - pm_portfolio.partition: reference target sn_spm_ewd_partition not curated
 - pm_project.apm_idea_action: reference target apm_idea_action not curated
 - pm_project.goal: reference target goal not curated
@@ -581,4 +584,4 @@ Tables: 318  Edges: 1376  Plugin files: 39
 - crosscheck: 1
 - documented: 12
 - inferred: 5
-- instance: 5154
+- instance: 5156
