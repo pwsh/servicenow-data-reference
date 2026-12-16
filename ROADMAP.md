@@ -158,11 +158,9 @@
 - More hand corrections that a new merge could overwrite: package names where the export only says "Global" (major incident columns on `incident`, risk columns on `change_risk_details`, two columns on `interaction`, one on `asmt_metric_type`).
 - Follow-ups: curate `apm_application_profile_indicator` and `sn_apm_tpm_discovered_technology`, which are needed for score and lifecycle joins; no example queries for the new areas yet.
 
-### Planned: setup kit for a new developer instance
-To build when the research and the list of apps are complete. Goal: go from an empty developer instance to the state of the one used here.
-- **Guide:** step by step, including what has to be done by hand (request the instance, set the `SN_*` variables, elevate roles, load demo data in the web interface).
-- **One script** that runs the existing tools in order: check the connection and the release, install plugins and apps with demo data, grant roles, check row counts, export.
-- **One list file** with every plugin and app: id, version used here, order, demo data yes or no, the tables that should have rows afterwards.
-- **Report:** per item installed, already there, failed (with the reason), not available, or installed without demo data. Saved to a file without the instance name.
-- **Safe to run again:** compares the instance with the list and only does what is missing. It should offer a check-only mode, and retry failed items.
-- Known limits to handle: demo data can only be chosen at the first install, `sn_hamp`, `sn_eam`, `sn_itam_common` and `sn_occ` cannot be installed on developer instances (`tools/install_apps.py` skips such apps, because one of them makes the whole batch fail), some roles can only be granted by hand, and a newer app version may be the only one offered.
+### Setup kit for a new developer instance (2026-12-16)
+- The app list is final unless another relevant app turns up. Add new ones to `setup/apps.json`.
+- [SETUP.md](SETUP.md) is the guide, `tools/setup_instance.py` the script: check, install, roles, demo data check, export, report. It is safe to run again.
+- Tested with a simulated instance (failed job, lost connection, blocked app, missing demo data, second run). The check-only run on the reference instance found all 54 items, with the expected versions and demo data.
+- Some active plugins (Discovery, Software Asset Management, Event Management) are missing from the plugin list of the instance. The script recognizes them by a table. Whether a new instance offers them through the API is not known.
+- Follow-up: run it on a new real instance.

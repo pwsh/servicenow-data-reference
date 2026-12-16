@@ -15,3 +15,7 @@ sources/instance*/compare.json
 sources/*.sys_dictionary*.json
 sources/instance*/references_to.json
 sources/instance*/catalog_*.json
+
+# state of tools/setup_instance.py on one instance
+setup/report.md
+setup/pending.json

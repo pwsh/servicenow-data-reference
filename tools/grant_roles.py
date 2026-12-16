@@ -16,7 +16,7 @@ Usage:
 has, directly or through another role or group, are skipped. security_admin is never picked by --match; some
 high-security roles can only be granted in the web interface after elevating to security_admin.
 Admin roles meant for external users (for example customer_account_admin) contain snc_external. The platform refuses
-them for a user who has snc_internal ("explicit role collision"). That is expected: do not remove snc_internal.
+them for a user who has snc_internal ("explicit role collision"). That is expected: do not remove snc_internal. --match leaves the five known ones out.
 Sign out and in again (web interface) before judging the new access.
 Verified on a Brazil developer instance (2026-12-16). Standard library only.
 """
@@ -37,6 +37,9 @@ from export_instance import flat, make_client  # noqa: E402
 DEV_HOST = re.compile(r"https://dev\d+\.service-now\.com")
 ADMIN = re.compile(r"(^|[._])admin$")
 # Roles that restrict the holder or open the security settings: never picked by pattern, refused or warned by name.
+# Admin roles for external users. They contain snc_external and collide with the administrator's snc_internal.
+EXTERNAL = {"customer_account_admin", "sn_customerservice.customer_admin", "sn_customerservice.partner_admin",
+            "sn_esm_partner_admin", "sn_esm_user_admin"}
 NEVER = re.compile(r"read_?only|external|^(security_admin|maint|nobody|public)$")
 
 
@@ -89,7 +92,7 @@ def main() -> int:
     picked, errors = set(), []
     if args.match is not None:
         texts = [t.strip() for t in args.match.split(",") if t.strip()]
-        picked = {n for n in roles if ADMIN.search(n) and not NEVER.search(n) and (not texts or any(t in n for t in texts))}
+        picked = {n for n in roles if ADMIN.search(n) and n not in EXTERNAL and not NEVER.search(n) and (not texts or any(t in n for t in texts))}
     for n in (x.strip() for x in (args.roles or "").split(",") if x.strip()):
         if n not in roles:
             errors.append(f"{n}: no such role")

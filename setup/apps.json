@@ -1,0 +1,507 @@
+{
+  "about": "Plugins and store apps of the reference developer instance, in install order. Read by tools/setup_instance.py; see SETUP.md.",
+  "release": "brazil",
+  "fields": {
+    "id": "plugin id or app scope",
+    "version": "version on the reference instance; null if it could not be read. Information only: the newest offered version is installed.",
+    "proof_table": "a table that exists only when the item is installed, for plugins the instance does not list",
+    "demo_data": "ask for demo data at the first install",
+    "rows": "tables that had rows on the reference instance; an empty one means demo data is missing"
+  },
+  "items": [
+    {
+      "id": "com.snc.discovery",
+      "name": "Discovery",
+      "version": null,
+      "proof_table": "cmdb_ci_lb_health_service",
+      "demo_data": false,
+      "rows": [],
+      "note": "If the API does not offer it, install it in the web interface: All > System Applications > All Available Applications. Recognized by a table of the Discovery patterns app that arrived with it."
+    },
+    {
+      "id": "com.sn_samp_master",
+      "name": "Software Asset Management",
+      "version": null,
+      "proof_table": "samp_sw_reclamation_candidate",
+      "demo_data": true,
+      "rows": [
+        "cmdb_sam_sw_install"
+      ],
+      "note": "If the API does not offer it, install it in the web interface: All > System Applications > All Available Applications. On the reference instance it arrived together with Discovery."
+    },
+    {
+      "id": "com.snc.service-mapping",
+      "name": "Service Mapping",
+      "version": "1.0.0",
+      "proof_table": "cmdb_ci_service_by_tags",
+      "demo_data": false,
+      "rows": []
+    },
+    {
+      "id": "com.glideapp.itom.snac",
+      "name": "Event Management",
+      "version": null,
+      "proof_table": "em_alert",
+      "demo_data": true,
+      "rows": [
+        "em_alert"
+      ],
+      "note": "If the API does not offer it, install it in the web interface: All > System Applications > All Available Applications."
+    },
+    {
+      "id": "sn_sow_itsm_adv_ct",
+      "name": "Service Operations Workspace ITSM Advanced Applications",
+      "version": "9.4.2",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": [],
+      "note": "Brings Problem and Change Management and the incident links to problem and change."
+    },
+    {
+      "id": "com.snc.vul_dep",
+      "name": "Vulnerability Response Dependencies",
+      "version": "1.0.0",
+      "proof_table": null,
+      "demo_data": false,
+      "rows": []
+    },
+    {
+      "id": "com.snc.grc_profile_dep",
+      "name": "GRC: GRC Profile Dependencies",
+      "version": "1.0.0",
+      "proof_table": null,
+      "demo_data": false,
+      "rows": []
+    },
+    {
+      "id": "com.snc.grc_policy_dep",
+      "name": "GRC: Policy and Compliance Management Dependencies",
+      "version": "1.0.0",
+      "proof_table": null,
+      "demo_data": false,
+      "rows": []
+    },
+    {
+      "id": "com.snc.si_dep",
+      "name": "Security Incident Response Dependencies",
+      "version": "1.0.0",
+      "proof_table": null,
+      "demo_data": false,
+      "rows": []
+    },
+    {
+      "id": "sn_bia",
+      "name": "GRC: Business Impact Analysis",
+      "version": "12.1.3",
+      "proof_table": "sn_bia_analysis",
+      "demo_data": true,
+      "rows": [
+        "sn_bia_analysis"
+      ]
+    },
+    {
+      "id": "sn_vul",
+      "name": "Vulnerability Response",
+      "version": "30.10.4",
+      "proof_table": "sn_vul_vulnerable_item",
+      "demo_data": true,
+      "rows": [
+        "sn_vul_vulnerable_item"
+      ]
+    },
+    {
+      "id": "sn_si",
+      "name": "Security Incident Response",
+      "version": "14.4.4",
+      "proof_table": "sn_si_incident",
+      "demo_data": true,
+      "rows": [],
+      "note": "sn_si_incident stayed empty on the reference instance, also after loading demo data. This is why no row check is made."
+    },
+    {
+      "id": "sn_compliance",
+      "name": "GRC: Policy and Compliance Management",
+      "version": "23.0.2",
+      "proof_table": "sn_compliance_control",
+      "demo_data": true,
+      "rows": [
+        "sn_compliance_control"
+      ]
+    },
+    {
+      "id": "sn_risk",
+      "name": "GRC: Risk Management",
+      "version": "23.0.3",
+      "proof_table": "sn_risk_risk",
+      "demo_data": true,
+      "rows": [
+        "sn_risk_risk"
+      ]
+    },
+    {
+      "id": "sn_audit",
+      "name": "GRC: Audit Management",
+      "version": "23.0.2",
+      "proof_table": "sn_audit_engagement",
+      "demo_data": true,
+      "rows": [
+        "sn_audit_engagement"
+      ]
+    },
+    {
+      "id": "sn_vdr_risk_asmt",
+      "name": "Third-party Risk Management",
+      "version": "23.0.7",
+      "proof_table": "sn_vdr_risk_asmt_assessment",
+      "demo_data": true,
+      "rows": [
+        "sn_vdr_risk_asmt_assessment"
+      ]
+    },
+    {
+      "id": "sn_vulc",
+      "name": "Configuration Compliance",
+      "version": "30.8.1",
+      "proof_table": "sn_vulc_result",
+      "demo_data": true,
+      "rows": [
+        "sn_vulc_result"
+      ]
+    },
+    {
+      "id": "sn_vul_patch_orch",
+      "name": "Vulnerability Response Patch Orchestration",
+      "version": "30.4.2",
+      "proof_table": "sn_vul_patch_orch_deploy_patch",
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_customerservice",
+      "name": "Case Management Core",
+      "version": "30.0.10",
+      "proof_table": "sn_customerservice_case",
+      "demo_data": true,
+      "rows": [
+        "sn_customerservice_case"
+      ]
+    },
+    {
+      "id": "sn_cs_sm",
+      "name": "Customer Service with Service Management",
+      "version": "2.1.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_wm_core",
+      "name": "Field Service: Work Order Management",
+      "version": "2.1.6",
+      "proof_table": "wm_order",
+      "demo_data": true,
+      "rows": [
+        "wm_order"
+      ]
+    },
+    {
+      "id": "com.snc.financial_planning_pmo",
+      "name": "Project, Portfolio and Financial Management (PPM Standard)",
+      "version": "1.0.0",
+      "proof_table": "baseline_config",
+      "demo_data": true,
+      "rows": [
+        "dmn_demand"
+      ]
+    },
+    {
+      "id": "sn_ai_governance",
+      "name": "AI Control Tower Core",
+      "version": "8.5.10",
+      "proof_table": "sn_ai_governance_lifecycle",
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_smart_asmt",
+      "name": "Smart Assessment Core",
+      "version": "23.0.2",
+      "proof_table": "sn_smart_asmt_question",
+      "demo_data": true,
+      "rows": [
+        "sn_smart_asmt_question"
+      ]
+    },
+    {
+      "id": "sn_cmdb_int_util",
+      "name": "Integration Commons for CMDB",
+      "version": "2.26.1",
+      "proof_table": "sn_cmdb_int_util_bundleid_lookup",
+      "demo_data": false,
+      "rows": []
+    },
+    {
+      "id": "sn_aws_integ",
+      "name": "Service Graph Connector for AWS",
+      "version": "2.15.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_sg_azure_integ",
+      "name": "Service Graph Connector for Microsoft Azure",
+      "version": "1.18.1",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_sccm_integrate",
+      "name": "Service Graph Connector for Microsoft SCCM",
+      "version": "3.9.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_intune_integrat",
+      "name": "Service Graph Connector for Microsoft Intune",
+      "version": "2.9.1",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_jamf_integrate",
+      "name": "Service Graph Connector for Jamf",
+      "version": "2.15.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_tanium_integ",
+      "name": "Service Graph Connector for Tanium",
+      "version": "1.10.2",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_bluecat_integ",
+      "name": "Service Graph Connector for BlueCat",
+      "version": "1.0.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_sec_sgc_ad",
+      "name": "Service Graph Connector for Active Directory",
+      "version": "2.1.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_sec_sgc_rapid7",
+      "name": "Service Graph Connector for Rapid7",
+      "version": "2.3.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_sec_sgc_splunk",
+      "name": "Service Graph Connector for Splunk",
+      "version": "4.2.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "com.sn_hr_core",
+      "name": "Human Resources: Core",
+      "version": "19.0.0",
+      "proof_table": "sn_hr_core_case",
+      "demo_data": true,
+      "rows": [
+        "sn_hr_core_case"
+      ]
+    },
+    {
+      "id": "com.sn_hr_employee_relations",
+      "name": "Human Resources: Employee Relations",
+      "version": "1.0.0",
+      "proof_table": "sn_hr_er_case",
+      "demo_data": true,
+      "rows": [
+        "sn_hr_er_allegation"
+      ]
+    },
+    {
+      "id": "com.sn_hr_lifecycle_events",
+      "name": "Human Resources: Lifecycle Events",
+      "version": "19.0.0",
+      "proof_table": "sn_hr_le_case",
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_ex_sp_pro",
+      "name": "Employee Center Pro",
+      "version": "42.1.6",
+      "proof_table": "sn_ex_sp_pro_feedback_definition",
+      "demo_data": true,
+      "rows": [
+        "topic"
+      ]
+    },
+    {
+      "id": "com.snc.pa.premium",
+      "name": "Performance Analytics - Premium",
+      "version": "1.0.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": [
+        "pa_indicators"
+      ]
+    },
+    {
+      "id": "com.snc.cmdb.csdm.activation",
+      "name": "CSDM Activation",
+      "version": "1.0.0",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": [],
+      "note": "Changes life-cycle settings of the CMDB. Skip it with --skip if you want the standard behavior."
+    },
+    {
+      "id": "sn_sow_aiops",
+      "name": "AIOps Experience",
+      "version": "27.2.68",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_cloud_ops_ws",
+      "name": "Cloud Discovery Workspace",
+      "version": "1.7.1",
+      "proof_table": "sn_cow_k8s_dashboard_job_status",
+      "demo_data": true,
+      "rows": [],
+      "note": "The docs call it deprecated. It may stop being offered."
+    },
+    {
+      "id": "com.snc.on_call_rotation",
+      "name": "On-Call Scheduling",
+      "version": "2.0.0",
+      "proof_table": "cmn_rota_member",
+      "demo_data": true,
+      "rows": [
+        "cmn_rota_member"
+      ]
+    },
+    {
+      "id": "com.snc.incident.mim",
+      "name": "Major Incident Management",
+      "version": "1.0.0",
+      "proof_table": "incident_alert",
+      "demo_data": true,
+      "rows": [
+        "incident_alert"
+      ]
+    },
+    {
+      "id": "com.snc.change_management.risk_assessment",
+      "name": "Change Management - Risk Assessment",
+      "version": "2.0.0",
+      "proof_table": "change_risk_asmt",
+      "demo_data": true,
+      "rows": [
+        "change_risk_asmt"
+      ]
+    },
+    {
+      "id": "com.snc.apm",
+      "name": "Enterprise Architecture",
+      "version": "1.0.0",
+      "proof_table": "apm_app_score",
+      "demo_data": true,
+      "rows": [
+        "apm_app_score"
+      ]
+    },
+    {
+      "id": "com.snc.procurement",
+      "name": "Procurement",
+      "version": "1.0.0",
+      "proof_table": "proc_po",
+      "demo_data": true,
+      "rows": [
+        "proc_po"
+      ]
+    },
+    {
+      "id": "sn_disco_certmgmt",
+      "name": "Certificate Inventory and Management",
+      "version": "4.5.0",
+      "proof_table": "sn_disco_certmgmt_task",
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_disco_firewall",
+      "name": "Firewall Audits and Reporting",
+      "version": "3.0.0",
+      "proof_table": "sn_disco_firewall_rule_task",
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_cm_core",
+      "name": "Contracts Core",
+      "version": "3.6.4",
+      "proof_table": "sn_cm_core_contract_request",
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_devops",
+      "name": "DevOps Data Model",
+      "version": "7.1.1",
+      "proof_table": "sn_devops_commit",
+      "demo_data": true,
+      "rows": [
+        "sn_devops_commit"
+      ]
+    },
+    {
+      "id": "sn_devops_chgvlcty",
+      "name": "DevOps Change Velocity",
+      "version": "7.1.1",
+      "proof_table": null,
+      "demo_data": true,
+      "rows": []
+    },
+    {
+      "id": "sn_apm_tpm",
+      "name": "Technology Portfolio Management",
+      "version": "1.12.1",
+      "proof_table": "sn_apm_tpm_technology_risk",
+      "demo_data": true,
+      "rows": [
+        "sn_apm_tpm_technology_risk"
+      ]
+    }
+  ],
+  "not_available": {
+    "sn_hamp": "Hardware Asset Management",
+    "sn_eam": "Enterprise Asset Management",
+    "sn_itam_common": "Asset Management Common",
+    "sn_occ": "Health Log Analytics (depends on a blocked app)",
+    "sn_dex": "Digital End-User Experience"
+  }
+}

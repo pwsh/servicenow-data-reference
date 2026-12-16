@@ -150,6 +150,8 @@ python -I tools/export_instance.py --catalog --out sources/instance-sir
 python -I tools/export_instance.py --languages en,de --subclasses --counts --prefix sn_vul_,sn_sec_,sn_si_,sn_ti_,sn_bia_,sn_bcm_,sn_grc_,sn_doc_ --out sources/instance-apps
 ```
 
+To rebuild the whole setup on a new developer instance, follow [SETUP.md](SETUP.md).
+
 `tools/install_apps.py` lists and installs plugins and store apps on a developer instance through the CI/CD API, with demo data if wanted. It uses the same environment variables. Unlike the export, it changes the instance, so it only prints the plan unless `--yes` is given. The user needs the `admin` or `sn_cicd.sys_ci_automation` role. Choose demo data at the first install: the API refuses an app that is already at the requested version, so demo data cannot be added later this way. Listing and that refusal are confirmed on a developer instance; a successful install has only been tested against a simulated server:
 
 ```
