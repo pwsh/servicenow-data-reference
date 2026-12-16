@@ -16,7 +16,7 @@
     "Two parallel sets of roll-ups: *_pref_* count VIs for which this is the preferred solution, *_pot_* count VIs for which it is one potential solution; *_nd_* variants leave out deferred VIs. Stored values refreshed by a job (metrics_status, status_updated_on).",
     "risk_score / risk_rating here are solution-level values weighted by the VIs that prefer this solution; they are not the VI risk score.",
     "Per the docs the remediation section on the VI is only available with Vulnerability Solution Management.",
-    "Checked instance: table exists, 0 rows."
+    "Checked instance (Brazil Patch 2 PDI): 15 rows after the Vulnerability Response demo data was loaded (2026-12-15)."
   ],
   "related_tables": [
     {

@@ -1,0 +1,1858 @@
+{
+ "table": "sn_vul_app_vulnerable_item",
+ "label": "Application Vulnerable Item",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "access_to_internal_data",
+   "label": "Access to internal data",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether the flaw gives access to internal data."
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True while the application vulnerable item is open. Use it for open versus closed filters."
+  },
+  {
+   "name": "affected_functionality",
+   "label": "Affected functionalities",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Functions of the application that are affected."
+  },
+  {
+   "name": "affected_parameter",
+   "label": "Affected parameters",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Parameters that are affected."
+  },
+  {
+   "name": "affected_url",
+   "label": "Affected URLs",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "URLs that are affected."
+  },
+  {
+   "name": "age_closed",
+   "label": "Age closed",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Age of the application vulnerable item when it was last closed."
+  },
+  {
+   "name": "age_duration",
+   "label": "Age",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How long the application vulnerable item has been open."
+  },
+  {
+   "name": "app_vul_scan_summary",
+   "label": "Scan summary",
+   "type": "reference",
+   "reference": "sn_vul_app_vul_scan_summary",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Scan that reported the item."
+  },
+  {
+   "name": "application_module",
+   "label": "Application module",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Module or package where the flaw is."
+  },
+  {
+   "name": "application_release",
+   "label": "Discovered Item (Application)",
+   "type": "reference",
+   "reference": "sn_vul_app_release",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Scanned application (discovered item) the flaw was found in."
+  },
+  {
+   "name": "assessment_request",
+   "label": "Assessment request",
+   "type": "reference",
+   "reference": "sn_vul_pen_test_assessment_request",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Penetration test request behind the item."
+  },
+  {
+   "name": "assigned_to",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Person who remediates the application vulnerable item."
+  },
+  {
+   "name": "assignment_group",
+   "label": "Assignment group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Group that remediates the item."
+  },
+  {
+   "name": "assignment_rule",
+   "label": "Assignment rule",
+   "type": "reference",
+   "reference": "sn_sec_wf_assign_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Assignment rule (sn_sec_wf_assign_rule) that set assignment_group, when assignment_type is Rule."
+  },
+  {
+   "name": "assignment_type",
+   "label": "Assignment type",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Rule"
+    },
+    {
+     "value": "2",
+     "label": "Manual"
+    },
+    {
+     "value": "3",
+     "label": "Recommendation"
+    },
+    {
+     "value": "4",
+     "label": "Unassigned"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How assignment_group was set: by rule, by hand or not at all."
+  },
+  {
+   "name": "auto_exception_rule",
+   "label": "Auto exception rule",
+   "type": "reference",
+   "reference": "sn_sec_exception_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Exception rule (sn_sec_exception_rule) that deferred or excepted this application vulnerable item automatically."
+  },
+  {
+   "name": "backup_state",
+   "label": "Backup state",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "New"
+    },
+    {
+     "value": "1",
+     "label": "Open"
+    },
+    {
+     "value": "2",
+     "label": "Under Investigation"
+    },
+    {
+     "value": "3",
+     "label": "Closed"
+    },
+    {
+     "value": "10",
+     "label": "Awaiting Implementation"
+    },
+    {
+     "value": "11",
+     "label": "In Review"
+    },
+    {
+     "value": "12",
+     "label": "Deferred"
+    },
+    {
+     "value": "101",
+     "label": "Resolved"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Saved earlier state, so the app can restore it. Internal."
+  },
+  {
+   "name": "backup_substate",
+   "label": "Backup substate",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Saved earlier substate. Internal."
+  },
+  {
+   "name": "business_application",
+   "label": "Business application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Business application the flaw belongs to. Use it to reach the application owner."
+  },
+  {
+   "name": "business_criticality",
+   "label": "Business impact",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Non-critical"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Business impact: 1 Critical, 2 High, 3 Non-critical."
+  },
+  {
+   "name": "category_name",
+   "label": "Category name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Category name."
+  },
+  {
+   "name": "change_approval",
+   "label": "Change approval",
+   "type": "reference",
+   "reference": "sn_sec_exception_change_approval",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Pending or past exception request (deferral, false positive, risk acceptance) for this application vulnerable item and its approval trail (sn_sec_exception_change_approval)."
+  },
+  {
+   "name": "close_notes",
+   "label": "Close notes",
+   "type": "multi_two_lines",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Free text written when the application vulnerable item is closed."
+  },
+  {
+   "name": "closed_at",
+   "label": "Closed",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the application vulnerable item was closed."
+  },
+  {
+   "name": "closed_by",
+   "label": "Closed by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "User who closed the application vulnerable item."
+  },
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CI of the item, when one is set. Application findings are normally tied to business_application and application_release instead."
+  },
+  {
+   "name": "compliance_program_impacted",
+   "label": "List of compliance programs impacted",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Compliance programs affected, as text."
+  },
+  {
+   "name": "complies_with_policy",
+   "label": "Complies with policy",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    },
+    {
+     "value": "not_applicable",
+     "label": "Not Applicable"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether the item meets the scanner's policy."
+  },
+  {
+   "name": "cwe",
+   "label": "CWE",
+   "type": "reference",
+   "reference": "sn_vul_cwe",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Weakness type (CWE)."
+  },
+  {
+   "name": "defer_count",
+   "label": "Deferral count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many times the application vulnerable item has been deferred."
+  },
+  {
+   "name": "defer_extend_count",
+   "label": "Extension count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many times a deferral on this application vulnerable item was extended."
+  },
+  {
+   "name": "dependency_type",
+   "label": "Dependency Type",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Kind of dependency, for flaws in software components."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Longer description."
+  },
+  {
+   "name": "effort",
+   "label": "Remediation effort",
+   "type": "reference",
+   "reference": "sn_vul_remediation_effort",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Remediation effort (sn_vul_remediation_effort) that includes this application vulnerable item."
+  },
+  {
+   "name": "evidence",
+   "label": "Evidence",
+   "type": "html",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Evidence for the resolution."
+  },
+  {
+   "name": "exploit_example",
+   "label": "Exploit example",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Example of an exploit."
+  },
+  {
+   "name": "field_change_history",
+   "label": "Field change history",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Text record of the last tracked field change: field name with old and new value. Internal bookkeeping."
+  },
+  {
+   "name": "field_change_time",
+   "label": "Field change time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the change in field_change_history happened."
+  },
+  {
+   "name": "first_found",
+   "label": "First found",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the scanner first found it (date only; see first_found_dt_tm)."
+  },
+  {
+   "name": "first_found_dt_tm",
+   "label": "First found",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the scanner first found it."
+  },
+  {
+   "name": "fixable",
+   "label": "Fixable",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether a fix is available."
+  },
+  {
+   "name": "has_vulnerable_methods",
+   "label": "Has Vulnerable methods",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True if vulnerable methods were found."
+  },
+  {
+   "name": "ignore_date",
+   "label": "Deferral date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the application vulnerable item was deferred."
+  },
+  {
+   "name": "ignore_expiration",
+   "label": "Until",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the deferral ends (date only; see ignore_expiration_dt_tm)."
+  },
+  {
+   "name": "ignore_expiration_dt_tm",
+   "label": "Until",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the deferral ends."
+  },
+  {
+   "name": "ignore_expiration_for_risk_reduction",
+   "label": "Until date for Risk change",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date until which a risk reduction from compensating controls applies (date only)."
+  },
+  {
+   "name": "ignore_expiration_for_risk_reduction_dt_tm",
+   "label": "Until date for Risk change",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time until which a risk reduction from compensating controls applies; shown only when original_risk_score is set."
+  },
+  {
+   "name": "ignore_reason",
+   "label": "Deferral notes",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Justification entered when the application vulnerable item was deferred."
+  },
+  {
+   "name": "ignored_by",
+   "label": "Deferred by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "User who deferred the application vulnerable item."
+  },
+  {
+   "name": "impact",
+   "label": "Impact",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Impact of the flaw as text."
+  },
+  {
+   "name": "impacts_compliance_program",
+   "label": "Impacts any compliance program?",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Yes"
+    },
+    {
+     "value": "2",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether a compliance program is affected."
+  },
+  {
+   "name": "in_effort",
+   "label": "In remediation effort",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "yes / no: whether the application vulnerable item belongs to a remediation effort."
+  },
+  {
+   "name": "integration",
+   "label": "Integration",
+   "type": "reference",
+   "reference": "sn_sec_int_integration",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Third-party integration definition (sn_sec_int_integration, for example a Qualys, Tenable or Rapid7 connector) that produced the application vulnerable item."
+  },
+  {
+   "name": "integration_fw_run",
+   "label": "Integration fw run",
+   "type": "reference",
+   "reference": "sn_vul_int_fw_integration_run",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Run of the newer Vulnerability Response Integration Framework that last wrote this application vulnerable item."
+  },
+  {
+   "name": "integration_instance",
+   "label": "Integration instance",
+   "type": "reference",
+   "reference": "sn_sec_int_impl",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Configured instance of the integration (sn_sec_int_impl) that produced the application vulnerable item."
+  },
+  {
+   "name": "integration_run",
+   "label": "Integration run",
+   "type": "reference",
+   "reference": "sn_vul_integration_run",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Classic integration run (sn_vul_integration_run) that last wrote this application vulnerable item."
+  },
+  {
+   "name": "is_ignored",
+   "label": "Is ignored",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "true",
+     "label": "True"
+    },
+    {
+     "value": "false",
+     "label": "False"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Text flag (true or false) that the item is ignored."
+  },
+  {
+   "name": "is_in_group",
+   "label": "In remediation task",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True if the item is in a remediation task (sn_vul_app_vulnerability), linked through sn_vul_app_m2m_vul_group_item."
+  },
+  {
+   "name": "last_found",
+   "label": "Last found",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the scanner last found it (date only; see last_found_dt_tm)."
+  },
+  {
+   "name": "last_found_dt_tm",
+   "label": "Last found",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the scanner last found it."
+  },
+  {
+   "name": "last_opened",
+   "label": "Last opened",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the application vulnerable item was last opened or reopened (date only)."
+  },
+  {
+   "name": "last_opened_dt_tm",
+   "label": "Last opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the application vulnerable item was last opened or reopened; the age is counted from here."
+  },
+  {
+   "name": "last_seen_scan_app_version",
+   "label": "Last seen scan app version",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Application version in the latest scan that showed the flaw."
+  },
+  {
+   "name": "last_seen_scan_lifecycle_stage",
+   "label": "Last seen scan lifecycle stage",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Life cycle stage in the latest scan that showed the flaw."
+  },
+  {
+   "name": "last_state_changed_on",
+   "label": "State updated on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time state last changed."
+  },
+  {
+   "name": "line_number",
+   "label": "Line number",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Line in the source file."
+  },
+  {
+   "name": "location",
+   "label": "Location",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "URL or file path of the flaw."
+  },
+  {
+   "name": "login_required",
+   "label": "Login required",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Whether a login is required."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Record number, the display value."
+  },
+  {
+   "name": "opened_at",
+   "label": "Opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "When the application vulnerable item record was opened."
+  },
+  {
+   "name": "opened_by",
+   "label": "Opened by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "User who created the application vulnerable item (for imports, the user the integration runs as)."
+  },
+  {
+   "name": "original_risk_score",
+   "label": "Original risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Risk score before compensating controls lowered it; empty when no risk reduction applies."
+  },
+  {
+   "name": "originating_scan_app_version",
+   "label": "Originating scan app version",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Application version in the first scan that showed the flaw."
+  },
+  {
+   "name": "originating_scan_lifecycle_stage",
+   "label": "Originating scan lifecycle stage",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Life cycle stage in the first scan that showed the flaw."
+  },
+  {
+   "name": "package_id",
+   "label": "Package",
+   "type": "reference",
+   "reference": "sn_vul_app_package",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Software package that has the flaw."
+  },
+  {
+   "name": "planned_version",
+   "label": "Planned release/fix version",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Release planned to contain the fix."
+  },
+  {
+   "name": "priority",
+   "label": "Priority",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Moderate"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - Planning"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Priority of the application vulnerable item."
+  },
+  {
+   "name": "product_model",
+   "label": "Product model",
+   "type": "reference",
+   "reference": "cmdb_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Product model of the application."
+  },
+  {
+   "name": "project_branch",
+   "label": "Project Branch",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Source code branch."
+  },
+  {
+   "name": "project_name",
+   "label": "Project Name",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Project name."
+  },
+  {
+   "name": "recommendation",
+   "label": "Recommendation",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Suggested fix."
+  },
+  {
+   "name": "remediation_commitment_date",
+   "label": "Remediation commitment date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date promised for the fix, without time."
+  },
+  {
+   "name": "remediation_commitment_dt_tm",
+   "label": "Remediation commitment date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the remediation owner committed to fix the application vulnerable item by."
+  },
+  {
+   "name": "remediation_plan",
+   "label": " Remediation Plan",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Text describing how the owner plans to remediate."
+  },
+  {
+   "name": "reopened",
+   "label": "Reopened",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True if the application vulnerable item was reopened after being closed."
+  },
+  {
+   "name": "reopened_count",
+   "label": "Reopened Count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many times the application vulnerable item went from Closed back to active."
+  },
+  {
+   "name": "resolution_date",
+   "label": "Resolution date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the application vulnerable item was resolved (date only)."
+  },
+  {
+   "name": "resolution_dt_tm",
+   "label": "Resolution date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the application vulnerable item was resolved."
+  },
+  {
+   "name": "resolution_reason",
+   "label": "Resolution notes",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Resolution notes entered when the application vulnerable item was resolved."
+  },
+  {
+   "name": "resolved_by",
+   "label": "Resolved by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "User who resolved the application vulnerable item."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Medium"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - None"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Risk bucket from risk_score: 1 Critical, 2 High, 3 Medium, 4 Low, 5 None."
+  },
+  {
+   "name": "risk_score",
+   "label": "Risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Calculated risk of the application vulnerable item. Sort work by it."
+  },
+  {
+   "name": "root_cause",
+   "label": "Root cause",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Cause of the flaw."
+  },
+  {
+   "name": "scan_type",
+   "label": "Scan type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "dynamic",
+     "label": "Dynamic"
+    },
+    {
+     "value": "static",
+     "label": "Static"
+    },
+    {
+     "value": "manual",
+     "label": "Manual"
+    },
+    {
+     "value": "sca",
+     "label": "SCA"
+    },
+    {
+     "value": "api_security",
+     "label": "API Security"
+    },
+    {
+     "value": "interactive",
+     "label": "Interactive"
+    },
+    {
+     "value": "secret",
+     "label": "Secret"
+    },
+    {
+     "value": "generic_secret",
+     "label": "Generic Secret"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Kind of scan that found the item."
+  },
+  {
+   "name": "security_team_contact",
+   "label": "Security team contact",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Contact in the security team."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "One-line summary."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Name of the scanner or source that reported the application vulnerable item; read-only."
+  },
+  {
+   "name": "source_additional_info",
+   "label": "Source additional info",
+   "type": "simple_name_values",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Extra data from the scanner."
+  },
+  {
+   "name": "source_additional_info_string",
+   "label": "Source additional info",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Extra data from the scanner, as text."
+  },
+  {
+   "name": "source_avit_id",
+   "label": "Source AVIT ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Identifier of the item in the scanner."
+  },
+  {
+   "name": "source_exploit",
+   "label": "Source exploitability",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Exploitability in the scanner."
+  },
+  {
+   "name": "source_finding_status",
+   "label": "Source finding status",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Finding status in the scanner."
+  },
+  {
+   "name": "source_link",
+   "label": "Source link",
+   "type": "url",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Link to the finding in the scanner."
+  },
+  {
+   "name": "source_mitigation_status",
+   "label": "Source mitigation status",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Mitigation status in the scanner."
+  },
+  {
+   "name": "source_notes",
+   "label": "Source notes",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Notes from the scanner."
+  },
+  {
+   "name": "source_original_scan_id",
+   "label": "Source original scan ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Scan identifier in the scanner."
+  },
+  {
+   "name": "source_recommendation",
+   "label": "Recommendation",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Fix suggested by the scanner."
+  },
+  {
+   "name": "source_references",
+   "label": "References",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "References from the scanner."
+  },
+  {
+   "name": "source_remediation_status",
+   "label": "Source remediation status",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Remediation status in the scanner."
+  },
+  {
+   "name": "source_request",
+   "label": "Source request",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Request data from the scanner."
+  },
+  {
+   "name": "source_resolved_date",
+   "label": "Source resolved date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Resolved date sent by the scanner."
+  },
+  {
+   "name": "source_response",
+   "label": "Source response",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Response data from the scanner."
+  },
+  {
+   "name": "source_risk_score",
+   "label": "Source risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Risk score supplied by the scanner."
+  },
+  {
+   "name": "source_sdlc_status",
+   "label": "SDLC status",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Development life cycle status in the scanner."
+  },
+  {
+   "name": "source_severity",
+   "label": "Source severity",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Severity in the scanner."
+  },
+  {
+   "name": "source_target_fix_date",
+   "label": "Source target fix date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Target date in the scanner."
+  },
+  {
+   "name": "source_vulnerability_explanation",
+   "label": "Vulnerability explanation",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Explanation from the scanner."
+  },
+  {
+   "name": "source_vulnerability_summary",
+   "label": "Vulnerability summary",
+   "type": "html",
+   "max_length": 8000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Summary from the scanner."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Open"
+    },
+    {
+     "value": "2",
+     "label": "Under Investigation"
+    },
+    {
+     "value": "3",
+     "label": "Closed"
+    },
+    {
+     "value": "10",
+     "label": "Awaiting Implementation"
+    },
+    {
+     "value": "11",
+     "label": "In Review"
+    },
+    {
+     "value": "12",
+     "label": "Deferred"
+    },
+    {
+     "value": "101",
+     "label": "Resolved"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "State: 1 Open, 2 Under Investigation, 10 Awaiting Implementation, 11 In Review, 12 Deferred, 101 Resolved, 3 Closed."
+  },
+  {
+   "name": "state_inheritance_count",
+   "label": "State inherited",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Internal counter of how often the state was set from a remediation task."
+  },
+  {
+   "name": "status",
+   "label": "Source status",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Status of the finding as the source reports it (free text, for example Active or Fixed)."
+  },
+  {
+   "name": "steps_to_reproduce",
+   "label": "Steps to reproduce",
+   "type": "html",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How to reproduce the flaw."
+  },
+  {
+   "name": "substate",
+   "label": "Reason",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "6",
+     "label": "Stale"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Reason that goes with the state."
+  },
+  {
+   "name": "technical_details",
+   "label": "Technical details",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Technical details."
+  },
+  {
+   "name": "times_found",
+   "label": "Times found",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "How many times the scanner has found it."
+  },
+  {
+   "name": "ttr_applied_rule",
+   "label": "Remediation target rule",
+   "type": "reference",
+   "reference": "sn_sec_wf_ttr_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Remediation target rule (sn_sec_wf_ttr_rule) that set ttr_target_date."
+  },
+  {
+   "name": "ttr_calculated",
+   "label": "Remediation flag",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Internal flag for the target date calculation."
+  },
+  {
+   "name": "ttr_status",
+   "label": "Remediation status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "no_target",
+     "label": "No Target"
+    },
+    {
+     "value": "in_flight",
+     "label": "In-flight"
+    },
+    {
+     "value": "approaching",
+     "label": "Approaching Target"
+    },
+    {
+     "value": "past_due",
+     "label": "Target Missed"
+    },
+    {
+     "value": "target_met",
+     "label": "Target Met"
+    }
+   ],
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Status against the remediation target: no_target, in_flight, approaching, target_met, past_due (label 'Target Missed')."
+  },
+  {
+   "name": "ttr_target_date",
+   "label": "Remediation target",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time by which the application vulnerable item should be remediated, set by the remediation target rule."
+  },
+  {
+   "name": "use_ttr",
+   "label": "Use remediation target rules",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "If true, remediation target rules apply."
+  },
+  {
+   "name": "vulnerability",
+   "label": "Vulnerability",
+   "type": "reference",
+   "reference": "sn_vul_entry",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "The vulnerability this item is an instance of (sn_vul_entry or its child sn_vul_app_vul_entry)."
+  },
+  {
+   "name": "vulnerable_links",
+   "label": "Vulnerable links",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Links that are vulnerable."
+  },
+  {
+   "name": "vulnerable_method_info",
+   "label": "Vulnerable method info",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Details of the vulnerable methods."
+  },
+  {
+   "name": "work_notes",
+   "label": "Work notes",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_app_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Internal work notes journal; stored in sys_journal_field."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/security-management/application-vulnerability-response/avm-states.html"
+ ],
+ "plugin": "Vulnerability Response"
+}

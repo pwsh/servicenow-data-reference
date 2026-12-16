@@ -1,0 +1,341 @@
+{
+  "table": "sn_grc_content",
+  "label": "Content",
+  "extends": null,
+  "group": "grc",
+  "description": "Parent class of the GRC library: control objectives, citations and risk statements. A content record says what applies in general; the item created from it (sn_grc_item) says how it applies to one entity.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Profiles plugin.",
+    "Query the child table when you know the kind: sn_compliance_policy_statement (control objective), sn_compliance_citation (requirement) or sn_risk_definition (risk statement).",
+    "Working drafts are stored in the same table. Exclude record_status = staging to keep them out of counts.",
+    "Content has no owner, no CI and no compliance status per system. Use the items for that."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_grc_item",
+      "via": "sn_grc_item.content -> sn_grc_content",
+      "why": "Controls and risks created from the content"
+    },
+    {
+      "table": "sn_grc_document",
+      "via": "sn_grc_content.document -> sn_grc_document",
+      "why": "Document the content belongs to"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the library record is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "attestation",
+      "label": "Attestation",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_metric_type",
+      "description": "Classic questionnaire used to attest items created from this content.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Category of the content.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "classification",
+      "label": "Classification",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Classification of the content.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "comments",
+      "label": "Additional comments",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Journal comments.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "content_provider",
+      "label": "Provider",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_provider",
+      "description": "Provider the content was imported from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "current_version",
+      "label": "Current version",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_content",
+      "description": "The current record when this one is a working draft.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "document",
+      "label": "Document",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_document",
+      "description": "Document the content belongs to: for a citation the authority document, for a risk statement the risk framework.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "effective_date",
+      "label": "Effective date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the content takes effect.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "functional_domain",
+      "label": "Functional domain",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_grc_functional_domain",
+      "description": "GRC areas in whose workspaces the record appears.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "has_imported",
+      "label": "Imported",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the record came from an import.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "issue_group_rule",
+      "label": "Issue group rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_issue_group_rule",
+      "description": "Rule that groups issues raised from this content.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the control objective, citation or risk statement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 250,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Sort order.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_content",
+      "description": "Parent content record, for hierarchies of citations or risk statements.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "record_status",
+      "label": "Record nature",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether this is the current version or a working draft. Exclude staging to avoid counting drafts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "live",
+          "label": "Current version"
+        },
+        {
+          "value": "staging",
+          "label": "Working draft"
+        }
+      ]
+    },
+    {
+      "name": "reference",
+      "label": "Reference",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reference number in the source, such as a paragraph number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "revision_type",
+      "label": "Revision type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of change the draft makes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "smart_assessment",
+      "label": "Attestation",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_smart_asmt_template",
+      "description": "Smart Assessment template used for attestation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Source system or provider name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "source_id",
+      "label": "Source ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier in the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "source_last_modified",
+      "label": "Source last modified",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Last change date in the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "source_release_version",
+      "label": "Source release version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Release of the source content.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Workflow state; the list of values is defined on the child tables.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Type of the content.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    }
+  ],
+  "plugin": "GRC: Profiles"
+}

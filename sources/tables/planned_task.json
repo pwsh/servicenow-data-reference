@@ -1,0 +1,764 @@
+{
+  "table": "planned_task",
+  "label": "Planned Task",
+  "extends": "task",
+  "group": "task",
+  "source": "instance",
+  "description": "Parent class for tasks that are planned: projects, GRC issues, audit engagements, policy exceptions and third-party assessments. It adds planned and actual dates, effort, cost and the position in a plan to task.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Planned Task plugin.",
+    "Use the child table (for example sn_grc_issue) when you know which kind of record you need. Querying planned_task returns all of them, and sys_class_name tells them apart.",
+    "status is the health colour. The workflow state is task.state, and each child table defines its own state values."
+  ],
+  "related_tables": [],
+  "columns": [
+    {
+      "name": "actual_benefits",
+      "label": "Actual benefit",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Benefit actually achieved, in currency.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Project Management"
+    },
+    {
+      "name": "allow_dates_outside_schedule",
+      "label": "Allow dates outside schedule",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, the task may start or end outside the working hours of its schedule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "benefits",
+      "label": "Planned benefit",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Benefit expected from the task, in currency.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "PPM Standard"
+    },
+    {
+      "name": "budget_cost",
+      "label": "Budget cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Budgeted amount or first cost estimate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "calculation_type",
+      "label": "Calculation",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether dates and duration are calculated by the planning engine or entered by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2",
+      "choices": [
+        {
+          "value": "automatic",
+          "label": "Automatic"
+        },
+        {
+          "value": "manual",
+          "label": "Manual"
+        }
+      ]
+    },
+    {
+      "name": "capex_cost",
+      "label": "Planned capital",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Planned capital expenditure.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "constraint_date",
+      "label": "Constraint date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date used by time_constraint to fix or limit the start.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "cost",
+      "label": "Total planned cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Total planned cost; rolled up from child tasks when roll-up is on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "PPM Standard"
+    },
+    {
+      "name": "critical_path",
+      "label": "Critical path",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if a delay of this task delays the whole plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "dependency",
+      "label": "Dependency",
+      "type": "decoration",
+      "choice": false,
+      "reference": null,
+      "description": "Display helper for predecessor tasks; holds no usable data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "duration",
+      "label": "Planned duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Planned duration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "effort",
+      "label": "Planned effort",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Planned work effort.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "end",
+      "label": "end date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date part of end_date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "end_date",
+      "label": "Planned end date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Planned end date and time.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "end_date_derived_from",
+      "label": "End date derived from",
+      "type": "reference",
+      "choice": false,
+      "reference": "planned_task",
+      "description": "Task whose dates determine this task's end date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "has_conflict",
+      "label": "Has Issue",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if planning found a conflict for this task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "html_description",
+      "label": "HTML description",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Formatted description.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "key_milestone",
+      "label": "Key milestone",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Marks a milestone as a key one for reporting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "level",
+      "label": "Level",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Depth in the task tree.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "milestone",
+      "label": "Milestone",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the task is a milestone (a point in time without duration).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "model_id",
+      "label": "Model ID",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "Product model the task relates to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Planned Task"
+    },
+    {
+      "name": "mpp_task_id",
+      "label": "MPP task id",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Task number from an imported Microsoft Project file.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "opex_cost",
+      "label": "Planned operating",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Planned operating expenditure.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "orig_sys_id",
+      "label": "Orig sys ID",
+      "type": "reference",
+      "choice": false,
+      "reference": "planned_task",
+      "description": "Task this one was copied from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "orig_top_task_id",
+      "label": "Orig top task ID",
+      "type": "reference",
+      "choice": false,
+      "reference": "planned_task",
+      "description": "Top task of the plan this one was copied from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "override_status",
+      "label": "Override status",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the status colour was set by hand instead of calculated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "percent_complete",
+      "label": "Percent complete",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Progress in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "phase_type",
+      "label": "Phase type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Delivery method of the phase.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Project Portfolio Suite",
+      "choices": [
+        {
+          "value": "waterfall",
+          "label": "Waterfall"
+        },
+        {
+          "value": "agile",
+          "label": "Agile"
+        },
+        {
+          "value": "test",
+          "label": "Test"
+        }
+      ]
+    },
+    {
+      "name": "relation_applied",
+      "label": "Relation applied",
+      "type": "reference",
+      "choice": false,
+      "reference": "planned_task_rel_planned_task",
+      "description": "Dependency record that last moved this task's dates.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "remaining_duration",
+      "label": "Remaining duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Duration still to go.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "remaining_effort",
+      "label": "Remaining effort",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Effort still to go.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "resource_allocated_cost",
+      "label": "Resource allocated cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Cost of the resources already allocated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Project Portfolio Suite"
+    },
+    {
+      "name": "resource_planned_cost",
+      "label": "Resource planned cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Cost of the planned resources.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Project Portfolio Suite"
+    },
+    {
+      "name": "rollup",
+      "label": "Rollup",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the task has children and takes calculated values from them.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "run_calc_brs",
+      "label": "Run calculation brs",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Internal switch for the calculation business rules.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "schedule_end_date",
+      "label": "Original end date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "End date as first planned.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "schedule_start_date",
+      "label": "Original start date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Start date as first planned.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "shadow",
+      "label": "Shadow",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Internal flag for a placeholder copy of a task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "software_model",
+      "label": "Software Model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_software_product_model",
+      "description": "Software product model the task relates to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Planned Task"
+    },
+    {
+      "name": "start",
+      "label": "start date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date part of start_date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "start_date",
+      "label": "Planned start date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Planned start date and time.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "start_date_derived_from",
+      "label": "Start date derived from",
+      "type": "reference",
+      "choice": false,
+      "reference": "planned_task",
+      "description": "Task whose dates determine this task's start date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Health colour of the task. This is not the workflow state; that is task.state.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2",
+      "choices": [
+        {
+          "value": "no_status",
+          "label": "No status"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "yellow",
+          "label": "Yellow"
+        },
+        {
+          "value": "red",
+          "label": "Red"
+        }
+      ]
+    },
+    {
+      "name": "sub_tree_root",
+      "label": "Sub tree root",
+      "type": "reference",
+      "choice": false,
+      "reference": "planned_task",
+      "description": "Root of the sub-plan this task belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "task",
+      "label": "Task",
+      "type": "composite_field",
+      "choice": false,
+      "reference": null,
+      "description": "Form layout helper; holds no usable data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 300,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "time_card_at_top_task",
+      "label": "Generate time cards for top task only",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, time cards are created only for the top task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Project Portfolio Suite"
+    },
+    {
+      "name": "time_constraint",
+      "label": "Time constraint",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Rule that decides how the start date is set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2",
+      "choices": [
+        {
+          "value": "asap",
+          "label": "Start ASAP"
+        },
+        {
+          "value": "start_on",
+          "label": "Start on specific date"
+        },
+        {
+          "value": "snet",
+          "label": "Start no earlier than"
+        },
+        {
+          "value": "snlt",
+          "label": "Start no later than"
+        }
+      ]
+    },
+    {
+      "name": "time_zone",
+      "label": "Time Zone",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Time zone used for planning.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "top_portfolio",
+      "label": "Top portfolio",
+      "type": "reference",
+      "choice": false,
+      "reference": "pm_portfolio",
+      "description": "Portfolio at the top of the plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Project Management"
+    },
+    {
+      "name": "top_program",
+      "label": "Top program",
+      "type": "reference",
+      "choice": false,
+      "reference": "pm_program",
+      "description": "Program at the top of the plan.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Program Management"
+    },
+    {
+      "name": "top_task",
+      "label": "Top task",
+      "type": "reference",
+      "choice": false,
+      "reference": "planned_task",
+      "description": "Highest parent task of the plan, often the project.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Project Management"
+    },
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Version number of the plan record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "wbs",
+      "label": "WBS",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Position in the work breakdown structure, such as 1.2.3.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "wbs_order",
+      "label": "WBS Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Sort order within the same work breakdown level.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "work_cost",
+      "label": "Actual cost",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Actual cost; rolled up from child tasks when roll-up is on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "PPM Standard"
+    },
+    {
+      "name": "work_duration",
+      "label": "Actual duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Actual duration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    },
+    {
+      "name": "work_effort",
+      "label": "Actual effort",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Actual work effort.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Planned Task_v2"
+    }
+  ],
+  "plugin": "Planned Task"
+}

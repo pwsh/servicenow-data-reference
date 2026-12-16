@@ -914,6 +914,30 @@
       "sources": [],
       "max_length": 40,
       "plugin": "Expanded Model and Asset Classes"
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company the model record belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "customer_visible",
+      "label": "Customer Visible",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, the model is visible to customers.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
     }
   ]
 }

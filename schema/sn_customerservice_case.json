@@ -1,0 +1,1831 @@
+{
+ "table": "sn_customerservice_case",
+ "label": "Case",
+ "release": "brazil",
+ "extends": "task",
+ "ancestors": [
+  "task"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "task",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "account",
+   "label": "Account",
+   "type": "reference",
+   "reference": "customer_account",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Customer organisation the case belongs to (business customers)."
+  },
+  {
+   "name": "active_account_escalation",
+   "label": "Active account escalation",
+   "type": "reference",
+   "reference": "sn_customerservice_escalation",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Open escalation on the account."
+  },
+  {
+   "name": "active_escalation",
+   "label": "Active escalation",
+   "type": "reference",
+   "reference": "sn_customerservice_escalation",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Open escalation on the case."
+  },
+  {
+   "name": "asset",
+   "label": "Asset",
+   "type": "reference",
+   "reference": "alm_asset",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Asset the case is about."
+  },
+  {
+   "name": "assigned_on",
+   "label": "Assigned on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "When the case was assigned."
+  },
+  {
+   "name": "auto_close",
+   "label": "Auto close",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Flag for closing the case automatically."
+  },
+  {
+   "name": "case",
+   "label": "Case",
+   "type": "composite_field",
+   "max_length": 300,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Form layout helper; holds no usable data."
+  },
+  {
+   "name": "case_report",
+   "label": "Case Report",
+   "type": "reference",
+   "reference": "sn_customerservice_case_report",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Report record for the case."
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Question"
+    },
+    {
+     "value": "1",
+     "label": "Issue"
+    },
+    {
+     "value": "2",
+     "label": "Feature"
+    }
+   ],
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Kind of case."
+  },
+  {
+   "name": "cause",
+   "label": "Cause",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Cause found, as text."
+  },
+  {
+   "name": "caused_by",
+   "label": "Caused by Change",
+   "type": "reference",
+   "reference": "change_request",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Change that caused the problem."
+  },
+  {
+   "name": "change",
+   "label": "Change Request",
+   "type": "reference",
+   "reference": "change_request",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Change linked to the case."
+  },
+  {
+   "name": "consumer",
+   "label": "Consumer",
+   "type": "reference",
+   "reference": "csm_consumer",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Private customer the case belongs to (consumer business)."
+  },
+  {
+   "name": "consumer_profile",
+   "label": "Consumer Profile",
+   "type": "reference",
+   "reference": "sn_csm_consumer_profile",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Profile of the consumer."
+  },
+  {
+   "name": "contact",
+   "label": "Contact",
+   "type": "reference",
+   "reference": "customer_contact",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Person at the customer who reported the case."
+  },
+  {
+   "name": "contact_local_time",
+   "label": "Contact Local Time",
+   "type": "string",
+   "max_length": 70,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Local time of the contact, for display."
+  },
+  {
+   "name": "contact_time_zone",
+   "label": "Contact time zone",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Time zone of the contact for this case."
+  },
+  {
+   "name": "contributor_groups",
+   "label": "Contributor Groups",
+   "type": "glide_list",
+   "reference": "sys_user_group",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Groups that contribute to the case."
+  },
+  {
+   "name": "contributor_users",
+   "label": "Contributor Users",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Users who contribute to the case."
+  },
+  {
+   "name": "entitlement",
+   "label": "Entitlement",
+   "type": "reference",
+   "reference": "service_entitlement",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Service entitlement that applies."
+  },
+  {
+   "name": "first_response_time",
+   "label": "First Response Time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "When the customer got the first response."
+  },
+  {
+   "name": "follow_the_sun",
+   "label": "Follow the sun",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "If true, the case is handed to the next site at the end of the day."
+  },
+  {
+   "name": "incident",
+   "label": "Incident",
+   "type": "reference",
+   "reference": "incident",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Incident linked to the case."
+  },
+  {
+   "name": "initiated_as_request",
+   "label": "Initiated as request",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "True if the case started as a customer request."
+  },
+  {
+   "name": "internal_user",
+   "label": "Requested by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Employee the case was requested by."
+  },
+  {
+   "name": "notes_to_comments",
+   "label": "Add resolution notes to comments",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "If true, resolution notes are also added to the comments."
+  },
+  {
+   "name": "notify",
+   "label": "Notify",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Do Not Notify"
+    },
+    {
+     "value": "2",
+     "label": "Send Email"
+    },
+    {
+     "value": "3",
+     "label": "Telephone"
+    }
+   ],
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "How the contact is informed."
+  },
+  {
+   "name": "origin_id",
+   "label": "Origin",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Record the case was created from; read it together with origin_table."
+  },
+  {
+   "name": "origin_table",
+   "label": "Origin table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Table of the record in origin_id."
+  },
+  {
+   "name": "partner",
+   "label": "Partner",
+   "type": "reference",
+   "reference": "customer_account",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Partner organisation involved."
+  },
+  {
+   "name": "partner_contact",
+   "label": "Partner Contact",
+   "type": "reference",
+   "reference": "customer_contact",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Person at the partner."
+  },
+  {
+   "name": "proactive",
+   "label": "Proactive",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "True if the provider opened the case on its own initiative."
+  },
+  {
+   "name": "problem",
+   "label": "Problem",
+   "type": "reference",
+   "reference": "problem",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Problem linked to the case."
+  },
+  {
+   "name": "product",
+   "label": "Product",
+   "type": "reference",
+   "reference": "cmdb_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Product model the case is about."
+  },
+  {
+   "name": "related_party_consumers",
+   "label": "Related Party Consumers",
+   "type": "glide_list",
+   "reference": "csm_consumer",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Other consumers who may read the case."
+  },
+  {
+   "name": "related_party_users",
+   "label": "Related Party Users",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Other users who may read the case."
+  },
+  {
+   "name": "resolution_code",
+   "label": "Resolution code",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Solved – Fixed by Support/Guidance provided"
+    },
+    {
+     "value": "2",
+     "label": "Solved – Fixed by closing related PRB"
+    },
+    {
+     "value": "3",
+     "label": "Solved – Workaround provided based on open PRB"
+    },
+    {
+     "value": "4",
+     "label": "Solved by Customer"
+    },
+    {
+     "value": "5",
+     "label": "Inconclusive – Out of scope"
+    },
+    {
+     "value": "6",
+     "label": "Inconclusive – Cannot reproduce"
+    },
+    {
+     "value": "7",
+     "label": "Inconclusive – No workaround"
+    },
+    {
+     "value": "8",
+     "label": "Duplicate Issue"
+    },
+    {
+     "value": "9",
+     "label": "Voided/Canceled"
+    },
+    {
+     "value": "15",
+     "label": "Solved – Fixed by closing related Change Request"
+    },
+    {
+     "value": "16",
+     "label": "Solved – Fixed by closing related Incident"
+    },
+    {
+     "value": "21",
+     "label": "Solved – Related Request is Closed Complete"
+    }
+   ],
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "How the case was resolved."
+  },
+  {
+   "name": "resolved_at",
+   "label": "Resolved",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "When the case was resolved."
+  },
+  {
+   "name": "resolved_by",
+   "label": "Resolved by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Who resolved the case."
+  },
+  {
+   "name": "sn_app_cs_social_social_profile",
+   "label": "Social Profile",
+   "type": "reference",
+   "reference": "sn_app_cs_social_social_profile",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Customer Service integration with Social Media Store",
+   "description": "Social media profile the case came from."
+  },
+  {
+   "name": "subcategory",
+   "label": "Subcategory",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Question"
+    }
+   ],
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Sub-category; depends on category."
+  },
+  {
+   "name": "support_manager",
+   "label": "Support Manager",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Support manager of the account."
+  },
+  {
+   "name": "sync_driver",
+   "label": "Sync Driver",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_customerservice_case",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Internal flag for synchronising linked records."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "System-generated identifier; the display value of the table. Prefix depends on the child table (see notes).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 160,
+   "choice": true,
+   "choices": [
+    {
+     "value": "Issue with a web page",
+     "label": "Issue with a web page"
+    },
+    {
+     "value": "Issue with email",
+     "label": "Issue with email"
+    },
+    {
+     "value": "Issue with networking",
+     "label": "Issue with networking"
+    },
+    {
+     "value": "New employee hire",
+     "label": "New employee hire"
+    },
+    {
+     "value": "Request for a Blackberry",
+     "label": "Request for a Blackberry"
+    },
+    {
+     "value": "Request for a new service",
+     "label": "Request for a new service"
+    },
+    {
+     "value": "Request for help",
+     "label": "Request for help"
+    },
+    {
+     "value": "Request for new or upgraded hardware",
+     "label": "Request for new or upgraded hardware"
+    },
+    {
+     "value": "Request for new or upgraded software",
+     "label": "Request for new or upgraded software"
+    },
+    {
+     "value": "Reset my password",
+     "label": "Reset my password"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "One-line human-readable title.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Multi-line description of the work.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "-5",
+     "label": "Pending"
+    },
+    {
+     "value": "1",
+     "label": "Open"
+    },
+    {
+     "value": "2",
+     "label": "Work in Progress"
+    },
+    {
+     "value": "3",
+     "label": "Closed Complete"
+    },
+    {
+     "value": "4",
+     "label": "Closed Incomplete"
+    },
+    {
+     "value": "7",
+     "label": "Closed Skipped"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Task state as an integer. Base choices are Open, Work in Progress, Closed Complete, Closed Incomplete (docs also mention Pending and Closed Skipped, values not given), but every child table overrides the list. Always interpret per sys_class_name.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html",
+    "https://www.servicenow.com/docs/r/platform-administration/c_IntValsForDfltChoiceList.html",
+    "https://www.servicenow.com/docs/r/platform-administration/c_BPForStateFieldChoiceValues.html"
+   ]
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "True while work is ongoing; business rules set it false when the task reaches a closed state.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "priority",
+   "label": "Priority",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Moderate"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - Planning"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Calculated from impact and urgency (read-only by default through Data Lookup rules). 1 is most urgent.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html"
+   ]
+  },
+  {
+   "name": "impact",
+   "label": "Impact",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - High"
+    },
+    {
+     "value": "2",
+     "label": "2 - Medium"
+    },
+    {
+     "value": "3",
+     "label": "3 - Low"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Effect on the business. 1 High, 2 Medium, 3 Low.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "urgency",
+   "label": "Urgency",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - High"
+    },
+    {
+     "value": "2",
+     "label": "2 - Medium"
+    },
+    {
+     "value": "3",
+     "label": "3 - Low"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "How long resolution can wait. 1 High, 2 Medium, 3 Low.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/def-prio-lookup-rules.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "assignment_group",
+   "label": "Assignment group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Group responsible for the task.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "assigned_to",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "User assigned to do the work (default qualifier: users with the itil role).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "opened_by",
+   "label": "Opened by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "User who opened the record.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "opened_at",
+   "label": "Opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "When a human first opened the record.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "closed_by",
+   "label": "Closed by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "User who closed the task.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "closed_at",
+   "label": "Closed",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "When the task was closed.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "close_notes",
+   "label": "Close notes",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Notes recorded at closure.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "The ONE primary CI of the task. Further affected CIs live in task_ci, impacted services/CIs in task_cmdb_ci_service.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/change-management/c_AffectedCIsAndImpactedServices.html",
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "business_service",
+   "label": "Service",
+   "type": "reference",
+   "reference": "cmdb_ci_service",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Service the task relates to (form label: Service).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "service_offering",
+   "label": "Service offering",
+   "type": "reference",
+   "reference": "service_offering",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Service offering the task relates to.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/incident-management/copy-incident-or-create-child-incident.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "company",
+   "label": "Company",
+   "type": "reference",
+   "reference": "core_company",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Company the task is for.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "location",
+   "label": "Location",
+   "type": "reference",
+   "reference": "cmn_location",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Location the task relates to.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Parent task in a generic task hierarchy.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_TaskTable.html",
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "work_notes",
+   "label": "Work notes",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Input for internal notes visible to itil users. Text is stored as journal entries in sys_journal_field, not as a column value.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "comments",
+   "label": "Additional comments",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Input for customer-visible comments. Stored in sys_journal_field, not as a column value.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "work_notes_list",
+   "label": "Work notes list",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Users notified when work notes are added.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "watch_list",
+   "label": "Watch list",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Users notified of updates (email/SMS); by default only incident, change and catalog use it.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "comments_and_work_notes",
+   "label": "Comments and Work notes",
+   "type": "journal_list",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Read-only combined journal view of comments and work notes.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "approval_history",
+   "label": "Approval history",
+   "type": "journal",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "History of approvals for the record.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "approval",
+   "label": "Approval",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "not requested",
+     "label": "Not Yet Requested"
+    },
+    {
+     "value": "requested",
+     "label": "Requested"
+    },
+    {
+     "value": "approved",
+     "label": "Approved"
+    },
+    {
+     "value": "rejected",
+     "label": "Rejected"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Approval status of the task (choice: not requested, requested, approved, rejected style).",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "due_date",
+   "label": "Due date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "When the task is due.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "expected_start",
+   "label": "Expected start",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Expected start of work.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "work_start",
+   "label": "Actual start",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Actual start of work.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "work_end",
+   "label": "Actual end",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Actual end of work.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "follow_up",
+   "label": "Follow up",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Date for follow-up.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "sla_due",
+   "label": "SLA due",
+   "type": "due_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Deadline from the SLA that breaches first.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "made_sla",
+   "label": "Made SLA",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Whether the task met its SLA.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "escalation",
+   "label": "Escalation",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Normal"
+    },
+    {
+     "value": "1",
+     "label": "Moderate"
+    },
+    {
+     "value": "2",
+     "label": "High"
+    },
+    {
+     "value": "3",
+     "label": "Overdue"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Escalation level driven by SLAs: Normal, Moderate, High, Overdue.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "time_worked",
+   "label": "Time worked",
+   "type": "timer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "docs",
+   "description": "Timer of how long the record was open in the form.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html"
+   ]
+  },
+  {
+   "name": "contact_type",
+   "label": "Contact type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "email",
+     "label": "Email"
+    },
+    {
+     "value": "phone",
+     "label": "Phone"
+    },
+    {
+     "value": "self-service",
+     "label": "Self-service"
+    },
+    {
+     "value": "virtual_agent",
+     "label": "Virtual Agent"
+    },
+    {
+     "value": "walk-in",
+     "label": "Walk-in"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "How the task was raised (phone, email, self-service...).",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "correlation_id",
+   "label": "Correlation ID",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Identifier of the task in an external system.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "correlation_display",
+   "label": "Correlation display",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Display label for the correlation ID.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "upon_approval",
+   "label": "Upon approval",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "proceed",
+     "label": "Proceed to Next Task"
+    },
+    {
+     "value": "do_nothing",
+     "label": "Wait for a User to Close this task"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "What happens when approved (proceed / do nothing).",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "upon_reject",
+   "label": "Upon reject",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "cancel",
+     "label": "Cancel all future Tasks"
+    },
+    {
+     "value": "goto",
+     "label": "Go to a previous Task"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "What happens when rejected (cancel / go to).",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "knowledge",
+   "label": "Knowledge",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Marks that a knowledge article is to be or was created from the task.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "reassignment_count",
+   "label": "Reassignment count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Number of reassignments.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "group_list",
+   "label": "Group list",
+   "type": "glide_list",
+   "reference": "sys_user_group",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Additional groups on the task.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "additional_assignee_list",
+   "label": "Additional assignee list",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Additional assigned users.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "business_duration",
+   "label": "Business duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Elapsed business time open.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "calendar_duration",
+   "label": "Duration",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Elapsed calendar time open.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "order",
+   "label": "Order",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Sort order of the task.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "delivery_plan",
+   "label": "Delivery plan",
+   "type": "reference",
+   "reference": "sc_cat_item_delivery_plan",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Execution plan of the task.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "delivery_task",
+   "label": "Delivery task",
+   "type": "reference",
+   "reference": "sc_cat_item_delivery_task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Execution plan task.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "activity_due",
+   "label": "Activity due",
+   "type": "due_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Due time of the current activity.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "approval_set",
+   "label": "Approval set",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "When approval was last set.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "user_input",
+   "label": "User input",
+   "type": "user_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Workflow user-input storage.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "wf_activity",
+   "label": "Workflow activity",
+   "type": "reference",
+   "reference": "wf_activity",
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "inactive": true,
+   "name_basis": "crosscheck",
+   "description": "Workflow activity that created the task.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "rejection_goto",
+   "label": "Rejection goto",
+   "type": "reference",
+   "reference": "task",
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "inactive": true,
+   "name_basis": "crosscheck",
+   "description": "Task to go to on rejection.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-task.htm"
+   ]
+  },
+  {
+   "name": "route_reason",
+   "label": "Transfer reason",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Transfer with Resolution"
+    },
+    {
+     "value": "2",
+     "label": "Transfer without Resolution"
+    }
+   ],
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Reason code for routing.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "contract",
+   "label": "Contract",
+   "type": "reference",
+   "reference": "ast_contract",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Contract linked to the incident.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "task_effective_number",
+   "label": "Effective number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Effective number used in universal request handling.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "universal_request",
+   "label": "Universal Request",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Universal request the incident belongs to.",
+   "sources": [
+    "https://cdn.cdata.com/help/BNN/cis/pg_table-incident.htm"
+   ]
+  },
+  {
+   "name": "skills",
+   "label": "Skills",
+   "type": "glide_list",
+   "reference": "cmn_skill",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "task",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "plugin": "Skills Management",
+   "name_basis": "crosscheck",
+   "description": "Skills (cmn_skill) needed to work this task. Skill-based routing and assignment rules compare them with the skills of candidate agents, so fill it with the minimum skill set, not nice-to-haves. Edited on the task form or set by routing rules and templates. Added by Skills Management; absent on instances without it.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/servicenow-platform/skills-management/skills-management.html"
+   ]
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/customer-service-management/r_CustomerServiceCaseForm.html",
+  "https://www.servicenow.com/docs/r/customer-service-management/r_CustomerServiceCaseStates.html"
+ ],
+ "plugin": "Case Management Core"
+}

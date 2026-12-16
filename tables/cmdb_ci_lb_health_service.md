@@ -28,15 +28,16 @@ sources:
 
 | Column | Label | Type | References | Confidence | Description |
 |---|---|---|---|---|---|
-| `monitor_type` | Monitor type | string |  | instance, inactive | Protocol, e.g. HTTP, HTTPS, TCP. |
-| `timeout_sec` | Timeout (s) | integer |  | instance, inactive | Seconds to wait for a response. |
-| `check_interval_sec` | Interval (s) | integer |  | instance, inactive | Seconds between checks. |
-| `request_path` | Request path | string |  | instance, inactive | Path requested by HTTP checks. |
-| `max_retries` | Max retries | integer |  | instance, inactive | Failed tests before marking down (NSX). |
-| `unhealthy_threshold` | Unhealthy threshold | integer |  | instance, inactive | Consecutive failures to mark unhealthy (GCP). |
-| `healthy_threshold` | Healthy threshold | integer |  | instance, inactive | Consecutive successes to mark healthy (GCP). |
-| `port` | Port | integer |  | instance, inactive | Health-check port (GCP). |
+| `monitor_type` | Monitor type protocol | string |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Protocol, e.g. HTTP, HTTPS, TCP. |
+| `timeout_sec` | Timeout in seconds | integer |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Seconds to wait for a response. |
+| `check_interval_sec` | Interval in seconds | integer |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Seconds between checks. |
+| `request_path` | Request path | string |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Path requested by HTTP checks. |
+| `max_retries` | Max retries | integer |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Failed tests before marking down (NSX). |
+| `unhealthy_threshold` | Unhealthy threshold | integer |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Consecutive failures to mark unhealthy (GCP). |
+| `healthy_threshold` | Healthy threshold | integer |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Consecutive successes to mark healthy (GCP). |
+| `port` | Port | integer |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Health-check port (GCP). |
 | `object_id` | Object ID | string |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Platform-assigned unique id of the health monitor, written by the cloud, NSX or Avi load-balancer discovery patterns. Use it to match records back to the source system. |
+| `provisioning_status` | Provisioning status | string |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Provisioning status reported by the cloud provider. |
 
 ## Inherited columns available on `cmdb_ci_lb_health_service`
 
@@ -46,6 +47,8 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|---|
 | `server` | reference | `cmdb_ci_server` | `cmdb_ci_vm_object` |
 | `persistence_type` | string |  | `cmdb_ci_vm_object` |
+| `cloud_service_account` | reference | `cmdb_ci_cloud_service_account` | `cmdb_ci_vm_object` |
+| `logical_datacenter` | reference | `cmdb_ci_logical_datacenter` | `cmdb_ci_vm_object` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -133,6 +136,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | Column | → Table | Display with |
 |---|---|---|
 | `server` | `cmdb_ci_server` | `server.name` |
+| `cloud_service_account` | `cmdb_ci_cloud_service_account` | `cloud_service_account.name` |
+| `logical_datacenter` | `cmdb_ci_logical_datacenter` | `logical_datacenter.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -163,6 +168,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | From table | Column | Points at |
 |---|---|---|
+| `cmdb_ci_hardware` | `cmdb_ci_vm_object` | `cmdb_ci_vm_object` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
 | `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
@@ -180,8 +186,12 @@ These come from parent classes (or are platform system fields) and can be querie
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

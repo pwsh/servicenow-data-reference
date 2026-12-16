@@ -1,0 +1,68 @@
+{
+  "slug": "customer-service-management",
+  "title": "Customer Service Management",
+  "install": {
+    "name": "Customer Service Management",
+    "id": "sn_customerservice",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "30.0.10"
+  },
+  "labels": [
+    "Case Management Core",
+    "CRM Base Entities",
+    "Customer Central",
+    "Customer Service integration with Social Media Store",
+    "Openframe",
+    "Lookup Verify",
+    "Special Handling Notes",
+    "Enterprise Service Management Integrations Framework",
+    "Query rules",
+    "Conversational Messaging",
+    "Targeted Communications",
+    "Interactions Management"
+  ],
+  "summary": "Handles questions and problems from customers outside the organisation: accounts, contacts and cases, with links to incidents, problems and changes.",
+  "what_it_adds": [
+    "Cases and case tasks, escalations, special handling notes.",
+    "Customer accounts (extend core_company), contacts (extend sys_user) and consumers.",
+    "Customer columns on assets, locations and product models."
+  ],
+  "data": [
+    {
+      "table": "sn_customerservice_case",
+      "holds": "One question or problem of a customer.",
+      "written_by": "Customers in a portal, by email or chat, or agents."
+    },
+    {
+      "table": "customer_account",
+      "holds": "One customer organisation.",
+      "written_by": "Agents, or an import from a CRM system."
+    },
+    {
+      "table": "customer_contact",
+      "holds": "One person at a customer.",
+      "written_by": "Registration in the portal, agents or an import."
+    }
+  ],
+  "dependencies": [],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "13 demo cases and one account are present."
+  ],
+  "table_notes": {
+    "sn_customerservice_task": "Task within a case.",
+    "csm_consumer": "Private customer.",
+    "service_entitlement": "Support a customer is entitled to."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/customer-service-management/r_CustomerServiceCaseForm.html",
+    "https://www.servicenow.com/docs/r/customer-service-management/r_CustomerServiceCaseStates.html",
+    "https://www.servicenow.com/docs/r/customer-service-management/customer-data-model.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Accounts and contacts are also core_company and sys_user rows. Exclude them by sys_class_name when you report on suppliers or employees."
+  ]
+}

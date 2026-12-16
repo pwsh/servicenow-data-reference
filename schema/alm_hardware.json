@@ -1239,6 +1239,42 @@
    "confidence": "instance"
   },
   {
+   "name": "account",
+   "label": "Account",
+   "type": "reference",
+   "reference": "customer_account",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Customer account the asset belongs to."
+  },
+  {
+   "name": "consumer",
+   "label": "Consumer",
+   "type": "reference",
+   "reference": "csm_consumer",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Private customer the asset belongs to."
+  },
+  {
+   "name": "primary_contact",
+   "label": "Primary Contact",
+   "type": "reference",
+   "reference": "customer_contact",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "alm_asset",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Main customer contact for the asset."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

@@ -111,3 +111,11 @@
   - [x] `sn_bia` (20 analyses)
   - [ ] `sn_si` (reloaded, but `sn_si_incident` still counts 0)
 - Follow-ups: find out why `sn_si_incident` is empty or hidden; run queries 19 and 21 on the demo data.
+
+### GRC, Configuration Compliance, customer and field service (2026-12-15)
+- Exports: `sources/instance-modules` (curated tables plus catalog) and `sources/instance-modules-apps` (2,943 tables for 88 name prefixes). A later export with more roles gave the same tables and columns. 82 tables still refuse a row count.
+- 32 new curated tables: GRC entities, policies, control objectives, controls, citations, risks, issues and audits; third-party risk assessments; configuration tests, results and remediation tasks; application vulnerable items; customer cases, accounts and contacts; field service work orders and tasks; and their parent tables.
+- 12 new plugin pages. AI Control Tower, project and financial management, Smart Assessments and the Service Graph connectors have a page and a table list, but no full table pages. Search index, staging and workspace layout tables are left out.
+- Queries 22-24: controls and open issues of a CI, risks with controls and CI, failed configuration tests by server. Checked against the schema only, like their T-SQL versions.
+- **Before merging again**, note these hand corrections, which `merge_instance.py` would overwrite: `sys_user.on_schedule` stays tagged Service Management Core, `task.skills` stays tagged Skills Management, and the 16 `cmdb_ci.discovery_source` choices from "unnamed package" are tagged Service Graph Connectors.
+- Follow-ups: run queries 19 and 21-24 on the demo data; decide whether `sn_risk_criteria` (risk score labels) should be curated; find the value list of `sn_vulc_result.state`.

@@ -1,0 +1,476 @@
+{
+  "table": "sn_vulc_test",
+  "label": "Configuration Test",
+  "extends": null,
+  "group": "security",
+  "description": "A configuration test: one check of how a system should be set up, with its criticality and the number of open results.",
+  "display_field": "short_description",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-policies.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Configuration Compliance plugin.",
+    "The scanner calls it a control. Columns named control that reference this table mean the test, not a GRC control.",
+    "short_description is the display field. source_id is the number people know from the scanner."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_vulc_result",
+      "via": "sn_vulc_result.control -> sn_vulc_test",
+      "why": "Results of the test"
+    },
+    {
+      "table": "sn_vulc_citation",
+      "via": "sn_vulc_citation.control -> sn_vulc_test",
+      "why": "Standards the test belongs to (not curated)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the test is active in the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "active_nd_test_results",
+      "label": "Open test results",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Open results, not counting deferred ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "active_test_results",
+      "label": "Open test results",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Open results.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "business_application",
+      "label": "Business application",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "Main business application of the test.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "business_applications",
+      "label": "Business applications",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "All business applications of the test.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "classification",
+      "label": "Classification",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Classification set by a rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "classification_rule",
+      "label": "Classification rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_wf_classification_rule",
+      "description": "Rule that set the classification.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "classification_type",
+      "label": "Classification type",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Kind of classification set by a rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "criticality",
+      "label": "Criticality",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Criticality on the ServiceNow scale, converted from the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "5",
+          "label": "Critical"
+        },
+        {
+          "value": "4",
+          "label": "High"
+        },
+        {
+          "value": "3",
+          "label": "Moderate"
+        },
+        {
+          "value": "2",
+          "label": "Low"
+        },
+        {
+          "value": "1",
+          "label": "Minor"
+        },
+        {
+          "value": "6",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Description of the test.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Record number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "percent_nd_tr_complete",
+      "label": "Test Result Compliance %",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Percentage of results remediated, not counting deferred ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "percent_tr_complete",
+      "label": "Test Result Compliance %",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Percentage of results remediated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "remediation",
+      "label": "Remediation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "How to fix the configuration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "result",
+      "label": "Result",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Overall compliance of the test.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "risk_rating",
+      "label": "Risk rating",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Rating derived from risk_score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Medium"
+        },
+        {
+          "value": "4",
+          "label": "4 - Low"
+        },
+        {
+          "value": "5",
+          "label": "5 - None"
+        }
+      ]
+    },
+    {
+      "name": "risk_score",
+      "label": "Risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Score that combines the open results of the test.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "service",
+      "label": "Service",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "Main service of the test.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "services",
+      "label": "Services",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "All services of the test.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the test checks. This is the display field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Scanner or integration the test came from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_category",
+      "label": "Category",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Category in the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_created",
+      "label": "Source created",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the test was created in the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_criticality",
+      "label": "Source criticality",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Criticality as the source states it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_id",
+      "label": "Test ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Test identifier in the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_id_int",
+      "label": "Test ID number",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Test identifier in the source, as a number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_sub_category",
+      "label": "Sub-category",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Sub-category in the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_updated",
+      "label": "Source updated",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the test was last changed in the source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "status_updated_on",
+      "label": "Status updated on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the counts were last recalculated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "technologies",
+      "label": "Technologies",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_vulc_technology",
+      "description": "Technologies the test applies to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "test_group",
+      "label": "Test group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vulc_policy",
+      "description": "A test group (called policy before version 14.9) the test belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "total_nd_test_results",
+      "label": "Total test results",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "All results, not counting deferred ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "total_test_results",
+      "label": "Total test results",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "All results.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    }
+  ],
+  "plugin": "Configuration Compliance"
+}

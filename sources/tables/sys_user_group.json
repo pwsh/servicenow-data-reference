@@ -269,6 +269,30 @@
       "sources": [],
       "max_length": 1024,
       "plugin": "Service Management Core"
+    },
+    {
+      "name": "average_daily_fte",
+      "label": "Average Daily FTE Hours/Hours Per Person Day",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Working hours per day, used to convert full-time equivalents to hours in resource planning.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Resource Management"
+    },
+    {
+      "name": "hourly_rate",
+      "label": "Hourly rate",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Default hourly rate for calculating the cost of the group's tasks.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Cost Management"
     }
   ]
 }

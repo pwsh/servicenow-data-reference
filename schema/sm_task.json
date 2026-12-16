@@ -7,10 +7,12 @@
   "task"
  ],
  "children": [
-  "sn_si_task"
+  "sn_si_task",
+  "wm_task"
  ],
  "descendants": [
-  "sn_si_task"
+  "sn_si_task",
+  "wm_task"
  ],
  "display_field": "number",
  "group": "task",

@@ -85,7 +85,7 @@ rest_paths:
 
 # Open vulnerable items with vulnerability, CI ownership and remediation task
 
-> **Store app.** All `sn_vul_*` tables come from the Vulnerability Response store app (scope `sn_vul`, checked with version 30.10.4 on a Brazil Patch 2 PDI). They do not exist on an instance without it. The checked PDI had the tables but **no rows** (no scanner integration or demo data), so these queries were checked against the schema only, not against data. See [plugins/vulnerability-response.md](../plugins/vulnerability-response.md).
+> **Store app.** All `sn_vul_*` tables come from the Vulnerability Response store app (scope `sn_vul`, checked with version 30.10.4 on a Brazil Patch 2 PDI). They do not exist on an instance without it. These queries were checked against the schema only. Demo data was loaded on the checked PDI later (10,015 vulnerable items), but the queries have not been run on it. See [plugins/vulnerability-response.md](../plugins/vulnerability-response.md).
 
 **TL;DR for models:** One output row per open vulnerable item (VI) and remediation task. Start from `sn_vul_vulnerable_item` with `active = true`. Dot-walk `vulnerability` to `sn_vul_entry` for the ID (CVE, QID ...), severity and CVSS. Dot-walk `cmdb_ci` to the CI for class, owner and support group. The VI's own `assignment_group` / `assigned_to` is the **remediation owner**, which is a different thing from the CI's `support_group`. The remediation task (`sn_vul_vulnerability`, extends `task`) is **not** a column on the VI. It is linked through the M2M table `sn_vul_m2m_vul_group_item`, so it takes an extra REST call, an extra view table or an extra SQL join. Keys: `task_sys_id` is the VI's `sys_id`, `number` is the VI number, `ci_sys_id` is the VI's `cmdb_ci`.
 

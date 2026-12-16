@@ -19,7 +19,7 @@
   "columns": [
     {
       "name": "monitor_type",
-      "label": "Monitor type",
+      "label": "Monitor type protocol",
       "type": "string",
       "choice": false,
       "reference": null,
@@ -30,12 +30,13 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 40,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "timeout_sec",
-      "label": "Timeout (s)",
+      "label": "Timeout in seconds",
       "type": "integer",
       "choice": false,
       "reference": null,
@@ -46,12 +47,13 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "check_interval_sec",
-      "label": "Interval (s)",
+      "label": "Interval in seconds",
       "type": "integer",
       "choice": false,
       "reference": null,
@@ -62,8 +64,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "request_path",
@@ -78,8 +81,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "max_retries",
@@ -93,8 +97,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/vmware-nsx-lb-discovery.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 255,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "unhealthy_threshold",
@@ -108,8 +113,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 40,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "healthy_threshold",
@@ -123,8 +129,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 40,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "port",
@@ -138,8 +145,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 40,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "object_id",
@@ -158,6 +166,18 @@
       "name_basis": "docs",
       "max_length": 512,
       "doc_confidence": "documented",
+      "plugin": "Discovery and Service Mapping Patterns"
+    },
+    {
+      "name": "provisioning_status",
+      "label": "Provisioning status",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Provisioning status reported by the cloud provider.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
       "plugin": "Discovery and Service Mapping Patterns"
     }
   ],

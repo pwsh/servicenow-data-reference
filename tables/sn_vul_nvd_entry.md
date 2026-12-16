@@ -191,6 +191,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `v4_vul_sys_confidentiality_impact` | string |  | `sn_vul_entry` |
 | `v4_vul_sys_integrity_impact` | string |  | `sn_vul_entry` |
 | `vulnerability_status` | string |  | `sn_vul_entry` |
+| `queue_patch_rollup` | boolean |  | `sn_vul_entry` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -239,7 +240,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sn_vul_third_party_entry` | `cve_id` | `sn_vul_nvd_entry` |
 | `sn_vul_third_party_entry` | `cves_list` | `sn_vul_nvd_entry` |
 | `sn_si_incident` | `vulnerability` | `sn_vul_entry` |
+| `sn_vul_app_vulnerable_item` | `vulnerability` | `sn_vul_entry` |
 | `sn_vul_detection` | `vulnerability` | `sn_vul_entry` |
+| `sn_vul_remediation_task` | `sn_vul_entry` | `sn_vul_entry` |
 | `sn_vul_vulnerability` | `sn_vul_entry` | `sn_vul_entry` |
 | `sn_vul_vulnerable_item` | `vulnerability` | `sn_vul_entry` |
 
@@ -255,7 +258,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 - Rows come from the NVD integration (per the docs a separate Vulnerability Response Integration with NVD app that runs as scheduled jobs and should run before scanner imports) and from the Central Vulnerability Database, which can merge several sources into one CVE (cvd_list, sources).
 - Scanner vulnerabilities point at CVEs through sn_vul_third_party_entry.cve_id / cves_list and the M2M sn_vul_m2m_entry_cve. A VI can reference an NVD entry directly or a third-party entry that maps to one.
 - Display field inherited from sn_vul_entry; see the display-field note there (id is most likely what users see).
-- Checked instance: table exists, 0 rows.
+- Checked instance (Brazil Patch 2 PDI): 242 rows after the Vulnerability Response demo data was loaded (2026-12-15).
 
 ## Confidence legend
 

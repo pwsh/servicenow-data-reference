@@ -1,0 +1,654 @@
+{
+  "table": "sn_customerservice_case",
+  "label": "Case",
+  "extends": "task",
+  "group": "task",
+  "description": "A customer service case: a question or problem reported by a customer of the organisation. It is the outside counterpart of an incident, which comes from employees.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/customer-service-management/r_CustomerServiceCaseForm.html",
+    "https://www.servicenow.com/docs/r/customer-service-management/r_CustomerServiceCaseStates.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Case Management Core plugin.",
+    "State values (task.state on this table): 1 New, 10 Open, 18 Awaiting Info, 6 Resolved, 3 Closed, 7 Cancelled.",
+    "The customer is account plus contact for business customers, or consumer for private ones. task.company is not a substitute for account.",
+    "Links to ITSM are direct references: incident, problem, change, caused_by. A case can also have a CI through task.cmdb_ci."
+  ],
+  "related_tables": [
+    {
+      "table": "customer_account",
+      "via": "sn_customerservice_case.account -> customer_account",
+      "why": "Customer organisation"
+    },
+    {
+      "table": "customer_contact",
+      "via": "sn_customerservice_case.contact -> customer_contact",
+      "why": "Person who reported it"
+    },
+    {
+      "table": "incident",
+      "via": "sn_customerservice_case.incident -> incident",
+      "why": "Linked incident"
+    },
+    {
+      "table": "problem",
+      "via": "sn_customerservice_case.problem -> problem",
+      "why": "Linked problem"
+    },
+    {
+      "table": "change_request",
+      "via": "sn_customerservice_case.change -> change_request",
+      "why": "Linked change"
+    },
+    {
+      "table": "csm_consumer",
+      "via": "sn_customerservice_case.consumer -> csm_consumer",
+      "why": "Private customer (not curated)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "account",
+      "label": "Account",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_account",
+      "description": "Customer organisation the case belongs to (business customers).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "active_account_escalation",
+      "label": "Active account escalation",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_customerservice_escalation",
+      "description": "Open escalation on the account.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "active_escalation",
+      "label": "Active escalation",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_customerservice_escalation",
+      "description": "Open escalation on the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "asset",
+      "label": "Asset",
+      "type": "reference",
+      "choice": false,
+      "reference": "alm_asset",
+      "description": "Asset the case is about.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "assigned_on",
+      "label": "Assigned on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the case was assigned.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "auto_close",
+      "label": "Auto close",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Flag for closing the case automatically.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "case",
+      "label": "Case",
+      "type": "composite_field",
+      "choice": false,
+      "reference": null,
+      "description": "Form layout helper; holds no usable data.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 300,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "case_report",
+      "label": "Case Report",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_customerservice_case_report",
+      "description": "Report record for the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Question"
+        },
+        {
+          "value": "1",
+          "label": "Issue"
+        },
+        {
+          "value": "2",
+          "label": "Feature"
+        }
+      ]
+    },
+    {
+      "name": "cause",
+      "label": "Cause",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Cause found, as text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "caused_by",
+      "label": "Caused by Change",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change that caused the problem.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "change",
+      "label": "Change Request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change linked to the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "consumer",
+      "label": "Consumer",
+      "type": "reference",
+      "choice": false,
+      "reference": "csm_consumer",
+      "description": "Private customer the case belongs to (consumer business).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "consumer_profile",
+      "label": "Consumer Profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_csm_consumer_profile",
+      "description": "Profile of the consumer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "contact",
+      "label": "Contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_contact",
+      "description": "Person at the customer who reported the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "contact_local_time",
+      "label": "Contact Local Time",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Local time of the contact, for display.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 70,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "contact_time_zone",
+      "label": "Contact time zone",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Time zone of the contact for this case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "contributor_groups",
+      "label": "Contributor Groups",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups that contribute to the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "contributor_users",
+      "label": "Contributor Users",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Users who contribute to the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "entitlement",
+      "label": "Entitlement",
+      "type": "reference",
+      "choice": false,
+      "reference": "service_entitlement",
+      "description": "Service entitlement that applies.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "first_response_time",
+      "label": "First Response Time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the customer got the first response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "follow_the_sun",
+      "label": "Follow the sun",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, the case is handed to the next site at the end of the day.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "incident",
+      "label": "Incident",
+      "type": "reference",
+      "choice": false,
+      "reference": "incident",
+      "description": "Incident linked to the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "initiated_as_request",
+      "label": "Initiated as request",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the case started as a customer request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "internal_user",
+      "label": "Requested by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Employee the case was requested by.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "notes_to_comments",
+      "label": "Add resolution notes to comments",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, resolution notes are also added to the comments.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "notify",
+      "label": "Notify",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "How the contact is informed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Do Not Notify"
+        },
+        {
+          "value": "2",
+          "label": "Send Email"
+        },
+        {
+          "value": "3",
+          "label": "Telephone"
+        }
+      ]
+    },
+    {
+      "name": "origin_id",
+      "label": "Origin",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Record the case was created from; read it together with origin_table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "origin_table",
+      "label": "Origin table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record in origin_id.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "partner",
+      "label": "Partner",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_account",
+      "description": "Partner organisation involved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "partner_contact",
+      "label": "Partner Contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_contact",
+      "description": "Person at the partner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "proactive",
+      "label": "Proactive",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the provider opened the case on its own initiative.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "problem",
+      "label": "Problem",
+      "type": "reference",
+      "choice": false,
+      "reference": "problem",
+      "description": "Problem linked to the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "product",
+      "label": "Product",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "Product model the case is about.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "related_party_consumers",
+      "label": "Related Party Consumers",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "csm_consumer",
+      "description": "Other consumers who may read the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "related_party_users",
+      "label": "Related Party Users",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Other users who may read the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "resolution_code",
+      "label": "Resolution code",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the case was resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Solved – Fixed by Support/Guidance provided"
+        },
+        {
+          "value": "2",
+          "label": "Solved – Fixed by closing related PRB"
+        },
+        {
+          "value": "3",
+          "label": "Solved – Workaround provided based on open PRB"
+        },
+        {
+          "value": "4",
+          "label": "Solved by Customer"
+        },
+        {
+          "value": "5",
+          "label": "Inconclusive – Out of scope"
+        },
+        {
+          "value": "6",
+          "label": "Inconclusive – Cannot reproduce"
+        },
+        {
+          "value": "7",
+          "label": "Inconclusive – No workaround"
+        },
+        {
+          "value": "8",
+          "label": "Duplicate Issue"
+        },
+        {
+          "value": "9",
+          "label": "Voided/Canceled"
+        },
+        {
+          "value": "15",
+          "label": "Solved – Fixed by closing related Change Request"
+        },
+        {
+          "value": "16",
+          "label": "Solved – Fixed by closing related Incident"
+        },
+        {
+          "value": "21",
+          "label": "Solved – Related Request is Closed Complete"
+        }
+      ]
+    },
+    {
+      "name": "resolved_at",
+      "label": "Resolved",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the case was resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "resolved_by",
+      "label": "Resolved by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Who resolved the case.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "sn_app_cs_social_social_profile",
+      "label": "Social Profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_app_cs_social_social_profile",
+      "description": "Social media profile the case came from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Customer Service integration with Social Media Store"
+    },
+    {
+      "name": "subcategory",
+      "label": "Subcategory",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Sub-category; depends on category.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Question"
+        }
+      ]
+    },
+    {
+      "name": "support_manager",
+      "label": "Support Manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Support manager of the account.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "sync_driver",
+      "label": "Sync Driver",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Internal flag for synchronising linked records.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    }
+  ],
+  "plugin": "Case Management Core"
+}

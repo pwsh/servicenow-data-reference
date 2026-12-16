@@ -1,0 +1,606 @@
+{
+  "table": "sn_audit_engagement",
+  "label": "Engagement",
+  "extends": "planned_task",
+  "group": "grc",
+  "description": "An audit engagement: one audit with its scope, auditors, dates, findings and result.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/audit-management/c_Engagements.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Audit Management plugin.",
+    "State values (task.state on this table): -5 Scope, 1 Validate, 2 Fieldwork, 6 Awaiting Approval, 5 Follow Up, 3 Closed Complete, 4 Closed Incomplete.",
+    "Two date pairs are easy to swap: audit_period_start and audit_period_end are the planned dates of the engagement; audit_start_date and audit_end_date are the period being audited.",
+    "What is audited is stored in link tables (not curated): sn_audit_m2m_profile_engagement for entities and sn_audit_m2m_control_engagement for controls."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_grc_issue",
+      "via": "sn_grc_issue.sn_audit_engagement -> sn_audit_engagement",
+      "why": "Issues of the audit"
+    },
+    {
+      "table": "sn_audit_task",
+      "via": "sn_audit_task.sn_audit_engagement -> sn_audit_engagement",
+      "why": "Audit tasks and control tests (not curated)"
+    },
+    {
+      "table": "sn_grc_profile",
+      "via": "sn_audit_m2m_profile_engagement.sn_audit_engagement -> this, .sn_grc_profile -> sn_grc_profile",
+      "why": "Entities in scope (link table not curated)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "actual_resources",
+      "label": "Actual resources",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Hours actually spent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "approvers",
+      "label": "Approvers",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who approve the engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "audit_end_date",
+      "label": "Audit period end",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "End of the period being audited.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "audit_entry",
+      "label": "Audit entry",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for records kept by internal audit and hidden from second-line users.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management Workspace"
+    },
+    {
+      "name": "audit_period_end",
+      "label": "Engagement planned end",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Planned end of the engagement itself. Despite the name, this is not the audited period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "audit_period_start",
+      "label": "Engagement planned start",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Planned start of the engagement itself. Despite the name, this is not the audited period.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "audit_start_date",
+      "label": "Audit period start",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Start of the period being audited.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "auditors",
+      "label": "Auditors",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Auditors assigned to the engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "confidential_user_groups",
+      "label": "Allowed groups",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups that may read a confidential engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "confidential_users",
+      "label": "Allowed users",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who may read a confidential engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "engagement_actual_end",
+      "label": "Engagement actual end",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Actual end of the engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "engagement_actual_start",
+      "label": "Engagement actual start",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Actual start of the engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "engagement_budgeted_resources",
+      "label": "Budgeted resources",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Budgeted hours.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "engagement_ends",
+      "label": "Engagement ends",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "State change that sets the actual end date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management",
+      "choices": [
+        {
+          "value": "5",
+          "label": "Follow Up"
+        },
+        {
+          "value": "3",
+          "label": "Closed"
+        }
+      ]
+    },
+    {
+      "name": "engagement_starts",
+      "label": "Engagement starts",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "State change that sets the actual start date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management",
+      "choices": [
+        {
+          "value": "-5",
+          "label": "Scope"
+        },
+        {
+          "value": "1",
+          "label": "Validate"
+        },
+        {
+          "value": "2",
+          "label": "Fieldwork"
+        }
+      ]
+    },
+    {
+      "name": "engagement_type",
+      "label": "Type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of audit.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Internal Audit"
+        },
+        {
+          "value": "2",
+          "label": "External Audit"
+        },
+        {
+          "value": "3",
+          "label": "SOX Audit"
+        },
+        {
+          "value": "4",
+          "label": "IT Audit"
+        },
+        {
+          "value": "5",
+          "label": "Financial Audit"
+        },
+        {
+          "value": "6",
+          "label": "Compliance Audit"
+        },
+        {
+          "value": "7",
+          "label": "Certification Audit"
+        },
+        {
+          "value": "8",
+          "label": "Regulatory Audit"
+        },
+        {
+          "value": "9",
+          "label": "Operational Audit"
+        },
+        {
+          "value": "10",
+          "label": "Continuous Audit"
+        },
+        {
+          "value": "11",
+          "label": "Vendor Audit"
+        },
+        {
+          "value": "12",
+          "label": "Customer Audit"
+        },
+        {
+          "value": "13",
+          "label": "Store Audit"
+        },
+        {
+          "value": "14",
+          "label": "Quality Audit"
+        },
+        {
+          "value": "15",
+          "label": "Project Audit"
+        }
+      ]
+    },
+    {
+      "name": "functional_domain",
+      "label": "Functional domain",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_grc_functional_domain",
+      "description": "GRC areas in whose workspaces the engagement appears.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "high_priority_issues",
+      "label": "High priority issues",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of critical and high priority issues.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "is_confidential",
+      "label": "Confidential",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if access is limited to the allowed users and groups.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "kb_article",
+      "label": "Report",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_knowledge",
+      "description": "Published audit report.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "kb_article_draft",
+      "label": "KB article draft",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_knowledge",
+      "description": "Draft of the audit report article.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "kb_knowledge_base",
+      "label": "Report knowledge base",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_knowledge_base",
+      "description": "Knowledge base the report is published to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "milestones_progress",
+      "label": "Milestones progress",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether milestones are overdue or on track.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Advanced Audit",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Overdue"
+        },
+        {
+          "value": "2",
+          "label": "On track"
+        },
+        {
+          "value": "3",
+          "label": "No milestones"
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 150,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "objectives",
+      "label": "Objectives",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the audit is meant to establish.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "opinion",
+      "label": "Opinion",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "The auditors' conclusion in words.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "planned_resources",
+      "label": "Planned resources",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Planned hours.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "project",
+      "label": "Project",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_audit_advanced_engagement_project",
+      "description": "Project behind the engagement when advanced planning is used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "rem_expense_budget",
+      "label": "Remaining expense budget (%)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Remaining expense budget in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "rem_resource_budget",
+      "label": "Remaining resource budget (%)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Remaining resource budget in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "remaining_budgeted_expenses",
+      "label": "Remaining budgeted expenses",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Remaining expense budget in currency.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "report_template",
+      "label": "Report template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_audit_report_template",
+      "description": "Template for the audit report.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "result",
+      "label": "Result",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Overall result of the audit.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management",
+      "choices": [
+        {
+          "value": "satisfactory",
+          "label": "Satisfactory"
+        },
+        {
+          "value": "adequate",
+          "label": "Adequate"
+        },
+        {
+          "value": "inadequate",
+          "label": "Inadequate"
+        }
+      ]
+    },
+    {
+      "name": "task_percent_complete",
+      "label": "Fieldwork complete (%)",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Progress of the audit tasks in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "template_type",
+      "label": "Template type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of report template.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Classic report template"
+        },
+        {
+          "value": "2",
+          "label": "Word report template"
+        }
+      ]
+    },
+    {
+      "name": "timecard_approver",
+      "label": "Time card approvers",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who approve time cards booked on the engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Advanced Audit"
+    },
+    {
+      "name": "top_plan",
+      "label": "Parent plan",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_audit_advanced_plan",
+      "description": "Audit plan the engagement belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Advanced Audit"
+    }
+  ],
+  "plugin": "GRC: Audit Management"
+}

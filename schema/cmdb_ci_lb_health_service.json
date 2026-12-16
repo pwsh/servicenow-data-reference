@@ -17,13 +17,14 @@
  "columns": [
   {
    "name": "monitor_type",
-   "label": "Monitor type",
+   "label": "Monitor type protocol",
    "type": "string",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Protocol, e.g. HTTP, HTTPS, TCP.",
    "sources": [
@@ -33,13 +34,14 @@
   },
   {
    "name": "timeout_sec",
-   "label": "Timeout (s)",
+   "label": "Timeout in seconds",
    "type": "integer",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Seconds to wait for a response.",
    "sources": [
@@ -49,13 +51,14 @@
   },
   {
    "name": "check_interval_sec",
-   "label": "Interval (s)",
+   "label": "Interval in seconds",
    "type": "integer",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Seconds between checks.",
    "sources": [
@@ -67,11 +70,12 @@
    "name": "request_path",
    "label": "Request path",
    "type": "string",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Path requested by HTTP checks.",
    "sources": [
@@ -83,11 +87,12 @@
    "name": "max_retries",
    "label": "Max retries",
    "type": "integer",
+   "max_length": 255,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Failed tests before marking down (NSX).",
    "sources": [
@@ -98,11 +103,12 @@
    "name": "unhealthy_threshold",
    "label": "Unhealthy threshold",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Consecutive failures to mark unhealthy (GCP).",
    "sources": [
@@ -113,11 +119,12 @@
    "name": "healthy_threshold",
    "label": "Healthy threshold",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Consecutive successes to mark healthy (GCP).",
    "sources": [
@@ -128,11 +135,12 @@
    "name": "port",
    "label": "Port",
    "type": "integer",
+   "max_length": 40,
    "choice": false,
    "defined_on": "cmdb_ci_lb_health_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Health-check port (GCP).",
    "sources": [
@@ -157,6 +165,17 @@
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/avi-load-balancer-discovery.html",
     "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/c_MappingPatternsCustomization.html"
    ]
+  },
+  {
+   "name": "provisioning_status",
+   "label": "Provisioning status",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "cmdb_ci_lb_health_service",
+   "confidence": "instance",
+   "plugin": "Discovery and Service Mapping Patterns",
+   "description": "Provisioning status reported by the cloud provider."
   },
   {
    "name": "server",
@@ -192,6 +211,30 @@
    "confidence": "instance",
    "plugin": "CMDB CI Class Models",
    "description": "Whether the virtual object is persistent (inferred from the label)."
+  },
+  {
+   "name": "cloud_service_account",
+   "label": "Cloud Service Account",
+   "type": "reference",
+   "reference": "cmdb_ci_cloud_service_account",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_vm_object",
+   "confidence": "instance",
+   "plugin": "Discovery and Service Mapping Patterns",
+   "description": "Cloud account the object belongs to."
+  },
+  {
+   "name": "logical_datacenter",
+   "label": "Logical Datacenter",
+   "type": "reference",
+   "reference": "cmdb_ci_logical_datacenter",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_vm_object",
+   "confidence": "instance",
+   "plugin": "Discovery and Service Mapping Patterns",
+   "description": "Cloud region the object belongs to."
   },
   {
    "name": "name",
@@ -857,6 +900,86 @@
     {
      "value": "PatternDesigner",
      "label": "PatternDesigner"
+    },
+    {
+     "value": "SG-AWS",
+     "label": "SG-AWS",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonBedrock",
+     "label": "SG-AmazonBedrock",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonBedrockAgentCore",
+     "label": "SG-AmazonBedrockAgentCore",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonQuick",
+     "label": "SG-AmazonQuick",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonSageMaker",
+     "label": "SG-AmazonSageMaker",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Azure",
+     "label": "SG-Azure",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-BlueCat",
+     "label": "SG-BlueCat",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Intune",
+     "label": "SG-Intune",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Jamf",
+     "label": "SG-Jamf",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Rapid7",
+     "label": "SG-Rapid7",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-SCCM",
+     "label": "SG-SCCM",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Splunk",
+     "label": "SG-Splunk",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumAtlas",
+     "label": "SG-TaniumAtlas",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumAtlasEndpoint",
+     "label": "SG-TaniumAtlasEndpoint",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumSN",
+     "label": "SG-TaniumSN",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SGC-AD",
+     "label": "SGC-AD",
+     "plugin": "Service Graph Connectors"
     },
     {
      "value": "SNAssetManagement",

@@ -1,0 +1,54 @@
+{
+  "slug": "service-graph-connectors",
+  "title": "Service Graph Connectors",
+  "install": {
+    "name": "Service Graph Connectors",
+    "id": "sn_cmdb_int_util (Integration Commons for CMDB; each connector has its own scope)",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "2.26.1"
+  },
+  "labels": [
+    "Service Graph Connectors",
+    "Integration Commons for CMDB",
+    "Content Pack for CMDB",
+    "CMDB Workspace",
+    "Service Graph Connector for AWS",
+    "Service Graph Connector for Active Directory",
+    "Service Graph Connector for BlueCat",
+    "Service Graph Connector for Jamf",
+    "Service Graph Connector for Microsoft Azure",
+    "Service Graph Connector for Microsoft Intune",
+    "Service Graph Connector for Microsoft SCCM",
+    "Service Graph Connector for Rapid7",
+    "Service Graph Connector for Splunk",
+    "Service Graph Connector for Tanium",
+    "Service Graph Connector for Tanium Atlas",
+    "Service Graph Connector for Tanium Atlas Endpoints"
+  ],
+  "summary": "Import CIs from other tools into the CMDB: AWS, Azure, Microsoft SCCM and Intune, Jamf, Tanium, Splunk, Rapid7, BlueCat and Active Directory. The results are normal CIs; the connector tables hold settings and import staging.",
+  "what_it_adds": [
+    "New values of cmdb_ci.discovery_source, one per connector (SG-AWS, SG-Azure, SG-SCCM, SG-Intune and others). Use them to find out which tool supplied a CI.",
+    "Staging and configuration tables per connector, not useful for reporting."
+  ],
+  "data": [
+    {
+      "table": "cmdb_ci",
+      "holds": "CIs found by the connected tool.",
+      "written_by": "The connector, through the Identification and Reconciliation Engine."
+    }
+  ],
+  "dependencies": [],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "No connector was connected to a real source, so the staging tables are empty. The five Tanium tables are empty too."
+  ],
+  "table_notes": {},
+  "column_notes": {},
+  "doc_sources": [],
+  "confidence": "inferred",
+  "notes": [
+    "Do not report from the staging tables. Query cmdb_ci and filter on discovery_source.",
+    "discovery_source names the source recorded on the CI. A CI known to several tools has more rows in sys_object_source."
+  ]
+}

@@ -150,6 +150,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `classification_code` | reference | `sn_ent_model_classification` | `cmdb_model` |
 | `max_weight_capacity` | decimal |  | `cmdb_model` |
 | `max_weight_capacity_unit` | string |  | `cmdb_model` |
+| `company` | reference | `core_company` | `cmdb_model` |
+| `customer_visible` | boolean |  | `cmdb_model` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -286,6 +288,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `main_component` | `cmdb_m2m_model_component` | `main_component.?` |
 | `product_catalog_item` | `sc_cat_item` | `product_catalog_item.name` |
 | `classification_code` | `sn_ent_model_classification` | `classification_code.?` |
+| `company` | `core_company` | `company.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_software_product_model` or its parents)
@@ -295,11 +298,15 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `alm_license` | `software_model` | `cmdb_software_product_model` |
 | `cmdb_ci_business_app` | `cmdb_software_product_model` | `cmdb_software_product_model` |
 | `cmdb_software_product_model` | `next_version` | `cmdb_software_product_model` |
+| `planned_task` | `software_model` | `cmdb_software_product_model` |
 | `alm_asset` | `model` | `cmdb_model` |
 | `cmdb_ci` | `model_id` | `cmdb_model` |
+| `planned_task` | `model_id` | `cmdb_model` |
 | `sc_cat_item` | `model` | `cmdb_model` |
 | `sm_order` | `template` | `cmdb_model` |
 | `sm_task` | `template` | `cmdb_model` |
+| `sn_customerservice_case` | `product` | `cmdb_model` |
+| `sn_vul_app_vulnerable_item` | `product_model` | `cmdb_model` |
 
 ## Confidence legend
 

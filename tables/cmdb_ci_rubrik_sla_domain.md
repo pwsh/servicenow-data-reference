@@ -173,8 +173,12 @@ These come from parent classes (or are platform system fields) and can be querie
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

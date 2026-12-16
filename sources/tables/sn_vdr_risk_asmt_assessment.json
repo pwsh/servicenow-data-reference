@@ -1,0 +1,416 @@
+{
+  "table": "sn_vdr_risk_asmt_assessment",
+  "label": "External assessment",
+  "extends": "planned_task",
+  "group": "grc",
+  "description": "An external assessment of a third party (supplier): questionnaires and document requests are sent, answered and reviewed, and a risk rating results.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-external-assessment-lifecycle.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-data-model.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Third-party Risk Management plugin.",
+    "State values (task.state on this table): 1 Draft, 2 Submitted to third party, 8 Responses received, 5 Generating observations, 9 Finalizing with third party, 3 Closed, 7 Canceled, 30 Recalled.",
+    "The third party is a core_company record. The overall rating of the supplier is on core_company.risk_rating; risk_rating here belongs to this assessment.",
+    "Rating columns are references to sn_grc_choice. Show its label, not the sys_id."
+  ],
+  "related_tables": [
+    {
+      "table": "core_company",
+      "via": "sn_vdr_risk_asmt_assessment.vendor -> core_company",
+      "why": "The third party"
+    },
+    {
+      "table": "sn_vdr_risk_asmt_vendor_engagement",
+      "via": "sn_vdr_risk_asmt_assessment.engagement -> sn_vdr_risk_asmt_vendor_engagement",
+      "why": "Engagement with the third party (not curated)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "applies_to",
+      "label": "Applies to",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the third party itself or one engagement with it is assessed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management",
+      "choices": [
+        {
+          "value": "vendor",
+          "label": "Third party"
+        },
+        {
+          "value": "engagement",
+          "label": "Engagement"
+        }
+      ]
+    },
+    {
+      "name": "ara_risk_assessment",
+      "label": "ARA risk assessment",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_advanced_risk_assessment_instance",
+      "description": "Related assessment in Advanced Risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "assessment_duration",
+      "label": "Planned duration (days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Planned length of the assessment in days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "assessment_engine",
+      "label": "Assessment engine",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Questionnaire engine in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management",
+      "choices": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "smart",
+          "label": "Smart"
+        }
+      ]
+    },
+    {
+      "name": "assessment_template",
+      "label": "Assessment template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vdr_risk_asmt_template",
+      "description": "Template that defines questionnaires and document requests.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "computed_risk_rating",
+      "label": "Computed risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating calculated by the application.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "engagement",
+      "label": "Engagement",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vdr_risk_asmt_vendor_engagement",
+      "description": "The engagement being assessed, when applies_to is engagement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "is_rule_generated",
+      "label": "Is rule generated",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if a rule created the assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "issue_risk_rating",
+      "label": "Issue risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating that reflects how issues were resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "justification",
+      "label": "Justification",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reason entered for the rating.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 2000,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "original_risk_rating",
+      "label": "Original risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating before later changes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "overridden_risk_rating",
+      "label": "Overridden risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating set by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "override_risk_rating",
+      "label": "Override risk rating",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the rating was set by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "questionnaire_completion_date",
+      "label": "Completion date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the third party finished the questionnaires.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "questionnaire_due_date",
+      "label": "Due date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Deadline for the third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "questionnaire_duration",
+      "label": "Planned duration (days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days the third party has to answer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "questionnaire_response_expected_by",
+      "label": "Responses expected by",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date the third party expects feedback.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "questionnaire_review_duration",
+      "label": "Review duration (days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days planned for the internal review.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "repeating_assessment",
+      "label": "Repeating assessment",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vdr_risk_asmt_repeating_assessment",
+      "description": "Schedule that created the assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "resubmit",
+      "label": "Resubmit",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if questionnaires were sent back.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "resubmitted_to_vendor",
+      "label": "Resubmitted to third party",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When questionnaires were sent again.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "risk_rating",
+      "label": "Risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Risk rating of the assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "risk_rating_valid_to",
+      "label": "Risk rating valid to",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date until which the rating is valid.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "state_history",
+      "label": "State history",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Questionnaire step reached. This is not the workflow state; that is task.state.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Draft"
+        },
+        {
+          "value": "2",
+          "label": "Questionnaire sent"
+        },
+        {
+          "value": "3",
+          "label": "Questionnaire submitted"
+        },
+        {
+          "value": "4",
+          "label": "Questionnaire received"
+        },
+        {
+          "value": "5",
+          "label": "Questionnaire re-sent"
+        },
+        {
+          "value": "6",
+          "label": "Questionnaire re-submitted"
+        }
+      ]
+    },
+    {
+      "name": "submitted_to_vendor",
+      "label": "Submitted to third party",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When questionnaires were sent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "triggered_by_vdr_tier",
+      "label": "Trigger by third-party tier",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the third party's tier triggered the assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "vendor",
+      "label": "Third party",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "The third party being assessed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    }
+  ],
+  "plugin": "Third-party Risk Management"
+}

@@ -1,0 +1,240 @@
+{
+  "table": "sn_compliance_policy_statement",
+  "label": "Control objective",
+  "extends": "sn_grc_content",
+  "group": "grc",
+  "description": "A control objective: one requirement the organisation sets itself, such as a maximum password age. Controls are created from it for each entity.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/c_GRCControls.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Policy and Compliance Management plugin.",
+    "The table name says policy statement but the label is Control objective.",
+    "State values (sn_grc_content.state on this table): draft, review, approved, published, retired.",
+    "One control objective can cover several citations, so meeting it once counts for several regulations (sn_compliance_m2m_statement_citation)."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_compliance_control",
+      "via": "sn_compliance_control.content -> sn_compliance_policy_statement",
+      "why": "Controls created from it"
+    },
+    {
+      "table": "sn_compliance_citation",
+      "via": "sn_compliance_m2m_statement_citation.sn_compliance_policy_statement -> this, .sn_compliance_citation -> sn_compliance_citation",
+      "why": "Requirements it covers"
+    },
+    {
+      "table": "sn_vulc_test",
+      "via": "sn_compliance_m2m_policy_statement_configuration_control.configuration_control -> sn_vulc_test",
+      "why": "Configuration tests mapped to it (link table not curated)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "assessment_method",
+      "label": "Attestation method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether controls are attested with a classic questionnaire or a Smart Assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management",
+      "choices": [
+        {
+          "value": "classic_assessment",
+          "label": "Classic attestation"
+        },
+        {
+          "value": "smart_assessment",
+          "label": "Attestation"
+        }
+      ]
+    },
+    {
+      "name": "audit_entry",
+      "label": "Audit entry",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for records kept by internal audit and hidden from second-line users.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management Workspace"
+    },
+    {
+      "name": "authority_section",
+      "label": "Authority section",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Section of the source document.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "auto_control_create",
+      "label": "Creates controls automatically",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, controls are generated for the mapped entities.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "compliance_score",
+      "label": "Compliance score (%)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Compliance score of the control objective, in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "create_control_requirements",
+      "label": "Create control requirements",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, control requirements are generated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What must be achieved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "discussion",
+      "label": "Discussion",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Background text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "family",
+      "label": "Family",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Control family name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "family_id",
+      "label": "Family ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short identifier of the control family.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "has_downstream_controls",
+      "label": "Has downstream controls",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if controls exist.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "owners",
+      "label": "Owner(s)",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People responsible for the control objective.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "owning_groups",
+      "label": "Owning group(s)",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups responsible for the control objective.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "related_references",
+      "label": "Related references",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "References to other standards.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "source_control_objective",
+      "label": "Audit entry source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_policy_statement",
+      "description": "Control objective an internal audit copy was made from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management Workspace"
+    },
+    {
+      "name": "supplemental_guidance",
+      "label": "Supplemental guidance",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Extra guidance.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    }
+  ],
+  "plugin": "GRC: Policy and Compliance Management"
+}

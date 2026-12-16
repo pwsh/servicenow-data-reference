@@ -91,6 +91,8 @@ sources:
 | `classification_code` | Classification | reference | `sn_ent_model_classification` | instance, plugin: [Expanded Model and Asset Classes](../plugins/discovery.md) | Classification record assigned to the model. |
 | `max_weight_capacity` | Max weight capacity | decimal |  | instance, plugin: [Expanded Model and Asset Classes](../plugins/discovery.md) | Maximum weight the model can carry. Read it with max_weight_capacity_unit. |
 | `max_weight_capacity_unit` | Max weight capacity unit | string (choice) |  | instance, plugin: [Expanded Model and Asset Classes](../plugins/discovery.md) | Unit for max_weight_capacity. |
+| `company` | Company | reference | `core_company` | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | Company the model record belongs to. |
+| `customer_visible` | Customer Visible | boolean |  | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | If true, the model is visible to customers. |
 
 ## Inherited columns available on `cmdb_model`
 
@@ -210,6 +212,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `main_component` | `cmdb_m2m_model_component` | `main_component.?` |
 | `product_catalog_item` | `sc_cat_item` | `product_catalog_item.name` |
 | `classification_code` | `sn_ent_model_classification` | `classification_code.?` |
+| `company` | `core_company` | `company.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmdb_model` or its parents)
@@ -218,9 +221,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `alm_asset` | `model` | `cmdb_model` |
 | `cmdb_ci` | `model_id` | `cmdb_model` |
+| `planned_task` | `model_id` | `cmdb_model` |
 | `sc_cat_item` | `model` | `cmdb_model` |
 | `sm_order` | `template` | `cmdb_model` |
 | `sm_task` | `template` | `cmdb_model` |
+| `sn_customerservice_case` | `product` | `cmdb_model` |
+| `sn_vul_app_vulnerable_item` | `product_model` | `cmdb_model` |
 
 ## Related tables and join paths
 

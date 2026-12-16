@@ -4,8 +4,12 @@
  "release": "brazil",
  "extends": null,
  "ancestors": [],
- "children": [],
- "descendants": [],
+ "children": [
+  "customer_contact"
+ ],
+ "descendants": [
+  "customer_contact"
+ ],
  "display_field": "name",
  "group": "people",
  "instance_status": null,
@@ -1351,6 +1355,29 @@
    "confidence": "instance",
    "plugin": "Security Support Common",
    "description": "How critical the user is to the business, as a choice value; Security Operations apps use it (use in risk scoring inferred)."
+  },
+  {
+   "name": "average_daily_fte",
+   "label": "Average Daily FTE Hours/Hours Per Person Day",
+   "type": "decimal",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "sys_user",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Working hours per day, used to convert full-time equivalents to hours in resource planning."
+  },
+  {
+   "name": "time_sheet_policy",
+   "label": "Time sheet policy",
+   "type": "reference",
+   "reference": "time_sheet_policy",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sys_user",
+   "confidence": "instance",
+   "plugin": "Time Card Management",
+   "description": "Time sheet policy of the user; the default applies when empty."
   },
   {
    "name": "sys_id",

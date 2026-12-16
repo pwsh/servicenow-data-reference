@@ -1,0 +1,212 @@
+---
+table: customer_contact
+label: "Contact"
+extends: sys_user
+ancestors: [sys_user]
+group: people
+display_field: null
+release: brazil
+kind: table
+availability: plugin (CRM Base Entities)
+sources:
+  - https://www.servicenow.com/docs/r/customer-service-management/customer-data-model.html
+---
+
+# Contact [`customer_contact`]
+
+> **Plugin table:** created by the **[CRM Base Entities](../plugins/customer-service-management.md)** plugin; not on a base instance.
+
+**TL;DR:** A person at a customer organisation. It extends sys_user, so contacts can log in to the customer portal.
+
+- Table name: `customer_contact`  |  Label: Contact  |  Release: Brazil
+- Class chain: `customer_contact` → `sys_user`
+- Display field: `None` (reference fields pointing here show this value) — instance
+- Primary key: `sys_id` (32-char GUID).
+
+## Columns defined on `customer_contact`
+
+| Column | Label | Type | References | Confidence | Description |
+|---|---|---|---|---|---|
+| `account` | Account | reference | `customer_account` | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | Account the contact belongs to. |
+| `external_id` | External ID | string |  | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | Identifier in an outside system, for matching. |
+
+## Inherited columns available on `customer_contact`
+
+These come from parent classes (or are platform system fields) and can be queried directly on `customer_contact`.
+
+| Column | Type | References | Defined on |
+|---|---|---|---|
+| `user_name` | string |  | `sys_user` |
+| `first_name` | string |  | `sys_user` |
+| `middle_name` | string |  | `sys_user` |
+| `last_name` | string |  | `sys_user` |
+| `name` | string |  | `sys_user` |
+| `email` | email |  | `sys_user` |
+| `employee_number` | string |  | `sys_user` |
+| `title` | string |  | `sys_user` |
+| `manager` | reference | `sys_user` | `sys_user` |
+| `department` | reference | `cmn_department` | `sys_user` |
+| `cost_center` | reference | `cmn_cost_center` | `sys_user` |
+| `company` | reference | `core_company` | `sys_user` |
+| `location` | reference | `cmn_location` | `sys_user` |
+| `building` | reference | `cmn_building` | `sys_user` |
+| `active` | boolean |  | `sys_user` |
+| `locked_out` | boolean |  | `sys_user` |
+| `failed_attempts` | integer |  | `sys_user` |
+| `last_login` | glide_date |  | `sys_user` |
+| `last_login_time` | glide_date_time |  | `sys_user` |
+| `phone` | ph_number |  | `sys_user` |
+| `mobile_phone` | ph_number |  | `sys_user` |
+| `home_phone` | ph_number |  | `sys_user` |
+| `vip` | boolean |  | `sys_user` |
+| `source` | string |  | `sys_user` |
+| `ldap_server` | reference | `ldap_server_config` | `sys_user` |
+| `sso_source` | string |  | `sys_user` |
+| `time_zone` | string |  | `sys_user` |
+| `date_format` | string |  | `sys_user` |
+| `time_format` | string |  | `sys_user` |
+| `preferred_language` | string |  | `sys_user` |
+| `country` | string |  | `sys_user` |
+| `city` | string |  | `sys_user` |
+| `state` | string |  | `sys_user` |
+| `street` | multi_two_lines |  | `sys_user` |
+| `zip` | string |  | `sys_user` |
+| `gender` | string |  | `sys_user` |
+| `schedule` | reference | `cmn_schedule` | `sys_user` |
+| `roles` | user_roles |  | `sys_user` |
+| `password_needs_reset` | boolean |  | `sys_user` |
+| `web_service_access_only` | boolean |  | `sys_user` |
+| `internal_integration_user` | boolean |  | `sys_user` |
+| `user_password` | password |  | `sys_user` |
+| `calendar_integration` | integer |  | `sys_user` |
+| `notification` | integer |  | `sys_user` |
+| `introduction` | string |  | `sys_user` |
+| `photo` | user_image |  | `sys_user` |
+| `accumulated_roles` | string |  | `sys_user` |
+| `avatar` | user_image |  | `sys_user` |
+| `default_perspective` | reference | `sys_perspective` | `sys_user` |
+| `enable_multifactor_authn` | boolean |  | `sys_user` |
+| `fax` | phone_number_e164 |  | `sys_user` |
+| `federated_id` | string |  | `sys_user` |
+| `hashed_user_id` | string |  | `sys_user` |
+| `identity_type` | string |  | `sys_user` |
+| `manager_hp1` | record_hierarchy_path |  | `sys_user` |
+| `agent_status` | string |  | `sys_user` |
+| `geolocation_tracked` | boolean |  | `sys_user` |
+| `last_position_update` | glide_date_time |  | `sys_user` |
+| `latitude` | float |  | `sys_user` |
+| `longitude` | float |  | `sys_user` |
+| `on_schedule` | string |  | `sys_user` |
+| `business_criticality` | integer |  | `sys_user` |
+| `average_daily_fte` | decimal |  | `sys_user` |
+| `time_sheet_policy` | reference | `time_sheet_policy` | `sys_user` |
+| `sys_id` | GUID |  | `(system)` |
+| `sys_class_name` | sys_class_name |  | `(system)` |
+| `sys_created_on` | glide_date_time |  | `(system)` |
+| `sys_created_by` | string |  | `(system)` |
+| `sys_updated_on` | glide_date_time |  | `(system)` |
+| `sys_updated_by` | string |  | `(system)` |
+| `sys_mod_count` | integer |  | `(system)` |
+| `sys_tags` | glide_list | `label` | `(system)` |
+| `sys_domain` | domain_id | `domain` | `(system)` |
+
+## Outgoing references from `customer_contact` (resolve these to display values)
+
+| Column | → Table | Display with |
+|---|---|---|
+| `account` | `customer_account` | `account.?` |
+| `manager` | `sys_user` | `manager.name` |
+| `department` | `cmn_department` | `department.name` |
+| `cost_center` | `cmn_cost_center` | `cost_center.name` |
+| `company` | `core_company` | `company.name` |
+| `location` | `cmn_location` | `location.name` |
+| `building` | `cmn_building` | `building.?` |
+| `ldap_server` | `ldap_server_config` | `ldap_server.?` |
+| `schedule` | `cmn_schedule` | `schedule.?` |
+| `default_perspective` | `sys_perspective` | `default_perspective.?` |
+| `time_sheet_policy` | `time_sheet_policy` | `time_sheet_policy.?` |
+| `sys_tags` | `label` | comma-separated sys_ids; split then join |
+
+## Incoming references (tables that point at `customer_contact` or its parents)
+
+| From table | Column | Points at |
+|---|---|---|
+| `alm_asset` | `primary_contact` | `customer_contact` |
+| `customer_account` | `primary_contact` | `customer_contact` |
+| `sn_customerservice_case` | `contact` | `customer_contact` |
+| `sn_customerservice_case` | `partner_contact` | `customer_contact` |
+| `alm_asset` | `assigned_to` | `sys_user` |
+| `alm_asset` | `managed_by` | `sys_user` |
+| `alm_asset` | `owned_by` | `sys_user` |
+| `alm_asset` | `reserved_for` | `sys_user` |
+| `alm_asset` | `supported_by` | `sys_user` |
+| `business_unit` | `bu_head` | `sys_user` |
+| `change_request` | `cab_delegate` | `sys_user` |
+| `change_request` | `change_manager` | `sys_user` |
+| `change_request` | `requested_by` | `sys_user` |
+| `cmdb_ci` | `assigned_to` | `sys_user` |
+| `cmdb_ci` | `attested_by` | `sys_user` |
+| `cmdb_ci` | `managed_by` | `sys_user` |
+| `cmdb_ci` | `owned_by` | `sys_user` |
+| `cmdb_ci` | `supported_by` | `sys_user` |
+| `cmdb_ci_business_app` | `application_manager` | `sys_user` |
+| `cmdb_ci_business_app` | `it_application_owner` | `sys_user` |
+| `cmdb_ci_hardware` | `most_frequent_user` | `sys_user` |
+| `cmdb_ci_service` | `business_contact` | `sys_user` |
+| `cmdb_ci_service` | `business_relation_manager` | `sys_user` |
+| `cmdb_ci_service` | `delivery_manager` | `sys_user` |
+| `cmdb_ci_service` | `service_owner_delegate` | `sys_user` |
+| `cmdb_ci_service` | `stakeholders` | `sys_user` |
+| `cmdb_model` | `owner` | `sys_user` |
+| `cmn_cost_center` | `manager` | `sys_user` |
+| `cmn_department` | `dept_head` | `sys_user` |
+| `cmn_department` | `primary_contact` | `sys_user` |
+| `cmn_location` | `contact` | `sys_user` |
+| `core_company` | `business_owners` | `sys_user` |
+| `core_company` | `contact` | `sys_user` |
+| `core_company` | `vendor_manager` | `sys_user` |
+| `incident` | `caller_id` | `sys_user` |
+| `incident` | `reopened_by` | `sys_user` |
+| `incident` | `resolved_by` | `sys_user` |
+| `kb_knowledge` | `author` | `sys_user` |
+| `kb_knowledge` | `revised_by` | `sys_user` |
+| `problem` | `confirmed_by` | `sys_user` |
+| `problem` | `fix_by` | `sys_user` |
+| `problem` | `fix_communicated_by` | `sys_user` |
+| `problem` | `reopened_by` | `sys_user` |
+| `problem` | `resolved_by` | `sys_user` |
+| `problem` | `workaround_communicated_by` | `sys_user` |
+| `problem_task` | `completed_by` | `sys_user` |
+| `problem_task` | `reopened_by` | `sys_user` |
+| `problem_task` | `started_by` | `sys_user` |
+| `sc_cat_item` | `owner` | `sys_user` |
+| `sc_req_item` | `requested_for` | `sys_user` |
+| `sc_request` | `requested_for` | `sys_user` |
+| `service_offering` | `technical_contact` | `sys_user` |
+| `sm_order` | `caller` | `sys_user` |
+| `sm_order` | `opened_for` | `sys_user` |
+| `sm_order` | `previous_agent` | `sys_user` |
+| `sm_task` | `opened_for` | `sys_user` |
+| `sm_task` | `previous_agent` | `sys_user` |
+| `sn_audit_engagement` | `approvers` | `sys_user` |
+| `sn_audit_engagement` | `auditors` | `sys_user` |
+| `sn_audit_engagement` | `confidential_users` | `sys_user` |
+| … | 65 more in graph/references.json | |
+
+## Related tables and join paths
+
+- `customer_account` — via customer_contact.account -> customer_account. The organisation
+- `sys_user` — via extends sys_user. Name, email, login
+
+## Notes for models
+
+- Instance check: plugin: Not on a base instance; created by the CRM Base Entities plugin.
+- Contacts also appear in sys_user. Exclude sys_class_name = customer_contact when you want employees only.
+
+## Confidence legend
+
+instance = verified in `sys_dictionary` of a Brazil instance (Patch 2 developer instance); documented = named in Brazil docs; crosscheck = only a third-party schema listing; inferred = general platform knowledge. "NOT on base instance" = docs/third-party name that a base instance lacks (plugin-provided or renamed). Customised instances may differ: `sys_dictionary` is the final word.
+
+## Sources
+
+- https://www.servicenow.com/docs/r/customer-service-management/customer-data-model.html

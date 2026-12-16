@@ -1,0 +1,337 @@
+{
+  "table": "sn_compliance_control",
+  "label": "Control",
+  "extends": "sn_grc_item",
+  "group": "grc",
+  "description": "A control: one control objective applied to one entity, with its owner and its compliance status. This is the table for questions such as which systems are not compliant.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/c_GRCControls.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/continuous-configuration-monitoring.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Policy and Compliance Management plugin.",
+    "Two columns from sn_grc_item matter most. state is the workflow: draft, attest, review, monitor, retired. status is the result: compliant, non_compliant, not_applicable. Filter on status for compliance and exclude state = retired.",
+    "Path to the CI: profile -> sn_grc_profile.cmdb_ci -> cmdb_ci. Controls on departments, processes or suppliers have no CI.",
+    "When Configuration Compliance is connected, failed scan results set the control to non-compliant and raise an issue, and a later pass closes it. Such controls can be recognised by from_configuration_check.",
+    "Exempt controls have an approved policy exception. Decide whether a report counts them as compliant."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_grc_profile",
+      "via": "sn_compliance_control.profile -> sn_grc_profile",
+      "why": "Entity, and through it the CI"
+    },
+    {
+      "table": "sn_compliance_policy_statement",
+      "via": "sn_compliance_control.content -> sn_compliance_policy_statement",
+      "why": "Control objective"
+    },
+    {
+      "table": "sn_risk_risk",
+      "via": "sn_risk_m2m_risk_control.sn_compliance_control -> sn_compliance_control, .sn_risk_risk -> sn_risk_risk",
+      "why": "Risks linked to the control"
+    },
+    {
+      "table": "sn_grc_issue",
+      "via": "sn_grc_issue.item -> sn_compliance_control",
+      "why": "Issues on the control"
+    }
+  ],
+  "columns": [
+    {
+      "name": "assessment_method",
+      "label": "Attestation method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the control is attested with a classic questionnaire or a Smart Assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management",
+      "choices": [
+        {
+          "value": "classic_assessment",
+          "label": "Classic attestation"
+        },
+        {
+          "value": "smart_assessment",
+          "label": "Attestation"
+        }
+      ]
+    },
+    {
+      "name": "attestation_frequency",
+      "label": "Attestation frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How often the control is attested.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management",
+      "choices": [
+        {
+          "value": "daily",
+          "label": "Daily"
+        },
+        {
+          "value": "weekly",
+          "label": "Weekly"
+        },
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "quarterly",
+          "label": "Quarterly"
+        },
+        {
+          "value": "semi_annually",
+          "label": "Semi-Annually"
+        },
+        {
+          "value": "annually",
+          "label": "Annually"
+        }
+      ]
+    },
+    {
+      "name": "audit_entry",
+      "label": "Audit entry",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for records kept by internal audit and hidden from second-line users.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management Workspace"
+    },
+    {
+      "name": "discussion",
+      "label": "Discussion",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Background text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "enforcement",
+      "label": "Enforcement",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the control is mandatory.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management",
+      "choices": [
+        {
+          "value": "mandated",
+          "label": "Mandated"
+        },
+        {
+          "value": "voluntary",
+          "label": "Voluntary"
+        }
+      ]
+    },
+    {
+      "name": "exempt",
+      "label": "Exempt",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the control is exempted.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "failed_indicators",
+      "label": "Failed indicators",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of indicators that failed in the last run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "frequency",
+      "label": "Frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How often the control is performed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management",
+      "choices": [
+        {
+          "value": "event",
+          "label": "Event Driven"
+        },
+        {
+          "value": "daily",
+          "label": "Daily"
+        },
+        {
+          "value": "weekly",
+          "label": "Weekly"
+        },
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "quarterly",
+          "label": "Quarterly"
+        },
+        {
+          "value": "semi_annually",
+          "label": "Semi-Annually"
+        },
+        {
+          "value": "annually",
+          "label": "Annually"
+        }
+      ]
+    },
+    {
+      "name": "from_configuration_check",
+      "label": "From configuration check",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the control comes from a configuration check (Configuration Compliance).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "implementation_statement",
+      "label": "Implementation statement",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "How the control is implemented for this entity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "key_control",
+      "label": "Key control",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for a key control.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "open_issues",
+      "label": "Open Issues",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of open issues on the control.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "partial_exempt",
+      "label": "Partially exempt",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if exceptions cover only part of the entity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "passed_indicators",
+      "label": "Passed indicators",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of indicators that passed in the last run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "requirement_level_attestation",
+      "label": "Take attestation at requirement level",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, attestation happens per requirement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "source_control",
+      "label": "Audit entry source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_control",
+      "description": "Control an internal audit copy was made from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management Workspace"
+    },
+    {
+      "name": "supplemental_guidance",
+      "label": "Supplemental guidance",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Extra guidance.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "weighting",
+      "label": "Weighting",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Weight of the control.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    }
+  ],
+  "plugin": "GRC: Policy and Compliance Management"
+}

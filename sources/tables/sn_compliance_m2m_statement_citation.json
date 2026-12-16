@@ -1,0 +1,65 @@
+{
+  "table": "sn_compliance_m2m_statement_citation",
+  "label": "Control Objective to Citation",
+  "extends": null,
+  "group": "grc",
+  "description": "Link between a control objective and a citation. It shows which regulations a control objective helps to meet.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Policy and Compliance Management plugin.",
+    "Grouping controls through this table counts a control once per citation. Use COUNT(DISTINCT control.sys_id)."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_compliance_policy_statement",
+      "via": ".sn_compliance_policy_statement -> sn_compliance_policy_statement",
+      "why": "Control objective"
+    },
+    {
+      "table": "sn_compliance_citation",
+      "via": ".sn_compliance_citation -> sn_compliance_citation",
+      "why": "Citation"
+    }
+  ],
+  "columns": [
+    {
+      "name": "has_imported",
+      "label": "Imported",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the link came from an import.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "sn_compliance_citation",
+      "label": "Citation",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_citation",
+      "description": "The citation (requirement).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "sn_compliance_policy_statement",
+      "label": "Control objective",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_policy_statement",
+      "description": "The control objective linked to it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Policy and Compliance Management"
+    }
+  ],
+  "plugin": "GRC: Policy and Compliance Management"
+}

@@ -1659,6 +1659,29 @@
    "description": "Unit for max_weight_capacity."
   },
   {
+   "name": "company",
+   "label": "Company",
+   "type": "reference",
+   "reference": "core_company",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Company the model record belongs to."
+  },
+  {
+   "name": "customer_visible",
+   "label": "Customer Visible",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_model",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "If true, the model is visible to customers."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

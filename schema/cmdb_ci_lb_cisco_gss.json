@@ -993,6 +993,18 @@
    "description": "Manufacturer's service tag of the device. Compare with serial_number, which is a separate column."
   },
   {
+   "name": "cmdb_ci_vm_object",
+   "label": "Virtual Machine Object",
+   "type": "reference",
+   "reference": "cmdb_ci_vm_object",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_hardware",
+   "confidence": "instance",
+   "plugin": "Discovery and Service Mapping Patterns",
+   "description": "Virtual machine object that corresponds to this hardware record."
+  },
+  {
    "name": "name",
    "label": "Name",
    "type": "string",
@@ -1656,6 +1668,86 @@
     {
      "value": "PatternDesigner",
      "label": "PatternDesigner"
+    },
+    {
+     "value": "SG-AWS",
+     "label": "SG-AWS",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonBedrock",
+     "label": "SG-AmazonBedrock",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonBedrockAgentCore",
+     "label": "SG-AmazonBedrockAgentCore",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonQuick",
+     "label": "SG-AmazonQuick",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonSageMaker",
+     "label": "SG-AmazonSageMaker",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Azure",
+     "label": "SG-Azure",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-BlueCat",
+     "label": "SG-BlueCat",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Intune",
+     "label": "SG-Intune",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Jamf",
+     "label": "SG-Jamf",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Rapid7",
+     "label": "SG-Rapid7",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-SCCM",
+     "label": "SG-SCCM",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Splunk",
+     "label": "SG-Splunk",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumAtlas",
+     "label": "SG-TaniumAtlas",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumAtlasEndpoint",
+     "label": "SG-TaniumAtlasEndpoint",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumSN",
+     "label": "SG-TaniumSN",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SGC-AD",
+     "label": "SGC-AD",
+     "plugin": "Service Graph Connectors"
     },
     {
      "value": "SNAssetManagement",

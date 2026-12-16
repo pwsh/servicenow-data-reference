@@ -1,0 +1,1428 @@
+{
+ "table": "customer_account",
+ "label": "Account",
+ "release": "brazil",
+ "extends": "core_company",
+ "ancestors": [
+  "core_company"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "org",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "account_code",
+   "label": "Account Code",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Internal code of the account in the hierarchy."
+  },
+  {
+   "name": "account_health",
+   "label": "Account Health",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Health score of the account."
+  },
+  {
+   "name": "account_parent",
+   "label": "Parent Account",
+   "type": "reference",
+   "reference": "customer_account",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Parent account."
+  },
+  {
+   "name": "account_path",
+   "label": "Account Path",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Path of codes from the top account down, for hierarchy queries."
+  },
+  {
+   "name": "account_stage",
+   "label": "Account stage",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "suspect",
+     "label": "Suspect"
+    },
+    {
+     "value": "prospect",
+     "label": "Prospect"
+    },
+    {
+     "value": "customer",
+     "label": "Customer"
+    },
+    {
+     "value": "former_customer",
+     "label": "Former customer"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Stage in the customer life cycle."
+  },
+  {
+   "name": "account_status",
+   "label": "Account status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Status within the stage."
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "True while the account is in use."
+  },
+  {
+   "name": "active_escalation",
+   "label": "Active escalation",
+   "type": "reference",
+   "reference": "sn_customerservice_escalation",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Open escalation on the account."
+  },
+  {
+   "name": "assumed_name",
+   "label": "Assumed name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Trading name."
+  },
+  {
+   "name": "business_structure",
+   "label": "Business structure",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "sole_proprietorships",
+     "label": "Sole Proprietorships"
+    },
+    {
+     "value": "partnerships",
+     "label": "Partnerships"
+    },
+    {
+     "value": "corporation_c_corp",
+     "label": "Corporation - C corp"
+    },
+    {
+     "value": "corporation_s_corp",
+     "label": "Corporation - S corp"
+    },
+    {
+     "value": "corporation_d_corp",
+     "label": "Corporation - D corp"
+    },
+    {
+     "value": "corporation_b_corp",
+     "label": "Corporation - B corp"
+    },
+    {
+     "value": "corporation_nonprofit",
+     "label": "Corporation – Nonprofit"
+    },
+    {
+     "value": "llc",
+     "label": "Limited Liability Company (LLC)"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Legal form of the business."
+  },
+  {
+   "name": "customer_since",
+   "label": "Customer since",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Date the account became a customer."
+  },
+  {
+   "name": "email",
+   "label": "Email",
+   "type": "email",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Email address of the account."
+  },
+  {
+   "name": "external_id",
+   "label": "External ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Identifier in an outside system, for matching."
+  },
+  {
+   "name": "identification_number",
+   "label": "Identification number",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Identification number of the company."
+  },
+  {
+   "name": "incorporated_on",
+   "label": "Date of Incorporation",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Date the company was founded."
+  },
+  {
+   "name": "industry",
+   "label": "Industry",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "manufacturing",
+     "label": "Manufacturing"
+    },
+    {
+     "value": "healthcare",
+     "label": "Healthcare"
+    },
+    {
+     "value": "technology_services",
+     "label": "Technology Services"
+    },
+    {
+     "value": "banking",
+     "label": "Banking"
+    },
+    {
+     "value": "bio_technology",
+     "label": "Bio-Technology"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Industry sector."
+  },
+  {
+   "name": "legal_entity_name",
+   "label": "Legal entity name",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Registered legal name."
+  },
+  {
+   "name": "market_segment",
+   "label": "Market segment",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "small_business",
+     "label": "Small business"
+    },
+    {
+     "value": "mid_market",
+     "label": "Mid market"
+    },
+    {
+     "value": "commercial",
+     "label": "Commercial"
+    },
+    {
+     "value": "enterprise",
+     "label": "Enterprise"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Segment by size or type."
+  },
+  {
+   "name": "minority_ownership_status",
+   "label": "Minority ownership status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Whether the company is minority-owned."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Account number."
+  },
+  {
+   "name": "partner",
+   "label": "Partner",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "True if the account is a partner."
+  },
+  {
+   "name": "primary_contact",
+   "label": "Primary Contact",
+   "type": "reference",
+   "reference": "customer_contact",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Main contact person."
+  },
+  {
+   "name": "registration_code",
+   "label": "Registration Code",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Code used when contacts register."
+  },
+  {
+   "name": "relationship_tier",
+   "label": "Relationship tier",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "standard",
+     "label": "Standard"
+    },
+    {
+     "value": "preferred",
+     "label": "Preferred"
+    },
+    {
+     "value": "premium",
+     "label": "Premium"
+    },
+    {
+     "value": "gold",
+     "label": "Gold"
+    },
+    {
+     "value": "platinum",
+     "label": "Platinum"
+    },
+    {
+     "value": "elite",
+     "label": "Elite"
+    },
+    {
+     "value": "strategic",
+     "label": "Strategic"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Importance of the relationship."
+  },
+  {
+   "name": "rural_based_status",
+   "label": "Rural based status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Whether the company is based in a rural area."
+  },
+  {
+   "name": "tax_id",
+   "label": "Tax ID",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Tax number."
+  },
+  {
+   "name": "total_acv",
+   "label": "Total ACV",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Yearly contract value."
+  },
+  {
+   "name": "trademark",
+   "label": "Trademark",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Logo image."
+  },
+  {
+   "name": "tribal_affiliation_status",
+   "label": "Tribal affiliation status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Whether the company has a tribal affiliation."
+  },
+  {
+   "name": "women_ownership_status",
+   "label": "Women ownership status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "customer_account",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Whether the company is women-owned."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Company name; display value.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "parent",
+   "label": "Parent",
+   "type": "reference",
+   "reference": "core_company",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Parent company.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "vendor",
+   "label": "Vendor",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "True if the company is a vendor.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "manufacturer",
+   "label": "Manufacturer",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "True if the company is a manufacturer.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "customer",
+   "label": "Customer",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "True if the company is a customer.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "stock_symbol",
+   "label": "Stock symbol",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Ticker symbol.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "stock_price",
+   "label": "Stock price",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Current stock price.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "phone",
+   "label": "Phone",
+   "type": "ph_number",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Company phone.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "fax_phone",
+   "label": "Fax phone",
+   "type": "ph_number",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Company fax.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "street",
+   "label": "Street",
+   "type": "multi_two_lines",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Street address.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "city",
+   "label": "City",
+   "type": "string",
+   "max_length": 50,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "City.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "state",
+   "label": "State / Province",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "State or province.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "zip",
+   "label": "Zip / Postal code",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Postal code.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "country",
+   "label": "Country",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Country.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "notes",
+   "label": "Notes",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Free-text notes.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "latitude",
+   "label": "Latitude",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Latitude (optional field, filled by a geocoding rule).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "longitude",
+   "label": "Longitude",
+   "type": "float",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "documented",
+   "name_basis": "crosscheck",
+   "description": "Longitude (optional field).",
+   "sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/user-administration/t_AddANewCompany.html",
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "website",
+   "label": "Website",
+   "type": "url",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Web site.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "contact",
+   "label": "Contact",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Primary contact person.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "publicly_traded",
+   "label": "Publicly traded",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Whether the company is listed.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "num_employees",
+   "label": "Number of employees",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "doc_confidence": "crosscheck",
+   "name_basis": "crosscheck",
+   "description": "Employee count.",
+   "sources": [
+    "https://documentation.insightsoftware.com/simba-servicenow-odbc-data-connector-reference-guide/content/reference/svc/schema/core_company.htm"
+   ]
+  },
+  {
+   "name": "apple_icon",
+   "label": "Apple icon",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "banner_image",
+   "label": "Banner image",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "banner_image_light",
+   "label": "UI16 Banner Image",
+   "type": "user_image",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "banner_text",
+   "label": "Banner text",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "coordinates_retrieved_on",
+   "label": "Coordinates retrieved on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "discount",
+   "label": "Discount",
+   "type": "decimal",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "fiscal_year",
+   "label": "Fiscal year",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "lat_long_error",
+   "label": "Lat long error",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "market_cap",
+   "label": "Market cap",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "primary",
+   "label": "Primary",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "profits",
+   "label": "Profits",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "rank_tier",
+   "label": "Rank tier",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "strategic",
+     "label": "Strategic Partner"
+    },
+    {
+     "value": "valued",
+     "label": "Valued Partner"
+    },
+    {
+     "value": "tactical",
+     "label": "Tactical Supplier"
+    },
+    {
+     "value": "blacklist",
+     "label": "Excluded Supplier"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ],
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "revenue_per_year",
+   "label": "Revenue per year",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "theme",
+   "label": "Theme",
+   "type": "reference",
+   "reference": "sys_ui_theme",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "vendor_manager",
+   "label": "Vendor manager",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "vendor_type",
+   "label": "Vendor type",
+   "type": "glide_list",
+   "reference": "vendor_type",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance"
+  },
+  {
+   "name": "canonical",
+   "label": "Normalized",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Normalization Data Services Client",
+   "description": "True when the company name was normalized against the Normalization Data Services library. Written by the normalization service; normalized companies can be shared as one canonical publisher/manufacturer.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMDiscovery.html"
+   ]
+  },
+  {
+   "name": "hash",
+   "label": "Hash",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Normalization Data Services Client",
+   "description": "Hash of the company's normalized name, used by normalization to detect duplicates and changes. Set by the system; do not edit.",
+   "sources": [
+    "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMDiscovery.html"
+   ]
+  },
+  {
+   "name": "asessment_risk_rating",
+   "label": "Assessment risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating from assessments of the third party. The column name really is spelled this way."
+  },
+  {
+   "name": "business_owners",
+   "label": "Business owner",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Employees responsible for the relationship with the third party."
+  },
+  {
+   "name": "child_vendor_risk_rating",
+   "label": "Subsidiary risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating taken from subsidiaries."
+  },
+  {
+   "name": "computed_risk_rating",
+   "label": "Computed risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating calculated by the application."
+  },
+  {
+   "name": "duns_number",
+   "label": "DUNS number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "DUNS company number."
+  },
+  {
+   "name": "engagement_risk_rating",
+   "label": "Engagement risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating taken from the engagements with the third party."
+  },
+  {
+   "name": "external_risk_rating",
+   "label": "Risk intelligence rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating from outside risk intelligence."
+  },
+  {
+   "name": "justification",
+   "label": "Justification",
+   "type": "string",
+   "max_length": 2000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Reason entered for an overridden rating."
+  },
+  {
+   "name": "overridden_on",
+   "label": "Overridden on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "When the overridden rating or its reason was last changed."
+  },
+  {
+   "name": "overridden_risk_rating",
+   "label": "Overridden risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating set by hand."
+  },
+  {
+   "name": "override_risk_rating",
+   "label": "Override risk rating",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "True if the rating was set by hand."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Risk rating of the third party."
+  },
+  {
+   "name": "risk_tier",
+   "label": "Risk tier",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Risk tier of the third party."
+  },
+  {
+   "name": "scoring_rule",
+   "label": "Scoring rule (DEPRECATED)",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Deprecated; do not use."
+  },
+  {
+   "name": "scoring_rule_ref",
+   "label": "Scoring rule ref (DEPRECATED)",
+   "type": "reference",
+   "reference": "sn_vdr_risk_asmt_vendor_risk_scoring_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Deprecated; do not use."
+  },
+  {
+   "name": "sn_tprm_annual_spend",
+   "label": "Total annual spend",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Yearly spend with the third party."
+  },
+  {
+   "name": "sn_vrm_vendor_fourth_party",
+   "label": "Fourth party",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "True if the company is a fourth party (a supplier of a supplier)."
+  },
+  {
+   "name": "sn_vrm_vendor_third_party",
+   "label": "Third party",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "True if the company is managed as a third party."
+  },
+  {
+   "name": "status",
+   "label": "Third-party state",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "prospect",
+     "label": "In Evaluation"
+    },
+    {
+     "value": "not_selected",
+     "label": "Not Selected"
+    },
+    {
+     "value": "selected",
+     "label": "Selected"
+    },
+    {
+     "value": "onboarding",
+     "label": "Onboarding"
+    },
+    {
+     "value": "active",
+     "label": "Active"
+    },
+    {
+     "value": "active_unauthorized",
+     "label": "Active unauthorized"
+    },
+    {
+     "value": "retired",
+     "label": "Terminated"
+    },
+    {
+     "value": "onboarding_rejected",
+     "label": "Onboarding rejected"
+    }
+   ],
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Stage of the third-party relationship."
+  },
+  {
+   "name": "tprm_industry",
+   "label": "Industry",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Industry of the third party."
+  },
+  {
+   "name": "ua_assessed",
+   "label": "Assessed (usage analytics)",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Vendor Core",
+   "description": "Internal usage tracking."
+  },
+  {
+   "name": "ua_last_assessment_date",
+   "label": "Last assessment date (usage analytics)",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Vendor Core",
+   "description": "Internal usage tracking."
+  },
+  {
+   "name": "ua_last_managed_date",
+   "label": "Last managed date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "When the third party was last managed; usage tracking."
+  },
+  {
+   "name": "vendor_tier",
+   "label": "Third-party tier",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Tier of the third party."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/customer-service-management/customer-data-model.html"
+ ],
+ "plugin": "CRM Base Entities"
+}

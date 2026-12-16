@@ -1,0 +1,691 @@
+{
+ "table": "sn_compliance_control",
+ "label": "Control",
+ "release": "brazil",
+ "extends": "sn_grc_item",
+ "ancestors": [
+  "sn_grc_item"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "grc",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "assessment_method",
+   "label": "Attestation method",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "classic_assessment",
+     "label": "Classic attestation"
+    },
+    {
+     "value": "smart_assessment",
+     "label": "Attestation"
+    }
+   ],
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Whether the control is attested with a classic questionnaire or a Smart Assessment."
+  },
+  {
+   "name": "attestation_frequency",
+   "label": "Attestation frequency",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "daily",
+     "label": "Daily"
+    },
+    {
+     "value": "weekly",
+     "label": "Weekly"
+    },
+    {
+     "value": "monthly",
+     "label": "Monthly"
+    },
+    {
+     "value": "quarterly",
+     "label": "Quarterly"
+    },
+    {
+     "value": "semi_annually",
+     "label": "Semi-Annually"
+    },
+    {
+     "value": "annually",
+     "label": "Annually"
+    }
+   ],
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "How often the control is attested."
+  },
+  {
+   "name": "audit_entry",
+   "label": "Audit entry",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Audit Management Workspace",
+   "description": "True for records kept by internal audit and hidden from second-line users."
+  },
+  {
+   "name": "discussion",
+   "label": "Discussion",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Background text."
+  },
+  {
+   "name": "enforcement",
+   "label": "Enforcement",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "mandated",
+     "label": "Mandated"
+    },
+    {
+     "value": "voluntary",
+     "label": "Voluntary"
+    }
+   ],
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Whether the control is mandatory."
+  },
+  {
+   "name": "exempt",
+   "label": "Exempt",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "True if the control is exempted."
+  },
+  {
+   "name": "failed_indicators",
+   "label": "Failed indicators",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Number of indicators that failed in the last run."
+  },
+  {
+   "name": "frequency",
+   "label": "Frequency",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "event",
+     "label": "Event Driven"
+    },
+    {
+     "value": "daily",
+     "label": "Daily"
+    },
+    {
+     "value": "weekly",
+     "label": "Weekly"
+    },
+    {
+     "value": "monthly",
+     "label": "Monthly"
+    },
+    {
+     "value": "quarterly",
+     "label": "Quarterly"
+    },
+    {
+     "value": "semi_annually",
+     "label": "Semi-Annually"
+    },
+    {
+     "value": "annually",
+     "label": "Annually"
+    }
+   ],
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "How often the control is performed."
+  },
+  {
+   "name": "from_configuration_check",
+   "label": "From configuration check",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "True if the control comes from a configuration check (Configuration Compliance)."
+  },
+  {
+   "name": "implementation_statement",
+   "label": "Implementation statement",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "How the control is implemented for this entity."
+  },
+  {
+   "name": "key_control",
+   "label": "Key control",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "True for a key control."
+  },
+  {
+   "name": "open_issues",
+   "label": "Open Issues",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Number of open issues on the control."
+  },
+  {
+   "name": "partial_exempt",
+   "label": "Partially exempt",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "True if exceptions cover only part of the entity."
+  },
+  {
+   "name": "passed_indicators",
+   "label": "Passed indicators",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Number of indicators that passed in the last run."
+  },
+  {
+   "name": "requirement_level_attestation",
+   "label": "Take attestation at requirement level",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "If true, attestation happens per requirement."
+  },
+  {
+   "name": "source_control",
+   "label": "Audit entry source",
+   "type": "reference",
+   "reference": "sn_compliance_control",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Audit Management Workspace",
+   "description": "Control an internal audit copy was made from."
+  },
+  {
+   "name": "supplemental_guidance",
+   "label": "Supplemental guidance",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Extra guidance."
+  },
+  {
+   "name": "weighting",
+   "label": "Weighting",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_compliance_control",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Weight of the control."
+  },
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "True while the control or risk is in use."
+  },
+  {
+   "name": "additional_information",
+   "label": "Additional Information",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Extra free text."
+  },
+  {
+   "name": "attestation",
+   "label": "Attestation",
+   "type": "reference",
+   "reference": "asmt_metric_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Classic questionnaire used to attest the item."
+  },
+  {
+   "name": "category",
+   "label": "Category",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Category of the item."
+  },
+  {
+   "name": "classification",
+   "label": "Classification",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Classification of the item."
+  },
+  {
+   "name": "comments",
+   "label": "Additional comments",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Journal comments."
+  },
+  {
+   "name": "content",
+   "label": "Control objective/Risk statement",
+   "type": "reference",
+   "reference": "sn_grc_content",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The library record this item was created from: a control objective for a control, a risk statement for a risk."
+  },
+  {
+   "name": "created_one_off",
+   "label": "Created Manually",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "True if somebody created the item by hand instead of generating it from content and entity."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Description of the item."
+  },
+  {
+   "name": "functional_domain",
+   "label": "Functional domain",
+   "type": "glide_list",
+   "reference": "sn_grc_functional_domain",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "GRC areas in whose workspaces the item appears."
+  },
+  {
+   "name": "instance",
+   "label": "Instance of content",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "True if the item is an instance of a content record."
+  },
+  {
+   "name": "item_function",
+   "label": "Function",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "0",
+     "label": "Standard"
+    },
+    {
+     "value": "1",
+     "label": "Common"
+    }
+   ],
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Standard item or common item. A common control is shared by several entities."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 250,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Name of the control or risk."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Record number."
+  },
+  {
+   "name": "owner",
+   "label": "Owner",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Person responsible for the control or risk."
+  },
+  {
+   "name": "owning_group",
+   "label": "Owning group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Group responsible for the control or risk."
+  },
+  {
+   "name": "profile",
+   "label": "Entity",
+   "type": "reference",
+   "reference": "sn_grc_profile",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The entity the control or risk applies to. Follow it to sn_grc_profile.cmdb_ci to reach the CI."
+  },
+  {
+   "name": "profile_type",
+   "label": "Entity type",
+   "type": "reference",
+   "reference": "sn_grc_profile_type",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Entity type the item is attached to."
+  },
+  {
+   "name": "respondents",
+   "label": "Respondents",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "People who answer the attestation or assessment."
+  },
+  {
+   "name": "retired_manually",
+   "label": "Retired manually",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "True if somebody retired the item by hand."
+  },
+  {
+   "name": "smart_assessment",
+   "label": "Attestation",
+   "type": "reference",
+   "reference": "sn_smart_asmt_template",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Smart Assessment template used for attestation."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 500,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Text list of the entity types the item came from."
+  },
+  {
+   "name": "source_list",
+   "label": "Entity type",
+   "type": "glide_list",
+   "reference": "sn_grc_profile_type",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Entity types the item came from."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "Workflow state; controls and risks define different values (see their own pages)."
+  },
+  {
+   "name": "status",
+   "label": "Status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Result status; for controls compliant, non_compliant or not_applicable."
+  },
+  {
+   "name": "sync_with_entity_owner",
+   "label": "Sync with entity owner",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "If true, the owner follows the owner of the entity."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "sn_grc_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Type of the item."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/c_GRCControls.html",
+  "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/continuous-configuration-monitoring.html"
+ ],
+ "plugin": "GRC: Policy and Compliance Management"
+}

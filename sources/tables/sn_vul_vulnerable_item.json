@@ -27,7 +27,7 @@
     "Risk vs severity: severity is a property of the vulnerability (sn_vul_entry.normalized_severity, CVSS scores, source severity) and is the same on every CI. risk_score / risk_rating are per VI, computed by the risk calculators from severity plus asset and exploit factors (business_criticality, exploit flags); source_risk_score is the scanner's own score. Sort work by risk_score, report on severity through vulnerability.",
     "Date pairs: first_found / last_found / last_opened / ignore_expiration / resolution_date exist as date-only columns and as *_dt_tm date-time columns. The date-time variants are the newer ones (most likely the ones the app maintains now); check both on an older instance.",
     "Number prefix: the docs call VIs 'VITs'; the prefix itself was not read from the instance (sys_number not exported).",
-    "Checked instance (Brazil Patch 2 PDI): table exists, 0 rows (no scanner data or demo data loaded)."
+    "Checked instance (Brazil Patch 2 PDI): 10,015 rows after the Vulnerability Response demo data was loaded (2026-12-15)."
   ],
   "related_tables": [
     {
@@ -1322,6 +1322,30 @@
       "sources": [],
       "max_length": 4000,
       "plugin": "Vulnerability Response"
+    },
+    {
+      "name": "deployment_scheduled",
+      "label": "Patch scheduled date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the patch is scheduled for this item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response Patch Orchestration"
+    },
+    {
+      "name": "preferred_patch_update",
+      "label": "Preferred patch",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_patch_dm_update",
+      "description": "Preferred patch for this item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Vulnerability Response Patch Orchestration"
     }
   ],
   "plugin": "Vulnerability Response"

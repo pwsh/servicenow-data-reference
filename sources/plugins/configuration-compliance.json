@@ -1,0 +1,62 @@
+{
+  "slug": "configuration-compliance",
+  "title": "Configuration Compliance",
+  "install": {
+    "name": "Configuration Compliance",
+    "id": "sn_vulc",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "30.8.1"
+  },
+  "labels": [
+    "Configuration Compliance"
+  ],
+  "summary": "Imports configuration scan results from tools such as Qualys and Tenable, matches them to CIs, and groups failed results into remediation tasks.",
+  "what_it_adds": [
+    "Tests, test groups, technologies and the standards behind them.",
+    "One result per test and system, with risk score, owner and target date.",
+    "Remediation tasks that can be linked to a change."
+  ],
+  "data": [
+    {
+      "table": "sn_vulc_test",
+      "holds": "One configuration check.",
+      "written_by": "Scanner import."
+    },
+    {
+      "table": "sn_vulc_result",
+      "holds": "Outcome of one test on one CI.",
+      "written_by": "Scanner import; assignment, risk and target date rules add to it."
+    },
+    {
+      "table": "sn_vulc_result_group",
+      "holds": "One remediation task for several results.",
+      "written_by": "Remediation task rules or users."
+    }
+  ],
+  "dependencies": [
+    "Vulnerability Response (sn_vul)"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Demo data was loaded: 5,058 test results and 2,133 remediation tasks."
+  ],
+  "table_notes": {
+    "sn_vulc_policy": "Test group; called policy before version 14.9.",
+    "sn_vulc_policy_test": "Which tests are in a test group.",
+    "sn_vulc_citation": "Section of a standard a test belongs to.",
+    "sn_vulc_auth_src": "Standard or regulation from the scanner.",
+    "sn_vulc_technology": "Operating system or product a test applies to.",
+    "sn_vulc_test_technology": "Expected values of a test per technology.",
+    "sn_vulc_result_history": "Earlier outcomes of a result."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-policies.html",
+    "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-correlation.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Columns named control mean a configuration test here, not a GRC control."
+  ]
+}

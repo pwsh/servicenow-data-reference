@@ -1,0 +1,56 @@
+{
+  "table": "wm_order",
+  "label": "Work Order",
+  "extends": "sm_order",
+  "group": "task",
+  "description": "A work order: field work requested at a location, such as a repair or installation. It is split into work order tasks that technicians carry out.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/field-service-management/work-order-management/work-order-states.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Field Service Management plugin.",
+    "State values (task.state on this table): 1 Draft, 15 Awaiting Qualification, 10 Qualified, 11 Awaiting Approval, 13 Approved, 12 Scheduled, 16 Assigned, 18 Work In Progress, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled.",
+    "Most columns come from sm_order and task. 10 means Qualified here but Ready on sm_order, so read labels per table."
+  ],
+  "related_tables": [
+    {
+      "table": "wm_task",
+      "via": "wm_task.work_order -> wm_order",
+      "why": "Tasks of the order"
+    },
+    {
+      "table": "sm_order",
+      "via": "extends sm_order",
+      "why": "Shared order columns"
+    }
+  ],
+  "columns": [
+    {
+      "name": "latest_completion_date",
+      "label": "Latest completion date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Latest time, including grace time, for completing the order in time.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "offline_device_timestamp",
+      "label": "Offline Device Timestamp",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time on the mobile device when working offline.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    }
+  ],
+  "plugin": "Field Service Management"
+}

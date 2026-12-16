@@ -84,6 +84,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `use_count` | integer |  | `kb_knowledge` |
 | `view_as_allowed` | boolean |  | `kb_knowledge` |
 | `wiki` | wiki_text |  | `kb_knowledge` |
+| `sn_grc_source` | document_id |  | `kb_knowledge` |
+| `sn_grc_target_table` | table_name |  | `kb_knowledge` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -122,6 +124,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `problem` | `primary_known_error_article` | `kb_template_known_error_article` |
 | `kb_knowledge` | `base_version` | `kb_knowledge` |
 | `kb_knowledge` | `replacement_article` | `kb_knowledge` |
+| `sn_audit_engagement` | `kb_article` | `kb_knowledge` |
+| `sn_audit_engagement` | `kb_article_draft` | `kb_knowledge` |
+| `sn_compliance_policy` | `kb_article` | `kb_knowledge` |
 
 ## Confidence legend
 

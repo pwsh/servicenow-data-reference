@@ -114,13 +114,14 @@
   },
   {
    "name": "service_type",
-   "label": "Service type",
+   "label": "Service Type",
    "type": "string",
+   "max_length": 40,
    "choice": true,
    "defined_on": "cmdb_ci_lb_service",
    "confidence": "instance",
    "doc_confidence": "documented",
-   "inactive": true,
+   "plugin": "Discovery and Service Mapping Patterns",
    "name_basis": "docs",
    "description": "Frontend or Backend (GCP).",
    "sources": [
@@ -261,6 +262,29 @@
    "choice": false,
    "defined_on": "cmdb_ci_lb_service",
    "confidence": "instance"
+  },
+  {
+   "name": "avi_domain_names",
+   "label": "AVI Domains",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "cmdb_ci_lb_service",
+   "confidence": "instance",
+   "plugin": "Discovery and Service Mapping Patterns",
+   "description": "Domain names of an AVI load balancer service."
+  },
+  {
+   "name": "avi_tenant",
+   "label": "AVI Tenant",
+   "type": "reference",
+   "reference": "cmdb_ci_avi_tenant",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmdb_ci_lb_service",
+   "confidence": "instance",
+   "plugin": "Discovery and Service Mapping Patterns",
+   "description": "AVI tenant the service belongs to."
   },
   {
    "name": "name",
@@ -910,6 +934,86 @@
     {
      "value": "PatternDesigner",
      "label": "PatternDesigner"
+    },
+    {
+     "value": "SG-AWS",
+     "label": "SG-AWS",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonBedrock",
+     "label": "SG-AmazonBedrock",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonBedrockAgentCore",
+     "label": "SG-AmazonBedrockAgentCore",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonQuick",
+     "label": "SG-AmazonQuick",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-AmazonSageMaker",
+     "label": "SG-AmazonSageMaker",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Azure",
+     "label": "SG-Azure",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-BlueCat",
+     "label": "SG-BlueCat",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Intune",
+     "label": "SG-Intune",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Jamf",
+     "label": "SG-Jamf",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Rapid7",
+     "label": "SG-Rapid7",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-SCCM",
+     "label": "SG-SCCM",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-Splunk",
+     "label": "SG-Splunk",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumAtlas",
+     "label": "SG-TaniumAtlas",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumAtlasEndpoint",
+     "label": "SG-TaniumAtlasEndpoint",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SG-TaniumSN",
+     "label": "SG-TaniumSN",
+     "plugin": "Service Graph Connectors"
+    },
+    {
+     "value": "SGC-AD",
+     "label": "SGC-AD",
+     "plugin": "Service Graph Connectors"
     },
     {
      "value": "SNAssetManagement",

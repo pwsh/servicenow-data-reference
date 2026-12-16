@@ -557,7 +557,7 @@ Extends [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md). Inherited columns are not r
 | `access_url` | Function App access URL | string |  | Function App access URL (inactive) |
 | `app_function_state` | App Function state | string |  | App Function state (inactive) |
 | `aws_resource_name` | AWS Resource Name | string |  | AWS Resource Name (inactive) |
-| `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud Service Account (inactive) |
+| `cloud_service_account` | Cloud Service Account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Cloud Service Account (inactive) |
 | `code_location_url` | Code Location URL | string |  | Code Location URL (inactive) |
 | `code_size` | Code Size | integer |  | Code Size (inactive) |
 | `codesha256` | CodeSha256 | string |  | CodeSha256 (inactive) |
@@ -573,7 +573,7 @@ Extends [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md). Inherited columns are not r
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud Service Account (inactive) |
+| `cloud_service_account` | Cloud Service Account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Cloud Service Account (inactive) |
 | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical Datacenter (inactive) |
 | `object_id` | Object ID | string |  | Object ID (inactive) |
 
@@ -606,7 +606,7 @@ Extends [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md). Inherited columns are not r
 |---|---|---|---|---|
 | `acl_access_type` | ACL Access Type | string |  | ACL Access Type (inactive) |
 | `cloud_provider` | Cloud Provider | string |  | Cloud Provider (inactive) |
-| `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud Service Account (inactive) |
+| `cloud_service_account` | Cloud Service Account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Cloud Service Account (inactive) |
 | `creation_date` | Creation Date | string |  | Creation Date (inactive) |
 | `encryption_type` | Encryption Type | string |  | Encryption Type (inactive) |
 | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical Datacenter (inactive) |
@@ -779,7 +779,7 @@ Extends [`cmdb_ci`](../tables/cmdb_ci.md). Inherited columns are not repeated he
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud Service Account (inactive) |
+| `cloud_service_account` | Cloud Service Account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Cloud Service Account (inactive) |
 | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical Datacenter (inactive) |
 
 ### `cmdb_ci_container_repository_entry` Container Repository Entry
@@ -1561,7 +1561,7 @@ Extends [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md). Inherited columns
 | `max_retries` | Max retries | integer |  | Failed tests before marking down (NSX). (inactive) |
 | `monitor_type` | Monitor type protocol | string |  | Protocol, e.g. HTTP, HTTPS, TCP. (inactive) |
 | `port` | Port | integer |  | Health-check port (GCP). (inactive) |
-| `provisioning_status` | Provisioning status | string |  | Provisioning status (inactive) |
+| `provisioning_status` | Provisioning status | string |  | Provisioning status reported by the cloud provider. (inactive) |
 | `request_path` | Request path | string |  | Path requested by HTTP checks. (inactive) |
 | `timeout_sec` | Timeout in seconds | integer |  | Seconds to wait for a response. (inactive) |
 | `unhealthy_threshold` | Unhealthy threshold | integer |  | Consecutive failures to mark unhealthy (GCP). (inactive) |

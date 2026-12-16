@@ -109,10 +109,11 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 
 ## GRC: Common Workspace Elements
 
-30 tables.
+31 tables.
 
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
+| `sn_grc_issue_page_configuration` | Issue page configuration | [`sys_metadata`](../tables/sys_metadata.md) | 13 |  |  |
 | `sn_grc_notification_workspace_config` | Notification redirection metadata | [`sys_metadata`](../tables/sys_metadata.md) | 7 | `workspace`→`sys_ux_page_registry` |  |
 | `sn_grc_workspace_applicable_table` | Applicable table | [`sys_metadata`](../tables/sys_metadata.md) | 9 | `tab_config`→`sn_grc_workspace_tab_config` |  |
 | `sn_grc_workspace_assessment_section` | Assessment section |  | 12 | `section`→`sn_grc_workspace_assessment_template_configuration_section` |  |
@@ -146,10 +147,30 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 
 ## GRC: Risk Shared Common Components
 
-1 tables.
+21 tables.
 
 | Table | Label | Extends | Own columns | References | Note |
 |---|---|---|---|---|---|
 | `sn_grc_choice` | Sn Grc Choice |  | 7 |  | GRC: Risk Shared Common Components: generic choice store for GRC apps (inferred). |
+| `sn_irm_shared_cmn_aggregated_usage_count` | Aggregated Usage Count |  | 10 | `licensable_application_family`→`sn_irm_shared_cmn_licensable_application_family` |  |
+| `sn_irm_shared_cmn_app_family_map_related_app_family` | Application Family To Related Application Family |  | 10 | `application_family`→`sn_irm_shared_cmn_licensable_application_family`, `related_application_family`→`sn_irm_shared_cmn_licensable_application_family` |  |
+| `sn_irm_shared_cmn_document_access` | Document access |  | 13 | `role`→`sn_grc_choice`, `user`→[`sys_user`](../tables/sys_user.md) |  |
+| `sn_irm_shared_cmn_document_version` | GRC document version |  | 21 | `approvers`→[`sys_user`](../tables/sys_user.md), `attachment`→[`sys_attachment`](../tables/sys_attachment.md), `contributors`→[`sys_user`](../tables/sys_user.md), `document`→`mp_document`, `kb_article`→[`kb_knowledge`](../tables/kb_knowledge.md), `owner`→[`sys_user`](../tables/sys_user.md), `reviewers`→[`sys_user`](../tables/sys_user.md) |  |
+| `sn_irm_shared_cmn_emp_user_usage` | GRC Employee User Usage |  | 12 | `licensable_application_family`→`sn_irm_shared_cmn_licensable_application_family` |  |
+| `sn_irm_shared_cmn_exclusion_roles_per_app_family` | Exclusion roles per application family |  | 8 | `licensable_application_family`→`sn_irm_shared_cmn_licensable_application_family`, `role`→[`sys_user_role`](../tables/sys_user_role.md) |  |
+| `sn_irm_shared_cmn_inherited_roles_of_exclusion_roles` | Inherited roles of exclusion roles |  | 7 | `exclusion_role_per_app_family`→`sn_irm_shared_cmn_exclusion_roles_per_app_family`, `role`→[`sys_user_role`](../tables/sys_user_role.md) |  |
+| `sn_irm_shared_cmn_licensable_application_family` | Licensable application family |  | 10 |  |  |
+| `sn_irm_shared_cmn_license_usage_snapshot` | License usage snapshot |  | 11 | `applicable_roles`→[`sys_user_role`](../tables/sys_user_role.md), `licensable_application_family`→`sn_irm_shared_cmn_licensable_application_family`, `user`→[`sys_user`](../tables/sys_user.md) |  |
+| `sn_irm_shared_cmn_licensing_application` | Licensing Application |  | 7 | `application_name`→`sys_scope` |  |
+| `sn_irm_shared_cmn_licensing_role_type` | Role Type |  | 11 | `licensable_application_family`→`sn_irm_shared_cmn_licensable_application_family`, `role`→[`sys_user_role`](../tables/sys_user_role.md) |  |
+| `sn_irm_shared_cmn_m2m_application_family_application` | Application to Application Family |  | 7 | `application_for_licensing`→`sn_irm_shared_cmn_licensing_application`, `licensable_application_family`→`sn_irm_shared_cmn_licensable_application_family` |  |
+| `sn_irm_shared_cmn_progress_tracker` | Progress tracker |  | 27 | `parent`→`sn_irm_shared_cmn_progress_tracker` |  |
+| `sn_irm_shared_cmn_projected_usage_count` | Projected Usage Count |  | 9 | `licensable_application_family`→`sn_irm_shared_cmn_licensable_application_family` |  |
+| `sn_irm_shared_cmn_roletype_to_projected_role` | Projected role type |  | 9 | `role`→[`sys_user_role`](../tables/sys_user_role.md) |  |
+| `sn_irm_shared_cmn_st_import_log` | Import log |  | 4 | `transform_history`→`sys_import_set_run` |  |
+| `sn_irm_shared_cmn_st_transform_history` | Import transform history |  | 7 |  |  |
+| `sn_irm_shared_cmn_unique_user_usage` | Unique User Usage |  | 13 | `applicable_roles`→[`sys_user_role`](../tables/sys_user_role.md), `licensable_application_family`→`sn_irm_shared_cmn_licensable_application_family`, `user`→[`sys_user`](../tables/sys_user.md) |  |
+| `sn_irm_shared_cmn_word_template` | Word template |  | 15 | `category`→`sn_irm_shared_cmn_word_template_category` |  |
+| `sn_irm_shared_cmn_word_template_category` | Word template category |  | 9 |  |  |
 
 **How to use this in queries:** the tables and columns above exist only on instances where this plugin is installed. Check `sys_db_object` and `sys_dictionary` on the target instance before you query them; `sys_dictionary` is the final word.

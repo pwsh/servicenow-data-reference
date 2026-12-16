@@ -1,0 +1,559 @@
+{
+  "table": "customer_account",
+  "label": "Account",
+  "extends": "core_company",
+  "group": "org",
+  "description": "A customer organisation. It extends core_company, so suppliers, manufacturers and customers share one parent table.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/customer-service-management/customer-data-model.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the CRM Base Entities plugin.",
+    "Every account is also a core_company row with the same sys_id. Use this table to get customers only.",
+    "Name, address and phone are on core_company."
+  ],
+  "related_tables": [
+    {
+      "table": "customer_contact",
+      "via": "customer_contact.account -> customer_account",
+      "why": "Contacts"
+    },
+    {
+      "table": "sn_customerservice_case",
+      "via": "sn_customerservice_case.account -> customer_account",
+      "why": "Cases"
+    },
+    {
+      "table": "core_company",
+      "via": "extends core_company",
+      "why": "Name, address, parent company"
+    }
+  ],
+  "columns": [
+    {
+      "name": "account_code",
+      "label": "Account Code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Internal code of the account in the hierarchy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "account_health",
+      "label": "Account Health",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Health score of the account.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "account_parent",
+      "label": "Parent Account",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_account",
+      "description": "Parent account.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "account_path",
+      "label": "Account Path",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Path of codes from the top account down, for hierarchy queries.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "account_stage",
+      "label": "Account stage",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Stage in the customer life cycle.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "suspect",
+          "label": "Suspect"
+        },
+        {
+          "value": "prospect",
+          "label": "Prospect"
+        },
+        {
+          "value": "customer",
+          "label": "Customer"
+        },
+        {
+          "value": "former_customer",
+          "label": "Former customer"
+        }
+      ]
+    },
+    {
+      "name": "account_status",
+      "label": "Account status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Status within the stage.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the account is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "active_escalation",
+      "label": "Active escalation",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_customerservice_escalation",
+      "description": "Open escalation on the account.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "assumed_name",
+      "label": "Assumed name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Trading name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "business_structure",
+      "label": "Business structure",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Legal form of the business.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "sole_proprietorships",
+          "label": "Sole Proprietorships"
+        },
+        {
+          "value": "partnerships",
+          "label": "Partnerships"
+        },
+        {
+          "value": "corporation_c_corp",
+          "label": "Corporation - C corp"
+        },
+        {
+          "value": "corporation_s_corp",
+          "label": "Corporation - S corp"
+        },
+        {
+          "value": "corporation_d_corp",
+          "label": "Corporation - D corp"
+        },
+        {
+          "value": "corporation_b_corp",
+          "label": "Corporation - B corp"
+        },
+        {
+          "value": "corporation_nonprofit",
+          "label": "Corporation – Nonprofit"
+        },
+        {
+          "value": "llc",
+          "label": "Limited Liability Company (LLC)"
+        }
+      ]
+    },
+    {
+      "name": "customer_since",
+      "label": "Customer since",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the account became a customer.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "choice": false,
+      "reference": null,
+      "description": "Email address of the account.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "external_id",
+      "label": "External ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier in an outside system, for matching.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "identification_number",
+      "label": "Identification number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identification number of the company.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "incorporated_on",
+      "label": "Date of Incorporation",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the company was founded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "industry",
+      "label": "Industry",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Industry sector.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "manufacturing",
+          "label": "Manufacturing"
+        },
+        {
+          "value": "healthcare",
+          "label": "Healthcare"
+        },
+        {
+          "value": "technology_services",
+          "label": "Technology Services"
+        },
+        {
+          "value": "banking",
+          "label": "Banking"
+        },
+        {
+          "value": "bio_technology",
+          "label": "Bio-Technology"
+        }
+      ]
+    },
+    {
+      "name": "legal_entity_name",
+      "label": "Legal entity name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Registered legal name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "market_segment",
+      "label": "Market segment",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Segment by size or type.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "small_business",
+          "label": "Small business"
+        },
+        {
+          "value": "mid_market",
+          "label": "Mid market"
+        },
+        {
+          "value": "commercial",
+          "label": "Commercial"
+        },
+        {
+          "value": "enterprise",
+          "label": "Enterprise"
+        }
+      ]
+    },
+    {
+      "name": "minority_ownership_status",
+      "label": "Minority ownership status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the company is minority-owned.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Account number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "partner",
+      "label": "Partner",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the account is a partner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "primary_contact",
+      "label": "Primary Contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_contact",
+      "description": "Main contact person.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "registration_code",
+      "label": "Registration Code",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Code used when contacts register.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "relationship_tier",
+      "label": "Relationship tier",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Importance of the relationship.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "preferred",
+          "label": "Preferred"
+        },
+        {
+          "value": "premium",
+          "label": "Premium"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        },
+        {
+          "value": "platinum",
+          "label": "Platinum"
+        },
+        {
+          "value": "elite",
+          "label": "Elite"
+        },
+        {
+          "value": "strategic",
+          "label": "Strategic"
+        }
+      ]
+    },
+    {
+      "name": "rural_based_status",
+      "label": "Rural based status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the company is based in a rural area.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "tax_id",
+      "label": "Tax ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Tax number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "total_acv",
+      "label": "Total ACV",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Yearly contract value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "trademark",
+      "label": "Trademark",
+      "type": "user_image",
+      "choice": false,
+      "reference": null,
+      "description": "Logo image.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "tribal_affiliation_status",
+      "label": "Tribal affiliation status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the company has a tribal affiliation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "women_ownership_status",
+      "label": "Women ownership status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the company is women-owned.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    }
+  ],
+  "plugin": "CRM Base Entities"
+}

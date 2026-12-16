@@ -503,6 +503,54 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 32
+    },
+    {
+      "name": "consumer",
+      "label": "Consumer",
+      "type": "reference",
+      "choice": false,
+      "reference": "csm_consumer",
+      "description": "Private customer the location belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "primary",
+      "label": "Primary",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for a main location.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "sn_hr_integr_fw_source",
+      "label": "Integration framework source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_integr_fw_source",
+      "description": "Integration source of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Service Management Integrations Framework"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "cmn_location_type",
+      "description": "Types assigned to the location.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Case Management Core"
     }
   ]
 }

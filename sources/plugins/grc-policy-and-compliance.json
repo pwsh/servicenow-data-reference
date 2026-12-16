@@ -1,0 +1,101 @@
+{
+  "slug": "grc-policy-and-compliance",
+  "title": "GRC: Policy and Compliance Management",
+  "install": {
+    "name": "GRC: Policy and Compliance Management",
+    "id": "sn_compliance",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "23.0.2"
+  },
+  "labels": [
+    "GRC: Policy and Compliance Management",
+    "GRC: Profiles",
+    "GRC: Compliance Assessment",
+    "GRC: Advanced Core",
+    "GRC: Metrics",
+    "GRC: taxonomy management",
+    "GRC Change Management Core",
+    "GRC Feature roles",
+    "Business domain",
+    "Unified Content Management"
+  ],
+  "summary": "Keeps the organisation's policies, the laws and standards behind them, and the controls that show whether each system, process or supplier follows them. The shared GRC tables (entities, content, items, documents, issues) come with it and are also used by risk and audit management.",
+  "what_it_adds": [
+    "A library of general records: policies, control objectives, and citations from laws and standards.",
+    "Entities (sn_grc_profile), which tie the library to real things such as CIs, departments and suppliers.",
+    "Controls: a control objective applied to one entity, with an owner and a compliance status.",
+    "Issues and remediation tasks when something fails, and policy exceptions with approval.",
+    "Indicators that test controls automatically, including results from Configuration Compliance."
+  ],
+  "data": [
+    {
+      "table": "sn_grc_profile",
+      "holds": "One thing that is managed for risk and compliance, such as a server or an application.",
+      "written_by": "Generated from source records through entity filters, or created by GRC users."
+    },
+    {
+      "table": "sn_compliance_policy",
+      "holds": "One internal policy.",
+      "written_by": "Policy owners and compliance managers; approvers publish it."
+    },
+    {
+      "table": "sn_compliance_policy_statement",
+      "holds": "One control objective.",
+      "written_by": "Compliance managers, or an import from a content provider."
+    },
+    {
+      "table": "sn_compliance_control",
+      "holds": "One control objective applied to one entity.",
+      "written_by": "Generated when a control objective is linked to entities; owners attest it, indicators and scan results update the status."
+    },
+    {
+      "table": "sn_compliance_citation",
+      "holds": "One requirement of a law or standard.",
+      "written_by": "Imported from a content provider or entered by compliance managers."
+    },
+    {
+      "table": "sn_grc_issue",
+      "holds": "One problem with a control, risk, policy or supplier.",
+      "written_by": "Failed indicators, attestations and control tests, auditors, or users by hand."
+    }
+  ],
+  "dependencies": [
+    "GRC: Profiles (sn_grc)",
+    "GRC: GRC Profile Dependencies (com.snc.grc_profile_dep)"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Demo data was loaded: 1,994 controls and 322 entities."
+  ],
+  "table_notes": {
+    "sn_grc_m2m_profile_profile": "Entity hierarchy: upstream and downstream entity.",
+    "sn_grc_m2m_profile_profile_type": "Which entity types an entity belongs to.",
+    "sn_grc_profile_type": "Group of entities, normally defined by a filter.",
+    "sn_grc_profile_class": "Class of an entity, used for the hierarchy.",
+    "sn_grc_m2m_item_entity": "Further entities of common controls and risks.",
+    "sn_grc_task": "Remediation task of an issue.",
+    "sn_grc_indicator": "Automated check of a control or risk.",
+    "sn_grc_choice": "Shared values for type, category, classification and ratings.",
+    "sn_grc_issue_rating": "Issue ratings with their remediation time.",
+    "sn_compliance_policy_exception": "Request to deviate from a policy or control for a limited time.",
+    "sn_compliance_m2m_policy_policy_statement": "Which control objectives a policy contains.",
+    "sn_compliance_m2m_control_entity": "Further entities of a common control.",
+    "sn_compliance_m2m_policy_statement_configuration_control": "Configuration tests mapped to a control objective.",
+    "sn_compliance_policy_acknowledgement": "Confirmation by a user that they read a policy.",
+    "sn_grc_indicator_task": "Manual task for an indicator."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-common-functions/what-is-an-entity.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/c_GRCControls.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/continuous-configuration-monitoring.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/audit-management/issue-form.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "How the tables connect: policy -> control objective -> control -> entity -> CI. Laws join in through citation -> control objective.",
+    "Labels differ from table names: profile is Entity, policy_statement is Control objective.",
+    "Rows can be hidden without an error by GRC access rules (entity based access, confidential records). Check the role of the integration user before trusting counts."
+  ]
+}

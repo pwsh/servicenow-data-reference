@@ -54,7 +54,7 @@ Discovery is a separately licensed subscription in production; it is available o
 |---|---|---|
 | [`cmdb_ci`](../tables/cmdb_ci.md) | Every discovered configuration item; the root of all CI classes listed in this plugin. | Discovery (probes/sensors and patterns) through the identification and reconciliation engine; users and integrations too. |
 | `cmdb_ci_ip_network` | An IP network (subnet) with its low and high address. | Network discovery; users define networks to feed IP-based discovery. |
-| `cmdb_ci_cloud_service_account` | A cloud account, subscription or project and its credentials and parent account. | Cloud discovery setup and discovery of the cloud organization; users add accounts. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | A cloud account, subscription or project and its credentials and parent account. | Cloud discovery setup and discovery of the cloud organization; users add accounts. |
 | `cmdb_ci_incomplete_ip` | A device Discovery found by IP but could not classify or identify completely. | Discovery, when classification or identification is partial. |
 | `cmdb_ci_discovered_subnet` | A subnet seen during discovery. | Discovery network sensors. |
 | `cmdb_ci_appl_kafka_topic` | A Kafka topic; representative of the middleware classes added by patterns. | The Kafka application pattern. |
@@ -390,6 +390,16 @@ Discovery is a separately licensed subscription in production; it is available o
 |---|---|---|---|
 | `cmdb_ci_gunicorn` | Gunicorn | no | Gunicorn Python web server; populated by its pattern. |
 
+## All tables of the application
+
+A `--prefix` export listed every table of these packages, whenever it was installed. Full list with each table's reference columns: [discovery-catalog.md](discovery-catalog.md).
+
+| Package | Tables | Own columns | Curated here |
+|---|---|---|---|
+| Configuration Management (CMDB) | 1 | 3 |  |
+| Discovery and Service Mapping Patterns | 38 | 271 |  |
+| ITOM Content Service | 13 | 137 |  |
+
 ## Columns added to existing tables
 
 | Table | Column | Label | Type | References | Note |
@@ -439,19 +449,19 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_cloud_key_pair` | `created_date` | Create date | string |  | Creation date of the key pair as reported by the cloud, kept as text; inactive. (inactive) |
 | `cmdb_ci_cloud_key_pair` | `key` | public key | string |  | Public key material or fingerprint; inactive. (inactive) |
 | `cmdb_ci_cloud_key_pair` | `modify_date` | Modify Date | string |  | Last modification date reported by the cloud, kept as text; inactive. (inactive) |
-| `cmdb_ci_cloud_service_account` | `accessor_account` | Accessor account | reference | `cmdb_ci_cloud_service_account` | Account used to access this account (for example the management account that assumes a role into it). |
-| `cmdb_ci_cloud_service_account` | `account_email` | Account Email | email |  | Email address registered on the cloud account; inactive. (inactive) |
-| `cmdb_ci_cloud_service_account` | `account_id` | Account Id | string |  | Provider-assigned account identifier (AWS account number, Azure subscription id and so on). |
-| `cmdb_ci_cloud_service_account` | `datacenter_discovery_status` | Datacenter discovery status | string |  | Outcome of the last datacenter discovery for this account. |
-| `cmdb_ci_cloud_service_account` | `datacenter_type` | Datacenter Type | table_name |  | Table of the datacenter CI type to discover for this account. |
-| `cmdb_ci_cloud_service_account` | `datacenter_url` | Datacenter URL | string |  | Endpoint URL of the datacenter or provider API. |
-| `cmdb_ci_cloud_service_account` | `discovery_credentials` | Discovery credentials | reference | `discovery_credentials` | Credential record Discovery uses to log in to the account. |
-| `cmdb_ci_cloud_service_account` | `exclude_from_discovery` | Exclude From Discovery Configuration | boolean |  | True to skip this account when generating Discovery configuration. |
-| `cmdb_ci_cloud_service_account` | `is_master_account` | Is management account | boolean |  | True when the account is the organization management (master) account. |
-| `cmdb_ci_cloud_service_account` | `is_validated` | Is Validated | boolean |  | True when the credentials were validated successfully. |
-| `cmdb_ci_cloud_service_account` | `organization_id` | Organization Id | string |  | Provider organization or tenant identifier the account belongs to. |
-| `cmdb_ci_cloud_service_account` | `parent_account` | Parent account | reference | `cmdb_ci_cloud_service_account` | Parent account in the cloud organization hierarchy. |
-| `cmdb_ci_cloud_service_account` | `should_pull_events` | Should pull events | boolean |  | Whether cloud events are pulled for this account; inactive. (inactive) |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `accessor_account` | Accessor account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Account used to get access to the resources of this one. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `account_email` | Account Email | email |  | Email address of the account. (inactive) |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `account_id` | Account Id | string |  | Account identifier at the cloud provider. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `datacenter_discovery_status` | Datacenter discovery status | string |  | Status of the last discovery of datacenters. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `datacenter_type` | Datacenter Type | table_name |  | Table of the provider's datacenter class. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `datacenter_url` | Datacenter URL | string |  | Optional provider URL for finding datacenters. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `discovery_credentials` | Discovery credentials | reference | `discovery_credentials` | Credentials Discovery uses for the account. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `exclude_from_discovery` | Exclude From Discovery Configuration | boolean |  | If true, cloud discovery skips the account. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `is_master_account` | Is management account | boolean |  | True for a management account that has member accounts. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `is_validated` | Is Validated | boolean |  | True if the account was validated. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `organization_id` | Organization Id | string |  | Organisation at the provider that the account belongs to. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `parent_account` | Parent account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Account above this one. |
+| [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | `should_pull_events` | Should pull events | boolean |  | If true, events are read from the provider. (inactive) |
 | `cmdb_ci_cloud_storage_account` | `blob_service` | Blob Service | boolean |  | True when the Azure blob service is enabled on the storage account. (inactive) |
 | `cmdb_ci_cloud_storage_account` | `file_service` | File Service | boolean |  | True when the file service is enabled on the storage account. (inactive) |
 | `cmdb_ci_cloud_storage_account` | `queue_service` | Queue Service | boolean |  | True when the queue service is enabled on the storage account. (inactive) |
@@ -478,8 +488,8 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_db_db2_instance` | `db2_server_class` | DB2 Service Class | string |  | DB2 service class. (inactive) |
 | `cmdb_ci_db_db2_instance` | `db2_subsystem_user` | DB2 Subsystem User | string |  | User ID of the DB2 subsystem. (inactive) |
 | `cmdb_ci_db_db2_instance` | `db2_workload_name` | DB2 Workload Name | string |  | DB2 workload name. (inactive) |
-| [`cmdb_ci_db_instance`](../tables/cmdb_ci_db_instance.md) | `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud Service Account (inactive) |
-| [`cmdb_ci_db_instance`](../tables/cmdb_ci_db_instance.md) | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical Datacenter (inactive) |
+| [`cmdb_ci_db_instance`](../tables/cmdb_ci_db_instance.md) | `cloud_service_account` | Cloud Service Account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Cloud account the database runs in. (inactive) |
+| [`cmdb_ci_db_instance`](../tables/cmdb_ci_db_instance.md) | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Cloud region the database runs in. (inactive) |
 | `cmdb_ci_db_mssql_database` | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik cluster protecting the database. (inactive) |
 | `cmdb_ci_db_mssql_database` | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik cluster protecting the database. (inactive) |
 | `cmdb_ci_db_mssql_database` | `effective_sla_domain` | Effective SLA domain | string |  | Effective Rubrik SLA domain identifier. (inactive) |
@@ -509,7 +519,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `rac_id` | RAC_ID | string |  | Identifier of the Oracle RAC the instance belongs to, as text. (inactive) |
 | [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `rac_name` | RAC name | reference | [`cmdb_ci_rubrik_db_ora_rac`](../tables/cmdb_ci_rubrik_db_ora_rac.md) | Oracle RAC record (Rubrik class) the instance belongs to. A reference, despite the name. (inactive) |
 | [`cmdb_ci_db_ora_instance`](../tables/cmdb_ci_db_ora_instance.md) | `tablespaces_count` | Tablespaces count | integer |  | Number of tablespaces in the database. (inactive) |
-| `cmdb_ci_endpoint` | `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud account the endpoint belongs to; inactive. (inactive) |
+| `cmdb_ci_endpoint` | `cloud_service_account` | Cloud Service Account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Cloud account the endpoint belongs to; inactive. (inactive) |
 | `cmdb_ci_endpoint` | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical datacenter the endpoint belongs to; inactive. (inactive) |
 | `cmdb_ci_endpoint` | `network_partition_identifier` | Network Partition Identifier | string |  | Identifier of the network partition (VPC/VNet) the endpoint sits in. (inactive) |
 | `cmdb_ci_fc_port` | `link_state` | Link State | string |  | Link state of the Fibre Channel port. (inactive) |
@@ -519,7 +529,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_function_ai` | `well_known_uri` | Well-Known URI | string |  | Well-known URI where the AI function publishes its card. (inactive) |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `allotted_electric_power` | Allotted Electric Power | decimal |  | Electric power allotted to the device. Read it with allotted_electric_power_unit. (inactive) |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `allotted_electric_power_unit` | Allotted Electric Power unit | choice |  | Unit for allotted_electric_power. (inactive) |
-| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `cmdb_ci_vm_object` | Virtual Machine Object | reference | [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | Virtual Machine Object (inactive) |
+| [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `cmdb_ci_vm_object` | Virtual Machine Object | reference | [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | Virtual machine object that corresponds to this hardware record. (inactive) |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `frame_identification_code` | Frame Identification Code | string |  | Identification code of the frame, as text (exact use not verified). (inactive) |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `os_install` | OS Install | reference | `cmdb_sam_sw_install` | Software installation record for the operating system on this device. |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `service_tag` | Service Tag | string |  | Manufacturer's service tag of the device. Compare with serial_number, which is a separate column. (inactive) |
@@ -541,8 +551,8 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_ip_network` | `lo_ip` | Lo IP | decimal |  | Lowest address of the network as a decimal number. |
 | `cmdb_ci_ip_network` | `lo_ip_expanded` | Lo IP expanded | ip_addr |  | Lowest address of the network in dotted/expanded form. |
 | `cmdb_ci_ip_network` | `network_discovery` | Network discovery | reference | `discovery_status` | Discovery status record of the network discovery that found this network. |
-| [`cmdb_ci_lb_service`](../tables/cmdb_ci_lb_service.md) | `avi_domain_names` | AVI Domains | string |  | AVI Domains (inactive) |
-| [`cmdb_ci_lb_service`](../tables/cmdb_ci_lb_service.md) | `avi_tenant` | AVI Tenant | reference | [`cmdb_ci_avi_tenant`](../tables/cmdb_ci_avi_tenant.md) | AVI Tenant (inactive) |
+| [`cmdb_ci_lb_service`](../tables/cmdb_ci_lb_service.md) | `avi_domain_names` | AVI Domains | string |  | Domain names of an AVI load balancer service. (inactive) |
+| [`cmdb_ci_lb_service`](../tables/cmdb_ci_lb_service.md) | `avi_tenant` | AVI Tenant | reference | [`cmdb_ci_avi_tenant`](../tables/cmdb_ci_avi_tenant.md) | AVI tenant the service belongs to. (inactive) |
 | [`cmdb_ci_lb_service`](../tables/cmdb_ci_lb_service.md) | `service_type` | Service Type | string |  | Frontend or Backend (GCP). (inactive) |
 | [`cmdb_ci_mainframe`](../tables/cmdb_ci_mainframe.md) | `cpc_id` | CPC ID | string |  | Identifier of the central processor complex (CPC). (inactive) |
 | [`cmdb_ci_mainframe`](../tables/cmdb_ci_mainframe.md) | `cpc_nd` | CPC ND | string |  | Node descriptor of the central processor complex (expansion of ND inferred). (inactive) |
@@ -567,7 +577,7 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_network_acl_rule` | `destination_ranges` | Destination Ranges | string |  | Destination address ranges matched by the rule. (inactive) |
 | `cmdb_ci_network_acl_rule` | `source_ranges` | Source Ranges | string |  | Source address ranges matched by the rule. (inactive) |
 | `cmdb_ci_network_acl_rule` | `target_tags` | Target Tags | string |  | Network tags the rule is applied to. (inactive) |
-| `cmdb_ci_nic` | `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud account that owns the interface; inactive. (inactive) |
+| `cmdb_ci_nic` | `cloud_service_account` | Cloud Service Account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Cloud account that owns the interface; inactive. (inactive) |
 | `cmdb_ci_nic` | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical datacenter of the interface; inactive. (inactive) |
 | `cmdb_ci_oslv_container` | `v_cpu` | Virtual CPU | float |  | Virtual CPUs allocated to the container. (inactive) |
 | `cmdb_ci_oslv_image` | `architecture` | Architecture | string |  | CPU architecture of the container image. (inactive) |
@@ -638,9 +648,9 @@ Discovery is a separately licensed subscription in production; it is available o
 | `cmdb_ci_storage_volume` | `snapshot_count` | Snapshot count | integer |  | Number of snapshots of the volume. (inactive) |
 | `cmdb_ci_storage_volume` | `used_size_bytes` | Used Size bytes | decimal |  | Used size in bytes. (inactive) |
 | `cmdb_ci_virtual_pvt_gateway` | `state` | State | choice |  | State of the virtual private gateway (choice). (inactive) |
-| [`cmdb_ci_vm_instance`](../tables/cmdb_ci_vm_instance.md) | `placement_group_id` | Placement Group ID | string |  | Placement Group ID (inactive) |
-| [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | Cloud Service Account (inactive) |
-| [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Logical Datacenter (inactive) |
+| [`cmdb_ci_vm_instance`](../tables/cmdb_ci_vm_instance.md) | `placement_group_id` | Placement Group ID | string |  | Cloud placement group of the instance. (inactive) |
+| [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `cloud_service_account` | Cloud Service Account | reference | [`cmdb_ci_cloud_service_account`](../tables/cmdb_ci_cloud_service_account.md) | Cloud account the object belongs to. (inactive) |
+| [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | Cloud region the object belongs to. (inactive) |
 | [`cmdb_ci_vm_object`](../tables/cmdb_ci_vm_object.md) | `persistence_type` | Persistence Type | choice |  | Whether the virtual object is persistent (inferred from the label). (inactive) |
 | [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `cluster_id` | Cluster ID | string |  | Identifier of the Rubrik backup cluster, as text (Rubrik meaning inferred from the sibling cluster_name reference). (inactive) |
 | [`cmdb_ci_vmware_instance`](../tables/cmdb_ci_vmware_instance.md) | `cluster_name` | Cluster Name | reference | `cmdb_ci_rubrik_cluster` | Rubrik backup cluster that this record belongs to. Despite the name it is a reference, not text. (inactive) |

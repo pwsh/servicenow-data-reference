@@ -1,0 +1,1113 @@
+{
+  "table": "sn_vulc_result",
+  "label": "Test Result",
+  "extends": null,
+  "group": "security",
+  "description": "The result of one configuration test on one CI, imported from a scanner such as Qualys or Tenable. Failed results are the misconfigurations to fix.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-policies.html",
+    "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-correlation.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Configuration Compliance plugin.",
+    "Two different columns: result is the outcome of the test (passed, failed, error, unknown); state is the remediation workflow. Filter on result = failed and active = true for open findings.",
+    "Not a task. It has its own assignment_group and assigned_to.",
+    "control points to the configuration test (sn_vulc_test). It is not a GRC control.",
+    "cmdb_ci is empty until the scanner host is matched to the CMDB. src_ci keeps the scanner's own host record.",
+    "Results are grouped into remediation tasks (sn_vulc_result_group) through sn_vulc_m2m_result_result_group. One result can be in several tasks."
+  ],
+  "related_tables": [
+    {
+      "table": "cmdb_ci",
+      "via": "sn_vulc_result.cmdb_ci -> cmdb_ci",
+      "why": "Tested CI"
+    },
+    {
+      "table": "sn_vulc_test",
+      "via": "sn_vulc_result.control -> sn_vulc_test",
+      "why": "The test"
+    },
+    {
+      "table": "sn_vulc_result_group",
+      "via": "sn_vulc_m2m_result_result_group.result -> sn_vulc_result, .group -> sn_vulc_result_group",
+      "why": "Remediation tasks"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the test result is open. Use it for open versus closed filters.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "actual_values",
+      "label": "Actual values",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Values the scanner found on the system.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "age_closed",
+      "label": "Age closed",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Age of the test result when it was last closed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "age_duration",
+      "label": "Age",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "How long the test result has been open.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "assigned_to",
+      "label": "Assigned to",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who remediates the test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "assignment_group",
+      "label": "Assignment group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that remediates the test result. Not the CI's support_group; read both.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "assignment_rule",
+      "label": "Assignment rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_wf_assign_rule",
+      "description": "Assignment rule (sn_sec_wf_assign_rule) that set assignment_group, when assignment_type is Rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "assignment_type",
+      "label": "Assignment type",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "How assignment_group was set: by rule, by hand or not at all.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "auto_exception_rule",
+      "label": "Auto exception rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_exception_rule",
+      "description": "Exception rule (sn_sec_exception_rule) that deferred or excepted this test result automatically.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "backup_state",
+      "label": "Backup state",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Saved earlier state, so the app can restore it. Internal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "backup_substate",
+      "label": "Backup substate",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Saved earlier substate. Internal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "business_criticality",
+      "label": "Business impact",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Business impact: 1 Critical, 2 High, 3 Non-critical.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Non-critical"
+        }
+      ]
+    },
+    {
+      "name": "close_notes",
+      "label": "Close notes",
+      "type": "multi_two_lines",
+      "choice": false,
+      "reference": null,
+      "description": "Free text written when the test result is closed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "closed_at",
+      "label": "Closed",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the test result was closed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "closed_by",
+      "label": "Closed by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who closed the test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "cmdb_ci",
+      "label": "Configuration item",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "The tested CI after matching the scanner host to the CMDB. Join it to cmdb_ci for owner and support group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "comments",
+      "label": "Additional comments",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Additional comments journal (customer-visible notes); stored in sys_journal_field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "control",
+      "label": "Test",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vulc_test",
+      "description": "The configuration test that was run.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "defer_count",
+      "label": "Deferral count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many times the test result has been deferred.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Longer description.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "display",
+      "label": "Display",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text shown for the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "effort",
+      "label": "Remediation effort",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_remediation_effort",
+      "description": "Remediation effort (sn_vul_remediation_effort) that includes this test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "expected_values",
+      "label": "Expected values",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Values that would be compliant.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "field_change_history",
+      "label": "Field change history",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text record of the last tracked field change: field name with old and new value. Internal bookkeeping.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "field_change_time",
+      "label": "Field change time",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the change in field_change_history happened.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "first_found_dt_tm",
+      "label": "First found",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the scanner first found it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "first_seen",
+      "label": "First seen",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the result was first seen.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "has_impacted_services",
+      "label": "Has impacted services",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether impacted business services were calculated for this test result: pending, true (has services), false (none).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "pending",
+          "label": "Pending"
+        },
+        {
+          "value": "true",
+          "label": "Has services"
+        },
+        {
+          "value": "false",
+          "label": "Does not have services"
+        }
+      ]
+    },
+    {
+      "name": "ignore_date",
+      "label": "Deferral date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the test result was deferred.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_expiration",
+      "label": "Until",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the deferral ends (date only; see ignore_expiration_dt_tm).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_expiration_dt_tm",
+      "label": "Until",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the deferral ends.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_expiration_for_risk_reduction",
+      "label": "Until date for Risk change",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date until which a risk reduction from compensating controls applies (date only).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_expiration_for_risk_reduction_dt_tm",
+      "label": "Until date for Risk change",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time until which a risk reduction from compensating controls applies; shown only when original_risk_score is set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_reason",
+      "label": "Deferral notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Justification entered when the test result was deferred.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignored_by",
+      "label": "Deferred by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who deferred the test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "in_effort",
+      "label": "In remediation effort",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "yes / no: whether the test result belongs to a remediation effort.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "integration",
+      "label": "Integration",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_int_integration",
+      "description": "Third-party integration definition (sn_sec_int_integration, for example a Qualys, Tenable or Rapid7 connector) that produced the test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "integration_fw_run",
+      "label": "Integration fw run",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_int_fw_integration_run",
+      "description": "Run of the newer Vulnerability Response Integration Framework that last wrote this test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "integration_instance",
+      "label": "Integration instance",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_int_impl",
+      "description": "Configured instance of the integration (sn_sec_int_impl) that produced the test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "integration_run",
+      "label": "Integration run",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_integration_run",
+      "description": "Classic integration run (sn_vul_integration_run) that last wrote this test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "is_result_ignored",
+      "label": "Is result ignored",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Text flag (true or false) that the result is ignored.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "true",
+          "label": "True"
+        },
+        {
+          "value": "false",
+          "label": "False"
+        }
+      ]
+    },
+    {
+      "name": "last_found_dt_tm",
+      "label": "Last found",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the scanner last found it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "last_opened_dt_tm",
+      "label": "Last opened",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the test result was last opened or reopened; the age is counted from here.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "last_pass",
+      "label": "Last pass",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the test last passed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "last_seen",
+      "label": "Last seen",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the result was last seen.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "last_state_changed_on",
+      "label": "State updated on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time state last changed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Record number, the display value.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "opened_at",
+      "label": "Opened",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the test result record was opened.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "opened_by",
+      "label": "Opened by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who created the test result (for imports, the user the integration runs as).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "priority",
+      "label": "Priority",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Criticality as the source states it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "remediation",
+      "label": "Remediation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "How to fix the configuration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "remediation_commitment_dt_tm",
+      "label": "Remediation Commitment Date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the remediation owner committed to fix the test result by.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "remediation_plan",
+      "label": " Remediation Plan",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text describing how the owner plans to remediate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "reopened",
+      "label": "Reopened",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the test result was reopened after being closed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "reopened_count",
+      "label": "Reopened Count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many times the test result went from Closed back to active.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "requires_triage",
+      "label": "Requires triage",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if somebody must look at the result first.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "resolution_date",
+      "label": "Resolution date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the test result was resolved (date only).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "resolution_dt_tm",
+      "label": "Resolution date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the test result was resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "resolution_reason",
+      "label": "Resolution notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Resolution notes entered when the test result was resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "resolved_by",
+      "label": "Resolved by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who resolved the test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "result",
+      "label": "Result",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Outcome of the test. Filter on failed for findings.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "passed",
+          "label": "Passed"
+        },
+        {
+          "value": "failed",
+          "label": "Failed"
+        },
+        {
+          "value": "error",
+          "label": "Error"
+        },
+        {
+          "value": "unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "result_type",
+      "label": "Result type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of finding.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "finding",
+          "label": "Configuration finding"
+        },
+        {
+          "value": "issue",
+          "label": "Issue"
+        },
+        {
+          "value": "host_misconfiguration",
+          "label": "Host misconfiguration"
+        }
+      ]
+    },
+    {
+      "name": "risk_rating",
+      "label": "Risk rating",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Risk bucket from risk_score: 1 Critical, 2 High, 3 Medium, 4 Low, 5 None.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Medium"
+        },
+        {
+          "value": "4",
+          "label": "4 - Low"
+        },
+        {
+          "value": "5",
+          "label": "5 - None"
+        }
+      ]
+    },
+    {
+      "name": "risk_score",
+      "label": "Risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Calculated risk of the test result. Sort work by it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "short_description",
+      "label": "Short description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "One-line summary.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the scanner or source that reported the test result; read-only.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 160,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_id",
+      "label": "Test Result ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Result identifier in the scanner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_id_int",
+      "label": "Test Result ID number",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Result identifier in the scanner, as a number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "source_risk_score",
+      "label": "Source risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Risk score supplied by the scanner.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "src_ci",
+      "label": "Discovered item",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_cmn_src_ci",
+      "description": "First discovered item (sn_sec_cmn_src_ci) of the result: the scanner's own host record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "State, taken from the remediation tasks the result is in. The instance has no choice list for this column; the numbers are most likely those of sn_vulc_result_group (1 Open, 3 Closed, 12 Deferred and so on).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "status",
+      "label": "Source status",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Status of the finding as the source reports it (free text, for example Active or Fixed).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "substate",
+      "label": "Reason",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Reason that goes with the state.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "technology",
+      "label": "Technology",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vulc_technology",
+      "description": "Technology tested, such as an operating system version.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "times_found",
+      "label": "Times found",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many times the scanner has found it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ttr_applied_rule",
+      "label": "Remediation target rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_wf_ttr_rule",
+      "description": "Remediation target rule (sn_sec_wf_ttr_rule) that set ttr_target_date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ttr_status",
+      "label": "Remediation status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Status against the remediation target: no_target, in_flight, approaching, target_met, past_due (label 'Target Missed').",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "no_target",
+          "label": "No Target"
+        },
+        {
+          "value": "in_flight",
+          "label": "In-flight"
+        },
+        {
+          "value": "approaching",
+          "label": "Approaching Target"
+        },
+        {
+          "value": "past_due",
+          "label": "Target Missed"
+        },
+        {
+          "value": "target_met",
+          "label": "Target Met"
+        }
+      ]
+    },
+    {
+      "name": "ttr_target_date",
+      "label": "Remediation target",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time by which the test result should be remediated, set by the remediation target rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "work_notes",
+      "label": "Work notes",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Internal work notes journal; stored in sys_journal_field.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    }
+  ],
+  "plugin": "Configuration Compliance"
+}

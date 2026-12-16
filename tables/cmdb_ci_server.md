@@ -73,6 +73,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `frame_identification_code` | string |  | `cmdb_ci_hardware` |
 | `os_install` | reference | `cmdb_sam_sw_install` | `cmdb_ci_hardware` |
 | `service_tag` | string |  | `cmdb_ci_hardware` |
+| `cmdb_ci_vm_object` | reference | `cmdb_ci_vm_object` | `cmdb_ci_hardware` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -188,6 +189,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `most_frequent_user` | `sys_user` | `most_frequent_user.name` |
 | `processor_name` | `samp_processor_definition` | `processor_name.?` |
 | `os_install` | `cmdb_sam_sw_install` | `os_install.?` |
+| `cmdb_ci_vm_object` | `cmdb_ci_vm_object` | `cmdb_ci_vm_object.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -241,8 +243,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

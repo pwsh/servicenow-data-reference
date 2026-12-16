@@ -72,7 +72,9 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 | Package | Tables | Own columns | Curated here |
 |---|---|---|---|
+| Managed documents | 1 | 7 |  |
 | Security Support Core | 3 | 36 |  |
+| Service Management Core | 3 | 43 |  |
 
 ## Columns added to existing tables
 

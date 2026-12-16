@@ -61,6 +61,30 @@
           "label": "Unknown"
         }
       ]
+    },
+    {
+      "name": "cloud_service_account",
+      "label": "Cloud Service Account",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_cloud_service_account",
+      "description": "Cloud account the object belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery and Service Mapping Patterns"
+    },
+    {
+      "name": "logical_datacenter",
+      "label": "Logical Datacenter",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_logical_datacenter",
+      "description": "Cloud region the object belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery and Service Mapping Patterns"
     }
   ]
 }

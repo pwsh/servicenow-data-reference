@@ -1,0 +1,76 @@
+{
+  "table": "sn_vulc_m2m_result_result_group",
+  "label": "Remediation Tasks",
+  "extends": null,
+  "group": "security",
+  "description": "Link between a configuration test result and a remediation task.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Configuration Compliance plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_vulc_result",
+      "via": ".result -> sn_vulc_result",
+      "why": "Test result"
+    },
+    {
+      "table": "sn_vulc_result_group",
+      "via": ".group -> sn_vulc_result_group",
+      "why": "Remediation task"
+    }
+  ],
+  "columns": [
+    {
+      "name": "assess_state",
+      "label": "Assess State",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Internal flag for assessing the state.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vulc_result_group",
+      "description": "The remediation task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "override_remediation_fields",
+      "label": "Override remediation fields",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, remediation fields are overridden.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "result",
+      "label": "Result",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vulc_result",
+      "description": "The test result.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    }
+  ],
+  "plugin": "Configuration Compliance"
+}

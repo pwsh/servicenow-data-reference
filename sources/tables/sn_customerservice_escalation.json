@@ -1,0 +1,242 @@
+{
+  "table": "sn_customerservice_escalation",
+  "label": "Escalation",
+  "extends": "task",
+  "group": "task",
+  "source": "instance",
+  "description": "An escalation of a customer service case or a customer account, with its reason, manager and approval.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "State values (task.state on this table): 100 Requested, 101 Escalated, 102 Declined, 104 De-escalation Requested, 103 Closed."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_customerservice_case",
+      "via": "sn_customerservice_case.active_escalation -> sn_customerservice_escalation",
+      "why": "Case with this open escalation"
+    }
+  ],
+  "columns": [
+    {
+      "name": "add_account_team_members",
+      "label": "Add account team members to watch list",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, the account team is added to the watch list.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "approved_by",
+      "label": "Approved By",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Who approved the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "de_escalated_by",
+      "label": "De-escalated By",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Who ended the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "de_escalation_justification",
+      "label": "De-escalation Justification",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reason for ending the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "declined_by",
+      "label": "Declined By",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Who declined the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "escalation_justification",
+      "label": "Escalation Justification",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reason for the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "escalation_manager",
+      "label": "Escalation Manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who manages the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "escalation_severity",
+      "label": "Escalation Severity",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_customerservice_escalation_severity",
+      "description": "Severity of the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "reason",
+      "label": "Reason",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Reason code.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Inactivity"
+        },
+        {
+          "value": "1",
+          "label": "Lack of Progress"
+        },
+        {
+          "value": "2",
+          "label": "Customer Imposed Deadline"
+        }
+      ]
+    },
+    {
+      "name": "request_source",
+      "label": "Request Source",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the customer or an employee asked for it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Customer"
+        },
+        {
+          "value": "1",
+          "label": "Internal"
+        }
+      ]
+    },
+    {
+      "name": "requested_by",
+      "label": "Request By",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Who asked for it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "source_record",
+      "label": "Source Record",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "The escalated record; read it together with source_table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "source_table",
+      "label": "Source Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record in source_record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "trend",
+      "label": "Escalation Trend",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Direction the escalation is moving in.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Case Management Core",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Improving"
+        },
+        {
+          "value": "1",
+          "label": "Same"
+        },
+        {
+          "value": "2",
+          "label": "Declining"
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "label": "Escalation Template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_customerservice_escalation_template",
+      "description": "Template that sets defaults for the escalation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
+    }
+  ],
+  "plugin": "Case Management Core"
+}

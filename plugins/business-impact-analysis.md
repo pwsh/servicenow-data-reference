@@ -85,8 +85,8 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | GRC: Approver Configurator | 5 | 82 |  |
 | GRC: Business Continuity Management - Core | 32 | 314 | [`sn_bcm_recovery_tier`](../tables/sn_bcm_recovery_tier.md), [`sn_bcm_timeframe`](../tables/sn_bcm_timeframe.md) |
 | GRC: Business Impact Analysis | 14 | 138 | [`sn_bia_analysis`](../tables/sn_bia_analysis.md), [`sn_bia_dependency`](../tables/sn_bia_dependency.md), [`sn_bia_result`](../tables/sn_bia_result.md), [`sn_bia_template`](../tables/sn_bia_template.md) |
-| GRC: Common Workspace Elements | 30 | 256 |  |
-| GRC: Risk Shared Common Components | 1 | 7 |  |
+| GRC: Common Workspace Elements | 31 | 269 |  |
+| GRC: Risk Shared Common Components | 21 | 227 |  |
 
 ## Columns added to existing tables
 

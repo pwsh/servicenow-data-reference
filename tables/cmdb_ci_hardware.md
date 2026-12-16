@@ -38,6 +38,7 @@ sources:
 | `frame_identification_code` | Frame Identification Code | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Identification code of the frame, as text (exact use not verified). |
 | `os_install` | OS Install | reference | `cmdb_sam_sw_install` | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Software installation record for the operating system on this device. |
 | `service_tag` | Service Tag | string |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Manufacturer's service tag of the device. Compare with serial_number, which is a separate column. |
+| `cmdb_ci_vm_object` | Virtual Machine Object | reference | `cmdb_ci_vm_object` | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Virtual machine object that corresponds to this hardware record. |
 
 ## Inherited columns available on `cmdb_ci_hardware`
 
@@ -165,6 +166,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `most_frequent_user` | `sys_user` | `most_frequent_user.name` |
 | `processor_name` | `samp_processor_definition` | `processor_name.?` |
 | `os_install` | `cmdb_sam_sw_install` | `os_install.?` |
+| `cmdb_ci_vm_object` | `cmdb_ci_vm_object` | `cmdb_ci_vm_object.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -212,8 +214,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

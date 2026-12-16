@@ -1,0 +1,360 @@
+{
+  "table": "wm_task",
+  "label": "Work Order Task",
+  "extends": "sm_task",
+  "group": "task",
+  "description": "A work order task: one visit or job that a technician does for a work order.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/field-service-management/work-order-management/work-order-states.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Field Service Management plugin.",
+    "State values (task.state on this table): 1 Draft, 10 Pending Dispatch, 16 Assigned, 17 Accepted, 12 Scheduled, 18 Work In Progress, 20 Pushed to marketplace, 3 Closed Complete, 4 Closed Incomplete, 7 Cancelled.",
+    "The technician is task.assigned_to and the dispatch group is sm_task.dispatch_group."
+  ],
+  "related_tables": [
+    {
+      "table": "wm_order",
+      "via": "wm_task.work_order -> wm_order",
+      "why": "The work order"
+    },
+    {
+      "table": "sm_task",
+      "via": "extends sm_task",
+      "why": "Shared task columns such as dispatch group and travel times"
+    }
+  ],
+  "columns": [
+    {
+      "name": "acceptance_due_date",
+      "label": "Acceptance due date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time by which the technician must accept or reject the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "acceptance_duration",
+      "label": "Acceptance duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time the technician has to accept or reject the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "actual_onsite_arrival",
+      "label": "Actual onsite arrival",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the technician arrived on site.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "actual_onsite_arrival_buffer_duration",
+      "label": "Actual onsite arrival buffer duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time on site before the work started.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "actual_work_duration",
+      "label": "Actual work duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Time actually worked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "allow_assignment_override",
+      "label": "Allow assignment override",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, the assignment may be overridden.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "allow_work_overtime",
+      "label": "Allow overtime",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, the task may be scheduled as overtime.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "check_in_status",
+      "label": "Check-In status",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Result of the location check at check-in.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Geofence validation successful"
+        },
+        {
+          "value": "1",
+          "label": "Geofence validation failed"
+        },
+        {
+          "value": "2",
+          "label": "Check-in skipped.Geofence validation failed"
+        },
+        {
+          "value": "3",
+          "label": "Check-in skipped.Geofence validation successful"
+        },
+        {
+          "value": "4",
+          "label": "Offline. Geofence validation failed"
+        },
+        {
+          "value": "5",
+          "label": "Offline. Check-in skipped,geofence validation failed"
+        },
+        {
+          "value": "6",
+          "label": "Platform. Geofence validation skipped'"
+        }
+      ]
+    },
+    {
+      "name": "display_travel_start",
+      "label": "Display travel start (internal)",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Internal value for showing the start of travel.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "display_work_end",
+      "label": "Display work end (internal)",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Internal value for showing the end of work.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "estimated_onsite_arrival_buffer_duration",
+      "label": "Estimated onsite arrival buffer duration",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Planned time on site before the work starts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "home_travel_duration",
+      "label": "Estimated travel home time",
+      "type": "glide_duration",
+      "choice": false,
+      "reference": null,
+      "description": "Estimated time to travel home.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "ignore_travel",
+      "label": "Ignore travel",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, travel is ignored.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "offline_device_timestamp",
+      "label": "Offline Device Timestamp",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Time on the mobile device when working offline.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "onsite_arrival_geofence_radius",
+      "label": "Onsite arrival geofence radius",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Radius around the site that counts as arrived.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "onsite_arrivl_geofence_distance_unit",
+      "label": "Onsite arrival geofence distance unit",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Unit of the radius. The column name really is spelled this way.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management",
+      "choices": [
+        {
+          "value": "miles",
+          "label": "Miles"
+        },
+        {
+          "value": "kilometers",
+          "label": "Kilometers"
+        }
+      ]
+    },
+    {
+      "name": "schedule_lock",
+      "label": "Schedule lock",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, the schedule of the task is locked.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "scheduling_method",
+      "label": "Scheduling method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the task was scheduled.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management",
+      "choices": [
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "dynamic_schedule",
+          "label": "Dynamic scheduling"
+        },
+        {
+          "value": "optimization",
+          "label": "Optimization"
+        },
+        {
+          "value": "intelligent_task_recommendation",
+          "label": "Intelligent task recommendation"
+        },
+        {
+          "value": "route_optimization",
+          "label": "Route optimization"
+        }
+      ]
+    },
+    {
+      "name": "scheduling_preference",
+      "label": "Scheduling preference",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "What scheduling should favour.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Field Service Management",
+      "choices": [
+        {
+          "value": "prioritize_rating",
+          "label": "Prioritize Rating"
+        },
+        {
+          "value": "prioritize_eta",
+          "label": "Prioritize ETA"
+        },
+        {
+          "value": "prioritize_nearest",
+          "label": "Prioritize Nearest"
+        }
+      ]
+    },
+    {
+      "name": "work_order",
+      "label": "Work order",
+      "type": "reference",
+      "choice": false,
+      "reference": "wm_order",
+      "description": "The work order this task belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Field Service Management"
+    },
+    {
+      "name": "work_type",
+      "label": "Work type",
+      "type": "reference",
+      "choice": false,
+      "reference": "wm_work_type",
+      "description": "Type of work.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Field Service Management"
+    }
+  ],
+  "plugin": "Field Service Management"
+}

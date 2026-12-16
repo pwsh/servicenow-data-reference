@@ -1,0 +1,171 @@
+{
+  "table": "sn_risk_definition",
+  "label": "Risk Statement",
+  "extends": "sn_grc_content",
+  "group": "grc",
+  "description": "A risk statement: a general risk in the library, such as loss of customer data. Risks are created from it for each entity.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/t_CreateRiskState.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Risk Management plugin.",
+    "The table name says risk definition but the label is Risk Statement.",
+    "Changing key fields of a risk statement sets the risks created from it back to Draft."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_risk_risk",
+      "via": "sn_risk_risk.statement -> sn_risk_definition",
+      "why": "Risks created from it"
+    }
+  ],
+  "columns": [
+    {
+      "name": "additional_information",
+      "label": "Additional information",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Extra free text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "audit_entry",
+      "label": "Audit entry",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for records kept by internal audit and hidden from second-line users.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management Workspace"
+    },
+    {
+      "name": "default_inherent_aro",
+      "label": "Inherent ARO",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Default yearly rate before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "default_inherent_sle",
+      "label": "Inherent SLE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Default loss per event before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "default_residual_aro",
+      "label": "Residual ARO",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Default yearly rate after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "default_residual_sle",
+      "label": "Residual SLE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Default loss per event after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "What the risk is.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "impact",
+      "label": "Inherent impact",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_risk_criteria",
+      "description": "Default impact before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "likelihood",
+      "label": "Inherent likelihood",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_risk_criteria",
+      "description": "Default likelihood before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "residual_impact",
+      "label": "Residual impact",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_risk_criteria",
+      "description": "Default impact after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "residual_likelihood",
+      "label": "Residual likelihood",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_risk_criteria",
+      "description": "Default likelihood after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "source_risk_statement",
+      "label": "Audit entry source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_definition",
+      "description": "Risk statement an internal audit copy was made from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management Workspace"
+    }
+  ],
+  "plugin": "GRC: Risk Management"
+}

@@ -1,0 +1,641 @@
+{
+  "table": "sn_risk_risk",
+  "label": "Risk",
+  "extends": "sn_grc_item",
+  "group": "grc",
+  "description": "A risk: one risk statement applied to one entity, with its owner, scores and chosen response.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/t_CreateRiskState.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Risk Management plugin.",
+    "State values (sn_grc_item.state on this table): draft, assess, review, respond, monitor, retired. Exclude retired for current risks.",
+    "Three scores, all references to sn_risk_criteria: score (inherent, before any response), residual_score (after the response) and calculated_score (worked out by the application, with factors for failed controls and indicators). Show the label of the criteria record, not the sys_id.",
+    "Money view: SLE is the loss per event, ARO the events per year, and ALE the loss per year (SLE times ARO).",
+    "Not the same as change_request.risk, the risk table of project management, or a vulnerability risk score.",
+    "The Advanced Risk application keeps its assessments in other tables; it was not installed on the checked instance."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_grc_profile",
+      "via": "sn_risk_risk.profile -> sn_grc_profile",
+      "why": "Entity, and through it the CI"
+    },
+    {
+      "table": "sn_risk_definition",
+      "via": "sn_risk_risk.statement -> sn_risk_definition",
+      "why": "Risk statement"
+    },
+    {
+      "table": "sn_compliance_control",
+      "via": "sn_risk_m2m_risk_control.sn_risk_risk -> sn_risk_risk, .sn_compliance_control -> sn_compliance_control",
+      "why": "Controls linked to the risk"
+    },
+    {
+      "table": "sn_risk_criteria",
+      "via": "sn_risk_risk.score / residual_score / calculated_score / impact / likelihood -> sn_risk_criteria",
+      "why": "Labels of the scores (not curated; display_value)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "acceptance_end_date",
+      "label": "Acceptance end date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date until which the risk is accepted.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "acceptance_state",
+      "label": "Acceptance state",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Result of the acceptance request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Risk Management",
+      "choices": [
+        {
+          "value": "3",
+          "label": "Approved"
+        },
+        {
+          "value": "4",
+          "label": "Rejected"
+        }
+      ]
+    },
+    {
+      "name": "apply_reason",
+      "label": "Risk relevance",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Why the risk applies to the organisation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "audit_entry",
+      "label": "Audit entry",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for records kept by internal audit and hidden from second-line users.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Audit Management Workspace"
+    },
+    {
+      "name": "avoidance_steps",
+      "label": "Avoidance steps",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Steps to avoid the risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "calculated_ale",
+      "label": "Calculated ALE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Calculated yearly loss.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "calculated_risk_factor",
+      "label": "Calculated risk factor",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Factor used for the calculated score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "calculated_score",
+      "label": "Calculated score",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_criteria",
+      "description": "Score the application calculates from the risk factors. See the notes for the difference from score and residual_score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "control_failure_factor",
+      "label": "Control failure factor",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Part of the factor that comes from failed controls.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "impact",
+      "label": "Inherent impact",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_risk_criteria",
+      "description": "Impact before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "indicator_failure_factor",
+      "label": "Indicator failure factor",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Part of the factor that comes from failed indicators.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "inherent_ale",
+      "label": "Inherent ALE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Yearly loss expected before any response (single loss times yearly rate).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "inherent_aro",
+      "label": "Inherent ARO",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Times per year the event is expected before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "inherent_sle",
+      "label": "Inherent SLE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Loss per event before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "insurance_contract",
+      "label": "Insurance contract",
+      "type": "reference",
+      "choice": false,
+      "reference": "ast_contract",
+      "description": "Insurance contract when the risk is transferred.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "justification",
+      "label": "Justification",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reason for the chosen response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "likelihood",
+      "label": "Inherent likelihood",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_risk_criteria",
+      "description": "Likelihood before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_calculated_ale",
+      "label": "Original Calculated ALE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "calculated_ale as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_calculated_score",
+      "label": "Original Calculated score",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_criteria",
+      "description": "calculated_score as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_inherent_ale",
+      "label": "Original Inherent ALE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "inherent_ale as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_inherent_aro",
+      "label": "Inherent ARO",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "inherent_aro as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_inherent_sle",
+      "label": "Original Inherent SLE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "inherent_sle as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_residual_ale",
+      "label": "Original Residual ALE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "residual_ale as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_residual_aro",
+      "label": "Residual ARO",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "residual_aro as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_residual_score",
+      "label": "Original residual score",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_criteria",
+      "description": "residual_score as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_residual_sle",
+      "label": "Original Residual SLE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "residual_sle as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "original_response",
+      "label": "Original Response",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Response as first chosen.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Risk Management",
+      "choices": [
+        {
+          "value": "Accept",
+          "label": "Accept"
+        },
+        {
+          "value": "Avoid",
+          "label": "Avoid"
+        },
+        {
+          "value": "Mitigate",
+          "label": "Mitigate"
+        },
+        {
+          "value": "Transfer",
+          "label": "Transfer"
+        }
+      ]
+    },
+    {
+      "name": "original_score",
+      "label": "Original inherent score",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_criteria",
+      "description": "Inherent score as first recorded.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "percent_fail",
+      "label": "Control non-compliance percentage",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Percentage of controls that are not compliant.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "percent_pass",
+      "label": "Control compliance percentage",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Percentage of controls that are compliant.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "plan",
+      "label": "Plan",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Plan for treating the risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "residual_ale",
+      "label": "Residual ALE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Yearly loss expected after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "residual_aro",
+      "label": "Residual ARO",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Times per year the event is expected after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "residual_impact",
+      "label": "Residual impact",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_risk_criteria",
+      "description": "Impact after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "residual_likelihood",
+      "label": "Residual likelihood",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_risk_criteria",
+      "description": "Likelihood after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "residual_score",
+      "label": "Residual score",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_criteria",
+      "description": "Score after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "residual_sle",
+      "label": "Residual SLE",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Loss per event after the response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "response",
+      "label": "Response",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Chosen treatment of the risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Risk Management",
+      "choices": [
+        {
+          "value": "Accept",
+          "label": "Accept"
+        },
+        {
+          "value": "Avoid",
+          "label": "Avoid"
+        },
+        {
+          "value": "Mitigate",
+          "label": "Mitigate"
+        },
+        {
+          "value": "Transfer",
+          "label": "Transfer"
+        }
+      ]
+    },
+    {
+      "name": "score",
+      "label": "Inherent score",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_criteria",
+      "description": "Inherent score, before any response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "source_record",
+      "label": "Source record",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Record the risk was raised from; read it together with table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "source_risk",
+      "label": "Audit entry source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_risk",
+      "description": "Risk an internal audit copy was made from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management Workspace"
+    },
+    {
+      "name": "source_type",
+      "label": "Source type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the risk came from a project risk or a risk event.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Risk Management",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Project Risk"
+        },
+        {
+          "value": "2",
+          "label": "Risk Event"
+        }
+      ]
+    },
+    {
+      "name": "statement",
+      "label": "Risk Statement",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_definition",
+      "description": "The risk statement this risk was created from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "table",
+      "label": "Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record in source_record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "vendor",
+      "label": "Vendor",
+      "type": "reference",
+      "choice": false,
+      "reference": "core_company",
+      "description": "Company the risk is transferred to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    }
+  ],
+  "plugin": "GRC: Risk Management"
+}

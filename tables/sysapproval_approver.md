@@ -45,6 +45,9 @@ sources:
 | `process_step` | Process step | reference | `process_step` | instance |  |
 | `state_binding` | State binding | reference | `state_binding` | instance |  |
 | `sn_grc_appr_approval` | GRC approval level | reference | `sn_grc_appr_approval` | instance, plugin: [GRC: Approver Configurator](../plugins/business-impact-analysis.md) | Approval level row of GRC: Approver Configurator (sn_grc_appr_approval, or a child such as sn_bia_approval for a BIA) that produced this approver record; read-only. Groups the approvals of a GRC or BCM document by level. Empty for other approvals. |
+| `register_account` | Register account | string |  | instance, plugin: [Case Management Core](../plugins/customer-service-management.md) | Account given in a customer registration. |
+| `register_email` | Register email | string |  | instance, plugin: [Case Management Core](../plugins/customer-service-management.md) | Email address given in a customer registration. |
+| `register_name` | Register name | string |  | instance, plugin: [Case Management Core](../plugins/customer-service-management.md) | Name given in a customer registration. |
 
 ## Inherited columns available on `sysapproval_approver`
 

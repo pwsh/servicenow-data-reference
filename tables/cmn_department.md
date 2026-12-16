@@ -38,6 +38,7 @@ sources:
 | `business_unit` | Business unit | reference | `business_unit` | instance |  |
 | `parent_hp1` | Parent HP1 | record_hierarchy_path |  | instance |  |
 | `code` | Code | string |  | instance, plugin: [Managed documents](../plugins/security-incident-response-dependencies.md) | Short organisation code for the department, for example a cost-centre or document-routing code, as free text. Added with the Managed documents plugin so documents can be filed or routed by department. Purpose inferred from the plugin name; no docs page names this column. Do not assume it is unique. |
+| `sn_hr_integr_fw_source` | Integration framework source | reference | `sn_hr_integr_fw_source` | instance, plugin: [Enterprise Service Management Integrations Framework](../plugins/customer-service-management.md) | Integration source of the record. |
 
 ## Inherited columns available on `cmn_department`
 
@@ -65,6 +66,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `parent` | `cmn_department` | `parent.name` |
 | `cost_center` | `cmn_cost_center` | `cost_center.name` |
 | `business_unit` | `business_unit` | `business_unit.name` |
+| `sn_hr_integr_fw_source` | `sn_hr_integr_fw_source` | `sn_hr_integr_fw_source.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmn_department` or its parents)
@@ -76,6 +78,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `cmdb_ci_business_app` | `department` | `cmn_department` |
 | `cmn_department` | `parent` | `cmn_department` |
 | `sn_bia_analysis` | `department` | `cmn_department` |
+| `sn_grc_profile` | `cmn_department` | `cmn_department` |
 | `sn_si_incident` | `department` | `cmn_department` |
 | `sys_user` | `department` | `cmn_department` |
 

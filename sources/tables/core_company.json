@@ -586,6 +586,328 @@
       ],
       "max_length": 40,
       "plugin": "Normalization Data Services Client"
+    },
+    {
+      "name": "asessment_risk_rating",
+      "label": "Assessment risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating from assessments of the third party. The column name really is spelled this way.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "business_owners",
+      "label": "Business owner",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Employees responsible for the relationship with the third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "child_vendor_risk_rating",
+      "label": "Subsidiary risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating taken from subsidiaries.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "computed_risk_rating",
+      "label": "Computed risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating calculated by the application.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "duns_number",
+      "label": "DUNS number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "DUNS company number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "engagement_risk_rating",
+      "label": "Engagement risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating taken from the engagements with the third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "external_risk_rating",
+      "label": "Risk intelligence rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating from outside risk intelligence.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "justification",
+      "label": "Justification",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reason entered for an overridden rating.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 2000,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "overridden_on",
+      "label": "Overridden on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the overridden rating or its reason was last changed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "overridden_risk_rating",
+      "label": "Overridden risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Rating set by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "override_risk_rating",
+      "label": "Override risk rating",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the rating was set by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "risk_rating",
+      "label": "Risk rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Risk rating of the third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "risk_tier",
+      "label": "Risk tier",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Risk tier of the third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "scoring_rule",
+      "label": "Scoring rule (DEPRECATED)",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Deprecated; do not use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 100,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "scoring_rule_ref",
+      "label": "Scoring rule ref (DEPRECATED)",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vdr_risk_asmt_vendor_risk_scoring_rule",
+      "description": "Deprecated; do not use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "sn_tprm_annual_spend",
+      "label": "Total annual spend",
+      "type": "currency",
+      "choice": false,
+      "reference": null,
+      "description": "Yearly spend with the third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "sn_vrm_vendor_fourth_party",
+      "label": "Fourth party",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the company is a fourth party (a supplier of a supplier).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "sn_vrm_vendor_third_party",
+      "label": "Third party",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the company is managed as a third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "status",
+      "label": "Third-party state",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Stage of the third-party relationship.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management",
+      "choices": [
+        {
+          "value": "prospect",
+          "label": "In Evaluation"
+        },
+        {
+          "value": "not_selected",
+          "label": "Not Selected"
+        },
+        {
+          "value": "selected",
+          "label": "Selected"
+        },
+        {
+          "value": "onboarding",
+          "label": "Onboarding"
+        },
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "active_unauthorized",
+          "label": "Active unauthorized"
+        },
+        {
+          "value": "retired",
+          "label": "Terminated"
+        },
+        {
+          "value": "onboarding_rejected",
+          "label": "Onboarding rejected"
+        }
+      ]
+    },
+    {
+      "name": "tprm_industry",
+      "label": "Industry",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_choice",
+      "description": "Industry of the third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "ua_assessed",
+      "label": "Assessed (usage analytics)",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Internal usage tracking.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "ua_last_assessment_date",
+      "label": "Last assessment date (usage analytics)",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Internal usage tracking.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vendor Core"
+    },
+    {
+      "name": "ua_last_managed_date",
+      "label": "Last managed date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the third party was last managed; usage tracking.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Third-party Risk Management"
+    },
+    {
+      "name": "vendor_tier",
+      "label": "Third-party tier",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Tier of the third party.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
     }
   ]
 }

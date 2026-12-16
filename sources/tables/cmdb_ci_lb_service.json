@@ -133,7 +133,7 @@
     },
     {
       "name": "service_type",
-      "label": "Service type",
+      "label": "Service Type",
       "type": "string",
       "choice": true,
       "reference": null,
@@ -143,8 +143,9 @@
         "https://www.servicenow.com/docs/r/it-operations-management/discovery-and-service-mapping-patterns/gcp-load-balancer-pattern.html"
       ],
       "name_basis": "docs",
-      "inactive": true,
-      "doc_confidence": "documented"
+      "doc_confidence": "documented",
+      "max_length": 40,
+      "plugin": "Discovery and Service Mapping Patterns"
     },
     {
       "name": "hit_count",
@@ -291,6 +292,30 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 100
+    },
+    {
+      "name": "avi_domain_names",
+      "label": "AVI Domains",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Domain names of an AVI load balancer service.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 512,
+      "plugin": "Discovery and Service Mapping Patterns"
+    },
+    {
+      "name": "avi_tenant",
+      "label": "AVI Tenant",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_avi_tenant",
+      "description": "AVI tenant the service belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery and Service Mapping Patterns"
     }
   ]
 }

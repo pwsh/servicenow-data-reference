@@ -243,6 +243,28 @@
    "description": "List of vendor companies (core_company) that this group works with or can hand work to. Used by Service Management applications so a dispatch or assignment group can route service orders and tasks to an outside vendor (compare the Assigned vendor column on sm_order and sm_task). Meaning inferred from those columns; the docs page was not found. Added by Service Management Core."
   },
   {
+   "name": "average_daily_fte",
+   "label": "Average Daily FTE Hours/Hours Per Person Day",
+   "type": "decimal",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "instance",
+   "plugin": "Resource Management",
+   "description": "Working hours per day, used to convert full-time equivalents to hours in resource planning."
+  },
+  {
+   "name": "hourly_rate",
+   "label": "Hourly rate",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "sys_user_group",
+   "confidence": "instance",
+   "plugin": "Cost Management",
+   "description": "Default hourly rate for calculating the cost of the group's tasks."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

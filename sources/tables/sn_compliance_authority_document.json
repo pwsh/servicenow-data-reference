@@ -1,0 +1,70 @@
+{
+  "table": "sn_compliance_authority_document",
+  "label": "Authority document",
+  "extends": "sn_grc_document",
+  "group": "grc",
+  "source": "instance",
+  "description": "An external law, regulation or standard the organisation must follow, such as ISO 27001 or PCI DSS. Its requirements are citations.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [],
+  "related_tables": [
+    {
+      "table": "sn_compliance_citation",
+      "via": "sn_compliance_citation.document -> sn_compliance_authority_document",
+      "why": "Requirements in the document"
+    }
+  ],
+  "columns": [
+    {
+      "name": "common_name",
+      "label": "Common name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Short or everyday name of the regulation or standard.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 150,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "compliance_score",
+      "label": "Compliance score (%)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Compliance score of the document, in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "url",
+      "label": "Url",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to the source document.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "version",
+      "label": "Version",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Version of the regulation or standard.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    }
+  ],
+  "plugin": "GRC: Policy and Compliance Management"
+}

@@ -1,0 +1,151 @@
+{
+ "table": "sn_grc_m2m_issue_item",
+ "label": "Issue to Item",
+ "release": "brazil",
+ "extends": "sn_grc_m2m_issue_base",
+ "ancestors": [
+  "sn_grc_m2m_issue_base"
+ ],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "grc",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "sn_grc_item",
+   "label": "Name",
+   "type": "reference",
+   "reference": "sn_grc_item",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_m2m_issue_item",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The control or risk related to the issue."
+  },
+  {
+   "name": "is_derived",
+   "label": "Is derived",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_m2m_issue_base",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "True if the link was derived from another link instead of being set directly."
+  },
+  {
+   "name": "is_originator",
+   "label": "Originator",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_m2m_issue_base",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "True for the record the issue was generated from."
+  },
+  {
+   "name": "sn_grc_issue",
+   "label": "Issue",
+   "type": "reference",
+   "reference": "sn_grc_issue",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_m2m_issue_base",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The issue."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "glide_list",
+   "reference": "sn_grc_m2m_issue_base",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_grc_m2m_issue_base",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Links this one was derived from."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "GRC: Profiles"
+}

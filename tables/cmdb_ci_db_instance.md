@@ -14,7 +14,7 @@ sources:
 
 # Database Instance [`cmdb_ci_db_instance`]
 
-**TL;DR:** A running database engine instance (software and memory used to manipulate data). Base for Oracle, MSSQL, MySQL, PostgreSQL, DB2 and other instances.
+**TL;DR:** A running database engine instance, meaning the server process and its memory. Base for Oracle, MSSQL, MySQL, PostgreSQL, DB2 and other instances.
 
 - Table name: `cmdb_ci_db_instance`  |  Label: Database Instance  |  Release: Brazil
 - Class chain: `cmdb_ci_db_instance` → `cmdb_ci_appl` → `cmdb_ci` → `cmdb`
@@ -30,6 +30,8 @@ sources:
 | `type` | Type | string |  | inferred, NOT on base instance (name inferred) | Database product type label. |
 | `version` | Version | string |  | instance | Database version. |
 | `listener_name` | Listener name | string |  | instance |  |
+| `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Cloud account the database runs in. |
+| `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Cloud region the database runs in. |
 
 ## Inherited columns available on `cmdb_ci_db_instance`
 
@@ -139,6 +141,8 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
+| `cloud_service_account` | `cmdb_ci_cloud_service_account` | `cloud_service_account.name` |
+| `logical_datacenter` | `cmdb_ci_logical_datacenter` | `logical_datacenter.?` |
 | `classifier` | `discovery_classy_proc` | `classifier.?` |
 | `running_process` | `cmdb_running_process` | `running_process.?` |
 | `software_install` | `cmdb_sam_sw_install` | `software_install.?` |
@@ -190,8 +194,12 @@ These come from parent classes (or are platform system fields) and can be querie
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

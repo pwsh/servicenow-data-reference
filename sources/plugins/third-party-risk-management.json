@@ -1,0 +1,54 @@
+{
+  "slug": "third-party-risk-management",
+  "title": "Third-party Risk Management",
+  "install": {
+    "name": "Third-party Risk Management",
+    "id": "sn_vdr_risk_asmt",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "23.0.7"
+  },
+  "labels": [
+    "Third-party Risk Management",
+    "Vendor Core"
+  ],
+  "summary": "Assesses the risk of suppliers and other third parties: engagements, questionnaires sent to the supplier, ratings and follow-up issues. Third parties are core_company records.",
+  "what_it_adds": [
+    "External assessments with questionnaires and document requests.",
+    "Engagements: the individual services or contracts with a third party.",
+    "Risk ratings, tier and relationship stage on core_company."
+  ],
+  "data": [
+    {
+      "table": "sn_vdr_risk_asmt_assessment",
+      "holds": "One assessment of a third party or engagement.",
+      "written_by": "Assessors, schedules or tiering rules create it; the third party answers in a portal; the application calculates the rating."
+    },
+    {
+      "table": "core_company",
+      "holds": "The third party, with the rating columns this application adds.",
+      "written_by": "The application writes ratings; managers may override them."
+    }
+  ],
+  "dependencies": [
+    "GRC: Profiles (sn_grc)"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Demo data was loaded: 135 external assessments."
+  ],
+  "table_notes": {
+    "sn_vdr_risk_asmt_vendor_engagement": "One service or contract with a third party.",
+    "sn_vdr_risk_asmt_repeating_assessment": "Schedule that creates assessments.",
+    "sn_vdr_risk_asmt_template": "Template of an assessment."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-data-model.html",
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-external-assessment-lifecycle.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Older names: Vendor Risk Management. Table names still say vendor."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "field-service-management",
+  "title": "Field Service Management",
+  "install": {
+    "name": "Field Service Management",
+    "id": "sn_wm_core",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "2.1.6"
+  },
+  "labels": [
+    "Field Service Management",
+    "Agent Schedule",
+    "Resource Matching Engine",
+    "State Flows",
+    "Asset Audit Response",
+    "Business Calendars"
+  ],
+  "summary": "Plans and tracks work that technicians do on site: work orders, their tasks, schedules, travel and parts.",
+  "what_it_adds": [
+    "Work orders and work order tasks on top of the shared service management tables (sm_order, sm_task).",
+    "Scheduling data: travel, arrival, acceptance, overtime."
+  ],
+  "data": [
+    {
+      "table": "wm_order",
+      "holds": "One piece of field work at a location.",
+      "written_by": "Agents, customers, or created from an incident, case or maintenance plan."
+    },
+    {
+      "table": "wm_task",
+      "holds": "One visit or job for a technician.",
+      "written_by": "Dispatchers and automatic scheduling; technicians update it in the mobile app."
+    }
+  ],
+  "dependencies": [
+    "Service Management Core"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Only 2 work orders and 1 task are present."
+  ],
+  "table_notes": {
+    "wm_work_type": "Type of work with defaults for tasks."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/field-service-management/work-order-management/work-order-states.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Link to the source record: task.parent on wm_order often holds the incident or case it came from (general platform behaviour, not checked in data)."
+  ]
+}

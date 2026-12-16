@@ -36,7 +36,7 @@ sources:
 | `service_port` | Service port | integer |  | documented, NOT on base instance | Listening port (the AWS pattern fills both). |
 | `server_protocol` | Server Protocol | string (choice) |  | instance | Routing protocol: HTTP, HTTPS, TCP or SSL (AWS). (Docs/older name: `service_protocol`.) |
 | `listener_protocol` | Listener Protocol | string |  | instance | Listener protocol, e.g. HTTP/HTTPS (NSX, GCP). |
-| `service_type` | Service type | string (choice) |  | instance, inactive | Frontend or Backend (GCP). |
+| `service_type` | Service Type | string (choice) |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Frontend or Backend (GCP). |
 | `hit_count` | Hit Count | integer |  | instance | Connections received. |
 | `pool` | Pool | reference | `cmdb_ci_lb_pool` | instance | Pool the service forwards to (filled by some patterns only). |
 | `last_port` | Last port | integer |  | instance | Highest port of a port range (HAProxy). |
@@ -48,6 +48,8 @@ sources:
 | `server_port` | Server Port | integer |  | instance |  |
 | `ssl_certificate_id` | SSL Certificate ID | string |  | instance |  |
 | `traffic_domain` | Traffic Domain | string |  | instance |  |
+| `avi_domain_names` | AVI Domains | string |  | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Domain names of an AVI load balancer service. |
+| `avi_tenant` | AVI Tenant | reference | `cmdb_ci_avi_tenant` | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | AVI tenant the service belongs to. |
 
 ## Inherited columns available on `cmdb_ci_lb_service`
 
@@ -142,6 +144,7 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `load_balancer` | `cmdb_ci` | `load_balancer.name` |
 | `pool` | `cmdb_ci_lb_pool` | `pool.name` |
+| `avi_tenant` | `cmdb_ci_avi_tenant` | `avi_tenant.name` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -190,8 +193,12 @@ These come from parent classes (or are platform system fields) and can be querie
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

@@ -79,6 +79,8 @@ sources:
 | `use_count` | Use count | integer |  | instance |  |
 | `view_as_allowed` | View as allowed | boolean |  | instance |  |
 | `wiki` | Wiki | wiki_text |  | instance |  |
+| `sn_grc_source` | Source | document_id |  | instance, plugin: [GRC: Profiles](../plugins/grc-policy-and-compliance.md) | Policy or audit the article was created from. |
+| `sn_grc_target_table` | Target Table | table_name |  | instance, plugin: [GRC: Profiles](../plugins/grc-policy-and-compliance.md) | Table of the record in sn_grc_source. |
 
 ## Inherited columns available on `kb_knowledge`
 
@@ -170,6 +172,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `kb_knowledge` | `base_version` | `kb_knowledge` |
 | `kb_knowledge` | `replacement_article` | `kb_knowledge` |
+| `sn_audit_engagement` | `kb_article` | `kb_knowledge` |
+| `sn_audit_engagement` | `kb_article_draft` | `kb_knowledge` |
+| `sn_compliance_policy` | `kb_article` | `kb_knowledge` |
 
 ## Related tables and join paths
 

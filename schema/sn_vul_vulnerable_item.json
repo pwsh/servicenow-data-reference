@@ -1184,6 +1184,29 @@
    "description": "Internal work notes journal; stored in sys_journal_field."
   },
   {
+   "name": "deployment_scheduled",
+   "label": "Patch scheduled date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response Patch Orchestration",
+   "description": "When the patch is scheduled for this item."
+  },
+  {
+   "name": "preferred_patch_update",
+   "label": "Preferred patch",
+   "type": "reference",
+   "reference": "sn_patch_dm_update",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_vulnerable_item",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response Patch Orchestration",
+   "description": "Preferred patch for this item."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

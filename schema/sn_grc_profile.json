@@ -1,0 +1,489 @@
+{
+ "table": "sn_grc_profile",
+ "label": "Entity",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "name",
+ "group": "grc",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "True while the entity is in scope for GRC."
+  },
+  {
+   "name": "alm_asset",
+   "label": "Asset",
+   "type": "reference",
+   "reference": "alm_asset",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The asset this entity stands for, when its source is an asset."
+  },
+  {
+   "name": "applies_to",
+   "label": "Applies to record",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The source record the entity stands for; read it together with table."
+  },
+  {
+   "name": "ast_contract",
+   "label": "Contract",
+   "type": "reference",
+   "reference": "ast_contract",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The contract this entity stands for, when its source is a contract."
+  },
+  {
+   "name": "attestation_frequency",
+   "label": "Attestation frequency",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "-- None --",
+     "label": "-- None --"
+    },
+    {
+     "value": "daily",
+     "label": "Daily"
+    },
+    {
+     "value": "weekly",
+     "label": "Weekly"
+    },
+    {
+     "value": "monthly",
+     "label": "Monthly"
+    },
+    {
+     "value": "quarterly",
+     "label": "Quarterly"
+    },
+    {
+     "value": "semi_annually",
+     "label": "Semi-annually"
+    },
+    {
+     "value": "annually",
+     "label": "Annually"
+    }
+   ],
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "How often the controls of this entity must be attested."
+  },
+  {
+   "name": "audit_entry",
+   "label": "Audit entry",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Audit Management Workspace",
+   "description": "True for records kept by internal audit (third line) and hidden from second-line users."
+  },
+  {
+   "name": "auto_update_entity_name",
+   "label": "Auto sync entity name",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "If true, the name follows the source record."
+  },
+  {
+   "name": "auto_update_entity_owner",
+   "label": "Auto update owner and class",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "If true, owner and class follow the source record."
+  },
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The configuration item this entity stands for. This is the direct link from GRC to the CMDB; it is empty when the source is not a CI."
+  },
+  {
+   "name": "cmn_department",
+   "label": "Department",
+   "type": "reference",
+   "reference": "cmn_department",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The department this entity stands for, when its source is a department."
+  },
+  {
+   "name": "cmn_location",
+   "label": "Location",
+   "type": "reference",
+   "reference": "cmn_location",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The location this entity stands for, when its source is a location."
+  },
+  {
+   "name": "comments",
+   "label": "Additional comments",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Journal comments."
+  },
+  {
+   "name": "compliance_score",
+   "label": "Compliance score (%)",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Compliance score of the entity, in percent."
+  },
+  {
+   "name": "core_company",
+   "label": "Company",
+   "type": "reference",
+   "reference": "core_company",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The company or third party this entity stands for, when its source is a company."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Free-text description."
+  },
+  {
+   "name": "framework",
+   "label": "Framework",
+   "type": "glide_list",
+   "reference": "sn_grc_choice",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Frameworks the entity is assigned to."
+  },
+  {
+   "name": "functional_domain",
+   "label": "Functional domain",
+   "type": "glide_list",
+   "reference": "sn_grc_functional_domain",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "GRC areas in whose workspaces the entity appears."
+  },
+  {
+   "name": "generates_target",
+   "label": "Generate target",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Whether a target record is created for the entity."
+  },
+  {
+   "name": "has_downstream_controls",
+   "label": "Has downstream controls",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Policy and Compliance Management",
+   "description": "True if entities below this one have controls."
+  },
+  {
+   "name": "name",
+   "label": "Name",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Entity name, normally the display value of the source record."
+  },
+  {
+   "name": "owned_by",
+   "label": "Owner",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Person accountable for the entity."
+  },
+  {
+   "name": "owner_field_in_source_table",
+   "label": "Source field for owner",
+   "type": "field_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Field of the source table the owner is copied from."
+  },
+  {
+   "name": "owner_last_synched_on",
+   "label": "Owner last synched on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "When the owner was last copied from the source record."
+  },
+  {
+   "name": "profile_class",
+   "label": "Class",
+   "type": "reference",
+   "reference": "sn_grc_profile_class",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Entity class (for example business application or location) used to group entities and build the hierarchy."
+  },
+  {
+   "name": "refers_to_existing_table",
+   "label": "Refers to existing record",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "True if the entity stands for an existing record, so applies_to must be filled."
+  },
+  {
+   "name": "sn_risk_calculated_score",
+   "label": "Calculated score",
+   "type": "reference",
+   "reference": "sn_risk_criteria",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Risk Management",
+   "description": "Calculated risk score of the entity."
+  },
+  {
+   "name": "sn_risk_residual_score",
+   "label": "Residual score",
+   "type": "reference",
+   "reference": "sn_risk_criteria",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Risk Management",
+   "description": "Risk score of the entity after responses and controls."
+  },
+  {
+   "name": "sn_risk_score",
+   "label": "Inherent score",
+   "type": "reference",
+   "reference": "sn_risk_criteria",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Risk Management",
+   "description": "Inherent risk score of the entity, before responses and controls."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 255,
+   "choice": true,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "What created the entity."
+  },
+  {
+   "name": "table",
+   "label": "Table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Table of the source record in applies_to."
+  },
+  {
+   "name": "task",
+   "label": "Task",
+   "type": "reference",
+   "reference": "task",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "The task this entity stands for, when its source is a task such as a project."
+  },
+  {
+   "name": "tried_populating_owner_source_while_upgrade",
+   "label": "Tried populating owner source while upgrading",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_grc_profile",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Internal upgrade flag."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-common-functions/what-is-an-entity.html"
+ ],
+ "plugin": "GRC: Profiles"
+}

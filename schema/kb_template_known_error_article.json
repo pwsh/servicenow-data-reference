@@ -650,6 +650,28 @@
    "confidence": "instance"
   },
   {
+   "name": "sn_grc_source",
+   "label": "Source",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Policy or audit the article was created from."
+  },
+  {
+   "name": "sn_grc_target_table",
+   "label": "Target Table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "kb_knowledge",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Table of the record in sn_grc_source."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

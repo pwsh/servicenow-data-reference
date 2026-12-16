@@ -3,7 +3,7 @@
   "label": "Database Instance",
   "extends": "cmdb_ci_appl",
   "group": "cmdb-app",
-  "description": "A running database engine instance (software and memory used to manipulate data). Base for Oracle, MSSQL, MySQL, PostgreSQL, DB2 and other instances.",
+  "description": "A running database engine instance, meaning the server process and its memory. Base for Oracle, MSSQL, MySQL, PostgreSQL, DB2 and other instances.",
   "display_field": "name",
   "display_field_confidence": "documented",
   "doc_sources": [
@@ -61,6 +61,30 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 255
+    },
+    {
+      "name": "cloud_service_account",
+      "label": "Cloud Service Account",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_cloud_service_account",
+      "description": "Cloud account the database runs in.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery and Service Mapping Patterns"
+    },
+    {
+      "name": "logical_datacenter",
+      "label": "Logical Datacenter",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_logical_datacenter",
+      "description": "Cloud region the database runs in.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery and Service Mapping Patterns"
     }
   ]
 }

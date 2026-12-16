@@ -213,6 +213,18 @@
       "sources": [],
       "max_length": 40,
       "plugin": "Managed documents"
+    },
+    {
+      "name": "sn_hr_integr_fw_source",
+      "label": "Integration framework source",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_hr_integr_fw_source",
+      "description": "Integration source of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Service Management Integrations Framework"
     }
   ]
 }

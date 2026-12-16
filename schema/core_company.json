@@ -4,8 +4,12 @@
  "release": "brazil",
  "extends": null,
  "ancestors": [],
- "children": [],
- "descendants": [],
+ "children": [
+  "customer_account"
+ ],
+ "descendants": [
+  "customer_account"
+ ],
  "display_field": "name",
  "group": "org",
  "instance_status": null,
@@ -538,6 +542,316 @@
    "sources": [
     "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/c_SAMDiscovery.html"
    ]
+  },
+  {
+   "name": "asessment_risk_rating",
+   "label": "Assessment risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating from assessments of the third party. The column name really is spelled this way."
+  },
+  {
+   "name": "business_owners",
+   "label": "Business owner",
+   "type": "glide_list",
+   "reference": "sys_user",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Employees responsible for the relationship with the third party."
+  },
+  {
+   "name": "child_vendor_risk_rating",
+   "label": "Subsidiary risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating taken from subsidiaries."
+  },
+  {
+   "name": "computed_risk_rating",
+   "label": "Computed risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating calculated by the application."
+  },
+  {
+   "name": "duns_number",
+   "label": "DUNS number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "DUNS company number."
+  },
+  {
+   "name": "engagement_risk_rating",
+   "label": "Engagement risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating taken from the engagements with the third party."
+  },
+  {
+   "name": "external_risk_rating",
+   "label": "Risk intelligence rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating from outside risk intelligence."
+  },
+  {
+   "name": "justification",
+   "label": "Justification",
+   "type": "string",
+   "max_length": 2000,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Reason entered for an overridden rating."
+  },
+  {
+   "name": "overridden_on",
+   "label": "Overridden on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "When the overridden rating or its reason was last changed."
+  },
+  {
+   "name": "overridden_risk_rating",
+   "label": "Overridden risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Rating set by hand."
+  },
+  {
+   "name": "override_risk_rating",
+   "label": "Override risk rating",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "True if the rating was set by hand."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Risk rating of the third party."
+  },
+  {
+   "name": "risk_tier",
+   "label": "Risk tier",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Risk tier of the third party."
+  },
+  {
+   "name": "scoring_rule",
+   "label": "Scoring rule (DEPRECATED)",
+   "type": "string",
+   "max_length": 100,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Deprecated; do not use."
+  },
+  {
+   "name": "scoring_rule_ref",
+   "label": "Scoring rule ref (DEPRECATED)",
+   "type": "reference",
+   "reference": "sn_vdr_risk_asmt_vendor_risk_scoring_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Deprecated; do not use."
+  },
+  {
+   "name": "sn_tprm_annual_spend",
+   "label": "Total annual spend",
+   "type": "currency",
+   "max_length": 20,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Yearly spend with the third party."
+  },
+  {
+   "name": "sn_vrm_vendor_fourth_party",
+   "label": "Fourth party",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "True if the company is a fourth party (a supplier of a supplier)."
+  },
+  {
+   "name": "sn_vrm_vendor_third_party",
+   "label": "Third party",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "True if the company is managed as a third party."
+  },
+  {
+   "name": "status",
+   "label": "Third-party state",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "prospect",
+     "label": "In Evaluation"
+    },
+    {
+     "value": "not_selected",
+     "label": "Not Selected"
+    },
+    {
+     "value": "selected",
+     "label": "Selected"
+    },
+    {
+     "value": "onboarding",
+     "label": "Onboarding"
+    },
+    {
+     "value": "active",
+     "label": "Active"
+    },
+    {
+     "value": "active_unauthorized",
+     "label": "Active unauthorized"
+    },
+    {
+     "value": "retired",
+     "label": "Terminated"
+    },
+    {
+     "value": "onboarding_rejected",
+     "label": "Onboarding rejected"
+    }
+   ],
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Stage of the third-party relationship."
+  },
+  {
+   "name": "tprm_industry",
+   "label": "Industry",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "Industry of the third party."
+  },
+  {
+   "name": "ua_assessed",
+   "label": "Assessed (usage analytics)",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Vendor Core",
+   "description": "Internal usage tracking."
+  },
+  {
+   "name": "ua_last_assessment_date",
+   "label": "Last assessment date (usage analytics)",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Vendor Core",
+   "description": "Internal usage tracking."
+  },
+  {
+   "name": "ua_last_managed_date",
+   "label": "Last managed date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "Third-party Risk Management",
+   "description": "When the third party was last managed; usage tracking."
+  },
+  {
+   "name": "vendor_tier",
+   "label": "Third-party tier",
+   "type": "reference",
+   "reference": "sn_grc_choice",
+   "max_length": 32,
+   "choice": true,
+   "defined_on": "core_company",
+   "confidence": "instance",
+   "plugin": "GRC: Profiles",
+   "description": "Tier of the third party."
   },
   {
    "name": "sys_id",

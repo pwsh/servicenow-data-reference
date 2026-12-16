@@ -193,6 +193,18 @@
    "description": "Short organisation code for the department, for example a cost-centre or document-routing code, as free text. Added with the Managed documents plugin so documents can be filed or routed by department. Purpose inferred from the plugin name; no docs page names this column. Do not assume it is unique."
   },
   {
+   "name": "sn_hr_integr_fw_source",
+   "label": "Integration framework source",
+   "type": "reference",
+   "reference": "sn_hr_integr_fw_source",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_department",
+   "confidence": "instance",
+   "plugin": "Enterprise Service Management Integrations Framework",
+   "description": "Integration source of the record."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

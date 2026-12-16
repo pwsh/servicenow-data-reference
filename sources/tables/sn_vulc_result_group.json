@@ -1,0 +1,652 @@
+{
+  "table": "sn_vulc_result_group",
+  "label": "Remediation Task",
+  "extends": "task",
+  "group": "security",
+  "description": "A remediation task of Configuration Compliance: a group of test results that one team fixes together. It is a task, so it has an assignee and a change link.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-correlation.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the Configuration Compliance plugin.",
+    "The table name says result group; the label is Remediation Task since version 14.9. Host vulnerabilities use a different table for the same idea (sn_vul_vulnerability).",
+    "State values (task.state on this table): 1 Open, 2 Under Investigation, 10 Awaiting Implementation, 11 In Review, 12 Deferred, 101 Resolved, 3 Closed."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_vulc_m2m_result_result_group",
+      "via": "sn_vulc_m2m_result_result_group.group -> sn_vulc_result_group",
+      "why": "Results in the task"
+    },
+    {
+      "table": "change_request",
+      "via": "sn_vulc_result_group.change_request -> change_request",
+      "why": "Change linked to the task"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active_nd_test_results",
+      "label": "Open test results",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Open results in the task, not counting deferred ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "active_test_results",
+      "label": "Open test results",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Open results in the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "assignment_type",
+      "label": "Assignment type",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "How assignment_group was set: by rule, by hand or not at all.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Rule"
+        },
+        {
+          "value": "2",
+          "label": "Manual"
+        },
+        {
+          "value": "4",
+          "label": "Unassigned"
+        }
+      ]
+    },
+    {
+      "name": "backup_state",
+      "label": "Backup state",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Saved earlier state, so the app can restore it. Internal.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "0",
+          "label": "New"
+        },
+        {
+          "value": "1",
+          "label": "Open"
+        },
+        {
+          "value": "2",
+          "label": "Under Investigation"
+        },
+        {
+          "value": "3",
+          "label": "Closed"
+        },
+        {
+          "value": "10",
+          "label": "Awaiting Implementation"
+        },
+        {
+          "value": "11",
+          "label": "In Review"
+        },
+        {
+          "value": "12",
+          "label": "Deferred"
+        },
+        {
+          "value": "101",
+          "label": "Resolved"
+        }
+      ]
+    },
+    {
+      "name": "change_approval",
+      "label": "Change approval",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_exception_change_approval",
+      "description": "Pending or past exception request (deferral, false positive, risk acceptance) for this remediation task and its approval trail (sn_sec_exception_change_approval).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "change_request",
+      "label": "Change request",
+      "type": "reference",
+      "choice": false,
+      "reference": "change_request",
+      "description": "Change linked to the task. A direct reference, unlike host vulnerability tasks, which use a link table.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "condition",
+      "label": "Test result condition",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Filter that picks the results of the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "control",
+      "label": "Test",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vulc_test",
+      "description": "The test the task is about.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "defer_count",
+      "label": "Deferral count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many times the remediation task has been deferred.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "defer_extend_count",
+      "label": "Extension count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many times a deferral on this remediation task was extended.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "defer_reason",
+      "label": "Deferral notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Explanation of the deferral.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "effort",
+      "label": "Remediation effort",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_vul_remediation_effort",
+      "description": "Remediation effort (sn_vul_remediation_effort) that includes this remediation task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "group_key",
+      "label": "Group key",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Internal key used to group results.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 400,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "historical_risk_score",
+      "label": "Historical risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Risk across all results in the task, calculated only when it closes.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_date",
+      "label": "Deferral date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the remediation task was deferred.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_expiration",
+      "label": "Until",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the deferral ends (date only; see ignore_expiration_dt_tm).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_expiration_dt_tm",
+      "label": "Until",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the deferral ends.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_expiration_for_risk_reduction",
+      "label": "Until date for Risk change",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date until which a risk reduction from compensating controls applies (date only).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignore_expiration_for_risk_reduction_dt_tm",
+      "label": "Until date for Risk change",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time until which a risk reduction from compensating controls applies; shown only when original_risk_score is set.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ignored_by",
+      "label": "Deferred by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who deferred the remediation task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "manually_modified",
+      "label": "Manually modified",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the task was modified by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "method",
+      "label": "Grouping method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How the results were grouped.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "filter_group",
+          "label": "Filter"
+        },
+        {
+          "value": "created_by_tgr",
+          "label": "Remediation Task Rule"
+        },
+        {
+          "value": "created_by_aer",
+          "label": "Auto Exception Rule"
+        },
+        {
+          "value": "effort_task",
+          "label": "Remediation effort task"
+        }
+      ]
+    },
+    {
+      "name": "percent_nd_tr_complete",
+      "label": "% Test results remediated",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Percentage of results remediated, not counting deferred ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "percent_tr_complete",
+      "label": "% Test results remediated",
+      "type": "percent_complete",
+      "choice": false,
+      "reference": null,
+      "description": "Percentage of results remediated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 15,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "remediation_commitment_dt_tm",
+      "label": "Remediation commitment date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Date and time the remediation owner committed to fix the remediation task by.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "remediation_plan",
+      "label": " Remediation plan",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text describing how the owner plans to remediate.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "resolution_date",
+      "label": "Resolution date",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date the remediation task was resolved (date only).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "resolution_reason",
+      "label": "Resolution notes",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Resolution notes entered when the remediation task was resolved.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "resolved_by",
+      "label": "Resolved by",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "User who resolved the remediation task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "risk_rating",
+      "label": "Risk rating",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Risk bucket from risk_score: 1 Critical, 2 High, 3 Medium, 4 Low, 5 None.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - Critical"
+        },
+        {
+          "value": "2",
+          "label": "2 - High"
+        },
+        {
+          "value": "3",
+          "label": "3 - Medium"
+        },
+        {
+          "value": "4",
+          "label": "4 - Low"
+        },
+        {
+          "value": "5",
+          "label": "5 - None"
+        }
+      ]
+    },
+    {
+      "name": "risk_score",
+      "label": "Risk score",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Risk that remains in the open results of the task. Sort work by it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "status_updated_on",
+      "label": "Status updated on",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the counts were last recalculated.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "substate",
+      "label": "Reason",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Reason that goes with the state.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "6",
+          "label": "Stale"
+        },
+        {
+          "value": "7",
+          "label": "Invalid CI"
+        },
+        {
+          "value": "8",
+          "label": "CI Decommissioned"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "label": "Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the grouped records.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "total_cis",
+      "label": "Total CIs",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of CIs in the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "total_nd_test_results",
+      "label": "Total test results",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "All results in the task, not counting deferred ones.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "total_test_results",
+      "label": "Total test results",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "All results in the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "total_tests",
+      "label": "Total Tests",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Number of tests in the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 10,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "ttr_status",
+      "label": "Remediation status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Status of that earliest target date: no_target, in_flight, approaching, past_due or target_met.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance",
+      "choices": [
+        {
+          "value": "no_target",
+          "label": "No Target"
+        },
+        {
+          "value": "in_flight",
+          "label": "In-flight"
+        },
+        {
+          "value": "approaching",
+          "label": "Approaching Target"
+        },
+        {
+          "value": "past_due",
+          "label": "Target Missed"
+        },
+        {
+          "value": "target_met",
+          "label": "Target Met"
+        }
+      ]
+    },
+    {
+      "name": "ttr_target_date",
+      "label": "Remediation target",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "Earliest target date of the open, not deferred results in the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Configuration Compliance"
+    },
+    {
+      "name": "vulc_group_rule",
+      "label": "Remediation Task Rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_sec_rem_task_rule",
+      "description": "Rule that created the task.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Configuration Compliance"
+    }
+  ],
+  "plugin": "Configuration Compliance"
+}

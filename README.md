@@ -10,7 +10,7 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 
 - **Release:** Brazil. Each future release lives on its own git branch (`brazil`, then the next release's name).
 - **Language:** English. See [concepts/localization-notes.md](concepts/localization-notes.md) for other locales.
-- **Scope:** CMDB CIs (core hardware/server tree, network gear, load balancers, VMs, applications, business applications, services, relationships), `sys_user`, groups and membership, `cmn_cost_center`, departments, locations, companies, business units, and the asset records linked to CIs. **Tasks:** `task`, incidents, changes (and change tasks), requests (`sc_request` → `sc_req_item` → `sc_task`), problems (`problem`, `problem_task`, `incident_task`, known-error articles in `kb_knowledge`), their links to CIs (`task_ci`, `task_cmdb_ci_service`, …), worklogs (`sys_journal_field`), audit and attachments, approvals and SLAs. Not covered: forms, UI, workflows. See [ROADMAP.md](ROADMAP.md).
+- **Scope:** CMDB CIs (core hardware/server tree, network gear, load balancers, VMs, applications, business applications, services, relationships), `sys_user`, groups and membership, `cmn_cost_center`, departments, locations, companies, business units, and the asset records linked to CIs. **Tasks:** `task`, incidents, changes (and change tasks), requests (`sc_request` → `sc_req_item` → `sc_task`), problems (`problem`, `problem_task`, `incident_task`, known-error articles in `kb_knowledge`), their links to CIs (`task_ci`, `task_cmdb_ci_service`, …), worklogs (`sys_journal_field`), audit and attachments, approvals and SLAs. **Store apps** (only where installed): vulnerability response, configuration compliance, security incidents, business impact analysis, GRC (policies, controls, risks, issues, audits, third-party risk), customer service cases and field service work orders. Not covered: forms, UI, workflows. See [ROADMAP.md](ROADMAP.md).
 
 ## How a model should use this repo
 
@@ -50,6 +50,11 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 | Open vulnerabilities on CIs, with owner, support group and remediation task | [queries/19](queries/19-vulnerable-items-with-ci-ownership.md) | [plugins/vulnerability-response.md](plugins/vulnerability-response.md) |
 | Security incidents with affected CIs, users and observables | [queries/20](queries/20-security-incidents-with-cis-and-observables.md) | [plugins/security-incident-response.md](plugins/security-incident-response.md) |
 | RTO, RPO and recovery tier of business applications and processes | [queries/21](queries/21-business-impact-analysis-rto-rpo.md) | [plugins/business-impact-analysis.md](plugins/business-impact-analysis.md) |
+| Compliance controls and open GRC issues of a CI, with owners | [queries/22](queries/22-grc-controls-and-issues-for-ci.md) | [plugins/grc-policy-and-compliance.md](plugins/grc-policy-and-compliance.md) |
+| Risks with their controls and the affected CI | [queries/23](queries/23-grc-risks-with-controls-and-ci.md) | [plugins/grc-risk-management.md](plugins/grc-risk-management.md) |
+| Failed configuration (hardening) tests per server | [queries/24](queries/24-failed-configuration-tests-by-server.md) | [plugins/configuration-compliance.md](plugins/configuration-compliance.md) |
+| Customer cases, accounts and contacts | [tables/sn_customerservice_case.md](tables/sn_customerservice_case.md) | [plugins/customer-service-management.md](plugins/customer-service-management.md) |
+| Field service work orders and their tasks | [tables/wm_order.md](tables/wm_order.md) | [plugins/field-service-management.md](plugins/field-service-management.md) |
 | State, priority, number prefixes of task tables | [concepts/task-model.md](concepts/task-model.md) | `tables/incident.md`, `tables/change_request.md` |
 | Which columns exist and whether to trust them | `schema/<table>.json` (`confidence`) | [concepts/dictionary-and-metadata-tables.md](concepts/dictionary-and-metadata-tables.md) |
 

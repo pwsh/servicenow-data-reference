@@ -150,6 +150,7 @@ PLUGIN_LABEL = "plugin"
 
 
 BASE_TABLE_PKGS: set = set()   # packages that own at least one table of the base export
+NO_STUB = {"sn_audit_advanced_plan", "sn_vul_pen_test_assessment_request"}  # reference targets left to the plugin catalogs
 NO_STUB_VIA = {"sys_metadata"}  # never stub reference targets just because they extend these
 
 
@@ -314,7 +315,7 @@ def main():
     def add_stubs():
         targets = sorted({c.get("reference") for d in tables.values() for c in d["columns"] if c.get("reference")})
         for r in targets:
-            if r not in tables and r in inst.objects and any(x in tables and x not in NO_STUB_VIA
+            if r not in tables and r not in NO_STUB and r in inst.objects and any(x in tables and x not in NO_STUB_VIA
                                                               for x in inst.ancestors(r)):
                 stub(r, "Subclass found on the instance export (no docs page curated). Columns in this reference "
                         "point at it; it inherits every column of its parent classes.")

@@ -1,0 +1,59 @@
+{
+  "slug": "project-and-financial-management",
+  "title": "Project, Portfolio and Financial Management",
+  "install": {
+    "name": "Project, Portfolio and Financial Management",
+    "id": "com.snc.financial_planning_pmo",
+    "kind": "plugin",
+    "export": "instance-modules"
+  },
+  "labels": [
+    "PPM Standard",
+    "Project Management",
+    "Project Portfolio Suite",
+    "Program Management",
+    "Resource Management",
+    "Resource Management Workspace",
+    "Time Card Management",
+    "Cost Management",
+    "Demand Management",
+    "Innovation Management",
+    "Financial Planning Core",
+    "Financials Core",
+    "Core Plugin For ITFM and Financial Planning",
+    "SPM Enterprise-Wide Deployment",
+    "SPM Planning Attributes Core",
+    "Project Workbench",
+    "Project Workspace",
+    "Rate Model",
+    "Expense Line",
+    "Fiscal Calendar",
+    "Timeline Visualization",
+    "Goal Framework"
+  ],
+  "summary": "Manages demands, projects, programs and portfolios with their resources, time cards, budgets and costs. Listed here by table only; the reference has no full pages for it.",
+  "what_it_adds": [
+    "Projects and project tasks as children of planned_task.",
+    "Demands, ideas, resource plans, time cards.",
+    "Budgets, cost plans, expense allocation and expense lines, some of them tied to cost centers."
+  ],
+  "data": [],
+  "dependencies": [
+    "Planned Task v2 (com.snc.planned_task_v2)"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Very little demo data: for example one program."
+  ],
+  "table_notes": {
+    "fm_expense_line": "One booked cost, linked to a source record.",
+    "time_card": "Hours a person worked on a task in a week.",
+    "pm_program": "A group of projects."
+  },
+  "column_notes": {},
+  "doc_sources": [],
+  "confidence": "inferred",
+  "notes": [
+    "Cost center questions about assets and CIs do not need this application. Use cmdb_ci.cost_center and alm_asset.cost_center; fm_expense_line holds booked costs."
+  ]
+}

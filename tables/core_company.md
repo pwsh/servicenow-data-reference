@@ -18,7 +18,9 @@ sources:
 - Table name: `core_company`  |  Label: Company  |  Release: Brazil
 - Class chain: `core_company`
 - Display field: `name` (reference fields pointing here show this value) — inferred
-- Primary key: `sys_id` (32-char GUID).
+- Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
+
+- Subclasses (in this reference): `customer_account`
 
 ## Columns defined on `core_company`
 
@@ -63,6 +65,30 @@ sources:
 | `vendor_type` | Vendor type | glide_list | `vendor_type` | instance |  |
 | `canonical` | Normalized | boolean |  | instance, plugin: [Normalization Data Services Client](../plugins/discovery.md) | True when the company name was normalized against the Normalization Data Services library. Written by the normalization service; normalized companies can be shared as one canonical publisher/manufacturer. |
 | `hash` | Hash | string |  | instance, plugin: [Normalization Data Services Client](../plugins/discovery.md) | Hash of the company's normalized name, used by normalization to detect duplicates and changes. Set by the system; do not edit. |
+| `asessment_risk_rating` | Assessment risk rating | reference (choice) | `sn_grc_choice` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Rating from assessments of the third party. The column name really is spelled this way. |
+| `business_owners` | Business owner | glide_list | `sys_user` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Employees responsible for the relationship with the third party. |
+| `child_vendor_risk_rating` | Subsidiary risk rating | reference (choice) | `sn_grc_choice` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Rating taken from subsidiaries. |
+| `computed_risk_rating` | Computed risk rating | reference (choice) | `sn_grc_choice` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Rating calculated by the application. |
+| `duns_number` | DUNS number | string |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | DUNS company number. |
+| `engagement_risk_rating` | Engagement risk rating | reference (choice) | `sn_grc_choice` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Rating taken from the engagements with the third party. |
+| `external_risk_rating` | Risk intelligence rating | reference (choice) | `sn_grc_choice` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Rating from outside risk intelligence. |
+| `justification` | Justification | string |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Reason entered for an overridden rating. |
+| `overridden_on` | Overridden on | glide_date_time |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | When the overridden rating or its reason was last changed. |
+| `overridden_risk_rating` | Overridden risk rating | reference (choice) | `sn_grc_choice` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Rating set by hand. |
+| `override_risk_rating` | Override risk rating | boolean |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | True if the rating was set by hand. |
+| `risk_rating` | Risk rating | reference (choice) | `sn_grc_choice` | instance, plugin: [GRC: Profiles](../plugins/grc-policy-and-compliance.md) | Risk rating of the third party. |
+| `risk_tier` | Risk tier | reference (choice) | `sn_grc_choice` | instance, plugin: [GRC: Profiles](../plugins/grc-policy-and-compliance.md) | Risk tier of the third party. |
+| `scoring_rule` | Scoring rule (DEPRECATED) | string |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Deprecated; do not use. |
+| `scoring_rule_ref` | Scoring rule ref (DEPRECATED) | reference | `sn_vdr_risk_asmt_vendor_risk_scoring_rule` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Deprecated; do not use. |
+| `sn_tprm_annual_spend` | Total annual spend | currency |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Yearly spend with the third party. |
+| `sn_vrm_vendor_fourth_party` | Fourth party | boolean |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | True if the company is a fourth party (a supplier of a supplier). |
+| `sn_vrm_vendor_third_party` | Third party | boolean |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | True if the company is managed as a third party. |
+| `status` | Third-party state | string (choice) |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Stage of the third-party relationship. |
+| `tprm_industry` | Industry | reference | `sn_grc_choice` | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | Industry of the third party. |
+| `ua_assessed` | Assessed (usage analytics) | boolean |  | instance, plugin: [Vendor Core](../plugins/third-party-risk-management.md) | Internal usage tracking. |
+| `ua_last_assessment_date` | Last assessment date (usage analytics) | glide_date_time |  | instance, plugin: [Vendor Core](../plugins/third-party-risk-management.md) | Internal usage tracking. |
+| `ua_last_managed_date` | Last managed date | glide_date_time |  | instance, plugin: [Third-party Risk Management](../plugins/third-party-risk-management.md) | When the third party was last managed; usage tracking. |
+| `vendor_tier` | Third-party tier | reference (choice) | `sn_grc_choice` | instance, plugin: [GRC: Profiles](../plugins/grc-policy-and-compliance.md) | Tier of the third party. |
 
 ## Inherited columns available on `core_company`
 
@@ -92,6 +118,21 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `blacklist` | Excluded Supplier |
 | `other` | Other |
 
+### Choice values for `core_company.status`
+
+Filter on the value; the label is translated (see concepts/localization-notes.md).
+
+| Value | Label |
+|---|---|
+| `prospect` | In Evaluation |
+| `not_selected` | Not Selected |
+| `selected` | Selected |
+| `onboarding` | Onboarding |
+| `active` | Active |
+| `active_unauthorized` | Active unauthorized |
+| `retired` | Terminated |
+| `onboarding_rejected` | Onboarding rejected |
+
 ## Outgoing references from `core_company` (resolve these to display values)
 
 | Column | → Table | Display with |
@@ -101,6 +142,18 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `theme` | `sys_ui_theme` | `theme.?` |
 | `vendor_manager` | `sys_user` | comma-separated sys_ids; split then join |
 | `vendor_type` | `vendor_type` | comma-separated sys_ids; split then join |
+| `asessment_risk_rating` | `sn_grc_choice` | `asessment_risk_rating.?` |
+| `business_owners` | `sys_user` | comma-separated sys_ids; split then join |
+| `child_vendor_risk_rating` | `sn_grc_choice` | `child_vendor_risk_rating.?` |
+| `computed_risk_rating` | `sn_grc_choice` | `computed_risk_rating.?` |
+| `engagement_risk_rating` | `sn_grc_choice` | `engagement_risk_rating.?` |
+| `external_risk_rating` | `sn_grc_choice` | `external_risk_rating.?` |
+| `overridden_risk_rating` | `sn_grc_choice` | `overridden_risk_rating.?` |
+| `risk_rating` | `sn_grc_choice` | `risk_rating.?` |
+| `risk_tier` | `sn_grc_choice` | `risk_tier.?` |
+| `scoring_rule_ref` | `sn_vdr_risk_asmt_vendor_risk_scoring_rule` | `scoring_rule_ref.?` |
+| `tprm_industry` | `sn_grc_choice` | `tprm_industry.?` |
+| `vendor_tier` | `sn_grc_choice` | `vendor_tier.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `core_company` or its parents)
@@ -120,6 +173,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci_netgear` | `cpu_manufacturer` | `core_company` |
 | `cmdb_ci_netgear` | `firmware_manufacturer` | `core_company` |
 | `cmdb_ci_network_adapter` | `mac_manufacturer` | `core_company` |
+| `cmdb_model` | `company` | `core_company` |
 | `cmdb_model` | `manufacturer` | `core_company` |
 | `cmn_department` | `company` | `core_company` |
 | `cmn_location` | `company` | `core_company` |
@@ -129,6 +183,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sc_cat_item` | `vendor` | `core_company` |
 | `sm_order` | `assigned_vendor` | `core_company` |
 | `sm_task` | `assigned_vendor` | `core_company` |
+| `sn_grc_profile` | `core_company` | `core_company` |
+| `sn_risk_risk` | `vendor` | `core_company` |
+| `sn_vdr_risk_asmt_assessment` | `vendor` | `core_company` |
 | `sys_user` | `company` | `core_company` |
 | `sys_user_group` | `vendors` | `core_company` |
 | `task` | `company` | `core_company` |

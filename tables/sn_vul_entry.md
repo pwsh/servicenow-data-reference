@@ -168,6 +168,7 @@ sources:
 | `v4_vul_sys_confidentiality_impact` | Vulnerable system confidentiality (v4) | string (choice) |  | instance, plugin: [Central Vulnerability Database](../plugins/vulnerability-response.md) | CVSS v4 base metric: vulnerable system confidentiality impact. |
 | `v4_vul_sys_integrity_impact` | Vulnerable system integrity (v4) | string (choice) |  | instance, plugin: [Central Vulnerability Database](../plugins/vulnerability-response.md) | CVSS v4 base metric: vulnerable system integrity impact. |
 | `vulnerability_status` | Vulnerability status | string |  | instance, plugin: [Central Vulnerability Database](../plugins/vulnerability-response.md) | Status of the vulnerability as given by the source (free text). |
+| `queue_patch_rollup` | Queue patch rollup | boolean |  | instance, plugin: [Vulnerability Response Patch Orchestration](../plugins/vulnerability-patch-orchestration.md) | Internal flag for recalculating patch counts. |
 
 ## Inherited columns available on `sn_vul_entry`
 
@@ -963,7 +964,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `sn_si_incident` | `vulnerability` | `sn_vul_entry` |
+| `sn_vul_app_vulnerable_item` | `vulnerability` | `sn_vul_entry` |
 | `sn_vul_detection` | `vulnerability` | `sn_vul_entry` |
+| `sn_vul_remediation_task` | `sn_vul_entry` | `sn_vul_entry` |
 | `sn_vul_vulnerability` | `sn_vul_entry` | `sn_vul_entry` |
 | `sn_vul_vulnerable_item` | `vulnerability` | `sn_vul_entry` |
 
@@ -987,7 +990,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 - Exploit intelligence: exploit, malware_kit, public_exploit, active_exploit, easily_exploitable, exploit_attack_vector, exploit_skill_level, cisa_exists (CISA KEV) with due_date, ransomware, epss_score / epss_percentile, and the SSVC-style automatable, exploitation, technical_impact.
 - A third-party entry links to the CVEs it covers through sn_vul_third_party_entry.cve_id / cves_list and the M2M table sn_vul_m2m_entry_cve.
 - Display field: sys_dictionary marks THREE columns of sn_vul_entry as display = true: id (package Vulnerability Response), classification and classification_type (package Central Vulnerability Database). The merge picked classification, which is usually empty unless a classification rule ran. Which one the platform actually shows is not verified; the VI form docs describe the Vulnerability reference as showing the vulnerability ID, so id (for example CVE-2024-1234 or a scanner QID) is most likely what users see. Query and join on sys_id; show id, not the reference display value. The same three-flag pattern exists on sn_sec_cmn_src_ci (classification, classification_type, number).
-- Checked instance: table exists, 0 rows (no NVD or scanner data loaded).
+- Checked instance (Brazil Patch 2 PDI): 303 rows after the Vulnerability Response demo data was loaded (2026-12-15).
 
 ## Confidence legend
 

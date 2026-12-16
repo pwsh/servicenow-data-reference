@@ -1,0 +1,60 @@
+{
+  "slug": "grc-risk-management",
+  "title": "GRC: Risk Management",
+  "install": {
+    "name": "GRC: Risk Management",
+    "id": "sn_risk",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "23.0.3"
+  },
+  "labels": [
+    "GRC: Risk Management"
+  ],
+  "summary": "Records the risks of the organisation: a library of risk statements, and one risk per entity with its scores, response and linked controls.",
+  "what_it_adds": [
+    "Risk statements and risk frameworks as a library.",
+    "Risks per entity with inherent, residual and calculated scores, as ratings and as yearly loss.",
+    "Links between risks and the controls that reduce them.",
+    "Response tasks for treating a risk."
+  ],
+  "data": [
+    {
+      "table": "sn_risk_definition",
+      "holds": "One risk statement.",
+      "written_by": "Risk managers."
+    },
+    {
+      "table": "sn_risk_risk",
+      "holds": "One risk statement applied to one entity.",
+      "written_by": "Generated from risk statements and entities, or entered by hand; risk owners assess it; the application calculates scores."
+    },
+    {
+      "table": "sn_risk_m2m_risk_control",
+      "holds": "One link between a risk and a control.",
+      "written_by": "Risk managers, or generated with the risk."
+    }
+  ],
+  "dependencies": [
+    "GRC: Profiles (sn_grc)"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Demo data could not be added through the CI/CD API after the install; it was loaded from the web interface (626 risks)."
+  ],
+  "table_notes": {
+    "sn_risk_criteria": "Labels and limits of the score levels.",
+    "sn_risk_framework": "Risk framework; no columns of its own beyond sn_grc_document.",
+    "sn_risk_response_task": "Task for treating a risk.",
+    "sn_risk_response_sub_task": "Part of a risk response task."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/t_CreateRiskState.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Reach the CI through sn_risk_risk.profile -> sn_grc_profile.cmdb_ci.",
+    "Scores are references to sn_risk_criteria; read its display_value."
+  ]
+}

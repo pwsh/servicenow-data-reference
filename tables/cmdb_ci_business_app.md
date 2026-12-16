@@ -350,8 +350,11 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `cmdb_ci_business_app` | `platform_host` | `cmdb_ci_business_app` |
+| `sn_vul_app_vulnerable_item` | `business_application` | `cmdb_ci_business_app` |
 | `sn_vul_entry` | `business_application` | `cmdb_ci_business_app` |
 | `sn_vul_entry` | `business_applications` | `cmdb_ci_business_app` |
+| `sn_vulc_test` | `business_application` | `cmdb_ci_business_app` |
+| `sn_vulc_test` | `business_applications` | `cmdb_ci_business_app` |
 | `task_cmdb_ci_business_app` | `business_application` | `cmdb_ci_business_app` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
@@ -370,8 +373,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

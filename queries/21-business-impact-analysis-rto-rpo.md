@@ -89,7 +89,7 @@ rest_paths:
 
 # Business impact analyses: finalized RTO/RPO, recovery tier, owners and dependent CIs
 
-> **Store app.** Every `sn_bia_*` and `sn_bcm_*` table here comes from the store app **GRC: Business Impact Analysis** (`sn_bia`) and its core app GRC: Business Continuity Management - Core. Neither is on a base instance; see [plugins/business-impact-analysis.md](../plugins/business-impact-analysis.md). The checked PDI had the tables but 0 analyses (no demo data), so the queries are checked against the schema only, not against data.
+> **Store app.** Every `sn_bia_*` and `sn_bcm_*` table here comes from the store app **GRC: Business Impact Analysis** (`sn_bia`) and its core app GRC: Business Continuity Management - Core. Neither is on a base instance; see [plugins/business-impact-analysis.md](../plugins/business-impact-analysis.md). The queries are checked against the schema only. Demo data was loaded on the checked PDI later (20 analyses), but the queries have not been run on it.
 
 **TL;DR for models:** One `sn_bia_analysis` row is one BIA of one element. The element is a **document_id** (`applies_to` = sys_id, `applies_to_table` = table), usually a `cmdb_ci_business_app` or `cmdb_ci_business_process`; REST cannot dot-walk it, so read the CI in a second call or join on `sys_id`. Read the **finalized** RTO/RPO (`finalized_rto`, `finalized_rpo`): they hold the manual adjusted value when there is one, otherwise the calculated one. They and `maximum_tolerable_period_of_disruption` (MTPD) reference `sn_bcm_timeframe`. A timeframe's `name` ("4 Hours", "1 Week") is a label only. **Sort and compare on `sn_bcm_timeframe.starts_at`** (glide_duration). Dependencies are `sn_bia_dependency` rows with `impact_analysis` = the BIA. `configuration_item` is the CI. `required_recovery_timeframe` is what this BIA needs from the item. `recovery_time_objective` / `recovery_point_objective` / `recovery_tier` on the dependency are copies from the item's own BIA (`related_item_bia`).
 
@@ -307,7 +307,7 @@ ORDER BY rto.starts_at, b.name, dci.name;
 
 ## Gaps
 
-- No BIA data on the checked PDI. All columns are verified in `sys_dictionary`, but the queries have not been run against rows. The `starts_at` storage format in a replica is not verified.
+- All columns are verified in `sys_dictionary`, but the queries have not been run against rows. The `starts_at` storage format in a replica is not verified.
 - `sn_bia_dependency.state` and `relationship_source` choice values were not in the export.
 - `cmdb_ci_business_app.business_criticality` vs BIA tier alignment is not documented. Treat them as independent.
 - `sys_choice` and `sys_db_object` are platform metadata tables, not covered by schema/.

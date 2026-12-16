@@ -18,7 +18,9 @@ sources:
 - Table name: `sys_user`  |  Label: User  |  Release: Brazil
 - Class chain: `sys_user`
 - Display field: `name` (reference fields pointing here show this value) — inferred
-- Primary key: `sys_id` (32-char GUID).
+- Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
+
+- Subclasses (in this reference): `customer_contact`
 
 ## Columns defined on `sys_user`
 
@@ -86,6 +88,8 @@ sources:
 | `longitude` | Longitude | float |  | instance, plugin: [Geolocation](../plugins/security-incident-response-dependencies.md) | Last recorded longitude of the user in decimal degrees. Written together with latitude by the Geolocation features while tracking is on, and mirrored into the geolocation history table. Empty when tracking is off. Added by the Geolocation plugin. |
 | `on_schedule` | On schedule | string (choice) |  | instance, plugin: [Service Management Core](../plugins/security-incident-response-dependencies.md) | How the agent says their day is going against the plan: on time, ahead, or behind by under 30 minutes, 30 to 60 minutes, or over an hour. The agent sets it from the Profile page or the mobile Schedule Status screen, and the dispatcher sees it in Dispatcher Workspace. Use it as a hint for re-planning, not as a measured value. Added by Service Management Core. |
 | `business_criticality` | Business impact | integer (choice) |  | instance, plugin: [Security Support Common](../plugins/vulnerability-response.md) | How critical the user is to the business, as a choice value; Security Operations apps use it (use in risk scoring inferred). |
+| `average_daily_fte` | Average Daily FTE Hours/Hours Per Person Day | decimal |  | instance, plugin: [Resource Management](../plugins/project-and-financial-management.md) | Working hours per day, used to convert full-time equivalents to hours in resource planning. |
+| `time_sheet_policy` | Time sheet policy | reference | `time_sheet_policy` | instance, plugin: [Time Card Management](../plugins/project-and-financial-management.md) | Time sheet policy of the user; the default applies when empty. |
 
 ## Inherited columns available on `sys_user`
 
@@ -311,6 +315,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `ldap_server` | `ldap_server_config` | `ldap_server.?` |
 | `schedule` | `cmn_schedule` | `schedule.?` |
 | `default_perspective` | `sys_perspective` | `default_perspective.?` |
+| `time_sheet_policy` | `time_sheet_policy` | `time_sheet_policy.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sys_user` or its parents)
@@ -344,6 +349,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmn_department` | `dept_head` | `sys_user` |
 | `cmn_department` | `primary_contact` | `sys_user` |
 | `cmn_location` | `contact` | `sys_user` |
+| `core_company` | `business_owners` | `sys_user` |
 | `core_company` | `contact` | `sys_user` |
 | `core_company` | `vendor_manager` | `sys_user` |
 | `incident` | `caller_id` | `sys_user` |
@@ -369,15 +375,14 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sm_order` | `previous_agent` | `sys_user` |
 | `sm_task` | `opened_for` | `sys_user` |
 | `sm_task` | `previous_agent` | `sys_user` |
+| `sn_audit_engagement` | `approvers` | `sys_user` |
+| `sn_audit_engagement` | `auditors` | `sys_user` |
+| `sn_audit_engagement` | `confidential_users` | `sys_user` |
+| `sn_audit_engagement` | `timecard_approver` | `sys_user` |
 | `sn_bia_analysis` | `bcm_lead` | `sys_user` |
-| `sn_si_incident` | `affected_user` | `sys_user` |
-| `sn_si_incident` | `allowed_members` | `sys_user` |
-| `sn_si_incident` | `new_pir_respondents` | `sys_user` |
-| `sn_si_incident` | `pir_respondents` | `sys_user` |
-| `sn_si_incident` | `special_access_read` | `sys_user` |
-| `sn_si_incident` | `special_access_write` | `sys_user` |
-| `sn_si_m2m_task_affected_user` | `user` | `sys_user` |
-| … | 21 more in graph/references.json | |
+| `sn_compliance_policy` | `contributors` | `sys_user` |
+| `sn_compliance_policy_statement` | `owners` | `sys_user` |
+| … | 61 more in graph/references.json | |
 
 ## Related tables and join paths
 

@@ -226,6 +226,18 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 40
+    },
+    {
+      "name": "placement_group_id",
+      "label": "Placement Group ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Cloud placement group of the instance.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "Discovery and Service Mapping Patterns"
     }
   ],
   "identification": "Platform object id is the key; for guests the BIOS UUID links to the computer/server record."

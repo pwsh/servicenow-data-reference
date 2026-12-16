@@ -1,0 +1,138 @@
+{
+  "table": "sn_compliance_citation",
+  "label": "Citation",
+  "extends": "sn_grc_content",
+  "group": "grc",
+  "description": "One requirement in a law, regulation or standard, such as a numbered paragraph.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Policy and Compliance Management plugin.",
+    "The authority document is in the inherited column document; the paragraph number is in reference.",
+    "Citations are linked to control objectives, not directly to controls."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_compliance_authority_document",
+      "via": "sn_compliance_citation.document -> sn_compliance_authority_document",
+      "why": "Law or standard"
+    },
+    {
+      "table": "sn_compliance_policy_statement",
+      "via": "sn_compliance_m2m_statement_citation",
+      "why": "Control objectives that cover it"
+    }
+  ],
+  "columns": [
+    {
+      "name": "additional_info",
+      "label": "Additional information",
+      "type": "simple_name_values",
+      "choice": false,
+      "reference": null,
+      "description": "Extra name and value pairs.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "Unified Content Management"
+    },
+    {
+      "name": "authority_section",
+      "label": "Authority section",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Section of the authority document.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "compliance_score",
+      "label": "Compliance score (%)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Compliance score of the citation, in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text of the requirement.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "has_downstream_controls",
+      "label": "Has downstream controls",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if controls exist for the citation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "related_references",
+      "label": "Related references",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "References to other standards.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "series",
+      "label": "GRI series",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "GRI series, for sustainability reporting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Unified Content Management"
+    },
+    {
+      "name": "standard",
+      "label": "GRI standard",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "GRI standard, for sustainability reporting.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Unified Content Management"
+    },
+    {
+      "name": "supplemental_guidance",
+      "label": "Supplemental guidance",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Extra guidance.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65536,
+      "plugin": "GRC: Policy and Compliance Management"
+    }
+  ],
+  "plugin": "GRC: Policy and Compliance Management"
+}

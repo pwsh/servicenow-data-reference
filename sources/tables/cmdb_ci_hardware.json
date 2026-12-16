@@ -244,6 +244,18 @@
       "sources": [],
       "max_length": 40,
       "plugin": "CMDB CI Class Models"
+    },
+    {
+      "name": "cmdb_ci_vm_object",
+      "label": "Virtual Machine Object",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_vm_object",
+      "description": "Virtual machine object that corresponds to this hardware record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Discovery and Service Mapping Patterns"
     }
   ],
   "identification": "Checked in priority order: (1) a row in cmdb_serial_number pointing at the CI; (2) the serial_number column on the CI; (3) name (the hostname); (4) MAC/IP on cmdb_ci_network_adapter (weakest; if only MAC is known, use it as the name so the CI is not nameless). Hardware, computer and server share the same rule."

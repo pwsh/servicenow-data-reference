@@ -119,6 +119,8 @@ sources:
 | `ttr_target_date` | Remediation target | glide_date_time |  | instance, plugin: [Vulnerability Response](../plugins/vulnerability-response.md) | Date and time by which the VI should be remediated, from the remediation target rule (the VR 'SLA'). |
 | `vulnerability` | Vulnerability | reference | `sn_vul_entry` | instance, plugin: [Vulnerability Response](../plugins/vulnerability-response.md) | The vulnerability (sn_vul_entry or a subclass such as sn_vul_nvd_entry or sn_vul_third_party_entry) this VI is an instance of. |
 | `work_notes` | Work notes | journal_input |  | instance, plugin: [Vulnerability Response](../plugins/vulnerability-response.md) | Internal work notes journal; stored in sys_journal_field. |
+| `deployment_scheduled` | Patch scheduled date | glide_date_time |  | instance, plugin: [Vulnerability Response Patch Orchestration](../plugins/vulnerability-patch-orchestration.md) | When the patch is scheduled for this item. |
+| `preferred_patch_update` | Preferred patch | reference | `sn_patch_dm_update` | instance, plugin: [Vulnerability Response Patch Orchestration](../plugins/vulnerability-patch-orchestration.md) | Preferred patch for this item. |
 
 ## Inherited columns available on `sn_vul_vulnerable_item`
 
@@ -278,6 +280,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sw_vulnerability` | `sn_vul_software` | `sw_vulnerability.?` |
 | `ttr_applied_rule` | `sn_sec_wf_ttr_rule` | `ttr_applied_rule.?` |
 | `vulnerability` | `sn_vul_entry` | `vulnerability.classification` |
+| `preferred_patch_update` | `sn_patch_dm_update` | `preferred_patch_update.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `sn_vul_vulnerable_item` or its parents)
@@ -314,7 +317,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 - Risk vs severity: severity is a property of the vulnerability (sn_vul_entry.normalized_severity, CVSS scores, source severity) and is the same on every CI. risk_score / risk_rating are per VI, computed by the risk calculators from severity plus asset and exploit factors (business_criticality, exploit flags); source_risk_score is the scanner's own score. Sort work by risk_score, report on severity through vulnerability.
 - Date pairs: first_found / last_found / last_opened / ignore_expiration / resolution_date exist as date-only columns and as *_dt_tm date-time columns. The date-time variants are the newer ones (most likely the ones the app maintains now); check both on an older instance.
 - Number prefix: the docs call VIs 'VITs'; the prefix itself was not read from the instance (sys_number not exported).
-- Checked instance (Brazil Patch 2 PDI): table exists, 0 rows (no scanner data or demo data loaded).
+- Checked instance (Brazil Patch 2 PDI): 10,015 rows after the Vulnerability Response demo data was loaded (2026-12-15).
 
 ## Confidence legend
 

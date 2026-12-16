@@ -7,10 +7,12 @@
   "task"
  ],
  "children": [
-  "sn_si_incident"
+  "sn_si_incident",
+  "wm_order"
  ],
  "descendants": [
-  "sn_si_incident"
+  "sn_si_incident",
+  "wm_order"
  ],
  "display_field": "number",
  "group": "task",

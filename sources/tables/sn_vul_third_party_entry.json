@@ -15,7 +15,7 @@
     "One scanner vulnerability can cover several CVEs: cve_id holds one CVE, cves_list all of them, and sn_vul_m2m_entry_cve is the M2M form. To report by CVE, go VI -> vulnerability (third-party entry) -> CVE.",
     "Written by scanner integrations when they import their knowledge base; users rarely create rows.",
     "Display field inherited from sn_vul_entry; see the display-field note there.",
-    "Checked instance: table exists, 0 rows."
+    "Checked instance (Brazil Patch 2 PDI): 10 rows after the Vulnerability Response demo data was loaded (2026-12-15)."
   ],
   "related_tables": [
     {

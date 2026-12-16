@@ -1,0 +1,479 @@
+{
+ "table": "sn_vul_remediation_task",
+ "label": "Remediation Task",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": null,
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "True while the remediation task is open. Use it for open versus closed filters."
+  },
+  {
+   "name": "assigned_to",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Person who carries out the remediation task."
+  },
+  {
+   "name": "assignment_group",
+   "label": "Assignment group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Group that carries out the remediation task. Not the CI's support_group; read both."
+  },
+  {
+   "name": "business_criticality",
+   "label": "Business impact",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Non-critical"
+    }
+   ],
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Business impact: 1 Critical, 2 High, 3 Non-critical."
+  },
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration Item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "CI of the task, when it has one."
+  },
+  {
+   "name": "control",
+   "label": "Test",
+   "type": "reference",
+   "reference": "sn_vulc_test",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Configuration test behind the task."
+  },
+  {
+   "name": "count_active_record",
+   "label": "Records",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Open findings in the task."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Longer description."
+  },
+  {
+   "name": "ignore_expiration",
+   "label": "Until",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date the deferral ends (date only; see ignore_expiration_dt_tm)."
+  },
+  {
+   "name": "ignore_expiration_dt_tm",
+   "label": "Until",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Date and time the deferral ends."
+  },
+  {
+   "name": "percent_record_complete",
+   "label": "% Records remediated",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Percentage of findings remediated."
+  },
+  {
+   "name": "record_type",
+   "label": "Record Type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "sn_vul_vulnerable_item",
+     "label": "Host Vulnerable Items"
+    },
+    {
+     "value": "sn_vul_app_vulnerable_item",
+     "label": "Application Vulnerable Items"
+    },
+    {
+     "value": "sn_vul_container_image_vulnerable_item",
+     "label": "Container Vulnerable Items"
+    },
+    {
+     "value": "sn_vulc_result",
+     "label": "Configuration Test Results"
+    },
+    {
+     "value": "sn_sec_ai_scan_finding",
+     "label": "AI Vulnerability Findings"
+    },
+    {
+     "value": "sn_sec_ai_validation_finding",
+     "label": "AI Validation Findings"
+    },
+    {
+     "value": "sn_sec_ai_posture_finding",
+     "label": "AI Posture Findings"
+    }
+   ],
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Kind of findings the task holds, given as the table name of the findings."
+  },
+  {
+   "name": "remediation_effort",
+   "label": "Remediation effort",
+   "type": "reference",
+   "reference": "sn_vul_remediation_effort",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Remediation effort the task belongs to."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Medium"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - None"
+    }
+   ],
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Risk bucket from risk_score: 1 Critical, 2 High, 3 Medium, 4 Low, 5 None."
+  },
+  {
+   "name": "risk_score",
+   "label": "Risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Risk of the open findings in the task. Sort work by it."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "One-line summary."
+  },
+  {
+   "name": "sn_vul_entry",
+   "label": "Vulnerability",
+   "type": "reference",
+   "reference": "sn_vul_entry",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Vulnerability behind the task."
+  },
+  {
+   "name": "source_record_id",
+   "label": "Number",
+   "type": "document_id",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "The remediation task this row mirrors; read it together with source_table."
+  },
+  {
+   "name": "source_table",
+   "label": "Source table",
+   "type": "table_name",
+   "max_length": 80,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Table of the mirrored remediation task."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "Open"
+    },
+    {
+     "value": "2",
+     "label": "Under Investigation"
+    },
+    {
+     "value": "10",
+     "label": "Awaiting Implementation"
+    },
+    {
+     "value": "101",
+     "label": "Resolved"
+    },
+    {
+     "value": "12",
+     "label": "Deferred"
+    },
+    {
+     "value": "3",
+     "label": "Closed"
+    },
+    {
+     "value": "11",
+     "label": "In Review"
+    }
+   ],
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "State: 1 Open, 2 Under Investigation, 10 Awaiting Implementation, 11 In Review, 12 Deferred, 101 Resolved, 3 Closed."
+  },
+  {
+   "name": "task_number",
+   "label": "Remediation Task Number",
+   "type": "string",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Number of the mirrored remediation task."
+  },
+  {
+   "name": "total_records",
+   "label": "Total Records",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "All findings in the task."
+  },
+  {
+   "name": "ttr_status",
+   "label": "Remediation status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "no_target",
+     "label": "No Target"
+    },
+    {
+     "value": "in_flight",
+     "label": "In-flight"
+    },
+    {
+     "value": "approaching",
+     "label": "Approaching Target"
+    },
+    {
+     "value": "past_due",
+     "label": "Target Missed"
+    },
+    {
+     "value": "target_met",
+     "label": "Target Met"
+    }
+   ],
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Status of that earliest target date: no_target, in_flight, approaching, past_due or target_met."
+  },
+  {
+   "name": "ttr_target_date",
+   "label": "Remediation target",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_remediation_task",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response",
+   "description": "Earliest target date of the open, not deferred findings in the task."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [],
+ "plugin": "Vulnerability Response"
+}

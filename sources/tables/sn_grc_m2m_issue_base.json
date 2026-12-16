@@ -1,0 +1,72 @@
+{
+  "table": "sn_grc_m2m_issue_base",
+  "label": "Issue to base object",
+  "extends": null,
+  "group": "grc",
+  "description": "Parent class for links between a GRC issue and other GRC records. The child table says what the issue is linked to.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Profiles plugin.",
+    "sn_grc_m2m_issue_item links controls and risks. Other children link entities (sn_grc_m2m_issue_to_entity) and content (not curated)."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_grc_issue",
+      "via": "sn_grc_m2m_issue_base.sn_grc_issue -> sn_grc_issue",
+      "why": "The issue"
+    }
+  ],
+  "columns": [
+    {
+      "name": "is_derived",
+      "label": "Is derived",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the link was derived from another link instead of being set directly.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "is_originator",
+      "label": "Originator",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True for the record the issue was generated from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "sn_grc_issue",
+      "label": "Issue",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_issue",
+      "description": "The issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_grc_m2m_issue_base",
+      "description": "Links this one was derived from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Profiles"
+    }
+  ],
+  "plugin": "GRC: Profiles"
+}

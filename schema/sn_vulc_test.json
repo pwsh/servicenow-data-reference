@@ -1,0 +1,511 @@
+{
+ "table": "sn_vulc_test",
+ "label": "Configuration Test",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "short_description",
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "True while the test is active in the source."
+  },
+  {
+   "name": "active_nd_test_results",
+   "label": "Open test results",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Open results, not counting deferred ones."
+  },
+  {
+   "name": "active_test_results",
+   "label": "Open test results",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Open results."
+  },
+  {
+   "name": "business_application",
+   "label": "Business application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Main business application of the test."
+  },
+  {
+   "name": "business_applications",
+   "label": "Business applications",
+   "type": "glide_list",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "All business applications of the test."
+  },
+  {
+   "name": "classification",
+   "label": "Classification",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Classification set by a rule."
+  },
+  {
+   "name": "classification_rule",
+   "label": "Classification rule",
+   "type": "reference",
+   "reference": "sn_sec_wf_classification_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Rule that set the classification."
+  },
+  {
+   "name": "classification_type",
+   "label": "Classification type",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Kind of classification set by a rule."
+  },
+  {
+   "name": "criticality",
+   "label": "Criticality",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "5",
+     "label": "Critical"
+    },
+    {
+     "value": "4",
+     "label": "High"
+    },
+    {
+     "value": "3",
+     "label": "Moderate"
+    },
+    {
+     "value": "2",
+     "label": "Low"
+    },
+    {
+     "value": "1",
+     "label": "Minor"
+    },
+    {
+     "value": "6",
+     "label": "None"
+    }
+   ],
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Criticality on the ServiceNow scale, converted from the source."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Description of the test."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Record number."
+  },
+  {
+   "name": "percent_nd_tr_complete",
+   "label": "Test Result Compliance %",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Percentage of results remediated, not counting deferred ones."
+  },
+  {
+   "name": "percent_tr_complete",
+   "label": "Test Result Compliance %",
+   "type": "percent_complete",
+   "max_length": 15,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Percentage of results remediated."
+  },
+  {
+   "name": "remediation",
+   "label": "Remediation",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "How to fix the configuration."
+  },
+  {
+   "name": "result",
+   "label": "Result",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Overall compliance of the test."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Medium"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - None"
+    }
+   ],
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Rating derived from risk_score."
+  },
+  {
+   "name": "risk_score",
+   "label": "Risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Score that combines the open results of the test."
+  },
+  {
+   "name": "service",
+   "label": "Service",
+   "type": "reference",
+   "reference": "cmdb_ci_service",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Main service of the test."
+  },
+  {
+   "name": "services",
+   "label": "Services",
+   "type": "glide_list",
+   "reference": "cmdb_ci_service",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "All services of the test."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "What the test checks. This is the display field."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Scanner or integration the test came from."
+  },
+  {
+   "name": "source_category",
+   "label": "Category",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Category in the source."
+  },
+  {
+   "name": "source_created",
+   "label": "Source created",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "When the test was created in the source."
+  },
+  {
+   "name": "source_criticality",
+   "label": "Source criticality",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Criticality as the source states it."
+  },
+  {
+   "name": "source_id",
+   "label": "Test ID",
+   "type": "string",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Test identifier in the source."
+  },
+  {
+   "name": "source_id_int",
+   "label": "Test ID number",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Test identifier in the source, as a number."
+  },
+  {
+   "name": "source_sub_category",
+   "label": "Sub-category",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Sub-category in the source."
+  },
+  {
+   "name": "source_updated",
+   "label": "Source updated",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "When the test was last changed in the source."
+  },
+  {
+   "name": "status_updated_on",
+   "label": "Status updated on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "When the counts were last recalculated."
+  },
+  {
+   "name": "technologies",
+   "label": "Technologies",
+   "type": "glide_list",
+   "reference": "sn_vulc_technology",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Technologies the test applies to."
+  },
+  {
+   "name": "test_group",
+   "label": "Test group",
+   "type": "reference",
+   "reference": "sn_vulc_policy",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "A test group (called policy before version 14.9) the test belongs to."
+  },
+  {
+   "name": "total_nd_test_results",
+   "label": "Total test results",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "All results, not counting deferred ones."
+  },
+  {
+   "name": "total_test_results",
+   "label": "Total test results",
+   "type": "integer",
+   "max_length": 10,
+   "choice": false,
+   "defined_on": "sn_vulc_test",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "All results."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-policies.html"
+ ],
+ "plugin": "Configuration Compliance"
+}

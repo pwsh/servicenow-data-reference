@@ -2744,6 +2744,17 @@
    "description": "Status of the vulnerability as given by the source (free text)."
   },
   {
+   "name": "queue_patch_rollup",
+   "label": "Queue patch rollup",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vul_entry",
+   "confidence": "instance",
+   "plugin": "Vulnerability Response Patch Orchestration",
+   "description": "Internal flag for recalculating patch counts."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

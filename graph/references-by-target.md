@@ -13,9 +13,11 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `parent` | reference | 2 |
-| `cmdb_ci` | `asset` | reference | 83 |
-| `sm_order` | `asset` | reference | 1 |
-| `sm_task` | `asset` | reference | 1 |
+| `cmdb_ci` | `asset` | reference | 84 |
+| `sm_order` | `asset` | reference | 2 |
+| `sm_task` | `asset` | reference | 2 |
+| `sn_customerservice_case` | `asset` | reference | 0 |
+| `sn_grc_profile` | `alm_asset` | reference | 0 |
 
 ## → `alm_license` (display field `display_name`)
 
@@ -31,19 +33,28 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `alm_asset` | `stockroom` | reference | 2 |
 
+## → `asmt_metric_type` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_content` | `attestation` | reference | 3 |
+| `sn_grc_item` | `attestation` | reference | 2 |
+
 ## → `ast_contract` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `service_offering` | `contract` | reference | 0 |
-| `task` | `contract` | reference | 17 |
+| `sn_grc_profile` | `ast_contract` | reference | 0 |
+| `sn_risk_risk` | `insurance_contract` | reference | 0 |
+| `task` | `contract` | reference | 26 |
 
 ## → `business_unit` (display field `name`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `business_unit` | `parent` | reference | 0 |
-| `cmdb_ci` | `business_unit` | reference | 83 |
+| `cmdb_ci` | `business_unit` | reference | 84 |
 | `cmdb_ci_business_app` | `business_unit` | reference | 0 |
 | `cmn_department` | `business_unit` | reference | 0 |
 | `sn_bia_analysis` | `business_unit` | reference | 0 |
@@ -57,7 +68,10 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `incident` | `caused_by` | reference | 0 |
 | `incident` | `rfc` | reference | 0 |
 | `problem` | `rfc` | reference | 0 |
+| `sn_customerservice_case` | `caused_by` | reference | 0 |
+| `sn_customerservice_case` | `change` | reference | 0 |
 | `sn_si_incident` | `change_request` | reference | 0 |
+| `sn_vulc_result_group` | `change_request` | reference | 0 |
 
 ## → `change_task` (display field `number`)
 
@@ -88,7 +102,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `ci` | reference | 2 |
-| `cmdb_ci` | `duplicate_of` | reference | 83 |
+| `cmdb_ci` | `duplicate_of` | reference | 84 |
 | `cmdb_ci_db_catalog` | `database_instance` | reference | 0 |
 | `cmdb_ci_ip_address` | `owned_by_cmdb_ci` | reference | 0 |
 | `cmdb_ci_lb_interface` | `load_balancer` | reference | 0 |
@@ -104,10 +118,14 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `kb_knowledge` | `cmdb_ci` | reference | 1 |
 | `sc_req_item` | `configuration_item` | reference | 0 |
 | `sn_bia_dependency` | `configuration_item` | reference | 0 |
+| `sn_grc_profile` | `cmdb_ci` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | reference | 0 |
 | `sn_vul_detection` | `cmdb_ci` | reference | 0 |
+| `sn_vul_remediation_task` | `cmdb_ci` | reference | 0 |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | reference | 0 |
+| `sn_vulc_result` | `cmdb_ci` | reference | 0 |
 | `svc_ci_assoc` | `ci_id` | reference | 0 |
-| `task` | `cmdb_ci` | reference | 17 |
+| `task` | `cmdb_ci` | reference | 26 |
 | `task_ci` | `ci_item` | reference | 0 |
 | `task_ci` | `swapped_ci` | reference | 0 |
 | `task_cmdb_ci_service` | `cmdb_ci_service` | reference | 0 |
@@ -119,13 +137,22 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmdb_ci_avi_controller` | `avi_cluster` | reference | 0 |
 | `cmdb_ci_avi_tenant` | `avi_cluster` | reference | 0 |
 
+## → `cmdb_ci_avi_tenant` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_lb_service` | `avi_tenant` | reference | 0 |
+
 ## → `cmdb_ci_business_app` (display field `name`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `cmdb_ci_business_app` | `platform_host` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `business_application` | reference | 0 |
 | `sn_vul_entry` | `business_application` | reference | 2 |
 | `sn_vul_entry` | `business_applications` | glide_list | 2 |
+| `sn_vulc_test` | `business_application` | reference | 0 |
+| `sn_vulc_test` | `business_applications` | glide_list | 0 |
 | `task_cmdb_ci_business_app` | `business_application` | reference | 0 |
 
 ## → `cmdb_ci_business_process` (display field `name`)
@@ -134,6 +161,15 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `cmdb_ci_business_app` | `apm_business_process` | reference | 0 |
 | `cmdb_ci_business_process` | `parent` | reference | 0 |
+
+## → `cmdb_ci_cloud_service_account` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_cloud_service_account` | `accessor_account` | reference | 0 |
+| `cmdb_ci_cloud_service_account` | `parent_account` | reference | 0 |
+| `cmdb_ci_db_instance` | `cloud_service_account` | reference | 5 |
+| `cmdb_ci_vm_object` | `cloud_service_account` | reference | 9 |
 
 ## → `cmdb_ci_computer` (display field `name`)
 
@@ -165,6 +201,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `cmdb_ci_lb_pool` | `service` | reference | 0 |
+
+## → `cmdb_ci_logical_datacenter` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_db_instance` | `logical_datacenter` | reference | 5 |
+| `cmdb_ci_vm_object` | `logical_datacenter` | reference | 9 |
 
 ## → `cmdb_ci_network_adapter` (display field `name`)
 
@@ -210,7 +253,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmdb_ci_db_mssql_instance` | `host` | reference | 0 |
 | `cmdb_ci_db_ora_instance` | `host` | reference | 0 |
 | `cmdb_ci_server` | `dr_backup` | reference | 25 |
-| `cmdb_ci_vm_object` | `server` | reference | 8 |
+| `cmdb_ci_vm_object` | `server` | reference | 9 |
 
 ## → `cmdb_ci_service` (display field `name`)
 
@@ -221,8 +264,10 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `service_offering` | `parent` | reference | 0 |
 | `sn_vul_entry` | `service` | reference | 2 |
 | `sn_vul_entry` | `services` | glide_list | 2 |
+| `sn_vulc_test` | `service` | reference | 0 |
+| `sn_vulc_test` | `services` | glide_list | 0 |
 | `svc_ci_assoc` | `service_id` | reference | 0 |
-| `task` | `business_service` | reference | 17 |
+| `task` | `business_service` | reference | 26 |
 
 ## → `cmdb_ci_spkg` (display field `package_name`)
 
@@ -236,6 +281,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `cmdb_ci_vcenter_server_obj` | `vcenter_ref` | reference | 1 |
 | `cmdb_ci_vmware_instance` | `vcenter_ref` | reference | 0 |
+
+## → `cmdb_ci_vm_object` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_hardware` | `cmdb_ci_vm_object` | reference | 30 |
 
 ## → `cmdb_depreciation` (display field `?`)
 
@@ -262,10 +313,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `model` | reference | 2 |
-| `cmdb_ci` | `model_id` | reference | 83 |
+| `cmdb_ci` | `model_id` | reference | 84 |
+| `planned_task` | `model_id` | reference | 3 |
 | `sc_cat_item` | `model` | reference | 1 |
-| `sm_order` | `template` | reference | 1 |
-| `sm_task` | `template` | reference | 1 |
+| `sm_order` | `template` | reference | 2 |
+| `sm_task` | `template` | reference | 2 |
+| `sn_customerservice_case` | `product` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `product_model` | reference | 0 |
 
 ## → `cmdb_model_category` (display field `name`)
 
@@ -286,7 +340,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `cmdb_ci` | `cmdb_ot_entity` | reference | 83 |
+| `cmdb_ci` | `cmdb_ot_entity` | reference | 84 |
 
 ## → `cmdb_rel_type` (display field `name`)
 
@@ -315,6 +369,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `alm_license` | `software_model` | reference | 0 |
 | `cmdb_ci_business_app` | `cmdb_software_product_model` | reference | 0 |
 | `cmdb_software_product_model` | `next_version` | reference | 0 |
+| `planned_task` | `software_model` | reference | 3 |
 
 ## → `cmdb_sw_license_calculation` (display field `?`)
 
@@ -326,17 +381,17 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sys_user` | `building` | reference | 0 |
+| `sys_user` | `building` | reference | 1 |
 
 ## → `cmn_cost_center` (display field `name`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `cost_center` | reference | 2 |
-| `cmdb_ci` | `cost_center` | reference | 83 |
+| `cmdb_ci` | `cost_center` | reference | 84 |
 | `cmn_cost_center` | `parent` | reference | 0 |
 | `cmn_department` | `cost_center` | reference | 0 |
-| `sys_user` | `cost_center` | reference | 0 |
+| `sys_user` | `cost_center` | reference | 1 |
 | `sys_user_group` | `cost_center` | reference | 0 |
 
 ## → `cmn_department` (display field `name`)
@@ -344,25 +399,33 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `department` | reference | 2 |
-| `cmdb_ci` | `department` | reference | 83 |
+| `cmdb_ci` | `department` | reference | 84 |
 | `cmdb_ci_business_app` | `department` | reference | 0 |
 | `cmn_department` | `parent` | reference | 0 |
 | `sn_bia_analysis` | `department` | reference | 0 |
+| `sn_grc_profile` | `cmn_department` | reference | 0 |
 | `sn_si_incident` | `department` | glide_list | 0 |
-| `sys_user` | `department` | reference | 0 |
+| `sys_user` | `department` | reference | 1 |
 
 ## → `cmn_location` (display field `name`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `location` | reference | 2 |
-| `cmdb_ci` | `location` | reference | 83 |
+| `cmdb_ci` | `location` | reference | 84 |
 | `cmn_cost_center` | `location` | reference | 0 |
 | `cmn_location` | `parent` | reference | 0 |
 | `cmn_location` | `primary_location` | reference | 0 |
 | `sc_cat_item` | `location` | reference | 1 |
-| `sys_user` | `location` | reference | 0 |
-| `task` | `location` | reference | 17 |
+| `sn_grc_profile` | `cmn_location` | reference | 0 |
+| `sys_user` | `location` | reference | 1 |
+| `task` | `location` | reference | 26 |
+
+## → `cmn_location_type` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmn_location` | `type` | glide_list | 0 |
 
 ## → `cmn_relative_duration` (display field `?`)
 
@@ -374,17 +437,17 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `cmdb_ci` | `maintenance_schedule` | reference | 83 |
-| `cmdb_ci` | `schedule` | reference | 83 |
+| `cmdb_ci` | `maintenance_schedule` | reference | 84 |
+| `cmdb_ci` | `schedule` | reference | 84 |
 | `contract_sla` | `schedule` | reference | 0 |
-| `sys_user` | `schedule` | reference | 0 |
+| `sys_user` | `schedule` | reference | 1 |
 | `task_sla` | `schedule` | reference | 0 |
 
 ## → `cmn_skill` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `skills` | glide_list | 17 |
+| `task` | `skills` | glide_list | 26 |
 
 ## → `contract_sla` (display field `name`)
 
@@ -401,33 +464,71 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `alm_asset` | `company` | reference | 2 |
 | `alm_asset` | `vendor` | reference | 2 |
 | `business_unit` | `company` | reference | 0 |
-| `cmdb_ci` | `company` | reference | 83 |
-| `cmdb_ci` | `manufacturer` | reference | 83 |
-| `cmdb_ci` | `vendor` | reference | 83 |
+| `cmdb_ci` | `company` | reference | 84 |
+| `cmdb_ci` | `manufacturer` | reference | 84 |
+| `cmdb_ci` | `vendor` | reference | 84 |
 | `cmdb_ci_business_app` | `support_vendor` | reference | 0 |
 | `cmdb_ci_business_app` | `vendor` | reference | 0 |
 | `cmdb_ci_computer` | `cpu_manufacturer` | reference | 26 |
 | `cmdb_ci_netgear` | `cpu_manufacturer` | reference | 2 |
 | `cmdb_ci_netgear` | `firmware_manufacturer` | reference | 2 |
 | `cmdb_ci_network_adapter` | `mac_manufacturer` | reference | 0 |
+| `cmdb_model` | `company` | reference | 2 |
 | `cmdb_model` | `manufacturer` | reference | 2 |
 | `cmn_department` | `company` | reference | 0 |
 | `cmn_location` | `company` | reference | 0 |
 | `contract_sla` | `vendor` | reference | 0 |
-| `core_company` | `parent` | reference | 0 |
+| `core_company` | `parent` | reference | 1 |
 | `problem_task` | `vendor` | reference | 0 |
 | `sc_cat_item` | `vendor` | reference | 1 |
-| `sm_order` | `assigned_vendor` | reference | 1 |
-| `sm_task` | `assigned_vendor` | reference | 1 |
-| `sys_user` | `company` | reference | 0 |
+| `sm_order` | `assigned_vendor` | reference | 2 |
+| `sm_task` | `assigned_vendor` | reference | 2 |
+| `sn_grc_profile` | `core_company` | reference | 0 |
+| `sn_risk_risk` | `vendor` | reference | 0 |
+| `sn_vdr_risk_asmt_assessment` | `vendor` | reference | 0 |
+| `sys_user` | `company` | reference | 1 |
 | `sys_user_group` | `vendors` | glide_list | 0 |
-| `task` | `company` | reference | 17 |
+| `task` | `company` | reference | 26 |
+
+## → `csm_consumer` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `alm_asset` | `consumer` | reference | 2 |
+| `cmn_location` | `consumer` | reference | 0 |
+| `sn_customerservice_case` | `consumer` | reference | 0 |
+| `sn_customerservice_case` | `related_party_consumers` | glide_list | 0 |
+
+## → `customer_account` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `alm_asset` | `account` | reference | 2 |
+| `customer_account` | `account_parent` | reference | 0 |
+| `customer_contact` | `account` | reference | 0 |
+| `sn_customerservice_case` | `account` | reference | 0 |
+| `sn_customerservice_case` | `partner` | reference | 0 |
+
+## → `customer_contact` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `alm_asset` | `primary_contact` | reference | 2 |
+| `customer_account` | `primary_contact` | reference | 0 |
+| `sn_customerservice_case` | `contact` | reference | 0 |
+| `sn_customerservice_case` | `partner_contact` | reference | 0 |
 
 ## → `discovery_classy_proc` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `cmdb_ci_appl` | `classifier` | reference | 20 |
+
+## → `discovery_credentials` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmdb_ci_cloud_service_account` | `discovery_credentials` | reference | 0 |
 
 ## → `discovery_status` (display field `?`)
 
@@ -448,6 +549,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `incident` | `parent_incident` | reference | 0 |
 | `incident_task` | `incident` | reference | 0 |
+| `sn_customerservice_case` | `incident` | reference | 0 |
 | `sn_si_incident` | `incident` | reference | 0 |
 
 ## → `interaction` (display field `?`)
@@ -474,12 +576,17 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `kb_knowledge` | `base_version` | reference | 1 |
 | `kb_knowledge` | `replacement_article` | reference | 1 |
+| `sn_audit_engagement` | `kb_article` | reference | 0 |
+| `sn_audit_engagement` | `kb_article_draft` | reference | 0 |
+| `sn_compliance_policy` | `kb_article` | reference | 0 |
 
 ## → `kb_knowledge_base` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `kb_knowledge` | `kb_knowledge_base` | reference | 1 |
+| `sn_audit_engagement` | `kb_knowledge_base` | reference | 0 |
+| `sn_compliance_policy` | `kb_knowledge_base` | reference | 0 |
 
 ## → `kb_knowledge_summary` (display field `?`)
 
@@ -503,14 +610,14 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sys_user` | `ldap_server` | reference | 0 |
+| `sys_user` | `ldap_server` | reference | 1 |
 
 ## → `life_cycle_stage` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `life_cycle_stage` | reference | 2 |
-| `cmdb_ci` | `life_cycle_stage` | reference | 83 |
+| `cmdb_ci` | `life_cycle_stage` | reference | 84 |
 | `cmdb_model` | `life_cycle_stage` | reference | 2 |
 | `cmn_location` | `life_cycle_stage` | reference | 0 |
 
@@ -519,9 +626,38 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `life_cycle_stage_status` | reference | 2 |
-| `cmdb_ci` | `life_cycle_stage_status` | reference | 83 |
+| `cmdb_ci` | `life_cycle_stage_status` | reference | 84 |
 | `cmdb_model` | `life_cycle_stage_status` | reference | 2 |
 | `cmn_location` | `life_cycle_stage_status` | reference | 0 |
+
+## → `planned_task` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `planned_task` | `end_date_derived_from` | reference | 3 |
+| `planned_task` | `orig_sys_id` | reference | 3 |
+| `planned_task` | `orig_top_task_id` | reference | 3 |
+| `planned_task` | `start_date_derived_from` | reference | 3 |
+| `planned_task` | `sub_tree_root` | reference | 3 |
+| `planned_task` | `top_task` | reference | 3 |
+
+## → `planned_task_rel_planned_task` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `planned_task` | `relation_applied` | reference | 3 |
+
+## → `pm_portfolio` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `planned_task` | `top_portfolio` | reference | 3 |
+
+## → `pm_program` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `planned_task` | `top_program` | reference | 3 |
 
 ## → `prb_model` (display field `?`)
 
@@ -542,6 +678,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `incident` | `problem_id` | reference | 0 |
 | `problem` | `duplicate_of` | reference | 0 |
 | `problem_task` | `problem` | reference | 0 |
+| `sn_customerservice_case` | `problem` | reference | 0 |
 | `sn_si_incident` | `problem` | reference | 0 |
 
 ## → `process_step` (display field `?`)
@@ -642,13 +779,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sc_cat_item` | `delivery_plan` | reference | 1 |
-| `task` | `delivery_plan` | reference | 17 |
+| `task` | `delivery_plan` | reference | 26 |
 
 ## → `sc_cat_item_delivery_task` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `delivery_task` | reference | 17 |
+| `task` | `delivery_task` | reference | 26 |
 
 ## → `sc_cat_item_guide` (display field `name`)
 
@@ -702,11 +839,17 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sc_cat_item` | `sc_template` | reference | 1 |
 
+## → `service_entitlement` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_customerservice_case` | `entitlement` | reference | 0 |
+
 ## → `service_offering` (display field `name`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `service_offering` | reference | 17 |
+| `task` | `service_offering` | reference | 26 |
 | `task_service_offering` | `service_offering` | reference | 0 |
 
 ## → `sla` (display field `?`)
@@ -725,19 +868,49 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sm_order` | `request_category` | reference | 1 |
+| `sm_order` | `request_category` | reference | 2 |
 
 ## → `sm_task` (display field `number`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sm_task` | `cloned_from` | reference | 1 |
+| `sm_task` | `cloned_from` | reference | 2 |
+
+## → `sn_app_cs_social_social_profile` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_customerservice_case` | `sn_app_cs_social_social_profile` | reference | 0 |
 
 ## → `sn_apptmnt_booking_appointment_booking` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sm_task` | `appointment` | reference | 1 |
+| `sm_task` | `appointment` | reference | 2 |
+
+## → `sn_audit_advanced_engagement_project` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_audit_engagement` | `project` | reference | 0 |
+
+## → `sn_audit_advanced_plan` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_audit_engagement` | `top_plan` | reference | 0 |
+
+## → `sn_audit_engagement` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_issue` | `sn_audit_engagement` | reference | 0 |
+
+## → `sn_audit_report_template` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_audit_engagement` | `report_template` | reference | 0 |
 
 ## → `sn_bcm_element_definition` (display field `?`)
 
@@ -810,6 +983,83 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sn_bia_analysis` | `template` | reference | 0 |
 
+## → `sn_compliance_article_template` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_compliance_policy` | `article_template` | reference | 0 |
+
+## → `sn_compliance_authority_document` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_issue` | `authority_document` | reference | 0 |
+
+## → `sn_compliance_citation` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_compliance_m2m_statement_citation` | `sn_compliance_citation` | reference | 0 |
+
+## → `sn_compliance_control` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_compliance_control` | `source_control` | reference | 0 |
+| `sn_risk_m2m_risk_control` | `sn_compliance_control` | reference | 0 |
+
+## → `sn_compliance_policy` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_compliance_policy` | `parent` | reference | 0 |
+| `sn_grc_issue` | `policy` | reference | 0 |
+
+## → `sn_compliance_policy_category` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_compliance_policy` | `policy_category` | glide_list | 0 |
+
+## → `sn_compliance_policy_statement` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_compliance_m2m_statement_citation` | `sn_compliance_policy_statement` | reference | 0 |
+| `sn_compliance_policy_statement` | `source_control_objective` | reference | 0 |
+
+## → `sn_csm_consumer_profile` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_customerservice_case` | `consumer_profile` | reference | 0 |
+
+## → `sn_customerservice_case_report` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_customerservice_case` | `case_report` | reference | 0 |
+
+## → `sn_customerservice_escalation` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `customer_account` | `active_escalation` | reference | 0 |
+| `sn_customerservice_case` | `active_account_escalation` | reference | 0 |
+| `sn_customerservice_case` | `active_escalation` | reference | 0 |
+
+## → `sn_customerservice_escalation_severity` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_customerservice_escalation` | `escalation_severity` | reference | 0 |
+
+## → `sn_customerservice_escalation_template` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_customerservice_escalation` | `type` | reference | 0 |
+
 ## → `sn_doc_participant` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
@@ -854,6 +1104,201 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sysapproval_approver` | `sn_grc_appr_approval` | reference | 0 |
 
+## → `sn_grc_appr_approval_configuration` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_compliance_policy` | `approval_rule` | reference | 0 |
+
+## → `sn_grc_audience` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_compliance_policy` | `audience` | reference | 0 |
+
+## → `sn_grc_choice` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `core_company` | `asessment_risk_rating` | reference | 1 |
+| `core_company` | `child_vendor_risk_rating` | reference | 1 |
+| `core_company` | `computed_risk_rating` | reference | 1 |
+| `core_company` | `engagement_risk_rating` | reference | 1 |
+| `core_company` | `external_risk_rating` | reference | 1 |
+| `core_company` | `overridden_risk_rating` | reference | 1 |
+| `core_company` | `risk_rating` | reference | 1 |
+| `core_company` | `risk_tier` | reference | 1 |
+| `core_company` | `tprm_industry` | reference | 1 |
+| `core_company` | `vendor_tier` | reference | 1 |
+| `sn_compliance_citation` | `series` | reference | 0 |
+| `sn_compliance_citation` | `standard` | reference | 0 |
+| `sn_grc_content` | `category` | reference | 3 |
+| `sn_grc_content` | `classification` | reference | 3 |
+| `sn_grc_content` | `type` | reference | 3 |
+| `sn_grc_document` | `category` | reference | 2 |
+| `sn_grc_document` | `classification` | reference | 2 |
+| `sn_grc_document` | `type` | reference | 2 |
+| `sn_grc_issue` | `issue_source` | glide_list | 0 |
+| `sn_grc_item` | `category` | reference | 2 |
+| `sn_grc_item` | `classification` | reference | 2 |
+| `sn_grc_item` | `type` | reference | 2 |
+| `sn_grc_profile` | `framework` | glide_list | 0 |
+| `sn_vdr_risk_asmt_assessment` | `computed_risk_rating` | reference | 0 |
+| `sn_vdr_risk_asmt_assessment` | `issue_risk_rating` | reference | 0 |
+| `sn_vdr_risk_asmt_assessment` | `original_risk_rating` | reference | 0 |
+| `sn_vdr_risk_asmt_assessment` | `overridden_risk_rating` | reference | 0 |
+| `sn_vdr_risk_asmt_assessment` | `risk_rating` | reference | 0 |
+
+## → `sn_grc_content` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_content` | `current_version` | reference | 3 |
+| `sn_grc_content` | `parent` | reference | 3 |
+| `sn_grc_issue` | `content` | reference | 0 |
+| `sn_grc_item` | `content` | reference | 2 |
+
+## → `sn_grc_document` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_content` | `document` | reference | 3 |
+| `sn_grc_issue` | `document` | reference | 0 |
+
+## → `sn_grc_functional_domain` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_audit_engagement` | `functional_domain` | glide_list | 0 |
+| `sn_grc_content` | `functional_domain` | glide_list | 3 |
+| `sn_grc_document` | `functional_domain` | glide_list | 2 |
+| `sn_grc_issue` | `functional_domain` | glide_list | 0 |
+| `sn_grc_item` | `functional_domain` | glide_list | 2 |
+| `sn_grc_profile` | `functional_domain` | glide_list | 0 |
+
+## → `sn_grc_issue` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_issue` | `parent_issue` | reference | 0 |
+| `sn_grc_m2m_issue_base` | `sn_grc_issue` | reference | 1 |
+
+## → `sn_grc_issue_group_rule` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_content` | `issue_group_rule` | reference | 3 |
+| `sn_grc_issue` | `issue_group_rule` | reference | 0 |
+
+## → `sn_grc_issue_rating` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_issue` | `calculated_risk_rating` | reference | 0 |
+| `sn_grc_issue` | `issue_rating` | reference | 0 |
+
+## → `sn_grc_item` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_issue` | `item` | reference | 0 |
+| `sn_grc_m2m_issue_item` | `sn_grc_item` | reference | 0 |
+
+## → `sn_grc_m2m_issue_base` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_m2m_issue_base` | `source` | glide_list | 1 |
+
+## → `sn_grc_profile` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_issue` | `profile` | reference | 0 |
+| `sn_grc_item` | `profile` | reference | 2 |
+
+## → `sn_grc_profile_class` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_profile` | `profile_class` | reference | 0 |
+
+## → `sn_grc_profile_type` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_item` | `profile_type` | reference | 2 |
+| `sn_grc_item` | `source_list` | glide_list | 2 |
+
+## → `sn_grc_provider` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_content` | `content_provider` | reference | 3 |
+| `sn_grc_document` | `content_provider` | reference | 2 |
+
+## → `sn_grc_user_hierarchy` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_issue` | `user_hierarchy_1` | reference | 0 |
+| `sn_grc_issue` | `user_hierarchy_2` | reference | 0 |
+
+## → `sn_hr_integr_fw_source` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `cmn_department` | `sn_hr_integr_fw_source` | reference | 0 |
+| `cmn_location` | `sn_hr_integr_fw_source` | reference | 0 |
+
+## → `sn_patch_dm_update` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vul_vulnerable_item` | `preferred_patch_update` | reference | 0 |
+
+## → `sn_risk_advanced_risk_assessment_instance` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vdr_risk_asmt_assessment` | `ara_risk_assessment` | reference | 0 |
+
+## → `sn_risk_criteria` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_grc_profile` | `sn_risk_calculated_score` | reference | 0 |
+| `sn_grc_profile` | `sn_risk_residual_score` | reference | 0 |
+| `sn_grc_profile` | `sn_risk_score` | reference | 0 |
+| `sn_risk_definition` | `impact` | reference | 0 |
+| `sn_risk_definition` | `likelihood` | reference | 0 |
+| `sn_risk_definition` | `residual_impact` | reference | 0 |
+| `sn_risk_definition` | `residual_likelihood` | reference | 0 |
+| `sn_risk_risk` | `calculated_score` | reference | 0 |
+| `sn_risk_risk` | `impact` | reference | 0 |
+| `sn_risk_risk` | `likelihood` | reference | 0 |
+| `sn_risk_risk` | `original_calculated_score` | reference | 0 |
+| `sn_risk_risk` | `original_residual_score` | reference | 0 |
+| `sn_risk_risk` | `original_score` | reference | 0 |
+| `sn_risk_risk` | `residual_impact` | reference | 0 |
+| `sn_risk_risk` | `residual_likelihood` | reference | 0 |
+| `sn_risk_risk` | `residual_score` | reference | 0 |
+| `sn_risk_risk` | `score` | reference | 0 |
+
+## → `sn_risk_definition` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_risk_definition` | `source_risk_statement` | reference | 0 |
+| `sn_risk_risk` | `statement` | reference | 0 |
+
+## → `sn_risk_risk` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_risk_m2m_risk_control` | `sn_risk_risk` | reference | 0 |
+| `sn_risk_risk` | `source_risk` | reference | 0 |
+
 ## → `sn_sec_cmn_filter_group` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
@@ -875,6 +1320,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sn_vul_detection` | `src_ci` | reference | 0 |
 | `sn_vul_vulnerable_item` | `src_ci` | reference | 0 |
+| `sn_vulc_result` | `src_ci` | reference | 0 |
 
 ## → `sn_sec_core_integration_item` (display field `?`)
 
@@ -886,48 +1332,67 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `change_approval` | reference | 0 |
 | `sn_vul_vulnerability` | `change_approval` | reference | 0 |
 | `sn_vul_vulnerable_item` | `change_approval` | reference | 0 |
+| `sn_vulc_result_group` | `change_approval` | reference | 0 |
 
 ## → `sn_sec_exception_rule` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `auto_exception_rule` | reference | 0 |
 | `sn_vul_vulnerable_item` | `auto_exception_rule` | reference | 0 |
+| `sn_vulc_result` | `auto_exception_rule` | reference | 0 |
 
 ## → `sn_sec_int_impl` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `integration_instance` | reference | 0 |
 | `sn_vul_detection` | `integration_instance` | reference | 0 |
 | `sn_vul_entry` | `source_instance` | reference | 2 |
 | `sn_vul_solution` | `integration_instance` | reference | 0 |
 | `sn_vul_vulnerable_item` | `integration_instance` | reference | 0 |
+| `sn_vulc_result` | `integration_instance` | reference | 0 |
 
 ## → `sn_sec_int_integration` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `integration` | reference | 0 |
 | `sn_vul_nvd_entry` | `sources` | glide_list | 0 |
 | `sn_vul_vulnerable_item` | `integration` | reference | 0 |
+| `sn_vulc_result` | `integration` | reference | 0 |
+
+## → `sn_sec_rem_task_rule` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vulc_result_group` | `vulc_group_rule` | reference | 0 |
 
 ## → `sn_sec_wf_assign_rule` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `assignment_rule` | reference | 0 |
 | `sn_vul_vulnerable_item` | `assignment_rule` | reference | 0 |
+| `sn_vulc_result` | `assignment_rule` | reference | 0 |
 
 ## → `sn_sec_wf_classification_rule` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sn_vul_entry` | `classification_rule` | reference | 2 |
+| `sn_vulc_test` | `classification_rule` | reference | 0 |
 
 ## → `sn_sec_wf_ttr_rule` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `ttr_applied_rule` | reference | 0 |
 | `sn_vul_vulnerable_item` | `ttr_applied_rule` | reference | 0 |
+| `sn_vulc_result` | `ttr_applied_rule` | reference | 0 |
 
 ## → `sn_si_alert_sensor` (display field `?`)
 
@@ -959,6 +1424,8 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sn_bia_template` | `impact_assessment_template` | glide_list | 0 |
+| `sn_grc_content` | `smart_assessment` | reference | 3 |
+| `sn_grc_item` | `smart_assessment` | reference | 2 |
 
 ## → `sn_ti_attachment` (display field `?`)
 
@@ -990,6 +1457,48 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sn_ti_observable` | `type_category` | reference | 0 |
 
+## → `sn_vdr_risk_asmt_repeating_assessment` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vdr_risk_asmt_assessment` | `repeating_assessment` | reference | 0 |
+
+## → `sn_vdr_risk_asmt_template` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vdr_risk_asmt_assessment` | `assessment_template` | reference | 0 |
+
+## → `sn_vdr_risk_asmt_vendor_engagement` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vdr_risk_asmt_assessment` | `engagement` | reference | 0 |
+
+## → `sn_vdr_risk_asmt_vendor_risk_scoring_rule` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `core_company` | `scoring_rule_ref` | reference | 1 |
+
+## → `sn_vul_app_package` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `package_id` | reference | 0 |
+
+## → `sn_vul_app_release` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `application_release` | reference | 0 |
+
+## → `sn_vul_app_vul_scan_summary` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `app_vul_scan_summary` | reference | 0 |
+
 ## → `sn_vul_cmn_auto_exclusion_rule` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
@@ -1000,6 +1509,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `cwe` | reference | 0 |
 | `sn_vul_entry` | `cwe_id` | reference | 2 |
 
 ## → `sn_vul_ds_import_q_entry` (display field `?`)
@@ -1013,7 +1523,9 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `sn_si_incident` | `vulnerability` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `vulnerability` | reference | 0 |
 | `sn_vul_detection` | `vulnerability` | reference | 0 |
+| `sn_vul_remediation_task` | `sn_vul_entry` | reference | 0 |
 | `sn_vul_vulnerability` | `sn_vul_entry` | reference | 0 |
 | `sn_vul_vulnerable_item` | `vulnerability` | reference | 0 |
 
@@ -1033,17 +1545,21 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `integration_fw_run` | reference | 0 |
 | `sn_vul_detection` | `integration_fw_run` | reference | 0 |
 | `sn_vul_entry` | `integration_fw_run` | reference | 2 |
 | `sn_vul_vulnerable_item` | `integration_fw_run` | reference | 0 |
+| `sn_vulc_result` | `integration_fw_run` | reference | 0 |
 
 ## → `sn_vul_integration_run` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `integration_run` | reference | 0 |
 | `sn_vul_detection` | `integration_run` | reference | 0 |
 | `sn_vul_entry` | `integration_run` | reference | 2 |
 | `sn_vul_vulnerable_item` | `integration_run` | reference | 0 |
+| `sn_vulc_result` | `integration_run` | reference | 0 |
 
 ## → `sn_vul_manual_ingestion_cvd_attributes` (display field `?`)
 
@@ -1059,6 +1575,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_vul_third_party_entry` | `cve_id` | reference | 0 |
 | `sn_vul_third_party_entry` | `cves_list` | glide_list | 0 |
 
+## → `sn_vul_pen_test_assessment_request` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `assessment_request` | reference | 0 |
+
 ## → `sn_vul_product_category` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
@@ -1069,8 +1591,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `sn_vul_app_vulnerable_item` | `effort` | reference | 0 |
+| `sn_vul_remediation_task` | `remediation_effort` | reference | 0 |
 | `sn_vul_vulnerability` | `effort` | reference | 0 |
 | `sn_vul_vulnerable_item` | `effort` | reference | 0 |
+| `sn_vulc_result` | `effort` | reference | 0 |
+| `sn_vulc_result_group` | `effort` | reference | 0 |
 
 ## → `sn_vul_software` (display field `?`)
 
@@ -1099,6 +1625,39 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sn_vul_detection` | `vulnerable_item` | reference | 0 |
 | `sn_vul_m2m_vul_group_item` | `sn_vul_vulnerable_item` | reference | 0 |
+
+## → `sn_vulc_policy` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vulc_test` | `test_group` | reference | 0 |
+
+## → `sn_vulc_result` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vulc_m2m_result_result_group` | `result` | reference | 0 |
+
+## → `sn_vulc_result_group` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vulc_m2m_result_result_group` | `group` | reference | 0 |
+
+## → `sn_vulc_technology` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vulc_result` | `technology` | reference | 0 |
+| `sn_vulc_test` | `technologies` | glide_list | 0 |
+
+## → `sn_vulc_test` (display field `short_description`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_vul_remediation_task` | `control` | reference | 0 |
+| `sn_vulc_result` | `control` | reference | 0 |
+| `sn_vulc_result_group` | `control` | reference | 0 |
 
 ## → `spm_service_portfolio` (display field `?`)
 
@@ -1199,7 +1758,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sys_user` | `default_perspective` | reference | 0 |
+| `sys_user` | `default_perspective` | reference | 1 |
 
 ## → `sys_phone_territory` (display field `?`)
 
@@ -1235,7 +1794,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `core_company` | `theme` | reference | 0 |
+| `core_company` | `theme` | reference | 1 |
 
 ## → `sys_user` (display field `name`)
 
@@ -1250,11 +1809,11 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `change_request` | `cab_delegate` | reference | 0 |
 | `change_request` | `change_manager` | reference | 0 |
 | `change_request` | `requested_by` | reference | 0 |
-| `cmdb_ci` | `assigned_to` | reference | 83 |
-| `cmdb_ci` | `attested_by` | reference | 83 |
-| `cmdb_ci` | `managed_by` | reference | 83 |
-| `cmdb_ci` | `owned_by` | reference | 83 |
-| `cmdb_ci` | `supported_by` | reference | 83 |
+| `cmdb_ci` | `assigned_to` | reference | 84 |
+| `cmdb_ci` | `attested_by` | reference | 84 |
+| `cmdb_ci` | `managed_by` | reference | 84 |
+| `cmdb_ci` | `owned_by` | reference | 84 |
+| `cmdb_ci` | `supported_by` | reference | 84 |
 | `cmdb_ci_business_app` | `application_manager` | reference | 0 |
 | `cmdb_ci_business_app` | `it_application_owner` | reference | 0 |
 | `cmdb_ci_hardware` | `most_frequent_user` | reference | 30 |
@@ -1268,8 +1827,9 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmn_department` | `dept_head` | reference | 0 |
 | `cmn_department` | `primary_contact` | reference | 0 |
 | `cmn_location` | `contact` | reference | 0 |
-| `core_company` | `contact` | reference | 0 |
-| `core_company` | `vendor_manager` | glide_list | 0 |
+| `core_company` | `business_owners` | glide_list | 1 |
+| `core_company` | `contact` | reference | 1 |
+| `core_company` | `vendor_manager` | glide_list | 1 |
 | `incident` | `caller_id` | reference | 0 |
 | `incident` | `reopened_by` | reference | 0 |
 | `incident` | `resolved_by` | reference | 0 |
@@ -1288,12 +1848,37 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sc_req_item` | `requested_for` | reference | 0 |
 | `sc_request` | `requested_for` | reference | 0 |
 | `service_offering` | `technical_contact` | reference | 0 |
-| `sm_order` | `caller` | reference | 1 |
-| `sm_order` | `opened_for` | reference | 1 |
-| `sm_order` | `previous_agent` | reference | 1 |
-| `sm_task` | `opened_for` | reference | 1 |
-| `sm_task` | `previous_agent` | reference | 1 |
+| `sm_order` | `caller` | reference | 2 |
+| `sm_order` | `opened_for` | reference | 2 |
+| `sm_order` | `previous_agent` | reference | 2 |
+| `sm_task` | `opened_for` | reference | 2 |
+| `sm_task` | `previous_agent` | reference | 2 |
+| `sn_audit_engagement` | `approvers` | glide_list | 0 |
+| `sn_audit_engagement` | `auditors` | glide_list | 0 |
+| `sn_audit_engagement` | `confidential_users` | glide_list | 0 |
+| `sn_audit_engagement` | `timecard_approver` | glide_list | 0 |
 | `sn_bia_analysis` | `bcm_lead` | reference | 0 |
+| `sn_compliance_policy` | `contributors` | glide_list | 0 |
+| `sn_compliance_policy_statement` | `owners` | glide_list | 0 |
+| `sn_customerservice_case` | `contributor_users` | glide_list | 0 |
+| `sn_customerservice_case` | `internal_user` | reference | 0 |
+| `sn_customerservice_case` | `related_party_users` | glide_list | 0 |
+| `sn_customerservice_case` | `resolved_by` | reference | 0 |
+| `sn_customerservice_case` | `support_manager` | reference | 0 |
+| `sn_customerservice_escalation` | `approved_by` | reference | 0 |
+| `sn_customerservice_escalation` | `de_escalated_by` | reference | 0 |
+| `sn_customerservice_escalation` | `declined_by` | reference | 0 |
+| `sn_customerservice_escalation` | `escalation_manager` | reference | 0 |
+| `sn_customerservice_escalation` | `requested_by` | reference | 0 |
+| `sn_grc_document` | `approvers` | glide_list | 2 |
+| `sn_grc_document` | `owner` | reference | 2 |
+| `sn_grc_document` | `reviewers` | glide_list | 2 |
+| `sn_grc_issue` | `confidential_users` | glide_list | 0 |
+| `sn_grc_issue` | `executive_owner` | reference | 0 |
+| `sn_grc_issue` | `issue_manager` | reference | 0 |
+| `sn_grc_item` | `owner` | reference | 2 |
+| `sn_grc_item` | `respondents` | glide_list | 2 |
+| `sn_grc_profile` | `owned_by` | reference | 0 |
 | `sn_si_incident` | `affected_user` | reference | 0 |
 | `sn_si_incident` | `allowed_members` | glide_list | 0 |
 | `sn_si_incident` | `new_pir_respondents` | glide_list | 0 |
@@ -1302,6 +1887,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_si_incident` | `special_access_write` | glide_list | 0 |
 | `sn_si_m2m_task_affected_user` | `user` | reference | 0 |
 | `sn_si_task` | `affected_user` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `assigned_to` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `closed_by` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `ignored_by` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `opened_by` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `resolved_by` | reference | 0 |
+| `sn_vul_app_vulnerable_item` | `security_team_contact` | reference | 0 |
+| `sn_vul_remediation_task` | `assigned_to` | reference | 0 |
 | `sn_vul_vulnerability` | `ignored_by` | reference | 0 |
 | `sn_vul_vulnerability` | `resolved_by` | reference | 0 |
 | `sn_vul_vulnerable_item` | `assigned_to` | reference | 0 |
@@ -1309,45 +1901,62 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sn_vul_vulnerable_item` | `ignored_by` | reference | 0 |
 | `sn_vul_vulnerable_item` | `opened_by` | reference | 0 |
 | `sn_vul_vulnerable_item` | `resolved_by` | reference | 0 |
-| `sys_user` | `manager` | reference | 0 |
+| `sn_vulc_result` | `assigned_to` | reference | 0 |
+| `sn_vulc_result` | `closed_by` | reference | 0 |
+| `sn_vulc_result` | `ignored_by` | reference | 0 |
+| `sn_vulc_result` | `opened_by` | reference | 0 |
+| `sn_vulc_result` | `resolved_by` | reference | 0 |
+| `sn_vulc_result_group` | `ignored_by` | reference | 0 |
+| `sn_vulc_result_group` | `resolved_by` | reference | 0 |
+| `sys_user` | `manager` | reference | 1 |
 | `sys_user_grmember` | `user` | reference | 0 |
 | `sys_user_group` | `default_assignee` | reference | 0 |
 | `sys_user_group` | `manager` | reference | 0 |
 | `sys_user_has_role` | `user` | reference | 0 |
 | `sysapproval_approver` | `approver` | reference | 0 |
 | `sysapproval_group` | `approval_user` | reference | 0 |
-| `task` | `additional_assignee_list` | glide_list | 17 |
-| `task` | `assigned_to` | reference | 17 |
-| `task` | `closed_by` | reference | 17 |
-| `task` | `opened_by` | reference | 17 |
-| `task` | `watch_list` | glide_list | 17 |
-| `task` | `work_notes_list` | glide_list | 17 |
+| `task` | `additional_assignee_list` | glide_list | 26 |
+| `task` | `assigned_to` | reference | 26 |
+| `task` | `closed_by` | reference | 26 |
+| `task` | `opened_by` | reference | 26 |
+| `task` | `watch_list` | glide_list | 26 |
+| `task` | `work_notes_list` | glide_list | 26 |
 
 ## → `sys_user_group` (display field `name`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `support_group` | reference | 2 |
-| `cmdb_ci` | `assignment_group` | reference | 83 |
-| `cmdb_ci` | `change_control` | reference | 83 |
-| `cmdb_ci` | `managed_by_group` | reference | 83 |
-| `cmdb_ci` | `support_group` | reference | 83 |
+| `cmdb_ci` | `assignment_group` | reference | 84 |
+| `cmdb_ci` | `change_control` | reference | 84 |
+| `cmdb_ci` | `managed_by_group` | reference | 84 |
+| `cmdb_ci` | `support_group` | reference | 84 |
 | `cmdb_ci_service` | `user_group` | reference | 8 |
 | `cmn_location` | `managed_by_group` | reference | 0 |
 | `kb_knowledge` | `ownership_group` | reference | 1 |
 | `sc_cat_item` | `group` | reference | 1 |
-| `sm_order` | `qualification_group` | reference | 1 |
-| `sm_task` | `dispatch_group` | reference | 1 |
+| `sm_order` | `qualification_group` | reference | 2 |
+| `sm_task` | `dispatch_group` | reference | 2 |
+| `sn_audit_engagement` | `confidential_user_groups` | glide_list | 0 |
 | `sn_bia_analysis` | `owner_group` | reference | 0 |
+| `sn_compliance_policy_statement` | `owning_groups` | glide_list | 0 |
+| `sn_customerservice_case` | `contributor_groups` | glide_list | 0 |
+| `sn_grc_document` | `owning_group` | reference | 2 |
+| `sn_grc_issue` | `confidential_user_groups` | glide_list | 0 |
+| `sn_grc_issue` | `issue_manager_group` | reference | 0 |
+| `sn_grc_item` | `owning_group` | reference | 2 |
 | `sn_si_incident` | `allowed_groups` | glide_list | 0 |
+| `sn_vul_app_vulnerable_item` | `assignment_group` | reference | 0 |
+| `sn_vul_remediation_task` | `assignment_group` | reference | 0 |
 | `sn_vul_vulnerable_item` | `assignment_group` | reference | 0 |
+| `sn_vulc_result` | `assignment_group` | reference | 0 |
 | `sys_group_has_role` | `granted_by` | reference | 0 |
 | `sys_group_has_role` | `group` | reference | 0 |
 | `sys_user_grmember` | `group` | reference | 0 |
 | `sys_user_group` | `parent` | reference | 0 |
 | `sys_user_has_role` | `granted_by` | reference | 0 |
-| `task` | `assignment_group` | reference | 17 |
-| `task` | `group_list` | glide_list | 17 |
+| `task` | `assignment_group` | reference | 26 |
+| `task` | `group_list` | glide_list | 26 |
 
 ## → `sys_user_group_type` (display field `name`)
 
@@ -1388,19 +1997,26 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `kb_knowledge` | `source` | reference | 1 |
 | `problem` | `first_reported_by_task` | reference | 0 |
-| `sm_order` | `initiated_from` | reference | 1 |
-| `sm_task` | `initiated_from` | reference | 1 |
+| `sm_order` | `initiated_from` | reference | 2 |
+| `sm_task` | `initiated_from` | reference | 2 |
+| `sn_grc_profile` | `task` | reference | 0 |
 | `sn_si_m2m_task_affected_user` | `task` | reference | 0 |
 | `sn_ti_m2m_task_observable` | `task` | reference | 0 |
 | `sysapproval_approver` | `sysapproval` | reference | 0 |
-| `task` | `parent` | reference | 17 |
-| `task` | `rejection_goto` | reference | 17 |
-| `task` | `universal_request` | reference | 17 |
+| `task` | `parent` | reference | 26 |
+| `task` | `rejection_goto` | reference | 26 |
+| `task` | `universal_request` | reference | 26 |
 | `task_ci` | `task` | reference | 0 |
 | `task_cmdb_ci_business_app` | `task` | reference | 0 |
 | `task_cmdb_ci_service` | `task` | reference | 0 |
 | `task_service_offering` | `task` | reference | 0 |
 | `task_sla` | `task` | reference | 0 |
+
+## → `time_sheet_policy` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sys_user` | `time_sheet_policy` | reference | 1 |
 
 ## → `topic` (display field `?`)
 
@@ -1421,13 +2037,13 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `core_company` | `vendor_type` | glide_list | 0 |
+| `core_company` | `vendor_type` | glide_list | 1 |
 
 ## → `wf_activity` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `task` | `wf_activity` | reference | 17 |
+| `task` | `wf_activity` | reference | 26 |
 
 ## → `wf_context` (display field `?`)
 
@@ -1441,3 +2057,15 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `contract_sla` | `workflow` | reference | 0 |
 | `sc_cat_item` | `workflow` | reference | 1 |
+
+## → `wm_order` (display field `number`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `wm_task` | `work_order` | reference | 0 |
+
+## → `wm_work_type` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `wm_task` | `work_type` | reference | 0 |

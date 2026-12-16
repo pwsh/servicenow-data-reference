@@ -1412,6 +1412,30 @@
           "label": "3 - Non-critical"
         }
       ]
+    },
+    {
+      "name": "average_daily_fte",
+      "label": "Average Daily FTE Hours/Hours Per Person Day",
+      "type": "decimal",
+      "choice": false,
+      "reference": null,
+      "description": "Working hours per day, used to convert full-time equivalents to hours in resource planning.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 20,
+      "plugin": "Resource Management"
+    },
+    {
+      "name": "time_sheet_policy",
+      "label": "Time sheet policy",
+      "type": "reference",
+      "choice": false,
+      "reference": "time_sheet_policy",
+      "description": "Time sheet policy of the user; the default applies when empty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Time Card Management"
     }
   ]
 }

@@ -177,6 +177,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `v4_vul_sys_confidentiality_impact` | string |  | `sn_vul_entry` |
 | `v4_vul_sys_integrity_impact` | string |  | `sn_vul_entry` |
 | `vulnerability_status` | string |  | `sn_vul_entry` |
+| `queue_patch_rollup` | boolean |  | `sn_vul_entry` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -210,7 +211,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | From table | Column | Points at |
 |---|---|---|
 | `sn_si_incident` | `vulnerability` | `sn_vul_entry` |
+| `sn_vul_app_vulnerable_item` | `vulnerability` | `sn_vul_entry` |
 | `sn_vul_detection` | `vulnerability` | `sn_vul_entry` |
+| `sn_vul_remediation_task` | `sn_vul_entry` | `sn_vul_entry` |
 | `sn_vul_vulnerability` | `sn_vul_entry` | `sn_vul_entry` |
 | `sn_vul_vulnerable_item` | `vulnerability` | `sn_vul_entry` |
 
@@ -226,7 +229,7 @@ These come from parent classes (or are platform system fields) and can be querie
 - One scanner vulnerability can cover several CVEs: cve_id holds one CVE, cves_list all of them, and sn_vul_m2m_entry_cve is the M2M form. To report by CVE, go VI -> vulnerability (third-party entry) -> CVE.
 - Written by scanner integrations when they import their knowledge base; users rarely create rows.
 - Display field inherited from sn_vul_entry; see the display-field note there.
-- Checked instance: table exists, 0 rows.
+- Checked instance (Brazil Patch 2 PDI): 10 rows after the Vulnerability Response demo data was loaded (2026-12-15).
 
 ## Confidence legend
 

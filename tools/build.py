@@ -49,7 +49,7 @@ KNOWN_TYPES = {
     "workflow", "user_roles", "wiki_text", "short_table_name", "compressed", "unknown",
     # further internal types seen in a Brazil instance's sys_dictionary
     "wide_text", "short_field_name", "documentation_field", "user_input", "record_hierarchy_path",
-    "glide_action_list", "catalog_preview", "color", "dynamic_attribute_store", "expression", "hash",
+    "glide_action_list", "catalog_preview", "color", "composite_field", "decoration", "dynamic_attribute_store", "expression", "hash",
     "markdown", "sys_class_code", "table_type", "template_value", "glide_var", "simple_name_values",
     "collection", "ip_address",
 }

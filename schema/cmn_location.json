@@ -473,6 +473,53 @@
    "confidence": "instance"
   },
   {
+   "name": "consumer",
+   "label": "Consumer",
+   "type": "reference",
+   "reference": "csm_consumer",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "Private customer the location belongs to."
+  },
+  {
+   "name": "primary",
+   "label": "Primary",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance",
+   "plugin": "CRM Base Entities",
+   "description": "True for a main location."
+  },
+  {
+   "name": "sn_hr_integr_fw_source",
+   "label": "Integration framework source",
+   "type": "reference",
+   "reference": "sn_hr_integr_fw_source",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance",
+   "plugin": "Enterprise Service Management Integrations Framework",
+   "description": "Integration source of the record."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "glide_list",
+   "reference": "cmn_location_type",
+   "max_length": 1024,
+   "choice": false,
+   "defined_on": "cmn_location",
+   "confidence": "instance",
+   "plugin": "Case Management Core",
+   "description": "Types assigned to the location."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

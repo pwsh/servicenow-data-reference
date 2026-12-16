@@ -36,6 +36,9 @@ INSTALLED = {
     "instance-bia": "GRC: Business Impact Analysis (store app sn_bia)",
     "instance-vr-app": "Vulnerability Response (store app sn_vul 30.10.4)",
     "instance-sir-app": "Security Incident Response (store app sn_si 14.4.4)",
+    "instance-modules": "Several store apps in one step: GRC (compliance, risk, audit, third-party risk), Configuration "
+                        "Compliance, Customer Service, Field Service, project and financial management, AI Control Tower "
+                        "and Service Graph Connectors",
 }
 NOTES = {
     "instance-discovery": "Compared with the base export, which predates sys_package in the export and covered fewer "
@@ -49,6 +52,8 @@ NOTES = {
                        "active, 890 of them from CMDB CI Class Models; most of the choice values listed on CI classes "
                        "belong to those columns. The comparison lists only entries that did not exist before, so the "
                        "activated columns are not under new_columns. The link to this install is inferred from timing.",
+    "instance-modules": "Many apps were installed before this export, so it shows which package owns each table and column "
+                        "but not which install brought it.",
 }
 
 
@@ -103,6 +108,9 @@ def main() -> None:
     prefix_dirs = [d for d in dirs[1:] if json.loads((d / "meta.json").read_text(encoding="utf-8")).get("prefixes")]
     dirs = [d for d in dirs if d not in prefix_dirs]
     curated = {p.stem for p in CURATED.glob("*.json")}
+    # Tables a prefix export already listed existed by then, even if no snapshot covered them.
+    seen_at = [(json.loads((d / "meta.json").read_text(encoding="utf-8"))["exported_at"],
+                {r["name"] for r in load(d, "sys_db_object")}, d.name) for d in prefix_dirs]
     steps = []
     prev = Snap(dirs[0])
     for d in dirs[1:]:
@@ -115,7 +123,10 @@ def main() -> None:
         # subclasses of its parent (or the parent is itself new). Otherwise it merely came into the
         # export's scope (the curated set grew between exports) and says nothing about the install.
         expanded = {p for p in prev.parent.values() if p}
-        cand = {n for n in cur.objects if n not in prev.objects and in_scope(n)}
+        # ... except the prefix export of the same step (folder <snapshot>-apps).
+        known = set().union(*[names for at, names, folder in seen_at
+                              if at < cur.meta["exported_at"] and not folder.startswith(d.name)])
+        cand = {n for n in cur.objects if n not in prev.objects and n not in known and in_scope(n)}
         new_names: set[str] = set()
         changed = True
         while changed:

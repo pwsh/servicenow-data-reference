@@ -51,6 +51,9 @@ PLAN = {
     "19": [("Open vulnerable items", 1), ("Summary per support group and severity", 2)],
     "20": [("Security incidents with every related record", 1), ("One row per security incident, with counts", 2)],
     "21": [("Impact analyses with dependencies", 1)],
+    "22": [("Controls per CI with their open issues", 1), ("All open issues per CI", 2)],
+    "23": [("Risks with every control", 1), ("One row per risk, with control counts", 2)],
+    "24": [("Open failed tests on servers", 1), ("Summary per server", 2)],
 }
 
 # Rewrites that need knowledge of the statement. Each must match exactly `count` times.

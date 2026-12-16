@@ -1,0 +1,401 @@
+{
+  "table": "sn_compliance_policy",
+  "label": "Policy",
+  "extends": "sn_grc_document",
+  "group": "grc",
+  "description": "An internal policy, standard or procedure, with its owner, approval, validity and publication.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Policy and Compliance Management plugin.",
+    "State values (sn_grc_document.state on this table): draft, review, awaiting_approval, published, retired. Filter on published for policies in force.",
+    "A policy reaches controls through control objectives: sn_compliance_m2m_policy_policy_statement links document (the policy) and content (the control objective); the controls then reference the control objective through sn_grc_item.content."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_compliance_policy_statement",
+      "via": "sn_compliance_m2m_policy_policy_statement.document -> sn_compliance_policy, .content -> sn_compliance_policy_statement",
+      "why": "Control objectives of the policy (link table not curated)"
+    },
+    {
+      "table": "sn_compliance_policy_exception",
+      "via": "sn_compliance_policy_exception.policy -> sn_compliance_policy",
+      "why": "Approved or requested exceptions (not curated)"
+    },
+    {
+      "table": "kb_knowledge",
+      "via": "sn_compliance_policy.kb_article -> kb_knowledge",
+      "why": "Published text"
+    }
+  ],
+  "columns": [
+    {
+      "name": "allow_decline",
+      "label": "Allow users to decline policy",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, users may decline to acknowledge the policy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "allow_request_exception",
+      "label": "Allow users to request exception",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, users may ask for an exception while acknowledging.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "approval_method",
+      "label": "Approval method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether approvers are picked by hand or by a rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management",
+      "choices": [
+        {
+          "value": "manual",
+          "label": "Select approvers"
+        },
+        {
+          "value": "dynamic",
+          "label": "Use approval rule"
+        }
+      ]
+    },
+    {
+      "name": "approval_rule",
+      "label": "Approval rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_appr_approval_configuration",
+      "description": "Approval rule that applies.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "article_template",
+      "label": "Policy template",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_article_template",
+      "description": "Template for the published article.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "audience",
+      "label": "Audience",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_audience",
+      "description": "People who must acknowledge the policy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "collection_frequency",
+      "label": "Frequency",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "How often acknowledgement is requested.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management",
+      "choices": [
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "quarterly",
+          "label": "Quarterly"
+        },
+        {
+          "value": "semi_annually",
+          "label": "Semi-annually"
+        },
+        {
+          "value": "annually",
+          "label": "Annually"
+        }
+      ]
+    },
+    {
+      "name": "comments",
+      "label": "Additional comments",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Journal comments.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "compliance_score",
+      "label": "Compliance score (%)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Compliance score of the policy, in percent.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "connect_document",
+      "label": "Connect document",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if an external document is connected.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "contributors",
+      "label": "Contributors",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who help write the policy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "enable_redlining",
+      "label": "Enable redlining",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if tracked changes in a connected document are allowed.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "first_run_date",
+      "label": "First acknowledgement",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date of the first acknowledgement request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "has_downstream_controls",
+      "label": "Has downstream controls",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if control objectives under the policy have controls.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "kb_article",
+      "label": "Published policy",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_knowledge",
+      "description": "The knowledge article that holds the published policy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "kb_knowledge_base",
+      "label": "Policy knowledge base",
+      "type": "reference",
+      "choice": false,
+      "reference": "kb_knowledge_base",
+      "description": "Knowledge base the policy is published to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "last_sync_date",
+      "label": "Last sync date",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "When the connected document was last synchronised.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "maximum_exception_duration",
+      "label": "Maximum exception duration (days)",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Longest allowed exception, in days.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "next_run_time",
+      "label": "Next acknowledgement",
+      "type": "glide_date",
+      "choice": false,
+      "reference": null,
+      "description": "Date of the next acknowledgement request.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "number_of_days_to_respond",
+      "label": "Number of days to respond",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Days users have to respond.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "parent",
+      "label": "Parent",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_policy",
+      "description": "Parent policy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "policy_category",
+      "label": "Policy categories",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_compliance_policy_category",
+      "description": "Categories used to filter policies.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "policy_text",
+      "label": "Policy text",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Full text of the policy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65536,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "publish_count",
+      "label": "Publish count",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "How many times the policy was published.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "redlining_state",
+      "label": "Redlining state",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Progress of the tracked-changes process.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management",
+      "choices": [
+        {
+          "value": "initiated",
+          "label": "Initiated"
+        },
+        {
+          "value": "document_connected",
+          "label": "Document connected"
+        },
+        {
+          "value": "removed_comments",
+          "label": "Removed comments"
+        },
+        {
+          "value": "document_formatted",
+          "label": "Document formatted"
+        },
+        {
+          "value": "pdf_attached",
+          "label": "PDF attached"
+        },
+        {
+          "value": "document_prepared",
+          "label": "Document prepared"
+        }
+      ]
+    },
+    {
+      "name": "url",
+      "label": "Reference material URL",
+      "type": "url",
+      "choice": false,
+      "reference": null,
+      "description": "Link to reference material.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Policy and Compliance Management"
+    }
+  ],
+  "plugin": "GRC: Policy and Compliance Management"
+}

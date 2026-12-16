@@ -50,6 +50,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `type` | string |  | `cmdb_ci_db_instance` |
 | `version` | string |  | `cmdb_ci_db_instance` |
 | `listener_name` | string |  | `cmdb_ci_db_instance` |
+| `cloud_service_account` | reference | `cmdb_ci_cloud_service_account` | `cmdb_ci_db_instance` |
+| `logical_datacenter` | reference | `cmdb_ci_logical_datacenter` | `cmdb_ci_db_instance` |
 | `install_directory` | string |  | `cmdb_ci_appl` |
 | `running_process_command` | string |  | `cmdb_ci_appl` |
 | `running_process_key_parameters` | string |  | `cmdb_ci_appl` |
@@ -179,6 +181,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 |---|---|---|
 | `cluster_name` | `cmdb_ci_rubrik_cluster` | `cluster_name.?` |
 | `host` | `cmdb_ci_server` | `host.name` |
+| `cloud_service_account` | `cmdb_ci_cloud_service_account` | `cloud_service_account.name` |
+| `logical_datacenter` | `cmdb_ci_logical_datacenter` | `logical_datacenter.?` |
 | `classifier` | `discovery_classy_proc` | `classifier.?` |
 | `running_process` | `cmdb_running_process` | `running_process.?` |
 | `software_install` | `cmdb_sam_sw_install` | `software_install.?` |
@@ -230,8 +234,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

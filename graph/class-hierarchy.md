@@ -94,6 +94,7 @@ cmdb  (Base Configuration Item)
       cmdb_ci_avi_controller_cluster  (AVI Controller Cluster)
       cmdb_ci_avi_service_engine  (AVI Service Engine)
       cmdb_ci_avi_tenant  (AVI Tenant)
+      cmdb_ci_cloud_service_account  (Cloud Service Account)
       cmdb_ci_lb_backend_server  (LB Backend Server)
       cmdb_ci_lb_health_service  (Cloud Load Balancer Health Service)
       cmdb_ci_vm_instance  (Virtual Machine Instance)
@@ -108,20 +109,41 @@ cmn_cost_center  (Cost Center)
 cmn_department  (Department)
 cmn_location  (Location)
 core_company  (Company)
+  customer_account  (Account)
 kb_knowledge  (Knowledge)
   kb_template_known_error_article  (Known Error article)
 sn_bia_dependency  (Dependency)
 sn_bia_result  (Result)
+sn_compliance_m2m_statement_citation  (Control Objective to Citation)
+sn_grc_content  (Content)
+  sn_compliance_citation  (Citation)
+  sn_compliance_policy_statement  (Control objective)
+  sn_risk_definition  (Risk Statement)
+sn_grc_document  (Document)
+  sn_compliance_authority_document  (Authority document)
+  sn_compliance_policy  (Policy)
+sn_grc_item  (Item)
+  sn_compliance_control  (Control)
+  sn_risk_risk  (Risk)
+sn_grc_m2m_issue_base  (Issue to base object)
+  sn_grc_m2m_issue_item  (Issue to Item)
+sn_grc_profile  (Entity)
+sn_risk_m2m_risk_control  (Risk to Control)
 sn_si_m2m_task_affected_user  (Task Affected User)
 sn_ti_m2m_task_observable  (Task Observable)
 sn_ti_observable  (Observable)
+sn_vul_app_vulnerable_item  (Application Vulnerable Item)
 sn_vul_detection  (Vulnerable Item Detection)
 sn_vul_entry  (Vulnerability Entry)
   sn_vul_nvd_entry  (National Vulnerability Database Entry)
   sn_vul_third_party_entry  (Third-Party Vulnerability Entry)
 sn_vul_m2m_vul_group_item  (Remediation Task Item)
+sn_vul_remediation_task  (Remediation Task)
 sn_vul_solution  (Vulnerability Solution)
 sn_vul_vulnerable_item  (Vulnerable Item)
+sn_vulc_m2m_result_result_group  (Remediation Tasks)
+sn_vulc_result  (Test Result)
+sn_vulc_test  (Configuration Test)
 svc_ci_assoc  (Service Configuration Item Association)
 sys_attachment  (Attachment)
 sys_audit  (Sys Audit)
@@ -142,6 +164,7 @@ sys_metadata  (Application File)
   sys_documentation  (Field Label)
   sys_user_role  (Role)
 sys_user  (User)
+  customer_contact  (Contact)
 sys_user_grmember  (Group Member)
 sys_user_group  (Group)
 sys_user_group_type  (Group Type)
@@ -152,6 +175,10 @@ task  (Task)
   change_task  (Change Task)
   incident  (Incident)
   incident_task  (Incident Task)
+  planned_task  (Planned Task)
+    sn_audit_engagement  (Engagement)
+    sn_grc_issue  (Issue)
+    sn_vdr_risk_asmt_assessment  (External assessment)
   problem  (Problem)
   problem_task  (Problem Task)
   sc_req_item  (Requested Item)
@@ -159,11 +186,16 @@ task  (Task)
   sc_task  (Catalog Task)
   sm_order  (Service Order)
     sn_si_incident  (Security Incident)
+    wm_order  (Work Order)
   sm_task  (Service Order Task)
     sn_si_task  (Security Incident Response Task)
+    wm_task  (Work Order Task)
   sn_bia_analysis  (Impact analysis)
+  sn_customerservice_case  (Case)
+  sn_customerservice_escalation  (Escalation)
   sn_doc_task  (Document Task)
   sn_vul_vulnerability  (Vulnerability)
+  sn_vulc_result_group  (Remediation Task)
   sysapproval_group  (Group approval)
 task_ci  (CIs Affected)
 task_cmdb_ci_business_app  (Impacted Business Applications)
@@ -256,13 +288,23 @@ graph TD
   cmdb_ci_vm_object --> cmdb_ci_avi_controller_cluster
   cmdb_ci_vm_object --> cmdb_ci_avi_service_engine
   cmdb_ci_vm_object --> cmdb_ci_avi_tenant
+  cmdb_ci_vm_object --> cmdb_ci_cloud_service_account
   cmdb_ci_vm_object --> cmdb_ci_lb_backend_server
   cmdb_ci_vm_object --> cmdb_ci_lb_health_service
   cmdb_ci_vm_object --> cmdb_ci_vm_instance
   cmdb_ci_vm_instance --> cmdb_ci_vmware_instance
   cmdb_model --> cmdb_application_product_model
   cmdb_model --> cmdb_software_product_model
+  core_company --> customer_account
   kb_knowledge --> kb_template_known_error_article
+  sn_grc_content --> sn_compliance_citation
+  sn_grc_content --> sn_compliance_policy_statement
+  sn_grc_content --> sn_risk_definition
+  sn_grc_document --> sn_compliance_authority_document
+  sn_grc_document --> sn_compliance_policy
+  sn_grc_item --> sn_compliance_control
+  sn_grc_item --> sn_risk_risk
+  sn_grc_m2m_issue_base --> sn_grc_m2m_issue_item
   sn_vul_entry --> sn_vul_nvd_entry
   sn_vul_entry --> sn_vul_third_party_entry
   sys_metadata --> cmdb_model_category
@@ -277,10 +319,15 @@ graph TD
   sys_metadata --> sys_dictionary
   sys_metadata --> sys_documentation
   sys_metadata --> sys_user_role
+  sys_user --> customer_contact
   task --> change_request
   task --> change_task
   task --> incident
   task --> incident_task
+  task --> planned_task
+  planned_task --> sn_audit_engagement
+  planned_task --> sn_grc_issue
+  planned_task --> sn_vdr_risk_asmt_assessment
   task --> problem
   task --> problem_task
   task --> sc_req_item
@@ -288,10 +335,15 @@ graph TD
   task --> sc_task
   task --> sm_order
   sm_order --> sn_si_incident
+  sm_order --> wm_order
   task --> sm_task
   sm_task --> sn_si_task
+  sm_task --> wm_task
   task --> sn_bia_analysis
+  task --> sn_customerservice_case
+  task --> sn_customerservice_escalation
   task --> sn_doc_task
   task --> sn_vul_vulnerability
+  task --> sn_vulc_result_group
   task --> sysapproval_group
 ```

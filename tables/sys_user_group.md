@@ -42,6 +42,8 @@ sources:
 | `source` | Source | string |  | instance | Origin marker such as a directory sync. |
 | `parent_hp1` | Parent HP1 | record_hierarchy_path |  | instance |  |
 | `vendors` | Vendors | glide_list | `core_company` | instance, plugin: [Service Management Core](../plugins/security-incident-response-dependencies.md) | List of vendor companies (core_company) that this group works with or can hand work to. Used by Service Management applications so a dispatch or assignment group can route service orders and tasks to an outside vendor (compare the Assigned vendor column on sm_order and sm_task). Meaning inferred from those columns; the docs page was not found. Added by Service Management Core. |
+| `average_daily_fte` | Average Daily FTE Hours/Hours Per Person Day | decimal |  | instance, plugin: [Resource Management](../plugins/project-and-financial-management.md) | Working hours per day, used to convert full-time equivalents to hours in resource planning. |
+| `hourly_rate` | Hourly rate | currency |  | instance, plugin: [Cost Management](../plugins/project-and-financial-management.md) | Default hourly rate for calculating the cost of the group's tasks. |
 
 ## Inherited columns available on `sys_user_group`
 
@@ -86,9 +88,19 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sc_cat_item` | `group` | `sys_user_group` |
 | `sm_order` | `qualification_group` | `sys_user_group` |
 | `sm_task` | `dispatch_group` | `sys_user_group` |
+| `sn_audit_engagement` | `confidential_user_groups` | `sys_user_group` |
 | `sn_bia_analysis` | `owner_group` | `sys_user_group` |
+| `sn_compliance_policy_statement` | `owning_groups` | `sys_user_group` |
+| `sn_customerservice_case` | `contributor_groups` | `sys_user_group` |
+| `sn_grc_document` | `owning_group` | `sys_user_group` |
+| `sn_grc_issue` | `confidential_user_groups` | `sys_user_group` |
+| `sn_grc_issue` | `issue_manager_group` | `sys_user_group` |
+| `sn_grc_item` | `owning_group` | `sys_user_group` |
 | `sn_si_incident` | `allowed_groups` | `sys_user_group` |
+| `sn_vul_app_vulnerable_item` | `assignment_group` | `sys_user_group` |
+| `sn_vul_remediation_task` | `assignment_group` | `sys_user_group` |
 | `sn_vul_vulnerable_item` | `assignment_group` | `sys_user_group` |
+| `sn_vulc_result` | `assignment_group` | `sys_user_group` |
 | `sys_group_has_role` | `granted_by` | `sys_user_group` |
 | `sys_group_has_role` | `group` | `sys_user_group` |
 | `sys_user_grmember` | `group` | `sys_user_group` |

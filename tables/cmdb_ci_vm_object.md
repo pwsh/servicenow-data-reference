@@ -20,7 +20,7 @@ sources:
 - Display field: `name` (reference fields pointing here show this value) — inferred
 - Primary key: `sys_id` (32-char GUID). Rows of subclasses also appear when querying this table; filter with `sys_class_name` to restrict.
 
-- Subclasses (in this reference): `cmdb_ci_avi_controller`, `cmdb_ci_avi_controller_cluster`, `cmdb_ci_avi_service_engine`, `cmdb_ci_avi_tenant`, `cmdb_ci_lb_backend_server`, `cmdb_ci_lb_health_service`, `cmdb_ci_vm_instance`, `cmdb_ci_vmware_instance`
+- Subclasses (in this reference): `cmdb_ci_avi_controller`, `cmdb_ci_avi_controller_cluster`, `cmdb_ci_avi_service_engine`, `cmdb_ci_avi_tenant`, `cmdb_ci_cloud_service_account`, `cmdb_ci_lb_backend_server`, `cmdb_ci_lb_health_service`, `cmdb_ci_vm_instance`, `cmdb_ci_vmware_instance`
 
 ## Columns defined on `cmdb_ci_vm_object`
 
@@ -29,6 +29,8 @@ sources:
 | `object_id` | Object ID | string |  | instance |  |
 | `server` | Server | reference | `cmdb_ci_server` | instance |  |
 | `persistence_type` | Persistence Type | string (choice) |  | instance, plugin: [CMDB CI Class Models](../plugins/discovery.md) | Whether the virtual object is persistent (inferred from the label). |
+| `cloud_service_account` | Cloud Service Account | reference | `cmdb_ci_cloud_service_account` | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Cloud account the object belongs to. |
+| `logical_datacenter` | Logical Datacenter | reference | `cmdb_ci_logical_datacenter` | instance, plugin: [Discovery and Service Mapping Patterns](../plugins/discovery.md) | Cloud region the object belongs to. |
 
 ## Inherited columns available on `cmdb_ci_vm_object`
 
@@ -133,6 +135,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | Column | → Table | Display with |
 |---|---|---|
 | `server` | `cmdb_ci_server` | `server.name` |
+| `cloud_service_account` | `cmdb_ci_cloud_service_account` | `cloud_service_account.name` |
+| `logical_datacenter` | `cmdb_ci_logical_datacenter` | `logical_datacenter.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -163,6 +167,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | From table | Column | Points at |
 |---|---|---|
+| `cmdb_ci_hardware` | `cmdb_ci_vm_object` | `cmdb_ci_vm_object` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
 | `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
@@ -180,8 +185,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

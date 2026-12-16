@@ -308,6 +308,42 @@
       "sources": [],
       "max_length": 32,
       "plugin": "GRC: Approver Configurator"
+    },
+    {
+      "name": "register_account",
+      "label": "Register account",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Account given in a customer registration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 151,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "register_email",
+      "label": "Register email",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Email address given in a customer registration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 151,
+      "plugin": "Case Management Core"
+    },
+    {
+      "name": "register_name",
+      "label": "Register name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name given in a customer registration.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 151,
+      "plugin": "Case Management Core"
     }
   ]
 }

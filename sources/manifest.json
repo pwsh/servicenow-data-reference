@@ -104,6 +104,90 @@
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T17:24:08+00:00"
  },
+ "csm/customer-data-model": {
+  "title": "Customer data model",
+  "url": "https://www.servicenow.com/docs/r/customer-service-management/customer-data-model.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:22+00:00"
+ },
+ "csm/r_customerservicecaseform": {
+  "title": "Case form",
+  "url": "https://www.servicenow.com/docs/r/customer-service-management/r_CustomerServiceCaseForm.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:21+00:00"
+ },
+ "csm/r_customerservicecasestates": {
+  "title": "Case states",
+  "url": "https://www.servicenow.com/docs/r/customer-service-management/r_CustomerServiceCaseStates.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:20+00:00"
+ },
+ "fsm/work-order-states": {
+  "title": "Work order states",
+  "url": "https://www.servicenow.com/docs/r/field-service-management/work-order-management/work-order-states.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:24+00:00"
+ },
+ "grc/c_engagements": {
+  "title": "Manage engagements",
+  "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/audit-management/c_Engagements.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:11+00:00"
+ },
+ "grc/c_grccontrols": {
+  "title": "Manage controls",
+  "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/c_GRCControls.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:08+00:00"
+ },
+ "grc/continuous-configuration-monitoring": {
+  "title": "Manage continuous monitoring for controls between Configuration Compliance and Policy and Compliance Management",
+  "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/policy-and-compliance-management/continuous-configuration-monitoring.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:09+00:00"
+ },
+ "grc/issue-form": {
+  "title": "Issue form",
+  "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/audit-management/issue-form.html",
+  "release": "Brazil",
+  "updated": "November 19, 2026",
+  "fetched_at": "2026-12-16T05:36:10+00:00"
+ },
+ "grc/t_createriskstate": {
+  "title": "Create a risk statement",
+  "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-risk-management-workspace/t_CreateRiskState.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:12+00:00"
+ },
+ "grc/tprm-data-model": {
+  "title": "Third-party risk management data model",
+  "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-data-model.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:15+00:00"
+ },
+ "grc/tprm-external-assessment-lifecycle": {
+  "title": "External assessment lifecycle states",
+  "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/third-party-risk-management/tprm-external-assessment-lifecycle.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:13+00:00"
+ },
+ "grc/what-is-an-entity": {
+  "title": "Entities",
+  "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/grc-common-functions/what-is-an-entity.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:07+00:00"
+ },
  "itam/asset-ci-sync-ot-assets": {
   "title": "Asset and CI sync for OT assets",
   "url": "https://www.servicenow.com/docs/r/it-asset-management/enterprise-asset-management/asset-ci-sync-ot-assets.html",
@@ -2945,6 +3029,27 @@
   "release": "Brazil",
   "updated": "September 10, 2026",
   "fetched_at": "2026-12-10T15:48:15+00:00"
+ },
+ "security/avm-states": {
+  "title": "Application Vulnerable Item (AVI) states",
+  "url": "https://www.servicenow.com/docs/r/security-management/application-vulnerability-response/avm-states.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:19+00:00"
+ },
+ "security/vuln-config-compl-correlation": {
+  "title": "Configuration Compliance correlation",
+  "url": "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-correlation.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:18+00:00"
+ },
+ "security/vuln-config-compl-policies": {
+  "title": "Configuration Compliance imported data",
+  "url": "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-policies.html",
+  "release": "Brazil",
+  "updated": "September 10, 2026",
+  "fetched_at": "2026-12-16T05:36:17+00:00"
  },
  "sm4e/c_closedandcompletedrequests": {
   "title": "Closed and completed requests",

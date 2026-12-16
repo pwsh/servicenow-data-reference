@@ -1,0 +1,53 @@
+{
+  "table": "sn_risk_m2m_risk_control",
+  "label": "Risk to Control",
+  "extends": null,
+  "group": "grc",
+  "description": "Link between a risk and a control that helps to reduce it.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Risk Management plugin.",
+    "A risk can have many controls and a control can serve many risks. Aggregate before joining both sides to other tables."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_risk_risk",
+      "via": ".sn_risk_risk -> sn_risk_risk",
+      "why": "Risk"
+    },
+    {
+      "table": "sn_compliance_control",
+      "via": ".sn_compliance_control -> sn_compliance_control",
+      "why": "Control"
+    }
+  ],
+  "columns": [
+    {
+      "name": "sn_compliance_control",
+      "label": "Control",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_control",
+      "description": "The control linked to the risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    },
+    {
+      "name": "sn_risk_risk",
+      "label": "Risk",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_risk_risk",
+      "description": "The risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Risk Management"
+    }
+  ],
+  "plugin": "GRC: Risk Management"
+}

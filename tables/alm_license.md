@@ -130,6 +130,9 @@ These come from parent classes (or are platform system fields) and can be querie
 | `model_component_id` | reference | `cmdb_m2m_model_component` | `alm_asset` |
 | `product_instance_id` | string |  | `alm_asset` |
 | `resold_value` | currency |  | `alm_asset` |
+| `account` | reference | `customer_account` | `alm_asset` |
+| `consumer` | reference | `csm_consumer` | `alm_asset` |
+| `primary_contact` | reference | `customer_contact` | `alm_asset` |
 | `sys_id` | GUID |  | `(system)` |
 | `sys_class_name` | sys_class_name |  | `(system)` |
 | `sys_created_on` | glide_date_time |  | `(system)` |
@@ -222,6 +225,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `model_component_id` | `cmdb_m2m_model_component` | `model_component_id.?` |
+| `account` | `customer_account` | `account.?` |
+| `consumer` | `csm_consumer` | `consumer.?` |
+| `primary_contact` | `customer_contact` | `primary_contact.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `alm_license` or its parents)
@@ -235,6 +241,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci` | `asset` | `alm_asset` |
 | `sm_order` | `asset` | `alm_asset` |
 | `sm_task` | `asset` | `alm_asset` |
+| `sn_customerservice_case` | `asset` | `alm_asset` |
+| `sn_grc_profile` | `alm_asset` | `alm_asset` |
 
 ## Notes for models
 

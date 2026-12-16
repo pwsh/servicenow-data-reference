@@ -29,6 +29,8 @@ sources:
 | `install_date` | Install date | glide_date |  | instance |  |
 | `name` | Name | string |  | instance |  |
 | `uninstall_string` | Uninstall string | string |  | instance |  |
+| `sccm_group_id` | Sccm group ID | string |  | instance, plugin: [Service Graph Connector for Microsoft SCCM](../plugins/service-graph-connectors.md) | Group identifier from Microsoft SCCM. |
+| `sccm_timestamp` | SCCM TimeStamp | glide_date_time |  | instance, plugin: [Service Graph Connector for Microsoft SCCM](../plugins/service-graph-connectors.md) | Timestamp from Microsoft SCCM. |
 
 ## Inherited columns available on `cmdb_software_instance`
 

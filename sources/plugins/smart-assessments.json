@@ -1,0 +1,38 @@
+{
+  "slug": "smart-assessments",
+  "title": "Smart Assessment Engine",
+  "install": {
+    "name": "Smart Assessment Engine",
+    "id": "sn_smart_asmt",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "23.0.2"
+  },
+  "labels": [
+    "Smart Assessment Core",
+    "Smart Assessment Collaboration",
+    "Smart Assessment Migration tools",
+    "Basic Scoring for Smart Assessments",
+    "Post Assessment Actions for Smart Assessments",
+    "Advanced Response Automation for Smart assessments",
+    "Recommendation template"
+  ],
+  "summary": "The questionnaire engine the GRC applications use for attestations, risk assessments and third-party questionnaires. Listed here by table only.",
+  "what_it_adds": [
+    "Templates with sections, questions and response options, and the answers given."
+  ],
+  "data": [],
+  "dependencies": [],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [],
+  "table_notes": {
+    "sn_smart_asmt_template": "A questionnaire template.",
+    "sn_smart_asmt_question": "A question in a template."
+  },
+  "column_notes": {},
+  "doc_sources": [],
+  "confidence": "inferred",
+  "notes": [
+    "GRC records point to the template (smart_assessment), not to the answers."
+  ]
+}

@@ -43,6 +43,7 @@
 
 ### people
 
+- [customer_contact](tables/customer_contact.md) — Contact: A person at a customer organisation. It extends sys_user, so contacts can log in to the customer portal.
 - [sys_group_has_role](tables/sys_group_has_role.md) — Group Role: Join table of roles granted to a group; members receive them as inherited rows in sys_user_has_role.
 - [sys_user](tables/sys_user.md) — User: One row per person or service account that can sign in to or be referenced on the instance. Nearly every assigned-to, ca
 - [sys_user_grmember](tables/sys_user_grmember.md) — Group Member: Join table with one row per user in a group. The only place group membership is stored.
@@ -58,6 +59,7 @@
 - [cmn_department](tables/cmn_department.md) — Department: An organisational department. Users and assets can be assigned to one; departments sit under business units.
 - [cmn_location](tables/cmn_location.md) — Location: A physical place: campus, building, floor or room, hierarchical via parent. Used on users, assets, CIs and tasks.
 - [core_company](tables/core_company.md) — Company: An organisation record: your own company, customers, vendors and manufacturers; used to categorise users, groups and ass
+- [customer_account](tables/customer_account.md) — Account: A customer organisation. It extends core_company, so suppliers, manufacturers and customers share one parent table.
 
 ### asset
 
@@ -74,6 +76,7 @@
 - [cmdb](tables/cmdb.md) — Base Configuration Item: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
 - [cmdb_ci](tables/cmdb_ci.md) — Configuration Item: Root of the CMDB class hierarchy; every CI row (server, switch, application, service...) lives here or in a descendant, 
 - [cmdb_ci_business_process](tables/cmdb_ci_business_process.md) — Business Process: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
+- [cmdb_ci_cloud_service_account](tables/cmdb_ci_cloud_service_account.md) — Cloud Service Account: An account, subscription or project at a cloud provider. Cloud resources found by Discovery or an import belong to one.
 - [cmdb_ci_rubrik_sla_domain](tables/cmdb_ci_rubrik_sla_domain.md) — Rubrik SLA Domain: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_serial_number](tables/cmdb_serial_number.md) — Serial Number: Typed serial numbers of a hardware CI (many rows per CI).
 
@@ -153,7 +156,7 @@
 - [cmdb_ci_appl](tables/cmdb_ci_appl.md) — Application: A deployed, discoverable software application or middleware running on infrastructure, such as a web server, app server 
 - [cmdb_ci_business_app](tables/cmdb_ci_business_app.md) — Business Application: CSDM Business Application: a logical, business-level view of software across all its environments (dev, test, prod), use
 - [cmdb_ci_db_catalog](tables/cmdb_ci_db_catalog.md) — Database Catalog: A catalog (database) inside a database instance, holding objects like tables, views and indexes. Most vendors say catalo
-- [cmdb_ci_db_instance](tables/cmdb_ci_db_instance.md) — Database Instance: A running database engine instance (software and memory used to manipulate data). Base for Oracle, MSSQL, MySQL, Postgre
+- [cmdb_ci_db_instance](tables/cmdb_ci_db_instance.md) — Database Instance: A running database engine instance, meaning the server process and its memory. Base for Oracle, MSSQL, MySQL, PostgreSQL
 - [cmdb_ci_db_mssql_instance](tables/cmdb_ci_db_mssql_instance.md) — MSFT SQL Instance: A Microsoft SQL Server instance.
 - [cmdb_ci_db_mysql_instance](tables/cmdb_ci_db_mysql_instance.md) — MySQL Instance: A MySQL database instance.
 - [cmdb_ci_db_ora_instance](tables/cmdb_ci_db_ora_instance.md) — Oracle Instance: An Oracle database instance discovered on UNIX or Windows.
@@ -190,6 +193,7 @@
 - [contract_sla](tables/contract_sla.md) — SLA Definition: Definition of an SLA: the target duration and the conditions that start, pause, stop and cancel it on a table of tasks.
 - [incident](tables/incident.md) — Incident: One record per unplanned interruption or degradation of an IT service; use for break/fix tracking with caller, priority 
 - [incident_task](tables/incident_task.md) — Incident Task: A task under an incident used to request work from groups other than the one handling the incident.
+- [planned_task](tables/planned_task.md) — Planned Task: Parent class for tasks that are planned: projects, GRC issues, audit engagements, policy exceptions and third-party asse
 - [problem](tables/problem.md) — Problem: The underlying cause of one or more incidents. A problem coordinator investigates root cause, records workaround and fix
 - [problem_task](tables/problem_task.md) — Problem Task: A unit of work under one problem, either a Root Cause Analysis task or a General task, assigned to subject matter expert
 - [sc_req_item](tables/sc_req_item.md) — Requested Item: One ordered catalog item inside a request (RITM number). It is the record that carries the item's variables, is approved
@@ -197,10 +201,14 @@
 - [sc_task](tables/sc_task.md) — Catalog Task: Work step (SCTASK number) generated to fulfil a requested item, for example a technician task. It is the lowest level of
 - [sm_order](tables/sm_order.md) — Service Order: A service order: requested work that is qualified, approved, assigned and done through one or more service order tasks. 
 - [sm_task](tables/sm_task.md) — Service Order Task: A service order task: one unit of work by one person, with dispatch, time-window and travel columns. Base class from Ser
+- [sn_customerservice_case](tables/sn_customerservice_case.md) — Case: A customer service case: a question or problem reported by a customer of the organisation. It is the outside counterpart
+- [sn_customerservice_escalation](tables/sn_customerservice_escalation.md) — Escalation: An escalation of a customer service case or a customer account, with its reason, manager and approval.
 - [sysapproval_approver](tables/sysapproval_approver.md) — Approval: One approval record: a single approver (user) asked to approve or reject a specific record, often a task. A group approv
 - [sysapproval_group](tables/sysapproval_group.md) — Group approval: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [task](tables/task.md) — Task: Base table for all work-item records (incident, problem, change, requests, tasks); holds the shared fields such as numbe
 - [task_sla](tables/task_sla.md) — Task SLA: One SLA instance attached to a task; each task can have several. Use it to report on timers and breaches of incidents, r
+- [wm_order](tables/wm_order.md) — Work Order: A work order: field work requested at a location, such as a repair or installation. It is split into work order tasks th
+- [wm_task](tables/wm_task.md) — Work Order Task: A work order task: one visit or job that a technician does for a work order.
 
 ### task-link
 
@@ -216,24 +224,48 @@
 - [sn_si_task](tables/sn_si_task.md) — Security Incident Response Task: A security incident response task: one piece of work done for a security incident (for example isolate a host, reset a p
 - [sn_ti_m2m_task_observable](tables/sn_ti_m2m_task_observable.md) — Task Observable: Link table between a task (usually a security incident, also response tasks and security cases) and an observable, with 
 - [sn_ti_observable](tables/sn_ti_observable.md) — Observable: One observable (indicator value): an IP address, domain, URL, file hash, email address or other artifact seen in an atta
+- [sn_vul_app_vulnerable_item](tables/sn_vul_app_vulnerable_item.md) — Application Vulnerable Item: An application vulnerable item (AVI): one flaw found in one application by a code scan, a web scan, a software compositi
 - [sn_vul_detection](tables/sn_vul_detection.md) — Vulnerable Item Detection: A detection: one occurrence of a vulnerability on a host exactly as a scanner reported it (port, protocol, proof, first 
 - [sn_vul_entry](tables/sn_vul_entry.md) — Vulnerability Entry: The vulnerability catalogue: one row per known vulnerability (a CVE from NVD, a scanner-specific ID such as a Qualys QID
 - [sn_vul_m2m_vul_group_item](tables/sn_vul_m2m_vul_group_item.md) — Remediation Task Item: Link table: one row puts one vulnerable item into one remediation task (sn_vul_vulnerability). It is the only path betwe
 - [sn_vul_nvd_entry](tables/sn_vul_nvd_entry.md) — National Vulnerability Database Entry: A CVE as published in the NIST National Vulnerability Database, plus CISA KEV and threat enrichment. Extends sn_vul_entr
+- [sn_vul_remediation_task](tables/sn_vul_remediation_task.md) — Remediation Task: One list of remediation tasks of every kind: host, application and container vulnerabilities, configuration tests and AI
 - [sn_vul_solution](tables/sn_vul_solution.md) — Vulnerability Solution: A remediation solution: a patch, vendor fix, workaround or mitigation that fixes one or more vulnerabilities, imported f
 - [sn_vul_third_party_entry](tables/sn_vul_third_party_entry.md) — Third-Party Vulnerability Entry: A vulnerability as defined by a scanner or other third-party source (for example a Qualys QID, Tenable plugin or Rapid7 
 - [sn_vul_vulnerability](tables/sn_vul_vulnerability.md) — Vulnerability: A remediation task (table label 'Vulnerability'; the docs call these remediation tasks or vulnerability groups, number p
 - [sn_vul_vulnerable_item](tables/sn_vul_vulnerable_item.md) — Vulnerable Item: A vulnerable item (VI, number prefix shown as VIT in the docs): one vulnerability found on one configuration item. Scann
+- [sn_vulc_m2m_result_result_group](tables/sn_vulc_m2m_result_result_group.md) — Remediation Tasks: Link between a configuration test result and a remediation task.
+- [sn_vulc_result](tables/sn_vulc_result.md) — Test Result: The result of one configuration test on one CI, imported from a scanner such as Qualys or Tenable. Failed results are th
+- [sn_vulc_result_group](tables/sn_vulc_result_group.md) — Remediation Task: A remediation task of Configuration Compliance: a group of test results that one team fixes together. It is a task, so i
+- [sn_vulc_test](tables/sn_vulc_test.md) — Configuration Test: A configuration test: one check of how a system should be set up, with its criticality and the number of open results.
 
 ### grc
 
+- [sn_audit_engagement](tables/sn_audit_engagement.md) — Engagement: An audit engagement: one audit with its scope, auditors, dates, findings and result.
 - [sn_bcm_recovery_tier](tables/sn_bcm_recovery_tier.md) — Recovery Tier: A recovery tier (criticality class such as Mission Critical, Business Critical, Essential, Non-essential) defined by the
 - [sn_bcm_timeframe](tables/sn_bcm_timeframe.md) — Recovery Timeframe: A named recovery timeframe (for example Immediately, 4 Hours, 1 Week) with the duration at which it starts. All RTO, RPO
 - [sn_bia_analysis](tables/sn_bia_analysis.md) — Impact analysis: One business impact analysis (BIA): an assessment of how badly a disruption of one business process, business applicatio
 - [sn_bia_dependency](tables/sn_bia_dependency.md) — Dependency: One dependency of a business impact analysis: an item (usually a CI, location or other element) that the analysed proces
 - [sn_bia_result](tables/sn_bia_result.md) — Result: One cell of a BIA's impact grid: for one impact category of one analysis and one disruption duration, the impact rating 
 - [sn_bia_template](tables/sn_bia_template.md) — BIA template: Configuration record that defines a kind of business impact analysis: which element type is analysed, which impact categ
+- [sn_compliance_authority_document](tables/sn_compliance_authority_document.md) — Authority document: An external law, regulation or standard the organisation must follow, such as ISO 27001 or PCI DSS. Its requirements are
+- [sn_compliance_citation](tables/sn_compliance_citation.md) — Citation: One requirement in a law, regulation or standard, such as a numbered paragraph.
+- [sn_compliance_control](tables/sn_compliance_control.md) — Control: A control: one control objective applied to one entity, with its owner and its compliance status. This is the table for 
+- [sn_compliance_m2m_statement_citation](tables/sn_compliance_m2m_statement_citation.md) — Control Objective to Citation: Link between a control objective and a citation. It shows which regulations a control objective helps to meet.
+- [sn_compliance_policy](tables/sn_compliance_policy.md) — Policy: An internal policy, standard or procedure, with its owner, approval, validity and publication.
+- [sn_compliance_policy_statement](tables/sn_compliance_policy_statement.md) — Control objective: A control objective: one requirement the organisation sets itself, such as a maximum password age. Controls are created 
 - [sn_doc_task](tables/sn_doc_task.md) — Document Task: A task asking one participant to fill in, review or sign a document generated from a Document Templates template (for ex
+- [sn_grc_content](tables/sn_grc_content.md) — Content: Parent class of the GRC library: control objectives, citations and risk statements. A content record says what applies i
+- [sn_grc_document](tables/sn_grc_document.md) — Document: Parent class of GRC documents: policies, authority documents (laws and standards) and risk frameworks.
+- [sn_grc_issue](tables/sn_grc_issue.md) — Issue: A GRC issue: something is wrong with a control, a risk, a policy or a third party and must be fixed or accepted. Issues 
+- [sn_grc_item](tables/sn_grc_item.md) — Item: Parent class of controls and risks: one library record applied to one entity. It carries the owner, the state and the li
+- [sn_grc_m2m_issue_base](tables/sn_grc_m2m_issue_base.md) — Issue to base object: Parent class for links between a GRC issue and other GRC records. The child table says what the issue is linked to.
+- [sn_grc_m2m_issue_item](tables/sn_grc_m2m_issue_item.md) — Issue to Item: Link between a GRC issue and a control or risk. Use it to find every control or risk an issue touches.
+- [sn_grc_profile](tables/sn_grc_profile.md) — Entity: An entity: anything the organisation wants to manage risk and compliance for, such as a server, a business application, 
+- [sn_risk_definition](tables/sn_risk_definition.md) — Risk Statement: A risk statement: a general risk in the library, such as loss of customer data. Risks are created from it for each entit
+- [sn_risk_m2m_risk_control](tables/sn_risk_m2m_risk_control.md) — Risk to Control: Link between a risk and a control that helps to reduce it.
+- [sn_risk_risk](tables/sn_risk_risk.md) — Risk: A risk: one risk statement applied to one entity, with its owner, scores and chosen response.
+- [sn_vdr_risk_asmt_assessment](tables/sn_vdr_risk_asmt_assessment.md) — External assessment: An external assessment of a third party (supplier): questionnaires and document requests are sent, answered and reviewed
 
 ### journal
 
@@ -253,12 +285,14 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [plugins/README.md](plugins/README.md) — Plugin index, inventory caveats, recommended plugins
 - [plugins/discovery.md](plugins/discovery.md) — Discovery
 - [plugins/discovery-tables.md](plugins/discovery-tables.md) — Discovery: columns of the new tables
+- [plugins/discovery-catalog.md](plugins/discovery-catalog.md) — Discovery: columns of the new tables
 - [plugins/software-asset-management.md](plugins/software-asset-management.md) — Software Asset Management
 - [plugins/service-mapping.md](plugins/service-mapping.md) — Service Mapping
 - [plugins/event-management.md](plugins/event-management.md) — Event Management
 - [plugins/itsm-applications.md](plugins/itsm-applications.md) — SOW ITSM Advanced Applications
 - [plugins/vulnerability-response-dependencies.md](plugins/vulnerability-response-dependencies.md) — Vulnerability Response Dependencies
 - [plugins/grc-profile-dependencies.md](plugins/grc-profile-dependencies.md) — GRC: GRC Profile Dependencies
+- [plugins/grc-profile-dependencies-catalog.md](plugins/grc-profile-dependencies-catalog.md) — GRC: GRC Profile Dependencies: columns of the new tables
 - [plugins/security-incident-response-dependencies.md](plugins/security-incident-response-dependencies.md) — Security Incident Response Dependencies
 - [plugins/security-incident-response-dependencies-catalog.md](plugins/security-incident-response-dependencies-catalog.md) — Security Incident Response Dependencies: columns of the new tables
 - [plugins/business-impact-analysis.md](plugins/business-impact-analysis.md) — GRC: Business Impact Analysis
@@ -267,6 +301,30 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [plugins/vulnerability-response-catalog.md](plugins/vulnerability-response-catalog.md) — Vulnerability Response: columns of the new tables
 - [plugins/security-incident-response.md](plugins/security-incident-response.md) — Security Incident Response
 - [plugins/security-incident-response-catalog.md](plugins/security-incident-response-catalog.md) — Security Incident Response: columns of the new tables
+- [plugins/ai-control-tower.md](plugins/ai-control-tower.md) — AI Control Tower
+- [plugins/ai-control-tower-catalog.md](plugins/ai-control-tower-catalog.md) — AI Control Tower: columns of the new tables
+- [plugins/configuration-compliance.md](plugins/configuration-compliance.md) — Configuration Compliance
+- [plugins/configuration-compliance-catalog.md](plugins/configuration-compliance-catalog.md) — Configuration Compliance: columns of the new tables
+- [plugins/customer-service-management.md](plugins/customer-service-management.md) — Customer Service Management
+- [plugins/customer-service-management-catalog.md](plugins/customer-service-management-catalog.md) — Customer Service Management: columns of the new tables
+- [plugins/field-service-management.md](plugins/field-service-management.md) — Field Service Management
+- [plugins/field-service-management-catalog.md](plugins/field-service-management-catalog.md) — Field Service Management: columns of the new tables
+- [plugins/grc-audit-management.md](plugins/grc-audit-management.md) — GRC: Audit Management
+- [plugins/grc-audit-management-catalog.md](plugins/grc-audit-management-catalog.md) — GRC: Audit Management: columns of the new tables
+- [plugins/grc-policy-and-compliance.md](plugins/grc-policy-and-compliance.md) — GRC: Policy and Compliance Management
+- [plugins/grc-policy-and-compliance-catalog.md](plugins/grc-policy-and-compliance-catalog.md) — GRC: Policy and Compliance Management: columns of the new tables
+- [plugins/grc-risk-management.md](plugins/grc-risk-management.md) — GRC: Risk Management
+- [plugins/grc-risk-management-catalog.md](plugins/grc-risk-management-catalog.md) — GRC: Risk Management: columns of the new tables
+- [plugins/project-and-financial-management.md](plugins/project-and-financial-management.md) — Project, Portfolio and Financial Management
+- [plugins/project-and-financial-management-catalog.md](plugins/project-and-financial-management-catalog.md) — Project, Portfolio and Financial Management: columns of the new tables
+- [plugins/service-graph-connectors.md](plugins/service-graph-connectors.md) — Service Graph Connectors
+- [plugins/service-graph-connectors-catalog.md](plugins/service-graph-connectors-catalog.md) — Service Graph Connectors: columns of the new tables
+- [plugins/smart-assessments.md](plugins/smart-assessments.md) — Smart Assessment Engine
+- [plugins/smart-assessments-catalog.md](plugins/smart-assessments-catalog.md) — Smart Assessment Engine: columns of the new tables
+- [plugins/third-party-risk-management.md](plugins/third-party-risk-management.md) — Third-party Risk Management
+- [plugins/third-party-risk-management-catalog.md](plugins/third-party-risk-management-catalog.md) — Third-party Risk Management: columns of the new tables
+- [plugins/vulnerability-patch-orchestration.md](plugins/vulnerability-patch-orchestration.md) — Vulnerability Response Patch Orchestration
+- [plugins/vulnerability-patch-orchestration-catalog.md](plugins/vulnerability-patch-orchestration-catalog.md) — Vulnerability Response Patch Orchestration: columns of the new tables
 
 ## Queries
 
@@ -291,6 +349,9 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [queries/19-vulnerable-items-with-ci-ownership.md](queries/19-vulnerable-items-with-ci-ownership.md)
 - [queries/20-security-incidents-with-cis-and-observables.md](queries/20-security-incidents-with-cis-and-observables.md)
 - [queries/21-business-impact-analysis-rto-rpo.md](queries/21-business-impact-analysis-rto-rpo.md)
+- [queries/22-grc-controls-and-issues-for-ci.md](queries/22-grc-controls-and-issues-for-ci.md)
+- [queries/23-grc-risks-with-controls-and-ci.md](queries/23-grc-risks-with-controls-and-ci.md)
+- [queries/24-failed-configuration-tests-by-server.md](queries/24-failed-configuration-tests-by-server.md)
 - [queries/mssql/01-ci-ownership-and-cost-center.md](queries/mssql/01-ci-ownership-and-cost-center.md)
 - [queries/mssql/02-cost-center-rollup.md](queries/mssql/02-cost-center-rollup.md)
 - [queries/mssql/03-group-membership.md](queries/mssql/03-group-membership.md)
@@ -312,5 +373,8 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [queries/mssql/19-vulnerable-items-with-ci-ownership.md](queries/mssql/19-vulnerable-items-with-ci-ownership.md)
 - [queries/mssql/20-security-incidents-with-cis-and-observables.md](queries/mssql/20-security-incidents-with-cis-and-observables.md)
 - [queries/mssql/21-business-impact-analysis-rto-rpo.md](queries/mssql/21-business-impact-analysis-rto-rpo.md)
+- [queries/mssql/22-grc-controls-and-issues-for-ci.md](queries/mssql/22-grc-controls-and-issues-for-ci.md)
+- [queries/mssql/23-grc-risks-with-controls-and-ci.md](queries/mssql/23-grc-risks-with-controls-and-ci.md)
+- [queries/mssql/24-failed-configuration-tests-by-server.md](queries/mssql/24-failed-configuration-tests-by-server.md)
 - [queries/mssql/README.md](queries/mssql/README.md)
 - [queries/README.md](queries/README.md)

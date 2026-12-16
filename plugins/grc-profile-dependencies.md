@@ -47,13 +47,22 @@ The GRC applications (Risk, Policy and Compliance, Audit) need their own subscri
 
 | Table | What a row is | Written by |
 |---|---|---|
-| `planned_task` | A task with a planned start, end, duration, effort and cost, arranged in a parent-child tree. | Users in project or GRC task forms, plus the scheduling business rules that roll up dates and percent complete. |
+| [`planned_task`](../tables/planned_task.md) | A task with a planned start, end, duration, effort and cost, arranged in a parent-child tree. | Users in project or GRC task forms, plus the scheduling business rules that roll up dates and percent complete. |
 
 ## Tables added
 
 | Table | Label | Extends | Curated | Note |
 |---|---|---|---|---|
-| `planned_task` | Planned Task | [`task`](../tables/task.md) | no | Planned Task, extends task. Adds time, effort, cost, WBS, milestone, critical-path and dependency fields for planned work arranged in a tree. Dates and percent complete of a parent are rolled up from its children by business rules. |
+| [`planned_task`](../tables/planned_task.md) | Planned Task | [`task`](../tables/task.md) | yes | Planned Task, extends task. Adds time, effort, cost, WBS, milestone, critical-path and dependency fields for planned work arranged in a tree. Dates and percent complete of a parent are rolled up from its children by business rules. |
+
+## All tables of the application
+
+A `--prefix` export listed every table of these packages, whenever it was installed. Full list with each table's reference columns: [grc-profile-dependencies-catalog.md](grc-profile-dependencies-catalog.md).
+
+| Package | Tables | Own columns | Curated here |
+|---|---|---|---|
+| Planned Task | 4 | 93 | [`planned_task`](../tables/planned_task.md) |
+| Planned Task_v2 | 11 | 135 |  |
 
 ## Columns added to existing tables
 
@@ -88,61 +97,61 @@ _None found._
 
 ## Columns of the new tables
 
-### `planned_task` Planned Task
+### [`planned_task`](../tables/planned_task.md) Planned Task
 
 Extends [`task`](../tables/task.md). Inherited columns are not repeated here.
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `allow_dates_outside_schedule` | Allow dates outside schedule | boolean |  | When true the task's dates may fall outside the working schedule (inferred). |
-| `budget_cost` | Budget cost | currency |  | Budgeted cost of the task (inferred). |
-| `calculation_type` | Calculation | string |  | Whether dates and effort are calculated by the system (automatic) or entered by hand (manual). |
-| `capex_cost` | Planned capital | currency |  | Planned capital expenditure for the task (inferred from the label). |
-| `constraint_date` | Constraint date | glide_date_time |  | Date used together with the time constraint, for example the no-earlier-than date. |
-| `cost` | Total planned cost | currency |  | Total planned cost; belongs to the original Planned Task plugin. |
-| `critical_path` | Critical path | boolean |  | True when the task sits on the critical path of the schedule (inferred). |
-| `dependency` | Dependency | decoration |  | Decoration field that shows the task's predecessor and successor links; the links themselves live in planned_task_rel_planned_task (inferred). |
-| `duration` | Planned duration | glide_duration |  | Planned duration: how long the task is expected to take, entered by hand. |
-| `effort` | Planned effort | glide_duration |  | Planned effort: hours of work expected, entered by hand. |
-| `end` | end date | glide_date |  | Date-only copy of the planned end, kept for date-based reports (inferred). |
-| `end_date` | Planned end date | glide_date_time |  | Planned end date and time. For a child task it is derived from the planned start and the planned duration; for a parent it is rolled up from its children. |
-| `end_date_derived_from` | End date derived from | reference | `planned_task` | The task whose end date this task's end date was taken from (inferred). |
-| `has_conflict` | Has Issue | boolean |  | True when the schedule has an issue, such as a date that breaks a constraint or a dependency (inferred). |
-| `html_description` | HTML description | html |  | Rich-text description of the task. |
-| `key_milestone` | Key milestone | boolean |  | Marks the task as a key milestone (inferred). |
-| `level` | Level | integer |  | Depth of the task in the task tree (inferred). |
-| `milestone` | Milestone | boolean |  | Marks the task as a milestone, a point in time rather than work (inferred). |
-| `model_id` | Model ID | reference | [`cmdb_model`](../tables/cmdb_model.md) | Hardware model (cmdb_model) the planned task relates to; belongs to the original Planned Task plugin (inferred). |
-| `mpp_task_id` | MPP task id | integer |  | Identifier of the task in an imported Microsoft Project file (inferred). |
-| `opex_cost` | Planned operating | currency |  | Planned operating expenditure for the task (inferred from the label). |
-| `orig_sys_id` | Orig sys ID | reference | `planned_task` | The planned task this one was copied from, for example when creating a baseline or a copy (inferred). |
-| `orig_top_task_id` | Orig top task ID | reference | `planned_task` | The top-level task of the tree this task was copied from (inferred). |
-| `override_status` | Override status | boolean |  | When true the status colour is set by hand instead of being calculated (inferred). |
-| `percent_complete` | Percent complete | percent_complete |  | Progress of the task in percent. A parent's value is rolled up from its children, weighted by planned duration; a child's value is entered by hand. |
-| `relation_applied` | Relation applied | reference | `planned_task_rel_planned_task` | Dependency record (planned_task_rel_planned_task) that most recently shaped this task's dates (inferred). |
-| `remaining_duration` | Remaining duration | glide_duration |  | Planned duration minus actual duration: the time left. |
-| `remaining_effort` | Remaining effort | glide_duration |  | Planned effort minus actual effort: the work left. |
-| `rollup` | Rollup | boolean |  | True for a parent task whose values are rolled up from its children (inferred). |
-| `run_calc_brs` | Run calculation brs | boolean |  | Internal flag that triggers the calculation business rules on the next save (inferred). Do not set by hand. |
-| `schedule_end_date` | Original end date | glide_date_time |  | Original (baseline) end date, kept when the plan is rescheduled (inferred from the label). |
-| `schedule_start_date` | Original start date | glide_date_time |  | Original (baseline) start date, kept when the plan is rescheduled (inferred from the label). |
-| `shadow` | Shadow | boolean |  | Marks a shadow copy of a task, used by the scheduling code rather than by people (inferred). |
-| `software_model` | Software Model | reference | [`cmdb_software_product_model`](../tables/cmdb_software_product_model.md) | Software product model (cmdb_software_product_model) the planned task relates to; belongs to the original Planned Task plugin (inferred). |
-| `start` | start date | glide_date |  | Date-only copy of the planned start, kept for date-based reports (inferred). |
-| `start_date` | Planned start date | glide_date_time |  | Planned start date and time. When the task has an actual start, the planned end is calculated from that instead. |
-| `start_date_derived_from` | Start date derived from | reference | `planned_task` | The task whose start date this task's start date was taken from (inferred). |
-| `status` | Status | string |  | Health colour of the task: green, yellow, red or no status. |
-| `sub_tree_root` | Sub tree root | reference | `planned_task` | Root of the sub-tree this task belongs to (inferred). |
-| `task` | Task | composite_field |  | Composite display field that joins the short description and number of the task (added by Planned Task v2). |
-| `time_constraint` | Time constraint | string |  | Scheduling constraint: start as soon as possible, start no earlier than, start no later than, or start on a specific date. Works with the constraint date. |
-| `time_zone` | Time Zone | string |  | Time zone used when the task's dates are calculated (inferred). |
-| `top_task` | Top task | reference | `planned_task` | Top-level task of the tree this task belongs to; empty or itself on the root. |
-| `version` | Version | integer |  | Version counter of the task, bumped on baseline or copy operations (inferred). |
-| `wbs` | WBS | string |  | Work breakdown structure code such as 1.2.3, showing the task's place in the tree. |
-| `wbs_order` | WBS Order | integer |  | Sort position of the task among its siblings in the WBS (inferred). |
-| `work_cost` | Actual cost | currency |  | Actual cost booked against the task so far. |
-| `work_duration` | Actual duration | glide_duration |  | Actual duration so far, calculated from the time since the task became active. |
-| `work_effort` | Actual effort | glide_duration |  | Actual effort spent so far, entered by hand. |
+| `allow_dates_outside_schedule` | Allow dates outside schedule | boolean |  | If true, the task may start or end outside the working hours of its schedule. |
+| `budget_cost` | Budget cost | currency |  | Budgeted amount or first cost estimate. |
+| `calculation_type` | Calculation | string |  | Whether dates and duration are calculated by the planning engine or entered by hand. |
+| `capex_cost` | Planned capital | currency |  | Planned capital expenditure. |
+| `constraint_date` | Constraint date | glide_date_time |  | Date used by time_constraint to fix or limit the start. |
+| `cost` | Total planned cost | currency |  | Total planned cost; rolled up from child tasks when roll-up is on. |
+| `critical_path` | Critical path | boolean |  | True if a delay of this task delays the whole plan. |
+| `dependency` | Dependency | decoration |  | Display helper for predecessor tasks; holds no usable data. |
+| `duration` | Planned duration | glide_duration |  | Planned duration. |
+| `effort` | Planned effort | glide_duration |  | Planned work effort. |
+| `end` | end date | glide_date |  | Date part of end_date. |
+| `end_date` | Planned end date | glide_date_time |  | Planned end date and time. |
+| `end_date_derived_from` | End date derived from | reference | [`planned_task`](../tables/planned_task.md) | Task whose dates determine this task's end date. |
+| `has_conflict` | Has Issue | boolean |  | True if planning found a conflict for this task. |
+| `html_description` | HTML description | html |  | Formatted description. |
+| `key_milestone` | Key milestone | boolean |  | Marks a milestone as a key one for reporting. |
+| `level` | Level | integer |  | Depth in the task tree. |
+| `milestone` | Milestone | boolean |  | True if the task is a milestone (a point in time without duration). |
+| `model_id` | Model ID | reference | [`cmdb_model`](../tables/cmdb_model.md) | Product model the task relates to. |
+| `mpp_task_id` | MPP task id | integer |  | Task number from an imported Microsoft Project file. |
+| `opex_cost` | Planned operating | currency |  | Planned operating expenditure. |
+| `orig_sys_id` | Orig sys ID | reference | [`planned_task`](../tables/planned_task.md) | Task this one was copied from. |
+| `orig_top_task_id` | Orig top task ID | reference | [`planned_task`](../tables/planned_task.md) | Top task of the plan this one was copied from. |
+| `override_status` | Override status | boolean |  | True if the status colour was set by hand instead of calculated. |
+| `percent_complete` | Percent complete | percent_complete |  | Progress in percent. |
+| `relation_applied` | Relation applied | reference | `planned_task_rel_planned_task` | Dependency record that last moved this task's dates. |
+| `remaining_duration` | Remaining duration | glide_duration |  | Duration still to go. |
+| `remaining_effort` | Remaining effort | glide_duration |  | Effort still to go. |
+| `rollup` | Rollup | boolean |  | True if the task has children and takes calculated values from them. |
+| `run_calc_brs` | Run calculation brs | boolean |  | Internal switch for the calculation business rules. |
+| `schedule_end_date` | Original end date | glide_date_time |  | End date as first planned. |
+| `schedule_start_date` | Original start date | glide_date_time |  | Start date as first planned. |
+| `shadow` | Shadow | boolean |  | Internal flag for a placeholder copy of a task. |
+| `software_model` | Software Model | reference | [`cmdb_software_product_model`](../tables/cmdb_software_product_model.md) | Software product model the task relates to. |
+| `start` | start date | glide_date |  | Date part of start_date. |
+| `start_date` | Planned start date | glide_date_time |  | Planned start date and time. |
+| `start_date_derived_from` | Start date derived from | reference | [`planned_task`](../tables/planned_task.md) | Task whose dates determine this task's start date. |
+| `status` | Status | string |  | Health colour of the task. This is not the workflow state; that is task.state. |
+| `sub_tree_root` | Sub tree root | reference | [`planned_task`](../tables/planned_task.md) | Root of the sub-plan this task belongs to. |
+| `task` | Task | composite_field |  | Form layout helper; holds no usable data. |
+| `time_constraint` | Time constraint | string |  | Rule that decides how the start date is set. |
+| `time_zone` | Time Zone | string |  | Time zone used for planning. |
+| `top_task` | Top task | reference | [`planned_task`](../tables/planned_task.md) | Highest parent task of the plan, often the project. |
+| `version` | Version | integer |  | Version number of the plan record. |
+| `wbs` | WBS | string |  | Position in the work breakdown structure, such as 1.2.3. |
+| `wbs_order` | WBS Order | integer |  | Sort order within the same work breakdown level. |
+| `work_cost` | Actual cost | currency |  | Actual cost; rolled up from child tasks when roll-up is on. |
+| `work_duration` | Actual duration | glide_duration |  | Actual duration. |
+| `work_effort` | Actual effort | glide_duration |  | Actual work effort. |
 
 ## Notes for models
 

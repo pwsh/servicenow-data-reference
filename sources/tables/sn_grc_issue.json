@@ -1,0 +1,620 @@
+{
+  "table": "sn_grc_issue",
+  "label": "Issue",
+  "extends": "planned_task",
+  "group": "grc",
+  "description": "A GRC issue: something is wrong with a control, a risk, a policy or a third party and must be fixed or accepted. Issues are raised by hand, by audits or by failed indicators and attestations. It is a task, so it has an assignee, due date and work notes.",
+  "display_field": "number",
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/audit-management/issue-form.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Profiles plugin.",
+    "State values (task.state on this table): 1 New, 2 Analyze, 5 Respond, 0 Review, 3 Closed Complete, 4 Cancelled. Review is 0, so do not treat 0 as empty. Use active = true for open issues.",
+    "Two sets of owners: issue_manager and issue_manager_group oversee the issue; assigned_to and assignment_group (from task) fix it.",
+    "Not an incident or problem. There is no reference from sn_grc_issue to incident or problem.",
+    "The issue holds one item, one entity and one policy directly. Further items are linked through sn_grc_m2m_issue_item.",
+    "Remediation work is tracked in sn_grc_task (reference issue; not curated)."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_grc_profile",
+      "via": "sn_grc_issue.profile -> sn_grc_profile",
+      "why": "Entity, and through it the CI"
+    },
+    {
+      "table": "sn_grc_item",
+      "via": "sn_grc_issue.item -> sn_grc_item",
+      "why": "Control or risk the issue was raised on"
+    },
+    {
+      "table": "sn_grc_m2m_issue_item",
+      "via": "sn_grc_m2m_issue_item.sn_grc_issue -> sn_grc_issue",
+      "why": "All related controls and risks"
+    },
+    {
+      "table": "sn_audit_engagement",
+      "via": "sn_grc_issue.sn_audit_engagement -> sn_audit_engagement",
+      "why": "Audit the issue belongs to"
+    },
+    {
+      "table": "sn_grc_task",
+      "via": "sn_grc_task.issue -> sn_grc_issue",
+      "why": "Remediation tasks (not curated)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "action_plan",
+      "label": "Action plan",
+      "type": "html",
+      "choice": false,
+      "reference": null,
+      "description": "Plan for fixing the issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 65536,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "authority_document",
+      "label": "Authority document",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_authority_document",
+      "description": "Regulation or standard the issue relates to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "calculated_risk_rating",
+      "label": "Calculated Risk Rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_issue_rating",
+      "description": "Rating calculated by the application.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "classification",
+      "label": "Classification",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "GRC function that owns the issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Compliance"
+        },
+        {
+          "value": "2",
+          "label": "Risk"
+        },
+        {
+          "value": "3",
+          "label": "Audit"
+        },
+        {
+          "value": "4",
+          "label": "Vendor Risk"
+        },
+        {
+          "value": "40",
+          "label": "Business continuity management"
+        }
+      ]
+    },
+    {
+      "name": "confidential_user_groups",
+      "label": "Allowed groups",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Groups that may read a confidential issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "confidential_users",
+      "label": "Allowed users",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who may read a confidential issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "confirmed_date",
+      "label": "Confirmed date",
+      "type": "glide_date_time",
+      "choice": false,
+      "reference": null,
+      "description": "When the issue moved to Analyze.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "content",
+      "label": "Control Objective/Risk Statement",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_content",
+      "description": "Control objective or risk statement behind the issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "created_manually",
+      "label": "Created manually",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if a person created the issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "document",
+      "label": "Document",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_document",
+      "description": "Policy, framework or other GRC document behind the issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "executive_owner",
+      "label": "Executive owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Senior leader accountable for the outcome.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "explanation",
+      "label": "Explanation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Reason for the chosen response.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1500,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "functional_domain",
+      "label": "Functional domain",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_grc_functional_domain",
+      "description": "GRC areas in whose workspaces the issue appears.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "group_level",
+      "label": "Group level",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the issue is standalone, a parent or a child in an issue group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "10",
+          "label": "Standalone issue"
+        },
+        {
+          "value": "20",
+          "label": "Parent issue"
+        },
+        {
+          "value": "30",
+          "label": "Child issue"
+        }
+      ]
+    },
+    {
+      "name": "is_confidential",
+      "label": "Confidential",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if access is limited to the allowed users and groups.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "is_group",
+      "label": "Is group",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the issue is a group of issues.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "is_reparenting_group",
+      "label": "Is reparenting group",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Internal flag while issues move between groups.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "issue_group_rule",
+      "label": "Issue group rule",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_issue_group_rule",
+      "description": "Rule that grouped the issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "issue_manager",
+      "label": "Issue manager",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person who manages and reviews the issue. The person fixing it is task.assigned_to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "issue_manager_group",
+      "label": "Issue manager group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group that manages and reviews the issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "issue_rating",
+      "label": "Issue rating",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_issue_rating",
+      "description": "Severity rating; it also drives the due date.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "issue_source",
+      "label": "Issue source",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_grc_choice",
+      "description": "What raised the issue, for example a failed indicator, attestation or control test.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "issue_type",
+      "label": "Issue type",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Kind of failure or gap.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "7",
+          "label": "Control design effectiveness failure"
+        },
+        {
+          "value": "8",
+          "label": "Control operative effectiveness failure"
+        },
+        {
+          "value": "11",
+          "label": "Control does not meet requirement"
+        },
+        {
+          "value": "9",
+          "label": "Control does not exist"
+        },
+        {
+          "value": "2",
+          "label": "Non-compliance to a regulation"
+        },
+        {
+          "value": "3",
+          "label": "Non-compliance to a policy"
+        },
+        {
+          "value": "4",
+          "label": "Improvement or suggestion to an existing policy"
+        },
+        {
+          "value": "5",
+          "label": "Recommendation for a new policy"
+        },
+        {
+          "value": "6",
+          "label": "Process optimization or improvement"
+        },
+        {
+          "value": "12",
+          "label": "Observation"
+        },
+        {
+          "value": "13",
+          "label": "Data Breach"
+        },
+        {
+          "value": "15",
+          "label": "Fraud"
+        },
+        {
+          "value": "16",
+          "label": "Misstatement"
+        },
+        {
+          "value": "17",
+          "label": "Training"
+        },
+        {
+          "value": "14",
+          "label": "Documentation"
+        },
+        {
+          "value": "1",
+          "label": "Risk issue"
+        },
+        {
+          "value": "10",
+          "label": "Other"
+        },
+        {
+          "value": "18",
+          "label": "Metrics threshold breach"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "label": "Control/Risk",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_item",
+      "description": "The control or risk the issue was raised on. An issue can relate to more items through sn_grc_m2m_issue_item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "management_method",
+      "label": "Management method",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "For groups: whether the parent or each child is worked on.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "10",
+          "label": "Manage parent"
+        },
+        {
+          "value": "20",
+          "label": "Manage child"
+        }
+      ]
+    },
+    {
+      "name": "parent_issue",
+      "label": "Parent issue",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_issue",
+      "description": "Parent issue in a group.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "policy",
+      "label": "Policy",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_compliance_policy",
+      "description": "Policy the issue relates to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "profile",
+      "label": "Entity",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_profile",
+      "description": "Entity the issue was raised on; follow it to sn_grc_profile.cmdb_ci to reach the CI.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "recommendation",
+      "label": "Recommendation",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Suggested fix.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1500,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "response",
+      "label": "Response",
+      "type": "integer",
+      "choice": true,
+      "reference": null,
+      "description": "Decision to fix the issue or accept it.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Remediate"
+        },
+        {
+          "value": "2",
+          "label": "Accept"
+        }
+      ]
+    },
+    {
+      "name": "sn_audit_engagement",
+      "label": "Engagement",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_audit_engagement",
+      "description": "Audit engagement the issue belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Audit Management"
+    },
+    {
+      "name": "substate",
+      "label": "Substate",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Detail of the state, for an information request between manager and assignee.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Information requested"
+        },
+        {
+          "value": "2",
+          "label": "Information provided"
+        }
+      ]
+    },
+    {
+      "name": "user_hierarchy_1",
+      "label": "User hierarchy 1",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_user_hierarchy",
+      "description": "Internal link used for access through the user hierarchy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "user_hierarchy_2",
+      "label": "User hierarchy 2",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_user_hierarchy",
+      "description": "Internal link used for access through the user hierarchy.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "user_hierarchy_status",
+      "label": "User hierarchy status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Processing status of the user hierarchy links.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "1",
+          "label": "Processed"
+        },
+        {
+          "value": "2",
+          "label": "Awaiting processing"
+        }
+      ]
+    }
+  ],
+  "plugin": "GRC: Profiles"
+}

@@ -69,6 +69,28 @@
    "confidence": "instance"
   },
   {
+   "name": "sccm_group_id",
+   "label": "Sccm group ID",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_instance",
+   "confidence": "instance",
+   "plugin": "Service Graph Connector for Microsoft SCCM",
+   "description": "Group identifier from Microsoft SCCM."
+  },
+  {
+   "name": "sccm_timestamp",
+   "label": "SCCM TimeStamp",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "cmdb_software_instance",
+   "confidence": "instance",
+   "plugin": "Service Graph Connector for Microsoft SCCM",
+   "description": "Timestamp from Microsoft SCCM."
+  },
+  {
    "name": "sys_id",
    "label": "Sys ID",
    "type": "GUID",

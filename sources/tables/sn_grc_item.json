@@ -1,0 +1,376 @@
+{
+  "table": "sn_grc_item",
+  "label": "Item",
+  "extends": null,
+  "group": "grc",
+  "description": "Parent class of controls and risks: one library record applied to one entity. It carries the owner, the state and the link to the entity.",
+  "display_field": "name",
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Profiles plugin.",
+    "Instance check: label: The docs call this table \"Control/Risk\"; the instance label is \"Item\".",
+    "Query the child table when you know the kind: sn_compliance_control or sn_risk_risk. Both inherit profile, content, owner, owning_group, state and status from here.",
+    "A control objective that applies to 50 servers gives 50 controls. Count items for coverage and content for the number of requirements.",
+    "Common controls (item_function = 1) are shared: extra entities are linked through sn_grc_m2m_item_entity, not through profile (label and structure; not checked in data)."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_grc_profile",
+      "via": "sn_grc_item.profile -> sn_grc_profile",
+      "why": "Entity, and through it the CI"
+    },
+    {
+      "table": "sn_grc_content",
+      "via": "sn_grc_item.content -> sn_grc_content",
+      "why": "Control objective or risk statement"
+    },
+    {
+      "table": "sn_grc_m2m_item_entity",
+      "via": "sn_grc_m2m_item_entity.item -> sn_grc_item",
+      "why": "Further entities of common items (not curated)"
+    },
+    {
+      "table": "sn_grc_indicator",
+      "via": "sn_grc_indicator.item -> sn_grc_item",
+      "why": "Automated checks of the item (not curated)"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True while the control or risk is in use.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "additional_information",
+      "label": "Additional Information",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Extra free text.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "attestation",
+      "label": "Attestation",
+      "type": "reference",
+      "choice": false,
+      "reference": "asmt_metric_type",
+      "description": "Classic questionnaire used to attest the item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Category of the item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "classification",
+      "label": "Classification",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Classification of the item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "comments",
+      "label": "Additional comments",
+      "type": "journal_input",
+      "choice": false,
+      "reference": null,
+      "description": "Journal comments.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "content",
+      "label": "Control objective/Risk statement",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_content",
+      "description": "The library record this item was created from: a control objective for a control, a risk statement for a risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "created_one_off",
+      "label": "Created Manually",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if somebody created the item by hand instead of generating it from content and entity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Description of the item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "functional_domain",
+      "label": "Functional domain",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_grc_functional_domain",
+      "description": "GRC areas in whose workspaces the item appears.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "instance",
+      "label": "Instance of content",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the item is an instance of a content record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "item_function",
+      "label": "Function",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Standard item or common item. A common control is shared by several entities.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Standard"
+        },
+        {
+          "value": "1",
+          "label": "Common"
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the control or risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 250,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Record number.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "owner",
+      "label": "Owner",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person responsible for the control or risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "owning_group",
+      "label": "Owning group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group responsible for the control or risk.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "profile",
+      "label": "Entity",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_profile",
+      "description": "The entity the control or risk applies to. Follow it to sn_grc_profile.cmdb_ci to reach the CI.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "profile_type",
+      "label": "Entity type",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_profile_type",
+      "description": "Entity type the item is attached to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "respondents",
+      "label": "Respondents",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "People who answer the attestation or assessment.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "retired_manually",
+      "label": "Retired manually",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if somebody retired the item by hand.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "smart_assessment",
+      "label": "Attestation",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_smart_asmt_template",
+      "description": "Smart Assessment template used for attestation.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text list of the entity types the item came from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 500,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "source_list",
+      "label": "Entity type",
+      "type": "glide_list",
+      "choice": false,
+      "reference": "sn_grc_profile_type",
+      "description": "Entity types the item came from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1024,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Workflow state; controls and risks define different values (see their own pages).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Policy and Compliance Management"
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Result status; for controls compliant, non_compliant or not_applicable.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "sync_with_entity_owner",
+      "label": "Sync with entity owner",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "If true, the owner follows the owner of the entity.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "reference",
+      "choice": true,
+      "reference": "sn_grc_choice",
+      "description": "Type of the item.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    }
+  ],
+  "plugin": "GRC: Profiles"
+}

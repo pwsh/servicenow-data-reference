@@ -39,6 +39,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | `object_id` | string |  | `cmdb_ci_vm_object` |
 | `server` | reference | `cmdb_ci_server` | `cmdb_ci_vm_object` |
 | `persistence_type` | string |  | `cmdb_ci_vm_object` |
+| `cloud_service_account` | reference | `cmdb_ci_cloud_service_account` | `cmdb_ci_vm_object` |
+| `logical_datacenter` | reference | `cmdb_ci_logical_datacenter` | `cmdb_ci_vm_object` |
 | `name` | string |  | `cmdb_ci` |
 | `asset_tag` | string |  | `cmdb_ci` |
 | `serial_number` | string |  | `cmdb_ci` |
@@ -126,6 +128,8 @@ These come from parent classes (or are platform system fields) and can be querie
 | Column | → Table | Display with |
 |---|---|---|
 | `server` | `cmdb_ci_server` | `server.name` |
+| `cloud_service_account` | `cmdb_ci_cloud_service_account` | `cloud_service_account.name` |
+| `logical_datacenter` | `cmdb_ci_logical_datacenter` | `logical_datacenter.?` |
 | `model_id` | `cmdb_model` | `model_id.display_name` |
 | `manufacturer` | `core_company` | `manufacturer.name` |
 | `vendor` | `core_company` | `vendor.name` |
@@ -158,6 +162,7 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `cmdb_ci_avi_controller` | `avi_cluster` | `cmdb_ci_avi_controller_cluster` |
 | `cmdb_ci_avi_tenant` | `avi_cluster` | `cmdb_ci_avi_controller_cluster` |
+| `cmdb_ci_hardware` | `cmdb_ci_vm_object` | `cmdb_ci_vm_object` |
 | `alm_asset` | `ci` | `cmdb_ci` |
 | `cmdb_ci` | `duplicate_of` | `cmdb_ci` |
 | `cmdb_ci_db_catalog` | `database_instance` | `cmdb_ci` |
@@ -175,8 +180,12 @@ These come from parent classes (or are platform system fields) and can be querie
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
+| `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_app_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_detection` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vul_remediation_task` | `cmdb_ci` | `cmdb_ci` |
 | `sn_vul_vulnerable_item` | `cmdb_ci` | `cmdb_ci` |
+| `sn_vulc_result` | `cmdb_ci` | `cmdb_ci` |
 | `svc_ci_assoc` | `ci_id` | `cmdb_ci` |
 | `task` | `cmdb_ci` | `cmdb_ci` |
 | `task_ci` | `ci_item` | `cmdb_ci` |

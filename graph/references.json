@@ -28,6 +28,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_customerservice_case",
+  "column": "asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "alm_asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "alm_license",
   "column": "merged_into",
   "to_table": "alm_license",
@@ -56,8 +70,36 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_grc_content",
+  "column": "attestation",
+  "to_table": "asmt_metric_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "attestation",
+  "to_table": "asmt_metric_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "service_offering",
   "column": "contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "ast_contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "insurance_contract",
   "to_table": "ast_contract",
   "type": "reference",
   "confidence": "instance"
@@ -140,7 +182,28 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_customerservice_case",
+  "column": "caused_by",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "change",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_si_incident",
+  "column": "change_request",
+  "to_table": "change_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result_group",
   "column": "change_request",
   "to_table": "change_request",
   "type": "reference",
@@ -294,6 +357,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_grc_profile",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_detection",
   "column": "cmdb_ci",
   "to_table": "cmdb_ci",
@@ -301,7 +378,21 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vul_remediation_task",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_vulnerable_item",
+  "column": "cmdb_ci",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
   "column": "cmdb_ci",
   "to_table": "cmdb_ci",
   "type": "reference",
@@ -357,8 +448,22 @@
   "confidence": "instance"
  },
  {
+  "from_table": "cmdb_ci_lb_service",
+  "column": "avi_tenant",
+  "to_table": "cmdb_ci_avi_tenant",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_business_app",
   "column": "platform_host",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "business_application",
   "to_table": "cmdb_ci_business_app",
   "type": "reference",
   "confidence": "instance"
@@ -372,6 +477,20 @@
  },
  {
   "from_table": "sn_vul_entry",
+  "column": "business_applications",
+  "to_table": "cmdb_ci_business_app",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_test",
+  "column": "business_application",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_test",
   "column": "business_applications",
   "to_table": "cmdb_ci_business_app",
   "type": "glide_list",
@@ -395,6 +514,34 @@
   "from_table": "cmdb_ci_business_process",
   "column": "parent",
   "to_table": "cmdb_ci_business_process",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_cloud_service_account",
+  "column": "accessor_account",
+  "to_table": "cmdb_ci_cloud_service_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_cloud_service_account",
+  "column": "parent_account",
+  "to_table": "cmdb_ci_cloud_service_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_db_instance",
+  "column": "cloud_service_account",
+  "to_table": "cmdb_ci_cloud_service_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_vm_object",
+  "column": "cloud_service_account",
+  "to_table": "cmdb_ci_cloud_service_account",
   "type": "reference",
   "confidence": "instance"
  },
@@ -437,6 +584,20 @@
   "from_table": "cmdb_ci_lb_pool",
   "column": "service",
   "to_table": "cmdb_ci_lb_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_db_instance",
+  "column": "logical_datacenter",
+  "to_table": "cmdb_ci_logical_datacenter",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_vm_object",
+  "column": "logical_datacenter",
+  "to_table": "cmdb_ci_logical_datacenter",
   "type": "reference",
   "confidence": "instance"
  },
@@ -588,6 +749,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vulc_test",
+  "column": "service",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_test",
+  "column": "services",
+  "to_table": "cmdb_ci_service",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "svc_ci_assoc",
   "column": "service_id",
   "to_table": "cmdb_ci_service",
@@ -619,6 +794,13 @@
   "from_table": "cmdb_ci_vmware_instance",
   "column": "vcenter_ref",
   "to_table": "cmdb_ci_vcenter",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_hardware",
+  "column": "cmdb_ci_vm_object",
+  "to_table": "cmdb_ci_vm_object",
   "type": "reference",
   "confidence": "instance"
  },
@@ -672,6 +854,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "planned_task",
+  "column": "model_id",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_cat_item",
   "column": "model",
   "to_table": "cmdb_model",
@@ -688,6 +877,20 @@
  {
   "from_table": "sm_task",
   "column": "template",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "product",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "product_model",
   "to_table": "cmdb_model",
   "type": "reference",
   "confidence": "instance"
@@ -791,6 +994,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "planned_task",
+  "column": "software_model",
+  "to_table": "cmdb_software_product_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_software_product_model",
   "column": "license_type",
   "to_table": "cmdb_sw_license_calculation",
@@ -882,6 +1092,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_grc_profile",
+  "column": "cmn_department",
+  "to_table": "cmn_department",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_si_incident",
   "column": "department",
   "to_table": "cmn_department",
@@ -938,6 +1155,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_grc_profile",
+  "column": "cmn_location",
+  "to_table": "cmn_location",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_user",
   "column": "location",
   "to_table": "cmn_location",
@@ -949,6 +1173,13 @@
   "column": "location",
   "to_table": "cmn_location",
   "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_location",
+  "column": "type",
+  "to_table": "cmn_location_type",
+  "type": "glide_list",
   "confidence": "instance"
  },
  {
@@ -1107,6 +1338,13 @@
  },
  {
   "from_table": "cmdb_model",
+  "column": "company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_model",
   "column": "manufacturer",
   "to_table": "core_company",
   "type": "reference",
@@ -1169,6 +1407,27 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_grc_profile",
+  "column": "core_company",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "vendor",
+  "to_table": "core_company",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sys_user",
   "column": "company",
   "to_table": "core_company",
@@ -1190,9 +1449,107 @@
   "confidence": "instance"
  },
  {
+  "from_table": "alm_asset",
+  "column": "consumer",
+  "to_table": "csm_consumer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_location",
+  "column": "consumer",
+  "to_table": "csm_consumer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "consumer",
+  "to_table": "csm_consumer",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "related_party_consumers",
+  "to_table": "csm_consumer",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "account",
+  "to_table": "customer_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "customer_account",
+  "column": "account_parent",
+  "to_table": "customer_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "customer_contact",
+  "column": "account",
+  "to_table": "customer_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "account",
+  "to_table": "customer_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "partner",
+  "to_table": "customer_account",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "alm_asset",
+  "column": "primary_contact",
+  "to_table": "customer_contact",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "customer_account",
+  "column": "primary_contact",
+  "to_table": "customer_contact",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "contact",
+  "to_table": "customer_contact",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "partner_contact",
+  "to_table": "customer_contact",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_appl",
   "column": "classifier",
   "to_table": "discovery_classy_proc",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmdb_ci_cloud_service_account",
+  "column": "discovery_credentials",
+  "to_table": "discovery_credentials",
   "type": "reference",
   "confidence": "instance"
  },
@@ -1226,6 +1583,13 @@
  },
  {
   "from_table": "incident_task",
+  "column": "incident",
+  "to_table": "incident",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
   "column": "incident",
   "to_table": "incident",
   "type": "reference",
@@ -1274,7 +1638,42 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_audit_engagement",
+  "column": "kb_article",
+  "to_table": "kb_knowledge",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "kb_article_draft",
+  "to_table": "kb_knowledge",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy",
+  "column": "kb_article",
+  "to_table": "kb_knowledge",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "kb_knowledge",
+  "column": "kb_knowledge_base",
+  "to_table": "kb_knowledge_base",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "kb_knowledge_base",
+  "to_table": "kb_knowledge_base",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy",
   "column": "kb_knowledge_base",
   "to_table": "kb_knowledge_base",
   "type": "reference",
@@ -1365,6 +1764,69 @@
   "confidence": "instance"
  },
  {
+  "from_table": "planned_task",
+  "column": "end_date_derived_from",
+  "to_table": "planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "planned_task",
+  "column": "orig_sys_id",
+  "to_table": "planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "planned_task",
+  "column": "orig_top_task_id",
+  "to_table": "planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "planned_task",
+  "column": "start_date_derived_from",
+  "to_table": "planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "planned_task",
+  "column": "sub_tree_root",
+  "to_table": "planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "planned_task",
+  "column": "top_task",
+  "to_table": "planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "planned_task",
+  "column": "relation_applied",
+  "to_table": "planned_task_rel_planned_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "planned_task",
+  "column": "top_portfolio",
+  "to_table": "pm_portfolio",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "planned_task",
+  "column": "top_program",
+  "to_table": "pm_program",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "problem",
   "column": "prb_model",
   "to_table": "prb_model",
@@ -1394,6 +1856,13 @@
  },
  {
   "from_table": "problem_task",
+  "column": "problem",
+  "to_table": "problem",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
   "column": "problem",
   "to_table": "problem",
   "type": "reference",
@@ -1638,6 +2107,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_customerservice_case",
+  "column": "entitlement",
+  "to_table": "service_entitlement",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "task",
   "column": "service_offering",
   "to_table": "service_offering",
@@ -1680,9 +2156,44 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_customerservice_case",
+  "column": "sn_app_cs_social_social_profile",
+  "to_table": "sn_app_cs_social_social_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sm_task",
   "column": "appointment",
   "to_table": "sn_apptmnt_booking_appointment_booking",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "project",
+  "to_table": "sn_audit_advanced_engagement_project",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "top_plan",
+  "to_table": "sn_audit_advanced_plan",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "sn_audit_engagement",
+  "to_table": "sn_audit_engagement",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "report_template",
+  "to_table": "sn_audit_report_template",
   "type": "reference",
   "confidence": "instance"
  },
@@ -1869,6 +2380,125 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_compliance_policy",
+  "column": "article_template",
+  "to_table": "sn_compliance_article_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "authority_document",
+  "to_table": "sn_compliance_authority_document",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_m2m_statement_citation",
+  "column": "sn_compliance_citation",
+  "to_table": "sn_compliance_citation",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_control",
+  "column": "source_control",
+  "to_table": "sn_compliance_control",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_m2m_risk_control",
+  "column": "sn_compliance_control",
+  "to_table": "sn_compliance_control",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy",
+  "column": "parent",
+  "to_table": "sn_compliance_policy",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "policy",
+  "to_table": "sn_compliance_policy",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy",
+  "column": "policy_category",
+  "to_table": "sn_compliance_policy_category",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_m2m_statement_citation",
+  "column": "sn_compliance_policy_statement",
+  "to_table": "sn_compliance_policy_statement",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy_statement",
+  "column": "source_control_objective",
+  "to_table": "sn_compliance_policy_statement",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "consumer_profile",
+  "to_table": "sn_csm_consumer_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "case_report",
+  "to_table": "sn_customerservice_case_report",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "customer_account",
+  "column": "active_escalation",
+  "to_table": "sn_customerservice_escalation",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "active_account_escalation",
+  "to_table": "sn_customerservice_escalation",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "active_escalation",
+  "to_table": "sn_customerservice_escalation",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_escalation",
+  "column": "escalation_severity",
+  "to_table": "sn_customerservice_escalation_severity",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_escalation",
+  "column": "type",
+  "to_table": "sn_customerservice_escalation_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_doc_task",
   "column": "participant",
   "to_table": "sn_doc_participant",
@@ -1932,6 +2562,601 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_compliance_policy",
+  "column": "approval_rule",
+  "to_table": "sn_grc_appr_approval_configuration",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy",
+  "column": "audience",
+  "to_table": "sn_grc_audience",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "asessment_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "child_vendor_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "computed_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "engagement_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "external_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "overridden_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "risk_tier",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "tprm_industry",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "vendor_tier",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_citation",
+  "column": "series",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_citation",
+  "column": "standard",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "category",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "classification",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "type",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "category",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "classification",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "type",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "issue_source",
+  "to_table": "sn_grc_choice",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "category",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "classification",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "type",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "framework",
+  "to_table": "sn_grc_choice",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "computed_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "issue_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "original_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "overridden_risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "risk_rating",
+  "to_table": "sn_grc_choice",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "current_version",
+  "to_table": "sn_grc_content",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "parent",
+  "to_table": "sn_grc_content",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "content",
+  "to_table": "sn_grc_content",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "content",
+  "to_table": "sn_grc_content",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "document",
+  "to_table": "sn_grc_document",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "document",
+  "to_table": "sn_grc_document",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "functional_domain",
+  "to_table": "sn_grc_functional_domain",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "functional_domain",
+  "to_table": "sn_grc_functional_domain",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "functional_domain",
+  "to_table": "sn_grc_functional_domain",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "functional_domain",
+  "to_table": "sn_grc_functional_domain",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "functional_domain",
+  "to_table": "sn_grc_functional_domain",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "functional_domain",
+  "to_table": "sn_grc_functional_domain",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "parent_issue",
+  "to_table": "sn_grc_issue",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_m2m_issue_base",
+  "column": "sn_grc_issue",
+  "to_table": "sn_grc_issue",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "issue_group_rule",
+  "to_table": "sn_grc_issue_group_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "issue_group_rule",
+  "to_table": "sn_grc_issue_group_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "calculated_risk_rating",
+  "to_table": "sn_grc_issue_rating",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "issue_rating",
+  "to_table": "sn_grc_issue_rating",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "item",
+  "to_table": "sn_grc_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_m2m_issue_item",
+  "column": "sn_grc_item",
+  "to_table": "sn_grc_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_m2m_issue_base",
+  "column": "source",
+  "to_table": "sn_grc_m2m_issue_base",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "profile",
+  "to_table": "sn_grc_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "profile",
+  "to_table": "sn_grc_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "profile_class",
+  "to_table": "sn_grc_profile_class",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "profile_type",
+  "to_table": "sn_grc_profile_type",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "source_list",
+  "to_table": "sn_grc_profile_type",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_content",
+  "column": "content_provider",
+  "to_table": "sn_grc_provider",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "content_provider",
+  "to_table": "sn_grc_provider",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "user_hierarchy_1",
+  "to_table": "sn_grc_user_hierarchy",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "user_hierarchy_2",
+  "to_table": "sn_grc_user_hierarchy",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_department",
+  "column": "sn_hr_integr_fw_source",
+  "to_table": "sn_hr_integr_fw_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "cmn_location",
+  "column": "sn_hr_integr_fw_source",
+  "to_table": "sn_hr_integr_fw_source",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_vulnerable_item",
+  "column": "preferred_patch_update",
+  "to_table": "sn_patch_dm_update",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "ara_risk_assessment",
+  "to_table": "sn_risk_advanced_risk_assessment_instance",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "sn_risk_calculated_score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "sn_risk_residual_score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "sn_risk_score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_definition",
+  "column": "impact",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_definition",
+  "column": "likelihood",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_definition",
+  "column": "residual_impact",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_definition",
+  "column": "residual_likelihood",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "calculated_score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "impact",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "likelihood",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "original_calculated_score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "original_residual_score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "original_score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "residual_impact",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "residual_likelihood",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "residual_score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "score",
+  "to_table": "sn_risk_criteria",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_definition",
+  "column": "source_risk_statement",
+  "to_table": "sn_risk_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "statement",
+  "to_table": "sn_risk_definition",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_m2m_risk_control",
+  "column": "sn_risk_risk",
+  "to_table": "sn_risk_risk",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_risk_risk",
+  "column": "source_risk",
+  "to_table": "sn_risk_risk",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_vulnerability",
   "column": "filter_group",
   "to_table": "sn_sec_cmn_filter_group",
@@ -1981,10 +3206,24 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vulc_result",
+  "column": "src_ci",
+  "to_table": "sn_sec_cmn_src_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_si_incident",
   "column": "integration_source",
   "to_table": "sn_sec_core_integration_item",
   "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "change_approval",
+  "to_table": "sn_sec_exception_change_approval",
+  "type": "reference",
   "confidence": "instance"
  },
  {
@@ -2002,9 +3241,37 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vulc_result_group",
+  "column": "change_approval",
+  "to_table": "sn_sec_exception_change_approval",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "auto_exception_rule",
+  "to_table": "sn_sec_exception_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_vulnerable_item",
   "column": "auto_exception_rule",
   "to_table": "sn_sec_exception_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "auto_exception_rule",
+  "to_table": "sn_sec_exception_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "integration_instance",
+  "to_table": "sn_sec_int_impl",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2037,6 +3304,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vulc_result",
+  "column": "integration_instance",
+  "to_table": "sn_sec_int_impl",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "integration",
+  "to_table": "sn_sec_int_integration",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_nvd_entry",
   "column": "sources",
   "to_table": "sn_sec_int_integration",
@@ -2051,7 +3332,35 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vulc_result",
+  "column": "integration",
+  "to_table": "sn_sec_int_integration",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result_group",
+  "column": "vulc_group_rule",
+  "to_table": "sn_sec_rem_task_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "assignment_rule",
+  "to_table": "sn_sec_wf_assign_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_vulnerable_item",
+  "column": "assignment_rule",
+  "to_table": "sn_sec_wf_assign_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
   "column": "assignment_rule",
   "to_table": "sn_sec_wf_assign_rule",
   "type": "reference",
@@ -2065,7 +3374,28 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vulc_test",
+  "column": "classification_rule",
+  "to_table": "sn_sec_wf_classification_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "ttr_applied_rule",
+  "to_table": "sn_sec_wf_ttr_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_vulnerable_item",
+  "column": "ttr_applied_rule",
+  "to_table": "sn_sec_wf_ttr_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
   "column": "ttr_applied_rule",
   "to_table": "sn_sec_wf_ttr_rule",
   "type": "reference",
@@ -2114,6 +3444,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_grc_content",
+  "column": "smart_assessment",
+  "to_table": "sn_smart_asmt_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "smart_assessment",
+  "to_table": "sn_smart_asmt_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_ti_observable",
   "column": "malicious_attachment",
   "to_table": "sn_ti_attachment",
@@ -2149,9 +3493,65 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "repeating_assessment",
+  "to_table": "sn_vdr_risk_asmt_repeating_assessment",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "assessment_template",
+  "to_table": "sn_vdr_risk_asmt_template",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vdr_risk_asmt_assessment",
+  "column": "engagement",
+  "to_table": "sn_vdr_risk_asmt_vendor_engagement",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
+  "column": "scoring_rule_ref",
+  "to_table": "sn_vdr_risk_asmt_vendor_risk_scoring_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "package_id",
+  "to_table": "sn_vul_app_package",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "application_release",
+  "to_table": "sn_vul_app_release",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "app_vul_scan_summary",
+  "to_table": "sn_vul_app_vul_scan_summary",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_detection",
   "column": "sn_vul_cmn_auto_exclusion_rule",
   "to_table": "sn_vul_cmn_auto_exclusion_rule",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "cwe",
+  "to_table": "sn_vul_cwe",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2177,8 +3577,22 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "vulnerability",
+  "to_table": "sn_vul_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_detection",
   "column": "vulnerability",
+  "to_table": "sn_vul_entry",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_remediation_task",
+  "column": "sn_vul_entry",
   "to_table": "sn_vul_entry",
   "type": "reference",
   "confidence": "instance"
@@ -2212,6 +3626,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "integration_fw_run",
+  "to_table": "sn_vul_int_fw_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_detection",
   "column": "integration_fw_run",
   "to_table": "sn_vul_int_fw_integration_run",
@@ -2233,6 +3654,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vulc_result",
+  "column": "integration_fw_run",
+  "to_table": "sn_vul_int_fw_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "integration_run",
+  "to_table": "sn_vul_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_detection",
   "column": "integration_run",
   "to_table": "sn_vul_integration_run",
@@ -2248,6 +3683,13 @@
  },
  {
   "from_table": "sn_vul_vulnerable_item",
+  "column": "integration_run",
+  "to_table": "sn_vul_integration_run",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
   "column": "integration_run",
   "to_table": "sn_vul_integration_run",
   "type": "reference",
@@ -2282,10 +3724,31 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "assessment_request",
+  "to_table": "sn_vul_pen_test_assessment_request",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_solution",
   "column": "product_category",
   "to_table": "sn_vul_product_category",
   "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "effort",
+  "to_table": "sn_vul_remediation_effort",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_remediation_task",
+  "column": "remediation_effort",
+  "to_table": "sn_vul_remediation_effort",
+  "type": "reference",
   "confidence": "instance"
  },
  {
@@ -2297,6 +3760,20 @@
  },
  {
   "from_table": "sn_vul_vulnerable_item",
+  "column": "effort",
+  "to_table": "sn_vul_remediation_effort",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "effort",
+  "to_table": "sn_vul_remediation_effort",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result_group",
   "column": "effort",
   "to_table": "sn_vul_remediation_effort",
   "type": "reference",
@@ -2355,6 +3832,62 @@
   "from_table": "sn_vul_m2m_vul_group_item",
   "column": "sn_vul_vulnerable_item",
   "to_table": "sn_vul_vulnerable_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_test",
+  "column": "test_group",
+  "to_table": "sn_vulc_policy",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_m2m_result_result_group",
+  "column": "result",
+  "to_table": "sn_vulc_result",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_m2m_result_result_group",
+  "column": "group",
+  "to_table": "sn_vulc_result_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "technology",
+  "to_table": "sn_vulc_technology",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_test",
+  "column": "technologies",
+  "to_table": "sn_vulc_technology",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_remediation_task",
+  "column": "control",
+  "to_table": "sn_vulc_test",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "control",
+  "to_table": "sn_vulc_test",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result_group",
+  "column": "control",
+  "to_table": "sn_vulc_test",
   "type": "reference",
   "confidence": "instance"
  },
@@ -2738,6 +4271,13 @@
  },
  {
   "from_table": "core_company",
+  "column": "business_owners",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "core_company",
   "column": "contact",
   "to_table": "sys_user",
   "type": "reference",
@@ -2912,8 +4452,183 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_audit_engagement",
+  "column": "approvers",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "auditors",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "confidential_users",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_audit_engagement",
+  "column": "timecard_approver",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_bia_analysis",
   "column": "bcm_lead",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy",
+  "column": "contributors",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy_statement",
+  "column": "owners",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "contributor_users",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "internal_user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "related_party_users",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "support_manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_escalation",
+  "column": "approved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_escalation",
+  "column": "de_escalated_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_escalation",
+  "column": "declined_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_escalation",
+  "column": "escalation_manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_escalation",
+  "column": "requested_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "approvers",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "reviewers",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "confidential_users",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "executive_owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "issue_manager",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "owner",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "respondents",
+  "to_table": "sys_user",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_profile",
+  "column": "owned_by",
   "to_table": "sys_user",
   "type": "reference",
   "confidence": "instance"
@@ -2975,6 +4690,55 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "closed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "ignored_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "opened_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "security_team_contact",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_remediation_task",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_vulnerability",
   "column": "ignored_by",
   "to_table": "sys_user",
@@ -3018,6 +4782,55 @@
  },
  {
   "from_table": "sn_vul_vulnerable_item",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "assigned_to",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "closed_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "ignored_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "opened_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
+  "column": "resolved_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result_group",
+  "column": "ignored_by",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result_group",
   "column": "resolved_by",
   "to_table": "sys_user",
   "type": "reference",
@@ -3192,8 +5005,57 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_audit_engagement",
+  "column": "confidential_user_groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_bia_analysis",
   "column": "owner_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_compliance_policy_statement",
+  "column": "owning_groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_customerservice_case",
+  "column": "contributor_groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_document",
+  "column": "owning_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "confidential_user_groups",
+  "to_table": "sys_user_group",
+  "type": "glide_list",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_issue",
+  "column": "issue_manager_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_grc_item",
+  "column": "owning_group",
   "to_table": "sys_user_group",
   "type": "reference",
   "confidence": "instance"
@@ -3206,7 +5068,28 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_vul_app_vulnerable_item",
+  "column": "assignment_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vul_remediation_task",
+  "column": "assignment_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_vul_vulnerable_item",
+  "column": "assignment_group",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_vulc_result",
   "column": "assignment_group",
   "to_table": "sys_user_group",
   "type": "reference",
@@ -3346,6 +5229,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_grc_profile",
+  "column": "task",
+  "to_table": "task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_si_m2m_task_affected_user",
   "column": "task",
   "to_table": "task",
@@ -3423,6 +5313,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sys_user",
+  "column": "time_sheet_policy",
+  "to_table": "time_sheet_policy",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "kb_knowledge",
   "column": "taxonomy_topic",
   "to_table": "topic",
@@ -3489,6 +5386,20 @@
   "from_table": "sc_cat_item",
   "column": "workflow",
   "to_table": "wf_workflow",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "wm_task",
+  "column": "work_order",
+  "to_table": "wm_order",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "wm_task",
+  "column": "work_type",
+  "to_table": "wm_work_type",
   "type": "reference",
   "confidence": "instance"
  }

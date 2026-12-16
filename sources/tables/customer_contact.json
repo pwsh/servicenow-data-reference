@@ -1,0 +1,55 @@
+{
+  "table": "customer_contact",
+  "label": "Contact",
+  "extends": "sys_user",
+  "group": "people",
+  "description": "A person at a customer organisation. It extends sys_user, so contacts can log in to the customer portal.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/customer-service-management/customer-data-model.html"
+  ],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the CRM Base Entities plugin.",
+    "Contacts also appear in sys_user. Exclude sys_class_name = customer_contact when you want employees only."
+  ],
+  "related_tables": [
+    {
+      "table": "customer_account",
+      "via": "customer_contact.account -> customer_account",
+      "why": "The organisation"
+    },
+    {
+      "table": "sys_user",
+      "via": "extends sys_user",
+      "why": "Name, email, login"
+    }
+  ],
+  "columns": [
+    {
+      "name": "account",
+      "label": "Account",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_account",
+      "description": "Account the contact belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "external_id",
+      "label": "External ID",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Identifier in an outside system, for matching.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 255,
+      "plugin": "CRM Base Entities"
+    }
+  ],
+  "plugin": "CRM Base Entities"
+}

@@ -103,6 +103,9 @@ sources:
 | `model_component_id` | Model component | reference | `cmdb_m2m_model_component` | instance |  |
 | `product_instance_id` | Product instance identifier | string |  | instance |  |
 | `resold_value` | Resold value | currency |  | instance |  |
+| `account` | Account | reference | `customer_account` | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | Customer account the asset belongs to. |
+| `consumer` | Consumer | reference | `csm_consumer` | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | Private customer the asset belongs to. |
+| `primary_contact` | Primary Contact | reference | `customer_contact` | instance, plugin: [Case Management Core](../plugins/customer-service-management.md) | Main customer contact for the asset. |
 
 ## Inherited columns available on `alm_asset`
 
@@ -218,6 +221,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `life_cycle_stage` | `life_cycle_stage` | `life_cycle_stage.?` |
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `model_component_id` | `cmdb_m2m_model_component` | `model_component_id.?` |
+| `account` | `customer_account` | `account.?` |
+| `consumer` | `csm_consumer` | `consumer.?` |
+| `primary_contact` | `customer_contact` | `primary_contact.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `alm_asset` or its parents)
@@ -228,6 +234,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci` | `asset` | `alm_asset` |
 | `sm_order` | `asset` | `alm_asset` |
 | `sm_task` | `asset` | `alm_asset` |
+| `sn_customerservice_case` | `asset` | `alm_asset` |
+| `sn_grc_profile` | `alm_asset` | `alm_asset` |
 
 ## Related tables and join paths
 

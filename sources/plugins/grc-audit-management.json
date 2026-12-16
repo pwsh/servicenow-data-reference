@@ -1,0 +1,52 @@
+{
+  "slug": "grc-audit-management",
+  "title": "GRC: Audit Management",
+  "install": {
+    "name": "GRC: Audit Management",
+    "id": "sn_audit",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "23.0.2"
+  },
+  "labels": [
+    "GRC: Audit Management",
+    "GRC: Advanced Audit",
+    "GRC: Audit Management Workspace"
+  ],
+  "summary": "Plans and runs internal audits: engagements with their scope, audit tasks and control tests, findings and report.",
+  "what_it_adds": [
+    "Audit engagements, tasks, control tests and test plans.",
+    "Links from an engagement to the entities, controls and risks in scope.",
+    "Audit plans, projects and milestones (Advanced Audit)."
+  ],
+  "data": [
+    {
+      "table": "sn_audit_engagement",
+      "holds": "One audit.",
+      "written_by": "Audit managers; auditors update it during the work."
+    }
+  ],
+  "dependencies": [
+    "GRC: Profiles (sn_grc)",
+    "GRC: Policy and Compliance Management (sn_compliance)"
+  ],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [
+    "Demo data is present: 25 engagements."
+  ],
+  "table_notes": {
+    "sn_audit_task": "Parent of audit work such as control tests, interviews and walkthroughs.",
+    "sn_audit_control_test": "Test of one control during an audit.",
+    "sn_audit_m2m_profile_engagement": "Entities in scope of an engagement.",
+    "sn_audit_m2m_control_engagement": "Controls in scope of an engagement.",
+    "sn_audit_m2m_risk_engagement": "Risks in scope of an engagement."
+  },
+  "column_notes": {},
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/governance-risk-compliance/audit-management/c_Engagements.html"
+  ],
+  "confidence": "documented",
+  "notes": [
+    "Findings are GRC issues: sn_grc_issue.sn_audit_engagement."
+  ]
+}

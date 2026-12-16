@@ -703,6 +703,30 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 65000
+    },
+    {
+      "name": "sn_grc_source",
+      "label": "Source",
+      "type": "document_id",
+      "choice": false,
+      "reference": null,
+      "description": "Policy or audit the article was created from.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    },
+    {
+      "name": "sn_grc_target_table",
+      "label": "Target Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Table of the record in sn_grc_source.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80,
+      "plugin": "GRC: Profiles"
     }
   ]
 }

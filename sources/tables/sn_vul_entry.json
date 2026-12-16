@@ -20,7 +20,7 @@
     "Exploit intelligence: exploit, malware_kit, public_exploit, active_exploit, easily_exploitable, exploit_attack_vector, exploit_skill_level, cisa_exists (CISA KEV) with due_date, ransomware, epss_score / epss_percentile, and the SSVC-style automatable, exploitation, technical_impact.",
     "A third-party entry links to the CVEs it covers through sn_vul_third_party_entry.cve_id / cves_list and the M2M table sn_vul_m2m_entry_cve.",
     "Display field: sys_dictionary marks THREE columns of sn_vul_entry as display = true: id (package Vulnerability Response), classification and classification_type (package Central Vulnerability Database). The merge picked classification, which is usually empty unless a classification rule ran. Which one the platform actually shows is not verified; the VI form docs describe the Vulnerability reference as showing the vulnerability ID, so id (for example CVE-2024-1234 or a scanner QID) is most likely what users see. Query and join on sys_id; show id, not the reference display value. The same three-flag pattern exists on sn_sec_cmn_src_ci (classification, classification_type, number).",
-    "Checked instance: table exists, 0 rows (no NVD or scanner data loaded)."
+    "Checked instance (Brazil Patch 2 PDI): 303 rows after the Vulnerability Response demo data was loaded (2026-12-15)."
   ],
   "related_tables": [
     {
@@ -2852,6 +2852,18 @@
       "sources": [],
       "max_length": 40,
       "plugin": "Central Vulnerability Database"
+    },
+    {
+      "name": "queue_patch_rollup",
+      "label": "Queue patch rollup",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Internal flag for recalculating patch counts.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Vulnerability Response Patch Orchestration"
     }
   ],
   "plugin": "Central Vulnerability Database"

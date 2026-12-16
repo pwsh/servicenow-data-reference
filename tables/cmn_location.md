@@ -52,6 +52,10 @@ sources:
 | `managed_by_group` | Managed by group | reference | `sys_user_group` | instance |  |
 | `parent_hp1` | Parent HP1 | record_hierarchy_path |  | instance |  |
 | `primary_location` | Primary location | reference | `cmn_location` | instance |  |
+| `consumer` | Consumer | reference | `csm_consumer` | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | Private customer the location belongs to. |
+| `primary` | Primary | boolean |  | instance, plugin: [CRM Base Entities](../plugins/customer-service-management.md) | True for a main location. |
+| `sn_hr_integr_fw_source` | Integration framework source | reference | `sn_hr_integr_fw_source` | instance, plugin: [Enterprise Service Management Integrations Framework](../plugins/customer-service-management.md) | Integration source of the record. |
+| `type` | Type | glide_list | `cmn_location_type` | instance, plugin: [Case Management Core](../plugins/customer-service-management.md) | Types assigned to the location. |
 
 ## Inherited columns available on `cmn_location`
 
@@ -126,6 +130,9 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `life_cycle_stage_status` | `life_cycle_stage_status` | `life_cycle_stage_status.?` |
 | `managed_by_group` | `sys_user_group` | `managed_by_group.name` |
 | `primary_location` | `cmn_location` | `primary_location.name` |
+| `consumer` | `csm_consumer` | `consumer.?` |
+| `sn_hr_integr_fw_source` | `sn_hr_integr_fw_source` | `sn_hr_integr_fw_source.?` |
+| `type` | `cmn_location_type` | comma-separated sys_ids; split then join |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
 ## Incoming references (tables that point at `cmn_location` or its parents)
@@ -138,6 +145,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmn_location` | `parent` | `cmn_location` |
 | `cmn_location` | `primary_location` | `cmn_location` |
 | `sc_cat_item` | `location` | `cmn_location` |
+| `sn_grc_profile` | `cmn_location` | `cmn_location` |
 | `sys_user` | `location` | `cmn_location` |
 | `task` | `location` | `cmn_location` |
 

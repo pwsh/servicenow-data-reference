@@ -1267,6 +1267,42 @@
       "confidence": "instance",
       "sources": [],
       "max_length": 20
+    },
+    {
+      "name": "account",
+      "label": "Account",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_account",
+      "description": "Customer account the asset belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "consumer",
+      "label": "Consumer",
+      "type": "reference",
+      "choice": false,
+      "reference": "csm_consumer",
+      "description": "Private customer the asset belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "CRM Base Entities"
+    },
+    {
+      "name": "primary_contact",
+      "label": "Primary Contact",
+      "type": "reference",
+      "choice": false,
+      "reference": "customer_contact",
+      "description": "Main customer contact for the asset.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Case Management Core"
     }
   ]
 }

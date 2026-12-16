@@ -1,0 +1,30 @@
+{
+  "slug": "ai-control-tower",
+  "title": "AI Control Tower",
+  "install": {
+    "name": "AI Control Tower",
+    "id": "sn_ai_governance",
+    "kind": "store_app",
+    "export": "instance-modules",
+    "version": "8.5.10"
+  },
+  "labels": [
+    "AI Control Tower Core",
+    "AI Discovery",
+    "AI Service Graph Connector for Amazon"
+  ],
+  "summary": "Keeps an inventory of AI systems and models with their assessments and approvals, and finds AI resources in cloud accounts. Listed here by table only.",
+  "what_it_adds": [
+    "Assessment requests and tasks for AI systems.",
+    "Discovery settings for AI resources, including an Amazon connector."
+  ],
+  "data": [],
+  "dependencies": [],
+  "license": "A paid subscription is normally needed in production. On this developer instance it installed without one.",
+  "pdi_notes": [],
+  "table_notes": {},
+  "column_notes": {},
+  "doc_sources": [],
+  "confidence": "inferred",
+  "notes": []
+}

@@ -1,0 +1,41 @@
+{
+  "table": "sn_grc_m2m_issue_item",
+  "label": "Issue to Item",
+  "extends": "sn_grc_m2m_issue_base",
+  "group": "grc",
+  "description": "Link between a GRC issue and a control or risk. Use it to find every control or risk an issue touches.",
+  "display_field": null,
+  "display_field_confidence": "instance",
+  "doc_sources": [],
+  "notes": [
+    "Instance check: plugin: Not on a base instance; created by the GRC: Profiles plugin.",
+    "The issue column sn_grc_issue is inherited from sn_grc_m2m_issue_base."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_grc_item",
+      "via": "sn_grc_m2m_issue_item.sn_grc_item -> sn_grc_item",
+      "why": "Control or risk"
+    },
+    {
+      "table": "sn_grc_issue",
+      "via": "sn_grc_m2m_issue_item.sn_grc_issue -> sn_grc_issue",
+      "why": "The issue"
+    }
+  ],
+  "columns": [
+    {
+      "name": "sn_grc_item",
+      "label": "Name",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_grc_item",
+      "description": "The control or risk related to the issue.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "GRC: Profiles"
+    }
+  ],
+  "plugin": "GRC: Profiles"
+}

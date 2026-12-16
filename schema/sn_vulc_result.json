@@ -1,0 +1,1105 @@
+{
+ "table": "sn_vulc_result",
+ "label": "Test Result",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "number",
+ "group": "security",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "active",
+   "label": "Active",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "True while the test result is open. Use it for open versus closed filters."
+  },
+  {
+   "name": "actual_values",
+   "label": "Actual values",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Values the scanner found on the system."
+  },
+  {
+   "name": "age_closed",
+   "label": "Age closed",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Age of the test result when it was last closed."
+  },
+  {
+   "name": "age_duration",
+   "label": "Age",
+   "type": "glide_duration",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "How long the test result has been open."
+  },
+  {
+   "name": "assigned_to",
+   "label": "Assigned to",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Person who remediates the test result."
+  },
+  {
+   "name": "assignment_group",
+   "label": "Assignment group",
+   "type": "reference",
+   "reference": "sys_user_group",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Group that remediates the test result. Not the CI's support_group; read both."
+  },
+  {
+   "name": "assignment_rule",
+   "label": "Assignment rule",
+   "type": "reference",
+   "reference": "sn_sec_wf_assign_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Assignment rule (sn_sec_wf_assign_rule) that set assignment_group, when assignment_type is Rule."
+  },
+  {
+   "name": "assignment_type",
+   "label": "Assignment type",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "How assignment_group was set: by rule, by hand or not at all."
+  },
+  {
+   "name": "auto_exception_rule",
+   "label": "Auto exception rule",
+   "type": "reference",
+   "reference": "sn_sec_exception_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Exception rule (sn_sec_exception_rule) that deferred or excepted this test result automatically."
+  },
+  {
+   "name": "backup_state",
+   "label": "Backup state",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Saved earlier state, so the app can restore it. Internal."
+  },
+  {
+   "name": "backup_substate",
+   "label": "Backup substate",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Saved earlier substate. Internal."
+  },
+  {
+   "name": "business_criticality",
+   "label": "Business impact",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Non-critical"
+    }
+   ],
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Business impact: 1 Critical, 2 High, 3 Non-critical."
+  },
+  {
+   "name": "close_notes",
+   "label": "Close notes",
+   "type": "multi_two_lines",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Free text written when the test result is closed."
+  },
+  {
+   "name": "closed_at",
+   "label": "Closed",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time the test result was closed."
+  },
+  {
+   "name": "closed_by",
+   "label": "Closed by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "User who closed the test result."
+  },
+  {
+   "name": "cmdb_ci",
+   "label": "Configuration item",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "The tested CI after matching the scanner host to the CMDB. Join it to cmdb_ci for owner and support group."
+  },
+  {
+   "name": "comments",
+   "label": "Additional comments",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Additional comments journal (customer-visible notes); stored in sys_journal_field."
+  },
+  {
+   "name": "control",
+   "label": "Test",
+   "type": "reference",
+   "reference": "sn_vulc_test",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "The configuration test that was run."
+  },
+  {
+   "name": "defer_count",
+   "label": "Deferral count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "How many times the test result has been deferred."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Longer description."
+  },
+  {
+   "name": "display",
+   "label": "Display",
+   "type": "string",
+   "max_length": 255,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Text shown for the record."
+  },
+  {
+   "name": "effort",
+   "label": "Remediation effort",
+   "type": "reference",
+   "reference": "sn_vul_remediation_effort",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Remediation effort (sn_vul_remediation_effort) that includes this test result."
+  },
+  {
+   "name": "expected_values",
+   "label": "Expected values",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Values that would be compliant."
+  },
+  {
+   "name": "field_change_history",
+   "label": "Field change history",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Text record of the last tracked field change: field name with old and new value. Internal bookkeeping."
+  },
+  {
+   "name": "field_change_time",
+   "label": "Field change time",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "When the change in field_change_history happened."
+  },
+  {
+   "name": "first_found_dt_tm",
+   "label": "First found",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time the scanner first found it."
+  },
+  {
+   "name": "first_seen",
+   "label": "First seen",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "When the result was first seen."
+  },
+  {
+   "name": "has_impacted_services",
+   "label": "Has impacted services",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "pending",
+     "label": "Pending"
+    },
+    {
+     "value": "true",
+     "label": "Has services"
+    },
+    {
+     "value": "false",
+     "label": "Does not have services"
+    }
+   ],
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Whether impacted business services were calculated for this test result: pending, true (has services), false (none)."
+  },
+  {
+   "name": "ignore_date",
+   "label": "Deferral date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time the test result was deferred."
+  },
+  {
+   "name": "ignore_expiration",
+   "label": "Until",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date the deferral ends (date only; see ignore_expiration_dt_tm)."
+  },
+  {
+   "name": "ignore_expiration_dt_tm",
+   "label": "Until",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time the deferral ends."
+  },
+  {
+   "name": "ignore_expiration_for_risk_reduction",
+   "label": "Until date for Risk change",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date until which a risk reduction from compensating controls applies (date only)."
+  },
+  {
+   "name": "ignore_expiration_for_risk_reduction_dt_tm",
+   "label": "Until date for Risk change",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time until which a risk reduction from compensating controls applies; shown only when original_risk_score is set."
+  },
+  {
+   "name": "ignore_reason",
+   "label": "Deferral notes",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Justification entered when the test result was deferred."
+  },
+  {
+   "name": "ignored_by",
+   "label": "Deferred by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "User who deferred the test result."
+  },
+  {
+   "name": "in_effort",
+   "label": "In remediation effort",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "yes",
+     "label": "Yes"
+    },
+    {
+     "value": "no",
+     "label": "No"
+    }
+   ],
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "yes / no: whether the test result belongs to a remediation effort."
+  },
+  {
+   "name": "integration",
+   "label": "Integration",
+   "type": "reference",
+   "reference": "sn_sec_int_integration",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Third-party integration definition (sn_sec_int_integration, for example a Qualys, Tenable or Rapid7 connector) that produced the test result."
+  },
+  {
+   "name": "integration_fw_run",
+   "label": "Integration fw run",
+   "type": "reference",
+   "reference": "sn_vul_int_fw_integration_run",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Run of the newer Vulnerability Response Integration Framework that last wrote this test result."
+  },
+  {
+   "name": "integration_instance",
+   "label": "Integration instance",
+   "type": "reference",
+   "reference": "sn_sec_int_impl",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Configured instance of the integration (sn_sec_int_impl) that produced the test result."
+  },
+  {
+   "name": "integration_run",
+   "label": "Integration run",
+   "type": "reference",
+   "reference": "sn_vul_integration_run",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Classic integration run (sn_vul_integration_run) that last wrote this test result."
+  },
+  {
+   "name": "is_result_ignored",
+   "label": "Is result ignored",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "true",
+     "label": "True"
+    },
+    {
+     "value": "false",
+     "label": "False"
+    }
+   ],
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Text flag (true or false) that the result is ignored."
+  },
+  {
+   "name": "last_found_dt_tm",
+   "label": "Last found",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time the scanner last found it."
+  },
+  {
+   "name": "last_opened_dt_tm",
+   "label": "Last opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time the test result was last opened or reopened; the age is counted from here."
+  },
+  {
+   "name": "last_pass",
+   "label": "Last pass",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "When the test last passed."
+  },
+  {
+   "name": "last_seen",
+   "label": "Last seen",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "When the result was last seen."
+  },
+  {
+   "name": "last_state_changed_on",
+   "label": "State updated on",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time state last changed."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Record number, the display value."
+  },
+  {
+   "name": "opened_at",
+   "label": "Opened",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "When the test result record was opened."
+  },
+  {
+   "name": "opened_by",
+   "label": "Opened by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "User who created the test result (for imports, the user the integration runs as)."
+  },
+  {
+   "name": "priority",
+   "label": "Priority",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Criticality as the source states it."
+  },
+  {
+   "name": "remediation",
+   "label": "Remediation",
+   "type": "string",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "How to fix the configuration."
+  },
+  {
+   "name": "remediation_commitment_dt_tm",
+   "label": "Remediation Commitment Date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time the remediation owner committed to fix the test result by."
+  },
+  {
+   "name": "remediation_plan",
+   "label": " Remediation Plan",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Text describing how the owner plans to remediate."
+  },
+  {
+   "name": "reopened",
+   "label": "Reopened",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "True if the test result was reopened after being closed."
+  },
+  {
+   "name": "reopened_count",
+   "label": "Reopened Count",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "How many times the test result went from Closed back to active."
+  },
+  {
+   "name": "requires_triage",
+   "label": "Requires triage",
+   "type": "boolean",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "True if somebody must look at the result first."
+  },
+  {
+   "name": "resolution_date",
+   "label": "Resolution date",
+   "type": "glide_date",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date the test result was resolved (date only)."
+  },
+  {
+   "name": "resolution_dt_tm",
+   "label": "Resolution date",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time the test result was resolved."
+  },
+  {
+   "name": "resolution_reason",
+   "label": "Resolution notes",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Resolution notes entered when the test result was resolved."
+  },
+  {
+   "name": "resolved_by",
+   "label": "Resolved by",
+   "type": "reference",
+   "reference": "sys_user",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "User who resolved the test result."
+  },
+  {
+   "name": "result",
+   "label": "Result",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "passed",
+     "label": "Passed"
+    },
+    {
+     "value": "failed",
+     "label": "Failed"
+    },
+    {
+     "value": "error",
+     "label": "Error"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ],
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Outcome of the test. Filter on failed for findings."
+  },
+  {
+   "name": "result_type",
+   "label": "Result type",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "finding",
+     "label": "Configuration finding"
+    },
+    {
+     "value": "issue",
+     "label": "Issue"
+    },
+    {
+     "value": "host_misconfiguration",
+     "label": "Host misconfiguration"
+    }
+   ],
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Kind of finding."
+  },
+  {
+   "name": "risk_rating",
+   "label": "Risk rating",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "1",
+     "label": "1 - Critical"
+    },
+    {
+     "value": "2",
+     "label": "2 - High"
+    },
+    {
+     "value": "3",
+     "label": "3 - Medium"
+    },
+    {
+     "value": "4",
+     "label": "4 - Low"
+    },
+    {
+     "value": "5",
+     "label": "5 - None"
+    }
+   ],
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Risk bucket from risk_score: 1 Critical, 2 High, 3 Medium, 4 Low, 5 None."
+  },
+  {
+   "name": "risk_score",
+   "label": "Risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Calculated risk of the test result. Sort work by it."
+  },
+  {
+   "name": "short_description",
+   "label": "Short description",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "One-line summary."
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "type": "string",
+   "max_length": 160,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Name of the scanner or source that reported the test result; read-only."
+  },
+  {
+   "name": "source_id",
+   "label": "Test Result ID",
+   "type": "string",
+   "max_length": 512,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Result identifier in the scanner."
+  },
+  {
+   "name": "source_id_int",
+   "label": "Test Result ID number",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Result identifier in the scanner, as a number."
+  },
+  {
+   "name": "source_risk_score",
+   "label": "Source risk score",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Risk score supplied by the scanner."
+  },
+  {
+   "name": "src_ci",
+   "label": "Discovered item",
+   "type": "reference",
+   "reference": "sn_sec_cmn_src_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "First discovered item (sn_sec_cmn_src_ci) of the result: the scanner's own host record."
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "State, taken from the remediation tasks the result is in. The instance has no choice list for this column; the numbers are most likely those of sn_vulc_result_group (1 Open, 3 Closed, 12 Deferred and so on)."
+  },
+  {
+   "name": "status",
+   "label": "Source status",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Status of the finding as the source reports it (free text, for example Active or Fixed)."
+  },
+  {
+   "name": "substate",
+   "label": "Reason",
+   "type": "integer",
+   "max_length": 40,
+   "choice": true,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Reason that goes with the state."
+  },
+  {
+   "name": "technology",
+   "label": "Technology",
+   "type": "reference",
+   "reference": "sn_vulc_technology",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Technology tested, such as an operating system version."
+  },
+  {
+   "name": "times_found",
+   "label": "Times found",
+   "type": "integer",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "How many times the scanner has found it."
+  },
+  {
+   "name": "ttr_applied_rule",
+   "label": "Remediation target rule",
+   "type": "reference",
+   "reference": "sn_sec_wf_ttr_rule",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Remediation target rule (sn_sec_wf_ttr_rule) that set ttr_target_date."
+  },
+  {
+   "name": "ttr_status",
+   "label": "Remediation status",
+   "type": "string",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "no_target",
+     "label": "No Target"
+    },
+    {
+     "value": "in_flight",
+     "label": "In-flight"
+    },
+    {
+     "value": "approaching",
+     "label": "Approaching Target"
+    },
+    {
+     "value": "past_due",
+     "label": "Target Missed"
+    },
+    {
+     "value": "target_met",
+     "label": "Target Met"
+    }
+   ],
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Status against the remediation target: no_target, in_flight, approaching, target_met, past_due (label 'Target Missed')."
+  },
+  {
+   "name": "ttr_target_date",
+   "label": "Remediation target",
+   "type": "glide_date_time",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Date and time by which the test result should be remediated, set by the remediation target rule."
+  },
+  {
+   "name": "work_notes",
+   "label": "Work notes",
+   "type": "journal_input",
+   "max_length": 4000,
+   "choice": false,
+   "defined_on": "sn_vulc_result",
+   "confidence": "instance",
+   "plugin": "Configuration Compliance",
+   "description": "Internal work notes journal; stored in sys_journal_field."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-policies.html",
+  "https://www.servicenow.com/docs/r/security-management/configuration-compliance/vuln-config-compl-correlation.html"
+ ],
+ "plugin": "Configuration Compliance"
+}
