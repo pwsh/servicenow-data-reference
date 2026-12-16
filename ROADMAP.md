@@ -156,7 +156,8 @@
 - `"preinstalled": "first-list"` in `sources/tables/` marks tables that were already in the first full table list, taken after the first plugins. They are probably there by default, but only a few are proven to be.
 - **Roles that cannot be granted:** five admin roles for external users (`customer_account_admin`, `sn_customerservice.customer_admin`, `sn_customerservice.partner_admin`, `sn_esm_partner_admin`, `sn_esm_user_admin`). They contain `snc_external`, which the platform refuses next to the administrator's `snc_internal`. This is expected. Do not remove `snc_internal`.
 - More hand corrections that a new merge could overwrite: package names where the export only says "Global" (major incident columns on `incident`, risk columns on `change_risk_details`, two columns on `interaction`, one on `asmt_metric_type`).
-- Follow-ups: curate `apm_application_profile_indicator` and `sn_apm_tpm_discovered_technology`, which are needed for score and lifecycle joins; no example queries for the new areas yet.
+- Added afterwards: `apm_application_profile_indicator`, `sn_apm_tpm_discovered_technology` and `clm_m2m_contract_asset`, plus four queries: 31 (contracts that end soon), 32 (purchase order to asset to cost center), 33 (applications on technology that loses support) and 34 (outages by service). Their SQL was run in SQLite on made-up rows, not on real data.
+- Follow-ups: export the columns of `cmdb_outage_ci_mtom` (further CIs of an outage; `--extra-tables cmdb_outage_ci_mtom`) and add them to query 34; run queries 19 and 21-34 on real data.
 
 ### Setup kit for a new developer instance (2026-12-16)
 - The app list is final unless another relevant app turns up. Add new ones to `setup/apps.json`.

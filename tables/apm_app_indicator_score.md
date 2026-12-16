@@ -61,7 +61,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | Column | → Table | Display with |
 |---|---|---|
-| `apm_application_profile_indicator` | `apm_application_profile_indicator` | `apm_application_profile_indicator.?` |
+| `apm_application_profile_indicator` | `apm_application_profile_indicator` | `apm_application_profile_indicator.apm_metric` |
 | `cmdb_ci_business_app` | `cmdb_ci` | `cmdb_ci_business_app.name` |
 | `fiscal_period` | `fiscal_period` | `fiscal_period.name` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
@@ -74,7 +74,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 ## Notes for models
 
-- To get the indicator name, go through apm_application_profile_indicator (not curated): its apm_metric column points to the indicator, its apm_application_profile column to the profile, and weightage holds the weight.
+- To get the indicator name, go through apm_application_profile_indicator: its apm_metric column points to the indicator, its apm_application_profile column to the profile, and weightage holds the weight.
 - The same indicator can be in several profiles with different weights, so group by profile before you compare.
 - use_in_app_score_calc on the profile indicator tells whether it counts toward the total in apm_app_score (inferred from the name).
 - Many rows per application: one per indicator and period. Always filter on fiscal_period.

@@ -66,11 +66,12 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 | KPI trends: indicators, scores, breakdowns, targets | [tables/pa_indicators.md](tables/pa_indicators.md), [tables/pa_scores_l1.md](tables/pa_scores_l1.md) | [plugins/performance-analytics.md](plugins/performance-analytics.md) |
 | Who is on call: shifts, rosters, members, escalation | [tables/cmn_rota.md](tables/cmn_rota.md) | [plugins/on-call-scheduling.md](plugins/on-call-scheduling.md) |
 | Major incidents and their communication plans | [tables/incident_alert.md](tables/incident_alert.md) | [plugins/major-incident-management.md](plugins/major-incident-management.md) |
-| Outages of a CI or service | [tables/cmdb_ci_outage.md](tables/cmdb_ci_outage.md) | [tables/task_outage.md](tables/task_outage.md) |
+| Outages of a CI or service, minutes lost, availability | [queries/34](queries/34-outages-by-service.md) | [tables/cmdb_ci_outage.md](tables/cmdb_ci_outage.md) |
+| Applications on technology that loses support | [queries/33](queries/33-applications-on-end-of-life-technology.md) | [tables/sn_apm_tpm_discovered_technology.md](tables/sn_apm_tpm_discovered_technology.md) |
 | Application scores, capabilities and end-of-life technology | [tables/cmdb_ci_business_app.md](tables/cmdb_ci_business_app.md) | [plugins/enterprise-architecture.md](plugins/enterprise-architecture.md) |
 | Projects, demands, resource plans and time cards | [tables/pm_project.md](tables/pm_project.md) | [plugins/project-and-financial-management.md](plugins/project-and-financial-management.md) |
-| Purchase orders and deliveries, up to the asset | [tables/proc_po_item.md](tables/proc_po_item.md) | [plugins/procurement.md](plugins/procurement.md) |
-| Contracts: end date, value, covered CIs | [tables/ast_contract.md](tables/ast_contract.md) | [plugins/contracts-core.md](plugins/contracts-core.md) |
+| Purchase orders and deliveries, up to the asset and its cost center | [queries/32](queries/32-purchase-order-to-asset-and-cost-center.md) | [tables/proc_po_item.md](tables/proc_po_item.md) |
+| Contracts that end soon, their cost, covered assets and CIs | [queries/31](queries/31-contracts-ending-soon.md) | [tables/ast_contract.md](tables/ast_contract.md) |
 | Booked costs per cost center | [tables/fm_expense_line.md](tables/fm_expense_line.md) | [tables/cmn_cost_center.md](tables/cmn_cost_center.md) |
 | Licenses owned against software installed | [tables/cmdb_sam_sw_install.md](tables/cmdb_sam_sw_install.md) | [tables/alm_entitlement.md](tables/alm_entitlement.md) |
 | Pipelines, commits, artifacts and their change requests | [tables/sn_devops_pipeline_execution.md](tables/sn_devops_pipeline_execution.md) | [plugins/devops-change-velocity.md](plugins/devops-change-velocity.md) |

@@ -87,6 +87,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `software_product` | `samp_sw_product` | `software_product.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
+## Incoming references (tables that point at `sn_apm_tpm_technology_lifecycle` or its parents)
+
+| From table | Column | Points at |
+|---|---|---|
+| `sn_apm_tpm_discovered_technology` | `technology_lifecycle` | `sn_apm_tpm_technology_lifecycle` |
+
 ## Related tables and join paths
 
 - `sn_apm_tpm_discovered_technology` — via sn_apm_tpm_discovered_technology.technology_lifecycle -> sn_apm_tpm_technology_lifecycle. Where the technology is used, by application and service
@@ -95,7 +101,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 ## Notes for models
 
-- To list the applications affected by a date, join sn_apm_tpm_discovered_technology (not curated). It has technology_lifecycle, business_application, business_service and installed_on.
+- To list the applications affected by a date, join sn_apm_tpm_discovered_technology. It has technology_lifecycle, business_application, business_service and installed_on.
 - An empty date means no date is known, not supported forever. Approximate or missing data is listed in sn_apm_tpm_technology_lifecycle_exception.
 - A scheduled job fills the table. Software dates need a Software Asset Management plugin.
 - The docs now call the feature Technology Lifecycle Management. Table names keep the old short name tpm.

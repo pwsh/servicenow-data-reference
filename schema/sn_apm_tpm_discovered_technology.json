@@ -1,0 +1,220 @@
+{
+ "table": "sn_apm_tpm_discovered_technology",
+ "label": "TLM Discovered Technology",
+ "release": "brazil",
+ "extends": null,
+ "ancestors": [],
+ "children": [],
+ "descendants": [],
+ "display_field": "business_service",
+ "group": "portfolio",
+ "instance_status": null,
+ "label_de": null,
+ "columns": [
+  {
+   "name": "business_application",
+   "label": "Business application",
+   "type": "reference",
+   "reference": "cmdb_ci_business_app",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Business application that uses the technology. Can be empty."
+  },
+  {
+   "name": "business_service",
+   "label": "Application service",
+   "type": "reference",
+   "reference": "cmdb_ci_service",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Application service that uses the technology."
+  },
+  {
+   "name": "description",
+   "label": "Description",
+   "type": "string",
+   "max_length": 1000,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Text describing the technology."
+  },
+  {
+   "name": "discovered_model",
+   "label": "Discovered model",
+   "type": "reference",
+   "reference": "cmdb_sam_sw_discovery_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Normalized software that was found. Used for software rows."
+  },
+  {
+   "name": "hardware_model",
+   "label": "Product model",
+   "type": "reference",
+   "reference": "cmdb_model",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Hardware product model. Used for hardware rows."
+  },
+  {
+   "name": "installed_on",
+   "label": "Server",
+   "type": "reference",
+   "reference": "cmdb_ci",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Device on which it was found."
+  },
+  {
+   "name": "number",
+   "label": "Number",
+   "type": "string",
+   "max_length": 40,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Number of the record."
+  },
+  {
+   "name": "run_id",
+   "label": "Run ID",
+   "type": "GUID",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Technical ID of the analysis run that wrote the row."
+  },
+  {
+   "name": "technology_lifecycle",
+   "label": "TLM technology lifecycle",
+   "type": "reference",
+   "reference": "sn_apm_tpm_technology_lifecycle",
+   "max_length": 32,
+   "choice": false,
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Lifecycle record with the support and end of life dates."
+  },
+  {
+   "name": "type",
+   "label": "Type",
+   "type": "choice",
+   "max_length": 40,
+   "choice": true,
+   "choices": [
+    {
+     "value": "hardware",
+     "label": "Hardware"
+    },
+    {
+     "value": "software",
+     "label": "Software"
+    }
+   ],
+   "defined_on": "sn_apm_tpm_discovered_technology",
+   "confidence": "instance",
+   "plugin": "Technology Portfolio Management",
+   "description": "Whether the row is about software or hardware."
+  },
+  {
+   "name": "sys_id",
+   "label": "Sys ID",
+   "type": "GUID",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "32-character primary key of the record. Use it as the stable join key."
+  },
+  {
+   "name": "sys_class_name",
+   "label": "Class",
+   "type": "sys_class_name",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Actual table/class of the row; present on extended tables. Filter on it to restrict to a subclass."
+  },
+  {
+   "name": "sys_created_on",
+   "label": "Created",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Creation timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_created_by",
+   "label": "Created by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the creator (a string, not a reference)."
+  },
+  {
+   "name": "sys_updated_on",
+   "label": "Updated",
+   "type": "glide_date_time",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Last update timestamp, stored in UTC."
+  },
+  {
+   "name": "sys_updated_by",
+   "label": "Updated by",
+   "type": "string",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "user_name of the last updater (a string, not a reference)."
+  },
+  {
+   "name": "sys_mod_count",
+   "label": "Updates",
+   "type": "integer",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Number of times the record has been updated."
+  },
+  {
+   "name": "sys_tags",
+   "label": "Tags",
+   "type": "glide_list",
+   "reference": "label",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "System tags (stored outside the row)."
+  },
+  {
+   "name": "sys_domain",
+   "label": "Domain",
+   "type": "domain_id",
+   "reference": "domain",
+   "defined_on": "(system)",
+   "confidence": "inferred",
+   "description": "Domain separation owner (only meaningful with domain separation)."
+  }
+ ],
+ "doc_sources": [
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-tpm.html",
+  "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-tables.html"
+ ],
+ "plugin": "Technology Portfolio Management"
+}

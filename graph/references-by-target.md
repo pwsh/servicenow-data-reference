@@ -14,6 +14,8 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `alm_asset` | `parent` | reference | 2 |
 | `asset_task` | `asset` | reference | 0 |
+| `clm_m2m_contract_asset` | `asset` | reference | 0 |
+| `clm_m2m_contract_asset` | `cmn_like_kind_returned_asset` | reference | 0 |
 | `cmdb_ci` | `asset` | reference | 95 |
 | `fm_expense_line` | `asset` | reference | 0 |
 | `sm_order` | `asset` | reference | 2 |
@@ -67,9 +69,10 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `apm_application_profile_indicator` | `apm_application_profile` | reference | 0 |
 | `cmdb_ci_business_app` | `apm_application_profile` | reference | 0 |
 
-## → `apm_application_profile_indicator` (display field `?`)
+## → `apm_application_profile_indicator` (display field `apm_metric`)
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
@@ -81,6 +84,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `dmn_demand` | `apm_idea_action` | reference | 0 |
 | `pm_project` | `apm_idea_action` | reference | 1 |
+
+## → `apm_metric` (display field `name`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `apm_application_profile_indicator` | `apm_metric` | reference | 0 |
 
 ## → `asmt_assessment` (display field `?`)
 
@@ -175,6 +184,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
+| `clm_m2m_contract_asset` | `current_task` | reference | 0 |
 | `proc_po_item` | `asset_task` | reference | 0 |
 
 ## → `ast_contract` (display field `vendor_contract`)
@@ -182,6 +192,8 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `ast_contract` | `parent_contract` | reference | 0 |
+| `clm_m2m_contract_asset` | `cmn_lease_extension_contract` | reference | 0 |
+| `clm_m2m_contract_asset` | `contract` | reference | 0 |
 | `contract_rel_ci` | `contract` | reference | 0 |
 | `fm_expense_line` | `contract` | reference | 0 |
 | `proc_po` | `contract` | reference | 0 |
@@ -320,6 +332,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `incident_alert` | `source_ci` | reference | 0 |
 | `kb_knowledge` | `cmdb_ci` | reference | 1 |
 | `sc_req_item` | `configuration_item` | reference | 0 |
+| `sn_apm_tpm_discovered_technology` | `installed_on` | reference | 0 |
 | `sn_bia_dependency` | `configuration_item` | reference | 0 |
 | `sn_devops_step` | `configuration_item` | reference | 0 |
 | `sn_grc_profile` | `cmdb_ci` | reference | 0 |
@@ -370,6 +383,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `dmn_demand` | `business_applications` | glide_list | 0 |
 | `pm_project` | `business_applications` | glide_list | 1 |
 | `sn_apm_tpm_business_application_risk` | `cmdb_ci_business_app` | reference | 0 |
+| `sn_apm_tpm_discovered_technology` | `business_application` | reference | 0 |
 | `sn_devops_app` | `business_app` | reference | 0 |
 | `sn_vul_app_vulnerable_item` | `business_application` | reference | 0 |
 | `sn_vul_entry` | `business_application` | reference | 2 |
@@ -531,6 +545,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `cmdb_ci_service` | `parent` | reference | 8 |
 | `cmdb_ci_service` | `published_ref` | reference | 8 |
 | `service_offering` | `parent` | reference | 0 |
+| `sn_apm_tpm_discovered_technology` | `business_service` | reference | 0 |
 | `sn_apm_tpm_service_software_model` | `business_service` | reference | 0 |
 | `sn_devops_step` | `business_service` | reference | 0 |
 | `sn_disco_firewall_rule_task` | `service` | glide_list | 0 |
@@ -624,6 +639,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sc_cat_item` | `model` | reference | 3 |
 | `sm_order` | `template` | reference | 2 |
 | `sm_task` | `template` | reference | 2 |
+| `sn_apm_tpm_discovered_technology` | `hardware_model` | reference | 0 |
 | `sn_apm_tpm_technology_lifecycle` | `hardware_model` | reference | 0 |
 | `sn_customerservice_case` | `product` | reference | 0 |
 | `sn_vul_app_vulnerable_item` | `product_model` | reference | 0 |
@@ -666,6 +682,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `cmdb_sam_sw_install` | `discovery_model` | reference | 0 |
+| `sn_apm_tpm_discovered_technology` | `discovered_model` | reference | 0 |
 | `sn_apm_tpm_technology_lifecycle` | `discovered_model` | reference | 0 |
 
 ## → `cmdb_sam_sw_install` (display field `display_name`)
@@ -1709,6 +1726,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `cmdb_ci_information_object` | `sn_apm_data_domain` | reference | 0 |
+
+## → `sn_apm_tpm_technology_lifecycle` (display field `description`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sn_apm_tpm_discovered_technology` | `technology_lifecycle` | reference | 0 |
 
 ## → `sn_app_cs_social_social_profile` (display field `?`)
 
@@ -3116,6 +3139,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `asmt_assessment_instance` | `notification_flow_context_id` | reference | 0 |
+| `clm_m2m_contract_asset` | `cmn_flow_context` | reference | 0 |
 | `on_call_escalation` | `subflow_context` | reference | 0 |
 | `sc_req_item` | `flow_context` | reference | 0 |
 | `sn_si_task` | `flow_context_id` | reference | 0 |

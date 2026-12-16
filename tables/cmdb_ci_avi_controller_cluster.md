@@ -189,6 +189,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `incident_alert` | `source_ci` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_apm_tpm_discovered_technology` | `installed_on` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
 | `sn_devops_step` | `configuration_item` | `cmdb_ci` |
 | `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |

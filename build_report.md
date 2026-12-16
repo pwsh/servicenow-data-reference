@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 315  Edges: 1362  Plugin files: 39
+Tables: 318  Edges: 1376  Plugin files: 39
 
 ## Errors
 
@@ -20,7 +20,6 @@ Tables: 315  Edges: 1362  Plugin files: 39
 - alm_license.metric_group: reference target samp_sw_metric_group not curated
 - alm_license.publisher_part_number: reference target samp_sw_product_definition not curated
 - alm_license.upgrade_entitlement: reference target samp_upgraded_entitlement not curated
-- apm_app_indicator_score.apm_application_profile_indicator: reference target apm_application_profile_indicator not curated
 - apm_app_indicator_score: no display_field
 - apm_app_score: no display_field
 - apm_metric.asmt_metric_category: reference target asmt_metric_category not curated
@@ -69,6 +68,8 @@ Tables: 315  Edges: 1362  Plugin files: 39
 - change_request.risk_and_compliance_category: reference target dynamic_category not curated
 - change_request.std_change_producer_version: reference target std_change_producer_version not curated
 - change_risk_details.risk_condition: reference target risk_conditions not curated
+- clm_m2m_contract_asset.cmn_flow_context: reference target sys_flow_context not curated
+- clm_m2m_contract_asset: no display_field
 - cmdb_ci.cmdb_ot_entity: reference target cmdb_ot_entity not curated
 - cmdb_ci.life_cycle_stage: reference target life_cycle_stage not curated
 - cmdb_ci.life_cycle_stage_status: reference target life_cycle_stage_status not curated
@@ -256,6 +257,7 @@ Tables: 315  Edges: 1362  Plugin files: 39
 - sm_order.request_category: reference target sm_category not curated
 - sm_task.appointment: reference target sn_apptmnt_booking_appointment_booking not curated
 - sn_apm_tpm_business_application_risk: no display_field
+- sn_apm_tpm_discovered_technology.discovered_model: reference target cmdb_sam_sw_discovery_model not curated
 - sn_apm_tpm_service_software_model: no display_field
 - sn_apm_tpm_technology_lifecycle.discovered_model: reference target cmdb_sam_sw_discovery_model not curated
 - sn_apm_tpm_technology_lifecycle.hardware_lifecycles: reference target cmdb_hardware_model_lifecycle not curated
@@ -579,4 +581,4 @@ Tables: 315  Edges: 1362  Plugin files: 39
 - crosscheck: 1
 - documented: 12
 - inferred: 5
-- instance: 5117
+- instance: 5154

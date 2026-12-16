@@ -225,6 +225,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `cmdb_ci_service` | `parent` | `cmdb_ci_service` |
 | `cmdb_ci_service` | `published_ref` | `cmdb_ci_service` |
 | `service_offering` | `parent` | `cmdb_ci_service` |
+| `sn_apm_tpm_discovered_technology` | `business_service` | `cmdb_ci_service` |
 | `sn_apm_tpm_service_software_model` | `business_service` | `cmdb_ci_service` |
 | `sn_devops_step` | `business_service` | `cmdb_ci_service` |
 | `sn_disco_firewall_rule_task` | `service` | `cmdb_ci_service` |
@@ -260,6 +261,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `incident_alert` | `source_ci` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_apm_tpm_discovered_technology` | `installed_on` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
 | `sn_devops_step` | `configuration_item` | `cmdb_ci` |
 | `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |

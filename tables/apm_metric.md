@@ -114,6 +114,12 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `unit` | `pa_units` | `unit.?` |
 | `sys_tags` | `label` | comma-separated sys_ids; split then join |
 
+## Incoming references (tables that point at `apm_metric` or its parents)
+
+| From table | Column | Points at |
+|---|---|---|
+| `apm_application_profile_indicator` | `apm_metric` | `apm_metric` |
+
 ## Related tables and join paths
 
 - `treemap_metric` — via apm_metric.sys_id -> treemap_metric. Parent table with name and direction
@@ -123,7 +129,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 ## Notes for models
 
 - Extends treemap_metric: name, active, direction, unit and the query columns are stored on the parent.
-- An indicator counts only through a scoring profile. Join apm_application_profile_indicator.apm_metric (table not curated).
+- An indicator counts only through a scoring profile. Join apm_application_profile_indicator.apm_metric.
 - Not a Performance Analytics indicator. If the values come from there, source_pa_indicator links to pa_indicators.
 - The checked instance has 17 rows.
 - Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin.

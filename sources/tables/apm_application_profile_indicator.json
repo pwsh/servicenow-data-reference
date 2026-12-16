@@ -1,0 +1,100 @@
+{
+  "table": "apm_application_profile_indicator",
+  "label": "Profile Indicator",
+  "extends": null,
+  "group": "portfolio",
+  "description": "Puts an indicator into a scoring profile and gives it a weight. Use it to get from an indicator score to the name of the indicator.",
+  "display_field": "apm_metric",
+  "doc_sources": [],
+  "notes": [
+    "Join path: apm_app_indicator_score.apm_application_profile_indicator, then apm_metric for the name of the indicator and apm_application_profile for the profile.",
+    "One indicator can be in several profiles with different weights. Keep the profile in the result.",
+    "To rebuild a total score use only rows where use_in_app_score_calc is true (inferred from the label).",
+    "The display field is a reference, so lists show the name of the indicator.",
+    "No docs page names this table. The text rests on names, types and references.",
+    "The checked instance has 17 rows.",
+    "Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "apm_metric",
+      "via": "apm_application_profile_indicator.apm_metric -> apm_metric",
+      "why": "Name, direction and source of the indicator"
+    },
+    {
+      "table": "apm_application_profile",
+      "via": "apm_application_profile_indicator.apm_application_profile -> apm_application_profile",
+      "why": "Scoring profile"
+    },
+    {
+      "table": "apm_app_indicator_score",
+      "via": "apm_app_indicator_score.apm_application_profile_indicator -> apm_application_profile_indicator",
+      "why": "Scores"
+    }
+  ],
+  "columns": [
+    {
+      "name": "apm_application_profile",
+      "label": "Profile",
+      "type": "reference",
+      "choice": false,
+      "reference": "apm_application_profile",
+      "description": "Scoring profile the indicator belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "apm_metric",
+      "label": "Indicator",
+      "type": "reference",
+      "choice": false,
+      "reference": "apm_metric",
+      "description": "The indicator. Join here for its name.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "evaluate_profile_applications",
+      "label": "Evaluate With In Scoring Profile Applications",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether scores are worked out against the other applications of the same profile (inferred from the label).",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "use_in_app_score_calc",
+      "label": "Used in CI score calculation",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "True if the indicator counts toward the total score.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    },
+    {
+      "name": "weightage",
+      "label": "Weightage",
+      "type": "float",
+      "choice": false,
+      "reference": null,
+      "description": "Weight of the indicator in the total. Compare only within one profile.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Enterprise Architecture"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Enterprise Architecture",
+  "display_field_confidence": "instance"
+}

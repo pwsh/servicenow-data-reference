@@ -42,6 +42,10 @@ Each file answers one question three ways: **REST Table API** (with `sysparm_dis
 | [28-accountability-and-ownership.md](28-accountability-and-ownership.md) | Responsible and accountable person, billed cost center and business unit of each item | `cmdb_ci`, `alm_asset` | `assigned_to`, `cost_center` → `manager`, `department` → `business_unit` |
 | [29-keyword-research-all-text.md](29-keyword-research-all-text.md) | Slow, thorough keyword search for research: every ticket field, notes, request answers, approvals, CIs, assets, articles, edit history | `task` | `sys_journal_field`, `sc_item_option`, `task_ci`, `sys_audit` |
 | [30-load-balancer-endpoint-business-units.md](30-load-balancer-endpoint-business-units.md) | Load balancer endpoints, their backend servers and the business unit that owns each endpoint | `cmdb_ci_lb_service` | `pool`, IP match, `svc_ci_assoc`, `business_unit`, `department` → `business_unit` |
+| [31-contracts-ending-soon.md](31-contracts-ending-soon.md) | Contracts that end before a date, the last day to act, and what they cover | `ast_contract` | `clm_m2m_contract_asset`, `contract_rel_ci`, reference columns |
+| [32-purchase-order-to-asset-and-cost-center.md](32-purchase-order-to-asset-and-cost-center.md) | Which assets an order produced and which cost center has them now | `proc_po_item` | `alm_asset.purchase_line`, `receiving_line` |
+| [33-applications-on-end-of-life-technology.md](33-applications-on-end-of-life-technology.md) | Applications on technology that is out of support or soon will be | `cmdb_ci_business_app` | `sn_apm_tpm_discovered_technology` |
+| [34-outages-by-service.md](34-outages-by-service.md) | Outages in a period, minutes lost per service without double counting, availability | `cmdb_ci_outage` | `cmdb_ci_outage.cmdb_ci`, `task_outage` |
 
 ## Conventions
 

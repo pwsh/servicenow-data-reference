@@ -76,6 +76,7 @@
 - [alm_license](tables/alm_license.md) — Software Entitlement: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [asset_task](tables/asset_task.md) — Asset Task: A work step on an asset or on a number of units of a model. It is a child of task, so number, state, assignment and date
 - [ast_contract](tables/ast_contract.md) — Contract: One contract with a vendor or customer: term, renewal, owners and cost. Use it for expiring contracts and contract value
+- [clm_m2m_contract_asset](tables/clm_m2m_contract_asset.md) — Asset Covered: Links a contract to an asset it covers, with the dates on which the asset was added and removed. Used for leases, warran
 - [cmdb_application_product_model](tables/cmdb_application_product_model.md) — Application Model: Subclass found on the instance export (no docs page curated). Columns in this reference point at it; it inherits every c
 - [cmdb_hardware_product_model](tables/cmdb_hardware_product_model.md) — Hardware Model: A hardware product of a manufacturer, such as a server or laptop model. Assets and CIs point to it.
 - [cmdb_model](tables/cmdb_model.md) — Product Model: Product model: catalogue definition (manufacturer plus model) from which assets and CIs are created. Hardware and enterp
@@ -282,12 +283,14 @@
 - [apm_app_indicator_score](tables/apm_app_indicator_score.md) — Indicator Score: One score of one item on one indicator in one fiscal period. Use it to explain why a total application score is high or 
 - [apm_app_score](tables/apm_app_score.md) — CI Score: One total score of a business application or business capability per fiscal period. Use it to rank applications or show 
 - [apm_application_profile](tables/apm_application_profile.md) — Profile: A scoring profile: a named set of indicators with weights. Compare total scores only between items that use the same pro
+- [apm_application_profile_indicator](tables/apm_application_profile_indicator.md) — Profile Indicator: Puts an indicator into a scoring profile and gives it a weight. Use it to get from an indicator score to the name of the
 - [apm_metric](tables/apm_metric.md) — Indicator: An indicator that measures business applications or capabilities, for example cost, quality or technical risk. It define
 - [dmn_demand](tables/dmn_demand.md) — Dmn Demand: A request for new work that is assessed and ranked before it becomes a project, change or other work item.
 - [pm_portfolio](tables/pm_portfolio.md) — Portfolio: A group of projects, programs and demands managed together. Business applications can also belong to a portfolio.
 - [pm_project](tables/pm_project.md) — Pm Project: A project with its portfolio, business case, money and scores.
 - [resource_plan](tables/resource_plan.md) — Resource Plan: A request for people to work on a project, demand or daily operations, with planned, confirmed and actual hours and cost
 - [sn_apm_tpm_business_application_risk](tables/sn_apm_tpm_business_application_risk.md) — Business Application Risk: Current technology risk level of a business application, as low, moderate, high or not assessed. The simplest table for 
+- [sn_apm_tpm_discovered_technology](tables/sn_apm_tpm_discovered_technology.md) — TLM Discovered Technology: One technology found in use: a software product or hardware model, with the application, the application service and the
 - [sn_apm_tpm_service_software_model](tables/sn_apm_tpm_service_software_model.md) — Application Service Software Model: Links an application service to a software model and version it runs on. Use it to find which services and applications 
 - [sn_apm_tpm_technology_lifecycle](tables/sn_apm_tpm_technology_lifecycle.md) — TLM Technology Lifecycle: One technology (a software product version or a hardware model) with its vendor lifecycle dates. Use it to list what los
 - [sn_apm_tpm_technology_risk](tables/sn_apm_tpm_technology_risk.md) — TLM Technology Risk: Lifecycle risk score per month of a business application, an application service, a software product or a hardware model

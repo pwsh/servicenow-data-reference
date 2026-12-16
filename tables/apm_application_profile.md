@@ -68,6 +68,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 | From table | Column | Points at |
 |---|---|---|
+| `apm_application_profile_indicator` | `apm_application_profile` | `apm_application_profile` |
 | `cmdb_ci_business_app` | `apm_application_profile` | `apm_application_profile` |
 
 ## Related tables and join paths
@@ -77,7 +78,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 
 ## Notes for models
 
-- The indicators and weights are in apm_application_profile_indicator (not curated), one row per indicator in a profile.
+- The indicators and weights are in apm_application_profile_indicator, one row per indicator in a profile.
 - Filter on ci_class to separate profiles for applications from those for capabilities.
 - The checked instance has 2 rows.
 - Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin.

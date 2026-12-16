@@ -157,6 +157,8 @@ These come from parent classes (or are platform system fields) and can be querie
 |---|---|---|
 | `alm_asset` | `parent` | `alm_asset` |
 | `asset_task` | `asset` | `alm_asset` |
+| `clm_m2m_contract_asset` | `asset` | `alm_asset` |
+| `clm_m2m_contract_asset` | `cmn_like_kind_returned_asset` | `alm_asset` |
 | `cmdb_ci` | `asset` | `alm_asset` |
 | `fm_expense_line` | `asset` | `alm_asset` |
 | `sm_order` | `asset` | `alm_asset` |

@@ -12,7 +12,7 @@ Some tables and columns exist only after a plugin or Store app is installed. Eac
 | Plugin | Plugin ID | Export | Tables | Columns | Choices |
 |---|---|---|---|---|---|
 | [Discovery](discovery.md) | com.snc.discovery | `instance-discovery` | 239 | 1127 | 31 |
-| [Software Asset Management](software-asset-management.md) | com.sn_samp_master | `instance-discovery` | 7 | 204 | 108 |
+| [Software Asset Management](software-asset-management.md) | com.sn_samp_master | `instance-discovery` | 7 | 222 | 108 |
 | [Service Mapping](service-mapping.md) | com.snc.service-mapping | `instance-servicemapping` | 3 | 9 | 5 |
 | [Event Management](event-management.md) | com.glideapp.itom.snac | `instance-itsm` | 5 | 16 | 14 |
 | [SOW ITSM Advanced Applications](itsm-applications.md) | sn_sow_itsm_adv_ct | `instance-itsm` | 3 | 29 | 12 |
@@ -44,8 +44,8 @@ Some tables and columns exist only after a plugin or Store app is installed. Eac
 | [Change Risk Assessment](change-risk-assessment.md) | com.snc.change_management.risk_assessment | `instance-planning` | 1 | 6 | 0 |
 | [Contracts Core](contracts-core.md) | sn_cm_core | `instance-planning` | 1 | 37 | 0 |
 | [DevOps Change Velocity](devops-change-velocity.md) | sn_devops_chgvlcty | `instance-planning` | 16 | 228 | 1 |
-| [Enterprise Architecture](enterprise-architecture.md) | com.snc.apm | `instance-planning` | 8 | 77 | 0 |
-| [Features that were already active](features-active-by-default.md) | several | `instance-planning` | 12 | 361 | 0 |
+| [Enterprise Architecture](enterprise-architecture.md) | com.snc.apm | `instance-planning` | 10 | 92 | 0 |
+| [Features that were already active](features-active-by-default.md) | several | `instance-planning` | 13 | 383 | 0 |
 | [Firewall Audits and Reporting](firewall-audits-and-reporting.md) | sn_disco_firewall | `instance-planning` | 2 | 30 | 0 |
 | [Major Incident Management](major-incident-management.md) | com.snc.incident.mim | `instance-planning` | 4 | 50 | 0 |
 | [On-Call Scheduling](on-call-scheduling.md) | com.snc.on_call_rotation | `instance-planning` | 8 | 100 | 0 |

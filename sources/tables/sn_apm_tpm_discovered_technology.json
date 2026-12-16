@@ -1,0 +1,184 @@
+{
+  "table": "sn_apm_tpm_discovered_technology",
+  "label": "TLM Discovered Technology",
+  "extends": null,
+  "group": "portfolio",
+  "description": "One technology found in use: a software product or hardware model, with the application, the application service and the device that use it. The link between business applications and vendor lifecycle dates.",
+  "display_field": "business_service",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-tpm.html",
+    "https://www.servicenow.com/docs/r/application-portfolio-management/eaw-installed-tables.html"
+  ],
+  "notes": [
+    "This is the table for the question which applications run on technology that loses support. Join technology_lifecycle for the dates.",
+    "The same technology appears once per place where it is used, so count distinct technology_lifecycle or business_application.",
+    "business_application can be empty when the service is not related to an application (inferred). Such rows still show a risk for the service.",
+    "For software read discovered_model, for hardware read hardware_model. type tells which one applies.",
+    "A scheduled analysis fills the table. An application without rows was not analyzed or has no known technology. That is not the same as safe.",
+    "The dictionary marks both description and business_service as display field.",
+    "The checked instance has 11 rows.",
+    "Instance check: plugin: Not on a base instance; created by the Technology Portfolio Management plugin."
+  ],
+  "related_tables": [
+    {
+      "table": "sn_apm_tpm_technology_lifecycle",
+      "via": "sn_apm_tpm_discovered_technology.technology_lifecycle -> sn_apm_tpm_technology_lifecycle",
+      "why": "Vendor lifecycle dates"
+    },
+    {
+      "table": "cmdb_ci_business_app",
+      "via": "sn_apm_tpm_discovered_technology.business_application -> cmdb_ci_business_app",
+      "why": "Application that uses it"
+    },
+    {
+      "table": "cmdb_ci_service",
+      "via": "sn_apm_tpm_discovered_technology.business_service -> cmdb_ci_service",
+      "why": "Application service that uses it"
+    },
+    {
+      "table": "cmdb_ci",
+      "via": "sn_apm_tpm_discovered_technology.installed_on -> cmdb_ci",
+      "why": "Device it runs on"
+    },
+    {
+      "table": "sn_apm_tpm_technology_risk",
+      "via": "sn_apm_tpm_technology_risk.technology -> cmdb_ci_business_app",
+      "why": "Monthly risk score of the same application"
+    }
+  ],
+  "columns": [
+    {
+      "name": "business_application",
+      "label": "Business application",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_business_app",
+      "description": "Business application that uses the technology. Can be empty.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "business_service",
+      "label": "Application service",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci_service",
+      "description": "Application service that uses the technology.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Text describing the technology.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "discovered_model",
+      "label": "Discovered model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_sam_sw_discovery_model",
+      "description": "Normalized software that was found. Used for software rows.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "hardware_model",
+      "label": "Product model",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_model",
+      "description": "Hardware product model. Used for hardware rows.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "installed_on",
+      "label": "Server",
+      "type": "reference",
+      "choice": false,
+      "reference": "cmdb_ci",
+      "description": "Device on which it was found.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "number",
+      "label": "Number",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Number of the record.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "run_id",
+      "label": "Run ID",
+      "type": "GUID",
+      "choice": false,
+      "reference": null,
+      "description": "Technical ID of the analysis run that wrote the row.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "technology_lifecycle",
+      "label": "TLM technology lifecycle",
+      "type": "reference",
+      "choice": false,
+      "reference": "sn_apm_tpm_technology_lifecycle",
+      "description": "Lifecycle record with the support and end of life dates.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32,
+      "plugin": "Technology Portfolio Management"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "choice",
+      "choice": true,
+      "reference": null,
+      "description": "Whether the row is about software or hardware.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "hardware",
+          "label": "Hardware"
+        },
+        {
+          "value": "software",
+          "label": "Software"
+        }
+      ],
+      "plugin": "Technology Portfolio Management"
+    }
+  ],
+  "source": "instance",
+  "plugin": "Technology Portfolio Management",
+  "display_field_confidence": "instance"
+}

@@ -264,6 +264,8 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `ast_contract` | `parent_contract` | `ast_contract` |
+| `clm_m2m_contract_asset` | `cmn_lease_extension_contract` | `ast_contract` |
+| `clm_m2m_contract_asset` | `contract` | `ast_contract` |
 | `contract_rel_ci` | `contract` | `ast_contract` |
 | `fm_expense_line` | `contract` | `ast_contract` |
 | `proc_po` | `contract` | `ast_contract` |

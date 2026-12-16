@@ -53,7 +53,7 @@ KNOWN_TYPES = {
     "markdown", "sys_class_code", "table_type", "template_value", "glide_var", "simple_name_values",
     "collection", "ip_address", "slushbucket", "integer_date", "formula", "breakdown_element", "auto_increment",
     "html_script", "le_progress", "Choice", "field_list",
-    "days_of_week", "related_tags", "schedule_date_time", "repeat_type", "repeat_count", "month_of_year", "integer_time", "file_attachment", "calendar_date_time",
+    "days_of_week", "related_tags", "schedule_date_time", "repeat_type", "repeat_count", "month_of_year", "integer_time", "file_attachment", "calendar_date_time", "choice",
 }
 
 # Platform system fields present on every table (general platform knowledge; see concepts/).

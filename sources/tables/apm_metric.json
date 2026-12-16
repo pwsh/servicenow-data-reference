@@ -11,7 +11,7 @@
   ],
   "notes": [
     "Extends treemap_metric: name, active, direction, unit and the query columns are stored on the parent.",
-    "An indicator counts only through a scoring profile. Join apm_application_profile_indicator.apm_metric (table not curated).",
+    "An indicator counts only through a scoring profile. Join apm_application_profile_indicator.apm_metric.",
     "Not a Performance Analytics indicator. If the values come from there, source_pa_indicator links to pa_indicators.",
     "The checked instance has 17 rows.",
     "Instance check: plugin: Not on a base instance; created by the Enterprise Architecture plugin."

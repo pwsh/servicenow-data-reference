@@ -140,6 +140,24 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 | [`asset_task`](../tables/asset_task.md) | `resolution_code` | Resolution code | reference | `sn_ent_asset_service_code` | Reference to a service code describing how the task was resolved; inactive. (inactive) |
 | [`asset_task`](../tables/asset_task.md) | `substate` | Substate | integer |  | Numeric sub-state of the task; inactive. (inactive) |
 | [`asset_task`](../tables/asset_task.md) | `task_source` | Source of task | choice |  | Choice for where the task originated; inactive. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_buyout_amount` | Buyout amount | currency |  | Price for buying the leased asset. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_buyout_confirmation` | Buyout confirmation | string |  | Reference for the confirmed buyout, as text. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_buyout_date` | Buyout date | glide_date |  | Day the leased asset was bought. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_extension_confirmation` | Extension confirmation | string |  | Reference for the confirmed lease extension, as text. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_extension_cost` | Extension cost | currency |  | Cost of extending the lease for this asset. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_extension_end_date` | Extension end date | glide_date |  | Last day of the lease extension. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_extension_start_date` | Extension start date | glide_date |  | First day of the lease extension. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_flow_context` | Flow context | reference | `sys_flow_context` | Technical link to the automation that handles the row. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_lease_action` | Lease action | string |  | What is done with the asset when the lease ends. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_lease_extension_contract` | Extension contract | reference | [`ast_contract`](../tables/ast_contract.md) | Contract that covers the extension. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_lease_settlement` | Settlement | string |  | How the lease was settled. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_lease_settlement_amount` | Settlement amount | currency |  | Amount paid to settle the lease. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_like_kind_returned_asset` | Like-kind returned asset | reference | [`alm_asset`](../tables/alm_asset.md) | Similar asset returned in place of this one (inferred from the label). (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `cmn_return_confirmation` | Return confirmation | string |  | Reference for the confirmed return, as text. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `current_task` | Current task | reference | [`asset_task`](../tables/asset_task.md) | Asset task now open for this link. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `renewal_cost` | Renewal cost | currency |  | Cost of renewing the contract for this asset. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `return_confirmation_number` | Return confirmation number | string |  | Number that confirms the return. (inactive) |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | `stage` | Stage | workflow |  | Technical step in the process for this asset. (inactive) |
 | [`cmdb_ci_appl`](../tables/cmdb_ci_appl.md) | `software_install` | Software Install | reference | [`cmdb_sam_sw_install`](../tables/cmdb_sam_sw_install.md) | The software installation record (cmdb_sam_sw_install) this application CI corresponds to. Set by SAM, linking an application CI to its installed software. |
 | [`cmdb_ci_hardware`](../tables/cmdb_ci_hardware.md) | `processor_name` | Processor name | reference | `samp_processor_definition` | Normalized processor definition for the hardware, used by SAM for per-processor and per-core license metrics. Set by SAM normalization of discovered CPU data. |
 | [`cmdb_model_category`](../tables/cmdb_model_category.md) | `license_resource_category` | License resource category | reference | `sn_itam_common_resource_cat` | License resource category (inactive) |

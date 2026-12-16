@@ -69,8 +69,10 @@ The docs describe the technology app as a purchase from the ServiceNow Store. Li
 | [`apm_app_indicator_score`](../tables/apm_app_indicator_score.md) | Indicator Score |  | yes | One score of one item on one indicator in one fiscal period. |
 | [`apm_app_score`](../tables/apm_app_score.md) | CI Score |  | yes | One total score of a business application or business capability per fiscal period. |
 | [`apm_application_profile`](../tables/apm_application_profile.md) | Profile |  | yes | A scoring profile: a named set of indicators with weights. |
+| [`apm_application_profile_indicator`](../tables/apm_application_profile_indicator.md) | Profile Indicator |  | yes | One indicator in one scoring profile, with its weight. The bridge between scores, indicators and profiles. |
 | [`apm_metric`](../tables/apm_metric.md) | Indicator | [`treemap_metric`](../tables/treemap_metric.md) | yes | An indicator that measures business applications or capabilities, for example cost, quality or technical risk. |
 | [`sn_apm_tpm_business_application_risk`](../tables/sn_apm_tpm_business_application_risk.md) | Business Application Risk |  | yes | Current technology risk level of a business application, as low, moderate, high or not assessed. |
+| [`sn_apm_tpm_discovered_technology`](../tables/sn_apm_tpm_discovered_technology.md) | TLM Discovered Technology |  | yes | One technology found for an application and service, with the CI it is installed on and a link to its lifecycle. |
 | [`sn_apm_tpm_service_software_model`](../tables/sn_apm_tpm_service_software_model.md) | Application Service Software Model |  | yes | Links an application service to a software model and version it runs on. |
 | [`sn_apm_tpm_technology_lifecycle`](../tables/sn_apm_tpm_technology_lifecycle.md) | TLM Technology Lifecycle |  | yes | One technology (a software product version or a hardware model) with its vendor lifecycle dates. |
 | [`sn_apm_tpm_technology_risk`](../tables/sn_apm_tpm_technology_risk.md) | TLM Technology Risk |  | yes | Lifecycle risk score per month of a business application, an application service, a software product or a hardware model. |
@@ -81,8 +83,8 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 
 | Package | Tables | Own columns | Curated here |
 |---|---|---|---|
-| Enterprise Architecture | 31 | 287 | [`apm_app_indicator_score`](../tables/apm_app_indicator_score.md), [`apm_app_score`](../tables/apm_app_score.md), [`apm_application_profile`](../tables/apm_application_profile.md), [`apm_metric`](../tables/apm_metric.md), [`sn_apm_tpm_business_application_risk`](../tables/sn_apm_tpm_business_application_risk.md), [`sn_apm_tpm_service_software_model`](../tables/sn_apm_tpm_service_software_model.md) |
-| Technology Portfolio Management | 7 | 98 | [`sn_apm_tpm_technology_lifecycle`](../tables/sn_apm_tpm_technology_lifecycle.md), [`sn_apm_tpm_technology_risk`](../tables/sn_apm_tpm_technology_risk.md) |
+| Enterprise Architecture | 31 | 287 | [`apm_app_indicator_score`](../tables/apm_app_indicator_score.md), [`apm_app_score`](../tables/apm_app_score.md), [`apm_application_profile`](../tables/apm_application_profile.md), [`apm_application_profile_indicator`](../tables/apm_application_profile_indicator.md), [`apm_metric`](../tables/apm_metric.md), [`sn_apm_tpm_business_application_risk`](../tables/sn_apm_tpm_business_application_risk.md), [`sn_apm_tpm_service_software_model`](../tables/sn_apm_tpm_service_software_model.md) |
+| Technology Portfolio Management | 7 | 98 | [`sn_apm_tpm_discovered_technology`](../tables/sn_apm_tpm_discovered_technology.md), [`sn_apm_tpm_technology_lifecycle`](../tables/sn_apm_tpm_technology_lifecycle.md), [`sn_apm_tpm_technology_risk`](../tables/sn_apm_tpm_technology_risk.md) |
 
 ## Columns added to existing tables
 
@@ -112,7 +114,7 @@ _None found._
 
 | Column | Label | Type | References | Note |
 |---|---|---|---|---|
-| `apm_application_profile_indicator` | Indicator | reference | `apm_application_profile_indicator` | Profile indicator that was scored. Leads to both the indicator and the scoring profile. |
+| `apm_application_profile_indicator` | Indicator | reference | [`apm_application_profile_indicator`](../tables/apm_application_profile_indicator.md) | Profile indicator that was scored. Leads to both the indicator and the scoring profile. |
 | `application_weight` | Application weight | float |  | Raw measured value of the item for this indicator, before normalizing (inferred from the docs on technology risk). |
 | `cmdb_ci_business_app` | Configuration Item | reference | [`cmdb_ci`](../tables/cmdb_ci.md) | Item that was scored. Points to cmdb_ci, so it may also be a business capability. |
 | `fiscal_period` | Fiscal period | reference | [`fiscal_period`](../tables/fiscal_period.md) | Period the indicator score belongs to. |
@@ -141,6 +143,16 @@ _None found._
 | `name` | Name | string |  | Name of the scoring profile. |
 | `realign_weights` | Realign Weightage | boolean |  | True if indicator weights are adjusted again (inferred from the label). When this happens is not documented in the pages read. |
 
+### [`apm_application_profile_indicator`](../tables/apm_application_profile_indicator.md) Profile Indicator
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `apm_application_profile` | Profile | reference | [`apm_application_profile`](../tables/apm_application_profile.md) | Scoring profile the indicator belongs to. |
+| `apm_metric` | Indicator | reference | [`apm_metric`](../tables/apm_metric.md) | The indicator. Join here for its name. |
+| `evaluate_profile_applications` | Evaluate With In Scoring Profile Applications | boolean |  | Whether scores are worked out against the other applications of the same profile (inferred from the label). |
+| `use_in_app_score_calc` | Used in CI score calculation | boolean |  | True if the indicator counts toward the total score. |
+| `weightage` | Weightage | float |  | Weight of the indicator in the total. Compare only within one profile. |
+
 ### [`apm_metric`](../tables/apm_metric.md) Indicator
 
 Extends [`treemap_metric`](../tables/treemap_metric.md). Inherited columns are not repeated here.
@@ -165,6 +177,21 @@ Extends [`treemap_metric`](../tables/treemap_metric.md). Inherited columns are n
 |---|---|---|---|---|
 | `cmdb_ci_business_app` | Business Application | reference | [`cmdb_ci_business_app`](../tables/cmdb_ci_business_app.md) | Business application the risk level is about. Join here for owner, department and criticality. |
 | `risk` | Risk | string |  | Current technology risk level. NA means not assessed, which is not the same as low. |
+
+### [`sn_apm_tpm_discovered_technology`](../tables/sn_apm_tpm_discovered_technology.md) TLM Discovered Technology
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `business_application` | Business application | reference | [`cmdb_ci_business_app`](../tables/cmdb_ci_business_app.md) | Business application that uses the technology. Can be empty. |
+| `business_service` | Application service | reference | [`cmdb_ci_service`](../tables/cmdb_ci_service.md) | Application service that uses the technology. |
+| `description` | Description | string |  | Text describing the technology. |
+| `discovered_model` | Discovered model | reference | `cmdb_sam_sw_discovery_model` | Normalized software that was found. Used for software rows. |
+| `hardware_model` | Product model | reference | [`cmdb_model`](../tables/cmdb_model.md) | Hardware product model. Used for hardware rows. |
+| `installed_on` | Server | reference | [`cmdb_ci`](../tables/cmdb_ci.md) | Device on which it was found. |
+| `number` | Number | string |  | Number of the record. |
+| `run_id` | Run ID | GUID |  | Technical ID of the analysis run that wrote the row. |
+| `technology_lifecycle` | TLM technology lifecycle | reference | [`sn_apm_tpm_technology_lifecycle`](../tables/sn_apm_tpm_technology_lifecycle.md) | Lifecycle record with the support and end of life dates. |
+| `type` | Type | choice |  | Whether the row is about software or hardware. |
 
 ### [`sn_apm_tpm_service_software_model`](../tables/sn_apm_tpm_service_software_model.md) Application Service Software Model
 

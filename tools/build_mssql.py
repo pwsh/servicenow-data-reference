@@ -62,6 +62,11 @@ PLAN = {
            ("CIs, assets and knowledge articles that match", 3), ("Optional: text that was changed or removed later", 4)],
     "30": [("Every endpoint with its backend servers and owning business unit", 1),
            ("Every business unit connected to an endpoint, with the evidence", ("ctes", 1, 2))],
+    "31": [("One row per contract", 1), ("What each of these contracts covers", ("ctes", 1, 2))],
+    "32": [("Every order line with its assets", 1), ("One row per order line: ordered, received, assets", ("ctes", 1, 2)),
+           ("Purchased assets per cost center", ("ctes", 1, 3))],
+    "33": [("Every technology of every application", 1), ("One row per application", ("ctes", 1, 2))],
+    "34": [("Every outage in the period", 1), ("Totals per service", ("ctes", 1, 2))],
 }
 
 # Rewrites that need knowledge of the statement. Each must match exactly `count` times.
@@ -107,6 +112,8 @@ NOTES = {
     "29": ["With a case-insensitive collation you can remove `LOWER` on both sides.",
            "`hit` is evaluated several times. For repeated searches, write `ticket_text` to a table with a full-text index on `body` and use `CONTAINS`.",
            "`%`, `_` and `[` in a keyword are wildcards in T-SQL `LIKE`. Escape `[` as `[[]`."],
+    "34": ["`DATEDIFF(minute, ...)` counts minute boundaries, so a result can differ by one minute from the exact length.",
+           "Times are compared with `SYSUTCDATETIME()`, so the replica must hold UTC."],
     "30": ["For a large CMDB, write `ci_unit`, `ci_service` and `ci_app` to indexed temporary tables first."],
 }
 
@@ -205,6 +212,8 @@ def to_tsql(sql: str) -> str:
             s = re.sub(r"\bWITH RECURSIVE\b", "WITH", s)
             s = re.sub(r"\bAS TIMESTAMP\)", "AS datetime2(0))", s)
             s = re.sub(r"\bAS VARCHAR\((\d+)\)", r"AS nvarchar(\1)", s)
+            s = re.sub(r"\bTIMESTAMPDIFF\(MINUTE,", "DATEDIFF(minute,", s)
+            s = re.sub(r"\bTIMESTAMPADD\(DAY,", "DATEADD(day,", s)
             s = re.sub(r"\bCURRENT_TIMESTAMP\b", "SYSUTCDATETIME()", s)
             s = re.sub(r"\bCURRENT_DATE\b", "CAST(SYSUTCDATETIME() AS date)", s)
             s = re.sub(r'"(\w+)"', r"[\1]", s)
@@ -219,7 +228,7 @@ def to_tsql(sql: str) -> str:
 
 def lint(sql: str, schema: dict) -> list[str]:
     errs, b = [], blank(sql)
-    for pat in (r"\|\|", r'"', r"\btrue\b", r"\bfalse\b", r"\bRECURSIVE\b", r"\bTIMESTAMP\b", r"\bLISTAGG\b", r"\bPOSITION\(",
+    for pat in (r"\|\|", r'"', r"\btrue\b", r"\bfalse\b", r"\bRECURSIVE\b", r"\bTIMESTAMP\b", r"\bTIMESTAMP(ADD|DIFF)\b", r"\bLISTAGG\b", r"\bPOSITION\(",
                 r"\bLIMIT\b", r"FETCH FIRST", r"\bVARCHAR\(", r"\bINTERVAL\b", r"\bEXTRACT\b", r"NULLS (FIRST|LAST)",
                 r"\bCURRENT_DATE\b", r"\bUSING\b", r"\bLENGTH\("):
         if re.search(pat, b):

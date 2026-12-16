@@ -398,6 +398,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `dmn_demand` | `business_applications` | `cmdb_ci_business_app` |
 | `pm_project` | `business_applications` | `cmdb_ci_business_app` |
 | `sn_apm_tpm_business_application_risk` | `cmdb_ci_business_app` | `cmdb_ci_business_app` |
+| `sn_apm_tpm_discovered_technology` | `business_application` | `cmdb_ci_business_app` |
 | `sn_devops_app` | `business_app` | `cmdb_ci_business_app` |
 | `sn_vul_app_vulnerable_item` | `business_application` | `cmdb_ci_business_app` |
 | `sn_vul_entry` | `business_application` | `cmdb_ci_business_app` |
@@ -432,6 +433,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `incident_alert` | `source_ci` | `cmdb_ci` |
 | `kb_knowledge` | `cmdb_ci` | `cmdb_ci` |
 | `sc_req_item` | `configuration_item` | `cmdb_ci` |
+| `sn_apm_tpm_discovered_technology` | `installed_on` | `cmdb_ci` |
 | `sn_bia_dependency` | `configuration_item` | `cmdb_ci` |
 | `sn_devops_step` | `configuration_item` | `cmdb_ci` |
 | `sn_grc_profile` | `cmdb_ci` | `cmdb_ci` |

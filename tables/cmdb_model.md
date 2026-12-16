@@ -229,6 +229,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `sc_cat_item` | `model` | `cmdb_model` |
 | `sm_order` | `template` | `cmdb_model` |
 | `sm_task` | `template` | `cmdb_model` |
+| `sn_apm_tpm_discovered_technology` | `hardware_model` | `cmdb_model` |
 | `sn_apm_tpm_technology_lifecycle` | `hardware_model` | `cmdb_model` |
 | `sn_customerservice_case` | `product` | `cmdb_model` |
 | `sn_vul_app_vulnerable_item` | `product_model` | `cmdb_model` |

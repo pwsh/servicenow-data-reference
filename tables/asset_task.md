@@ -150,6 +150,7 @@ These come from parent classes (or are platform system fields) and can be querie
 
 | From table | Column | Points at |
 |---|---|---|
+| `clm_m2m_contract_asset` | `current_task` | `asset_task` |
 | `proc_po_item` | `asset_task` | `asset_task` |
 | `asmt_assessment_instance` | `task_id` | `task` |
 | `cmdb_ci_outage` | `task_number` | `task` |

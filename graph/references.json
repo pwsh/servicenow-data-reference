@@ -14,6 +14,20 @@
   "confidence": "instance"
  },
  {
+  "from_table": "clm_m2m_contract_asset",
+  "column": "asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "clm_m2m_contract_asset",
+  "column": "cmn_like_kind_returned_asset",
+  "to_table": "alm_asset",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci",
   "column": "asset",
   "to_table": "alm_asset",
@@ -140,6 +154,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "apm_application_profile_indicator",
+  "column": "apm_application_profile",
+  "to_table": "apm_application_profile",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_ci_business_app",
   "column": "apm_application_profile",
   "to_table": "apm_application_profile",
@@ -164,6 +185,13 @@
   "from_table": "pm_project",
   "column": "apm_idea_action",
   "to_table": "apm_idea_action",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "apm_application_profile_indicator",
+  "column": "apm_metric",
+  "to_table": "apm_metric",
   "type": "reference",
   "confidence": "instance"
  },
@@ -371,6 +399,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "clm_m2m_contract_asset",
+  "column": "current_task",
+  "to_table": "asset_task",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "proc_po_item",
   "column": "asset_task",
   "to_table": "asset_task",
@@ -380,6 +415,20 @@
  {
   "from_table": "ast_contract",
   "column": "parent_contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "clm_m2m_contract_asset",
+  "column": "cmn_lease_extension_contract",
+  "to_table": "ast_contract",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "clm_m2m_contract_asset",
+  "column": "contract",
   "to_table": "ast_contract",
   "type": "reference",
   "confidence": "instance"
@@ -896,6 +945,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_apm_tpm_discovered_technology",
+  "column": "installed_on",
+  "to_table": "cmdb_ci",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_bia_dependency",
   "column": "configuration_item",
   "to_table": "cmdb_ci",
@@ -1066,6 +1122,13 @@
  {
   "from_table": "sn_apm_tpm_business_application_risk",
   "column": "cmdb_ci_business_app",
+  "to_table": "cmdb_ci_business_app",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_discovered_technology",
+  "column": "business_application",
   "to_table": "cmdb_ci_business_app",
   "type": "reference",
   "confidence": "instance"
@@ -1463,6 +1526,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_apm_tpm_discovered_technology",
+  "column": "business_service",
+  "to_table": "cmdb_ci_service",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_apm_tpm_service_software_model",
   "column": "business_service",
   "to_table": "cmdb_ci_service",
@@ -1694,6 +1764,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sn_apm_tpm_discovered_technology",
+  "column": "hardware_model",
+  "to_table": "cmdb_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sn_apm_tpm_technology_lifecycle",
   "column": "hardware_model",
   "to_table": "cmdb_model",
@@ -1773,6 +1850,13 @@
  {
   "from_table": "cmdb_sam_sw_install",
   "column": "discovery_model",
+  "to_table": "cmdb_sam_sw_discovery_model",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_discovered_technology",
+  "column": "discovered_model",
   "to_table": "cmdb_sam_sw_discovery_model",
   "type": "reference",
   "confidence": "instance"
@@ -4210,6 +4294,13 @@
   "from_table": "cmdb_ci_information_object",
   "column": "sn_apm_data_domain",
   "to_table": "sn_apm_data_domain",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sn_apm_tpm_discovered_technology",
+  "column": "technology_lifecycle",
+  "to_table": "sn_apm_tpm_technology_lifecycle",
   "type": "reference",
   "confidence": "instance"
  },
@@ -7128,6 +7219,13 @@
  {
   "from_table": "asmt_assessment_instance",
   "column": "notification_flow_context_id",
+  "to_table": "sys_flow_context",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "clm_m2m_contract_asset",
+  "column": "cmn_flow_context",
   "to_table": "sys_flow_context",
   "type": "reference",
   "confidence": "instance"

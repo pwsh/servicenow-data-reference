@@ -136,6 +136,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sc_cat_item` | `model` | `cmdb_model` |
 | `sm_order` | `template` | `cmdb_model` |
 | `sm_task` | `template` | `cmdb_model` |
+| `sn_apm_tpm_discovered_technology` | `hardware_model` | `cmdb_model` |
 | `sn_apm_tpm_technology_lifecycle` | `hardware_model` | `cmdb_model` |
 | `sn_customerservice_case` | `product` | `cmdb_model` |
 | `sn_vul_app_vulnerable_item` | `product_model` | `cmdb_model` |

@@ -57,6 +57,7 @@ No separate purchase was needed on the checked developer instance. Check product
 | [`asmt_metric_result`](../tables/asmt_metric_result.md) | Metric Result |  | yes | One answer to one question of a survey or assessment. |
 | [`asmt_metric_type`](../tables/asmt_metric_type.md) | Assessment Metric Type | [`sys_metadata`](../tables/sys_metadata.md) | yes | Definition of a survey, quiz or assessment. |
 | [`ast_contract`](../tables/ast_contract.md) | Contract |  | yes | One contract with a vendor or customer: term, renewal, owners and cost. |
+| [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) | Asset Covered |  | yes | Links a contract to an asset it covers, with the dates on which the asset was added and removed. |
 | [`cmn_schedule`](../tables/cmn_schedule.md) | Schedule | [`business_calendar`](../tables/business_calendar.md) | yes | A schedule: working hours, holidays, maintenance windows, or the duty calendar of one on-call member. |
 | [`cmn_schedule_span`](../tables/cmn_schedule_span.md) | Schedule Entry | [`business_calendar_span`](../tables/business_calendar_span.md) | yes | One entry in a schedule: a working time block, a holiday, an on-call turn or time off. |
 | [`contract_rel_ci`](../tables/contract_rel_ci.md) | Contract CI |  | yes | Links a contract to a CI that it covers. |
@@ -73,7 +74,7 @@ A `--prefix` export listed every table of these packages, whenever it was instal
 |---|---|---|---|
 | Advanced Schedules Support | 3 | 34 | [`cmn_schedule`](../tables/cmn_schedule.md), [`cmn_schedule_span`](../tables/cmn_schedule_span.md) |
 | Assessment | 28 | 463 | [`asmt_assessment_instance`](../tables/asmt_assessment_instance.md), [`asmt_metric`](../tables/asmt_metric.md), [`asmt_metric_result`](../tables/asmt_metric_result.md), [`asmt_metric_type`](../tables/asmt_metric_type.md) |
-| Contract Management | 22 | 294 | [`ast_contract`](../tables/ast_contract.md) |
+| Contract Management | 22 | 294 | [`ast_contract`](../tables/ast_contract.md), [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) |
 | Service Level Management - Contract Management Integration | 5 | 37 | [`contract_rel_ci`](../tables/contract_rel_ci.md) |
 
 ## Columns added to existing tables
@@ -411,6 +412,33 @@ Extends [`sys_metadata`](../tables/sys_metadata.md). Inherited columns are not r
 | `vendor_account` | Vendor account | string |  | Our account at the vendor, as text. |
 | `vendor_contract` | Contract number | string |  | Contract number given by the vendor, as text. Also the display value of the record. |
 | `yearly_cost` | Yearly cost | currency |  | Cost per year. The best column for comparing contracts of different length. |
+
+### [`clm_m2m_contract_asset`](../tables/clm_m2m_contract_asset.md) Asset Covered
+
+| Column | Label | Type | References | Note |
+|---|---|---|---|---|
+| `added` | Date added | glide_date |  | Day the asset came under the contract. |
+| `asset` | Asset | reference | [`alm_asset`](../tables/alm_asset.md) | Covered asset. |
+| `cmn_buyout_amount` | Buyout amount | currency |  | Price for buying the leased asset. (inactive) |
+| `cmn_buyout_confirmation` | Buyout confirmation | string |  | Reference for the confirmed buyout, as text. (inactive) |
+| `cmn_buyout_date` | Buyout date | glide_date |  | Day the leased asset was bought. (inactive) |
+| `cmn_extension_confirmation` | Extension confirmation | string |  | Reference for the confirmed lease extension, as text. (inactive) |
+| `cmn_extension_cost` | Extension cost | currency |  | Cost of extending the lease for this asset. (inactive) |
+| `cmn_extension_end_date` | Extension end date | glide_date |  | Last day of the lease extension. (inactive) |
+| `cmn_extension_start_date` | Extension start date | glide_date |  | First day of the lease extension. (inactive) |
+| `cmn_flow_context` | Flow context | reference | `sys_flow_context` | Technical link to the automation that handles the row. (inactive) |
+| `cmn_lease_action` | Lease action | string |  | What is done with the asset when the lease ends. (inactive) |
+| `cmn_lease_extension_contract` | Extension contract | reference | [`ast_contract`](../tables/ast_contract.md) | Contract that covers the extension. (inactive) |
+| `cmn_lease_settlement` | Settlement | string |  | How the lease was settled. (inactive) |
+| `cmn_lease_settlement_amount` | Settlement amount | currency |  | Amount paid to settle the lease. (inactive) |
+| `cmn_like_kind_returned_asset` | Like-kind returned asset | reference | [`alm_asset`](../tables/alm_asset.md) | Similar asset returned in place of this one (inferred from the label). (inactive) |
+| `cmn_return_confirmation` | Return confirmation | string |  | Reference for the confirmed return, as text. (inactive) |
+| `contract` | Contract | reference | [`ast_contract`](../tables/ast_contract.md) | Contract that covers the asset. |
+| `current_task` | Current task | reference | [`asset_task`](../tables/asset_task.md) | Asset task now open for this link. (inactive) |
+| `removed` | Date removed | glide_date |  | Day the asset left the contract. Empty while it is covered. |
+| `renewal_cost` | Renewal cost | currency |  | Cost of renewing the contract for this asset. (inactive) |
+| `return_confirmation_number` | Return confirmation number | string |  | Number that confirms the return. (inactive) |
+| `stage` | Stage | workflow |  | Technical step in the process for this asset. (inactive) |
 
 ### [`cmn_schedule`](../tables/cmn_schedule.md) Schedule
 
