@@ -1610,6 +1610,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sc_item_option",
+  "column": "item_option_new",
+  "to_table": "item_option_new",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "kb_knowledge",
   "column": "latest_aqi",
   "to_table": "kb_article_checklist_summary",
@@ -1974,6 +1981,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sc_item_option",
+  "column": "cart_item",
+  "to_table": "sc_cart_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "cmdb_model",
   "column": "product_catalog_item",
   "to_table": "sc_cat_item",
@@ -2030,6 +2044,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sc_item_option",
+  "column": "sc_cat_item_option",
+  "to_table": "sc_cat_item_option",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_cat_item",
   "column": "sc_catalogs",
   "to_table": "sc_catalog",
@@ -2065,6 +2086,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sc_item_option_mtom",
+  "column": "sc_item_option",
+  "to_table": "sc_item_option",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "sc_cat_item",
   "column": "ordered_item_link",
   "to_table": "sc_ordered_item_link",
@@ -2074,6 +2102,13 @@
  {
   "from_table": "alm_asset",
   "column": "request_line",
+  "to_table": "sc_req_item",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sc_item_option_mtom",
+  "column": "request_item",
   "to_table": "sc_req_item",
   "type": "reference",
   "confidence": "instance"

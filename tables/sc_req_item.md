@@ -171,6 +171,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | From table | Column | Points at |
 |---|---|---|
 | `alm_asset` | `request_line` | `sc_req_item` |
+| `sc_item_option_mtom` | `request_item` | `sc_req_item` |
 | `sc_task` | `request_item` | `sc_req_item` |
 | `kb_knowledge` | `source` | `task` |
 | `problem` | `first_reported_by_task` | `task` |

@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 193  Edges: 772  Plugin files: 23
+Tables: 195  Edges: 777  Plugin files: 23
 
 ## Errors
 
@@ -117,6 +117,9 @@ Tables: 193  Edges: 772  Plugin files: 23
 - sc_cat_item.taxonomy_topic: reference target topic not curated
 - sc_cat_item.template: reference target sys_template not curated
 - sc_cat_item.workflow: reference target wf_workflow not curated
+- sc_item_option.cart_item: reference target sc_cart_item not curated
+- sc_item_option.item_option_new: reference target item_option_new not curated
+- sc_item_option.sc_cat_item_option: reference target sc_cat_item_option not curated
 - sc_req_item.context: reference target wf_context not curated
 - sc_req_item.flow_context: reference target sys_flow_context not curated
 - sc_req_item.sc_catalog: reference target sc_catalog not curated
@@ -348,4 +351,4 @@ Tables: 193  Edges: 772  Plugin files: 23
 - crosscheck: 1
 - documented: 12
 - inferred: 8
-- instance: 3031
+- instance: 3039

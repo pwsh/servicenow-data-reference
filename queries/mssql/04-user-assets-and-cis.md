@@ -15,8 +15,29 @@ Microsoft SQL Server version of the warehouse SQL in [04-user-assets-and-cis.md]
 ## 1. CIs of one person, by role
 
 ```sql
-WITH person AS (
-  SELECT sys_id, name, email FROM sys_user WHERE user_name = 'jane.doe'
+WITH params AS (
+  SELECT 'jane.doe' AS user_name, 'yes' AS include_inactive
+),
+person AS (
+  SELECT pu.sys_id, pu.name, pu.email FROM sys_user pu JOIN params p ON p.user_name = pu.user_name
+),
+choice_en AS (
+  SELECT name, element, value, MIN(label) AS label
+  FROM sys_choice
+  WHERE language = 'en' AND inactive = 0
+  GROUP BY name, element, value
+),
+ci_state AS (
+  SELECT ci.sys_id AS ci_sys_id,
+         CASE
+           WHEN ci.operational_status = 6
+             OR (ci.sys_class_name =  'cmdb_ci_business_app' AND ci.install_status = 3)
+             OR (ci.sys_class_name <> 'cmdb_ci_business_app' AND ci.install_status = 7)         THEN 'Retired'
+           WHEN ci.operational_status = 2
+             OR (ci.sys_class_name <> 'cmdb_ci_business_app' AND ci.install_status IN (8, 100)) THEN 'Inactive'
+           ELSE 'Active'
+         END AS status_group
+  FROM cmdb_ci ci
 ),
 ci_role AS (
   SELECT ci.sys_id AS ci_sys_id, 'owned_by'     AS role FROM cmdb_ci ci JOIN person p ON ci.owned_by     = p.sys_id
@@ -34,24 +55,62 @@ SELECT
   ci.sys_class_name    AS ci_class,
   cls.label            AS ci_class_label,
   ci.serial_number     AS ci_serial_number,
+  cst.status_group,
+  CASE WHEN cst.status_group = 'Retired' THEN 'yes' ELSE 'no' END AS is_retired,
+  ci.install_status    AS ci_status_value,
+  COALESCE(stc.label, stb.label) AS ci_status_label,
+  opl.label            AS ci_operational_status_label,
   sg.name              AS support_group_name,
   ast.asset_tag        AS asset_tag
 FROM ci_role r
 JOIN cmdb_ci ci            ON ci.sys_id  = r.ci_sys_id
+JOIN ci_state cst          ON cst.ci_sys_id = r.ci_sys_id
+CROSS JOIN params prm
 LEFT JOIN sys_db_object  cls ON cls.name   = ci.sys_class_name
 LEFT JOIN sys_user_group sg  ON sg.sys_id  = ci.support_group
 LEFT JOIN alm_asset      ast ON ast.sys_id = ci.asset
+LEFT JOIN choice_en stc      ON stc.name = ci.sys_class_name AND stc.element = 'install_status'
+                            AND stc.value = CAST(ci.install_status AS nvarchar(40))
+LEFT JOIN choice_en stb      ON stb.name = 'cmdb_ci' AND stb.element = 'install_status'
+                            AND stb.value = CAST(ci.install_status AS nvarchar(40))
+LEFT JOIN choice_en opl      ON opl.name = 'cmdb_ci' AND opl.element = 'operational_status'
+                            AND opl.value = CAST(ci.operational_status AS nvarchar(40))
+WHERE prm.include_inactive = 'yes' OR cst.status_group NOT IN ('Retired', 'Inactive')
 ORDER BY ci.name, r.role;
 ```
 
 ## 2. Assets of one person, with the linked CI
 
 ```sql
-WITH choice_en AS (
+WITH params AS (
+  SELECT 'jane.doe' AS user_name, 'yes' AS include_inactive
+),
+choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
   WHERE language = 'en' AND inactive = 0
   GROUP BY name, element, value
+),
+ci_state AS (
+  SELECT ci.sys_id AS ci_sys_id,
+         CASE
+           WHEN ci.operational_status = 6
+             OR (ci.sys_class_name =  'cmdb_ci_business_app' AND ci.install_status = 3)
+             OR (ci.sys_class_name <> 'cmdb_ci_business_app' AND ci.install_status = 7)         THEN 'Retired'
+           WHEN ci.operational_status = 2
+             OR (ci.sys_class_name <> 'cmdb_ci_business_app' AND ci.install_status IN (8, 100)) THEN 'Inactive'
+           ELSE 'Active'
+         END AS status_group
+  FROM cmdb_ci ci
+),
+asset_state AS (
+  SELECT ast.sys_id AS asset_sys_id,
+         CASE
+           WHEN ast.install_status = 7              THEN 'Retired'
+           WHEN ast.install_status IN (8, 10)       THEN 'Inactive'
+           ELSE 'Active'
+         END AS status_group
+  FROM alm_asset ast
 )
 SELECT
   ast.sys_id                  AS asset_sys_id,
@@ -61,6 +120,10 @@ SELECT
   ast.serial_number,
   mdl.display_name            AS model_name,
   mc.name                     AS model_category_name,
+  ass.status_group            AS asset_status_group,
+  CASE WHEN ass.status_group = 'Retired' THEN 'yes' ELSE 'no' END AS asset_is_retired,
+  ast.retired                 AS asset_retired_date,
+  cst.status_group            AS ci_status_group,
   ast.install_status          AS asset_state_value,
   st.label                    AS asset_state_label,
   ast.substatus               AS asset_substatus_value,
@@ -77,9 +140,12 @@ SELECT
   CASE WHEN ci.sys_id IS NOT NULL AND COALESCE(ci.asset, '') <> ast.sys_id
        THEN 1 ELSE 0 END      AS ci_backlink_broken
 FROM alm_asset ast
-JOIN sys_user u                 ON u.user_name = 'jane.doe'
-                               AND (ast.assigned_to = u.sys_id OR ast.owned_by = u.sys_id OR ast.managed_by = u.sys_id)
+JOIN asset_state ass            ON ass.asset_sys_id = ast.sys_id
+CROSS JOIN params prm
+JOIN sys_user u                 ON u.user_name = prm.user_name
+                               AND (ast.assigned_to = u.sys_id OR ast.owned_by = u.sys_id OR ast.managed_by = u.sys_id OR ast.supported_by = u.sys_id)
 LEFT JOIN cmdb_ci ci            ON ci.sys_id  = ast.ci
+LEFT JOIN ci_state cst          ON cst.ci_sys_id = ci.sys_id
 LEFT JOIN cmdb_model mdl        ON mdl.sys_id = ast.model
 LEFT JOIN cmdb_model_category mc ON mc.sys_id = ast.model_category
 LEFT JOIN sys_user asg          ON asg.sys_id = ast.assigned_to
@@ -92,5 +158,6 @@ LEFT JOIN choice_en st          ON st.name = 'alm_asset' AND st.element = 'insta
                                AND st.value = CAST(ast.install_status AS nvarchar(40))
 LEFT JOIN choice_en sst         ON sst.name = 'alm_asset' AND sst.element = 'substatus'
                                AND sst.value = ast.substatus
+WHERE prm.include_inactive = 'yes' OR ass.status_group NOT IN ('Retired', 'Inactive')
 ORDER BY ast.asset_tag;
 ```

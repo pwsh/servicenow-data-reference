@@ -212,6 +212,8 @@
 
 ### task-link
 
+- [sc_item_option](tables/sc_item_option.md) — Options: One answer a requester gave on a catalog request form. Each row holds the typed or chosen value of one form question.
+- [sc_item_option_mtom](tables/sc_item_option_mtom.md) — Variable Ownership: Links each request form answer to the requested item it was given for.
 - [task_ci](tables/task_ci.md) — CIs Affected: Many-to-many link between a task (incident, change request, problem, etc.) and an affected configuration item. Backs the
 - [task_cmdb_ci_business_app](tables/task_cmdb_ci_business_app.md) — Impacted Business Applications: Link between a task and a business application; one of the related lists copyable from an originating incident or change
 - [task_cmdb_ci_service](tables/task_cmdb_ci_service.md) — Impacted Services: Link between a task and an impacted service or CI. Backs the Impacted Services/CIs related list; often populated automat
@@ -352,6 +354,11 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [queries/22-grc-controls-and-issues-for-ci.md](queries/22-grc-controls-and-issues-for-ci.md)
 - [queries/23-grc-risks-with-controls-and-ci.md](queries/23-grc-risks-with-controls-and-ci.md)
 - [queries/24-failed-configuration-tests-by-server.md](queries/24-failed-configuration-tests-by-server.md)
+- [queries/25-group-cis-and-assets.md](queries/25-group-cis-and-assets.md)
+- [queries/26-manager-org-cis-and-assets.md](queries/26-manager-org-cis-and-assets.md)
+- [queries/27-cost-center-cis-and-assets.md](queries/27-cost-center-cis-and-assets.md)
+- [queries/28-accountability-and-ownership.md](queries/28-accountability-and-ownership.md)
+- [queries/29-keyword-research-all-text.md](queries/29-keyword-research-all-text.md)
 - [queries/mssql/01-ci-ownership-and-cost-center.md](queries/mssql/01-ci-ownership-and-cost-center.md)
 - [queries/mssql/02-cost-center-rollup.md](queries/mssql/02-cost-center-rollup.md)
 - [queries/mssql/03-group-membership.md](queries/mssql/03-group-membership.md)
@@ -376,5 +383,10 @@ Tables and columns that exist only where a plugin is installed. Start with plugi
 - [queries/mssql/22-grc-controls-and-issues-for-ci.md](queries/mssql/22-grc-controls-and-issues-for-ci.md)
 - [queries/mssql/23-grc-risks-with-controls-and-ci.md](queries/mssql/23-grc-risks-with-controls-and-ci.md)
 - [queries/mssql/24-failed-configuration-tests-by-server.md](queries/mssql/24-failed-configuration-tests-by-server.md)
+- [queries/mssql/25-group-cis-and-assets.md](queries/mssql/25-group-cis-and-assets.md)
+- [queries/mssql/26-manager-org-cis-and-assets.md](queries/mssql/26-manager-org-cis-and-assets.md)
+- [queries/mssql/27-cost-center-cis-and-assets.md](queries/mssql/27-cost-center-cis-and-assets.md)
+- [queries/mssql/28-accountability-and-ownership.md](queries/mssql/28-accountability-and-ownership.md)
+- [queries/mssql/29-keyword-research-all-text.md](queries/mssql/29-keyword-research-all-text.md)
 - [queries/mssql/README.md](queries/mssql/README.md)
 - [queries/README.md](queries/README.md)

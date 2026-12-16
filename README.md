@@ -30,6 +30,11 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 | Everything charged to a cost center; asset vs CI cost center | [queries/02](queries/02-cost-center-rollup.md) | [tables/alm_asset.md](tables/alm_asset.md), [tables/cmn_cost_center.md](tables/cmn_cost_center.md) |
 | Group members, group managers, what a group supports | [queries/03](queries/03-group-membership.md) | [tables/sys_user_grmember.md](tables/sys_user_grmember.md) |
 | What a person owns or is assigned (CIs and assets) | [queries/04](queries/04-user-assets-and-cis.md) | [tables/sys_user.md](tables/sys_user.md) |
+| What a group supports, manages or holds through its members | [queries/25](queries/25-group-cis-and-assets.md) | [tables/sys_user_group.md](tables/sys_user_group.md) |
+| Everything under a manager and their reporting line | [queries/26](queries/26-manager-org-cis-and-assets.md) | [tables/sys_user.md](tables/sys_user.md) |
+| Every CI and asset of a cost center and its children | [queries/27](queries/27-cost-center-cis-and-assets.md) | [tables/cmn_cost_center.md](tables/cmn_cost_center.md) |
+| Who is responsible and who is accountable (user, payer, business unit) | [queries/28](queries/28-accountability-and-ownership.md) | [tables/business_unit.md](tables/business_unit.md) |
+| Is a CI or asset retired or inactive | [concepts/cmdb-identification-and-lifecycle.md](concepts/cmdb-identification-and-lifecycle.md#one-status-rule-for-reports) | [queries/04](queries/04-user-assets-and-cis.md) |
 | What is related to a server (both directions) | [queries/05](queries/05-server-relationships.md) | [concepts/cmdb-relationships.md](concepts/cmdb-relationships.md) |
 | Business app → down to infrastructure | [queries/06](queries/06-business-app-to-infrastructure.md) | [concepts/csdm-overview.md](concepts/csdm-overview.md) |
 | What depends on this server / CI (upward impact) | [queries/09](queries/09-impact-upward-from-ci.md) | [concepts/cmdb-relationships.md](concepts/cmdb-relationships.md) |
@@ -42,6 +47,7 @@ An LLM-oriented reference to the ServiceNow tables behind **configuration items 
 | All incidents, changes and requests that touched a CI (reverse view) | [queries/11](queries/11-ci-to-tasks-reverse.md) | [concepts/task-ci-links.md](concepts/task-ci-links.md) |
 | Work notes, comments, history, attachments of a task | [queries/12](queries/12-worklog-timeline.md) | [concepts/journals-and-history.md](concepts/journals-and-history.md) |
 | Keyword search across descriptions, worklogs and CI names | [queries/13](queries/13-keyword-search-across-tasks.md) | [concepts/text-search.md](concepts/text-search.md) |
+| Research: every ticket that mentions a device, service or error, in any text field | [queries/29](queries/29-keyword-research-all-text.md) | [tables/sc_item_option.md](tables/sc_item_option.md) |
 | A request's items, catalog tasks and approvals (REQ → RITM → SCTASK) | [queries/15](queries/15-request-hierarchy.md) | [tables/sc_req_item.md](tables/sc_req_item.md) |
 | Approvals and SLA breaches for tasks and CIs | [queries/14](queries/14-approvals-and-sla-for-tasks.md) | [concepts/approvals-and-slas.md](concepts/approvals-and-slas.md) |
 | A problem with its incidents, fixing changes, tasks, CIs, known error | [queries/16](queries/16-problem-with-incidents-changes-cis.md) | [concepts/problem-management.md](concepts/problem-management.md) |
@@ -134,6 +140,8 @@ python -I tools/install_apps.py --install com.snc.grc_policy_dep,sn_risk --demo-
 python -I tools/install_apps.py --install com.snc.grc_policy_dep,sn_risk --demo-data --yes  # install and wait
 python -I tools/install_apps.py --rows sn_risk                                             # row counts, to see what demo data added
 ```
+
+`tools/grant_roles.py` gives the export user the admin roles of installed apps, so that exports can read more tables. It also changes the instance and only prints the plan unless `--yes` is given: `python -I tools/grant_roles.py --match sn_hr,sn_si`.
 
 `tools/plugin_inventory.py` compares the per-install exports in order and writes `sources/plugins/inventory.json` (what each install added). A `--prefix` export is not compared with the previous snapshot; its tables are listed by owning package under `app_tables` and rendered to `plugins/<slug>-catalog.md`. Plugin descriptions live in `sources/plugins/<slug>.json` ([format](tools/PLUGIN_FORMAT.md)); `tools/build.py` renders them to `plugins/`.
 

@@ -20,7 +20,7 @@ Usage:
   python -I tools/install_apps.py --resume <progress id>:<result id>    # watch a job again
   python -I tools/install_apps.py --rows sn_risk,sn_grc      # row count of every table of these scopes
 
-  python -I tools/install_apps.py --updates ""               # installed apps that have a newer version ("" for all)
+  python -I tools/install_apps.py --updates                  # installed apps that have a newer version
 
 An installed app named in --install is upgraded to the newest version listed, or to scope@version.
 Demo data has to be chosen when an app is FIRST installed. The API refuses an app that is already at the requested
@@ -30,8 +30,8 @@ Now Support article KB0722909. --reinstall therefore applies to plugins only.
 A package is a plugin id (com.snc.x), an app scope (sn_x), scope@version, or <app sys_id>@version.
 
 --list works on a Brazil developer instance: sys_remote_app is readable, sys_store_app answers HTTP 403.
-Not verified on an instance yet: a successful install or upgrade, whether an upgrade loads demo data, and whether
---reinstall loads demo data for an active plugin.
+Installing plugins is verified (2026-12-16). Not verified yet: installing a store app, whether an upgrade loads demo data,
+and whether --reinstall loads demo data for an active plugin.
 Standard library only.
 """
 from __future__ import annotations
@@ -335,8 +335,8 @@ def cmd_install(cl, args) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     what = ap.add_mutually_exclusive_group(required=True)
-    what.add_argument("--list", metavar="TEXT", help='plugins and apps whose name or id contains TEXT ("" for all)')
-    what.add_argument("--updates", metavar="TEXT", help='installed apps with a newer version ("" for all)')
+    what.add_argument("--list", metavar="TEXT", nargs="?", const="", help='plugins and apps whose name or id contains TEXT (all without TEXT)')
+    what.add_argument("--updates", metavar="TEXT", nargs="?", const="", help='installed apps with a newer version (all without TEXT)')
     what.add_argument("--show", metavar="ID", help="print every field of one plugin or app")
     what.add_argument("--install", metavar="A,B", help="comma-separated packages")
     what.add_argument("--resume", metavar="PROGRESS:RESULT", help="watch a job that was started earlier")

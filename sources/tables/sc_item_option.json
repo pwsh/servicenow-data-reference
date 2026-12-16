@@ -1,0 +1,88 @@
+{
+  "table": "sc_item_option",
+  "label": "Options",
+  "extends": null,
+  "group": "task-link",
+  "description": "One answer a requester gave on a catalog request form. Each row holds the typed or chosen value of one form question.",
+  "display_field": "value",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
+  ],
+  "notes": [
+    "The answer belongs to a requested item through sc_item_option_mtom. There is no direct reference to sc_req_item here.",
+    "value holds what was stored, not what was shown. For a reference or choice question it is a sys_id or an internal value.",
+    "The question text is not on this row. item_option_new points at the question (not curated); its display value is the question.",
+    "Multi-row variable sets store their answers elsewhere (sc_multi_row_question_answer, not curated)."
+  ],
+  "related_tables": [
+    {
+      "table": "sc_item_option_mtom",
+      "via": "sc_item_option_mtom.sc_item_option -> this",
+      "why": "Links the answer to the requested item"
+    }
+  ],
+  "columns": [
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "string",
+      "reference": null,
+      "description": "The stored answer. Search it for free text typed on request forms.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "instance",
+      "max_length": 4000
+    },
+    {
+      "name": "item_option_new",
+      "label": "Question",
+      "type": "reference",
+      "reference": "item_option_new",
+      "description": "The form question (catalog variable) that was answered.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "instance"
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "integer",
+      "reference": null,
+      "description": "Position of the question on the form.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "instance"
+    },
+    {
+      "name": "cart_item",
+      "label": "Cart item",
+      "type": "reference",
+      "reference": "sc_cart_item",
+      "description": "Cart line the answer was first entered on, before the request was submitted.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "instance"
+    },
+    {
+      "name": "sc_cat_item_option",
+      "label": "Sc cat item option",
+      "type": "reference",
+      "reference": "sc_cat_item_option",
+      "description": "Older kind of catalog option that the answer belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "instance"
+    },
+    {
+      "name": "generated_ai",
+      "label": "AI Assisted",
+      "type": "boolean",
+      "reference": null,
+      "description": "True if AI filled in the answer.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "instance"
+    }
+  ]
+}

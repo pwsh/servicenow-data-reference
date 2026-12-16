@@ -64,6 +64,8 @@ rest_paths:
 
 # Keyword search across tasks
 
+> For a thorough search of every text field, request answers, CI and asset notes and approvals, use [query 29](29-keyword-research-all-text.md). This page is the quicker search of the main fields.
+
 **TL;DR for models:** To find tasks about "database timeout", search five sources and merge them: `short_description`, `description`, `close_notes` on the task row; the journal text in `sys_journal_field.value` (work notes and comments, joined by `element_id` = task sys_id and `name` = table); and the names of the task's CIs (`task.cmdb_ci` and `task_ci.ci_item` → `cmdb_ci.name`). Emit one row per (task, matched_field, snippet), keeping `task_sys_id`, `number` and `ci_sys_id` for CI matches, then aggregate per task with a `matched_fields` list and a score. Three ways: **(a)** REST with `LIKE` encoded queries per source, **(b)** the platform text index (`123TEXTQUERY321`), **(c)** warehouse SQL with `UNION ALL` + `LOWER(...) LIKE`. Always filter by **date and table first**. Background: [concepts/text-search.md](../concepts/text-search.md), [concepts/query-syntax.md](../concepts/query-syntax.md), [concepts/journals-and-history.md](../concepts/journals-and-history.md).
 
 Column confidence: `short_description`, `description`, `number`, `cmdb_ci`, `opened_at`, `active`, `task_ci.ci_item`, `sys_journal_field.element` / `element_id` are `documented`. `close_notes` is `crosscheck`. **Inferred:** `sys_journal_field.name` / `.value`, `task_ci.task`.

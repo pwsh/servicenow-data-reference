@@ -119,3 +119,34 @@
 - Queries 22-24: controls and open issues of a CI, risks with controls and CI, failed configuration tests by server. Checked against the schema only, like their T-SQL versions.
 - **Before merging again**, note these hand corrections, which `merge_instance.py` would overwrite: `sys_user.on_schedule` stays tagged Service Management Core, `task.skills` stays tagged Skills Management, and the 16 `cmdb_ci.discovery_source` choices from "unnamed package" are tagged Service Graph Connectors.
 - Follow-ups: run queries 19 and 21-24 on the demo data; decide whether `sn_risk_criteria` (risk score labels) should be curated; find the value list of `sn_vulc_result.state`.
+
+### Ownership and accountability reports (2026-12-16)
+- Query 04 now shows whether each CI and asset is retired or inactive, with a switch to leave those out.
+- New queries: 25 (a group's CIs and assets), 26 (everything under a manager and their reporting structure), 27 (a cost center and its children), 28 (responsible and accountable person, billed cost center, business unit).
+- One status rule for all of them is in [concepts/cmdb-identification-and-lifecycle.md](concepts/cmdb-identification-and-lifecycle.md#one-status-rule-for-reports). `install_status` 3 means Retired only on `cmdb_ci_business_app`.
+- The SQL of 04 and 25-28 was run in SQLite on a small made-up dataset. It has not been run on SQL Server or a real replica, and the REST calls have not been run.
+- `tools/grant_roles.py` gives the export user the admin roles of installed apps. Used successfully on the developer instance.
+- Follow-up: agree the fallback order for "accountable" in query 28 with the people who use the report.
+
+### Report rules decided (2026-12-16)
+- Accountable person in query 28: cost center manager, then owner, department head, business unit head.
+- On order and in stock count as Active, because those statuses can lag. In transit, build, pending install and pipeline are treated the same way, so the former "Not in use" group is gone.
+
+### Research keyword search (2026-12-16)
+- Query 29 searches every ticket text field, work notes, request form answers, approvals, attachment names, CI and asset fields and notes, articles and edit history, and finds tickets linked to a matching CI. Query 13 stays as the quick version.
+- New curated tables `sc_item_option` and `sc_item_option_mtom` (request form answers).
+- The SQL was run in SQLite on a small made-up dataset only.
+
+### HR, Performance Analytics and CSDM installs (2026-12-16)
+- Installed with `tools/install_apps.py --demo-data`: `com.sn_hr_core` 19.0.0, `com.sn_hr_employee_relations` 1.0.0, `com.sn_hr_lifecycle_events` 19.0.0, `com.snc.pa.premium` 1.0.0, `com.snc.cmdb.csdm.activation` 1.0.0. This is the first verified install through the script.
+- CSDM Activation was installed before an export was made, so its changes cannot be separated by comparing exports. Use the package of each column instead.
+- Not exported or documented yet.
+
+### Planned: setup kit for a new developer instance
+To build when the research and the list of apps are complete. Goal: go from an empty developer instance to the state of the one used here.
+- **Guide:** step by step, including what has to be done by hand (request the instance, set the `SN_*` variables, elevate roles, load demo data in the web interface).
+- **One script** that runs the existing tools in order: check the connection and the release, install plugins and apps with demo data, grant roles, check row counts, export.
+- **One list file** with every plugin and app: id, version used here, order, demo data yes or no, the tables that should have rows afterwards.
+- **Report:** per item installed, already there, failed (with the reason), not available, or installed without demo data. Saved to a file without the instance name.
+- **Safe to run again:** compares the instance with the list and only does what is missing. It should offer a check-only mode, and retry failed items.
+- Known limits to handle: demo data can only be chosen at the first install, `sn_hamp` is not available on developer instances, some roles can only be granted by hand, and a newer app version may be the only one offered.

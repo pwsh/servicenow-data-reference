@@ -36,6 +36,11 @@ Each file answers one question three ways: **REST Table API** (with `sysparm_dis
 | [22-grc-controls-and-issues-for-ci.md](22-grc-controls-and-issues-for-ci.md) | Controls of a CI with compliance status and owners, and the open GRC issues | `sn_compliance_control` | `profile` → `sn_grc_profile.cmdb_ci` → `cmdb_ci`, `sn_grc_issue.item`, `sn_grc_m2m_issue_item` (store app) |
 | [23-grc-risks-with-controls-and-ci.md](23-grc-risks-with-controls-and-ci.md) | Risks with owner, response, yearly loss, the controls that reduce them and the affected CI | `sn_risk_risk` | `sn_risk_m2m_risk_control`, `profile` → `sn_grc_profile.cmdb_ci` → `cmdb_ci` (store app) |
 | [24-failed-configuration-tests-by-server.md](24-failed-configuration-tests-by-server.md) | Open failed configuration tests per server, with support group and remediation task | `sn_vulc_result` | `cmdb_ci` → `cmdb_ci_server`, `control` → `sn_vulc_test`, `sn_vulc_m2m_result_result_group` (store app) |
+| [25-group-cis-and-assets.md](25-group-cis-and-assets.md) | CIs and assets a group supports or manages, or that its members hold, with status and child groups | `cmdb_ci`, `alm_asset` | `support_group`, `managed_by_group`, `sys_user_group.parent`, `sys_user_grmember` |
+| [26-manager-org-cis-and-assets.md](26-manager-org-cis-and-assets.md) | Everything under a manager and their reporting structure, by person and by managed group | `cmdb_ci`, `alm_asset` | `sys_user.manager` (recursive), `sys_user_group.manager` |
+| [27-cost-center-cis-and-assets.md](27-cost-center-cis-and-assets.md) | CIs and assets of a cost center and its child cost centers | `cmn_cost_center` | `cost_center`, `cmn_cost_center.parent` (recursive) |
+| [28-accountability-and-ownership.md](28-accountability-and-ownership.md) | Responsible and accountable person, billed cost center and business unit of each item | `cmdb_ci`, `alm_asset` | `assigned_to`, `cost_center` → `manager`, `department` → `business_unit` |
+| [29-keyword-research-all-text.md](29-keyword-research-all-text.md) | Slow, thorough keyword search for research: every ticket field, notes, request answers, approvals, CIs, assets, articles, edit history | `task` | `sys_journal_field`, `sc_item_option`, `task_ci`, `sys_audit` |
 
 ## Conventions
 

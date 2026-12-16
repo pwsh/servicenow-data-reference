@@ -105,6 +105,29 @@ Documented behaviour:
 
 Always confirm codes by reading `sys_choice` for `name=cmdb_ci^element=install_status` (see dictionary-and-metadata-tables.md). A child class can override choices.
 
+## One status rule for reports
+
+No single column says "retired" for every record. The values below come from `sys_choice` on a Brazil instance. Queries 04 and 25-28 use this rule for their `status_group` column, which is not a ServiceNow column.
+
+| `status_group` | CI, except business applications | `cmdb_ci_business_app` | Asset (`alm_asset.install_status`) |
+|---|---|---|---|
+| Retired | `install_status` 7, or `operational_status` 6 | `install_status` **3**, or `operational_status` 6 | 7 |
+| Inactive | `install_status` 8 (Stolen), 100 (Absent), or `operational_status` 2 | `operational_status` 2 | 8 (Missing), 10 (Consumed) |
+| Active | everything else, including empty | everything else | everything else |
+
+- **3 means Retired only on a business application.** On every other CI and on assets it means In Maintenance. Business applications are the only class with their own `install_status` list on the checked instance.
+- **On order, in stock, in transit, build, pending install and pipeline count as Active.** These statuses often lag behind reality, so a record that still says "in stock" may already be in use. Read the status column itself to tell them apart.
+- The grouping is our choice. Move a value to another row if your organisation sees it differently, for example Non-Operational (2).
+- Services also have `service_status` (`retired`, `retiring`), and hardware CIs have `hardware_status` (`retired`). They are not used in the rule.
+- If your instance runs on CSDM life-cycle fields, check `life_cycle_stage` = End of Life as well.
+
+Leave out retired and inactive records in REST:
+
+```text
+cmdb_ci:   install_statusNOT IN7,8,100^operational_statusNOT IN2,6^sys_class_name!=cmdb_ci_business_app^ORinstall_status!=3
+alm_asset: install_statusNOT IN7,8,10
+```
+
 ## CSDM life-cycle value pair (`life_cycle_stage` + `life_cycle_stage_status`)
 
 - This is the standard CSDM pair for products, assets, CIs, IBIs (install base items), contracts and locations. The values come from `life_cycle_control`. Legacy values are mapped through the `life_cycle_mapping` table (CSDM > Life Cycle Mapping).

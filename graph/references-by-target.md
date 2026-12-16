@@ -558,6 +558,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sc_request` | `parent_interaction` | reference | 0 |
 
+## → `item_option_new` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sc_item_option` | `item_option_new` | reference | 0 |
+
 ## → `kb_article_checklist_summary` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
@@ -765,6 +771,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `alm_license` | `upgrade_entitlement` | reference | 0 |
 
+## → `sc_cart_item` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sc_item_option` | `cart_item` | reference | 0 |
+
 ## → `sc_cat_item` (display field `name`)
 
 | From table | Column | Type | Also on subclasses |
@@ -793,6 +805,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sc_req_item` | `order_guide` | reference | 0 |
 
+## → `sc_cat_item_option` (display field `?`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sc_item_option` | `sc_cat_item_option` | reference | 0 |
+
 ## → `sc_catalog` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
@@ -813,6 +831,12 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 |---|---|---|---|
 | `sc_cat_item` | `sc_ic_item_staging` | reference | 1 |
 
+## → `sc_item_option` (display field `value`)
+
+| From table | Column | Type | Also on subclasses |
+|---|---|---|---|
+| `sc_item_option_mtom` | `sc_item_option` | reference | 0 |
+
 ## → `sc_ordered_item_link` (display field `?`)
 
 | From table | Column | Type | Also on subclasses |
@@ -824,6 +848,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
 | `alm_asset` | `request_line` | reference | 2 |
+| `sc_item_option_mtom` | `request_item` | reference | 0 |
 | `sc_task` | `request_item` | reference | 0 |
 
 ## → `sc_request` (display field `number`)

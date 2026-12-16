@@ -1,0 +1,50 @@
+{
+  "table": "sc_item_option_mtom",
+  "label": "Variable Ownership",
+  "extends": null,
+  "group": "task-link",
+  "description": "Links each request form answer to the requested item it was given for.",
+  "display_field": "sc_item_option",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/it-service-management/request-management/request-management-architecture.html"
+  ],
+  "notes": [
+    "Join: sc_req_item.sys_id = request_item, then sc_item_option = sc_item_option.sys_id.",
+    "One requested item has one row per question, so aggregate before joining to other lists."
+  ],
+  "related_tables": [
+    {
+      "table": "sc_req_item",
+      "via": "request_item -> sc_req_item",
+      "why": "The requested item"
+    },
+    {
+      "table": "sc_item_option",
+      "via": "sc_item_option -> sc_item_option",
+      "why": "The answer"
+    }
+  ],
+  "columns": [
+    {
+      "name": "request_item",
+      "label": "Parent Item",
+      "type": "reference",
+      "reference": "sc_req_item",
+      "description": "The requested item the answer belongs to.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "instance"
+    },
+    {
+      "name": "sc_item_option",
+      "label": "Dependent Item",
+      "type": "reference",
+      "reference": "sc_item_option",
+      "description": "The answer.",
+      "confidence": "instance",
+      "sources": [],
+      "name_basis": "instance"
+    }
+  ]
+}

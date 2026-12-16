@@ -54,10 +54,22 @@ PLAN = {
     "22": [("Controls per CI with their open issues", 1), ("All open issues per CI", 2)],
     "23": [("Risks with every control", 1), ("One row per risk, with control counts", 2)],
     "24": [("Open failed tests on servers", 1), ("Summary per server", 2)],
+    "25": [("Items that point at the group", 1), ("Items of the group's members", ("ctes", 1, 2)), ("Counts per group, relation and status", ("ctes", 1, 3))],
+    "26": [("Every item with person, relation and group", 1), ("Counts per person", ("ctes", 1, 2)), ("Counts per direct report", ("ctes", 1, 3))],
+    "27": [("Items of the cost center and its children", 1), ("Counts per cost center in the tree", ("ctes", 1, 2))],
+    "28": [("Every item with responsible and accountable person", 1), ("Counts per business unit, cost center and accountable person", ("ctes", 1, 2))],
+    "29": [("Every hit, newest ticket first", 1), ("One row per ticket, best match first", ("ctes", 1, 2)),
+           ("CIs, assets and knowledge articles that match", 3), ("Optional: text that was changed or removed later", 4)],
 }
 
 # Rewrites that need knowledge of the statement. Each must match exactly `count` times.
 SID = "nvarchar(32)"
+SNIPPET_TERM = [(re.compile(r"SUBSTRING\(h\.matched_text\s+FROM CASE.*?FOR\s+200\)\s+AS snippet", re.S),
+                 "SUBSTRING(h.matched_text,\n"
+                 "            CASE WHEN CHARINDEX(LOWER(h.term), LOWER(h.matched_text)) > 80\n"
+                 "                 THEN CHARINDEX(LOWER(h.term), LOWER(h.matched_text)) - 80\n"
+                 "                 ELSE 1 END,\n"
+                 "            200) AS snippet", 1)]
 MANUAL = {
     # recursive CTEs: anchor and recursive member must have identical types and lengths
     ("02", 2): [("SELECT sys_id, sys_id FROM cmn_cost_center", f"SELECT CAST(sys_id AS {SID}), CAST(sys_id AS {SID}) FROM cmn_cost_center", 1),
@@ -71,6 +83,8 @@ MANUAL = {
                  "                 THEN CHARINDEX(LOWER(p.term), LOWER(h.matched_text)) - 80\n"
                  "                 ELSE 1 END,\n"
                  "            200) AS snippet", 1)],
+    ("29", 1): SNIPPET_TERM,
+    ("29", 3): SNIPPET_TERM,
     ("13", 2): [("LISTAGG(f.matched_field, ', ')", "STRING_AGG(CAST(f.matched_field AS VARCHAR(4000)), ', ')", 1)],
     ("14", 5): [(re.compile(r"FETCH FIRST 25 ROWS ONLY;[^\n]*"), "OFFSET 0 ROWS FETCH NEXT 25 ROWS ONLY;", 1)],
     ("18", 3): [],
@@ -85,6 +99,12 @@ NOTES = {
            "`%`, `_` and `[` in the search term are wildcards in T-SQL `LIKE`. Escape `[` as `[[]`."],
     "18": ["The fallback's count columns keep the names `incidents_caused*`, but this link does not show cause. Rename them before reporting."],
     "21": ["`starts_at` must arrive as a date/time or a sortable string. Rows without a finalized RTO are sorted last."],
+    "25": ["The group tree is recursive. SQL Server stops after 100 levels.", "For a large CMDB, write `item_record` to an indexed temporary table first."],
+    "26": ["The reporting line is recursive. SQL Server stops after 100 levels.", "For a large CMDB, write `item_record` and `relation` to indexed temporary tables first."],
+    "27": ["The cost center tree is recursive. SQL Server stops after 100 levels."],
+    "29": ["With a case-insensitive collation you can remove `LOWER` on both sides.",
+           "`hit` is evaluated several times. For repeated searches, write `ticket_text` to a table with a full-text index on `body` and use `CONTAINS`.",
+           "`%`, `_` and `[` in a keyword are wildcards in T-SQL `LIKE`. Escape `[` as `[[]`."],
 }
 
 RESERVED = set("""add all alter and any as asc authorization backup begin between break browse bulk by cascade case check
