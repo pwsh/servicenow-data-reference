@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Keyword search across tasks: short description, description, close notes, work notes / comments and related CI names
 
-Microsoft SQL Server version of the warehouse SQL in [13-keyword-search-across-tasks.md](../13-keyword-search-across-tasks.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [13-keyword-search-across-tasks.md](../13-keyword-search-across-tasks.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Every hit with a snippet
 

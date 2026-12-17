@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Business impact analyses per business application or process: finalized RTO/RPO, MTPD, recovery tier, owners and the CIs they depend on
 
-Microsoft SQL Server version of the warehouse SQL in [21-business-impact-analysis-rto-rpo.md](../21-business-impact-analysis-rto-rpo.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [21-business-impact-analysis-rto-rpo.md](../21-business-impact-analysis-rto-rpo.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Impact analyses with dependencies
 
@@ -18,7 +18,7 @@ Microsoft SQL Server version of the warehouse SQL in [21-business-impact-analysi
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 bia AS (                                   -- current approved BIAs of business apps / processes

@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): One person's CIs (owned, managed, assigned, supported) and assets with linked CI
 
-Microsoft SQL Server version of the warehouse SQL in [04-user-assets-and-cis.md](../04-user-assets-and-cis.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [04-user-assets-and-cis.md](../04-user-assets-and-cis.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. CIs of one person, by role
 
@@ -24,7 +24,7 @@ person AS (
 choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 ci_state AS (
@@ -88,7 +88,7 @@ WITH params AS (
 choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 ci_state AS (

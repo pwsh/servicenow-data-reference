@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Failed configuration tests by server, with support group and remediation task (Configuration Compliance)
 
-Microsoft SQL Server version of the warehouse SQL in [24-failed-configuration-tests-by-server.md](../24-failed-configuration-tests-by-server.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [24-failed-configuration-tests-by-server.md](../24-failed-configuration-tests-by-server.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Open failed tests on servers
 
@@ -18,14 +18,14 @@ Microsoft SQL Server version of the warehouse SQL in [24-failed-configuration-te
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 result_task AS (                           -- open remediation tasks per result
   SELECT m.result AS result_sys_id, rg.sys_id, rg.number, rg.state
   FROM sn_vulc_m2m_result_result_group m
   JOIN sn_vulc_result_group rg ON rg.sys_id = m.[group]
-  WHERE rg.active = 1
+  WHERE rg.active = 'true'
 )
 SELECT
   t.sys_id               AS result_sys_id,
@@ -67,7 +67,7 @@ LEFT JOIN choice_en rr           ON rr.name = 'sn_vulc_result' AND rr.element = 
 LEFT JOIN choice_en tt           ON tt.name = 'sn_vulc_result' AND tt.element = 'ttr_status' AND tt.value = t.ttr_status
 LEFT JOIN choice_en gs           ON gs.name = 'sn_vulc_result_group' AND gs.element = 'state'
                                 AND gs.value = CAST(g.state AS nvarchar(40))
-WHERE t.active = 1
+WHERE t.active = 'true'
   AND t.result = 'failed'
 ORDER BY t.risk_rating, srv.name, k.number;
 ```
@@ -80,9 +80,9 @@ SELECT
   srv.name               AS server_name,
   sg.name                AS ci_support_group,
   COUNT(*)               AS tests_total,
-  SUM(CASE WHEN t.result = 'failed' AND t.active = 1 THEN 1 ELSE 0 END) AS open_failures,
-  SUM(CASE WHEN t.result = 'failed' AND t.active = 1 AND t.risk_rating IN (1, 2) THEN 1 ELSE 0 END) AS open_failures_critical_high,
-  MIN(CASE WHEN t.result = 'failed' AND t.active = 1 THEN t.ttr_target_date END) AS next_target_date
+  SUM(CASE WHEN t.result = 'failed' AND t.active = 'true' THEN 1 ELSE 0 END) AS open_failures,
+  SUM(CASE WHEN t.result = 'failed' AND t.active = 'true' AND t.risk_rating IN (1, 2) THEN 1 ELSE 0 END) AS open_failures_critical_high,
+  MIN(CASE WHEN t.result = 'failed' AND t.active = 'true' THEN t.ttr_target_date END) AS next_target_date
 FROM sn_vulc_result t
 JOIN cmdb_ci_server srv          ON srv.sys_id = t.cmdb_ci
 LEFT JOIN sys_user_group sg      ON sg.sys_id  = srv.support_group

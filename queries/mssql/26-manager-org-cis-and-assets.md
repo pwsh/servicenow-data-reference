@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Every CI and asset under a manager and their reporting structure, by person and by group
 
-Microsoft SQL Server version of the warehouse SQL in [26-manager-org-cis-and-assets.md](../26-manager-org-cis-and-assets.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [26-manager-org-cis-and-assets.md](../26-manager-org-cis-and-assets.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Every item with person, relation and group
 
@@ -33,7 +33,7 @@ org_tree (top_id, person_id, branch_id, org_level) AS (
 choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 item_record AS (                           -- one row per record: every CI and every asset
@@ -147,7 +147,7 @@ org_tree (top_id, person_id, branch_id, org_level) AS (
 choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 item_record AS (                           -- one row per record: every CI and every asset
@@ -247,7 +247,7 @@ org_tree (top_id, person_id, branch_id, org_level) AS (
 choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 item_record AS (                           -- one row per record: every CI and every asset

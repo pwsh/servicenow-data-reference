@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Service offerings with parent business/technology service, owners, support groups and cost centers
 
-Microsoft SQL Server version of the warehouse SQL in [08-service-offerings.md](../08-service-offerings.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [08-service-offerings.md](../08-service-offerings.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Offerings with parent service
 
@@ -18,7 +18,7 @@ Microsoft SQL Server version of the warehouse SQL in [08-service-offerings.md](.
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 )
 SELECT

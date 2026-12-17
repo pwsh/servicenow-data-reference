@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Tasks with their CIs: primary CI, affected CIs, impacted services and service offerings (incident, change, requested item)
 
-Microsoft SQL Server version of the warehouse SQL in [10-task-with-related-cis.md](../10-task-with-related-cis.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [10-task-with-related-cis.md](../10-task-with-related-cis.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Open incidents, changes and requested items with every linked CI
 
@@ -18,14 +18,14 @@ Microsoft SQL Server version of the warehouse SQL in [10-task-with-related-cis.m
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 scope AS (                      -- filter tasks FIRST: class, open/closed, date
   SELECT t.*
   FROM task t
   WHERE t.sys_class_name IN ('incident', 'change_request', 'sc_req_item')
-    AND t.active = 1
+    AND t.active = 'true'
     AND t.opened_at >= CAST('2026-09-01T00:00:00' AS datetime2(0))
 ),
 links AS (
@@ -111,7 +111,7 @@ ORDER BY s.number, d.link_type, ci.name;
 ```sql
 -- incident: caller_id instead of requested_by / requested_for
 WITH scope AS (
-  SELECT * FROM incident WHERE active = 1
+  SELECT * FROM incident WHERE active = 'true'
 ),
 links AS (
   SELECT sys_id AS task_sys_id, cmdb_ci AS ci_sys_id, 'primary' AS link_type FROM scope WHERE cmdb_ci IS NOT NULL

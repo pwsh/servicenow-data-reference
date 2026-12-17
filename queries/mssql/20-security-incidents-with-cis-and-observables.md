@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Security incidents with state, priority, risk, assignment group, affected CIs, affected users, observables and linked ITSM incident/change
 
-Microsoft SQL Server version of the warehouse SQL in [20-security-incidents-with-cis-and-observables.md](../20-security-incidents-with-cis-and-observables.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [20-security-incidents-with-cis-and-observables.md](../20-security-incidents-with-cis-and-observables.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Security incidents with every related record
 
@@ -18,13 +18,13 @@ Microsoft SQL Server version of the warehouse SQL in [20-security-incidents-with
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 si AS (                                    -- pick ONE filter
   SELECT s.*
   FROM sn_si_incident s
-  WHERE s.active = 1                    -- or: s.number = 'SIR0010001'
+  WHERE s.active = 'true'                    -- or: s.number = 'SIR0010001'
 ),
 rel AS (
   -- primary CI
@@ -133,6 +133,6 @@ LEFT JOIN sys_user_group grp ON grp.sys_id = si.assignment_group
 LEFT JOIN incident inc       ON inc.sys_id = si.incident
 LEFT JOIN change_request chg ON chg.sys_id = si.change_request
 LEFT JOIN problem prb        ON prb.sys_id = si.problem
-WHERE si.active = 1
+WHERE si.active = 'true'
 ORDER BY si.risk_score DESC;
 ```

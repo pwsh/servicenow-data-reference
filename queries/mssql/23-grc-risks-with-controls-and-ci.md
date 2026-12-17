@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Risks with their controls and the affected CI (GRC: Risk Management)
 
-Microsoft SQL Server version of the warehouse SQL in [23-grc-risks-with-controls-and-ci.md](../23-grc-risks-with-controls-and-ci.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [23-grc-risks-with-controls-and-ci.md](../23-grc-risks-with-controls-and-ci.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Risks with every control
 
@@ -18,7 +18,7 @@ Microsoft SQL Server version of the warehouse SQL in [23-grc-risks-with-controls
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 risk_control AS (                          -- current controls only

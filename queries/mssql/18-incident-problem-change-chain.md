@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Root-cause chain: incident → problem → fixing change → change CIs, plus changes that caused incidents (incident.caused_by)
 
-Microsoft SQL Server version of the warehouse SQL in [18-incident-problem-change-chain.md](../18-incident-problem-change-chain.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [18-incident-problem-change-chain.md](../18-incident-problem-change-chain.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Incident to problem to fixing change
 
@@ -18,7 +18,7 @@ Microsoft SQL Server version of the warehouse SQL in [18-incident-problem-change
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 inc AS (                                     -- pick ONE filter
@@ -82,9 +82,9 @@ SELECT
   fx.closed_at                               AS fix_closed_at,
   fx.close_code                              AS fix_close_code,
   CASE WHEN fx.sys_id IS NULL THEN NULL
-       WHEN fx.state = 3 AND fx.active = 0 THEN 'closed'
+       WHEN fx.state = 3 AND fx.active = 'false' THEN 'closed'
        WHEN fx.state = 4 THEN 'canceled'
-       WHEN fx.active = 1 THEN 'open'
+       WHEN fx.active = 'true' THEN 'open'
        ELSE 'other' END                      AS fix_change_outcome,
   fx.cmdb_ci                                 AS fix_change_ci_sys_id,
   fci.name                                   AS fix_change_ci_name
@@ -117,7 +117,7 @@ ORDER BY i.number, p.number, ch.fix_link_source, fx.number;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 inc AS (                                     -- pick ONE filter
@@ -189,7 +189,7 @@ ORDER BY cc.change_role, c.number, x.link_type, ci.name;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 inc_chg AS (
@@ -212,7 +212,7 @@ SELECT
   c.cmdb_ci                                                    AS ci_sys_id,
   ci.name                                                      AS ci_name,
   COUNT(DISTINCT i.sys_id)                                     AS incidents_caused,
-  COUNT(DISTINCT CASE WHEN i.active = 1 THEN i.sys_id END)  AS incidents_caused_open,
+  COUNT(DISTINCT CASE WHEN i.active = 'true' THEN i.sys_id END)  AS incidents_caused_open,
   MIN(i.opened_at)                                             AS first_incident_opened_at,
   MIN(i.number)                                                AS sample_incident_number
 FROM inc_chg x
@@ -236,7 +236,7 @@ ORDER BY incidents_caused DESC, c.number;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 inc_chg AS (
@@ -261,7 +261,7 @@ SELECT
   c.cmdb_ci                                                    AS ci_sys_id,
   ci.name                                                      AS ci_name,
   COUNT(DISTINCT i.sys_id)                                     AS incidents_caused,
-  COUNT(DISTINCT CASE WHEN i.active = 1 THEN i.sys_id END)  AS incidents_caused_open,
+  COUNT(DISTINCT CASE WHEN i.active = 'true' THEN i.sys_id END)  AS incidents_caused_open,
   MIN(i.opened_at)                                             AS first_incident_opened_at,
   MIN(i.number)                                                AS sample_incident_number
 FROM inc_chg x

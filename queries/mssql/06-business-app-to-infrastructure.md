@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Business application → service instance → application → server, with owners, support groups and cost centers per level
 
-Microsoft SQL Server version of the warehouse SQL in [06-business-app-to-infrastructure.md](../06-business-app-to-infrastructure.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [06-business-app-to-infrastructure.md](../06-business-app-to-infrastructure.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Business application to server
 

@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): CI ownership, support and cost center (any CI, plus server-only variant)
 
-Microsoft SQL Server version of the warehouse SQL in [01-ci-ownership-and-cost-center.md](../01-ci-ownership-and-cost-center.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [01-ci-ownership-and-cost-center.md](../01-ci-ownership-and-cost-center.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. CIs with owner, groups, cost center and labels
 
@@ -20,7 +20,7 @@ Microsoft SQL Server version of the warehouse SQL in [01-ci-ownership-and-cost-c
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 )
 SELECT
@@ -82,7 +82,7 @@ WHERE ci.install_status = 1;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 ci_ownership AS (

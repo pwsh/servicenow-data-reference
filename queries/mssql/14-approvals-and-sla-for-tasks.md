@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Approvals and SLAs per change / requested item, with the CI; reverse: CIs with the most breached SLAs
 
-Microsoft SQL Server version of the warehouse SQL in [14-approvals-and-sla-for-tasks.md](../14-approvals-and-sla-for-tasks.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [14-approvals-and-sla-for-tasks.md](../14-approvals-and-sla-for-tasks.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Approvals per task
 
@@ -18,14 +18,14 @@ Microsoft SQL Server version of the warehouse SQL in [14-approvals-and-sla-for-t
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 tk AS (
   SELECT t.sys_id, t.number, t.sys_class_name, t.short_description, t.state, t.approval, t.cmdb_ci
   FROM task t
   WHERE t.sys_class_name IN ('change_request', 'sc_req_item')
-    AND t.active = 1
+    AND t.active = 'true'
 )
 SELECT
   tk.sys_id                     AS task_sys_id,
@@ -61,14 +61,14 @@ ORDER BY tk.number, a.sys_updated_on;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 tk AS (
   SELECT t.sys_id, t.number, t.sys_class_name, t.short_description, t.state, t.approval, t.cmdb_ci
   FROM task t
   WHERE t.sys_class_name IN ('change_request', 'sc_req_item')
-    AND t.active = 1
+    AND t.active = 'true'
 )
 SELECT
   tk.sys_id                     AS task_sys_id,
@@ -99,14 +99,14 @@ ORDER BY tk.number, s.start_time;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 tk AS (
   SELECT t.sys_id, t.number, t.sys_class_name, t.short_description, t.state, t.approval, t.cmdb_ci
   FROM task t
   WHERE t.sys_class_name IN ('change_request', 'sc_req_item')
-    AND t.active = 1
+    AND t.active = 'true'
 )
 SELECT
   tk.sys_id AS task_sys_id, tk.number, tk.cmdb_ci AS ci_sys_id, ci.name AS ci_name,
@@ -114,9 +114,9 @@ SELECT
   (SELECT COUNT(*) FROM sysapproval_approver a WHERE a.sysapproval = tk.sys_id AND a.state = 'approved')  AS approvals_approved,
   (SELECT COUNT(*) FROM sysapproval_approver a WHERE a.sysapproval = tk.sys_id AND a.state = 'rejected')  AS approvals_rejected,
   (SELECT COUNT(*) FROM task_sla s WHERE s.task = tk.sys_id)                                              AS sla_count,
-  (SELECT COUNT(*) FROM task_sla s WHERE s.task = tk.sys_id AND s.has_breached = 1)                    AS sla_breached,
+  (SELECT COUNT(*) FROM task_sla s WHERE s.task = tk.sys_id AND s.has_breached = 'true')                    AS sla_breached,
   (SELECT MIN(s.planned_end_time) FROM task_sla s
-     WHERE s.task = tk.sys_id AND s.has_breached = 0 AND s.end_time IS NULL)                          AS next_breach_at
+     WHERE s.task = tk.sys_id AND s.has_breached = 'false' AND s.end_time IS NULL)                          AS next_breach_at
 FROM tk
 LEFT JOIN cmdb_ci ci ON ci.sys_id = tk.cmdb_ci
 ORDER BY sla_breached DESC, tk.number;
@@ -146,7 +146,7 @@ JOIN task t                  ON t.sys_id = s.task
 JOIN task_cis tc             ON tc.task_sys_id = t.sys_id
 JOIN cmdb_ci ci              ON ci.sys_id = tc.ci_sys_id
 LEFT JOIN sys_db_object ccls ON ccls.name = ci.sys_class_name
-WHERE s.has_breached = 1
+WHERE s.has_breached = 'true'
   AND t.opened_at >= CAST('2026-09-01T00:00:00' AS datetime2(0))
 GROUP BY tc.ci_sys_id, ci.name, ccls.label
 ORDER BY breached_slas DESC

@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Cost center rollup: manager, parent, CI and asset counts, CIs with owners
 
-Microsoft SQL Server version of the warehouse SQL in [02-cost-center-rollup.md](../02-cost-center-rollup.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [02-cost-center-rollup.md](../02-cost-center-rollup.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Cost centers with CI and asset counts
 

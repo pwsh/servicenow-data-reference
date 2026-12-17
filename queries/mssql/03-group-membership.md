@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Groups: manager, parent, type, members (with user details) and the CIs each group supports
 
-Microsoft SQL Server version of the warehouse SQL in [03-group-membership.md](../03-group-membership.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [03-group-membership.md](../03-group-membership.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Groups with manager, parent, cost center and type
 
@@ -33,7 +33,7 @@ LEFT JOIN cmn_cost_center     cc ON cc.sys_id = g.cost_center
 -- type is a glide_list: comma-separated sys_ids in one string
 LEFT JOIN sys_user_group_type gt
        ON (',' + g.type + ',') LIKE ('%,' + gt.sys_id + ',%')
-WHERE g.active = 1
+WHERE g.active = 'true'
 ORDER BY g.name, gt.name;
 ```
 
@@ -57,7 +57,7 @@ JOIN sys_user           u      ON u.sys_id      = gm.[user]
 LEFT JOIN sys_user      gm_mgr ON gm_mgr.sys_id = g.manager
 LEFT JOIN cmn_department d     ON d.sys_id      = u.department
 LEFT JOIN sys_user      um     ON um.sys_id     = u.manager
-WHERE g.active = 1 AND u.active = 1
+WHERE g.active = 'true' AND u.active = 'true'
 ORDER BY g.name, u.name;
 ```
 
@@ -81,7 +81,7 @@ LEFT JOIN sys_db_object      cls ON cls.name   = ci.sys_class_name
 LEFT JOIN sys_user           sgm ON sgm.sys_id = sg.manager
 LEFT JOIN sys_user_group     ag  ON ag.sys_id  = ci.assignment_group
 LEFT JOIN sys_user_grmember  gm  ON gm.[group] = sg.sys_id
-LEFT JOIN sys_user           u   ON u.sys_id   = gm.[user] AND u.active = 1
+LEFT JOIN sys_user           u   ON u.sys_id   = gm.[user] AND u.active = 'true'
 WHERE ci.install_status = 1
 ORDER BY sg.name, ci.name, u.name;
 ```

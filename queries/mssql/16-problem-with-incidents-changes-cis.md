@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Problem with its incidents, fixing changes, problem tasks, CIs and known error article (one problem or all open problems)
 
-Microsoft SQL Server version of the warehouse SQL in [16-problem-with-incidents-changes-cis.md](../16-problem-with-incidents-changes-cis.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [16-problem-with-incidents-changes-cis.md](../16-problem-with-incidents-changes-cis.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Problem with every related record
 
@@ -18,12 +18,12 @@ Microsoft SQL Server version of the warehouse SQL in [16-problem-with-incidents-
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 prb AS (                                   -- pick ONE filter
   SELECT p.* FROM problem p
-  WHERE p.active = 1                    -- all open problems
+  WHERE p.active = 'true'                    -- all open problems
   -- WHERE p.number = 'PRB0040001'         -- one problem
 ),
 related AS (
@@ -101,8 +101,8 @@ SELECT
   r.related_sys_id,
   r.related_number,
   COALESCE(rst.label, rst_task.label, r.related_state_value) AS related_state_label,
-  CASE WHEN r.related_active = 1 THEN 'open'
-       WHEN r.related_active = 0 THEN 'closed' END AS related_open_closed,
+  CASE WHEN r.related_active = 'true' THEN 'open'
+       WHEN r.related_active = 'false' THEN 'closed' END AS related_open_closed,
   r.related_opened_at,
   r.related_closed_at,
   r.ci_sys_id,
@@ -136,7 +136,7 @@ ORDER BY p.number, r.related_type, r.related_number, ci.name;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 )
 SELECT
@@ -168,16 +168,16 @@ SELECT
   (SELECT COUNT(*) FROM incident i
      WHERE (i.problem_id = p.sys_id OR i.sys_id = p.first_reported_by_task
             OR i.parent = p.sys_id)
-       AND i.active = 1)                                                             AS incidents_open,
+       AND i.active = 'true')                                                             AS incidents_open,
   ot.number                                   AS origin_task_number,
   ot.sys_class_name                           AS origin_task_class,
   (SELECT COUNT(DISTINCT c.sys_id) FROM change_request c
      WHERE c.sys_id = p.rfc OR c.parent = p.sys_id)                                     AS changes_total,
   (SELECT COUNT(DISTINCT c.sys_id) FROM change_request c
-     WHERE (c.sys_id = p.rfc OR c.parent = p.sys_id) AND c.active = 1)               AS changes_open,
+     WHERE (c.sys_id = p.rfc OR c.parent = p.sys_id) AND c.active = 'true')               AS changes_open,
   rfc.number                                  AS rfc_number,
   (SELECT COUNT(*) FROM problem_task pt WHERE pt.problem = p.sys_id)                     AS problem_tasks_total,
-  (SELECT COUNT(*) FROM problem_task pt WHERE pt.problem = p.sys_id AND pt.active = 1) AS problem_tasks_open,
+  (SELECT COUNT(*) FROM problem_task pt WHERE pt.problem = p.sys_id AND pt.active = 'true') AS problem_tasks_open,
   (SELECT COUNT(DISTINCT tc.ci_item) FROM task_ci tc WHERE tc.task = p.sys_id)           AS affected_ci_count,
   kb.number                                   AS known_error_article_number,
   kb.workflow_state                           AS known_error_article_state,
@@ -203,6 +203,6 @@ LEFT JOIN choice_en plg        ON plg.name = 'problem' AND plg.element = 'proble
                               AND plg.value = CAST(p.problem_state AS nvarchar(40))
 LEFT JOIN choice_en rc         ON rc.name = 'problem' AND rc.element = 'resolution_code'
                               AND rc.value = p.resolution_code
-WHERE p.active = 1               -- or: p.number = 'PRB0040001'
+WHERE p.active = 'true'               -- or: p.number = 'PRB0040001'
 ORDER BY incidents_open DESC, p.number;
 ```

@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Research search: a keyword across every ticket field, work note, request answer, CI, asset and article
 
-Microsoft SQL Server version of the warehouse SQL in [29-keyword-research-all-text.md](../29-keyword-research-all-text.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [29-keyword-research-all-text.md](../29-keyword-research-all-text.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Every hit, newest ticket first
 

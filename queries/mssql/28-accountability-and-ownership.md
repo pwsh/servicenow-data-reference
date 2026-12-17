@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Who is responsible and who is accountable for each CI and asset: person, cost center and business unit
 
-Microsoft SQL Server version of the warehouse SQL in [28-accountability-and-ownership.md](../28-accountability-and-ownership.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [28-accountability-and-ownership.md](../28-accountability-and-ownership.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Every item with responsible and accountable person
 
@@ -134,9 +134,9 @@ SELECT
   sg.name                 AS support_group_name,
   sgm.name                AS support_group_manager,
   CASE WHEN a.accountable_id IS NULL                          THEN 'No accountable person'
-       WHEN ap.active = 0                                 THEN 'Accountable person is inactive'
+       WHEN ap.active = 'false'                                 THEN 'Accountable person is inactive'
        WHEN a.responsible_id IS NULL                          THEN 'No responsible person'
-       WHEN rp.active = 0                                 THEN 'Responsible person is inactive'
+       WHEN rp.active = 'false'                                 THEN 'Responsible person is inactive'
        WHEN a.cost_center_from NOT IN ('Asset', 'CI')         THEN 'No cost center booked'
        WHEN a.user_cost_center <> a.billed_cost_center        THEN 'Billed to another cost center than the user'
        ELSE 'OK' END      AS review

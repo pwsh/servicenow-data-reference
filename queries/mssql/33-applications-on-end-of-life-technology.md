@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Business applications that run on technology losing vendor support
 
-Microsoft SQL Server version of the warehouse SQL in [33-applications-on-end-of-life-technology.md](../33-applications-on-end-of-life-technology.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [33-applications-on-end-of-life-technology.md](../33-applications-on-end-of-life-technology.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Every technology of every application
 

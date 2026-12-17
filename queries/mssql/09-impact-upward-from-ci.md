@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Upward impact: from a server (or any CI) to the applications, service instances and business applications that depend on it
 
-Microsoft SQL Server version of the warehouse SQL in [09-impact-upward-from-ci.md](../09-impact-upward-from-ci.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [09-impact-upward-from-ci.md](../09-impact-upward-from-ci.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Everything that depends on a server, up to 4 levels
 

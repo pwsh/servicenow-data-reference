@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): CI → tasks (reverse): every incident, change and requested item touching a CI, with counts per CI
 
-Microsoft SQL Server version of the warehouse SQL in [11-ci-to-tasks-reverse.md](../11-ci-to-tasks-reverse.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [11-ci-to-tasks-reverse.md](../11-ci-to-tasks-reverse.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Tasks per CI
 
@@ -18,7 +18,7 @@ Microsoft SQL Server version of the warehouse SQL in [11-ci-to-tasks-reverse.md]
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 target_ci AS (                     -- pick ONE of these
@@ -50,7 +50,7 @@ SELECT
   t.sys_class_name                       AS task_table,
   tcls.label                             AS task_table_label,
   COALESCE(st_cls.label, st_base.label)  AS state_label,
-  CASE WHEN t.active = 1 THEN 'open' ELSE 'closed' END AS open_closed,
+  CASE WHEN t.active = 'true' THEN 'open' ELSE 'closed' END AS open_closed,
   t.opened_at,
   t.closed_at,
   t.short_description
@@ -73,7 +73,7 @@ ORDER BY ci.name, t.opened_at DESC;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 target_ci AS (                     -- pick ONE of these
@@ -100,8 +100,8 @@ SELECT
   ci.name                                            AS ci_name,
   tcls.label                                         AS task_table_label,
   COUNT(DISTINCT t.sys_id)                           AS tasks_total,
-  COUNT(DISTINCT CASE WHEN t.active = 1  THEN t.sys_id END) AS tasks_open,
-  COUNT(DISTINCT CASE WHEN t.active = 0 THEN t.sys_id END) AS tasks_closed,
+  COUNT(DISTINCT CASE WHEN t.active = 'true'  THEN t.sys_id END) AS tasks_open,
+  COUNT(DISTINCT CASE WHEN t.active = 'false' THEN t.sys_id END) AS tasks_closed,
   COUNT(DISTINCT CASE WHEN h.link_type = 'primary'  THEN t.sys_id END) AS as_primary,
   COUNT(DISTINCT CASE WHEN h.link_type = 'affected' THEN t.sys_id END) AS as_affected,
   MAX(t.opened_at)                                   AS last_opened_at
@@ -120,7 +120,7 @@ ORDER BY tasks_open DESC, tasks_total DESC;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 target_ci AS (                     -- pick ONE of these

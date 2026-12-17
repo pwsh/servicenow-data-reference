@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): A group's CIs and assets: supported, managed, or held by its members, with status
 
-Microsoft SQL Server version of the warehouse SQL in [25-group-cis-and-assets.md](../25-group-cis-and-assets.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [25-group-cis-and-assets.md](../25-group-cis-and-assets.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Items that point at the group
 
@@ -32,7 +32,7 @@ group_tree (top_group_id, group_id, group_level) AS (
 choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 item_record AS (                           -- one row per record: every CI and every asset
@@ -131,7 +131,7 @@ group_tree (top_group_id, group_id, group_level) AS (
 choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 item_record AS (                           -- one row per record: every CI and every asset
@@ -227,7 +227,7 @@ group_tree (top_group_id, group_id, group_level) AS (
 choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 item_record AS (                           -- one row per record: every CI and every asset

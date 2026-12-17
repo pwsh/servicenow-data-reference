@@ -207,8 +207,8 @@ def to_tsql(sql: str) -> str:
     for is_code, s in code_parts(sql):
         if is_code:
             s = s.replace("||", "+")
-            s = re.sub(r"\btrue\b", "1", s)
-            s = re.sub(r"\bfalse\b", "0", s)
+            # a quoted literal works for bit and for text columns; any other bare true/false is left for lint() to report
+            s = re.sub(r"= *(true|false)\b", r"= '\1'", s)
             s = re.sub(r"\bWITH RECURSIVE\b", "WITH", s)
             s = re.sub(r"\bAS TIMESTAMP\)", "AS datetime2(0))", s)
             s = re.sub(r"\bAS VARCHAR\((\d+)\)", r"AS nvarchar(\1)", s)
@@ -221,7 +221,7 @@ def to_tsql(sql: str) -> str:
         else:
             s = s.replace(" -- GROUP is a reserved word: quote it", "")
             if s.startswith("--"):      # commented-out alternatives stay valid T-SQL
-                s = re.sub(r"= true\b", "= 1", s)
+                s = re.sub(r"= *(true|false)\b", r"= '\1'", s)
         out.append(s)
     return "".join(out).strip() + "\n"
 
@@ -305,7 +305,7 @@ def main() -> int:
              "release: brazil", f"base_table: {base}", f"source_query: queries/{src.name}", "generated_by: tools/build_mssql.py",
              "---", "", f"# SQL Server (T-SQL): {title}", "",
              f"Microsoft SQL Server version of the warehouse SQL in [{src.name}](../{src.name}). That page explains the joins, the "
-             "values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).", ""]
+             "values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).", ""]
         for i, (name, recipe) in enumerate(PLAN[qid], 1):
             sql = to_tsql(compose(recipe, blocks))
             n_stmt += 1

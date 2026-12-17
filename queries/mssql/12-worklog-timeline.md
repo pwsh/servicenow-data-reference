@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Worklog timeline: work notes and comments of a task (or of all tasks of a CI), with author names, plus audit history and attachments
 
-Microsoft SQL Server version of the warehouse SQL in [12-worklog-timeline.md](../12-worklog-timeline.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [12-worklog-timeline.md](../12-worklog-timeline.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Work notes and comments of one task
 

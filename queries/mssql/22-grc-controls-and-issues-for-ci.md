@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Controls and open issues of a CI, with owners (GRC: Policy and Compliance)
 
-Microsoft SQL Server version of the warehouse SQL in [22-grc-controls-and-issues-for-ci.md](../22-grc-controls-and-issues-for-ci.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [22-grc-controls-and-issues-for-ci.md](../22-grc-controls-and-issues-for-ci.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Controls per CI with their open issues
 
@@ -18,7 +18,7 @@ Microsoft SQL Server version of the warehouse SQL in [22-grc-controls-and-issues
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 issue_item AS (                            -- both ways an issue points to an item, without duplicates
@@ -34,7 +34,7 @@ open_issue AS (
          i.issue_manager, i.assigned_to, i.assignment_group
   FROM issue_item x
   JOIN sn_grc_issue i ON i.sys_id = x.issue_sys_id
-  WHERE i.active = 1
+  WHERE i.active = 'true'
 )
 SELECT
   c.sys_id               AS control_sys_id,
@@ -106,6 +106,6 @@ LEFT JOIN sys_user im            ON im.sys_id = i.issue_manager
 LEFT JOIN sys_user_group mg      ON mg.sys_id = i.issue_manager_group
 LEFT JOIN sys_user ia            ON ia.sys_id = i.assigned_to
 LEFT JOIN sys_user_group ig      ON ig.sys_id = i.assignment_group
-WHERE i.active = 1
+WHERE i.active = 'true'
 ORDER BY ci.name, i.due_date;
 ```

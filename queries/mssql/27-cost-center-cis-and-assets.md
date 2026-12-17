@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Every CI and asset of a cost center and its child cost centers
 
-Microsoft SQL Server version of the warehouse SQL in [27-cost-center-cis-and-assets.md](../27-cost-center-cis-and-assets.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [27-cost-center-cis-and-assets.md](../27-cost-center-cis-and-assets.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Items of the cost center and its children
 

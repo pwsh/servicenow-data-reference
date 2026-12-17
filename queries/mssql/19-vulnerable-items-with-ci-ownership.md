@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Open vulnerable items with vulnerability, CI ownership and remediation task (Vulnerability Response)
 
-Microsoft SQL Server version of the warehouse SQL in [19-vulnerable-items-with-ci-ownership.md](../19-vulnerable-items-with-ci-ownership.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [19-vulnerable-items-with-ci-ownership.md](../19-vulnerable-items-with-ci-ownership.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Open vulnerable items
 
@@ -18,7 +18,7 @@ Microsoft SQL Server version of the warehouse SQL in [19-vulnerable-items-with-c
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 vi_task AS (
@@ -93,7 +93,7 @@ LEFT JOIN choice_en sev ON sev.name = 'sn_vul_entry' AND sev.element = 'normaliz
                        AND sev.value = CAST(ve.normalized_severity AS nvarchar(40))
 LEFT JOIN choice_en rst ON rst.name = 'sn_vul_vulnerability' AND rst.element = 'state'
                        AND rst.value = CAST(t.rt_state AS nvarchar(40))
-WHERE vi.active = 1
+WHERE vi.active = 'true'
 ORDER BY vi.risk_score DESC, vi.number, t.rt_number;
 ```
 
@@ -113,9 +113,9 @@ LEFT JOIN cmdb_ci        ci ON ci.sys_id = vi.cmdb_ci
 LEFT JOIN sys_user_group sg ON sg.sys_id = ci.support_group
 LEFT JOIN (SELECT value, MIN(label) AS label FROM sys_choice
            WHERE name = 'sn_vul_entry' AND element = 'normalized_severity'
-             AND language = 'en' AND inactive = 0
+             AND language = 'en' AND inactive = 'false'
            GROUP BY value) sev ON sev.value = CAST(ve.normalized_severity AS nvarchar(40))
-WHERE vi.active = 1
+WHERE vi.active = 'true'
 GROUP BY COALESCE(sg.name, '(no CI support group)'), sev.label, ve.normalized_severity
 ORDER BY ci_support_group, ve.normalized_severity;
 ```

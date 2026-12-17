@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): CI → problems and known errors (reverse): problems linked directly or through incidents, with counts per CI
 
-Microsoft SQL Server version of the warehouse SQL in [17-ci-to-problems-and-known-errors.md](../17-ci-to-problems-and-known-errors.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [17-ci-to-problems-and-known-errors.md](../17-ci-to-problems-and-known-errors.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Problems per CI
 
@@ -18,7 +18,7 @@ Microsoft SQL Server version of the warehouse SQL in [17-ci-to-problems-and-know
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 target_ci AS (                              -- pick ONE
@@ -57,7 +57,7 @@ hits AS (
   SELECT l.ci_sys_id, l.problem_sys_id, l.link_path, l.link_source,
          COUNT(DISTINCT l.via_incident_sys_id) AS via_incident_count,
          MIN(vi.number)                        AS sample_incident_number,
-         COUNT(DISTINCT CASE WHEN vi.active = 1 THEN vi.sys_id END) AS via_incident_open_count
+         COUNT(DISTINCT CASE WHEN vi.active = 'true' THEN vi.sys_id END) AS via_incident_open_count
   FROM prob_links l
   JOIN target_ci c        ON c.ci_sys_id = l.ci_sys_id
   LEFT JOIN incident vi   ON vi.sys_id   = l.via_incident_sys_id
@@ -75,9 +75,9 @@ SELECT
   COALESCE(pst.label, pst_task.label)       AS state_label,
   plg.label                                 AS legacy_problem_state_label,
   rc.label                                  AS resolution_code_label,
-  CASE WHEN p.active = 1 THEN 'open' ELSE 'closed' END AS open_closed,
+  CASE WHEN p.active = 'true' THEN 'open' ELSE 'closed' END AS open_closed,
   p.known_error,
-  CASE WHEN p.known_error = 1
+  CASE WHEN p.known_error = 'true'
          OR p.primary_known_error_article IS NOT NULL
          OR p.state = 2 OR p.problem_state = 2 THEN 'Y' ELSE 'N' END AS is_known_error,
   kb.number                                 AS known_error_article_number,
@@ -112,7 +112,7 @@ ORDER BY ci.name, p.active DESC, p.opened_at DESC;
 WITH choice_en AS (
   SELECT name, element, value, MIN(label) AS label
   FROM sys_choice
-  WHERE language = 'en' AND inactive = 0
+  WHERE language = 'en' AND inactive = 'false'
   GROUP BY name, element, value
 ),
 target_ci AS (                              -- pick ONE
@@ -151,7 +151,7 @@ hits AS (
   SELECT l.ci_sys_id, l.problem_sys_id, l.link_path, l.link_source,
          COUNT(DISTINCT l.via_incident_sys_id) AS via_incident_count,
          MIN(vi.number)                        AS sample_incident_number,
-         COUNT(DISTINCT CASE WHEN vi.active = 1 THEN vi.sys_id END) AS via_incident_open_count
+         COUNT(DISTINCT CASE WHEN vi.active = 'true' THEN vi.sys_id END) AS via_incident_open_count
   FROM prob_links l
   JOIN target_ci c        ON c.ci_sys_id = l.ci_sys_id
   LEFT JOIN incident vi   ON vi.sys_id   = l.via_incident_sys_id
@@ -163,18 +163,18 @@ SELECT
   sg.name                                                         AS ci_support_group,
   cc.name                                                         AS ci_cost_center,
   COUNT(DISTINCT p.sys_id)                                        AS problems_total,
-  COUNT(DISTINCT CASE WHEN p.active = 1 THEN p.sys_id END)     AS problems_open,
-  COUNT(DISTINCT CASE WHEN p.known_error = 1 OR p.primary_known_error_article IS NOT NULL
+  COUNT(DISTINCT CASE WHEN p.active = 'true' THEN p.sys_id END)     AS problems_open,
+  COUNT(DISTINCT CASE WHEN p.known_error = 'true' OR p.primary_known_error_article IS NOT NULL
                         OR p.state = 2 OR p.problem_state = 2
                       THEN p.sys_id END)                          AS known_errors,
-  COUNT(DISTINCT CASE WHEN p.active = 1
-                       AND (p.known_error = 1 OR p.primary_known_error_article IS NOT NULL
+  COUNT(DISTINCT CASE WHEN p.active = 'true'
+                       AND (p.known_error = 'true' OR p.primary_known_error_article IS NOT NULL
                             OR p.state = 2 OR p.problem_state = 2)
                       THEN p.sys_id END)                          AS known_errors_open,
   COUNT(DISTINCT CASE WHEN h.link_path IN ('problem_primary', 'problem_affected')
                       THEN p.sys_id END)                          AS problems_direct,
   COUNT(DISTINCT CASE WHEN h.link_path = 'via_incident' THEN p.sys_id END) AS problems_via_incident,
-  COUNT(DISTINCT CASE WHEN p.major_problem = 1 THEN p.sys_id END)       AS major_problems,
+  COUNT(DISTINCT CASE WHEN p.major_problem = 'true' THEN p.sys_id END)       AS major_problems,
   MAX(p.opened_at)                                                AS last_problem_opened_at
 FROM hits h
 JOIN problem p                ON p.sys_id  = h.problem_sys_id

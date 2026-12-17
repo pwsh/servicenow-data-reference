@@ -10,7 +10,7 @@ generated_by: tools/build_mssql.py
 
 # SQL Server (T-SQL): Load balancer endpoints with their backend servers and the business unit that owns each endpoint
 
-Microsoft SQL Server version of the warehouse SQL in [30-load-balancer-endpoint-business-units.md](../30-load-balancer-endpoint-business-units.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (`bit` booleans, UTC dates, schema names).
+Microsoft SQL Server version of the warehouse SQL in [30-load-balancer-endpoint-business-units.md](../30-load-balancer-endpoint-business-units.md). That page explains the joins, the values to map and the pitfalls. Read [README.md](README.md) for the assumptions (booleans, UTC dates, schema names).
 
 ## 1. Every endpoint with its backend servers and owning business unit
 
