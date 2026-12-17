@@ -3172,7 +3172,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 
 | From table | Column | Type | Also on subclasses |
 |---|---|---|---|
-| `sys_metadata` | `sys_package` | reference | 32 |
+| `sys_metadata` | `sys_package` | reference | 34 |
 
 ## → `sys_perspective` (display field `?`)
 
@@ -3205,7 +3205,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `interaction` | `application` | reference | 0 |
 | `kb_knowledge_base` | `application` | reference | 0 |
 | `sn_cm_core_contract_request` | `scope_application` | reference | 0 |
-| `sys_metadata` | `sys_scope` | reference | 32 |
+| `sys_metadata` | `sys_scope` | reference | 34 |
 
 ## → `sys_script` (display field `?`)
 
@@ -3450,6 +3450,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sys_user_has_skill` | `user` | reference | 0 |
 | `sysapproval_approver` | `approver` | reference | 0 |
 | `sysapproval_group` | `approval_user` | reference | 0 |
+| `sysrule_assignment` | `user` | reference | 0 |
 | `task` | `additional_assignee_list` | glide_list | 41 |
 | `task` | `assigned_to` | reference | 41 |
 | `task` | `closed_by` | reference | 41 |
@@ -3513,6 +3514,7 @@ Use this to find join paths: e.g. every column that holds a `sys_user` sys_id. C
 | `sys_user_group` | `parent` | reference | 0 |
 | `sys_user_has_role` | `granted_by` | reference | 0 |
 | `sys_user_has_skill` | `inherited_from` | reference | 0 |
+| `sysrule_assignment` | `group` | reference | 0 |
 | `task` | `assignment_group` | reference | 41 |
 | `task` | `group_list` | glide_list | 41 |
 

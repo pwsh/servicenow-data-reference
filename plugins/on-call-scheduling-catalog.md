@@ -52,7 +52,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 | `sys_on_call_contact_source` | On-Call Contact Source | [`sys_metadata`](../tables/sys_metadata.md) | 7 |  |  |
 | `sys_on_call_group_template` | On-Call Group Template | [`sys_metadata`](../tables/sys_metadata.md) | 3 |  | Templates for setting up a group. |
 | `sys_on_call_shift_template` | On-Call Shift Template | [`sys_metadata`](../tables/sys_metadata.md) | 12 | `holiday_schedule`→[`cmn_schedule`](../tables/cmn_schedule.md), `schedule_template`→[`cmn_schedule`](../tables/cmn_schedule.md), `sys_on_call_group_template`→`sys_on_call_group_template` | Templates for setting up a shift. |
-| `trigger_rule` | Trigger Rule | `sysrule_assignment` | 8 | `trigger_rule_table_cfg`→`trigger_rule_table_cfg`, `trigger_subflow`→`sys_hub_flow` | Rules that decide when an escalation starts for a record. |
+| `trigger_rule` | Trigger Rule | [`sysrule_assignment`](../tables/sysrule_assignment.md) | 8 | `trigger_rule_table_cfg`→`trigger_rule_table_cfg`, `trigger_subflow`→`sys_hub_flow` | Rules that decide when an escalation starts for a record. |
 | `trigger_rule_table_cfg` | Trigger Rule Table Config | [`sys_metadata`](../tables/sys_metadata.md) | 6 |  | Tables that may have trigger rules although they are not tasks. |
 | `trigger_rule_wf_context` | Trigger Rule Context |  | 10 | `parent_subflow_context`→`sys_flow_context`, `subflow_context`→`sys_flow_context`, `trigger_rule`→`trigger_rule` |  |
 

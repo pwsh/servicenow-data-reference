@@ -95,7 +95,7 @@ Every table of this plugin's packages, from a `--prefix` export of a Brazil deve
 |---|---|---|---|---|---|
 | `matching_dimension` | Matching Criterion | [`sys_metadata`](../tables/sys_metadata.md) | 21 |  |  |
 | `matching_dimension_for_assignment` | Select Criterion | [`sys_metadata`](../tables/sys_metadata.md) | 9 | `dimension`→`matching_dimension`, `matching_rule`→`matching_rule`, `user`→[`sys_user`](../tables/sys_user.md) |  |
-| `matching_rule` | Matching Rule | [`sys_metadata`](../tables/sys_metadata.md) | 14 | `assignment_rule`→`sysrule_assignment` |  |
+| `matching_rule` | Matching Rule | [`sys_metadata`](../tables/sys_metadata.md) | 14 | `assignment_rule`→[`sysrule_assignment`](../tables/sysrule_assignment.md) |  |
 
 ## State Flows
 

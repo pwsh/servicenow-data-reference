@@ -34,6 +34,13 @@ uses:
   - cmn_cost_center.sys_id
   - cmn_cost_center.name
   - cmn_cost_center.code
+  - sysrule_assignment.sys_id
+  - sysrule_assignment.name
+  - sysrule_assignment.order
+  - sysrule_assignment.active
+  - sysrule_assignment.group
+  - sysrule_assignment.user
+  - sysrule_assignment.table
   - cmdb_ci.sys_id
   - cmdb_ci.name
   - cmdb_ci.sys_class_name
@@ -62,7 +69,7 @@ rest_paths:
 
 # Groups, members and the CIs they support
 
-**TL;DR for models:** Groups live in `sys_user_group`. Their manager is `manager` → `sys_user`, the parent group is `parent` → `sys_user_group`, and `type` is a **multi-value list** (`glide_list`) of `sys_user_group_type` sys_ids. Members are **not** stored on the group. Each membership is one `sys_user_grmember` row (`group`, `user`). "Which group supports which CI" is the reference column `cmdb_ci.support_group`; `cmdb_ci.assignment_group` is the group that gets the work. The CI key is always `ci_sys_id`.
+**TL;DR for models:** Groups live in `sys_user_group`. Their manager is `manager` → `sys_user`, the parent group is `parent` → `sys_user_group`, and `type` is a **multi-value list** (`glide_list`) of `sys_user_group_type` sys_ids. Members are **not** stored on the group. Each membership is one `sys_user_grmember` row (`group`, `user`). There is **no stored primary group**: the member list derives `is_primary_group` from the assignment rules (`sysrule_assignment`). "Which group supports which CI" is the reference column `cmdb_ci.support_group`; `cmdb_ci.assignment_group` is the group that gets the work. The CI key is always `ci_sys_id`.
 
 Column confidence: `sys_user_group` name, manager, parent, type, email and active are `documented`; `cost_center` is `crosscheck`. `sys_user_grmember.group` / `.user` and all `sys_user` columns used are `crosscheck`. `cmdb_ci` columns are `documented`.
 
@@ -110,6 +117,14 @@ Dot-walked references (`user.department`, `user.manager`, `group.manager`) also 
 
 Groups of one user: `user.user_name=jane.doe` on the same table.
 
+### Assignment rules, to find the primary group
+
+```http
+GET https://<instance>.service-now.com/api/now/table/sysrule_assignment?sysparm_query=active%3Dtrue%5EgroupISNOTEMPTY%5EORDERBYorder&sysparm_fields=sys_id,name,order,table,group,user&sysparm_display_value=all&sysparm_exclude_reference_link=true&sysparm_limit=1000
+```
+
+REST cannot mark the primary group in one call. Read the memberships and these rules, then choose per person as described under [Members with user details](#members-with-user-details).
+
 ### 3. CIs per support group
 
 ```text
@@ -145,6 +160,8 @@ Fields: `gm_sys_id`, `grp_sys_id`, `grp_name`, `grp_type`, `grp_active`, `gmgr_n
 ```http
 GET https://<instance>.service-now.com/api/now/table/u_group_member_v?sysparm_query=grp_active%3Dtrue%5Eusr_active%3Dtrue%5EORDERBYgrp_name&sysparm_fields=grp_sys_id,grp_name,grp_type,gmgr_name,par_name,usr_sys_id,usr_name,usr_email,usr_title,dep_name,umgr_name&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_limit=1000
 ```
+
+The view cannot show the primary group, because it cannot rank the assignment rules. Use the SQL for that.
 
 `grp_type` is still a list of sys_ids in the view. `sysparm_display_value=true` turns it into type names. A view cannot join the individual list entries to `sys_user_group_type`.
 
@@ -196,7 +213,24 @@ To get one row per group, aggregate the type names (`STRING_AGG(gt.name, ', ')` 
 
 ### Members with user details
 
+One row per membership. `is_primary_group` is true for at most one group per person. Among the active groups the person belongs to, the group comes from the first active assignment rule in this order:
+
+1. A rule that assigns to this person by name.
+2. The lowest execution order.
+3. Group name, only to settle a tie.
+
+`primary_group_rule` names the rule that decided it.
+
 ```sql
+WITH ranked_rule AS (                      -- rules that assign to a group the person belongs to
+  SELECT rm."user" AS user_id, rm."group" AS group_id, r.name AS rule_name,
+         ROW_NUMBER() OVER (PARTITION BY rm."user"
+                            ORDER BY CASE WHEN r."user" = rm."user" THEN 0 ELSE 1 END,
+                                     COALESCE(r."order", 2147483647), rg.name, rg.sys_id, r.sys_id) AS rn
+  FROM sys_user_grmember rm
+  JOIN sys_user_group     rg ON rg.sys_id = rm."group" AND rg.active = true
+  JOIN sysrule_assignment r  ON r."group" = rm."group" AND r.active = true
+)
 SELECT
   g.sys_id      AS group_sys_id,
   g.name        AS group_name,
@@ -207,13 +241,16 @@ SELECT
   u.email       AS user_email,
   u.title       AS user_title,
   d.name        AS user_department,
-  um.name       AS user_manager_name
+  um.name       AS user_manager_name,
+  CASE WHEN pr.user_id IS NULL THEN false ELSE true END AS is_primary_group,
+  pr.rule_name  AS primary_group_rule     -- NULL on the other groups
 FROM sys_user_grmember gm
 JOIN sys_user_group     g      ON g.sys_id      = gm."group"
 JOIN sys_user           u      ON u.sys_id      = gm."user"
 LEFT JOIN sys_user      gm_mgr ON gm_mgr.sys_id = g.manager
 LEFT JOIN cmn_department d     ON d.sys_id      = u.department
 LEFT JOIN sys_user      um     ON um.sys_id     = u.manager
+LEFT JOIN ranked_rule   pr     ON pr.user_id    = u.sys_id AND pr.group_id = g.sys_id AND pr.rn = 1
 WHERE g.active = true AND u.active = true
 ORDER BY g.name, u.name;
 ```
@@ -256,6 +293,11 @@ One row per CI × member. Drop the last two joins for one row per CI.
 
 ## Notes / pitfalls
 
+- **Your own primary group field comes first.** Some instances add a custom reference field for it on `sys_user` (custom columns start with `u_`). If yours has one, compare that field with `g.sys_id` for `is_primary_group`, and keep the rule-based result only as a comparison.
+- **Primary group is derived.** The docs say that one rule runs per record and the lowest order wins. Using that to choose one group per person is a convention of this page, not a ServiceNow feature.
+- **No primary group.** If no active rule assigns to any of the person's groups, `is_primary_group` is false on all their rows, even if they are in only one group.
+- **Order across tables.** Rules for incidents, changes and requests are ranked together. To use one process only, add `AND r."table" = 'incident'` to the join on `sysrule_assignment`.
+- **General rules.** A low order on a catch-all group such as a service desk makes it the primary group of all its members. Check `primary_group_rule`.
 - **Nested groups.** Members of a child group are **not** members of the parent group (docs). Only roles flow down from parent to child. To list everyone "under" a group, walk `parent` recursively and union the members of each child.
 - **Group manager vs member.** The manager is not automatically a member. `exclude_manager` / `include_members` only affect notifications.
 - **Type filters.** The default reference qualifier on task `assignment_group` filters on type `itil`, so groups with other types can be missing from pickers. That has no effect on the data shown here.
@@ -264,6 +306,7 @@ One row per CI × member. Drop the last two joins for one row per CI.
 
 ## Gaps
 
+- Rules that set the group in `script`, data lookup rules and workflows also assign work. They are not used here, because their group is not in `sysrule_assignment.group`.
 - `sys_user_grmember` has no documented "membership type" or "start/end date" columns in schema/. Only `group` and `user` are listed (crosscheck).
 - `sys_user_group` has no `type` label table other than `sys_user_group_type.name`. A group type description exists (`sys_user_group_type.description`) but is not used here.
 - `sys_db_object` (class label) is not covered in schema/.

@@ -386,7 +386,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `incident` | `proposed_by` | `sys_user` |
 | `incident` | `reopened_by` | `sys_user` |
 | `incident` | `resolved_by` | `sys_user` |
-| … | 142 more in graph/references.json | |
+| … | 143 more in graph/references.json | |
 
 ## Related tables and join paths
 

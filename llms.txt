@@ -43,6 +43,8 @@
 - [sys_dictionary](tables/sys_dictionary.md) — Dictionary Entry: One row per column (plus one 'collection' row per table). The authoritative column list, type, reference target and leng
 - [sys_documentation](tables/sys_documentation.md) — Field Label: Per-language labels, plurals and hints for columns (and tables). Use it to show column labels in a non-English language.
 - [sys_metadata](tables/sys_metadata.md) — Application File: Parent class found on the instance export (no docs page curated). It sits between the classes in this reference; its col
+- [sysrule](tables/sysrule.md) — Rule: Parent table of platform rules such as assignment rules. Holds the name and the execution order they share.
+- [sysrule_assignment](tables/sysrule_assignment.md) — Assignment Rule: Rules that set the assigned person and assignment group of an unassigned task record when its conditions match.
 
 ### people
 

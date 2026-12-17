@@ -8806,6 +8806,13 @@
   "confidence": "instance"
  },
  {
+  "from_table": "sysrule_assignment",
+  "column": "user",
+  "to_table": "sys_user",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
   "from_table": "task",
   "column": "additional_assignee_list",
   "to_table": "sys_user",
@@ -9207,6 +9214,13 @@
  {
   "from_table": "sys_user_has_skill",
   "column": "inherited_from",
+  "to_table": "sys_user_group",
+  "type": "reference",
+  "confidence": "instance"
+ },
+ {
+  "from_table": "sysrule_assignment",
+  "column": "group",
   "to_table": "sys_user_group",
   "type": "reference",
   "confidence": "instance"

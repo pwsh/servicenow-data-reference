@@ -126,6 +126,7 @@ These come from parent classes (or are platform system fields) and can be querie
 | `sys_user_group` | `parent` | `sys_user_group` |
 | `sys_user_has_role` | `granted_by` | `sys_user_group` |
 | `sys_user_has_skill` | `inherited_from` | `sys_user_group` |
+| `sysrule_assignment` | `group` | `sys_user_group` |
 | `task` | `assignment_group` | `sys_user_group` |
 | `task` | `group_list` | `sys_user_group` |
 

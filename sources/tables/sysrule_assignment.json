@@ -1,0 +1,129 @@
+{
+  "table": "sysrule_assignment",
+  "label": "Assignment Rule",
+  "extends": "sysrule",
+  "group": "platform",
+  "description": "Rules that set the assigned person and assignment group of an unassigned task record when its conditions match.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/c_AssignmentRulesModule.html",
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/t_AssignmentModuleRule.html",
+    "https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_BaselineAssignmentRulesExample.html"
+  ],
+  "notes": [
+    "Only one rule runs for a record: the first that matches the table and conditions, and the lowest order value wins.",
+    "A rule does not run if the record already has an assignment group or assigned person.",
+    "group and user are what the rule assigns. They do not say that the user is a member of the group. Membership is in sys_user_grmember.",
+    "A rule can work out the assignment in script. Then group and user can be empty, and the result cannot be read from the table.",
+    "No table stores the primary group of a person. Query 03 derives one from membership and these rules.",
+    "Rules made with data lookup are in other tables."
+  ],
+  "related_tables": [
+    {
+      "table": "sys_user_group",
+      "via": "sysrule_assignment.group -> sys_user_group",
+      "why": "Group that gets the work"
+    },
+    {
+      "table": "sys_user",
+      "via": "sysrule_assignment.user -> sys_user",
+      "why": "Person who gets the work"
+    },
+    {
+      "table": "sys_user_grmember",
+      "via": "sys_user_grmember.group = sysrule_assignment.group",
+      "why": "Members of the group"
+    }
+  ],
+  "columns": [
+    {
+      "name": "active",
+      "label": "Active",
+      "type": "boolean",
+      "choice": false,
+      "reference": null,
+      "description": "Whether the rule is used.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "condition",
+      "label": "Conditions",
+      "type": "conditions",
+      "choice": false,
+      "reference": null,
+      "description": "Conditions the record must meet, as an encoded query.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 1000
+    },
+    {
+      "name": "group",
+      "label": "Group",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user_group",
+      "description": "Group the record is assigned to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    },
+    {
+      "name": "match_conditions",
+      "label": "Match conditions",
+      "type": "string",
+      "choice": true,
+      "reference": null,
+      "description": "Whether all conditions must be met or any one of them.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40,
+      "choices": [
+        {
+          "value": "ALL",
+          "label": "All"
+        },
+        {
+          "value": "ANY",
+          "label": "Any"
+        }
+      ]
+    },
+    {
+      "name": "script",
+      "label": "Script",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Script that works out the assignment instead of fixed values.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 8000
+    },
+    {
+      "name": "table",
+      "label": "Table",
+      "type": "table_name",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the table whose records the rule applies to, for example incident.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 80
+    },
+    {
+      "name": "user",
+      "label": "User",
+      "type": "reference",
+      "choice": false,
+      "reference": "sys_user",
+      "description": "Person the record is assigned to.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 32
+    }
+  ],
+  "source": "instance"
+}

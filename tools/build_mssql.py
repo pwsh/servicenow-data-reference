@@ -81,6 +81,8 @@ MANUAL = {
     # recursive CTEs: anchor and recursive member must have identical types and lengths
     ("02", 2): [("SELECT sys_id, sys_id FROM cmn_cost_center", f"SELECT CAST(sys_id AS {SID}), CAST(sys_id AS {SID}) FROM cmn_cost_center", 1),
                 ("SELECT t.ancestor_sys_id, child.sys_id", f"SELECT t.ancestor_sys_id, CAST(child.sys_id AS {SID})", 1)],
+    # SQL Server has no boolean expressions in SELECT: return a bit
+    ("03", 2): [("CASE WHEN pr.user_id IS NULL THEN false ELSE true END", "CAST(CASE WHEN pr.user_id IS NULL THEN 0 ELSE 1 END AS bit)", 1)],
     ("09", 1): [("SELECT s.sys_id, s.sys_id, 0,", f"SELECT CAST(s.sys_id AS {SID}), CAST(s.sys_id AS {SID}), 0,", 1),
                 ("SELECT up.ci_sys_id, r.parent, up.depth + 1, up.path || '>' || r.parent",
                  f"SELECT up.ci_sys_id, CAST(r.parent AS {SID}), up.depth + 1, CAST(up.path || '>' || r.parent AS VARCHAR(4000))", 1)],

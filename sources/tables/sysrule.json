@@ -1,0 +1,57 @@
+{
+  "table": "sysrule",
+  "label": "Rule",
+  "extends": "sys_metadata",
+  "group": "platform",
+  "description": "Parent table of platform rules such as assignment rules. Holds the name and the execution order they share.",
+  "display_field": "name",
+  "display_field_confidence": "inferred",
+  "doc_sources": [],
+  "notes": [
+    "Query the child table, for example sysrule_assignment. It returns these columns too.",
+    "Rules run from the lowest order value to the highest (docs describe this for assignment rules)."
+  ],
+  "related_tables": [
+    {
+      "table": "sysrule_assignment",
+      "via": "sysrule_assignment extends sysrule",
+      "why": "Assignment rules"
+    }
+  ],
+  "columns": [
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Free text about the rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 4000
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "choice": false,
+      "reference": null,
+      "description": "Name of the rule.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    },
+    {
+      "name": "order",
+      "label": "Execution Order",
+      "type": "integer",
+      "choice": false,
+      "reference": null,
+      "description": "Execution order. The lowest value goes first.",
+      "confidence": "instance",
+      "sources": [],
+      "max_length": 40
+    }
+  ],
+  "source": "instance"
+}

@@ -227,7 +227,7 @@ Filter on the value; the label is translated (see concepts/localization-notes.md
 | `incident` | `promoted_by` | `sys_user` |
 | `incident` | `proposed_by` | `sys_user` |
 | `incident` | `reopened_by` | `sys_user` |
-| … | 143 more in graph/references.json | |
+| … | 144 more in graph/references.json | |
 
 ## Related tables and join paths
 

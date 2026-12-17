@@ -266,6 +266,8 @@ sys_metadata  (Application File)
   sys_dictionary  (Dictionary Entry)
   sys_documentation  (Field Label)
   sys_user_role  (Role)
+  sysrule  (Rule)
+    sysrule_assignment  (Assignment Rule)
 sys_object_source  (Source)
 sys_user  (User)
   customer_contact  (Contact)
@@ -485,6 +487,8 @@ graph TD
   sys_metadata --> sys_dictionary
   sys_metadata --> sys_documentation
   sys_metadata --> sys_user_role
+  sys_metadata --> sysrule
+  sysrule --> sysrule_assignment
   sys_user --> customer_contact
   sys_user --> vm_vdr_contact
   task --> asset_task

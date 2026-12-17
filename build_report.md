@@ -1,6 +1,6 @@
 # Build report
 
-Tables: 319  Edges: 1378  Plugin files: 39
+Tables: 321  Edges: 1380  Plugin files: 39
 
 ## Errors
 
@@ -584,4 +584,4 @@ Tables: 319  Edges: 1378  Plugin files: 39
 - crosscheck: 1
 - documented: 12
 - inferred: 5
-- instance: 5156
+- instance: 5166

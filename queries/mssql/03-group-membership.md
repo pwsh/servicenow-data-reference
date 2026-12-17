@@ -40,6 +40,15 @@ ORDER BY g.name, gt.name;
 ## 2. Group members
 
 ```sql
+WITH ranked_rule AS (                      -- rules that assign to a group the person belongs to
+  SELECT rm.[user] AS user_id, rm.[group] AS group_id, r.name AS rule_name,
+         ROW_NUMBER() OVER (PARTITION BY rm.[user]
+                            ORDER BY CASE WHEN r.[user] = rm.[user] THEN 0 ELSE 1 END,
+                                     COALESCE(r.[order], 2147483647), rg.name, rg.sys_id, r.sys_id) AS rn
+  FROM sys_user_grmember rm
+  JOIN sys_user_group     rg ON rg.sys_id = rm.[group] AND rg.active = 'true'
+  JOIN sysrule_assignment r  ON r.[group] = rm.[group] AND r.active = 'true'
+)
 SELECT
   g.sys_id      AS group_sys_id,
   g.name        AS group_name,
@@ -50,13 +59,16 @@ SELECT
   u.email       AS user_email,
   u.title       AS user_title,
   d.name        AS user_department,
-  um.name       AS user_manager_name
+  um.name       AS user_manager_name,
+  CAST(CASE WHEN pr.user_id IS NULL THEN 0 ELSE 1 END AS bit) AS is_primary_group,
+  pr.rule_name  AS primary_group_rule     -- NULL on the other groups
 FROM sys_user_grmember gm
 JOIN sys_user_group     g      ON g.sys_id      = gm.[group]
 JOIN sys_user           u      ON u.sys_id      = gm.[user]
 LEFT JOIN sys_user      gm_mgr ON gm_mgr.sys_id = g.manager
 LEFT JOIN cmn_department d     ON d.sys_id      = u.department
 LEFT JOIN sys_user      um     ON um.sys_id     = u.manager
+LEFT JOIN ranked_rule   pr     ON pr.user_id    = u.sys_id AND pr.group_id = g.sys_id AND pr.rn = 1
 WHERE g.active = 'true' AND u.active = 'true'
 ORDER BY g.name, u.name;
 ```
